@@ -217,3 +217,5 @@ databaseChangeLog:
       file: db/changelog/changes/patches/20261203-reader-marks-with-accounts.yaml
   - include:
       file: db/changelog/changes/patches/20261203-sense-comparison-with-accounts.yaml
+  - include:
+      file: db/changelog/changes/patches/20261120-seed-lang-pair-translators.yaml
