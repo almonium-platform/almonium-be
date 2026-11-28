@@ -71,7 +71,7 @@ public class TranslationOrderService {
         });
         translationOrderRepository.saveAll(orders);
 
-        // Chapter one of the pair: the original edition in the reader with the new language alongside.
+        // The original in the reader with the new language alongside; the front door resumes a saved chapter.
         Book original = book.getOriginalBook();
         String actionPath = "/reader/%s?parallel=%s".formatted(original.getEditionSlug(), book.getEditionSlug());
         String coverUrl = book.getCoverUrl() != null ? book.getCoverUrl() : original.getCoverUrl();

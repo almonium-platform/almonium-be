@@ -82,7 +82,7 @@ public class NotificationService {
 
     /**
      * The one moment a message from us is wanted: the translation a reader asked for is published. One row per
-     * reader, never collapsed; the tile shows the book, the tap opens chapter one of the pair. Push goes only to
+     * reader, never collapsed; the tile shows the book, the tap opens the pair where the reader left the original, chapter one if they never opened it. Push goes only to
      * devices that already said yes, and only while the Books switch is on; the bell row always lands.
      */
     public void notifyOfTranslationReady(

@@ -122,7 +122,7 @@ class EmailTemplateRenderingTest {
                         "books/translation-ready",
                         "Effi Briest now reads alongside Ukrainian",
                         "The book you asked for in August is ready.",
-                        "Open chapter one",
+                        "Read it now",
                         false),
                 Arguments.of(
                         "books/suggestion-published",

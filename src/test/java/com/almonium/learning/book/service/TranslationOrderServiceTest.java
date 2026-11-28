@@ -183,7 +183,7 @@ class TranslationOrderServiceTest {
         assertThat(order.getStatus()).isEqualTo(TranslationOrderStatus.READY);
         assertThat(order.getFulfilledBook()).isEqualTo(translation);
         assertThat(order.getResolvedAt()).isNotNull();
-        // One row per reader, the cover on the tile, and chapter one of the pair behind the tap.
+        // One row per reader, the cover on the tile, and the pair behind the tap.
         verify(notificationService)
                 .notifyOfTranslationReady(
                         asker,
