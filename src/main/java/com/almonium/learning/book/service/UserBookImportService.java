@@ -8,6 +8,7 @@ import com.almonium.learning.book.dto.request.BookImportEventRequest;
 import com.almonium.learning.book.dto.request.BookImportMetadataRequest;
 import com.almonium.learning.book.dto.response.BookImportDto;
 import com.almonium.learning.book.dto.response.BookImportQuotaDto;
+import com.almonium.learning.book.dto.response.StoredFile;
 import com.almonium.learning.book.model.entity.UserBookImport;
 import com.almonium.learning.book.model.enums.BookImportMetadataStatus;
 import com.almonium.learning.book.model.enums.BookImportStatus;
@@ -20,6 +21,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -182,6 +184,14 @@ public class UserBookImportService {
     }
 
     @Transactional(readOnly = true)
+    /** The cover the owner's upload carries, or empty when it has none. */
+    public Optional<StoredFile> cover(User user, UUID id) {
+        UserBookImport bookImport = findOwned(user.getId(), id);
+        return bookImport.isHasCover()
+                ? processorClient.privateImportCover(bookImport.getId(), user.getId())
+                : Optional.empty();
+    }
+
     public byte[] text(User user, UUID id) {
         UserBookImport bookImport = findOwned(user.getId(), id);
         if (bookImport.getStatus() != BookImportStatus.READY) {
@@ -201,6 +211,9 @@ public class UserBookImportService {
         bookImport.setWordCount(event.wordCount());
         bookImport.setError(event.error() == null ? "" : event.error());
         applyDetectedMetadata(bookImport, event.metadata());
+        if (event.metadata() != null && event.metadata().hasCover() != null) {
+            bookImport.setHasCover(event.metadata().hasCover());
+        }
         repository.save(bookImport);
 
         if (previous != next && (next == BookImportStatus.READY || next == BookImportStatus.FAILED)) {
@@ -290,6 +303,7 @@ public class UserBookImportService {
                 bookImport.getError(),
                 bookImport.getCreatedAt(),
                 bookImport.getUpdatedAt(),
-                librarySuggestionService.forImport(bookImport.getId()));
+                librarySuggestionService.forImport(bookImport.getId()),
+                bookImport.isHasCover());
     }
 }

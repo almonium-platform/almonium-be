@@ -70,6 +70,9 @@ public class UserBookImport {
     int progress;
     int wordCount;
 
+    /** The upload carries a cover image of its own; the processor reads it from the file when asked. */
+    boolean hasCover;
+
     @Column(columnDefinition = "text")
     String error;
 

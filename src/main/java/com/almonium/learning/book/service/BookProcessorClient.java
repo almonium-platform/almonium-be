@@ -15,6 +15,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
@@ -168,6 +169,26 @@ public class BookProcessorClient {
             restTemplate.exchange(url, HttpMethod.DELETE, new HttpEntity<>(internalHeaders()), Void.class);
         } catch (HttpClientErrorException.NotFound alreadyGone) {
             // nothing to do
+        } catch (RestClientException exception) {
+            throw new ApiIntegrationException("Book processor request failed", exception);
+        }
+    }
+
+    /** The cover image the owner's upload carries; empty when the processor finds none in the file. */
+    public Optional<StoredFile> privateImportCover(UUID importId, UUID ownerId) {
+        String url = UriComponentsBuilder.fromUriString(processorUrl + "/internal/imports/{id}/cover/")
+                .queryParam("owner_id", ownerId)
+                .buildAndExpand(importId)
+                .toUriString();
+        try {
+            ResponseEntity<byte[]> response =
+                    restTemplate.exchange(url, HttpMethod.GET, new HttpEntity<>(internalHeaders()), byte[].class);
+            MediaType type = response.getHeaders().getContentType();
+            return response.getBody() == null || type == null
+                    ? Optional.empty()
+                    : Optional.of(new StoredFile(response.getBody(), "cover", type.toString()));
+        } catch (HttpClientErrorException.NotFound missing) {
+            return Optional.empty();
         } catch (RestClientException exception) {
             throw new ApiIntegrationException("Book processor request failed", exception);
         }

@@ -156,6 +156,8 @@ class UserBookImportServiceTest {
 
         assertThat(bookImport.getTitle()).isEqualTo("book");
         assertThat(bookImport.getMetadataStatus()).isEqualTo(BookImportMetadataStatus.PENDING);
+        // whether the file carries a cover is a fact about the file, known before anything is detected
+        assertThat(bookImport.isHasCover()).isTrue();
     }
 
     @Test
@@ -311,6 +313,6 @@ class UserBookImportServiceTest {
     private static BookImportEventRequest.Metadata metadata(
             String title, boolean detected, Map<String, String> provenance) {
         return new BookImportEventRequest.Metadata(
-                title, "Jane Austen", "A novel of manners.", "en", 1813, provenance, detected);
+                title, "Jane Austen", "A novel of manners.", "en", 1813, provenance, detected, true);
     }
 }

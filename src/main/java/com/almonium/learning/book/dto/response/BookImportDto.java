@@ -22,4 +22,6 @@ public record BookImportDto(
         String error,
         Instant createdAt,
         Instant updatedAt,
-        LibrarySuggestionDto librarySuggestion) {}
+        LibrarySuggestionDto librarySuggestion,
+        /** The upload carries a cover image of its own, served at {@code /book-imports/{id}/cover}. */
+        boolean hasCover) {}

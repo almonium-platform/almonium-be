@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261128-import-has-cover
+      author: claude
+      comment: >-
+        A reader's own upload may carry a cover image. The book processor says so in its import events and serves
+        the image from the stored file; this flag is what tells the shelf whether to ask for it.
+      changes:
+        - addColumn:
+            tableName: user_book_import
+            columns:
+              - column:
+                  name: has_cover
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false

@@ -24,5 +24,7 @@ public record BookImportEventRequest(
             String language,
             Integer publicationYear,
             Map<String, String> provenance,
-            boolean detected) {}
+            boolean detected,
+            /** Whether the upload carries a cover image of its own; absent from a processor that does not say. */
+            Boolean hasCover) {}
 }

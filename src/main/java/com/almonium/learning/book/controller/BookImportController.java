@@ -12,10 +12,13 @@ import com.almonium.user.core.model.entity.User;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import java.time.Duration;
 import java.util.List;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -94,6 +97,18 @@ public class BookImportController {
     public ResponseEntity<Void> withdrawSuggestion(@Auth User user, @PathVariable UUID id) {
         librarySuggestionService.withdraw(user, id);
         return ResponseEntity.noContent().build();
+    }
+
+    /** The cover the upload carries, for its owner alone; 404 when the file has none. */
+    @GetMapping("/{id}/cover")
+    public ResponseEntity<byte[]> cover(@Auth User user, @PathVariable UUID id) {
+        return importService
+                .cover(user, id)
+                .map(cover -> ResponseEntity.ok()
+                        .contentType(MediaType.parseMediaType(cover.contentType()))
+                        .cacheControl(CacheControl.maxAge(Duration.ofDays(1)).cachePrivate())
+                        .body(cover.content()))
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @GetMapping("/{id}/text")
