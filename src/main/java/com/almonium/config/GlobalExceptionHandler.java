@@ -7,6 +7,7 @@ import com.almonium.auth.firebase.exception.FirebaseIdentityManagementException;
 import com.almonium.infra.email.exception.EmailConfigurationException;
 import com.almonium.infra.qr.exception.QRCodeGenerationException;
 import com.almonium.learning.rights.exception.UnavailableInCountryException;
+import com.almonium.learning.wanted.service.LiveBookRefusal;
 import com.almonium.subscription.exception.InvalidPaddleWebhookException;
 import com.almonium.subscription.exception.PaddleIntegrationException;
 import com.almonium.subscription.exception.PlanSubscriptionException;
@@ -255,6 +256,16 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(BadUserRequestActionException.class)
     public ResponseEntity<ApiResponse> handleBadUserRequestActionException(BadUserRequestActionException ex) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(new ApiResponse(false, ex.getMessage()));
+    }
+
+    /** A refusal with a sentence for the reader and a code for the client, which never reads the wording. */
+    @ExceptionHandler(LiveBookRefusal.class)
+    public ResponseEntity<Map<String, Object>> handleLiveBookRefusal(LiveBookRefusal refusal) {
+        return ResponseEntity.status(refusal.getCode().status())
+                .body(Map.of(
+                        "success", false,
+                        "message", refusal.getMessage(),
+                        "code", refusal.getCode().name()));
     }
 
     @ExceptionHandler(ResourceConflictException.class)

@@ -24,6 +24,9 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
     /** Every edition of a work, whatever its language; the caller matches the author. */
     List<Book> findByWorkSlug(String workSlug);
 
+    /** Shelf books whose author line contains a name, for "by the same author". */
+    List<Book> findByAuthorContainingIgnoreCaseOrderByTitleAsc(String name);
+
     /** Every work on the shelf, once. */
     @Query("select distinct b.workSlug from Book b where b.workSlug is not null")
     List<String> findWorkSlugs();

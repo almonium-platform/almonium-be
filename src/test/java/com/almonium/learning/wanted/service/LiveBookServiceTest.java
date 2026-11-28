@@ -31,7 +31,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.test.util.ReflectionTestUtils;
-import org.springframework.web.server.ResponseStatusException;
 
 class LiveBookServiceTest {
     CatalogWorkRepository works = mock(CatalogWorkRepository.class);
@@ -196,7 +195,9 @@ class LiveBookServiceTest {
         when(unlockDates.in(any(), any())).thenReturn(new UnlockDates.Unlock("MX", RightsStatus.PROTECTED, 2040, null));
 
         assertThatThrownBy(() -> service.open(reader, new LiveBookRequest(work.getId(), null)))
-                .isInstanceOf(ResourceConflictException.class)
+                .isInstanceOfSatisfying(
+                        LiveBookRefusal.class,
+                        refusal -> assertThat(refusal.getCode()).isEqualTo(LiveBookRefusal.Code.NOT_IN_COUNTRY))
                 .hasMessageContaining("your country");
         verify(preparations, never()).startLive(any(), any(), any(), any());
     }
@@ -205,14 +206,23 @@ class LiveBookServiceTest {
     void aWorkWithNoFreeTextToFetchOrNoYearIsLeftToBeWanted() {
         when(sources.forWork(work.getId())).thenReturn(List.of(eltec, unknown, german));
         assertThatThrownBy(() -> service.open(reader, new LiveBookRequest(work.getId(), null)))
-                .isInstanceOf(ResourceConflictException.class)
+                .isInstanceOfSatisfying(
+                        LiveBookRefusal.class,
+                        refusal -> assertThat(refusal.getCode()).isEqualTo(LiveBookRefusal.Code.NO_FREE_TEXT))
                 .hasMessageContaining("Want it instead");
+        assertThat(service.openable(work)).isFalse();
 
         when(sources.forWork(work.getId())).thenReturn(List.of(gutenberg));
         work.setPublicationYear(null);
         assertThatThrownBy(() -> service.open(reader, new LiveBookRequest(work.getId(), null)))
-                .isInstanceOf(ResourceConflictException.class)
+                .isInstanceOfSatisfying(
+                        LiveBookRefusal.class,
+                        refusal -> assertThat(refusal.getCode()).isEqualTo(LiveBookRefusal.Code.YEAR_UNKNOWN))
                 .hasMessageContaining("year of publication");
+        // a work that would be refused is not offered "Read the original" in the first place
+        assertThat(service.openable(work)).isFalse();
+        work.setPublicationYear(1902);
+        assertThat(service.openable(work)).isTrue();
     }
 
     @Test
@@ -249,9 +259,9 @@ class LiveBookServiceTest {
 
     private void assertTooMany(String message) {
         assertThatThrownBy(() -> service.open(reader, new LiveBookRequest(work.getId(), null)))
-                .isInstanceOfSatisfying(ResponseStatusException.class, exception -> {
-                    assertThat(exception.getStatusCode()).isEqualTo(HttpStatus.TOO_MANY_REQUESTS);
-                    assertThat(exception.getReason()).contains(message);
+                .isInstanceOfSatisfying(LiveBookRefusal.class, refusal -> {
+                    assertThat(refusal.getCode().status()).isEqualTo(HttpStatus.TOO_MANY_REQUESTS);
+                    assertThat(refusal.getMessage()).contains(message);
                 });
     }
 }

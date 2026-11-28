@@ -14,6 +14,7 @@ import com.almonium.learning.rights.service.UnlockDates;
 import com.almonium.learning.wanted.dto.request.LiveBookRequest;
 import com.almonium.learning.wanted.dto.response.LiveBook;
 import com.almonium.learning.wanted.model.entity.Preparation;
+import com.almonium.learning.wanted.service.LiveBookRefusal.Code;
 import com.almonium.user.core.exception.ResourceConflictException;
 import com.almonium.user.core.model.entity.User;
 import jakarta.persistence.EntityNotFoundException;
@@ -25,9 +26,7 @@ import java.util.Set;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 /**
  * Reading a book that is not on the shelf, now: the reader picks a catalogue work, this deployment's processor
@@ -77,12 +76,12 @@ public class LiveBookService {
         Optional<Book> shelved = onShelf(work, language);
         if (shelved.isPresent()) {
             if (!readingRights.mayRead(work.getWorkSlug())) {
-                throw new ResourceConflictException("This one can’t be read in your country yet.");
+                throw new LiveBookRefusal(Code.NOT_IN_COUNTRY, "This one can’t be read in your country yet.");
             }
             return ready(null, work, language, shelved.get().getEditionSlug());
         }
         if (unlockDates.in(work.rightsFacts(), readerLocation.country()).status() == RightsStatus.PROTECTED) {
-            throw new ResourceConflictException("This one can’t be read in your country yet.");
+            throw new LiveBookRefusal(Code.NOT_IN_COUNTRY, "This one can’t be read in your country yet.");
         }
         Optional<Preparation> standing = preparationService
                 .find(work.getId(), language)
@@ -92,21 +91,19 @@ public class LiveBookService {
             return view(preparationService.watch(standing.get().getId()).orElseThrow());
         }
         if (work.getPublicationYear() == null) {
-            throw new ResourceConflictException(
+            throw new LiveBookRefusal(
+                    Code.YEAR_UNKNOWN,
                     "We can’t open this one right away: its year of publication is not known. Want it instead.");
         }
         if (preparationService.arrivingFor(reader, ARRIVAL)) {
-            throw new ResponseStatusException(
-                    HttpStatus.TOO_MANY_REQUESTS, "One book at a time: yours is still arriving.");
+            throw new LiveBookRefusal(Code.ONE_AT_A_TIME, "One book at a time: yours is still arriving.");
         }
         if (preparationService.arriving(ARRIVAL) >= maxAtOnce) {
-            throw new ResponseStatusException(
-                    HttpStatus.TOO_MANY_REQUESTS, "Several books are arriving right now; try again in a minute.");
+            throw new LiveBookRefusal(Code.BUSY, "Several books are arriving right now; try again in a minute.");
         }
         if (!limiter.tryAcquire(reader.getId())) {
-            throw new ResponseStatusException(
-                    HttpStatus.TOO_MANY_REQUESTS,
-                    "That is today’s share of new books; want this one and it will be made for you.");
+            throw new LiveBookRefusal(
+                    Code.DAILY_LIMIT, "That is today’s share of new books; want this one and it will be made for you.");
         }
         try {
             return view(preparationService.startLive(reader, work.getId(), text, texts.subList(1, texts.size())));
@@ -115,6 +112,21 @@ public class LiveBookService {
             limiter.release(reader.getId());
             throw exception;
         }
+    }
+
+    /**
+     * Whether "Read the original" is worth offering for a work: a free text of the original that the processor can
+     * fetch, and a known year. The limits that depend on the moment are met at the tap.
+     */
+    public boolean openable(CatalogWork work) {
+        if (work.getPublicationYear() == null || work.getProductionStatus() == RightsStatus.PROTECTED) {
+            return false;
+        }
+        return textSources.forWork(work.getId()).stream()
+                .anyMatch(view -> view.status() == RightsStatus.FREE
+                        && !view.translation()
+                        && FETCHED.contains(view.kind())
+                        && PreparationService.language(view.language()).isPresent());
     }
 
     public LiveBook status(UUID preparationId) {
@@ -145,10 +157,10 @@ public class LiveBookService {
                 .sorted(Comparator.comparing((TextSourceView view) -> WIKISOURCE.equals(view.kind())))
                 .toList();
         if (originals.isEmpty()) {
-            throw new ResourceConflictException(
-                    work.getProductionStatus() == RightsStatus.PROTECTED
-                            ? "This one is under copyright, so we can’t offer it."
-                            : "We have no free text of this one to open right away. Want it instead.");
+            throw work.getProductionStatus() == RightsStatus.PROTECTED
+                    ? new LiveBookRefusal(Code.UNDER_COPYRIGHT, "This one is under copyright, so we can’t offer it.")
+                    : new LiveBookRefusal(
+                            Code.NO_FREE_TEXT, "We have no free text of this one to open right away. Want it instead.");
         }
         String language = originals.getFirst().language();
         return originals.stream()
