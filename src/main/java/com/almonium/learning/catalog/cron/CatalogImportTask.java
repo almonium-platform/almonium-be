@@ -29,7 +29,7 @@ public class CatalogImportTask {
         }
     }
 
-    @Scheduled(cron = "0 30 4 2 * ?", zone = "UTC")
+    @Scheduled(cron = "0 30 4 1 * ?", zone = "UTC")
     public void monthlyImport() {
         catalogImportService.startImport();
     }
