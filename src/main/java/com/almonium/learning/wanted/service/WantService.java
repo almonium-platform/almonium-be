@@ -41,6 +41,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -169,13 +170,15 @@ public class WantService {
                         .map(work -> row(work, group, 0, mine))
                         .orElse(null))
                 .filter(Objects::nonNull)
+                // "Yours" filters every section of the page, this one too
+                .filter(row -> !mineOnly || row.wantedByMe())
                 .limit(BEING_PREPARED)
                 .toList();
 
         Map<String, ArrivedRow> arrived = new LinkedHashMap<>();
         for (Want want : wantRepository.arrivedSince(Instant.now(clock).minus(RECENTLY))) {
             Book book = want.getArrivedBook();
-            if (book == null) {
+            if (book == null || (mineOnly && !want.getUser().getId().equals(viewer.getId()))) {
                 continue;
             }
             arrived.putIfAbsent(
@@ -188,9 +191,11 @@ public class WantService {
                             book.getEditionSlug(),
                             book.getCefrLevel(),
                             book.getCoverUrl(),
-                            want.getArrivedAt()));
+                            want.getArrivedAt(),
+                            book.getWorkSlug()));
         }
-        int mineCount = (int) open.stream()
+        // a work being prepared that the reader wants is theirs too: "Yours · 0" beside "You want this" is a bug
+        int mineCount = (int) Stream.concat(open.stream(), preparing.stream())
                 .filter(group -> mine.contains(key(group.getCatalogWorkId(), group.getLanguage())))
                 .count();
         return new WantedQueueDto(beingPrepared, queue, List.copyOf(arrived.values()), mineCount);

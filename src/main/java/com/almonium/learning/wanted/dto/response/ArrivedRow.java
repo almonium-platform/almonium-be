@@ -14,4 +14,6 @@ public record ArrivedRow(
         String editionSlug,
         CEFR cefrLevel,
         String coverUrl,
-        Instant arrivedAt) {}
+        Instant arrivedAt,
+        /** The work on the shelf, which is what its cover is drawn from. */
+        String workSlug) {}
