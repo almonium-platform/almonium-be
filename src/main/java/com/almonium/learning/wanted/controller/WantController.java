@@ -3,6 +3,7 @@ package com.almonium.learning.wanted.controller;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.auth.common.annotation.Auth;
 import com.almonium.learning.wanted.dto.request.WantRequest;
+import com.almonium.learning.wanted.dto.response.EditionWants;
 import com.almonium.learning.wanted.dto.response.WantReceipt;
 import com.almonium.learning.wanted.dto.response.WantedQueueDto;
 import com.almonium.learning.wanted.service.WantService;
@@ -38,6 +39,12 @@ public class WantController {
             @Auth User user, @PathVariable UUID catalogWorkId, @PathVariable Language language) {
         wantService.withdraw(user, catalogWorkId, language);
         return ResponseEntity.noContent().build();
+    }
+
+    /** Who wants this shelf work in other languages, for the "Not made yet" rows of its page (W11). */
+    @GetMapping("/works/{workSlug}/wants")
+    public ResponseEntity<EditionWants> editionWants(@Auth User user, @PathVariable String workSlug) {
+        return ResponseEntity.ok(wantService.editionWants(user, workSlug));
     }
 
     @GetMapping("/wanted")

@@ -52,6 +52,31 @@ public interface WantRepository extends JpaRepository<Want, UUID> {
             """)
     List<Want> arrivedSince(Instant since);
 
+    /** Distinct readers per language for one work among standing wants, for a book page's edition rows. */
+    interface LanguageReaders {
+        Language getLanguage();
+
+        long getReaders();
+    }
+
+    @Query("""
+            select w.language as language, count(distinct w.user.id) as readers
+            from Want w
+            where w.catalogWork.id = :workId
+              and w.status in (com.almonium.learning.wanted.model.enums.WantStatus.OPEN,
+                               com.almonium.learning.wanted.model.enums.WantStatus.IN_PROGRESS)
+            group by w.language
+            """)
+    List<LanguageReaders> readersByLanguage(UUID workId);
+
+    @Query("""
+            select w.language from Want w
+            where w.user.id = :userId and w.catalogWork.id = :workId
+              and w.status in (com.almonium.learning.wanted.model.enums.WantStatus.OPEN,
+                               com.almonium.learning.wanted.model.enums.WantStatus.IN_PROGRESS)
+            """)
+    List<Language> languagesWantedBy(UUID userId, UUID workId);
+
     /** Distinct readers per work for one language among standing wants, for search results. */
     interface WorkReaders {
         UUID getCatalogWorkId();

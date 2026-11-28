@@ -14,6 +14,7 @@ import com.almonium.learning.rights.model.RightsStatus;
 import com.almonium.learning.rights.service.UnlockDates;
 import com.almonium.learning.wanted.dto.request.WantRequest;
 import com.almonium.learning.wanted.dto.response.ArrivedRow;
+import com.almonium.learning.wanted.dto.response.EditionWants;
 import com.almonium.learning.wanted.dto.response.WantReceipt;
 import com.almonium.learning.wanted.dto.response.WantedQueueDto;
 import com.almonium.learning.wanted.dto.response.WantedRow;
@@ -137,6 +138,36 @@ public class WantService {
                 .findByUserIdAndCatalogWorkIdAndLanguage(user.getId(), catalogWorkId, language)
                 .filter(want -> WantStatus.STANDING.contains(want.getStatus()))
                 .ifPresent(wantRepository::delete);
+    }
+
+    /**
+     * The wants a shelf work has in other languages, and which of them are the viewer's (W11). A language nobody
+     * wants is simply absent; the page knows which rows to draw from the reader's own languages.
+     */
+    @Transactional(readOnly = true)
+    public EditionWants editionWants(User viewer, String workSlug) {
+        Optional<CatalogWork> work = catalogWorkRepository.findByWorkSlug(workSlug).stream()
+                .filter(candidate -> candidate.getWikidataId() != null)
+                .findFirst()
+                .or(() ->
+                        catalogWorkRepository.findByWorkSlug(workSlug).stream().findFirst());
+        if (work.isEmpty()) {
+            return new EditionWants(null, List.of());
+        }
+        UUID workId = work.get().getId();
+        Set<Language> mine = new HashSet<>(wantRepository.languagesWantedBy(viewer.getId(), workId));
+        Map<Language, Long> readers = wantRepository.readersByLanguage(workId).stream()
+                .collect(Collectors.toMap(
+                        WantRepository.LanguageReaders::getLanguage, WantRepository.LanguageReaders::getReaders));
+        Set<Language> languages = new HashSet<>(readers.keySet());
+        languages.addAll(mine);
+        return new EditionWants(
+                workId,
+                languages.stream()
+                        .sorted()
+                        .map(language -> new EditionWants.LanguageWant(
+                                language, shown(readers.getOrDefault(language, 0L)), mine.contains(language)))
+                        .toList());
     }
 
     @Transactional(readOnly = true)
