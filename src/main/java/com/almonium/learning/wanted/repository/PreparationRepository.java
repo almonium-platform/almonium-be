@@ -12,6 +12,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface PreparationRepository extends JpaRepository<Preparation, UUID> {
     Optional<Preparation> findByCatalogWorkIdAndLanguage(UUID catalogWorkId, Language language);
 
+    /** The preparation that put an edition on the shelf, for saying where its text came from and when. */
+    Optional<Preparation> findFirstByEditionSlugOrderByCreatedAtDesc(String editionSlug);
+
     List<Preparation> findByCatalogWorkIdIn(Collection<UUID> catalogWorkIds);
 
     List<Preparation> findByReporterInAndProcessorEditionIdNotNullAndPhaseNotIn(

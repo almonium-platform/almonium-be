@@ -22,7 +22,7 @@ class BookEditionSelectionTest {
         PublishedBookContentService content = mock(PublishedBookContentService.class);
         ReadingRights everywhere = mock(ReadingRights.class);
         when(everywhere.requireReadable(any())).thenAnswer(call -> call.getArgument(0));
-        BookService service = new BookService(null, content, repository, null, null, null, null, everywhere);
+        BookService service = new BookService(null, content, repository, null, null, null, null, null, everywhere);
         Book primary = book(level, "frankenstein");
         Book original = book("original", "frankenstein");
         when(repository.findByEditionSlug(level)).thenReturn(Optional.of(primary));

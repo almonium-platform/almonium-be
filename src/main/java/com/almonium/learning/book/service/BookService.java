@@ -21,6 +21,7 @@ import com.almonium.learning.book.repository.BookFavoriteRepository;
 import com.almonium.learning.book.repository.BookRepository;
 import com.almonium.learning.book.repository.LearnerBookProgressRepository;
 import com.almonium.learning.rights.service.ReadingRights;
+import com.almonium.learning.wanted.repository.PreparationRepository;
 import com.almonium.user.core.exception.BadUserRequestActionException;
 import com.almonium.user.core.model.entity.Learner;
 import com.almonium.user.core.model.entity.User;
@@ -50,6 +51,7 @@ public class BookService {
     UserRepository userRepository;
     LearnerBookProgressRepository learnerBookProgressRepository;
     BookFavoriteRepository bookFavoriteRepository;
+    PreparationRepository preparationRepository;
 
     BookMapper bookMapper;
     ReadingRights readingRights;
@@ -111,6 +113,14 @@ public class BookService {
         details.setCefrLevel(book.getCefrLevel());
         details.setLevelProvisional(book.isLevelProvisional());
         details.setAdaptsTo(book.getAdaptsTo());
+        if (book.isLevelProvisional()) {
+            preparationRepository
+                    .findFirstByEditionSlugOrderByCreatedAtDesc(book.getEditionSlug())
+                    .ifPresent(preparation -> {
+                        details.setArrivedFrom(preparation.getSourceKind());
+                        details.setArrivedAt(preparation.getCreatedAt());
+                    });
+        }
         details.setEditionType(book.getEditionType());
         details.setIsTranslation(isTranslation(book));
         details.setHasTranslation(variants.size() > 1);

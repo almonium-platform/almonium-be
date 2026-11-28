@@ -2,6 +2,7 @@ package com.almonium.learning.book.dto.response;
 
 import com.almonium.analyzer.analyzer.model.enums.CEFR;
 import com.almonium.analyzer.translator.model.enums.Language;
+import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 import lombok.AccessLevel;
@@ -28,6 +29,14 @@ public class BookDetails {
     CEFR cefrLevel;
     /** Nobody has judged the level yet: the text went to the shelf as it arrived, and {@code cefrLevel} is a stand-in. */
     boolean levelProvisional;
+    /**
+     * For a text nobody has checked yet: the library it was fetched from and when, so the reader can be told plainly
+     * (W22). Both null once the book is checked, and for a book that did not arrive that way.
+     */
+    String arrivedFrom;
+
+    Instant arrivedAt;
+
     /** The work's adaptation floor, as the processor found it; null until a level is reached. */
     CEFR adaptsTo;
 
