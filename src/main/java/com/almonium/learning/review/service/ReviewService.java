@@ -341,6 +341,57 @@ public class ReviewService {
         recordConfusion(user, intended, misused, now);
     }
 
+    /**
+     * A game answered for a deck word outside a review session (Spell the sound): graded the way a review answer
+     * is, by its outcome, and written down as a review event with no session or stored prompt, so the word's schedule
+     * moves and the review queue skips it until it is due again.
+     */
+    @Transactional
+    public Instant recordGameAnswer(
+            User user,
+            LearningItem item,
+            LearningIntent intent,
+            ReviewPromptType promptType,
+            String answer,
+            String expectedAnswer,
+            ReviewOutcome outcome,
+            List<String> hints) {
+        Rating rating =
+                switch (outcome) {
+                    case CORRECT -> Rating.GOOD;
+                    case RECOVERED_WITH_HINT -> Rating.HARD;
+                    case INCORRECT, CONFUSED, TYPO_CORRECTION -> Rating.AGAIN;
+                };
+        Instant reviewedAt = Instant.now();
+        Card before = fsrsCard(item);
+        String beforeJson = before.toJson();
+        Instant dueBefore = item.getDueAt() == null ? reviewedAt : item.getDueAt();
+        CardAndReviewLog scheduled = scheduler.reviewCard(before, rating, reviewedAt);
+        item.setFsrsCardJson(scheduled.card().toJson());
+        item.setDueAt(scheduled.card().getDue());
+        item.setLastReviewedAt(reviewedAt);
+        item.setTotalReviews(item.getTotalReviews() + 1);
+        // Leech state is left alone: missing a spelling says nothing about whether the meaning is being lost.
+        learningItemRepository.save(item);
+        eventRepository.save(ReviewEvent.builder()
+                .id(UUID.randomUUID())
+                .reviewedAt(reviewedAt)
+                .learningItem(item)
+                .owner(user)
+                .intent(intent)
+                .promptType(promptType)
+                .answer(answer)
+                .expectedAnswer(expectedAnswer)
+                .outcome(outcome)
+                .hintsOpened(String.join(",", hints))
+                .fsrsCardBefore(beforeJson)
+                .fsrsCardAfter(scheduled.card().toJson())
+                .dueBefore(dueBefore)
+                .dueAfter(item.getDueAt())
+                .build());
+        return item.getDueAt();
+    }
+
     private ReviewSession ownedSession(User user, UUID sessionId) {
         return sessionRepository
                 .findByIdAndOwnerId(sessionId, user.getId())
