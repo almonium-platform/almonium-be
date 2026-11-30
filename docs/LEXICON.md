@@ -483,6 +483,11 @@ backend refuses anything else, an entry of schema 2 or 3 included: there is one 
     scripts/.venv/bin/python scripts/lexicon_research/ingest_v4.py
     scripts/.venv/bin/python scripts/lexicon_research/publish_entries.py [--langs en,de] [--words lead,sign]
 
+Ingest reads component inflection values written under `inflection` or `role` as `inflects`
+when they match the schema's values. It puts a single style label in the schema's list,
+reads a spelling's `form` field as `text`, and uses `CONJ` for a coordinating conjunction
+the writer labelled `CCONJ`.
+
 What the backend does with an entry (`LexiconPublicationService`):
 
 - **A sense is keyed by the id ingest gives it.** Ingest owns sense identity: the id survives a

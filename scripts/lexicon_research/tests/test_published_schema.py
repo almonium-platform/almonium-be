@@ -44,6 +44,40 @@ def test_a_rewrite_with_a_retired_sense_and_a_reject_are_valid():
     VALID.validate(ingest_v4.clean_entry("en", {"language": "en", "headword": "leads", "lexemes": [], "reject": "inflected form of lead"}, META))
 
 
+def test_ingest_normalizes_writer_component_fields_and_single_style():
+    raw = {"language": "en", "headword": "sundown", "lexemes": [{
+        "lemma": "sundown", "pos": "NOUN", "kind": "word",
+        "pronunciations": [{"variety": "en-US", "ipa": "/ˈsʌn.daʊn/"}],
+        "components": [{"text": "sun", "lemma": "sun", "inflection": "fixed"},
+                       {"text": "down", "lemma": "down", "role": "fixed"}],
+        "senses": [{"definition": "the time when the sun goes below the horizon",
+                    "example": "We came home at sundown.", "cefr": "B2",
+                    "labels": {"style": "literary"}}],
+    }]}
+    clean = ingest_v4.clean_entry("en", raw, META)
+    VALID.validate(clean)
+    lexeme = clean["lexemes"][0]
+    assert lexeme["components"] == [{"text": "sun", "lemma": "sun", "inflects": "fixed"},
+                                    {"text": "down", "lemma": "down", "inflects": "fixed"}]
+    assert lexeme["senses"][0]["labels"]["style"] == ["literary"]
+    assert raw["lexemes"][0]["components"][0]["inflection"] == "fixed"
+
+
+def test_ingest_normalizes_alternate_spelling_and_coordinating_conjunction_keys():
+    raw = {"language": "en", "headword": "or", "lexemes": [{
+        "lemma": "or", "pos": "CCONJ", "kind": "word",
+        "pronunciations": [{"variety": "en-GB", "ipa": "/ɔː/"}],
+        "spellings": [{"text": "or"}, {"form": "OR"}],
+        "senses": [{"definition": "used to give a choice",
+                    "example": "Would you like tea or coffee?", "cefr": "A1"}],
+    }]}
+    clean = ingest_v4.clean_entry("en", raw, META)
+    VALID.validate(clean)
+    lexeme = clean["lexemes"][0]
+    assert lexeme["pos"] == "CONJ"
+    assert lexeme["spellings"] == [{"text": "or"}, {"text": "OR"}]
+
+
 def test_an_entry_as_a_writer_returned_it_is_not_what_is_published():
     raw = json.loads(prompting.schema_example_v4(prompting.PROMPT_VERSION))
     assert not VALID.is_valid(raw)  # no ids: the backend keys a sense by the id ingest gives it

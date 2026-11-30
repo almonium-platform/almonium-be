@@ -608,6 +608,19 @@ def normalize_regions(lang, lexeme):
         sense["regions"] = out
 
 
+def normalize_components(lexeme):
+    parts = lexeme.get("components")
+    if not isinstance(parts, list):
+        return
+    for part in parts:
+        if not isinstance(part, dict):
+            continue
+        for key in ("inflection", "role"):
+            value = part.get(key)
+            if value in ("head", "agrees", "fixed") and part.get("inflects", value) == value:
+                part["inflects"] = part.pop(key)
+
+
 def _is_head(lemma, token):
     lemma, token = lemma.lower(), token.lower().strip(",;:()")
     if "'" in token or "’" in token:  # l'hôpital, d'accord, dell'arte: the word after the elided one
@@ -779,7 +792,10 @@ def clean_entry(lang, raw, meta, previous=None, duplicates=None, aliases=(), set
         elif duplicates and index in duplicates:
             dropped.append({"lemma": lexeme.get("lemma"), "pos": lexeme.get("pos"), "reason": f"written under {duplicates[index]}"})
         else:
-            kept.append(json.loads(json.dumps(lexeme)))
+            copy = json.loads(json.dumps(lexeme))
+            if copy.get("pos") == "CCONJ":
+                copy["pos"] = "CONJ"
+            kept.append(copy)
     old = (previous or {}).get("lexemes") or []
     pairs = dict((j, i) for i, j in match_lexemes(old, kept))
     used = {(group(o), o.get("homograph")) for o in old}
@@ -793,12 +809,19 @@ def clean_entry(lang, raw, meta, previous=None, duplicates=None, aliases=(), set
             uid = lexeme_id(lang, headword, lexeme, homograph)
         used.add((group(lexeme), homograph))
         for sp in lexeme.get("spellings") or []:
-            if isinstance(sp, dict) and "spelling" in sp and "text" not in sp:
-                sp["text"] = sp.pop("spelling")
+            if isinstance(sp, dict) and "text" not in sp:
+                for key in ("spelling", "form"):
+                    if key in sp:
+                        sp["text"] = sp.pop(key)
+                        break
+        normalize_components(lexeme)
         senses = lexeme.get("senses") or []
         same, gone = match_senses(before.get("senses") or [], senses) if before else ({}, [])
         seen_sense_ids = set()
         for k, sense in enumerate(senses):
+            labels = sense.get("labels")
+            if isinstance(labels, dict) and isinstance(style := labels.get("style"), str):
+                labels["style"] = [style]
             sense_uid = same[k]["id"] if k in same else sense_id(uid, sense.get("definition"))
             suffix = 1
             while sense_uid in seen_sense_ids:
