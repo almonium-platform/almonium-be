@@ -1641,7 +1641,10 @@ ten entries with `--steps read`.
 
 ## Russian
 
-Russian has been a target language since 18 November 2026, after the trial this section records.
+Russian was a target language from 18 to 30 November 2026, after the trial this section records.
+On 30 November 2026 the owner took it out of `TARGET_LANGUAGES`: the writers, the audit and the
+status no longer take it, and its settings and entries (1,120 in v4, about 530 of them by Codex Sol on
+that day) are kept.
 Almost all of its settings were there from Ukrainian: a stress reading on every pronunciation and
 form, the cases, the aspect partner as a relation. Russian's own:
 
@@ -2180,7 +2183,8 @@ languages' entries are each other's translation are checks of step 3 and 4, and 
   accord and rightly (`"also"` in the inventory files). That took the entries with a sound outside
   the list from 1,766 to 39 in English and from 342 to 4 in German. The prompts up to v4.6 do not
   list them, because a prompt entries were written with does not change; the next version will.
-- Russian is a target language since 18 November 2026. Japanese is on trial; Korean and Chinese have
+- Russian was a target language from 18 to 30 November 2026 and is not one now; its entries are
+  kept. Japanese is on trial; Korean and Chinese have
   no settings.
 - A sense has frames (patterns, each with an open place) and collocations (the words it is said
   with, no open place), at most five and ten. One frame is one pattern, and the clean entry carries
