@@ -127,8 +127,9 @@ the card data, where the name, text and numbers are.
  "bookDiscard": [{"card": 161, "def": "critic"}], "treasureDiscard": [],
  "activeEvents": [{"card": 190, "def": "silence_please", "openedBy": 1, "rule": "no_curses"}],
  "fight": {"fighter": 3, "helpers": [{"seat": 1, "treasure": 1, "noReward": false}],
-           "monsters": [{"key": 0, "def": "wedding_crasher", "level": 4, "treasure": 2, "enhancers": ["annotated_edition"], "isCopy": false}],
-           "modifiers": [{"def": "dramatic_pause", "side": "MONSTERS", "amount": 2, "by": 0}],
+           "monsters": [{"key": 0, "card": 7, "def": "wedding_crasher", "level": 4, "treasure": 2,
+                         "enhancers": [{"card": 119, "def": "annotated_edition"}], "isCopy": false}],
+           "modifiers": [{"card": 109, "def": "dramatic_pause", "side": "MONSTERS", "amount": 2, "by": 0}],
            "fighters": 3, "monstersTotal": 6, "doubleDown": false, "toAct": 2, "step": "actions",
            "cardsPlayed": {"0": 1}, "monsterSideSeats": [0]},
  "waitingFor": 3, "waitingKind": "PREPARE", "finalRound": false, "result": null}
@@ -137,7 +138,9 @@ the card data, where the name, text and numbers are.
 - `players` lists every seat, the viewer included. `hand` is null unless the hand is the viewer's
   own or is face up (The Butler, or a revealed hand).
 - `phase` is `SETUP`, `PREPARE`, `OPEN_BOOK`, `PHASE_THREE`, `END_TURN` or `OVER`.
-- `fight` is null outside a fight. A monster's `level` is null until its level rule has set it
+- `fight` is null outside a fight. A modifier with no `card` is a Critic's paid +1. A copy made by
+  Double Booking carries the `card` of the monster it copies and `"isCopy": true`.
+- A monster's `level` is null until its level rule has set it
   (Untested Prototype rolls after every player has passed). `key` names a monster inside the fight.
 - `you.topBook` is the top card of the book deck, shown to a Librarian in phase 1 of their turn.
 - The discard piles are whole and in order, last card on top: anyone may look through them.
@@ -162,10 +165,10 @@ A client never has to know the rules. It sends back one object from `legalAction
 | `DOUBLE_DOWN` | | `double_down` with `declare` true or false |
 | `FIGHT_ACTION` | | One action in the fight, or `pass` |
 | `ANSWER_HELP` | `fighter`, `treasure` | `answer_help` with `accept` |
-| `RESPOND` | `to`: a def, `run_away` or `die` | Nullifier, Reflect, Dead End or Poetic Licence, or `pass` |
+| `RESPOND` | `to`: a def, `run_away` or `die`; with a def, `card`: the instance being answered; with `run_away`, `runner`: seat; with `die`, `roll` and `roller` | Nullifier, Reflect, Dead End or Poetic Licence, or `pass` |
 | `RUN_ORDER` | `monsters`: keys | Which monster to run from next: `choose` with `option` = key |
-| `RUN_AWAY` | `monster`, `bonus` or `roll` | Before a roll: Emergency Exit, Fire Exit Key, the Poet's discard, or `choose` `roll`. After a failed roll: the Ghostwriter's reroll or `pass` |
-| `CHOOSE_CARDS` | `for`, `from`, `count` | Pick one card: `discard`, `give_card`, `lose_gear`, `give_gear`, `steal_gear`, `lose_role` |
+| `RUN_AWAY` | `monster`, `need` (the face the die must show or beat), and `bonus` before the roll or `roll` after it | Before a roll: Emergency Exit, Fire Exit Key, the Poet's discard, or `choose` `roll`. After a failed roll: the Ghostwriter's reroll or `pass` |
+| `CHOOSE_CARDS` | `for`, `from` (whose cards), `count`, `to` (the seat that receives, when there is one) | Pick one card: `discard`, `give_card`, `lose_gear`, `fit_gear`, `give_gear`, `steal_gear`, `lose_role`. `give_gear` and `steal_gear` may carry genres after a colon: `give_gear:fantasy,scifi` |
 | `CHARITY` | `for`: `charity`, `count` | Give one card over the hand limit away, to `seat` when several players are tied for lowest |
 | `CHOOSE_PLAYER` | `for`: `chain_letter` | `choose` with `seat` |
 | `CHOOSE_OPTION` | `options`, or `for`: `light_fingers` or `payback` | `choose` with `option` |
@@ -211,6 +214,25 @@ Each event has a `type` and a flat payload. A card that only its owner may see a
 
 Common fields: `seat` (who it happened to or who did it), `card`, `def`, `from`, `to`, `roll`,
 `purpose` (of a die: `run_away`, `rough_draft`, `penalty`, `saucer`, `light_fingers`), `reason`.
+
+| Event | Fields beyond the common ones |
+| --- | --- |
+| `card_played` | `targetSeat`, `side`, `monster` (key), `option`; a Nullifier carries `against`: the def it cancels |
+| `card_drawn` | `deck`: `book`, `treasure` or `book_discard`; `card` and `def` only when the draw was face up or is yours |
+| `card_moved` | `from` and `to` are seats, or `to` is `book_deck` or `book_deck_top`; `reason`: `charity` |
+| `gear_changed` | `card` and `def` when a piece was put down; `attachedTo`: the def a boost was attached to |
+| `role_changed` | `roles`: the defs the seat now holds |
+| `level_changed` | `from`, `to`, `reason`: `fight`, `sell`, `card`, `effect`, `objective`, `underdog`, `shared_glory`, `checkpoint`, `drop_to_lowest`, `double_down`, `fire_exit_key` |
+| `status_added`, `status_removed` | `name`: `fight_modifier`, `run_away_modifier`, `no_one_shots`, `no_help`, `may_not_open_book`, `hand_revealed`, `must_help`; `amount` |
+| `fight_started` | `fighter`, `card`, `def` |
+| `fight_won`, `fight_lost` | `fighter`, `fighters`, `monsters` (the two totals); `fight_won` also `helpers` |
+| `fight_ended` | `outcome`: `resolved`, `tamed`, `passed`, `toll` or `empty` |
+| `escaped` | `def` of the monster, `how`: `roll`, `reroll` or `no_roll` |
+| `caught` | `def` of the monster |
+| `monster_added` | `def`, `by`, `copy` |
+| `monster_removed` | `def`, `reason`: `defended` or `charmed` |
+| `hand_revealed` | `seat` whose hand, `to` who looks; `cards` only for the seat that looks |
+| `game_over` | `winners`, `reason`: `level_10`, `clock`, `shared`, `duel`, `gold` or `stopped` |
 
 ## Storage
 

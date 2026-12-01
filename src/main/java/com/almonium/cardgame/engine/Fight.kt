@@ -40,7 +40,7 @@ internal fun Run.fighterTotal(): Int {
         total += times * (p(seat).level + if (noGear) 0 else gearBonus(seat))
     }
     if (!levelOnly) total += fight.modifiers.filter { it.side == Side.FIGHTER }.sumOf { it.amount }
-    total += p(fight.fighter).status("fight_modifier")?.amount ?: 0
+    total += fightStatus(fight.fighter, "fight_modifier")?.amount ?: 0
     return total
 }
 
@@ -106,6 +106,7 @@ internal fun Run.startFight(
     val monster = makeMonster(card, 0, null, opened, p(fighter).level + gearBonus(fighter))
     s =
         s.copy(
+            fights = s.fights + 1,
             fight =
                 FightState(
                     fighter = fighter,
@@ -167,7 +168,7 @@ internal fun Run.fightForTheWin(): Boolean {
 
 internal fun Run.helperRoom(candidate: Int): Boolean {
     val fight = f
-    if (fight.monsters.any { it.has("no_helper") } || p(fight.fighter).status("no_help") != null) return false
+    if (fight.monsters.any { it.has("no_helper") } || fightStatus(fight.fighter, "no_help") != null) return false
     if (rule("unlimited_helpers") || fight.helpers.isEmpty()) return true
     return fight.helpers.size == 1 && (holds(candidate, "agent") || holds(fight.helpers[0].seat, "agent"))
 }
@@ -185,7 +186,7 @@ internal fun Run.fightActions(seat: Int): List<Action> {
     val oneShots =
         !rule("no_one_shots") &&
             fight.monsters.none { it.has("no_one_shots") } &&
-            !(isFighter && p(seat).status("no_one_shots") != null)
+            !(isFighter && fightStatus(seat, "no_one_shots") != null)
     val others = clockwise(seat).drop(1)
 
     if (canPlay) {
@@ -516,7 +517,10 @@ private fun Run.endFight() {
     val fought = fight.over == null || fight.over == "empty"
     if (fight.turnFight && fight.over != "tamed") s = s.copy(turnFlags = s.turnFlags.copy(fought = true))
     s = s.copy(fight = null)
-    if (fought) endStatuses(fight.fighter, "own_next_fight_ends")
+    if (fought) {
+        val spent = p(fight.fighter).statuses.filter { it.until == "own_next_fight_ends" && it.sinceFight < s.fights }
+        spent.forEach { endStatus(fight.fighter, it) }
+    }
     emit("fight_ended", "outcome" to (fight.over ?: "resolved"))
 }
 
@@ -782,7 +786,7 @@ internal fun Run.stepRunOne(t: Task) {
             if (options.isEmpty()) {
                 setTop(t.copy(step = 1))
             } else {
-                ask(seat, DecisionKind.RUN_AWAY, options + Action("choose", option = "roll"), mapOf("monster" to m.def, "bonus" to t.from))
+                ask(seat, DecisionKind.RUN_AWAY, options + Action("choose", option = "roll"), runContext(seat, m, t.from))
             }
         }
 
@@ -820,7 +824,7 @@ internal fun Run.stepRunOne(t: Task) {
                         seat,
                         DecisionKind.RUN_AWAY,
                         costs.map { Action("use_ability", role = "ghostwriter", ability = "reroll", cost = listOf(it)) } + Action.PASS,
-                        mapOf("monster" to m.def, "roll" to s.lastRoll),
+                        mapOf("monster" to m.def, "roll" to s.lastRoll, "need" to cfg.runAwayTarget - bonus),
                     )
                 }
 
@@ -834,6 +838,16 @@ internal fun Run.stepRunOne(t: Task) {
             if (s.lastRoll + t.m >= cfg.runAwayTarget) escaped(t, m, "reroll") else caught(t, m)
         }
     }
+}
+
+/** What the runner is told before a roll: the monster, and the face the die must show or beat. */
+private fun Run.runContext(
+    seat: Int,
+    m: MonsterInFight,
+    paid: Int,
+): Map<String, Any?> {
+    val bonus = paid + (if (holds(seat, "ghostwriter")) 1 else 0) + (p(seat).status("run_away_modifier")?.amount ?: 0)
+    return mapOf("monster" to m.def, "bonus" to bonus, "need" to cfg.runAwayTarget - bonus)
 }
 
 internal fun Run.answerRunOne(

@@ -347,7 +347,7 @@ internal class Run(
         seat: Int,
         status: Status,
     ) {
-        setP(seat) { it.copy(statuses = it.statuses + status.copy(sinceTurn = s.turn)) }
+        setP(seat) { it.copy(statuses = it.statuses + status.copy(sinceTurn = s.turn, sinceFight = s.fights)) }
         emit("status_added", "seat" to seat, "name" to status.name, "amount" to status.amount)
     }
 
@@ -360,6 +360,12 @@ internal class Run(
         val card = status.card
         if (card != null && card in p(seat).attached && p(seat).statuses.none { it.card == card }) discard(card)
     }
+
+    /** A marker that binds "your next fight", if it was laid before the fight now being fought began. */
+    fun fightStatus(
+        seat: Int,
+        name: String,
+    ): Status? = p(seat).statuses.firstOrNull { it.name == name && it.sinceFight < s.fights }
 
     fun endStatuses(
         seat: Int,

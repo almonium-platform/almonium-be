@@ -312,16 +312,18 @@ internal fun Run.view(seat: Int?): Map<String, Any?> {
                         fi.monsters.map { m ->
                             mapOf(
                                 "key" to m.key,
+                                "card" to m.card,
                                 "def" to m.def,
                                 "level" to m.level?.let { monsterLevel(m) },
                                 "treasure" to monsterTreasure(m),
-                                "enhancers" to m.enhancers.map { s.cards[it] },
+                                "enhancers" to m.enhancers.map { card(it) },
                                 "isCopy" to m.isCopy,
                             )
                         },
                     "modifiers" to
                         fi.modifiers.map {
                             mapOf(
+                                "card" to it.source.takeIf { c -> c >= 0 },
                                 "def" to it.source.takeIf { c -> c >= 0 }?.let { c -> s.cards[c] },
                                 "side" to it.side.name,
                                 "amount" to it.amount,

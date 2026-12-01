@@ -138,6 +138,8 @@ data class Status(
     val until: String = "",
     val card: Int? = null,
     val sinceTurn: Int = 0,
+    /** How many fights had begun when it was laid: "your next fight" is the first one after that. */
+    val sinceFight: Int = 0,
 )
 
 data class PlayerState(
@@ -411,6 +413,8 @@ data class GameState(
     val sequelReturns: Map<Int, Int> = emptyMap(),
     val nextInLineReturns: Map<Int, Int> = emptyMap(),
     val turnFlags: TurnFlags = TurnFlags(),
+    /** How many fights have begun in this game. */
+    val fights: Int = 0,
 ) {
     fun def(
         catalog: CardCatalog,

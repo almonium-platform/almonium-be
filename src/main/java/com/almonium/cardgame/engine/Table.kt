@@ -265,7 +265,7 @@ internal fun Run.doTable(
         "attach_boost" -> {
             detach(a.boost!!)
             setP(seat) { pl -> pl.copy(gear = pl.gear.map { if (it.card == a.gear) it.copy(boost = a.boost) else it }) }
-            emit("gear_changed", "seat" to seat, "card" to a.boost, "def" to s.cards[a.boost])
+            emit("gear_changed", "seat" to seat, "card" to a.boost, "def" to s.cards[a.boost], "attachedTo" to s.cards[a.gear!!])
         }
 
         "sell" -> {

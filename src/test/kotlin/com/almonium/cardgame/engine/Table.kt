@@ -85,6 +85,27 @@ internal class Table(
         return c
     }
 
+    fun objective(
+        seat: Int,
+        def: String,
+    ): Int {
+        val c = card(def)
+        edit { run ->
+            run.detach(c)
+            run.setP(seat) { it.copy(objectives = it.objectives + c) }
+        }
+        return c
+    }
+
+    /** Starts a fresh turn for a seat, as if the turns before it had passed with nothing happening. */
+    fun startTurn(seat: Int) = edit { run -> run.s = run.s.copy(fight = null, tasks = listOf(Task(TaskKind.TURN, seat = seat))) }
+
+    fun view(seat: Int): Map<String, Any?> = engine.viewFor(s, seat)
+
+    fun fighters(): Int = Run(CATALOG, s).fighterTotal()
+
+    fun monsters(): Int = Run(CATALOG, s).monsterTotal()
+
     fun level(
         seat: Int,
         level: Int,

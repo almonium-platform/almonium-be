@@ -574,7 +574,7 @@ private fun Run.stepPick(t: Task) {
             candidates.map { Action("choose", cards = listOf(it)) }
         }
     val kind = if (purpose == "charity") DecisionKind.CHARITY else DecisionKind.CHOOSE_CARDS
-    ask(t.seat, kind, actions, mapOf("for" to purpose, "from" to t.from, "count" to t.n))
+    ask(t.seat, kind, actions, mapOf("for" to purpose, "from" to t.from, "count" to t.n, "to" to t.m.takeIf { it >= 0 }))
 }
 
 private fun Run.answerPick(
