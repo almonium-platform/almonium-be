@@ -1,0 +1,707 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Forbidden Library card data",
+  "type": "object",
+  "required": [
+    "version",
+    "cards"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "roles": {
+      "type": "array"
+    },
+    "genres": {
+      "type": "array"
+    },
+    "cards": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/card"
+      }
+    }
+  },
+  "$defs": {
+    "effect": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "oneOf": [
+            {
+              "const": "bonus_against",
+              "description": "Monsters' side gets +amount if the fighter or a helper holds `role`."
+            },
+            {
+              "const": "spares",
+              "description": "`mode` will_not_chase: a player of `role` who loses escapes with no roll. `mode` lets_pass: that player may pass instead of fighting, drawing the treasure for no level."
+            },
+            {
+              "const": "stowaway",
+              "description": "May be played from hand into any fight with no Cameo."
+            },
+            {
+              "const": "preys_on_the_weak",
+              "description": "When opened, it is fought by the lowest-level player. A win never gives level 10."
+            },
+            {
+              "const": "hunts_the_leader",
+              "description": "When opened, it is fought by the highest-level player. A win gives treasure but no level."
+            },
+            {
+              "const": "sequel",
+              "description": "After it is beaten it returns to the book deck at +level_bonus, at most max_returns times."
+            },
+            {
+              "const": "expose_hand",
+              "description": "The fighter's hand is face up for the whole fight."
+            },
+            {
+              "const": "parting_shot",
+              "description": "`effects` apply to the fighter even on a successful escape."
+            },
+            {
+              "const": "hates_company",
+              "description": "Monsters' side gets +amount if the fighter has a helper."
+            },
+            {
+              "const": "level_only",
+              "description": "On the fighter's side only levels count."
+            },
+            {
+              "const": "no_gear",
+              "description": "The fighter's and helpers' gear counts for nothing."
+            },
+            {
+              "const": "no_helper",
+              "description": "The fighter may not have a helper."
+            },
+            {
+              "const": "no_one_shots",
+              "description": "Nobody may play a one-shot. Enhancers, monsters and curses are still allowed."
+            },
+            {
+              "const": "dice_penalty",
+              "description": "Marker: the penalty uses a die."
+            },
+            {
+              "const": "grudge",
+              "description": "Monsters' side gets +amount against any player who has run from this monster before."
+            },
+            {
+              "const": "pays_the_helper",
+              "description": "All treasure from the win goes to the helper."
+            },
+            {
+              "const": "shared_glory",
+              "description": "The helper gains a level as well."
+            },
+            {
+              "const": "toll",
+              "description": "The fighter may pay `gold` in items to pass without a fight."
+            },
+            {
+              "const": "winner_choice",
+              "description": "The winner picks one of `options` as an extra reward."
+            },
+            {
+              "const": "untameable",
+              "description": "Tame and Saucer of Milk do not work on it."
+            },
+            {
+              "const": "discard",
+              "description": "Target discards `count` hand cards. `pick`: owner or random. `count` may be the string die."
+            },
+            {
+              "const": "discard_hand",
+              "description": "Target discards their whole hand."
+            },
+            {
+              "const": "discard_down_to",
+              "description": "Target discards down to `count` hand cards."
+            },
+            {
+              "const": "give_card",
+              "description": "Target gives `count` hand cards of their choice to the player named by `to`."
+            },
+            {
+              "const": "lose_gear",
+              "description": "Target loses `count` pieces of gear. `pick`: owner, best, newest or left_player."
+            },
+            {
+              "const": "give_gear",
+              "description": "Target gives gear chosen by `pick` to the player named by `to`."
+            },
+            {
+              "const": "steal_gear",
+              "description": "The caster takes `count` pieces of the target's gear, limited to `genres` when present."
+            },
+            {
+              "const": "lose_levels",
+              "description": "Target loses `count` levels, never below 1."
+            },
+            {
+              "const": "gain_levels",
+              "description": "Target gains `count` levels, never above `max_level`."
+            },
+            {
+              "const": "lose_role",
+              "description": "Target loses a role. `count`: 1 or all."
+            },
+            {
+              "const": "reveal_hand",
+              "description": "Target's hand stays face up for `until`."
+            },
+            {
+              "const": "fall_to_checkpoint",
+              "description": "Target falls to their checkpoint level."
+            },
+            {
+              "const": "drop_to_lowest_level",
+              "description": "Target drops to the lowest level at the table, but not below their checkpoint."
+            },
+            {
+              "const": "status",
+              "description": "A lingering marker named by `name` on the target, cleared when `until` happens."
+            },
+            {
+              "const": "choose_one",
+              "description": "The chooser named by `chooser` picks one list from `options`."
+            },
+            {
+              "const": "die_table",
+              "description": "Roll one die and apply the `effects` of the matching row."
+            },
+            {
+              "const": "monster_to_deck_top",
+              "description": "This monster goes back on top of the book deck."
+            },
+            {
+              "const": "fight_bonus",
+              "description": "Adds `amount` to one side of a fight. `side`: either or fighter. Optional `condition`, `amount_if`, `amount_per`."
+            },
+            {
+              "const": "enhance_monster",
+              "description": "One monster gets +`level` and gives `treasure` more treasure, never fewer than `min_treasure`."
+            },
+            {
+              "const": "draw_treasure",
+              "description": "The player draws `count` treasure cards."
+            },
+            {
+              "const": "extra_treasure",
+              "description": "The owner draws `count` extra treasure when `condition` holds."
+            },
+            {
+              "const": "redirect_curse",
+              "description": "A curse aimed at the player goes to `to` instead: caster or chosen_player."
+            },
+            {
+              "const": "tame_monster",
+              "description": "The monster the player would fight goes to their hand: no level, no treasure."
+            },
+            {
+              "const": "peek_hand",
+              "description": "The player looks at another player's hand. `count`: all or a number of random cards."
+            },
+            {
+              "const": "cancel_enhancer",
+              "description": "One monster enhancer is cancelled."
+            },
+            {
+              "const": "auto_escape",
+              "description": "The player escapes with no roll."
+            },
+            {
+              "const": "run_away_bonus",
+              "description": "Adds `amount` to a run-away roll."
+            },
+            {
+              "const": "discard_for_bonus",
+              "description": "Discard up to `max` cards for +`amount_each` each, applied to `applies_to`."
+            },
+            {
+              "const": "wins_ties",
+              "description": "The owner wins a tied fight."
+            },
+            {
+              "const": "hand_limit",
+              "description": "The owner's hand limit is `count`."
+            },
+            {
+              "const": "second_helper",
+              "description": "The owner may join a fight as a second helper."
+            },
+            {
+              "const": "extra_gear_slot",
+              "description": "The owner has `count` more gear slots."
+            },
+            {
+              "const": "gear_gold_bonus",
+              "description": "The attached item is worth `gold` more."
+            },
+            {
+              "const": "unstealable",
+              "description": "The attached item cannot be stolen."
+            },
+            {
+              "const": "large_takes_one_slot",
+              "description": "The attached large item takes one slot."
+            },
+            {
+              "const": "ignore_role_restriction",
+              "description": "One piece of the owner's gear ignores its role restriction."
+            },
+            {
+              "const": "hold_two_roles",
+              "description": "The owner may hold two roles at once."
+            },
+            {
+              "const": "junk",
+              "description": "The card sits in the hand and takes up a slot. Optional `remove_cost_gold`."
+            },
+            {
+              "const": "table_rule",
+              "description": "A rule that binds every player while the card is in force. `name` says which."
+            },
+            {
+              "const": "script",
+              "description": "Custom code. `name` is the routine the engine must implement for this card."
+            }
+          ]
+        }
+      }
+    },
+    "card": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "type",
+        "deck",
+        "set",
+        "copies"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "deck": {
+          "enum": [
+            "book",
+            "treasure",
+            "objective"
+          ]
+        },
+        "set": {
+          "enum": [
+            "clock",
+            "core",
+            "forbidden_words",
+            "intrigue",
+            "memory",
+            "table_wide",
+            "tricks"
+          ]
+        },
+        "copies": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "type",
+            "deck",
+            "set",
+            "copies",
+            "level",
+            "genre",
+            "treasure",
+            "levels_won",
+            "abilities",
+            "penalty",
+            "penalty_text"
+          ],
+          "properties": {
+            "type": {
+              "const": "monster"
+            },
+            "level": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "null when level_rule sets it"
+            },
+            "level_rule": {
+              "enum": [
+                "fighter_total_power",
+                "die_times_three"
+              ]
+            },
+            "genre": {
+              "enum": [
+                "fantasy",
+                "romance",
+                "thriller",
+                "scifi"
+              ]
+            },
+            "treasure": {
+              "type": "integer"
+            },
+            "levels_won": {
+              "type": "integer"
+            },
+            "abilities": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/effect"
+              },
+              "description": "One record per printed line, so Redaction can remove or retarget one."
+            },
+            "penalty": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/effect"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "type",
+            "deck",
+            "set",
+            "copies",
+            "kind",
+            "applies_to",
+            "effects",
+            "on_open",
+            "rules_text"
+          ],
+          "properties": {
+            "type": {
+              "const": "curse"
+            },
+            "kind": {
+              "enum": [
+                "instant",
+                "lingering",
+                "junk",
+                "table_wide"
+              ]
+            },
+            "applies_to": {
+              "enum": [
+                "target",
+                "all_players"
+              ]
+            },
+            "effects": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/effect"
+              }
+            },
+            "on_open": {
+              "oneOf": [
+                {
+                  "enum": [
+                    "hits_opener",
+                    "takes_effect"
+                  ]
+                },
+                {
+                  "$ref": "#/$defs/effect"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "type",
+            "deck",
+            "set",
+            "copies",
+            "bonus",
+            "slot",
+            "slots_used",
+            "genre",
+            "only_for",
+            "gold",
+            "abilities"
+          ],
+          "properties": {
+            "type": {
+              "const": "gear"
+            },
+            "bonus": {
+              "type": "integer"
+            },
+            "slot": {
+              "enum": [
+                "gear",
+                "trinket",
+                "none"
+              ]
+            },
+            "slots_used": {
+              "enum": [
+                0,
+                1,
+                2
+              ]
+            },
+            "genre": {
+              "enum": [
+                "fantasy",
+                "romance",
+                "thriller",
+                "scifi",
+                null
+              ]
+            },
+            "only_for": {
+              "enum": [
+                "critic",
+                "poet",
+                "librarian",
+                "editor",
+                "collector",
+                "agent",
+                "ghostwriter",
+                "bookseller",
+                null
+              ]
+            },
+            "gold": {
+              "type": "integer"
+            },
+            "abilities": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/effect"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "type",
+            "deck",
+            "set",
+            "copies",
+            "bonus",
+            "gold",
+            "attaches_to",
+            "abilities"
+          ],
+          "properties": {
+            "type": {
+              "const": "boost"
+            },
+            "bonus": {
+              "type": "integer"
+            },
+            "gold": {
+              "type": "integer"
+            },
+            "attaches_to": {
+              "enum": [
+                "gear",
+                "large_gear"
+              ]
+            },
+            "abilities": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/effect"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "type",
+            "deck",
+            "set",
+            "copies",
+            "subtype",
+            "timing",
+            "nullifiable",
+            "effects",
+            "rules_text"
+          ],
+          "properties": {
+            "type": {
+              "const": "special"
+            },
+            "subtype": {
+              "enum": [
+                "one_shot",
+                "enhancer",
+                "special",
+                "attached",
+                "fragment"
+              ]
+            },
+            "timing": {
+              "enum": [
+                "after_any_die_roll",
+                "after_helped_win",
+                "after_helper_joins",
+                "after_own_win",
+                "after_win_with_helper_or_shared_win",
+                "any_time",
+                "before_any_run_away_roll",
+                "before_own_fight",
+                "before_own_run_away_roll",
+                "before_second_draw",
+                "during_any_fight",
+                "during_own_fight",
+                "during_own_fight_after_first_round",
+                "in_response_to_card",
+                "in_response_to_curse",
+                "on_gear_lost",
+                "on_monster_added_to_own_fight",
+                "on_open_book",
+                "on_open_monster",
+                "on_other_checkpoint_fall",
+                "own_turn",
+                "own_turn_outside_fight"
+              ]
+            },
+            "nullifiable": {
+              "enum": [
+                "yes",
+                "no",
+                "alone_only"
+              ]
+            },
+            "effects": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/effect"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "type",
+            "deck",
+            "set",
+            "copies",
+            "owns",
+            "own_gear",
+            "passive",
+            "paid"
+          ],
+          "properties": {
+            "type": {
+              "const": "role"
+            },
+            "own_gear": {
+              "type": "string"
+            },
+            "passive": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/effect"
+              }
+            },
+            "paid": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/effect"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "type",
+            "deck",
+            "set",
+            "copies",
+            "lasts",
+            "effects",
+            "rules_text"
+          ],
+          "properties": {
+            "type": {
+              "const": "event"
+            },
+            "effects": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/effect"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "type",
+            "deck",
+            "set",
+            "copies",
+            "condition",
+            "reward",
+            "rules_text"
+          ],
+          "properties": {
+            "type": {
+              "const": "objective"
+            },
+            "reward": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/effect"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -20,6 +20,9 @@ scripts/__pycache__
 !src/main/resources/lexicon/*.json
 !src/test/resources/lexicon/*.json
 
+# The card game's card data and the schema it is checked against.
+!src/main/resources/cardgame/*.json
+
 # lexicon research: reviewed, non-secret data files are tracked; downloaded witness data and run output are not
 !scripts/lexicon_research/*.json
 !scripts/lexicon_research/inventories/*.json
