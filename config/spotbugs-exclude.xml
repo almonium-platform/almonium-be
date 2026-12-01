@@ -49,4 +49,20 @@
         <Bug pattern="CRLF_INJECTION_LOGS"/>
     </Match>
 
+    <!--
+      The card game is Kotlin. These patterns fire on what the Kotlin compiler emits, not on what the source says:
+      casts inside collection operators, null checks it adds around platform types, `when` compiled to a switch,
+      and the INSTANCE field and constructor of an `object`. Kotlin's own null safety covers the same ground.
+    -->
+    <Match>
+        <Source name="~.*\.kt"/>
+        <Class name="~com\.almonium\.cardgame\..*"/>
+        <Bug pattern="BC_BAD_CAST_TO_ABSTRACT_COLLECTION,NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE,NP_NONNULL_RETURN_VIOLATION,NP_PARAMETER_MUST_BE_NONNULL_BUT_MARKED_AS_NULLABLE,SF_SWITCH_NO_DEFAULT,MS_EXPOSE_REP,SING_SINGLETON_HAS_NONPRIVATE_CONSTRUCTOR"/>
+    </Match>
+
+    <!-- The simulator is a command-line tool: the output file is named by whoever runs it, not by a request. -->
+    <Match>
+        <Class name="~com\.almonium\.cardgame\.sim\.Simulator.*"/>
+        <Bug pattern="PATH_TRAVERSAL_IN"/>
+    </Match>
 </FindBugsFilter>
