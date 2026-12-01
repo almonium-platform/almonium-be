@@ -1,0 +1,167 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261202-cardgame
+      author: claude
+      comment: >-
+        The card game's four tables. A game is fully described by its seed, its card data and its
+        ordered actions; the snapshot holds the latest state so a restart needs no replay. A row in
+        cardgame is a room from the moment it is opened, so the lobby needs no table of its own.
+        The snapshot is json, not jsonb: jsonb reorders the keys of an object, and a state read
+        back with its maps in another order no longer replays to the same game.
+      changes:
+        - createTable:
+            tableName: cardgame
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_cardgame
+              - column:
+                  name: host_user_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_cardgame_host
+                    references: user_core(id)
+                    deleteCascade: true
+              - column:
+                  name: seats
+                  type: integer
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: varchar(16)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: config
+                  type: jsonb
+              - column:
+                  name: seed
+                  type: bigint
+              - column:
+                  name: cards_version
+                  type: varchar(32)
+              - column:
+                  name: seq
+                  type: integer
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: result
+                  type: jsonb
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: finished_at
+                  type: timestamp with time zone
+        - createTable:
+            tableName: cardgame_player
+            columns:
+              - column:
+                  name: game_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_cardgame_player_game
+                    references: cardgame(id)
+                    deleteCascade: true
+              - column:
+                  name: seat
+                  type: integer
+                  constraints:
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: uuid
+              - column:
+                  name: bot
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+        - addPrimaryKey:
+            tableName: cardgame_player
+            columnNames: game_id, seat
+            constraintName: pk_cardgame_player
+        - addForeignKeyConstraint:
+            baseTableName: cardgame_player
+            baseColumnNames: user_id
+            referencedTableName: user_core
+            referencedColumnNames: id
+            constraintName: fk_cardgame_player_user
+            onDelete: SET NULL
+        - addUniqueConstraint:
+            tableName: cardgame_player
+            columnNames: game_id, user_id
+            constraintName: uq_cardgame_player_user
+        - createIndex:
+            tableName: cardgame_player
+            indexName: idx_cardgame_player_user
+            columns:
+              - column:
+                  name: user_id
+        - createTable:
+            tableName: cardgame_action
+            columns:
+              - column:
+                  name: game_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_cardgame_action_game
+                    references: cardgame(id)
+                    deleteCascade: true
+              - column:
+                  name: seq
+                  type: integer
+                  constraints:
+                    nullable: false
+              - column:
+                  name: seat
+                  type: integer
+                  constraints:
+                    nullable: false
+              - column:
+                  name: action
+                  type: jsonb
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addPrimaryKey:
+            tableName: cardgame_action
+            columnNames: game_id, seq
+            constraintName: pk_cardgame_action
+        - createTable:
+            tableName: cardgame_snapshot
+            columns:
+              - column:
+                  name: game_id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_cardgame_snapshot
+                    foreignKeyName: fk_cardgame_snapshot_game
+                    references: cardgame(id)
+                    deleteCascade: true
+              - column:
+                  name: seq
+                  type: integer
+                  constraints:
+                    nullable: false
+              - column:
+                  name: state
+                  type: json
+                  constraints:
+                    nullable: false

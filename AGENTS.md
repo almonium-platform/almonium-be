@@ -9,7 +9,9 @@ copyright rules, or which books a reader's country may open. Read
 `docs/ACCESS_MATRIX.md` before changing what signed-out, Free, or Premium users
 may do, and update it with any gate or plan limit. Read `docs/LEXICON.md`
 before changing the dictionary: its shapes and prompts, the writers under
-`scripts/lexicon_research`, or the `learning/lexicon` package.
+`scripts/lexicon_research`, or the `learning/lexicon` package. Read `docs/CARDGAME.md`
+before changing the card game: it is the wire contract its clients are built
+to, and the list of rule choices made while building it.
 
 ## Product stage: pre-launch
 
