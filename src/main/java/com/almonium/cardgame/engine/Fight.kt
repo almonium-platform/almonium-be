@@ -542,6 +542,7 @@ internal fun Run.answerFight(
                     a.cards!!.forEach { discardFrom(fight.fighter, it) }
                     emit("gear_changed", "seat" to fight.fighter)
                     setF { it.copy(over = "toll") }
+                    enforceSlots(fight.fighter)
                 }
 
                 "play_card" -> {
@@ -861,7 +862,7 @@ internal fun Run.answerRunOne(
 
         "use_ability" -> {
             if (a.ability == "fire_exit") {
-                setF { it.copy(escapeAll = it.escapeAll + seat) }
+                setF { it.copy(escapeAll = (it.escapeAll + seat).distinct()) }
                 loseLevels(seat, 1, "fire_exit_key")
             } else {
                 payCost(seat, a.cost)

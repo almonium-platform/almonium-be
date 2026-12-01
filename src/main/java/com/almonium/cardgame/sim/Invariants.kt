@@ -50,7 +50,8 @@ object Invariants {
                 }
             val capacity =
                 state.config.gearSlots + p.gear.count { g -> catalog[state.cards[g.card]].abilities.any { it.id == "extra_gear_slot" } }
-            if (gearSlots > capacity) return "seat ${p.seat} uses $gearSlots gear slots of $capacity"
+            val givingUp = state.tasks.any { it.from == p.seat && (it.tag == "fit_gear" || it.tag == "lose_gear") }
+            if (gearSlots > capacity && !givingUp) return "seat ${p.seat} uses $gearSlots gear slots of $capacity"
             val trinkets = p.gear.count { catalog[state.cards[it.card]].slot == "trinket" }
             if (trinkets > state.config.trinketLimit) return "seat ${p.seat} has $trinkets trinkets"
         }

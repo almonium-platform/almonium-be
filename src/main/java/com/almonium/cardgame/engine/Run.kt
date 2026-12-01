@@ -468,6 +468,11 @@ internal class Run(
         }
     }
 
+    /** Gear must fit the slots: a player whose table no longer fits gives pieces up until it does. */
+    fun enforceSlots(seat: Int) {
+        if (!fits(p(seat).gear)) push(Task(TaskKind.PICK, seat = seat, from = seat, n = 9, tag = "fit_gear"))
+    }
+
     fun bestGear(seat: Int): Int? = p(seat).gear.maxByOrNull { pieceBonus(it) }?.card
 
     fun lowestOther(seat: Int): Int? {

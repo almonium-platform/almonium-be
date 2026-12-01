@@ -259,6 +259,7 @@ internal fun Run.doTable(
         "unequip" -> {
             toHand(seat, a.card!!)
             emit("gear_changed", "seat" to seat)
+            enforceSlots(seat)
         }
 
         "attach_boost" -> {
@@ -271,6 +272,7 @@ internal fun Run.doTable(
             a.cards!!.forEach { discardFrom(seat, it) }
             if (a.doubled != null) s = s.copy(turnFlags = s.turnFlags.copy(soldDouble = true))
             emit("gear_changed", "seat" to seat)
+            enforceSlots(seat)
             gainLevels(seat, 1, cfg.maxLevelFromCards, "sell")
         }
 
@@ -278,6 +280,7 @@ internal fun Run.doTable(
             a.cards!!.forEach { discardFrom(seat, it) }
             emit("gear_changed", "seat" to seat)
             discardFrom(seat, a.forCard!!)
+            enforceSlots(seat)
         }
 
         "play_role" -> {
@@ -372,7 +375,7 @@ internal fun Run.countCap(
 
 internal fun Run.markMonsterSide(seat: Int) {
     val fight = s.fight ?: return
-    if (seat != fight.fighter) setF { it.copy(monsterSideSeats = it.monsterSideSeats + seat) }
+    if (seat != fight.fighter) setF { it.copy(monsterSideSeats = (it.monsterSideSeats + seat).distinct()) }
 }
 
 /** Puts a card on the table as "being played". Its effect is held until the response window closes. */
@@ -565,7 +568,7 @@ private fun Run.resolveSpecial(
         }
 
         "auto_escape" -> {
-            setF { it.copy(escapeAll = it.escapeAll + seat) }
+            setF { it.copy(escapeAll = (it.escapeAll + seat).distinct()) }
         }
 
         "tame_monster" -> {

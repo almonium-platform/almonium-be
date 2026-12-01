@@ -2,6 +2,7 @@ package com.almonium.cardgame.sim
 
 import com.almonium.cardgame.bots.Bot
 import com.almonium.cardgame.bots.RandomBot
+import com.almonium.cardgame.bots.SimpleBot
 import com.almonium.cardgame.engine.CardCatalog
 import com.almonium.cardgame.engine.Engine
 import com.almonium.cardgame.engine.GameConfig
@@ -67,7 +68,7 @@ class Simulator(
     private val catalog: CardCatalog,
     private val checkInvariants: Boolean = true,
 ) {
-    private val engine = Engine(catalog)
+    val engine = Engine(catalog)
 
     fun play(
         seed: Long,
@@ -192,13 +193,14 @@ class Simulator(
     }
 
     companion object {
-        /** Arguments: games, players, first seed, output file. All optional. */
+        /** Arguments: games, players, first seed, output file (or -), bot type (random or simple). All optional. */
         @JvmStatic
         fun main(args: Array<String>) {
             val games = args.getOrNull(0)?.toInt() ?: 1000
             val players = args.getOrNull(1)?.toInt() ?: 4
             val firstSeed = args.getOrNull(2)?.toLong() ?: 1L
-            val out = args.getOrNull(3)?.let { File(it) }
+            val out = args.getOrNull(3)?.takeIf { it != "-" }?.let { File(it) }
+            val botType = args.getOrNull(4) ?: "random"
             val simulator = Simulator(CardCatalog.fromClasspath())
             val config = GameConfig(players = players)
             val endings = sortedMapOf<String, Int>()
@@ -208,7 +210,13 @@ class Simulator(
             val writer = out?.bufferedWriter()
             var firstBroken: GameRecord? = null
             for (i in 0 until games) {
-                val record = simulator.play(firstSeed + i, config)
+                val seed = firstSeed + i
+                val record =
+                    if (botType == "simple") {
+                        simulator.play(seed, config, List(players) { SimpleBot(simulator.engine, seed * 31 + it) })
+                    } else {
+                        simulator.play(seed, config)
+                    }
                 endings.merge(record.ending, 1, Int::plus)
                 decisions += record.decisions
                 turns += record.turns

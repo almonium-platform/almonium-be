@@ -538,7 +538,7 @@ private fun Run.pickCandidates(t: Task): List<Int> {
             .filter { it.isNotEmpty() }
     return when (purpose) {
         "discard", "give_card", "charity" -> spendable(subject)
-        "lose_gear" -> p(subject).gear.map { it.card }
+        "lose_gear", "fit_gear" -> p(subject).gear.map { it.card }
         "give_gear" -> p(subject).gear.filter { genres.isEmpty() || def(it.card).genre in genres }.map { it.card }
         "steal_gear" -> p(subject).gear.filter { stealable(it) && (genres.isEmpty() || def(it.card).genre in genres) }.map { it.card }
         "lose_role" -> p(subject).roles
@@ -556,12 +556,12 @@ private fun Run.charityTakers(giver: Int): List<Int> {
 private fun Run.stepPick(t: Task) {
     val candidates = pickCandidates(t)
     val purpose = t.tag.substringBefore(":")
-    if (candidates.isEmpty() || t.n <= 0) {
+    if (candidates.isEmpty() || t.n <= 0 || (purpose == "fit_gear" && fits(p(t.from).gear))) {
         pop()
         return
     }
     val takers = if (purpose == "charity") charityTakers(t.from) else emptyList()
-    val forced = candidates.size <= t.n && purpose != "charity"
+    val forced = candidates.size <= t.n && purpose != "charity" && purpose != "fit_gear"
     if (forced) {
         pop()
         candidates.forEach { applyPick(t, purpose, it, null) }
@@ -619,7 +619,7 @@ private fun Run.applyPick(
             }
         }
 
-        "lose_gear" -> {
+        "lose_gear", "fit_gear" -> {
             loseGear(subject, card)
         }
 

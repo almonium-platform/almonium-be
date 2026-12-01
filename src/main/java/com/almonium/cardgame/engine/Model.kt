@@ -205,7 +205,7 @@ data class FightState(
     val cardsPlayed: Map<Int, Int> = emptyMap(),
     /** Who played which card into this fight. */
     val playedBy: Map<Int, Int> = emptyMap(),
-    val monsterSideSeats: Set<Int> = emptySet(),
+    val monsterSideSeats: List<Int> = emptyList(),
     val doubleDown: Boolean = false,
     val passesInARow: Int = 0,
     val toAct: Int = 0,
@@ -220,7 +220,7 @@ data class FightState(
     val asked: Map<Int, Int> = emptyMap(),
     val abilityUses: Map<String, Int> = emptyMap(),
     /** Seats that escape every monster with no roll. */
-    val escapeAll: Set<Int> = emptySet(),
+    val escapeAll: List<Int> = emptyList(),
     val deadEnd: Boolean = false,
     val doubleDownPaid: Boolean = false,
     /** Set when the fight ends before the totals are compared: tamed, passed, toll, empty. */
