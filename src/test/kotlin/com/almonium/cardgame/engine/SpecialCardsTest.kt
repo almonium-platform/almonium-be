@@ -34,6 +34,21 @@ internal class SpecialCardsTest {
     }
 
     @Test
+    fun `Nullifier cancels a curse as it is played and any other player may be the one to do it`() {
+        val t = Table()
+        t.level(0, 3)
+        val curse = t.hand(1, "spoiler").single()
+        val answer = t.hand(3, "nullifier").single()
+        t.playCard(1, curse, Targets(seat = 0))
+        assertThat(t.kind).isEqualTo(DecisionKind.RESPOND)
+        assertThat(t.decision.seat).isEqualTo(3)
+        t.playCard(3, answer, Targets(card = curse))
+        assertThat(t.p(0).level).isEqualTo(3)
+        assertThat(t.s.bookDiscard).contains(curse)
+        assertThat(t.kind).isEqualTo(DecisionKind.PREPARE)
+    }
+
+    @Test
     fun `a seat that lets a card happen leaves its effect to apply`() {
         val (t, cards) = fight("unpronounceable_name", 1, "dramatic_pause")
         t.hand(2, "nullifier")

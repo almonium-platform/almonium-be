@@ -426,7 +426,8 @@ internal fun Run.responses(
     d: CardDef,
 ): List<Action> {
     val out = ArrayList<Action>()
-    if (d.nullifiable == "yes") {
+    // Curses carry no "nullifiable" field in the card data; the rulebook says a Nullifier cancels one as it is played.
+    if (d.nullifiable == "yes" || d.type == CardType.CURSE) {
         hasInHand(seat, "nullifier")?.let { out += Action("play_card", card = it, targets = Targets(card = held.card)) }
     }
     if (d.type == CardType.CURSE && held.n == seat && held.flags and REFLECTED == 0) {
