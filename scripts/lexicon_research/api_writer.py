@@ -24,7 +24,7 @@ sys.path.insert(0, "scripts/lexicon_research")
 import jsonschema
 import lemma_gate
 import v3_entries  # noqa: E402
-from prompting import HERE, PROMPT_VERSION, SCHEMA_PATH, SCHEMA_VERSION, WRITER_SUFFIX, spoken_for, system_prompt, user_prompt
+from prompting import HERE, PROMPT_VERSION, SCHEMA_PATH, SCHEMA_VERSION, WRITER_SUFFIX, already_written, spoken_for, system_prompt, user_prompt
 
 OUT = HERE / "out"
 ROOT = Path(".")
@@ -77,7 +77,7 @@ def write_one(client, model, lang, system, row, budget):
     d = OUT / WRITER / lang
     d.mkdir(parents=True, exist_ok=True)
     f = d / f"{row['headword']}.json"
-    if f.exists():
+    if f.exists() or (WRITER_SUFFIX and already_written(lang, row["headword"])):  # another writer finished it meanwhile
         return "skip"
     with _lock:
         if _stopped or _spent >= budget:

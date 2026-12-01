@@ -62,6 +62,13 @@ def spoken_for(lang, headword, but=None):
         _spoken_for.update(at=now, folders=[m.parent for m in (HERE / "out").glob(f"review-*/{SPOKEN_FOR}")])
     return any(d.name != but and (d / lang / f"{headword}.json").exists() for d in _spoken_for["folders"])
 
+def already_written(lang, headword):
+    """Whether any writer has this word for the dictionary: an entry in a folder of the current shape, or a
+    word a writer on another plan has marked. Asked again just before each call, since a run lasts hours."""
+    return (any((d / f"{headword}.json").exists() for d in (HERE / "out").glob(f"*{WRITER_SUFFIX}/{lang}"))
+            or spoken_for(lang, headword))
+
+
 def schema_of_meta(meta):
     """The shape an entry's meta names, with November's first week read as schema 4."""
     version = str(meta.get("schema_version") or "")
