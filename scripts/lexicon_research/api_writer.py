@@ -28,7 +28,6 @@ from prompting import HERE, PROMPT_VERSION, SCHEMA_PATH, SCHEMA_VERSION, WRITER_
 
 OUT = HERE / "out"
 ROOT = Path(".")
-ENV = {l.split("=", 1)[0]: l.split("=", 1)[1].strip() for l in (ROOT / ".env").read_text().splitlines() if "=" in l and not l.startswith("#")}
 SCHEMA = json.loads(SCHEMA_PATH.read_text())
 WRITER = f"cc-claude-opus-5-5{WRITER_SUFFIX}"  # shared with the CLI writer run as --model claude-opus-5-5
 # list prices per million tokens: input, cache read, cache write, output
@@ -127,8 +126,9 @@ if GATE:
     lemma_gate.require(a.langs.split(","))
 import anthropic  # noqa: E402
 
-# a key in the environment is another account's (prepaid credits to use up); else the backend's own
-client = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY") or ENV["ANTHROPIC_API_KEY"], max_retries=3)
+# a key in the environment is another account's (prepaid credits to use up); else the sign-in `ant auth login` keeps
+# in ~/.config/anthropic, which the SDK reads by itself. The backend's own key is not for writing entries.
+client = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"), max_retries=3)
 for lang in a.langs.split(","):
     rows = json.loads((HERE / "headwords" / f"{a.headwords}-{lang}.json").read_text())
     if a.limit:
