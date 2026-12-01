@@ -245,6 +245,39 @@ Common fields: `seat` (who it happened to or who did it), `card`, `def`, `from`,
 
 A bug report is a game id: `CardgameReplayTest` shows how the log replays step by step.
 
+## Running the simulator
+
+The simulator needs no database. From the repository root, after `./mvnw -q compile`:
+
+```bash
+./mvnw -q exec:java -Dexec.mainClass=com.almonium.cardgame.sim.Simulator \
+  -Dexec.args="5000 4 1 out.jsonl simple"
+```
+
+The arguments are the number of games, the number of players, the first seed, the output file
+(`-` for none) and the bot type (`random` or `simple`). It writes one JSON line per game with the
+fields of the handoff's "Written per game" table, and it checks after every action that each card
+is in exactly one place, that levels, slots and caps hold, and that the game has a decision or a
+result.
+
+First figures, 2 December 2026, four players, one core of the development laptop:
+
+| Measure | Random bots | Simple bots |
+| --- | --- | --- |
+| Games per second | about 165 | about 135 |
+| Turns per game | 61 | 52 |
+| Ends at level 10 | 1% | 41% |
+| Ends on the clock, one winner | 53% | 44% |
+| Ends on the clock, tied at the top | 46% | 15% |
+
+Simple bots win 44% of their fights, take a helper in 23% of them and play about 8 cards a game.
+That is too few cards to say anything about Nullifier, and they never play a curse, so the
+handoff's target of 5% to 10% of cards cancelled cannot be read off yet. Among their winners the
+Critic is over-represented (17% of winners against 12% of role-turns held) and the Bookseller
+under-represented (10% against 13%); the other six roles sit within two points of their share.
+These numbers describe this bot, not the game. They are a baseline for the rule-based bots the
+handoff plans.
+
 ## Choices made while building
 
 These are decisions the rulebook or the handoff left open. Each is a starting value to confirm.
