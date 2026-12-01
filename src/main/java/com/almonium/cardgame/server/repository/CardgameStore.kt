@@ -104,6 +104,18 @@ class CardgameStore(
         )
     }
 
+    /** Hands a seat to a bot, or back to its member. The member keeps the seat either way. */
+    fun autopilot(
+        id: UUID,
+        seat: Int,
+        on: Boolean,
+    ) {
+        jdbc.update(
+            "update cardgame_player set bot = :bot where game_id = :id and seat = :seat",
+            MapSqlParameterSource("id", id).addValue("seat", seat).addValue("bot", on),
+        )
+    }
+
     fun unseat(
         id: UUID,
         seat: Int,

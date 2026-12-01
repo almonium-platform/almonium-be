@@ -29,6 +29,10 @@ data class CreateRoomRequest(
     val seats: Int = 4,
 )
 
+data class AutopilotRequest(
+    val on: Boolean = true,
+)
+
 /** One frame from a client: sync, action or interrupt. */
 data class ClientFrame(
     val type: String = "",

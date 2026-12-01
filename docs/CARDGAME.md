@@ -36,6 +36,7 @@ All routes need a signed-in user. Paths are under the API context path (`/v1`).
 | `POST /cardgame/rooms/{id}/leave` | | `204`. Only while the room is in the lobby |
 | `POST /cardgame/rooms/{id}/bots` | | `Room`, with a bot in the first free seat. Host only |
 | `DELETE /cardgame/rooms/{id}/seats/{seat}` | | `Room`. Host only, lobby only: empties a seat |
+| `POST /cardgame/rooms/{id}/seats/{seat}/autopilot` | `{"on": true}` | `Room`. While the game runs: a bot plays that member's seat until it is switched off. The member themself or the host |
 | `POST /cardgame/rooms/{id}/start` | | `Room` with status `ACTIVE`. Host only, every seat filled |
 
 ```json
@@ -45,7 +46,8 @@ All routes need a signed-in user. Paths are under the API context path (`/v1`).
  "createdAt": "2026-12-02T00:10:00Z", "result": null}
 ```
 
-`status` is `LOBBY`, `ACTIVE` or `FINISHED`. `seats` is 3 to 6. `youSeat` is null for a signed-in
+A seat with `"bot": true` and a `userId` is a member's seat that a bot is playing for now: the
+member still sees their hand and may take the seat back. `status` is `LOBBY`, `ACTIVE` or `FINISHED`. `seats` is 3 to 6. `youSeat` is null for a signed-in
 user who has not joined. `result` is `{"winners": [2], "reason": "clock"}` once finished. Errors
 follow the API's usual shape: 404 for an unknown room, 403 for a host-only call, 409 for a full
 room or a room in the wrong status.

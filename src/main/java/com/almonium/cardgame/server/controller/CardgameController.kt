@@ -1,6 +1,7 @@
 package com.almonium.cardgame.server.controller
 
 import com.almonium.auth.common.annotation.Auth
+import com.almonium.cardgame.server.dto.AutopilotRequest
 import com.almonium.cardgame.server.dto.CreateRoomRequest
 import com.almonium.cardgame.server.dto.RoomView
 import com.almonium.cardgame.server.service.CardgameService
@@ -69,6 +70,14 @@ class CardgameController(
         @PathVariable id: UUID,
         @PathVariable seat: Int,
     ): RoomView = service.emptySeat(id, userId, seat)
+
+    @PostMapping("/cardgame/rooms/{id}/seats/{seat}/autopilot")
+    fun autopilot(
+        @Auth userId: UUID,
+        @PathVariable id: UUID,
+        @PathVariable seat: Int,
+        @RequestBody body: AutopilotRequest,
+    ): RoomView = service.autopilot(id, userId, seat, body.on)
 
     @PostMapping("/cardgame/rooms/{id}/start")
     fun start(

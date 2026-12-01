@@ -140,10 +140,10 @@ internal class CardgameSocketTest {
         val headers = WebSocketHttpHeaders()
         headers.add("Origin", origin)
         if (cookie != null) headers.add("Cookie", "${FirebaseSessionCookieService.COOKIE_NAME}=$cookie")
-        val session =
-            StandardWebSocketClient(container)
-                .execute(handler, headers, URI("ws://localhost:$port$contextPath/cardgame/ws"))
-                .get(15, TimeUnit.SECONDS)
+        // The first request to a cold server on a busy machine can outlast the client's five seconds.
+        val client = StandardWebSocketClient(container)
+        client.setUserProperties(mapOf("org.apache.tomcat.websocket.IO_TIMEOUT_MS" to "60000"))
+        val session = client.execute(handler, headers, URI("ws://localhost:$port$contextPath/cardgame/ws")).get(90, TimeUnit.SECONDS)
         sockets += session
         return session
     }

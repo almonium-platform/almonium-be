@@ -168,6 +168,32 @@ class CardgameService(
         return roomView(change.row, change.seats, userId)
     }
 
+    /**
+     * Lets a bot play a member's seat while they are away, or hands it back. The member and the
+     * host may switch it on; only the member or the host may switch it off.
+     */
+    fun autopilot(
+        id: UUID,
+        userId: UUID,
+        seat: Int,
+        on: Boolean,
+    ): RoomView {
+        val change =
+            tx.execute {
+                val row = found(store.lock(id))
+                if (row.status != RoomStatus.ACTIVE) throw ResourceConflictException("The game is not being played")
+                val target = store.seats(id).firstOrNull { it.seat == seat } ?: throw EntityNotFoundException("No such seat")
+                if (target.userId == null) throw ResourceConflictException("That seat is a bot's")
+                if (target.userId != userId && row.hostUserId != userId) {
+                    throw ResponseStatusException(HttpStatus.FORBIDDEN, "Only that player or the host can do that")
+                }
+                store.autopilot(id, seat, on)
+                Change(row, store.seats(id), -1, null, emptyList())
+            }!!
+        publish(change)
+        return roomView(change.row, change.seats, userId)
+    }
+
     private fun lobbyChange(
         id: UUID,
         userId: UUID,
@@ -430,7 +456,11 @@ class CardgameService(
         if (change.state == null || change.seq == 0 || change.state.result != null) {
             hub.publish(id) { userId -> codec.write(RoomFrame(roomView(change.row, change.seats, userId))) }
         }
-        val state = change.state ?: return
+        if (change.state == null) {
+            nudgeBots(id)
+            return
+        }
+        val state = change.state
         hub.publish(id) { userId ->
             val seat = change.seats.firstOrNull { it.userId == userId }?.seat
             codec.write(updateFrame(id, change.seq, state, change.events, seat))

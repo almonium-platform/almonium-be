@@ -344,6 +344,29 @@ internal class CardgameServiceTest {
     }
 
     @Test
+    fun `a bot plays the seat of a member who is away until the member takes it back`() {
+        val id = startedGame()
+        val waiting = state(id).pending!!.seat
+        val away = members[waiting]
+        val other = members[(waiting + 1) % 4]
+        val host = members[0]
+        if (other != host) {
+            assertThatThrownBy { service.autopilot(id, other, waiting, true) }.isInstanceOf(ResponseStatusException::class.java)
+        }
+        val room = service.autopilot(id, host, waiting, true)
+        assertThat(room.players[waiting].bot).isTrue()
+        assertThat(room.players[waiting].userId).isEqualTo(away)
+        service.botTurn(id)
+        assertThat(seq(id)).isEqualTo(1)
+        assertThat(service.autopilot(id, away, waiting, false).players[waiting].bot).isFalse()
+        val before = seq(id)
+        if (state(id).pending!!.seat == waiting) {
+            service.botTurn(id)
+            assertThat(seq(id)).isEqualTo(before)
+        }
+    }
+
+    @Test
     fun `one member plays a whole game against three bots`() {
         val id = startedGame(humans = 1)
         var steps = 0

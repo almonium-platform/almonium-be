@@ -64,7 +64,7 @@ Legend: ✅ allowed · ❌ refused by the backend · 🔢 allowed up to a limit
 | Fluent (bridge) languages | ❌ | 🔢 | ✅ | |
 | Chat with Almo | ❌ | ❌ | 🔢 | Refused for Free (`AlmoChatService`). Premium has a silent ceiling of 60 replies per rolling day. |
 | Play Higher or Lower | ✅ | ✅ | ✅ | Words from `/public/play/higher-lower/{language}/words`, no limit. A signed-in member's best run per language is kept (`/play/higher-lower/bests`); a guest's run is not. Nothing touches the deck or review. |
-| Play the card game (Forbidden Library) | ❌ | ✅ | ✅ | Rooms under `/cardgame/rooms` and the table's socket at `/cardgame/ws` need a signed-in member; no plan limit. Only the host adds bots, empties a seat or starts. A member who is not seated may watch a table by its id and sees no hand. Nothing touches the deck or review. See `docs/CARDGAME.md`. |
+| Play the card game (Forbidden Library) | ❌ | ✅ | ✅ | Rooms under `/cardgame/rooms` and the table's socket at `/cardgame/ws` need a signed-in member; no plan limit. Only the host adds bots, empties a seat or starts. A bot may play an absent member's seat when that member or the host says so. A member who is not seated may watch a table by its id and sees no hand. Nothing touches the deck or review. See `docs/CARDGAME.md`. |
 
 ### Sharing and social
 
