@@ -346,9 +346,11 @@ def test_the_google_command_line_never_waits_on_the_keyring(monkeypatch, tmp_pat
     monkeypatch.setattr(review_v4, "AGY_START_LOCK", tmp_path / "start.lock")
     monkeypatch.setattr(review_v4, "EMPTY", tmp_path)
     monkeypatch.setenv("DBUS_SESSION_BUS_ADDRESS", "unix:path=/run/user/1000/bus")
-    script = "import os; print(os.environ['DBUS_SESSION_BUS_ADDRESS'])"
+    monkeypatch.setenv("HOME", "/home/owner")
+    script = "import os; print(os.environ['DBUS_SESSION_BUS_ADDRESS'], os.environ['HOME'])"
     said = review_v4.agy_run([sys.executable, "-c", script], start_seconds=0.1)
-    assert said.stdout.strip() == review_v4.AGY_NO_KEYRING["DBUS_SESSION_BUS_ADDRESS"]
+    assert said.stdout.split() == [review_v4.AGY_NO_KEYRING["DBUS_SESSION_BUS_ADDRESS"], str(review_v4.AGY_HOME)]
+    assert review_v4.AGY_HOME.name == "almonium-agy"  # its own login file, out of the owner's agy's reach
 
 def test_a_plans_seat_is_asked_through_the_book_processors_gateway(monkeypatch):
     monkeypatch.delenv("LEXICON_DIRECT")

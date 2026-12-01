@@ -194,8 +194,12 @@ def ask_gateway(seat, user, system=None, schema=None, purpose="lexicon_review"):
 AGY_START_LOCK = Path(tempfile.gettempdir()) / "almonium-antigravity-start.lock"  # the book processor's provider holds the same file
 # The command line keeps its login in the system keyring and in a file. The keyring locks when its daemon restarts
 # and answers late when it is busy, and either way the run is refused as signed out (20 November, 1 December 2026).
-# Given a session bus that cannot be reached, the command line skips the keyring at once and reads the file.
-AGY_NO_KEYRING = {"DBUS_SESSION_BUS_ADDRESS": "unix:path=/nonexistent/almonium-no-keyring"}
+# Given a session bus that cannot be reached, the command line skips the keyring at once and reads the file. The
+# file is its own, in a home of the writers' own: an agy that finds the keyring well again (the owner's terminal,
+# Orca) moves the login back there and deletes the shared file, which signed every writer out (2 December 2026).
+# The book processor's provider starts it in the same home.
+AGY_HOME = Path.home() / ".local" / "share" / "almonium-agy"
+AGY_NO_KEYRING = {"DBUS_SESSION_BUS_ADDRESS": "unix:path=/nonexistent/almonium-no-keyring", "HOME": str(AGY_HOME)}
 
 
 def agy_run(cmd, start_seconds=5.0):
