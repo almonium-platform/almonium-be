@@ -1615,6 +1615,22 @@ Hydrogen at low, medium and high, and on a meter of their own Claude Opus 5.5 an
   core senses missing, 15 to 9. Carbon writes the shorter, safer entry and leaves more out.
   Opus stays the dictionary's writer; Carbon at medium on the plan is a second writer that
   could carry a language when the Claude plan is short, at three times the seconds an entry.
+- **Neon on the plan, read blind** (2 December 2026; the same reader, GPT Astra 6.2 at extra-high
+  effort with the web, through the Codex command line). At **low** effort Neon lost to Opus 21 to
+  55 (26% with the two orders weighted alike), worse than Carbon at low: it leaves out the most
+  (core senses missing 16 to 7). At **medium** effort it is the first writer the reader preferred
+  to Opus: **43 to 33, 57%** with the orders weighted alike, within chance of a tie but not below
+  it. It takes the regions (8 to 1), the word forms (7 to 3) and the homographs (10 to 6); Opus
+  takes the rude words (6 to 1) and the words said two ways (3 to 0); by language from 5 to 5
+  (English) to 8 to 3 (Spanish), Italian 6 to 5. The reader names fewer faults in Neon's entries
+  of every kind but core senses missing (11 to 8). By the key both score 79 of 80, which tells
+  nothing. Neon at medium thinks some 4,700 tokens an entry and takes 50 seconds, against
+  Carbon's 14,000 to 33,000 and three to eight minutes, so on the same week of the plan it writes
+  several times the entries Carbon does. `measure/hard-neon-low/` and `measure/hard-neon-medium/`
+  hold the pairs and the answers.
+- **The login no longer hangs on the keyring** (1 December 2026). Both seats start the CLI with a
+  session bus it cannot reach, so it skips the keyring at once and reads its login file. The
+  keyring had locked when its daemon restarted, and answered late under load.
 - **The login is fragile under load.** With four calls at once the system keyring answered later
   than the CLI's five seconds; the CLI turned to a token file for an hour, the token there
   expired, and every call after was refused as not signed in. Both seats now treat that as a

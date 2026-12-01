@@ -1,0 +1,1351 @@
+2026-12-01T23:01:35.000105Z ERROR codex_skills_extension::host_service: failed to install system skills: io error while remove existing system skills dir: Directory not empty (os error 39)
+2026-12-01T23:01:36.094696Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:64462/stream)")))
+2026-12-01T23:01:36.094795Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:64342/stream)")))
+2026-12-01T23:01:36.094876Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:64542/stream)")))
+OpenAI Codex v0.170.0
+--------
+workdir: /tmp/claude-1000/-home-ok-Code-mine-almonium-almonium-be/bd2d578d-5d5a-44b3-8b06-42ab379385af/scratchpad/codex-empty
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a233d7-9103-7ab2-9941-9df8460b0759
+--------
+user
+# Portuguese: two entries for each word (11 words)
+
+Each word below has two entries of a learner's dictionary of Portuguese, A and B, written by two different writers
+under the same rules. You are not told which writer wrote which, and the sides change from word to word. Some of
+these words are hard on purpose: two words under one spelling, forms that are not words of their own, senses of
+one country only, rude words.
+
+For each word say which entry serves a learner better, and name the faults of each. A writer may have refused a
+word as no dictionary word of its own ("refused: inflected form of ..."); that is right for an inflected form, an
+abbreviation or a name, and wrong for a word a dictionary of Portuguese lists.
+
+## The faults
+
+- **fact**: something the entry states is false. A gender, a plural or another form, a part of
+  speech, an auxiliary, a transcription that gives the wrong sound (not a matter of notation), a
+  definition that gives a meaning the word does not have.
+- **claim**: a restriction stated too strongly or wrongly. A region ("only" where the sense is used
+  elsewhere too), a label (formal, dated, offensive) the sense does not deserve, a grammar value
+  that is wrong for the word's ordinary use. A grammar value is not a claim because an exception
+  to it exists: see below what it states.
+- **missing-core**: the entry lacks one of the two or three commonest meanings or parts of speech of
+  the word, one a learner at B1 or B2 meets in ordinary text.
+- **missing-minor**: it lacks a meaning that a learner's dictionary lists but that is rarer than
+  those the entry has. Not technical, dialectal or obsolete meanings: those are left out on purpose.
+- **split**: two numbered senses are one meaning, or a mere construction or an idiom is numbered as
+  a sense.
+- **wording**: a definition is narrower or wider than its sense, an example does not show its
+  sense, or an example is not natural Portuguese.
+- **collocation**: a collocation that is not said that way in Portuguese; or one that does not belong
+  among the ten a learner is shown for the sense, because anyone would build it from the meanings
+  or because it is rare; or a list that lacks the commonest partner of the sense while it has
+  rarer ones. Quote the collocation in "what". A frame with the wrong preposition or case is a
+  fact, not this.
+
+These are this dictionary's own definitions, not faults:
+
+- valency Refl stands for every use with a reflexive pronoun, whatever a grammar of Portuguese calls it
+  (reflexive, reciprocal, pronominal); Tr means the verb takes a direct object, so a verb whose
+  object needs a preposition or the dative is Intr.
+- a grammar value (countability, valency, position, number) says how the word is ordinarily used, as
+  a learner's dictionary of Portuguese prints it: "Mass" is "uncountable" in that sense, although kinds
+  of the thing can be counted. Followed by "mainly", the other use is common too. Report a value
+  only when a learner's dictionary would not print it for this word or sense.
+- position Attr means the adjective is used joined to a noun and not after a verb such as "be",
+  wherever Portuguese puts it (before the noun in English, mostly after it in French); Pred means only
+  after such a verb. Neither says on which side of the noun the adjective stands.
+- a lexeme is one word with one way of saying and inflecting it. Two homonyms that are said and
+  inflected alike are senses of one lexeme here, although dictionaries of Portuguese number them apart.
+- a headword that is also an inflected form of another word (given, ladies), an abbreviation or a
+  name has only the lexemes it is the lemma of. The reader reaches the other word by a link that
+  is not shown here.
+- a frame is the word with what it governs, every open place marked (depend on sth); a collocation
+  is the word with a particular word it usually goes with, or a set phrase, with no open place
+  (heavy rain, in the lead). A sense holds at most five frames and ten collocations, so a missing one
+  is not a fault.
+
+## The answer
+
+One line of JSON for every word, in the order given, inside a single ```json block:
+
+```json
+{"id": 1, "better": "A", "why": "B lacks the metal, the commoner of the two words spelt lead", "A": [], "B": [{"fault": "missing-core", "where": "lexemes", "what": "the metal is missing"}]}
+```
+
+"better" is "A", "B" or "same": "same" only when you could not say which you would rather give a learner. "why" is
+one sentence. "A" and "B" list each entry's faults as above, empty when it has none.
+
+## The words
+
+### 1. sede
+
+#### Entry A
+
+**Lexeme 1: sede**, NOUN
+- grammar: gender Fem; countability Mass
+- said: /ˈse.dʒi/ (pt-BR), /ˈse.dɨ/ (pt-PT)
+- spellings: sede (pt-BR, pt-PT); sêde (pt-BR, pt-PT) [older books only]
+  1. [A1] vontade ou necessidade física de beber água ou outro líquido
+     - example: Depois da corrida, bebi dois copos de água para matar a sede.
+     - collocations: ter sede; matar a sede; morrer de sede; estar com sede; ficar com sede; passar sede; dar sede
+  2. [B2] desejo muito forte de obter ou alcançar alguma coisa
+     - example: Muitos jovens mostram uma grande sede de conhecimento e aventura.
+     - frames: sede de algo; sede de + inf
+     - collocations: sede de poder; sede de justiça; sede de conhecimento; sede de vingança
+     - labels: figurative True
+**Lexeme 2: sede**, NOUN
+- grammar: gender Fem; countability Count
+- said: /ˈsɛ.dʒi/ (pt-BR), /ˈsɛ.dɨ/ (pt-PT)
+  1. [B1] local ou edifício principal onde funciona uma empresa ou instituição
+     - example: A empresa vai inaugurar a sua nova sede no próximo mês.
+     - frames: sede de algo
+     - collocations: ter sede; sede social; sede própria; sede administrativa; sede do governo; mudar de sede
+  2. [B2] cidade, país ou espaço escolhido para receber um evento ou competição
+     - example: Nossa cidade foi escolhida como sede do festival internacional de cinema.
+     - frames: sede de algo
+     - collocations: ser sede; servir de sede; escolher a sede
+
+#### Entry B
+
+**Lexeme 1: sede**, NOUN
+- grammar: gender Fem; countability Mass
+- said: /ˈse.dʒi/ (pt-BR), /ˈse.dɨ/ (pt-PT)
+  1. [A1] necessidade ou vontade de beber água ou outro líquido
+     - example: Depois da corrida, fiquei com tanta sede que bebi dois copos.
+     - collocations: ter sede; estar com sede; matar a sede; morrer de sede; sentir sede; dar sede
+  2. [B2] desejo forte e impaciente de ter ou conseguir alguma coisa
+     - example: A sede de poder acabou por destruir a carreira do ministro.
+     - frames: sede de algo
+     - collocations: sede de poder; sede de vingança; sede de justiça; sede de conhecimento
+     - labels: figurative True
+**Lexeme 2: sede**, NOUN
+- grammar: gender Fem; countability Count
+- said: /ˈsɛ.dʒi/ (pt-BR), /ˈse.dʒi/ (pt-BR), /ˈsɛ.dɨ/ (pt-PT)
+  1. [B1] lugar onde funciona a direção principal de uma organização ou governo
+     - example: A sede da empresa fica no centro da cidade.
+     - frames: sede de algo; ter sede em + lugar
+     - collocations: sede social; sede do governo; sede central; mudar de sede
+  2. [B2] lugar escolhido para receber um evento, uma competição ou uma reunião
+     - example: Esta cidade foi escolhida como sede dos próximos jogos.
+     - frames: sede de algo
+     - collocations: cidade-sede; país-sede; ser sede
+
+### 2. colher
+
+#### Entry A
+
+**Lexeme 1: colher**, NOUN
+- grammar: gender Fem; countability Count
+- said: /ko.ˈʎɛɾ/ (pt-BR), /ku.ˈʎɛɾ/ (pt-PT), /ku.ˈʎɛɾ/ (pt-BR, casual)
+  1. [A1] utensílio com cabo e uma parte côncava, usado para comer ou mexer
+     - example: Podes trazer uma colher para eu provar a sopa?
+     - collocations: colher de sopa; colher de chá; colher de sobremesa; colher de café; colher de pau
+  2. [C1] ferramenta plana e triangular com cabo, usada para espalhar argamassa
+     - example: O pedreiro alisava o cimento com a colher.
+     - collocations: colher de pedreiro; colher de trolha
+- relations: confusable colher (VERB): same spelling, but the noun has an open stressed é (/ɛ/) and the verb a close ê (/e/)
+**Lexeme 2: colher**, VERB
+- grammar: conjugation 2; valency Tr; irregular False; note stressed o alternates between /o/ in colho and /ɔ/ in colhe
+- said: /ko.ˈʎeɾ/ (pt-BR), /ku.ˈʎeɾ/ (pt-PT)
+- forms: colho [Mood=Ind, Tense=Pres, Person=1, Number=Sing, VerbForm=Fin] /ˈko.ʎu/ /ˈko.ʎu/; colhes [Mood=Ind, Tense=Pres, Person=2, Number=Sing, VerbForm=Fin] /ˈkɔ.ʎis/ /ˈkɔ.ʎɨʃ/; colhe [Mood=Ind, Tense=Pres, Person=3, Number=Sing, VerbForm=Fin] /ˈkɔ.ʎi/ /ˈkɔ.ʎɨ/; colhemos [Mood=Ind, Tense=Pres, Person=1, Number=Plur, VerbForm=Fin] /ko.ˈʎe.mus/ /ku.ˈʎe.muʃ/; colhem [Mood=Ind, Tense=Pres, Person=3, Number=Plur, VerbForm=Fin] /ˈkɔ.ʎẽj/ /ˈkɔ.ʎɐ̃j/; colhi [Mood=Ind, Tense=Past, Person=1, Number=Sing, VerbForm=Fin] /ko.ˈʎi/ /ku.ˈʎi/; colheu [Mood=Ind, Tense=Past, Person=3, Number=Sing, VerbForm=Fin] /ko.ˈʎew/ /ku.ˈʎew/; colha [Mood=Sub, Tense=Pres, Person=1, Number=Sing, VerbForm=Fin] /ˈko.ʎɐ/ /ˈko.ʎɐ/; colhido [VerbForm=Part, Tense=Past] /ko.ˈʎi.du/ /ku.ˈʎi.du/
+  1. [B1] tirar frutos, flores ou outros produtos da planta ou da terra
+     - example: Todos os verões colhemos uvas na quinta dos meus avós.
+     - frames: colher algo
+     - collocations: colher frutos; colher flores; colher uvas; colher a safra
+  2. [B2] juntar ou obter informações, provas ou opiniões de várias fontes
+     - example: A polícia ainda está a colher depoimentos das testemunhas.
+     - frames: colher algo
+     - collocations: colher dados; colher informações; colher depoimentos; colher assinaturas; colher amostras
+  3. [B2] obter como resultado do que se fez antes
+     - example: Depois de anos de esforço, ela começa a colher os frutos.
+     - frames: colher algo
+     - collocations: colher os frutos; colher o que se plantou; colher resultados
+     - labels: figurative True
+  4. [B2] bater com força numa pessoa ou num animal, falando de um veículo
+     - example: Um carro colheu o ciclista na estrada nacional.
+     - frames: colher alguém
+     - regions: pt-PT mainly
+     - grammar: note often in the passive: ser colhido por um carro
+
+#### Entry B
+
+**Lexeme 1: colher**, NOUN
+- grammar: gender Fem; countability Count
+- said: /ko.ˈʎɛɾ/ (pt-BR), /ku.ˈʎɛɾ/ (pt-PT)
+  1. [A1] utensílio com cabo e ponta funda usado para comer, mexer ou servir
+     - example: Use uma colher limpa para mexer o molho na panela.
+     - collocations: colher de sopa; colher de chá; colher de sobremesa; colher de pau; colher de café
+- relations: confusable colher (VERB): spelled the same as the verb colher, which is pronounced with a close /e/
+**Lexeme 2: colher**, VERB
+- grammar: conjugation 2; valency Tr; irregular False; note stressed o alternates between /o/ in colho and /ɔ/ in colhe
+- said: /ko.ˈʎeɾ/ (pt-BR), /ku.ˈʎeɾ/ (pt-PT), /ko.ˈʎe/ (pt-BR, casual)
+- forms: colho [Mood=Ind, Tense=Pres, Person=1, Number=Sing, VerbForm=Fin] /ˈko.ʎu/ /ˈko.ʎu/; colhes [Mood=Ind, Tense=Pres, Person=2, Number=Sing, VerbForm=Fin] /ˈkɔ.ʎis/ /ˈkɔ.ʎɨʃ/; colhe [Mood=Ind, Tense=Pres, Person=3, Number=Sing, VerbForm=Fin] /ˈkɔ.ʎi/ /ˈkɔ.ʎɨ/; colhemos [Mood=Ind, Tense=Pres, Person=1, Number=Plur, VerbForm=Fin] /ko.ˈʎe.mus/ /ku.ˈʎe.muʃ/; colhem [Mood=Ind, Tense=Pres, Person=3, Number=Plur, VerbForm=Fin] /ˈkɔ.ʎẽj/ /ˈkɔ.ʎɐ̃j/; colhi [Mood=Ind, Tense=Past, Person=1, Number=Sing, VerbForm=Fin] /ko.ˈʎi/ /ku.ˈʎi/; colheu [Mood=Ind, Tense=Past, Person=3, Number=Sing, VerbForm=Fin] /ko.ˈʎew/ /ku.ˈʎew/; colha [Mood=Sub, Tense=Pres, Person=1, Number=Sing, VerbForm=Fin] /ˈko.ʎɐ/ /ˈko.ʎɐ/; colhido [VerbForm=Part, Tense=Past] /ko.ˈʎi.du/ /ku.ˈʎi.du/
+  1. [B1] apanhar frutos, flores ou produtos agrícolas da terra ou das plantas
+     - example: No outono, costumamos colher uvas frescas logo de manhã cedo.
+     - frames: colher algo
+     - collocations: colher frutas; colher flores; colher a safra; colher legumes
+  2. [B2] receber ou obter como resultado ou consequência de algo
+     - example: Depois de anos de estudo, ela finalmente colheu bons resultados.
+     - frames: colher algo
+     - collocations: colher os frutos; colher resultados; colher benefícios; colher vantagens; colher elogios
+     - labels: figurative True
+  3. [B2] obter ou reunir dados, informações, declarações ou amostras
+     - example: Os investigadores precisam colher mais dados antes de publicar o relatório.
+     - frames: colher algo
+     - collocations: colher dados; colher informações; colher amostras; colher depoimentos; colher assinaturas; colher sangue
+- relations: confusable colher (NOUN): spelled the same as the noun colher (spoon), which is pronounced with an open /ɛ/
+
+### 3. avô
+
+#### Entry A
+
+**Lexeme 1: avô**, NOUN
+- grammar: gender Masc; countability Count; note plural avôs for grandfathers; avós for grandparents together
+- said: /a.ˈvo/ (pt-BR), /ɐ.ˈvo/ (pt-PT)
+- forms: avôs [Number=Plur] /a.ˈvos/ /ɐ.ˈvoʃ/ (grandfathers only); avós [Number=Plur] /a.ˈvɔs/ /ɐ.ˈvɔʃ/ (grandfather and grandmother together, or ancestors)
+  1. [A1] pai do pai ou da mãe de uma pessoa
+     - example: O meu avô conta histórias da guerra sempre que o visitamos.
+     - collocations: avô materno; avô paterno
+  2. [C1] pessoas de quem uma família descende e que viveram há muito tempo
+     - example: Estas tradições vêm dos nossos avós de há muitos séculos.
+     - labels: style literary
+     - grammar: number Plur
+- relations: confusable avó (NOUN): avó (grandmother) differs only by the accent: closed ô /o/ in avô, open ó /ɔ/ in avó
+
+#### Entry B
+
+**Lexeme 1: avô**, NOUN
+- grammar: gender Masc; countability Count; note plural is avôs for grandfathers and avós for grandparents or ancestors
+- said: /a.ˈvo/ (pt-BR), /ɐ.ˈvo/ (pt-PT)
+- forms: avôs [Number=Plur] /a.ˈvos/ /ɐ.ˈvoʃ/ (two or more grandfathers); avós [Number=Plur] /a.ˈvɔs/ /ɐ.ˈvɔʃ/
+  1. [A1] pai do pai ou da mãe de uma pessoa
+     - example: Todos os domingos almoço na casa do meu avô.
+     - collocations: avô paterno; avô materno
+  2. [A1] os pais do pai ou da mãe de uma pessoa
+     - example: Eles costumam visitar os avós durante as férias escolares.
+     - collocations: avós paternos; avós maternos
+     - grammar: number Plur
+  3. [B2] pessoa de gerações antigas da mesma família ou do mesmo povo
+     - example: Esta canção tradicional já era cantada pelos nossos avós há muito tempo.
+     - grammar: number Plur, mainly
+- relations: confusable avó (NOUN): avô (circumflex, closed /o/) is grandfather, while avó (acute, open /ɔ/) is grandmother
+
+### 4. cidadão
+
+#### Entry A
+
+**Lexeme 1: cidadão**, NOUN
+- grammar: gender Masc; countability Count; note feminine cidadã, plural cidadãos
+- said: /si.da.ˈdɐ̃w/ (pt-BR), /si.dɐ.ˈdɐ̃w/ (pt-PT)
+- forms: cidadãos [Number=Plur, Gender=Masc] /si.da.ˈdɐ̃ws/ /si.dɐ.ˈdɐ̃wʃ/; cidadã [Number=Sing, Gender=Fem] /si.da.ˈdɐ̃/ /si.dɐ.ˈdɐ̃/; cidadãs [Number=Plur, Gender=Fem] /si.da.ˈdɐ̃s/ /si.dɐ.ˈdɐ̃ʃ/
+  1. [B1] pessoa que pertence a um país e nele tem direitos e deveres
+     - example: Todo cidadão tem o direito de votar nas eleições.
+     - collocations: cidadão comum; direitos do cidadão; cidadão de bem; cidadão do mundo; cidadão exemplar; cidadão estrangeiro
+  2. [B2] pessoa que mora numa cidade
+     - example: Os cidadãos da capital reclamam do trânsito todos os dias.
+  3. [B2] homem qualquer, cujo nome não se sabe ou não se diz
+     - example: Um cidadão parou o carro e me perguntou o caminho.
+     - labels: formality informal
+     - regions: pt-BR mainly
+- relations: derived_from cidade (NOUN)
+**Lexeme 2: cidadão**, ADJ
+- grammar: comparable False; position Attr, mainly
+- said: /si.da.ˈdɐ̃w/ (pt-BR), /si.dɐ.ˈdɐ̃w/ (pt-PT)
+- forms: cidadã [Number=Sing, Gender=Fem] /si.da.ˈdɐ̃/ /si.dɐ.ˈdɐ̃/; cidadãos [Number=Plur, Gender=Masc] /si.da.ˈdɐ̃ws/ /si.dɐ.ˈdɐ̃wʃ/; cidadãs [Number=Plur, Gender=Fem] /si.da.ˈdɐ̃s/ /si.dɐ.ˈdɐ̃ʃ/
+  1. [C1] que envolve a participação ativa das pessoas na vida da sociedade
+     - example: O projeto promove a participação cidadã nas decisões do bairro.
+     - collocations: participação cidadã; consciência cidadã; jornalismo cidadão
+- relations: derived_from cidade (NOUN)
+
+#### Entry B
+
+**Lexeme 1: cidadão**, NOUN
+- grammar: gender Masc; countability Count
+- said: /si.da.ˈdɐ̃w/ (pt-BR), /si.dɐ.ˈdɐ̃w/ (pt-PT)
+- forms: cidadãos [Number=Plur] /si.da.ˈdɐ̃ws/ /si.dɐ.ˈdɐ̃wʃ/
+  1. [B1] pessoa que tem direitos e deveres legais como membro de um país
+     - example: Todos os cidadãos têm o direito de votar nas eleições.
+     - collocations: cidadão comum; cidadão estrangeiro; cidadão honorário; cidadão do mundo; direitos do cidadão; deveres do cidadão
+  2. [B2] pessoa qualquer, geralmente desconhecida, de quem se fala de modo vago
+     - example: Quem é aquele cidadão sentado no banco da praça?
+     - labels: formality informal
+- relations: derived_from cidade (NOUN)
+**Lexeme 2: cidadão**, ADJ
+- said: /si.da.ˈdɐ̃w/ (pt-BR), /si.dɐ.ˈdɐ̃w/ (pt-PT)
+- forms: cidadã [Gender=Fem, Number=Sing] /si.da.ˈdɐ̃/ /si.dɐ.ˈdɐ̃/; cidadãos [Gender=Masc, Number=Plur] /si.da.ˈdɐ̃ws/ /si.dɐ.ˈdɐ̃wʃ/; cidadãs [Gender=Fem, Number=Plur] /si.da.ˈdɐ̃s/ /si.dɐ.ˈdɐ̃ʃ/
+  1. [B2] próprio de quem participa de modo responsável e ativo na sociedade
+     - example: Esta escola promove projetos de educação cidadã entre os jovens.
+     - collocations: participação cidadã; consciência cidadã; educação cidadã; ciência cidadã; atitude cidadã; jornalismo cidadão
+- relations: adjective_of cidadão (NOUN)
+
+### 5. óculos
+
+#### Entry A
+
+**Lexeme 1: óculos**, NOUN
+- grammar: gender Masc; number Plur; countability Count; note plural in form even for a single pair
+- said: /ˈɔ.ku.lus/ (pt-BR), /ˈɔ.ku.luʃ/ (pt-PT)
+  1. [A1] objeto com duas lentes usado para ver melhor ou proteger os olhos
+     - example: Sem os meus óculos não consigo ler as letras pequenas deste livro.
+     - collocations: usar óculos; tirar os óculos; pôr os óculos; óculos de sol; óculos escuros; óculos de grau; óculos de leitura; par de óculos
+
+#### Entry B
+
+**Lexeme 1: óculos**, NOUN
+- grammar: gender Masc; number Plur; countability Count; note plural agreement even for one pair (os meus óculos); 'o óculos' is heard in Brazil but is nonstandard
+- said: /ˈɔ.ku.lus/ (pt-BR), /ˈɔ.ku.luʃ/ (pt-PT)
+  1. [A2] par de lentes presas numa armação, usado diante dos olhos para ver melhor ou protegê-los
+     - example: Esqueci os meus óculos em casa e não consigo ler nada.
+     - collocations: usar óculos; pôr os óculos; tirar os óculos; óculos de sol; óculos escuros; óculos de grau; óculos graduados; óculos de leitura; óculos de proteção; armação dos óculos
+
+### 6. haver
+
+#### Entry A
+
+**Lexeme 1: haver**, VERB
+- grammar: conjugation 2; irregular True
+- said: /a.ˈveɾ/ (pt-BR), /ɐ.ˈveɾ/ (pt-PT), /a.ˈve/ (pt-BR, casual)
+- forms: hei [Mood=Ind, Tense=Pres, Person=1, Number=Sing, VerbForm=Fin] /ˈej/ /ˈɐj/; hás [Mood=Ind, Tense=Pres, Person=2, Number=Sing, VerbForm=Fin] /ˈas/ /ˈaʃ/; há [Mood=Ind, Tense=Pres, Person=3, Number=Sing, VerbForm=Fin] /ˈa/ /ˈa/; havemos [Mood=Ind, Tense=Pres, Person=1, Number=Plur, VerbForm=Fin] /a.ˈve.mus/ /ɐ.ˈve.muʃ/; hão [Mood=Ind, Tense=Pres, Person=3, Number=Plur, VerbForm=Fin] /ˈɐ̃w/ /ˈɐ̃w/; houve [Mood=Ind, Tense=Past, Person=1,3, Number=Sing, VerbForm=Fin] /ˈo.vi/ /ˈo.vɨ/; haja [Mood=Sub, Tense=Pres, Person=1, Number=Sing, VerbForm=Fin] /ˈa.ʒɐ/ /ˈa.ʒɐ/; havido [VerbForm=Part, Tense=Past] /a.ˈvi.du/ /ɐ.ˈvi.du/
+  1. [A1] existir, estar presente ou acontecer em determinado lugar ou momento
+     - example: Ainda há muito trabalho por fazer antes do fim do dia.
+     - frames: haver algo/alguém
+     - collocations: haver dúvida; haver problema; haver necessidade; haver possibilidade; haver risco; haver motivo; haver tempo
+     - grammar: valency Impers; note used only in the third person singular
+  2. [A2] indicar o tempo decorrido desde um acontecimento passado até outro momento
+     - example: Moro nesta cidade há quase dez anos e gosto muito dela.
+     - frames: haver + tempo
+     - grammar: valency Impers; note used only in the third person singular
+  3. [C1] comportar-se de certa maneira ou acertar contas com outra pessoa
+     - example: Os jogadores souberam haver-se muito bem sob forte pressão.
+     - frames: haver-se com alguém/algo
+     - labels: formality formal
+     - grammar: valency Refl; reflexive True
+- relations: confusable a (ADP), for sense 2 only: the form 'há' for elapsed time sounds like the preposition 'a', used for future time or distance
+**Lexeme 2: haver**, AUX
+- grammar: conjugation 2; irregular True
+- said: /a.ˈveɾ/ (pt-BR), /ɐ.ˈveɾ/ (pt-PT), /a.ˈve/ (pt-BR, casual)
+- forms: hei [Mood=Ind, Tense=Pres, Person=1, Number=Sing, VerbForm=Fin] /ˈej/ /ˈɐj/; hás [Mood=Ind, Tense=Pres, Person=2, Number=Sing, VerbForm=Fin] /ˈas/ /ˈaʃ/; há [Mood=Ind, Tense=Pres, Person=3, Number=Sing, VerbForm=Fin] /ˈa/ /ˈa/; havemos [Mood=Ind, Tense=Pres, Person=1, Number=Plur, VerbForm=Fin] /a.ˈve.mus/ /ɐ.ˈve.muʃ/; hão [Mood=Ind, Tense=Pres, Person=3, Number=Plur, VerbForm=Fin] /ˈɐ̃w/ /ˈɐ̃w/; houve [Mood=Ind, Tense=Past, Person=1,3, Number=Sing, VerbForm=Fin] /ˈo.vi/ /ˈo.vɨ/; haja [Mood=Sub, Tense=Pres, Person=1, Number=Sing, VerbForm=Fin] /ˈa.ʒɐ/ /ˈa.ʒɐ/; havido [VerbForm=Part, Tense=Past] /a.ˈvi.du/ /ɐ.ˈvi.du/
+  1. [B2] empregar-se antes do particípio passado para formar tempos verbais compostos
+     - example: Quando cheguei à festa, todos os convidados já haviam saído.
+     - frames: haver + particípio
+     - labels: formality formal
+  2. [B2] indicar intenção, obrigação ou certeza quanto a uma ação futura
+     - example: Não desanime, pois tudo há de correr bem no final.
+     - frames: haver de + inf
+     - grammar: note used with the preposition de followed by an infinitive
+**Lexeme 3: haver**, NOUN
+- grammar: gender Masc; countability Count; number Plur, mainly
+- said: /a.ˈveɾ/ (pt-BR), /ɐ.ˈveɾ/ (pt-PT)
+  1. [C1] conjunto de bens, dinheiro ou propriedades que uma pessoa possui
+     - example: A família perdeu quase todos os seus haveres durante a tempestade.
+     - labels: formality formal
+- relations: derived_from haver (VERB)
+
+#### Entry B
+
+**Lexeme 1: haver**, VERB
+- grammar: conjugation 2; irregular True; note meaning 'exist', 'happen' or time ago, used only in the 3rd person singular: há, houve, havia
+- said: /a.ˈveɾ/ (pt-BR), /ɐ.ˈveɾ/ (pt-PT), /a.ˈve/ (pt-BR, casual)
+- forms: hei [Mood=Ind, Tense=Pres, Person=1, Number=Sing, VerbForm=Fin] /ˈej/ /ˈɐj/; hás [Mood=Ind, Tense=Pres, Person=2, Number=Sing, VerbForm=Fin] /ˈas/ /ˈaʃ/; há [Mood=Ind, Tense=Pres, Person=3, Number=Sing, VerbForm=Fin] /ˈa/ /ˈa/; havemos [Mood=Ind, Tense=Pres, Person=1, Number=Plur, VerbForm=Fin] /a.ˈve.mus/ /ɐ.ˈve.muʃ/; hão [Mood=Ind, Tense=Pres, Person=3, Number=Plur, VerbForm=Fin] /ˈɐ̃w/ /ˈɐ̃w/; houve [Mood=Ind, Tense=Past, Person=1,3, Number=Sing, VerbForm=Fin] /ˈow.vi/ /ˈo.vɨ/; haja [Mood=Sub, Tense=Pres, Person=1, Number=Sing, VerbForm=Fin] /ˈa.ʒɐ/ /ˈa.ʒɐ/; havido [VerbForm=Part, Tense=Past] /a.ˈvi.du/ /ɐ.ˈvi.du/
+  1. [A1] existir ou estar presente em algum lugar ou momento
+     - example: Perto da minha casa há muitas lojas e dois mercados.
+     - frames: haver algo; haver alguém
+     - collocations: não há problema; não há dúvida; há de tudo; há quem diga; não há nada
+     - grammar: valency Impers; note the verb stays singular: há livros, houve festas
+  2. [A2] acontecer ou realizar-se
+     - example: Ontem houve um acidente grave na estrada principal.
+     - frames: haver algo
+     - collocations: haver um acidente; haver uma reunião; haver um problema
+     - grammar: valency Impers; note the verb stays singular: houve muitas greves
+  3. [A2] usado para dizer quanto tempo passou desde um acontecimento
+     - example: Moro nesta cidade há cinco anos e gosto muito.
+     - frames: há + tempo
+     - collocations: há muito tempo; há pouco; há anos; há dias
+     - grammar: valency Impers
+  4. [B2] usado com de para exprimir intenção firme, certeza ou futuro
+     - example: Um dia hei de conhecer todos os países da Europa.
+     - frames: haver de + inf
+  5. [B2] usado com o particípio para formar os tempos compostos
+     - example: Quando cheguei, ela já havia saído de casa.
+     - frames: haver + particípio
+     - labels: formality formal
+  6. [C1] enfrentar alguém ou ter de lhe prestar contas
+     - example: Se mexeres nas minhas coisas, vais ter de te haver comigo!
+     - frames: haver-se com alguém
+     - grammar: valency Refl; note the pronoun does not mean 'oneself'; it is part of the verb
+**Lexeme 2: haver**, NOUN
+- grammar: gender Masc; countability Count
+- said: /a.ˈveɾ/ (pt-BR), /ɐ.ˈveɾ/ (pt-PT)
+  1. [C1] bens e riquezas que uma pessoa possui
+     - example: Antes de morrer, deixou todos os seus haveres aos sobrinhos.
+     - labels: formality formal
+     - grammar: number Plur
+  2. [C2] parte de uma conta onde se registam os valores recebidos
+     - example: O contabilista confere o deve e o haver todos os meses.
+     - collocations: o deve e o haver
+     - labels: domain finance
+- relations: derived_from haver (VERB)
+
+### 7. meio
+
+#### Entry A
+
+**Lexeme 1: meio**, NOUN
+- grammar: gender Masc; countability Count
+- said: /ˈmej.u/ (pt-BR), /ˈmɐj.u/ (pt-PT)
+  1. [A1] ponto ou parte que fica à mesma distância das extremidades
+     - example: Deixaram a mesa grande bem no meio da sala.
+     - frames: no meio de algo; a meio de algo
+     - collocations: no meio; pelo meio; a meio; meio da noite; meio do caminho; meio da rua
+     - grammar: note 'a meio de' is mostly used in Portugal
+  2. [B1] aquilo que se usa para conseguir ou fazer alguma coisa
+     - example: A bicicleta é o meio de transporte mais barato da cidade.
+     - frames: por meio de algo; meio de + inf; meio para algo
+     - collocations: meio de transporte; meios de comunicação; meio de pagamento; por todos os meios; por meio de
+  3. [B1] ambiente físico ou social em que alguém vive ou trabalha
+     - example: Ela cresceu no meio rural e só depois foi estudar fora.
+     - collocations: meio ambiente; meio rural; meio urbano; meio artístico; meio académico; meio social
+  4. [B2] recursos, sobretudo dinheiro, de que alguém dispõe
+     - example: A família não tinha meios para pagar a universidade.
+     - frames: meios para + inf; meios para algo
+     - collocations: falta de meios; meios financeiros; ter meios
+     - grammar: number Plur
+**Lexeme 2: meio**, ADJ
+- grammar: position Attr; comparable False; note feminine meia, plurals meios and meias
+- said: /ˈmej.u/ (pt-BR), /ˈmɐj.u/ (pt-PT)
+  1. [A1] que corresponde a uma de duas partes iguais de um todo
+     - example: Compra meio quilo de tomates e uma dúzia de ovos.
+     - collocations: meia hora; meio quilo; meio litro; meia dúzia; e meia
+- relations: confusable metade (NOUN): meio stands before a noun (meio bolo), while 'half of' is metade de (metade do bolo)
+**Lexeme 3: meio**, ADV
+- grammar: invariable True; note stays meio before a feminine adjective in standard use (meio cansada)
+- said: /ˈmej.u/ (pt-BR), /ˈmɐj.u/ (pt-PT)
+  1. [A2] um pouco, em parte, não completamente
+     - example: Hoje estou meio cansada, por isso vou deitar-me cedo.
+     - frames: meio + adj
+     - collocations: meio cansado; meio estranho; meio triste; meio aberto
+
+#### Entry B
+
+**Lexeme 1: meio**, NOUN
+- grammar: gender Masc; countability Count
+- said: /ˈmej.u/ (pt-BR), /ˈmɐj.u/ (pt-PT)
+  1. [A1] parte central de um espaço, objeto ou período de tempo
+     - example: Parei no meio do caminho para descansar um pouco.
+     - frames: no meio de algo
+     - collocations: cortar ao meio; dobrar ao meio; partir ao meio; meio do caminho; meio da noite
+  2. [B1] recurso, método ou instrumento usado para alcançar um objetivo
+     - example: Precisamos encontrar um meio de resolver esse problema hoje.
+     - frames: meio de + inf; meio para + inf; por meio de algo
+     - collocations: meio de transporte; meio de comunicação; meio de pagamento; meio de vida; encontrar um meio
+  3. [B1] ambiente natural, social ou profissional em que alguém vive ou atua
+     - example: Ela ganhou respeito rapidamente no meio artístico da cidade.
+     - collocations: meio ambiente; meio social; meio artístico; meio profissional; meio rural; meio urbano
+  4. [B2] recursos financeiros ou materiais de que uma pessoa dispõe
+     - example: Sem meios para pagar o curso, ela pediu uma bolsa.
+     - frames: meios para + inf; meios de + inf
+     - collocations: ter meios; meios financeiros; meios de subsistência; falta de meios
+     - grammar: number Plur
+**Lexeme 2: meio**, ADJ
+- grammar: comparable False; position Attr, mainly
+- said: /ˈmej.u/ (pt-BR), /ˈmɐj.u/ (pt-PT)
+  1. [A1] que equivale à metade de uma quantidade, medida ou período
+     - example: A reunião vai começar daqui a meia hora na sala principal.
+     - collocations: meia hora; meio quilo; meio litro; meio copo; meia garrafa; meia dúzia
+     - opposites: inteiro
+  2. [B2] que é incompleto ou parcial, sem se realizar por inteiro
+     - example: Não quero ouvir meias verdades sobre o que aconteceu ontem.
+     - collocations: meia verdade; meia palavra; meia volta; meio sorriso; a meio caminho
+     - opposites: completo
+**Lexeme 3: meio**, ADV
+- grammar: invariable True; note does not inflect for gender or number
+- said: /ˈmej.u/ (pt-BR), /ˈmɐj.u/ (pt-PT)
+  1. [A2] até certo ponto, de maneira parcial ou um pouco
+     - example: A porta ficou meio aberta durante toda a tarde.
+     - frames: meio + adj
+
+### 8. rapariga
+
+#### Entry A
+
+**Lexeme 1: rapariga**, NOUN
+- grammar: gender Fem; countability Count
+- said: /ʁa.pa.ˈɾi.ɡɐ/ (pt-BR), /ʁɐ.pɐ.ˈɾi.ɡɐ/ (pt-PT)
+  1. [A2] pessoa jovem do sexo feminino, já não criança mas ainda não adulta
+     - example: Aquela rapariga de cabelo curto é a minha prima.
+     - collocations: rapariga nova
+     - regions: pt-PT only, pt-002 only
+  2. [C1] mulher que recebe dinheiro para ter relações sexuais
+     - example: Chamar uma mulher de rapariga é um insulto grave aqui.
+     - labels: attitude derogatory, vulgar
+     - regions: pt-BR only
+- relations: feminine_of rapaz (NOUN), for sense 1 only; confusable menina (NOUN): the ordinary word for a girl in Portugal is an insult in Brazil, where 'menina' or 'moça' is used instead
+
+#### Entry B
+
+**Lexeme 1: rapariga**, NOUN
+- grammar: gender Fem; countability Count
+- said: /ʁa.pa.ˈɾi.ɡɐ/ (pt-BR), /ʁɐ.pɐ.ˈɾi.ɡɐ/ (pt-PT)
+  1. [A1] pessoa do sexo feminino que ainda é criança ou jovem
+     - example: Aquela rapariga sentada perto da janela lê um livro antigo.
+     - regions: pt-PT mainly, pt-002 mainly
+  2. [B2] mulher que trabalha na prostituição ou é amante de alguém
+     - example: Ele perdeu o controle e a chamou de rapariga durante a discussão.
+     - labels: formality informal, attitude derogatory, offensive
+     - regions: pt-BR only
+- relations: feminine_of rapaz (NOUN), for sense 1 only
+
+### 9. ônibus
+
+#### Entry A
+
+**Lexeme 1: ônibus**, NOUN
+- grammar: gender Masc; countability Count; invariable True
+- said: /ˈõ.ni.bus/ (pt-BR, ônibus), /ˈɔ.ni.buʃ/ (pt-PT, ónibus)
+- spellings: ônibus (pt-BR); ónibus (pt-PT)
+  1. [A1] veículo motorizado grande que transporta muitos passageiros por ruas e estradas
+     - example: Peguei o ônibus cedo para não chegar atrasado ao trabalho.
+     - collocations: de ônibus; pegar o ônibus; perder o ônibus; ponto de ônibus; passagem de ônibus; linha de ônibus; ônibus escolar
+     - regions: pt-BR mainly
+
+#### Entry B
+
+**Lexeme 1: ônibus**, NOUN
+- grammar: gender Masc; countability Count; invariable True; note plural is the same: os ônibus
+- said: /ˈo.ni.bus/ (pt-BR), /ˈɔ.ni.buʃ/ (pt-PT)
+- spellings: ônibus (pt-BR); ónibus (pt-PT)
+  1. [A1] veículo grande que leva muitos passageiros por ruas e estradas
+     - example: Pego o ônibus das sete para chegar cedo ao trabalho.
+     - collocations: pegar o ônibus; ponto de ônibus; andar de ônibus; ir de ônibus; perder o ônibus; linha de ônibus; motorista de ônibus; passagem de ônibus; ônibus lotado
+     - regions: pt-BR mainly
+
+### 10. fato
+
+#### Entry A
+
+**Lexeme 1: fato**, NOUN
+- grammar: gender Masc; countability Count
+- said: /ˈfa.tu/ (pt-BR, fato), /ˈfak.tu/ (pt-PT, facto)
+- spellings: fato (pt-BR); facto (pt-PT)
+  1. [A2] coisa que realmente aconteceu ou que se sabe ser verdadeira
+     - example: Os fatos mostram que a situação melhorou bastante este ano.
+     - frames: o fato de + inf; o fato de que + ind; o fato de que + subj
+     - collocations: de fato; o fato é que; pelo fato de; fato consumado; fato histórico; apresentar os fatos; ater-se aos fatos; na verdade e de fato
+**Lexeme 2: fato**, NOUN
+- grammar: gender Masc; countability Count
+- said: /ˈfa.tu/ (pt-PT), /ˈfa.tu/ (pt-BR)
+  1. [A2] conjunto de casaco e calças do mesmo tecido
+     - example: Ele vestiu um fato escuro para o casamento da irmã.
+     - collocations: fato e gravata; vestir um fato; fato completo
+     - regions: pt-PT mainly
+  2. [B1] roupa própria para fazer uma certa atividade
+     - example: Não te esqueças de levar o fato de banho para a praia.
+     - frames: fato de algo
+     - collocations: fato de banho; fato de treino; fato de mergulho; fato de macaco
+     - regions: pt-PT mainly
+
+#### Entry B
+
+**Lexeme 1: fato**, NOUN
+- grammar: gender Masc; countability Count
+- said: /ˈfa.tu/ (pt-BR, fato), /ˈfak.tu/ (pt-PT, facto)
+- spellings: fato (pt-BR); facto (pt-PT)
+  1. [B1] acontecimento ou situação real, que verdadeiramente existe ou ocorreu
+     - example: O fato de morar longe dificulta a chegada ao trabalho.
+     - frames: fato de + inf; fato de que + ind
+     - collocations: fato real; fato histórico; fato consumado; fato isolado; comprovar um fato; negar um fato; relatar um fato
+**Lexeme 2: fato**, NOUN
+- grammar: gender Masc; countability Count
+- said: /ˈfa.tu/ (pt-BR), /ˈfa.tu/ (pt-PT)
+  1. [A2] conjunto de casaco e calças ou saia do mesmo tecido
+     - example: Ele vestiu um fato escuro e gravata para a entrevista.
+     - collocations: fato e gravata; vestir um fato; usar fato; fato à medida
+     - regions: pt-PT mainly, pt-002 mainly
+  2. [B1] vestuário próprio para uma atividade, profissão ou festa
+     - example: Comprei um fato de banho novo antes das férias de verão.
+     - collocations: fato de banho; fato de treino; fato de carnaval; fato de mergulho
+     - regions: pt-PT mainly, pt-002 mainly
+
+### 11. ficar
+
+#### Entry A
+
+**Lexeme 1: ficar**, VERB
+- grammar: conjugation 1; valency Intr; irregular False; note c becomes qu before e (fiquei, fique)
+- said: /fi.ˈkaɾ/ (pt-BR), /fi.ˈkaɾ/ (pt-PT), /fi.ˈka/ (pt-BR, casual)
+- forms: fico [Mood=Ind, Tense=Pres, Person=1, Number=Sing, VerbForm=Fin] /ˈfi.ku/ /ˈfi.ku/; ficas [Mood=Ind, Tense=Pres, Person=2, Number=Sing, VerbForm=Fin] /ˈfi.kɐs/ /ˈfi.kɐʃ/; fica [Mood=Ind, Tense=Pres, Person=3, Number=Sing, VerbForm=Fin] /ˈfi.kɐ/ /ˈfi.kɐ/; ficamos [Mood=Ind, Tense=Pres, Person=1, Number=Plur, VerbForm=Fin] /fi.ˈkɐ̃.mus/ /fi.ˈkɐ.muʃ/; ficam [Mood=Ind, Tense=Pres, Person=3, Number=Plur, VerbForm=Fin] /ˈfi.kɐ̃w/ /ˈfi.kɐ̃w/; fiquei [Mood=Ind, Tense=Past, Person=1, Number=Sing, VerbForm=Fin] /fi.ˈkej/ /fi.ˈkɐj/; ficou [Mood=Ind, Tense=Past, Person=3, Number=Sing, VerbForm=Fin] /fi.ˈkow/ /fi.ˈko/; fique [Mood=Sub, Tense=Pres, Person=1, Number=Sing, VerbForm=Fin] /ˈfi.ki/ /ˈfi.kɨ/; ficado [VerbForm=Part, Tense=Past] /fi.ˈka.du/ /fi.ˈka.du/
+  1. [A1] continuar no mesmo lugar ou na mesma situação, sem sair nem mudar
+     - example: Hoje vou ficar em casa porque está a chover muito.
+     - frames: ficar em + lugar; ficar + adj
+     - collocations: ficar em casa; ficar parado; ficar quieto; ficar acordado; ficar sozinho; ficar calado
+  2. [A1] passar a estar num estado ou numa condição diferente
+     - example: A minha mãe ficou muito contente com a notícia.
+     - frames: ficar + adj
+     - collocations: ficar doente; ficar com medo; ficar com fome; ficar nervoso; ficar grávida; ficar pronto; ficar sem dinheiro; ficar com raiva
+  3. [A1] estar situado num determinado lugar
+     - example: A farmácia fica ao lado do supermercado.
+     - frames: ficar em + lugar
+     - collocations: ficar perto; ficar longe
+  4. [A2] guardar para si ou passar a ter alguma coisa
+     - example: Pode ficar com o troco, não precisa devolver.
+     - frames: ficar com algo
+     - collocations: ficar com o troco
+  5. [B1] continuar a fazer alguma coisa durante algum tempo
+     - example: Ficamos conversando na varanda até de madrugada.
+     - frames: ficar + gerúndio; ficar a + inf
+     - grammar: note ficar a + inf is mostly used in Portugal, ficar + gerund in Brazil
+  6. [B1] ter como preço ou custo total
+     - example: O conserto do carro ficou em quinhentos reais.
+     - frames: ficar em + quantia
+     - collocations: ficar caro; ficar barato
+  7. [B1] combinar ou prometer fazer alguma coisa
+     - example: Ele ficou de me ligar amanhã à tarde.
+     - frames: ficar de + inf
+  8. [B1] ter boa ou má aparência em quem usa ou veste
+     - example: Esse casaco fica muito bem em você.
+     - frames: ficar + adv + em alguém; ficar + adv + a alguém
+     - collocations: ficar bem; ficar mal
+     - grammar: note em alguém is usual in Brazil, a alguém in Portugal
+  9. [B1] ser adiado ou marcado para outro momento
+     - example: A reunião ficou para a próxima semana.
+     - frames: ficar para + tempo
+  10. [B2] trocar beijos e carícias com alguém sem compromisso de namoro
+     - example: Os dois ficaram na festa, mas não estão namorando.
+     - frames: ficar com alguém
+     - labels: formality informal
+     - regions: pt-BR only
+
+#### Entry B
+
+**Lexeme 1: ficar**, VERB
+- grammar: conjugation 1; valency Intr; irregular False; note c changes to qu before e (fiquei, fique)
+- said: /fi.ˈkaɾ/ (pt-BR), /fi.ˈkaɾ/ (pt-PT), /fi.ˈka/ (pt-BR, casual)
+- forms: fico [Mood=Ind, Tense=Pres, Person=1, Number=Sing, VerbForm=Fin] /ˈfi.ku/ /ˈfi.ku/; ficas [Mood=Ind, Tense=Pres, Person=2, Number=Sing, VerbForm=Fin] /ˈfi.kɐs/ /ˈfi.kɐʃ/; fica [Mood=Ind, Tense=Pres, Person=3, Number=Sing, VerbForm=Fin] /ˈfi.kɐ/ /ˈfi.kɐ/; ficamos [Mood=Ind, Tense=Pres, Person=1, Number=Plur, VerbForm=Fin] /fi.ˈkɐ.mus/ /fi.ˈkɐ.muʃ/; ficam [Mood=Ind, Tense=Pres, Person=3, Number=Plur, VerbForm=Fin] /ˈfi.kɐ̃w/ /ˈfi.kɐ̃w/; fiquei [Mood=Ind, Tense=Past, Person=1, Number=Sing, VerbForm=Fin] /fi.ˈkej/ /fi.ˈkɐj/; ficou [Mood=Ind, Tense=Past, Person=3, Number=Sing, VerbForm=Fin] /fi.ˈkow/ /fi.ˈko/; fique [Mood=Sub, Tense=Pres, Person=1, Number=Sing, VerbForm=Fin] /ˈfi.ki/ /ˈfi.kɨ/; ficado [VerbForm=Part, Tense=Past] /fi.ˈka.du/ /fi.ˈka.du/
+  1. [A1] permanecer num lugar durante algum tempo sem sair dele
+     - example: Preferimos ficar em casa hoje por causa da chuva forte.
+     - frames: ficar em + lugar; ficar com alguém
+     - collocations: ficar em casa; ficar para trás; ficar parado; ficar de pé
+     - opposites: sair
+  2. [A1] passar a estar num determinado estado, condição ou situação
+     - example: Ela ficou muito surpresa ao abrir a porta e ver os amigos.
+     - frames: ficar + adj; ficar com algo
+     - collocations: ficar feliz; ficar triste; ficar pronto; ficar doente; ficar calmo; ficar com medo; ficar com fome
+  3. [A1] estar situado ou localizado num determinado ponto ou lugar
+     - example: A farmácia mais próxima fica na esquina desta rua.
+     - frames: ficar em + lugar; ficar + adv
+     - collocations: ficar perto; ficar longe; ficar à direita; ficar à esquerda
+  4. [A2] passar algum tempo ou continuar a realizar determinada ação
+     - example: Fiquei olhando pela janela até o sol desaparecer no horizonte.
+     - frames: ficar a + inf; ficar + ger
+     - grammar: note followed by a + infinitive in Portugal and by the gerund in Brazil
+  5. [A2] restar ou sobrar depois de uma parte ser usada ou retirada
+     - example: Depois do jantar, ainda ficaram duas fatias de bolo na mesa.
+     - collocations: ficar por fazer; ficar de fora
+  6. [A2] passar a ter, guardar ou assumir algo para si
+     - example: Decidi ficar com o casaco azul porque era mais quente.
+     - frames: ficar com algo
+     - collocations: ficar com o troco; ficar com a impressão; ficar com a dúvida
+  7. [A2] ter determinado preço ou atingir certo valor a pagar
+     - example: Quanto fica o bilhete de ida e volta para o porto?
+     - frames: ficar em algo; ficar por algo
+     - collocations: ficar caro; ficar barato; ficar em conta
+  8. [B1] produzir certo efeito visual ou aparência em alguém ou algo
+     - example: Esta cor clara fica ótima nas paredes da sala.
+     - frames: ficar + adv; ficar + adj
+     - collocations: ficar bem; ficar mal; ficar apertado; ficar largo
+  9. [B1] ser combinado para um momento ou acordar realizar algo
+     - example: Ficamos de conversar novamente depois das férias de verão.
+     - frames: ficar de + inf; ficar para algo
+     - collocations: ficar combinado
+  10. [B1] ter um envolvimento amoroso ou físico passageiro e sem compromisso
+     - example: Eles se conheceram na festa e ficaram durante a noite.
+     - frames: ficar com alguém
+     - labels: formality informal
+     - regions: pt-BR mainly
+
+2026-12-01T23:01:36.372763Z ERROR codex_skills_extension::host_service: failed to install system skills: io error while remove existing system skills dir: Directory not empty (os error 39)
+2026-12-01T23:01:36.436088Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:64462/stream)")))
+2026-12-01T23:01:36.436295Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:64542/stream)")))
+2026-12-01T23:01:36.436656Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:64342/stream)")))
+2026-12-01T23:01:37.462460Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:64542/stream)")))
+2026-12-01T23:01:37.462930Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:64462/stream)")))
+2026-12-01T23:01:37.462933Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:64342/stream)")))
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+I’ll check the disputed pronunciations, regional labels, and senses against Portuguese dictionaries, then give the eleven judgments in the requested JSON format.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+web search: 
+web search: 
+web search: sede pronúncia séde sêde sede empresa Brasil Portugal sede sede locução em sede de dicionário pronúncia sede e fechado Brasil ABL ...
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: haver pronúncia houve português Brasil hei Portugal ei há a preposição pronúncia Portugal haver-se dicionário haveres ...
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: ônibus Brazilian Portuguese pronunciation ˈõ.ni.bus stressed vowel allophonic nasalization ônibus dicionário português ônibus nasal
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: rapariga dicionário rapariga no Brasil região sul rapariga moça amante Portugal rapariga passou Brasil neutro
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: ficar-se ficar significado Infopédia aprendiz caber em sorte ficar limitado morrer classificação ficar em segundo lugar dicionário de português estrangeiro
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: meio dicionário português estrangeiros metade substantivo um meio dois meios meio numeral incompleto meio priberam
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: sêde sede Portugal acento diferencial antes 1971 1945 sêde sede Brasil sede fome ortografia Portugal
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: colher priberam infopédia dicionário aprendiz colher atingir por surpresa colher alguém colher trânsito colher colha pronúncia
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: "sede" empresa "fechado" pronúncia brasileiros sede séde sede Brasil sede da empresa varia dicionário
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+web search: 
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: https://www.infopedia.pt/dicionarios/portugues-estrangeiros/ficar
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: https://www.infopedia.pt/dicionarios/portugues-estrangeiros/av%C3%B4
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: https://www.infopedia.pt/dicionarios/portugues-estrangeiros/haver
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: https://www.infopedia.pt/dicionarios/portugues-estrangeiros/%C3%B3culos
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: https://www.infopedia.pt/dicionarios/portugues-estrangeiros/rapariga
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: https://www.infopedia.pt/dicionarios/portugues-estrangeiros/%C3%B3nibus
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: https://www.infopedia.pt/dicionarios/portugues-estrangeiros/cidad%C3%A3o
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: https://www.infopedia.pt/dicionarios/portugues-estrangeiros/sede
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: https://www.infopedia.pt/dicionarios/portugues-estrangeiros/meio
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: https://www.infopedia.pt/dicionarios/portugues-estrangeiros/fato
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: https://www.infopedia.pt/dicionarios/portugues-estrangeiros/colher
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: ficamos Rio de Janeiro São Paulo transcrição ˈkɐ.mʊs ˈkɐ̃.mʊs prouncia portaldalinguaportuguesa ficamos
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: "sede" "Dicionário infopédia de Português para Estrangeiros" sede
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: "colher" "Dicionário infopédia de Português para Estrangeiros" colher quantidade cabe inesperada
+hook: PostToolUse
+web search: rapariga termo pejorativo Angola Moçambique Portugal Brasil só Brasil prostituta pejorativo 'rapariga' Açores Madeira
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+web search: cidadão nome coloquial um sujeito pessoa qualquer fulano cidadão Brasil dicionário Michaelis Aulete Lisboa cidadão infopédia estrangeiros
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: dicionário academia das ciências meio adjectivo meia verdade meias verdades meio caminho meia garrafa meio litro numeral metade substantivo meio
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: dicionário fato saia casaco fato roupa vestuário conjunto priberam academia das ciências fato de facto indicativo conjuntivo pelo facto de que
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: dicionário haver haveres ter a haver haver-se haver por bem bens plural haver substantivo crédito dicionário academia Lisboa Priberam
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: pronúncia colho colhe colha colher vogal fechada verbo colher acolho colho presente ó ô colhe Brasil Portugal
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: sede centro de atividade município sede do concelho dicionário português academia ciências sede assento local onde tem origem sentimento
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: Brasil direito voto menores de dezesseis estrangeiros português eleições direito voto menores todos cidadãos tribunal eleitoral Brasil
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: haver dinheiro a receber tem a haver haveres nome haveres bens verbo haver receber dicionário Michaelis haveres substantivo
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: site:dicionario.acad-ciencias.pt meio numeral adjetivo meio meio-dia meias medidas meio da multidão termo meio caminho
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: "houve" "ˈow" português pronúncia houve ouve português Brasil ditongo houve monotongação
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: ônibus ómnibus autocarro Portugal ónibus velho plural ônibus transporte coletivo Brasil Aulete infopédia ónibus veículo hipomóvel ônibus histórico
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: "ficar com" "curtir" jovens em Portugal "ficar com" alguém Portugal português europeu beijar "ficámos" curti
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: óculos plural o óculos singular Brasil par de óculos armação de óculos gramática dicionário ABL Brasil óculos
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: ficar com definição ficar-se por parar limitar-se ficar em primeiro lugar hospedar-se português para estrangeiros Cambridge dictionary ficar
+hook: PostToolUse
+web search: site:pt "ficar com alguém" "curtir" beijar ficar com uma pessoa noite Portugal curte adolescentes 'ficar'
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+web search: meia volta hífen meia-volta meia verdade hífen meia-verdade meios sorrisos meio sorriso Priberam Brasil meia palavra
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: sede secura aridez dicionário português sede falta de água solo sede de secura desejo forte impaciente sítio sede de concelho Cambridge
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: site:priberam.org rapariga Brasil Portugal "prostituta" amante rapariga criança namorada rapariga
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: o deve e o haver os valores recebidos ou créditos e débitos saldo a haver contabilidade haver lado direito contas Portugal recebido
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: "o fato de que" "subjuntivo" "indicativo" português facto de que conjuntivo linguística
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+web search: 
+hook: PreToolUse Completed
+web search: 
+hook: PreToolUse Completed
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 'Conteúdo'
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 'Lugar onde'
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 'antepassado' in https://dicionario.acad-ciencias.pt/pesquisa/av%C3%B4
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 'perdurar'
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 'antepassado' in https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/av%C3%B4/
+hook: PostToolUse
+web search: 'verbo'
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+web search: 'Lisboa'
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 'Vestuário'
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 'Habitante'
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 'metade'
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 'lugar onde alguém'
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 'própria'
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+web search: 
+hook: PreToolUse Completed
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: avô "ascendente" "ancestral" "avô" singular antepassado Aulete avô velho ancião dicionário Michaelis
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: rapariga Açores Madeira prostituta Brasil Portugal pejorativo rapariga "amante" Timor
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: "avô" "antepassado" avô significado ancestor singular avô avoengo ancestral "no plural" Brasil Portugal
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: colher conjuge-me colho colha pronúncia ó colhe côlho côlha trema verbo colho ô porto editora conjugação
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: houve ouve português brasileiro ditongo ou monotongação pronúncia houve falantes ouve ouço transcrição ˈo.vi
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: ónibus Brasil veículo passageiros infopédia português estrangeiros autocarro omnibus Brasil Portugal autocarro ónibus passageiros cavalo
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: "ficamos" "nasalização" falamos vogal tônica seguida de nasal Brasil transcrição português brasileiro falamos fonologia
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: rapariga "namorada" dicionário rapariga mulher com quem se namora rapariga Portugal
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: "ficar" "curtir" "ficar com" português europeu significado rapaz apanhar adolescentes Portugal ficante importado Brasil site:publico.pt OR site:expresso.pt OR site:rtp.pt OR site:sapo.pt
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: português europeu há à a diferença de pronúncia preposição a aberto fechado [ɐ] Ciberdúvidas
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: "fato" roupa vestimenta roupa em geral fato saia casaco traje vestuário dicionário Academia das Ciências de Lisboa fato Portugal roupa em geral
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: avô antepassados avós plural singular avô pessoa idosa avô Brasil Aulete Dicio avô tratamento informal homem idoso
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: "posição intermédia" meio adjetivo exemplo termo meio "virtude" adjetivo português via média termo meio escola
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: "fato de macaco" "fato-macaco" dicionário Academia Priberam fato-macaco macaco vestuário
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: colher "surpreender" colher de surpresa dicionário Cambridge Portuguese colher atingir de surpresa apanhar desprevenido
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: português europeu ficar gerúndio Portugal Alentejo Algarve estar a + Portugal uso progressivo Brasil estar a
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: avô avós antepassados ancião exemplos Cambridge dictionary português avô avós grandfather ancestor
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: "sem compromisso" "ficar" "Brasil" verbo "ficar" dicionário da língua portuguesa curtir ficar priberam relação amorosa
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: sede Brasil sede de fazenda casa principal sede fazenda Aulete Michaelis Cambridge learner sede fazenda
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: "rapariga" "prostituta" em Cabo Verde palavra rapariga Angola Portugal regionalismo Portugal Moçambique "rapariga" amante
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: meio nome masculino "metade" "um meio" numeral dicionário português adjetivo exemplo intermediário meia encosta a meia altura
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: rapariga definição "namorada" Michaelis rapariga Aulete Brasil regiões Rapariga priberam "namorada"
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: sede empresa sílaba fechada sede na fala Brasil ocorre pronúncia "sêde" lugar "séde" brasileiros variantes
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: "fiquei com um rapaz" discoteca Portugal beijei site:pt
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+Two pronunciation checks affect the scoring. Brazilian dictionaries distinguish *sede* “thirst” from *sede* “headquarters,” while a pronunciation dictionary records both oral and nasal vowels in *ônibus*. I’ll count the first distinction as meaningful and accept both variants in the second. [Ciberdúvidas on *sede*](https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/a-transcricao-fonetica-de-sede-e-seda/31138) · [Portal da Língua Portuguesa on *ônibus*](https://www.portaldalinguaportuguesa.org/?action=lemma&lemma=31307)
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+web search: 
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+web search: 
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: sede site:dictionary.cambridge.org português inglês sede seat sede fenômeno headquarters
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: "meia verdade" "sem hífen" "meia-verdade" Academia Brasileira português Ciberdúvidas meia verdade meias verdades Portugal
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: site:infopedia.pt/dicionarios/portugues-estrangeiros/avô pai ancião ou avô grandfather dicionário para aprendizes idosos
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: site:dictionary.cambridge.org colher restrita spoon colher spoonful
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: site:dictionary.cambridge.org colher spoonful colher colhido colher colherada português inglês
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: "ficar" "amoroso" Angola Moçambique "ficar com" gíria ficar com alguém Luanda ficante Portugal jovens influencer
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: site:academia.org.br "meia-verdade" meia verdade hífen
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: "rapariga" "girlfriend" learner dictionary Portuguese rapariga namorada my girl Portugal Cambridge Collins
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: "ficar com" "sem compromisso" Portugal jovens "ficar" Angola jornal Luanda site:ao OR site:mz
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: ficar "verbo auxiliar" gerúndio dicionário ficar auxiliar ficar a inf copulativo Michaelis Houaiss
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: site:cambridge.org/dictionary/portuguese-english/ficar cope remain become estar alojado definição
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: colher argumento não colhe dicionário português para estrangeiros learner wash argumento não colhe Cambridge
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: rapariga tabuísmo vulgar lexicografia regionalismo Houaiss Brasil pejorativo meretriz vulgarismo
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: haver que obrigação Dicionário de Português para Estrangeiros há que + infinitivo Ciberdúvidas
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: ficar-se por limitar-se a site:infopedia.pt/dicionarios/portugues-estrangeiros/ OR site:dictionary.cambridge.org ficar ficar-se por
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: haveres "quase sempre no plural" haver bens dicionário teres e haveres haver bem singular fortuna haveres
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+I accepted both Brazilian pronunciations of *ônibus*. The initial vowel varies regionally, while the stressed vowel in *sede* distinguishes two meanings. [Portal da Língua Portuguesa](https://www.portaldalinguaportuguesa.org/?action=lemma&lemma=31307) · [Ciberdúvidas](https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/a-transcricao-fonetica-de-sede-e-seda/31138)
+
+```json
+{"id":1,"better":"A","why":"A preserves the open é of the headquarters and the closed ê of thirst in both varieties.","A":[{"fault":"missing-minor","where":"noun 2, senses","what":"Sede can also be the place where a phenomenon is concentrated, as in ‘o cérebro é a sede da memória’."},{"fault":"collocation","where":"noun 2, sense 1","what":"‘Ter sede’ in isolation suggests thirst. The useful headquarters pattern is ‘ter sede em + lugar’."}],"B":[{"fault":"fact","where":"noun 2, Brazilian pronunciation","what":"Giving /ˈse.dʒi/ as an ordinary pronunciation of headquarters teaches the vowel of the thirst noun."},{"fault":"missing-minor","where":"noun 2, senses","what":"The place where a phenomenon is concentrated is missing, as in ‘a sede da memória’."},{"fault":"wording","where":"noun 1, sense 2","what":"‘Impaciente’ adds an unnecessary condition. A sede de conhecimento can be an intense, enduring desire."}]}
+{"id":2,"better":"A","why":"A explains the vehicle use that a learner can encounter in a Portuguese news report about a pedestrian or cyclist.","A":[{"fault":"missing-core","where":"noun, senses","what":"The everyday quantity meaning ‘a spoonful’ is missing, as in ‘junte duas colheres de açúcar’."},{"fault":"wording","where":"verb, sense 2","what":"‘De várias fontes’ wrongly suggests that several sources are required, and the definition excludes physical material such as the samples in ‘colher amostras’."},{"fault":"missing-minor","where":"verb, senses","what":"Colher can mean to catch someone by surprise, as when a storm catches travelers on the road."}],"B":[{"fault":"missing-core","where":"noun, senses","what":"‘Duas colheres de açúcar’ measures sugar by the spoonful. The utensil definition alone does not explain that use."},{"fault":"missing-minor","where":"verb, senses","what":"The use for a vehicle striking someone is missing, as in ‘o peão foi colhido por um carro’."},{"fault":"missing-minor","where":"verb, senses","what":"The use meaning to catch someone by surprise is missing."}]}
+{"id":3,"better":"B","why":"B gives the everyday collective avós its own definition and example, while A leaves that information in the forms note.","A":[{"fault":"claim","where":"sense 2, style","what":"Avós meaning earlier generations also occurs in ordinary accounts of family or national history. ‘Literary’ is too restrictive."},{"fault":"missing-minor","where":"noun, senses","what":"The extended use of avô for an elderly man is missing."}],"B":[{"fault":"claim","where":"sense 3, number","what":"‘Plur, mainly’ overstates how readily singular avô means an ancestor. The ordinary form for this sense is os avós."},{"fault":"wording","where":"sense 3, example","what":"The song could easily have been sung by the speaker’s own grandparents, so the example does little to establish the ancestors reading."},{"fault":"missing-minor","where":"noun, senses","what":"The extended use for an elderly man is missing."}]}
+{"id":4,"better":"A","why":"A covers the city-inhabitant sense and puts cidadã and cidadãs where a learner looking up the noun will find them.","A":[{"fault":"fact","where":"noun, sense 1, example","what":"‘Todo cidadão tem o direito de votar’ is too broad as a factual statement: children can be citizens before reaching voting age."},{"fault":"wording","where":"adjective, sense 1","what":"‘Envolve a participação ativa’ is too narrow. Cidadão can mean civic or relating to citizens generally, as in ‘direitos cidadãos’."}],"B":[{"fault":"missing-minor","where":"noun, senses","what":"Cidadão can also mean an inhabitant of a city."},{"fault":"fact","where":"noun, sense 1, example","what":"‘Todos os cidadãos têm o direito de votar’ overlooks citizens who are below voting age."},{"fault":"wording","where":"adjective, sense 1","what":"The adjective need not imply responsible or active behavior. It can simply express a relation to citizens or civic life."}]}
+{"id":5,"better":"B","why":"B describes how the lenses are worn and makes plural agreement explicit with os meus óculos.","A":[{"fault":"wording","where":"sense 1, definition","what":"‘Objeto com duas lentes usado para ver melhor’ also fits binoculars. The definition should say that the lenses are worn in front of the eyes."}],"B":[{"fault":"collocation","where":"sense 1","what":"‘Um par de óculos’ is especially useful for counting this plural noun and deserves a place ahead of ‘armação dos óculos’."}]}
+{"id":6,"better":"A","why":"A identifies both auxiliary uses and covers haver-se meaning to manage or conduct oneself, which B’s confrontation example misses.","A":[{"fault":"fact","where":"verb, relation to a","what":"The homophony note needs a regional qualification. In standard European Portuguese há has /a/, while the unstressed preposition a ordinarily has /ɐ/."},{"fault":"claim","where":"verb, sense 3, register","what":"The formal label extends to the ordinary conversational threat ‘vais ter de te haver comigo’."},{"fault":"claim","where":"noun, number","what":"For possessions or assets, the ordinary learner form is plural haveres. ‘Plur, mainly’ gives the singular too much weight."},{"fault":"missing-minor","where":"noun, senses","what":"The singular noun can denote a credit or sum owed to someone."},{"fault":"missing-minor","where":"verb, senses","what":"The impersonal necessity use is missing, as in ‘há que esperar’."}],"B":[{"fault":"missing-core","where":"part of speech, verb senses 4–5","what":"Both uses are described, but neither is identified as auxiliary, even in ‘havia saído’."},{"fault":"wording","where":"verb, sense 4","what":"Haver de can also express obligation, which the list of intention, certainty and futurity leaves out."},{"fault":"missing-minor","where":"verb, sense 6","what":"Haver-se can mean to manage or acquit oneself, as in ‘houve-se bem na entrevista’. No confrontation is implied."},{"fault":"missing-minor","where":"verb, senses","what":"The impersonal necessity use in ‘há que esperar’ is missing."},{"fault":"fact","where":"noun, sense 2","what":"O haver is the credit side of an account. A credit entry can record an amount owed even when no money has been received."}]}
+{"id":7,"better":"B","why":"B explains the partial sense of the adjective, which a learner cannot reliably infer from A’s definition of an exact half.","A":[{"fault":"missing-minor","where":"adjective, senses","what":"The meaning partial or incomplete is missing, as in ‘um meio sorriso’."},{"fault":"missing-minor","where":"adjective, senses","what":"The intermediate-position use is missing, as in ‘a meia altura’."},{"fault":"missing-minor","where":"fractional numeral","what":"The independent fraction is missing, as in ‘um meio mais um meio dá um’."},{"fault":"wording","where":"noun, sense 1","what":"‘À mesma distância das extremidades’ is too exact for ‘no meio da multidão’, which can simply mean among the people."},{"fault":"collocation","where":"adjective, sense 1","what":"‘E meia’ leaves the quantity implicit. ‘Duas horas e meia’ shows a learner what agrees and what the half measures."}],"B":[{"fault":"missing-minor","where":"fractional numeral","what":"The independent fraction is missing, as in ‘três meios’ for 3/2."},{"fault":"missing-minor","where":"adjective, senses","what":"The intermediate-position meaning illustrated by ‘a meio caminho’ is never defined."},{"fault":"claim","where":"adjective, position","what":"‘Attr, mainly’ implies that predicative use is common too. The half and partial senses given here ordinarily modify a noun."},{"fault":"wording","where":"noun, sense 1","what":"‘Parte central’ does not cover being among people or things, as in ‘no meio da multidão’."},{"fault":"collocation","where":"adjective, sense 2","what":"‘Meia volta’ can be a literal half-turn, and ‘a meio caminho’ locates something halfway. Neither reliably illustrates the partial sense of ‘meio sorriso’."}]}
+{"id":8,"better":"B","why":"B includes children and young women in the neutral sense and explains both common interpretations of the Brazilian insult.","A":[{"fault":"wording","where":"sense 1","what":"‘Já não criança mas ainda não adulta’ confines rapariga to adolescents. It can also denote a girl or a young adult woman."},{"fault":"claim","where":"sense 1, regions and relation to menina","what":"The neutral use is not exclusive to Portugal and Portuguese-speaking Africa, and the note wrongly presents the insulting interpretation as uniform across Brazil."},{"fault":"missing-minor","where":"sense 2","what":"The Brazilian use for a mistress or concubine is missing."},{"fault":"wording","where":"sense 2, example","what":"The example tells the reader the word is insulting without showing why it means a woman who sells sex."},{"fault":"collocation","where":"sense 1","what":"‘Rapariga nova’ is a freely formed description with little value as the sole collocation."}],"B":[{"fault":"wording","where":"sense 2, example","what":"The quarrel shows that rapariga is offensive, but gives no clue whether the accusation concerns prostitution or an affair."}]}
+{"id":9,"better":"A","why":"A identifies the modern bus as a motor vehicle and includes ônibus escolar alongside everyday travel expressions.","A":[],"B":[{"fault":"wording","where":"sense 1","what":"‘Veículo grande que leva muitos passageiros’ leaves out motor propulsion and could also describe a horse-drawn passenger vehicle."}]}
+{"id":10,"better":"A","why":"A teaches the frequent expression de fato and the clause opener o fato é que, both valuable to a learner reading Brazilian Portuguese.","A":[{"fault":"collocation","where":"noun 1, sense 1","what":"‘Na verdade e de fato’ strings together two near-synonymous expressions and is a poor choice for a learner’s list."},{"fault":"wording","where":"noun 2, sense 1","what":"‘Casaco e calças’ excludes a suit with a jacket and matching skirt."},{"fault":"wording","where":"noun 2, sense 2","what":"Fato can also mean an outfit or set of clothes generally, without any particular activity being intended."}],"B":[{"fault":"collocation","where":"noun 1, sense 1","what":"‘De fato’ is missing despite room being given to combinations such as ‘relatar um fato’."},{"fault":"wording","where":"noun 2, sense 2","what":"Restricting the clothing to an activity, profession or party excludes the general sense of an outfit."}]}
+{"id":11,"better":"A","why":"A makes the everyday distinction between staying in a state and entering it clear, and gives separate usable frames for making a commitment and postponing an event.","A":[{"fault":"missing-minor","where":"verb, senses","what":"Ficar can mean to be left over, as in ‘só ficaram duas fatias’."},{"fault":"missing-minor","where":"verb, senses","what":"The lodging use is missing: ‘ficámos num hotel’ can tell someone where we stayed overnight."},{"fault":"missing-minor","where":"pronominal uses","what":"Ficar-se por can mean to stop at a point or limit oneself to something, as in ‘a equipa ficou-se pelo empate’."},{"fault":"wording","where":"sense 8","what":"The effect can concern objects as well as a wearer, as in ‘essa cor fica bem na sala’."},{"fault":"wording","where":"sense 10","what":"Kissing and caressing describe possible acts. Ficar can also refer more broadly to seeing someone casually without a commitment."}],"B":[{"fault":"wording","where":"sense 1","what":"The definition allows only remaining in a place. ‘Ficar calado durante a reunião’ can mean remaining silent throughout."},{"fault":"missing-minor","where":"verb, senses","what":"The lodging use in ‘ficámos num hotel’ is missing."},{"fault":"missing-minor","where":"pronominal uses","what":"The use of ficar-se por meaning to go no further or limit oneself is missing."},{"fault":"collocation","where":"sense 5","what":"‘Ficar de fora’ normally means to be excluded or left out. It is a poor illustration of something being left over."},{"fault":"collocation","where":"sense 6","what":"‘Ficar com a impressão’ and ‘ficar com a dúvida’ describe a resulting impression or uncertainty. They are misplaced under keeping something for oneself."},{"fault":"wording","where":"sense 9","what":"‘Ser combinado para um momento’ misses postponement: ‘isso fica para depois’ can leave the matter pending without anyone agreeing on a time."},{"fault":"wording","where":"sense 10, example","what":"‘Ficaram durante a noite’ also suggests that they stayed for the night. ‘Ela ficou com ele na festa’ illustrates the intended reading more clearly."}]}
+```
+hook: Stop
+hook: Stop Completed
+tokens used
+107,819
+I accepted both Brazilian pronunciations of *ônibus*. The initial vowel varies regionally, while the stressed vowel in *sede* distinguishes two meanings. [Portal da Língua Portuguesa](https://www.portaldalinguaportuguesa.org/?action=lemma&lemma=31307) · [Ciberdúvidas](https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/a-transcricao-fonetica-de-sede-e-seda/31138)
+
+```json
+{"id":1,"better":"A","why":"A preserves the open é of the headquarters and the closed ê of thirst in both varieties.","A":[{"fault":"missing-minor","where":"noun 2, senses","what":"Sede can also be the place where a phenomenon is concentrated, as in ‘o cérebro é a sede da memória’."},{"fault":"collocation","where":"noun 2, sense 1","what":"‘Ter sede’ in isolation suggests thirst. The useful headquarters pattern is ‘ter sede em + lugar’."}],"B":[{"fault":"fact","where":"noun 2, Brazilian pronunciation","what":"Giving /ˈse.dʒi/ as an ordinary pronunciation of headquarters teaches the vowel of the thirst noun."},{"fault":"missing-minor","where":"noun 2, senses","what":"The place where a phenomenon is concentrated is missing, as in ‘a sede da memória’."},{"fault":"wording","where":"noun 1, sense 2","what":"‘Impaciente’ adds an unnecessary condition. A sede de conhecimento can be an intense, enduring desire."}]}
+{"id":2,"better":"A","why":"A explains the vehicle use that a learner can encounter in a Portuguese news report about a pedestrian or cyclist.","A":[{"fault":"missing-core","where":"noun, senses","what":"The everyday quantity meaning ‘a spoonful’ is missing, as in ‘junte duas colheres de açúcar’."},{"fault":"wording","where":"verb, sense 2","what":"‘De várias fontes’ wrongly suggests that several sources are required, and the definition excludes physical material such as the samples in ‘colher amostras’."},{"fault":"missing-minor","where":"verb, senses","what":"Colher can mean to catch someone by surprise, as when a storm catches travelers on the road."}],"B":[{"fault":"missing-core","where":"noun, senses","what":"‘Duas colheres de açúcar’ measures sugar by the spoonful. The utensil definition alone does not explain that use."},{"fault":"missing-minor","where":"verb, senses","what":"The use for a vehicle striking someone is missing, as in ‘o peão foi colhido por um carro’."},{"fault":"missing-minor","where":"verb, senses","what":"The use meaning to catch someone by surprise is missing."}]}
+{"id":3,"better":"B","why":"B gives the everyday collective avós its own definition and example, while A leaves that information in the forms note.","A":[{"fault":"claim","where":"sense 2, style","what":"Avós meaning earlier generations also occurs in ordinary accounts of family or national history. ‘Literary’ is too restrictive."},{"fault":"missing-minor","where":"noun, senses","what":"The extended use of avô for an elderly man is missing."}],"B":[{"fault":"claim","where":"sense 3, number","what":"‘Plur, mainly’ overstates how readily singular avô means an ancestor. The ordinary form for this sense is os avós."},{"fault":"wording","where":"sense 3, example","what":"The song could easily have been sung by the speaker’s own grandparents, so the example does little to establish the ancestors reading."},{"fault":"missing-minor","where":"noun, senses","what":"The extended use for an elderly man is missing."}]}
+{"id":4,"better":"A","why":"A covers the city-inhabitant sense and puts cidadã and cidadãs where a learner looking up the noun will find them.","A":[{"fault":"fact","where":"noun, sense 1, example","what":"‘Todo cidadão tem o direito de votar’ is too broad as a factual statement: children can be citizens before reaching voting age."},{"fault":"wording","where":"adjective, sense 1","what":"‘Envolve a participação ativa’ is too narrow. Cidadão can mean civic or relating to citizens generally, as in ‘direitos cidadãos’."}],"B":[{"fault":"missing-minor","where":"noun, senses","what":"Cidadão can also mean an inhabitant of a city."},{"fault":"fact","where":"noun, sense 1, example","what":"‘Todos os cidadãos têm o direito de votar’ overlooks citizens who are below voting age."},{"fault":"wording","where":"adjective, sense 1","what":"The adjective need not imply responsible or active behavior. It can simply express a relation to citizens or civic life."}]}
+{"id":5,"better":"B","why":"B describes how the lenses are worn and makes plural agreement explicit with os meus óculos.","A":[{"fault":"wording","where":"sense 1, definition","what":"‘Objeto com duas lentes usado para ver melhor’ also fits binoculars. The definition should say that the lenses are worn in front of the eyes."}],"B":[{"fault":"collocation","where":"sense 1","what":"‘Um par de óculos’ is especially useful for counting this plural noun and deserves a place ahead of ‘armação dos óculos’."}]}
+{"id":6,"better":"A","why":"A identifies both auxiliary uses and covers haver-se meaning to manage or conduct oneself, which B’s confrontation example misses.","A":[{"fault":"fact","where":"verb, relation to a","what":"The homophony note needs a regional qualification. In standard European Portuguese há has /a/, while the unstressed preposition a ordinarily has /ɐ/."},{"fault":"claim","where":"verb, sense 3, register","what":"The formal label extends to the ordinary conversational threat ‘vais ter de te haver comigo’."},{"fault":"claim","where":"noun, number","what":"For possessions or assets, the ordinary learner form is plural haveres. ‘Plur, mainly’ gives the singular too much weight."},{"fault":"missing-minor","where":"noun, senses","what":"The singular noun can denote a credit or sum owed to someone."},{"fault":"missing-minor","where":"verb, senses","what":"The impersonal necessity use is missing, as in ‘há que esperar’."}],"B":[{"fault":"missing-core","where":"part of speech, verb senses 4–5","what":"Both uses are described, but neither is identified as auxiliary, even in ‘havia saído’."},{"fault":"wording","where":"verb, sense 4","what":"Haver de can also express obligation, which the list of intention, certainty and futurity leaves out."},{"fault":"missing-minor","where":"verb, sense 6","what":"Haver-se can mean to manage or acquit oneself, as in ‘houve-se bem na entrevista’. No confrontation is implied."},{"fault":"missing-minor","where":"verb, senses","what":"The impersonal necessity use in ‘há que esperar’ is missing."},{"fault":"fact","where":"noun, sense 2","what":"O haver is the credit side of an account. A credit entry can record an amount owed even when no money has been received."}]}
+{"id":7,"better":"B","why":"B explains the partial sense of the adjective, which a learner cannot reliably infer from A’s definition of an exact half.","A":[{"fault":"missing-minor","where":"adjective, senses","what":"The meaning partial or incomplete is missing, as in ‘um meio sorriso’."},{"fault":"missing-minor","where":"adjective, senses","what":"The intermediate-position use is missing, as in ‘a meia altura’."},{"fault":"missing-minor","where":"fractional numeral","what":"The independent fraction is missing, as in ‘um meio mais um meio dá um’."},{"fault":"wording","where":"noun, sense 1","what":"‘À mesma distância das extremidades’ is too exact for ‘no meio da multidão’, which can simply mean among the people."},{"fault":"collocation","where":"adjective, sense 1","what":"‘E meia’ leaves the quantity implicit. ‘Duas horas e meia’ shows a learner what agrees and what the half measures."}],"B":[{"fault":"missing-minor","where":"fractional numeral","what":"The independent fraction is missing, as in ‘três meios’ for 3/2."},{"fault":"missing-minor","where":"adjective, senses","what":"The intermediate-position meaning illustrated by ‘a meio caminho’ is never defined."},{"fault":"claim","where":"adjective, position","what":"‘Attr, mainly’ implies that predicative use is common too. The half and partial senses given here ordinarily modify a noun."},{"fault":"wording","where":"noun, sense 1","what":"‘Parte central’ does not cover being among people or things, as in ‘no meio da multidão’."},{"fault":"collocation","where":"adjective, sense 2","what":"‘Meia volta’ can be a literal half-turn, and ‘a meio caminho’ locates something halfway. Neither reliably illustrates the partial sense of ‘meio sorriso’."}]}
+{"id":8,"better":"B","why":"B includes children and young women in the neutral sense and explains both common interpretations of the Brazilian insult.","A":[{"fault":"wording","where":"sense 1","what":"‘Já não criança mas ainda não adulta’ confines rapariga to adolescents. It can also denote a girl or a young adult woman."},{"fault":"claim","where":"sense 1, regions and relation to menina","what":"The neutral use is not exclusive to Portugal and Portuguese-speaking Africa, and the note wrongly presents the insulting interpretation as uniform across Brazil."},{"fault":"missing-minor","where":"sense 2","what":"The Brazilian use for a mistress or concubine is missing."},{"fault":"wording","where":"sense 2, example","what":"The example tells the reader the word is insulting without showing why it means a woman who sells sex."},{"fault":"collocation","where":"sense 1","what":"‘Rapariga nova’ is a freely formed description with little value as the sole collocation."}],"B":[{"fault":"wording","where":"sense 2, example","what":"The quarrel shows that rapariga is offensive, but gives no clue whether the accusation concerns prostitution or an affair."}]}
+{"id":9,"better":"A","why":"A identifies the modern bus as a motor vehicle and includes ônibus escolar alongside everyday travel expressions.","A":[],"B":[{"fault":"wording","where":"sense 1","what":"‘Veículo grande que leva muitos passageiros’ leaves out motor propulsion and could also describe a horse-drawn passenger vehicle."}]}
+{"id":10,"better":"A","why":"A teaches the frequent expression de fato and the clause opener o fato é que, both valuable to a learner reading Brazilian Portuguese.","A":[{"fault":"collocation","where":"noun 1, sense 1","what":"‘Na verdade e de fato’ strings together two near-synonymous expressions and is a poor choice for a learner’s list."},{"fault":"wording","where":"noun 2, sense 1","what":"‘Casaco e calças’ excludes a suit with a jacket and matching skirt."},{"fault":"wording","where":"noun 2, sense 2","what":"Fato can also mean an outfit or set of clothes generally, without any particular activity being intended."}],"B":[{"fault":"collocation","where":"noun 1, sense 1","what":"‘De fato’ is missing despite room being given to combinations such as ‘relatar um fato’."},{"fault":"wording","where":"noun 2, sense 2","what":"Restricting the clothing to an activity, profession or party excludes the general sense of an outfit."}]}
+{"id":11,"better":"A","why":"A makes the everyday distinction between staying in a state and entering it clear, and gives separate usable frames for making a commitment and postponing an event.","A":[{"fault":"missing-minor","where":"verb, senses","what":"Ficar can mean to be left over, as in ‘só ficaram duas fatias’."},{"fault":"missing-minor","where":"verb, senses","what":"The lodging use is missing: ‘ficámos num hotel’ can tell someone where we stayed overnight."},{"fault":"missing-minor","where":"pronominal uses","what":"Ficar-se por can mean to stop at a point or limit oneself to something, as in ‘a equipa ficou-se pelo empate’."},{"fault":"wording","where":"sense 8","what":"The effect can concern objects as well as a wearer, as in ‘essa cor fica bem na sala’."},{"fault":"wording","where":"sense 10","what":"Kissing and caressing describe possible acts. Ficar can also refer more broadly to seeing someone casually without a commitment."}],"B":[{"fault":"wording","where":"sense 1","what":"The definition allows only remaining in a place. ‘Ficar calado durante a reunião’ can mean remaining silent throughout."},{"fault":"missing-minor","where":"verb, senses","what":"The lodging use in ‘ficámos num hotel’ is missing."},{"fault":"missing-minor","where":"pronominal uses","what":"The use of ficar-se por meaning to go no further or limit oneself is missing."},{"fault":"collocation","where":"sense 5","what":"‘Ficar de fora’ normally means to be excluded or left out. It is a poor illustration of something being left over."},{"fault":"collocation","where":"sense 6","what":"‘Ficar com a impressão’ and ‘ficar com a dúvida’ describe a resulting impression or uncertainty. They are misplaced under keeping something for oneself."},{"fault":"wording","where":"sense 9","what":"‘Ser combinado para um momento’ misses postponement: ‘isso fica para depois’ can leave the matter pending without anyone agreeing on a time."},{"fault":"wording","where":"sense 10, example","what":"‘Ficaram durante a noite’ also suggests that they stayed for the night. ‘Ela ficou com ele na festa’ illustrates the intended reading more clearly."}]}
+```

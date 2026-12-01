@@ -1,0 +1,1152 @@
+2026-12-01T22:36:09.979940Z ERROR codex_skills_extension::host_service: failed to install system skills: io error while remove existing system skills dir: Directory not empty (os error 39)
+2026-12-01T22:36:11.338421Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:64462/stream)")))
+2026-12-01T22:36:11.338757Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:64542/stream)")))
+2026-12-01T22:36:11.377240Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:64342/stream)")))
+OpenAI Codex v0.170.0
+--------
+workdir: /tmp/claude-1000/-home-ok-Code-mine-almonium-almonium-be/bd2d578d-5d5a-44b3-8b06-42ab379385af/scratchpad/codex-empty
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a233c0-4be1-7762-ab15-1fd681c6740c
+--------
+user
+# Italian: two entries for each word (11 words)
+
+Each word below has two entries of a learner's dictionary of Italian, A and B, written by two different writers
+under the same rules. You are not told which writer wrote which, and the sides change from word to word. Some of
+these words are hard on purpose: two words under one spelling, forms that are not words of their own, senses of
+one country only, rude words.
+
+For each word say which entry serves a learner better, and name the faults of each. A writer may have refused a
+word as no dictionary word of its own ("refused: inflected form of ..."); that is right for an inflected form, an
+abbreviation or a name, and wrong for a word a dictionary of Italian lists.
+
+## The faults
+
+- **fact**: something the entry states is false. A gender, a plural or another form, a part of
+  speech, an auxiliary, a transcription that gives the wrong sound (not a matter of notation), a
+  definition that gives a meaning the word does not have.
+- **claim**: a restriction stated too strongly or wrongly. A region ("only" where the sense is used
+  elsewhere too), a label (formal, dated, offensive) the sense does not deserve, a grammar value
+  that is wrong for the word's ordinary use. A grammar value is not a claim because an exception
+  to it exists: see below what it states.
+- **missing-core**: the entry lacks one of the two or three commonest meanings or parts of speech of
+  the word, one a learner at B1 or B2 meets in ordinary text.
+- **missing-minor**: it lacks a meaning that a learner's dictionary lists but that is rarer than
+  those the entry has. Not technical, dialectal or obsolete meanings: those are left out on purpose.
+- **split**: two numbered senses are one meaning, or a mere construction or an idiom is numbered as
+  a sense.
+- **wording**: a definition is narrower or wider than its sense, an example does not show its
+  sense, or an example is not natural Italian.
+- **collocation**: a collocation that is not said that way in Italian; or one that does not belong
+  among the ten a learner is shown for the sense, because anyone would build it from the meanings
+  or because it is rare; or a list that lacks the commonest partner of the sense while it has
+  rarer ones. Quote the collocation in "what". A frame with the wrong preposition or case is a
+  fact, not this.
+
+These are this dictionary's own definitions, not faults:
+
+- valency Refl stands for every use with a reflexive pronoun, whatever a grammar of Italian calls it
+  (reflexive, reciprocal, pronominal); Tr means the verb takes a direct object, so a verb whose
+  object needs a preposition or the dative is Intr.
+- a grammar value (countability, valency, position, number) says how the word is ordinarily used, as
+  a learner's dictionary of Italian prints it: "Mass" is "uncountable" in that sense, although kinds
+  of the thing can be counted. Followed by "mainly", the other use is common too. Report a value
+  only when a learner's dictionary would not print it for this word or sense.
+- position Attr means the adjective is used joined to a noun and not after a verb such as "be",
+  wherever Italian puts it (before the noun in English, mostly after it in French); Pred means only
+  after such a verb. Neither says on which side of the noun the adjective stands.
+- a lexeme is one word with one way of saying and inflecting it. Two homonyms that are said and
+  inflected alike are senses of one lexeme here, although dictionaries of Italian number them apart.
+- a headword that is also an inflected form of another word (given, ladies), an abbreviation or a
+  name has only the lexemes it is the lemma of. The reader reaches the other word by a link that
+  is not shown here.
+- a frame is the word with what it governs, every open place marked (depend on sth); a collocation
+  is the word with a particular word it usually goes with, or a set phrase, with no open place
+  (heavy rain, in the lead). A sense holds at most five frames and ten collocations, so a missing one
+  is not a fault.
+
+## The answer
+
+One line of JSON for every word, in the order given, inside a single ```json block:
+
+```json
+{"id": 1, "better": "A", "why": "B lacks the metal, the commoner of the two words spelt lead", "A": [], "B": [{"fault": "missing-core", "where": "lexemes", "what": "the metal is missing"}]}
+```
+
+"better" is "A", "B" or "same": "same" only when you could not say which you would rather give a learner. "why" is
+one sentence. "A" and "B" list each entry's faults as above, empty when it has none.
+
+## The words
+
+### 1. ancora
+
+#### Entry A
+
+**Lexeme 1: ancora**, ADV
+- said: /an.ˈko.ra/ ancóra (it-IT, ancora), /an.ˈkor/ ancor (it-IT, ancor: truncated form, mostly before a consonant: ancor più)
+- spellings: ancora (it-IT); ancor (it-IT)
+  1. [A1] anche adesso o fino al momento indicato, senza interruzione
+     - example: Alle undici di sera mio fratello stava ancora studiando.
+     - collocations: non ancora; ancora oggi; ancora adesso
+  2. [A2] un’altra volta, ripetendo ciò che è già avvenuto
+     - example: Puoi spiegarmi ancora come si arriva alla stazione?
+     - collocations: ancora una volta
+  3. [A2] in aggiunta a quanto c’è già o è già stato dato
+     - example: Vuoi ancora un po’ di pasta o hai finito?
+     - collocations: ancora un po’; ancora cinque minuti
+  4. [B1] usato davanti a un comparativo per renderlo più forte
+     - example: Oggi fa ancora più freddo di ieri sera.
+     - frames: ancora più + agg; ancora meno + agg
+     - collocations: ancora di più; ancor prima
+**Lexeme 2: ancora**, NOUN
+- grammar: gender Fem; countability Count
+- said: /ˈan.ko.ra/ àncora (it-IT)
+  1. [B1] attrezzo di metallo che, calato sul fondo, tiene ferma una nave
+     - example: La barca ha gettato l’ancora in una piccola baia tranquilla.
+     - collocations: gettare l’ancora; levare l’ancora; salpare l’ancora; all’ancora
+  2. [B2] persona o cosa che offre aiuto e sicurezza in un momento difficile
+     - example: Per lui quel lavoro è stato un’ancora di salvezza.
+     - collocations: ancora di salvezza
+     - labels: figurative True
+- relations: confusable ancora (ADV): spelt the same but stressed on the second syllable (ancóra, still/again) instead of the first (àncora)
+
+#### Entry B
+
+**Lexeme 1: ancora**, ADV
+- said: /an.ˈko.ra/ ancóra (it-IT)
+  1. [A1] fino a questo momento o a un momento dato, senza cambiamenti
+     - example: Non ho ancora finito di leggere il libro che mi hai prestato.
+     - collocations: non ancora; ancora oggi; ancora adesso
+  2. [A1] di nuovo, in aggiunta a una o più volte precedenti
+     - example: Se sbagli, prova ancora con più calma.
+     - collocations: ancora una volta; ancora e ancora
+  3. [A2] in più, in aggiunta a una quantità già indicata
+     - example: Vorrei ancora un po' di pane, per favore.
+     - collocations: ancora un po'
+  4. [A2] in misura maggiore, usato davanti a un comparativo per rafforzarlo
+     - example: Oggi fa ancora più freddo di ieri.
+     - collocations: ancora più; ancora meno; ancora meglio; ancora peggio
+- relations: confusable ancora (NOUN): same spelling as àncora (anchor), which is stressed on the first syllable
+**Lexeme 2: ancora**, NOUN
+- grammar: gender Fem; countability Count
+- said: /ˈan.ko.ra/ àncora (it-IT)
+  1. [B1] pesante attrezzo di ferro che si cala in mare per tenere ferma una nave
+     - example: La nave ha gettato l'ancora vicino alla costa prima del tramonto.
+     - collocations: gettare l'ancora; salpare l'ancora; levare l'ancora; essere all'ancora
+  2. [B2] persona o cosa che offre sostegno e sicurezza in un momento difficile
+     - example: La famiglia è stata la sua unica ancora durante la malattia.
+     - collocations: ancora di salvezza
+     - labels: figurative True
+- relations: confusable ancora (ADV): same spelling as ancóra (still, again), which is stressed on the second syllable
+
+### 2. pesca
+
+#### Entry A
+
+**Lexeme 1: pesca**, NOUN
+- grammar: gender Fem; countability Count
+- said: /ˈpɛs.ka/ pèsca (it-IT)
+  1. [A2] frutto rotondo con buccia vellutata, polpa dolce e succosa e un grosso nocciolo
+     - example: D'estate mi piace mangiare una pesca fresca dopo pranzo.
+     - collocations: pesche sciroppate; succo di pesca; tè alla pesca; marmellata di pesche; sbucciare una pesca
+**Lexeme 2: pesca**, NOUN
+- grammar: gender Fem
+- said: /ˈpes.ka/ pésca (it-IT)
+  1. [A2] attività di catturare animali che vivono nell'acqua, per lavoro o per sport
+     - example: Ogni domenica mattina mio nonno va a pesca sul lago.
+     - collocations: andare a pesca; canna da pesca; pesca sportiva; pesca subacquea; pesca a strascico; pesca d'altura; divieto di pesca
+     - grammar: countability Mass
+  2. [B2] gioco a premi in cui si estraggono a sorte dei biglietti
+     - example: Alla festa del paese hanno organizzato una pesca di beneficenza.
+     - collocations: pesca di beneficenza; biglietto della pesca
+     - grammar: countability Count
+- relations: verbal_noun_of pescare (VERB), for sense 1 only
+
+#### Entry B
+
+**Lexeme 1: pesca**, NOUN
+- grammar: gender Fem; countability Count
+- said: /ˈpɛs.ka/ pèsca (it-IT)
+  1. [A2] frutto estivo tondeggiante, con buccia vellutata e polpa dolce attorno a un nocciolo
+     - example: Ho comprato un chilo di pesche mature al mercato del quartiere.
+     - collocations: pesca noce; pesca sciroppata; succo di pesca; tè alla pesca; color pesca
+**Lexeme 2: pesca**, NOUN
+- grammar: gender Fem; countability Both
+- said: /ˈpes.ka/ pésca (it-IT)
+  1. [A2] attività di catturare animali marini o d'acqua dolce per lavoro o svago
+     - example: Mio nonno ama andare a pesca sul fiume la domenica mattina.
+     - collocations: andare a pesca; canna da pesca; barca da pesca; pesca sportiva; pesca d'altura; pesca a strascico; divieto di pesca
+     - grammar: countability Mass
+  2. [B1] quantità di animali acquatici catturati in una sola uscita o giornata
+     - example: Dopo ore in barca, siamo tornati in porto con una pesca abbondante.
+     - collocations: buona pesca; pesca abbondante; pesca del giorno
+     - grammar: countability Count
+  3. [B2] gioco in cui si estraggono a sorte biglietti per vincere piccoli premi
+     - example: Alla festa della scuola hanno organizzato una pesca di beneficenza per raccogliere fondi.
+     - collocations: pesca di beneficenza
+     - grammar: countability Count
+- relations: verbal_noun_of pescare (VERB), for sense 1, 2 only
+
+### 3. stato
+
+#### Entry A
+
+**Lexeme 1: stato**, NOUN
+- grammar: gender Masc; countability Count
+- said: /ˈsta.to/ stàto (it-IT)
+  1. [A2] condizione in cui si trova una persona o una cosa in un certo momento
+     - example: La casa è vecchia ma si trova ancora in buono stato.
+     - collocations: in buono stato; in cattivo stato; stato di salute; stato d’animo; stato di emergenza; stato civile
+  2. [A2] comunità politica organizzata con proprie leggi, governo e territorio indipendente
+     - example: Ogni cittadino deve rispettare le leggi dello Stato in cui vive.
+     - collocations: capo di Stato; colpo di Stato; Stato di diritto; stato sovrano; dipendente dello Stato
+  3. [B1] forma fisica che assume la materia in base a temperatura e pressione
+     - example: A zero gradi l’acqua passa dallo stato liquido allo stato solido.
+     - collocations: stato solido; stato liquido; stato gassoso; passaggio di stato
+
+#### Entry B
+
+**Lexeme 1: stato**, NOUN
+- grammar: gender Masc
+- said: /ˈsta.to/ stàto (it-IT)
+  1. [A2] modo di essere o condizione in cui si trova qualcuno o qualcosa
+     - example: Nonostante gli anni, la vecchia bicicletta è ancora in buono stato.
+     - frames: in stato di qcs
+     - collocations: in buono stato; in cattivo stato; stato di salute; stato d'animo; stato di emergenza; allo stato liquido; stato interessante
+     - grammar: countability Count
+  2. [B1] comunità di persone che vive su un territorio con un proprio governo e proprie leggi
+     - example: Lo Stato deve garantire a tutti un'istruzione gratuita.
+     - collocations: colpo di Stato; capo dello Stato; uomo di Stato; segreto di Stato; esame di Stato; Stato membro; Stato sociale
+     - grammar: countability Count; note often written with a capital letter: Stato
+  3. [B2] posizione di una persona rispetto alla legge o alla società
+     - example: Nel modulo bisogna indicare anche il proprio stato civile.
+     - collocations: stato civile; stato di famiglia
+     - grammar: countability Mass
+
+### 4. porto
+
+#### Entry A
+
+**Lexeme 1: porto**, NOUN
+- grammar: gender Masc; countability Both
+- said: /ˈpɔr.to/ pòrto (it-IT)
+  1. [A2] tratto di costa attrezzato per l’approdo, la sosta e il carico delle navi
+     - example: Le navi da carico arrivano al porto ogni mattina molto presto.
+     - collocations: porto turistico; porto commerciale; porto marittimo; porto di mare; entrare in porto; salpare dal porto
+     - grammar: countability Count
+  2. [B2] luogo o condizione che offre riparo, sicurezza e tranquillità
+     - example: Per lei la casa dei nonni è sempre stata un porto sicuro.
+     - collocations: porto sicuro
+     - labels: figurative True
+     - grammar: countability Count
+  3. [B2] il tenere con sé un oggetto o un’arma, spesso dietro autorizzazione
+     - example: Per possedere una pistola serve il permesso di porto d’armi.
+     - collocations: porto d’armi; licenza di porto d’armi
+     - grammar: countability Mass
+  4. [B2] vino dolce e liquoroso, rosso o bianco, prodotto in Portogallo
+     - example: Dopo cena abbiamo bevuto un bicchiere di porto con i dolci.
+     - collocations: porto rosso; porto bianco; bicchiere di porto
+     - grammar: countability Mass, mainly
+- relations: derived_from portare (VERB), for sense 3 only
+
+#### Entry B
+
+**Lexeme 1: porto**, NOUN
+- grammar: gender Masc
+- said: /ˈpɔr.to/ pòrto (it-IT)
+  1. [A2] luogo riparato sulla costa dove le navi si fermano, caricano e scaricano
+     - example: Ogni mattina i pescatori rientrano in porto con le reti piene.
+     - collocations: entrare in porto; lasciare il porto; porto turistico; porto commerciale; porto franco; capitaneria di porto
+     - grammar: countability Count
+  2. [B2] luogo o condizione che offre riparo e sicurezza, o meta raggiunta con successo
+     - example: Dopo tanti viaggi, questa casa è diventata il mio porto sicuro.
+     - collocations: porto sicuro; andare in porto; condurre in porto
+     - labels: figurative True
+     - grammar: countability Count
+  3. [C1] il portare con sé armi, permesso dalla legge solo con una licenza
+     - example: Per andare a caccia bisogna avere il porto d’armi.
+     - collocations: porto d’armi; porto abusivo di armi
+     - labels: domain law
+     - grammar: countability Mass
+  4. [C1] spesa per il trasporto o la spedizione di una merce
+     - example: Il pacco arriverà con porto assegnato, quindi paga il destinatario.
+     - collocations: porto assegnato; franco di porto
+     - grammar: countability Mass
+  5. [B2] vino dolce e forte prodotto nel nord del Portogallo
+     - example: Dopo cena il nonno beve sempre un bicchierino di porto.
+     - grammar: countability Mass
+- relations: derived_from portare (VERB), for sense 3, 4 only
+
+### 5. uovo
+
+#### Entry A
+
+**Lexeme 1: uovo**, NOUN
+- grammar: gender Masc; countability Count; irregular True; note plural is feminine: le uova
+- said: /ˈwɔ.vo/ uòvo (it-IT)
+- forms: uova [Number=Plur, Gender=Fem] /ˈwɔ.va/ uòva
+  1. [A1] corpo ovale deposto da uccelli e altri animali, da cui nasce il piccolo
+     - example: Per fare questa torta servono tre uova e un po' di zucchero.
+     - collocations: uovo sodo; uovo alla coque; uovo al tegamino; uova strapazzate; rompere un uovo; sbattere le uova; deporre le uova; covare le uova; uovo fresco; guscio d'uovo
+  2. [A2] dolce od oggetto di forma ovale, spesso di cioccolato, regalato a Pasqua
+     - example: Ai bambini piace soprattutto la sorpresa dentro l'uovo di cioccolato.
+     - collocations: uovo di Pasqua; uovo di cioccolato; rompere l'uovo
+  3. [C1] cellula riproduttiva femminile che, se fecondata, dà origine a un nuovo essere
+     - example: Lo spermatozoo raggiunge l'uovo e lo feconda nelle tube.
+     - collocations: uovo fecondato; fecondare l'uovo
+     - labels: domain biology
+
+#### Entry B
+
+**Lexeme 1: uovo**, NOUN
+- grammar: gender Masc; countability Count; irregular True
+- said: /ˈwɔ.vo/ uòvo (it-IT)
+- forms: uova [Number=Plur, Gender=Fem] /ˈwɔ.va/ uòva
+  1. [A1] corpo ovale prodotto dalle femmine di uccelli e altri animali, spesso usato come cibo
+     - example: Per preparare questa torta servono tre uova fresche e un po’ di zucchero.
+     - collocations: uovo sodo; uovo al tegamino; uova strapazzate; sbattere le uova; deporre le uova; pasta all’uovo
+  2. [A2] oggetto o dolce di forma ovale, soprattutto quello di cioccolato regalato a Pasqua
+     - example: I bambini hanno aperto il loro uovo di cioccolato subito dopo pranzo.
+     - collocations: uovo di Pasqua; uovo di cioccolato
+
+### 6. braccio
+
+#### Entry A
+
+**Lexeme 1: braccio**, NOUN
+- grammar: gender Masc; countability Count; note plural le braccia for the body, i bracci for the other senses
+- said: /ˈbrat.tʃo/ bràccio (it-IT)
+- forms: braccia [Number=Plur, Gender=Fem] bràccia; bracci [Number=Plur, Gender=Masc] bràcci
+  1. [A1] ciascuno dei due arti superiori del corpo umano, dalla spalla alla mano
+     - example: Il bambino si è addormentato tra le braccia della mamma.
+     - collocations: prendere in braccio; tenere in braccio; a braccia aperte; incrociare le braccia; a braccia conserte; allargare le braccia; rompersi un braccio
+  2. [B2] parte allungata che si stacca da un corpo centrale o da una struttura
+     - example: La nave entrò in un braccio di mare riparato dal vento.
+     - collocations: braccio di mare; braccio di fiume; braccio della gru; braccio di un edificio
+  3. [B2] persona o gruppo che agisce per conto di altri, eseguendone la volontà
+     - example: Da molti anni lei è il braccio destro del direttore.
+     - collocations: braccio destro; braccio armato; il braccio della legge
+     - labels: figurative True
+
+#### Entry B
+
+**Lexeme 1: braccio**, NOUN
+- grammar: gender Masc; countability Count; irregular True
+- said: /ˈbrat.tʃo/ bràccio (it-IT)
+- forms: braccia [Number=Plur, Gender=Fem] /ˈbrat.tʃa/ bràccia; bracci [Number=Plur, Gender=Masc] /ˈbrat.tʃi/ bràcci
+  1. [A1] ciascuno dei due arti superiori del corpo umano, dalla spalla alla mano
+     - example: Si è rotto il braccio cadendo dalla bicicletta ieri pomeriggio.
+     - collocations: prendere in braccio; tenere in braccio; a braccia aperte; a braccia conserte; incrociare le braccia; alzare il braccio
+  2. [B2] parte lunga e sporgente di una macchina, un oggetto o un edificio
+     - example: Il lungo braccio della gru solleva i materiali fino al tetto.
+     - collocations: braccio meccanico; braccio robotico
+  3. [B2] tratto stretto di mare o ramo secondario di un fiume
+     - example: Un breve braccio di mare separa l'isola dalla costa vicina.
+     - collocations: braccio di mare; braccio di fiume
+
+### 7. problema
+
+#### Entry A
+
+**Lexeme 1: problema**, NOUN
+- grammar: gender Masc; countability Count
+- said: /pro.ˈblɛ.ma/ problèma (it-IT)
+- forms: problemi [Number=Plur] problèmi
+  1. [A1] situazione difficile o questione da chiarire che bisogna affrontare e risolvere
+     - example: Se hai qualche problema con il computer, chiamami pure.
+     - frames: problema di qcs; problema con qcn/qcs; il problema è che + ind
+     - collocations: risolvere un problema; affrontare un problema; porre un problema; creare problemi; avere problemi; nessun problema; problema serio; problemi di salute
+  2. [A2] esercizio in cui si deve trovare un risultato partendo da dati conosciuti
+     - example: Per domani dobbiamo fare tre problemi di geometria.
+     - collocations: risolvere un problema; problema di matematica; problema di geometria
+  3. [B2] persona o cosa che dà continue preoccupazioni o fastidi
+     - example: Quel cane è diventato un vero problema per tutto il condominio.
+     - labels: formality informal, figurative True
+
+#### Entry B
+
+**Lexeme 1: problema**, NOUN
+- grammar: gender Masc; countability Count
+- said: /pro.ˈblɛ.ma/ problèma (it-IT)
+- forms: problemi [Number=Plur] problèmi
+  1. [A1] situazione difficile o ostacolo che bisogna affrontare e superare
+     - example: Se hai qualche problema con il modulo, chiedi pure aiuto.
+     - frames: problema con qcn/qcs; problema di qcs
+     - collocations: risolvere un problema; affrontare un problema; creare un problema; avere un problema; nessun problema; problema grave
+  2. [B1] questione importante o complessa da esaminare e discutere
+     - example: Il convegno affronta il problema della mancanza di acqua.
+     - frames: problema di qcs
+     - collocations: porre un problema; sollevare un problema; il problema principale
+  3. [A2] esercizio in cui bisogna trovare un risultato partendo da alcuni dati
+     - example: Non riesco a capire questo problema di geometria.
+     - collocations: problema di matematica; risolvere un problema; impostare un problema
+
+### 8. piacere
+
+#### Entry A
+
+**Lexeme 1: piacere**, VERB
+- grammar: conjugation 2; irregular True; auxiliary be
+- said: /pja.ˈtʃe.re/ piacére (it-IT)
+- forms: piaccio [Mood=Ind, Number=Sing, Person=1, Tense=Pres, VerbForm=Fin] piàccio; piaci [Mood=Ind, Number=Sing, Person=2, Tense=Pres, VerbForm=Fin] piàci; piace [Mood=Ind, Number=Sing, Person=3, Tense=Pres, VerbForm=Fin] piàce; piacciamo [Mood=Ind, Number=Plur, Person=1, Tense=Pres, VerbForm=Fin] piacciàmo; piacciono [Mood=Ind, Number=Plur, Person=3, Tense=Pres, VerbForm=Fin] piàcciono; piacqui [Mood=Ind, Number=Sing, Person=1, Tense=Past, VerbForm=Fin] piàcqui; piacque [Mood=Ind, Number=Sing, Person=3, Tense=Past, VerbForm=Fin] piàcque; piacerò [Mood=Ind, Number=Sing, Person=1, Tense=Fut, VerbForm=Fin] piacerò; piaccia [Mood=Sub, Number=Sing, Person=1, Tense=Pres, VerbForm=Fin] piàccia; piaciuto [Tense=Past, VerbForm=Part] piaciùto
+  1. [A1] essere gradito a qualcuno, suscitando interesse, simpatia o ammirazione
+     - example: Mi piace passeggiare lungo il fiume quando fa fresco.
+     - frames: piacere a qcn; piacere + inf
+     - collocations: piacere da morire; piacere un sacco
+     - grammar: valency Intr
+  2. [B1] provare attrazione o simpatia reciproca, oppure apprezzare se stessi
+     - example: Si sono piaciuti subito e da allora escono sempre insieme.
+     - grammar: valency Refl; auxiliary be; note used reflexively or reciprocally (each other)
+**Lexeme 2: piacere**, NOUN
+- grammar: gender Masc; countability Both
+- said: /pja.ˈtʃe.re/ piacére (it-IT)
+  1. [A2] sensazione gradevole di gioia, soddisfazione o benessere fisico o mentale
+     - example: Leggere un romanzo davanti al camino è un vero piacere.
+     - collocations: con piacere; fare piacere; provare piacere; avere il piacere
+     - opposites: dispiacere
+  2. [A2] favore o cortesia che si fa o si chiede a qualcuno
+     - example: Puoi farmi un piacere e comprare il pane tornando a casa?
+     - collocations: fare un piacere; chiedere un piacere; per piacere
+     - grammar: countability Count
+  3. [B2] volontà, desiderio o libera scelta di una persona
+     - example: Puoi scegliere a piacere il colore della copertina del quaderno.
+     - collocations: a piacere; a proprio piacere
+     - grammar: countability Mass
+- relations: derived_from piacere (VERB)
+**Lexeme 3: piacere**, INTJ
+- said: /pja.ˈtʃe.re/ piacére (it-IT)
+  1. [A1] si usa per salutare con cortesia qualcuno che si conosce per la prima volta
+     - example: Piacere, sono il nuovo vicino del terzo piano.
+
+#### Entry B
+
+**Lexeme 1: piacere**, VERB
+- grammar: conjugation 2; irregular True; valency Intr; auxiliary be; note the person who likes is the indirect object: mi piace, ti piacciono
+- said: /pja.ˈtʃe.re/ piacére (it-IT)
+- forms: piaccio [Mood=Ind, Tense=Pres, Person=1, Number=Sing, VerbForm=Fin] piàccio; piaci [Mood=Ind, Tense=Pres, Person=2, Number=Sing, VerbForm=Fin] piàci; piace [Mood=Ind, Tense=Pres, Person=3, Number=Sing, VerbForm=Fin] piàce; piacciamo [Mood=Ind, Tense=Pres, Person=1, Number=Plur, VerbForm=Fin] piacciàmo; piacciono [Mood=Ind, Tense=Pres, Person=3, Number=Plur, VerbForm=Fin] piàcciono; piacqui [Mood=Ind, Tense=Past, Person=1, Number=Sing, VerbForm=Fin] piàcqui; piacque [Mood=Ind, Tense=Past, Person=3, Number=Sing, VerbForm=Fin] piàcque; piacerò [Mood=Ind, Tense=Fut, Person=1, Number=Sing, VerbForm=Fin] piacerò; piaccia [Mood=Sub, Tense=Pres, Person=1,2,3, Number=Sing, VerbForm=Fin] piàccia; piaciuto [Tense=Past, VerbForm=Part] piaciùto
+  1. [A1] risultare gradito, dare una sensazione gradevole a qualcuno
+     - example: Mi piace molto la cucina di mia nonna.
+     - frames: qcs piace a qcn; a qcn piace + inf
+     - collocations: piacere molto; piacere da morire; piacere un sacco; piacere a tutti
+  2. [A2] suscitare in qualcuno attrazione fisica o interesse amoroso
+     - example: Credo proprio di piacere a quel ragazzo della mia classe.
+     - frames: qcn piace a qcn
+**Lexeme 2: piacere**, NOUN
+- grammar: gender Masc; countability Both
+- said: /pja.ˈtʃe.re/ piacére (it-IT)
+  1. [A2] sensazione di gioia e soddisfazione, o ciò che la procura
+     - example: Leggere un buon libro la sera è per me un grande piacere.
+     - frames: fare piacere a qcn
+     - collocations: con piacere; provare piacere; i piaceri della vita; a piacere
+     - grammar: countability Mass, mainly
+     - opposites: dispiacere
+  2. [A2] aiuto o cortesia che si fa a qualcuno
+     - example: Mi fai un piacere e chiudi la finestra della cucina?
+     - collocations: fare un piacere; chiedere un piacere; per piacere
+     - grammar: countability Count
+- relations: derived_from piacere (VERB)
+**Lexeme 3: piacere**, INTJ
+- said: /pja.ˈtʃe.re/ piacére (it-IT)
+  1. [A1] usato per salutare quando si viene presentati a qualcuno
+     - example: Piacere, sono la nuova vicina del terzo piano.
+     - collocations: piacere mio; molto piacere; tanto piacere
+- relations: derived_from piacere (NOUN)
+
+### 9. bisognare
+
+#### Entry A
+
+**Lexeme 1: bisognare**, VERB
+- grammar: conjugation 1; irregular False; valency Impers; auxiliary be; note used only in the third person singular
+- said: /bi.zoɲ.ˈɲa.re/ bisognàre (it-IT)
+  1. [A2] essere necessario o opportuno che qualcosa avvenga o sia fatto
+     - example: Domani bisogna partire presto per evitare il traffico.
+     - frames: bisogna + inf; bisogna che + cong
+     - collocations: bisogna dire; bisogna vedere; bisogna ammettere
+- relations: derived_from bisogno (NOUN)
+
+#### Entry B
+
+**Lexeme 1: bisognare**, VERB
+- grammar: conjugation 1; irregular False; auxiliary be; note defective: used only in the third person; compound tenses are rare
+- said: /bi.zoɲ.ˈɲa.re/ bisognàre (it-IT)
+  1. [A2] essere necessario o opportuno fare qualcosa
+     - example: Per arrivare in tempo bisogna partire prima delle sette.
+     - frames: bisogna + inf; bisogna che + cong
+     - collocations: bisogna dire che; bisogna ammettere che; bisogna vedere; non bisogna
+     - grammar: valency Impers
+  2. [C1] essere necessario a qualcuno, servire
+     - example: Per finire il lavoro ci bisognano almeno due settimane.
+     - frames: qcs bisogna a qcn
+     - labels: style literary
+     - grammar: valency Intr; note used in the third person singular and plural, agreeing with what is needed
+- relations: derived_from bisogno (NOUN)
+
+### 10. figo
+
+#### Entry A
+
+**Lexeme 1: figo**, ADJ
+- grammar: comparable True
+- said: /ˈfi.ɡo/ fìgo (it-IT, figo), /ˈfi.ko/ fìco (it-IT, fico)
+- spellings: figo (it-IT); fico (it-IT)
+  1. [B1] di aspetto molto bello e attraente
+     - example: Il nuovo collega di mia sorella è proprio figo.
+     - labels: formality informal
+  2. [B1] che piace molto perché bello, originale o di moda
+     - example: Ieri sera abbiamo visto un film davvero figo al cinema.
+     - collocations: che figo
+     - labels: formality informal
+**Lexeme 2: figo**, NOUN
+- grammar: gender Masc; countability Count
+- said: /ˈfi.ɡo/ fìgo (it-IT, figo), /ˈfi.ko/ fìco (it-IT, fico)
+- spellings: figo (it-IT); fico (it-IT)
+  1. [B2] ragazzo o uomo molto bello e attraente
+     - example: Si crede un gran figo, ma nessuno lo sopporta.
+     - collocations: fare il figo; un gran figo
+     - labels: formality informal
+- relations: derived_from figo (ADJ)
+
+#### Entry B
+
+**Lexeme 1: figo**, ADJ
+- grammar: comparable True
+- said: /ˈfi.ɡo/ fìgo (it-IT)
+  1. [B1] molto bello, interessante, alla moda o degno di ammirazione
+     - example: Abbiamo scoperto un locale davvero figo vicino alla stazione centrale.
+     - labels: formality informal
+  2. [B1] molto attraente, affascinante e curato nell’aspetto fisico
+     - example: Tutti in classe pensano che il nuovo compagno sia molto figo.
+     - labels: formality informal
+**Lexeme 2: figo**, NOUN
+- grammar: gender Masc; countability Count
+- said: /ˈfi.ɡo/ fìgo (it-IT)
+  1. [B2] persona molto attraente, brillante o che ostenta sicurezza e stile
+     - example: Smettila di fare il figo davanti a tutti e aiutaci a pulire.
+     - collocations: fare il figo
+     - labels: formality informal
+- relations: derived_from figo (ADJ)
+
+### 11. casino
+
+#### Entry A
+
+**Lexeme 1: casino**, NOUN
+- grammar: gender Masc
+- said: /ka.ˈzi.no/ casìno (it-IT)
+  1. [B1] grande confusione, disordine o rumore fastidioso in un luogo o in una situazione
+     - example: I vicini hanno fatto un tale casino che non ho chiuso occhio.
+     - collocations: fare casino; fare un casino; che casino; piantare un casino; combinare un casino
+     - labels: formality informal
+     - grammar: countability Both
+  2. [B2] situazione molto complicata o problema difficile da gestire e risolvere
+     - example: Ho perso le chiavi e ora mi trovo in un bel casino.
+     - collocations: essere in un casino; mettersi in un casino; uscire da un casino
+     - labels: formality informal
+     - grammar: countability Count
+  3. [B2] quantità molto grande di persone, cose o tempo
+     - example: Alla festa c’era un casino di gente e non si passava.
+     - frames: un casino di qcn/qcs
+     - labels: formality informal
+     - grammar: countability Count; number Sing
+  4. [C1] locale in cui si esercita la prostituzione
+     - example: In quel vecchio romanzo i personaggi frequentano spesso un casino del centro.
+     - labels: formality informal
+     - grammar: countability Count
+  5. [C2] piccola costruzione in campagna usata un tempo per il riposo o la caccia
+     - example: Abbiamo visitato un antico casino di caccia immerso nel bosco.
+     - collocations: casino di caccia
+     - labels: time dated
+     - grammar: countability Count
+- relations: confusable casinò (NOUN): spelled almost the same, but casinò (stressed on the final o) means a gambling house
+
+#### Entry B
+
+**Lexeme 1: casino**, NOUN
+- grammar: gender Masc; countability Count
+- said: /ka.ˈzi.no/ casìno (it-IT)
+  1. [B1] situazione di grande disordine, confusione e rumore
+     - example: Stasera i vicini stanno facendo un casino incredibile.
+     - collocations: fare casino; che casino; un casino infernale
+     - labels: formality informal
+  2. [B2] situazione difficile e complicata, o errore che la provoca
+     - example: Se il capo scopre l’errore, siamo davvero nei casini.
+     - collocations: essere nei casini; mettersi nei casini; combinare un casino; un bel casino
+     - labels: formality informal
+  3. [B2] quantità molto grande di persone o di cose
+     - example: Al concerto c’era un casino di gente davanti al palco.
+     - frames: un casino di qcs
+     - collocations: un casino di gente; un casino di soldi; piacere un casino
+     - labels: formality informal
+     - grammar: countability Count; note only in the singular with un; un casino also used as an adverb: very much
+  4. [C1] casa dove si pratica la prostituzione
+     - example: Nel romanzo il protagonista passa le notti in un casino di periferia.
+     - labels: formality informal, time dated
+  5. [C1] piccola villa di campagna usata per la caccia o lo svago
+     - example: Il principe fece costruire un casino di caccia in mezzo al bosco.
+     - collocations: casino di caccia
+- relations: derived_from casa (NOUN), for sense 5 only; confusable casinò (NOUN): casinò, stressed on the last syllable, is a gambling house
+
+2026-12-01T22:36:11.631949Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:64462/stream)")))
+2026-12-01T22:36:11.682003Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:64542/stream)")))
+2026-12-01T22:36:11.699910Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:64342/stream)")))
+2026-12-01T22:36:11.732410Z ERROR codex_skills_extension::host_service: failed to install system skills: io error while remove existing system skills dir: Directory not empty (os error 39)
+2026-12-01T22:36:12.674999Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:64462/stream)")))
+2026-12-01T22:36:12.710870Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:64542/stream)")))
+2026-12-01T22:36:12.731119Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:64342/stream)")))
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+I’ll check the disputed senses and usage labels against Italian dictionaries, then apply your fault categories to each pair.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+web search: 
+web search: 
+web search: 
+web search: 
+web search: casino volgare popolare casa di prostituzione un casino avverbio casini dizionario italiano De Mauro Sabatini Coletti ...
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: uovo dizionario italiano cellula uovo alimento oggetto forma di uovo de mauro uovo ...
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: ancora avverbio ancor pesca frutto color pesca aggettivo pesca pescato dizionario italiano De Mauro ...
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: piacere verbo piacersi sostantivo a piacere volontà dizionario italiano De Mauro Sabatini Coletti ...
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+web search: 
+hook: PreToolUse Completed
+web search: 
+hook: PreToolUse Completed
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: https://dizionario.internazionale.it/parola/piacere
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: https://dizionario.internazionale.it/parola/figo
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: https://dizionario.internazionale.it/parola/braccio
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: https://dizionario.internazionale.it/parola/uovo
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: https://dizionario.internazionale.it/parola/stato
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: https://dizionario.internazionale.it/parola/pesca
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: https://dizionario.internazionale.it/parola/casino
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: https://dizionario.internazionale.it/parola/ancora
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: https://dizionario.internazionale.it/parola/problema
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: https://dizionario.internazionale.it/parola/bisognare
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: https://dizionario.internazionale.it/parola/porto
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: dizionario pò rto vino pòrto porto vino invariabile plurale porti porto franco porto d'armi pòrto Treccani Garzanti Pronuncia porto vino Porto
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: https://www.treccani.it/vocabolario/bisognare/
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: stato stato federato autorità pubblica lo Stato dizionario italiano stato Sabatini Coletti stato federale
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: casino registro colloquiale volgare casino casino di caccia parola viva bordello volgare Treccani Garzanti Zingarelli
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: problema bambino problema aggettivo invariabile ragazzo problema dizionario problema persona uso appositivo Garzanti Treccani Sabatini Coletti problema
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: bisognare ci bisognano regionale toscano letterario raro italiano Sabatini Coletti esempio bisognare ausiliare
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: porto porto vino invariabile porto porto nome plurale porto di spedizione porto d'armi spesa porto Sabatini Coletti Garzanti porto verbo e tre nomi
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: uovo dizionario italiano per stranieri uovo cambridge egg cell ovulo cellula uomo uovo garzanti significato
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: braccio braccia bracci plurali figurato manodopera bracci umani singolarmente Treccani Accademia Crusca
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: pesca pesca del giorno pescato del giorno Italian menu pesca del giorno espressione pesca di beneficenza etimologia pescare
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: figo fare il figo atteggiarsi fico volgare giovanile linguaggio italiano figo Zingarelli Sabatini Coletti Garzanti figo persona
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: stato stato federato stato istituzioni Stato apparato dizionario italiano Cambridge italiano inglese stato USA stato civile
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: pesca di beneficenza pesca miracolos[a] pesca significato andare a pesca di notizie italiano Sabatini Coletti pesca color pesca
+web search: porto porto wine Grazie porti plurale vini porto invariabile il porto dolce secco definizione Porto vino secco IVDP
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+web search: casino pronuncia casìno kaˈzino kaˈsino DOP DiPI varianti dizionario
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: piacersi dizionario italiano piacersi piacersi allo specchio reciproco piacere a qualcuno mi piace il mio aspetto conto a piacere
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: figo figo grossolano volgare linguaggio colloquiale figo lingua italiana oggigiorno registro Accademia della Crusca
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: casino volgare parola fare casino colloquiale registro basso Devoto Oli Sabatini Coletti casino bordello significato casino volgare
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: porto detenzione arma porto d'armi acquisto nulla osta polizia di stato porto d'armi detenzione Italia
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: "ancora e ancora" italiano calco inglese dizionario ripetutamente ancora e ancora usato
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: https://dictionary.cambridge.org/dictionary/italian-english/piacere
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: https://dictionary.cambridge.org/dictionary/italian-english/pesca
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: https://dizionari.corriere.it/dizionario_italiano/C/casino.shtml
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: https://dizionari.corriere.it/dizionario_italiano/B/braccio.shtml
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: figo italiano inglese cambridge figo cool guy slang volgare figo adjective noun
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: pesca di beneficenza pesca nuovo De Mauro pesca estrazione premi «der.» pesca lotteria pesca pescare biglietti
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: casino kaˈzino casino kaˈsino dizionario Dipionline casino /ka'zi
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: porto vino dizionario De Mauro s.m.inv. Cambridge Garzanti porti nome vino invariabile
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: "stato" "federazione" stato della California dizionario italiano Stato apparato significato istituzioni
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: "ancor oggi" "ancor più" troncamento ancora davanti ancor uso italiano oggi prima
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: bisogna dire che bisogna vedere bisogna ammettere che locuzioni bisogna dirlo espressioni italiano
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+Two distinctions affect the grading. *Pesca* has an invariable colour use, visible in *due camicie pesca*. And *bisognare* can take a plural subject, so A’s “only in the third person singular” is too strong. [De Mauro on *pesca*](https://dizionario.internazionale.it/parola/pesca_2) · [Treccani on *bisognare*](https://www.treccani.it/vocabolario/bisognare/)
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+web search: 
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: ancora ancora nel senso di tutt'al più frase dizionario encore verbo andare ancora ancora accettabile italiano ancora ancora
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: pèsca color pesca parola pesca dizionario italiano pesca noce buccia liscia treccani pesca
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: "stato interessante" eufemismo antiquato dizionario Treccani stato interessante
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: braccio traduzione italiano inglese braccio Cambridge wing building arm of sea workforce braccia
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: stati civili diversi stati giuridici stati della persona matrimonio dizionario statut personale i diversi stati civili possibili
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: casino accezione scenata sfuriata un casino dizionario Garzanti casino putiferio dare in escandescenze
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: porto vino invariabile porto vini de mauro olivetti garzanti sabatini vino porto porti plurale "invar" 
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: "casino" "kaˈzino" italiano casìno pronuncia casino kaˈsino Canepari casino pronuncia moderna
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: "porto" vino "s.m.inv." porto vino plurale 'porto' dizionario Sabatini Coletti
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: figo italiano inglese slang vulgar parola figo garzanti familiare basso registro volgare fare il figo
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: trovarsi in un casino nei casini collocazione italiano essere in un casino uscire da un casino nei casini dizionario
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: pescato del giorno pesca del giorno menu italiano pescato del giorno significa ristorante
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: uovo italiano inglese camera ovulo pollo uovo (ovulo) ovum biologia Cambridge GLOBAL ovulo
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: il piacere è tutto mio piacere mio rispondere piacere formula presentazioni piacere mio italiano dizionario
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: porto d'armi dizionario italiano generale origine porto d'armi portare con sé oggetti porto di coltello porto di bastone porto d'armi significato Treccani
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: casino italiano inglese Cambridge adjective colloquial vulgar baccano brothel casino fare un casino colloquial volgare termine
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: "fare il figo" atteggiarsi "figo" dizionario figo fighetto ostenta uomo
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: bisognare Sabatini Coletti lett. essere necessario a qualcuno bisogna a qualcuno dizionari letterario
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: "casino" casino di caccia antico casini di caccia oggi termine dizionario storico edificio casino di caccia datato
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: problema accent plural problemi /proˈblɛmi/ problemi DOP aperta plurale
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: porto vino plurale "invariabile" dizionario Olivetti pòrto vino invariabile vino i porto
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: per ancora e ancora anglicismo calco "ancora e ancora" traduzione quel che si dice italiano over and over again
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+I found two issues in *porto* that matter for learners. The wine can be dry, and Treccani records an invariable plural. A’s pistol example also confuses possession with carrying. [Treccani on the wine](https://www.treccani.it/vocabolario/porto5/) · [Carabinieri on possession and carrying](https://www.carabinieri.it/in-vostro-aiuto/servizi/come-fare-per/armi)
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: https://dizionario.internazionale.it/parola/stato_3
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: https://dizionario.internazionale.it/parola/porto_3
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: piacere interiezione piacere s.m. interiezione presentazioni uso interiettivo dizionario italiano interiezioni improprie piacere
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: site:dizionario.internazionale.it piacere piacere mio a piacere (loc.) a volontà
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: https://dizionario.internazionale.it/parola/porto_2
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+```json
+{"id":1,"better":"A","why":"A teaches the common short form ancor and gives a definition of àncora that also works for a boat on a lake.","A":[{"fault":"wording","where":"adverb 1","what":"The definition explains still, but leaves the learner to infer the not-yet meaning of non ancora."},{"fault":"missing-minor","where":"adverb","what":"Ancora, often repeated as ancora ancora, can express a qualified concession: Quello, ancora ancora, lo accetterei."}],"B":[{"fault":"missing-minor","where":"adverb","what":"The concessive use, especially ancora ancora meaning ‘just possibly’ or ‘at a pinch’, is missing."},{"fault":"wording","where":"noun 1","what":"Di ferro and in mare are too narrow. An anchor can be made of steel and used on inland water."}]}
+{"id":2,"better":"B","why":"B distinguishes fishing from the catch itself, so a learner can interpret both andare a pesca and una pesca abbondante.","A":[{"fault":"missing-minor","where":"pésca, noun","what":"The catch, meaning the fish or other animals caught, is missing."},{"fault":"missing-minor","where":"lexemes","what":"Pèsca is also an invariable colour adjective and masculine colour noun, as in due camicie pesca and il pesca."},{"fault":"wording","where":"pèsca, fruit definition","what":"Buccia vellutata excludes smooth-skinned varieties such as the pesca noce."},{"fault":"collocation","where":"pésca 2","what":"“Biglietto della pesca” is an ordinary description of a ticket for that particular draw."}],"B":[{"fault":"missing-minor","where":"lexemes","what":"Color pesca hints at the colour but does not teach the invariable adjective or masculine colour noun."},{"fault":"wording","where":"pèsca, fruit definition","what":"The requirement for velvety skin excludes the entry’s own pesca noce."},{"fault":"wording","where":"pésca 3","what":"The prizes need not be small."}]}
+{"id":3,"better":"B","why":"B explains the legal or social status asked for on forms and avoids making independence a requirement for a political state.","A":[{"fault":"wording","where":"noun 2","what":"Territorio indipendente excludes a constituent state such as lo stato della California."},{"fault":"missing-core","where":"noun 2","what":"Lo Stato can mean the public authorities or institutions, as in lavorare per lo Stato. The definition gives only the political community."},{"fault":"missing-minor","where":"noun 1","what":"Stato civile appears in the list, but the meaning ‘a person’s legal or social status’ is unexplained."}],"B":[{"fault":"missing-core","where":"noun 2","what":"The example uses lo Stato as the public authority responsible for education, a meaning the definition of a community of people leaves unexplained."},{"fault":"claim","where":"noun 3, countability","what":"Mass is too restrictive for a legal or social status. Un diverso stato giuridico and diversi stati giuridici are ordinary count uses."},{"fault":"collocation","where":"noun 3","what":"“Stato di famiglia” normally identifies a household record or its composition. The gloss about one person’s legal position does not explain it."}]}
+{"id":4,"better":"B","why":"B explains the shipping charge and andare in porto, and its example avoids A’s consequential confusion between possessing and carrying a pistol.","A":[{"fault":"fact","where":"noun 3, example","what":"The example says that possessing a pistol requires a carry licence. Possession and carrying are distinct."},{"fault":"wording","where":"noun 3","what":"Tenere con sé un oggetto is too broad for ordinary usage, and the definition misses the permit itself in avere il porto d’armi."},{"fault":"missing-minor","where":"noun","what":"The carriage or shipping charge in franco di porto and porto assegnato is missing."},{"fault":"wording","where":"noun 1","what":"Tratto di costa attrezzato excludes natural harbours and obscures river ports."},{"fault":"wording","where":"noun 4","what":"Port can also be dry or semi-dry."},{"fault":"fact","where":"lexemes, wine","what":"The grouping conceals a difference in inflection. Treccani records the wine name as invariable, whereas the plural for harbours is porti."}],"B":[{"fault":"wording","where":"noun 1","what":"Sulla costa obscures the ordinary use of porto for an inland river port."},{"fault":"wording","where":"noun 3","what":"The definition gives the act of carrying, but avere il porto d’armi in the example means having the permit."},{"fault":"claim","where":"noun 3","what":"Solo con una licenza makes a blanket legal restriction part of the word’s meaning."},{"fault":"wording","where":"noun 5","what":"Dolce excludes dry and semi-dry port."},{"fault":"fact","where":"lexemes, wine","what":"The single lexeme obscures the invariable wine name recorded by Treccani and the harbour plural porti."}]}
+{"id":5,"better":"B","why":"B explains why eggs belong in the cake example and gives the egg-shaped-object sense without limiting it to Easter gifts.","A":[{"fault":"wording","where":"noun 1","what":"Da cui nasce il piccolo makes hatching sound inevitable and leaves out the ordinary food use illustrated by the unfertilised eggs in a cake."},{"fault":"wording","where":"noun 2","what":"Regalato a Pasqua excludes objects such as un uovo di alabastro displayed as an ornament."},{"fault":"collocation","where":"noun 2","what":"“Rompere l’uovo” is freely formed and adds little to the two established chocolate-egg expressions."}],"B":[]}
+{"id":6,"better":"A","why":"A connects the two plurals to their usual meanings and explains the figurative use in il braccio destro and il braccio armato.","A":[{"fault":"claim","where":"plural note","what":"I bracci for all other senses is too categorical. The figurative plural meaning workers or labour is le braccia."},{"fault":"missing-minor","where":"noun","what":"The workforce meaning of braccia is missing, as in servono braccia per la raccolta."},{"fault":"wording","where":"noun 2","what":"A braccio di mare can be a narrow stretch between two coasts, with no identifiable central body from which it branches."}],"B":[{"fault":"missing-core","where":"noun","what":"The person or group that acts for someone else is missing, including the familiar braccio destro."},{"fault":"missing-minor","where":"noun","what":"Le braccia can mean the workers available to do manual labour. This use also helps explain the choice of plural."}]}
+{"id":7,"better":"B","why":"B distinguishes a difficulty to overcome, a question to investigate and a school exercise, each with an example that shows the difference.","A":[{"fault":"claim","where":"noun 3, register","what":"Calling a person un problema need not be informal."},{"fault":"split","where":"noun 3 versus noun 1","what":"The cosa part and the example about the dog largely repeat the ordinary difficulty sense. The distinct figurative use concerns a person who is difficult to understand or deal with."},{"fault":"wording","where":"noun 3","what":"Continue makes repeated trouble a requirement."}],"B":[{"fault":"missing-minor","where":"noun","what":"A person who is difficult to understand or deal with can themselves be called un problema."},{"fault":"collocation","where":"noun 2","what":"“Il problema principale” is a freely formed description with the general adjective principale."}]}
+{"id":8,"better":"A","why":"A covers piacersi and explains the choice expressed by a piacere, while B gives the clearer account of who likes what.","A":[{"fault":"wording","where":"verb 1, infinitive frame","what":"Piacere + inf hides the roles a learner needs in mi piace nuotare: nuotare is the subject and mi identifies the person who likes it."},{"fault":"wording","where":"verb 1","what":"The entry makes attraction explicit only in the reciprocal sense, although mi piace Luca can express one-sided romantic interest."},{"fault":"wording","where":"noun 1","what":"The definition gives only the feeling. In the example, un vero piacere names the activity that gives that feeling."},{"fault":"missing-minor","where":"verb","what":"The verb can also express someone’s will or choice, as in fa’ come ti pare e piace."},{"fault":"collocation","where":"noun 1","what":"“Avere il piacere” leaves the usual complement unmarked. The useful frame is avere il piacere di fare qualcosa."}],"B":[{"fault":"missing-minor","where":"verb","what":"The reflexive and reciprocal uses of piacersi are missing, as in oggi mi piaccio and si sono piaciuti subito."},{"fault":"missing-minor","where":"verb","what":"The will or choice expressed by the verb in come ti pare e piace is missing."},{"fault":"missing-minor","where":"noun","what":"Personal preference or discretion is missing. Sale a piacere tells the reader to choose the amount."},{"fault":"collocation","where":"noun 1","what":"“A piacere” is misplaced under the feeling of pleasure."},{"fault":"collocation","where":"verb 1","what":"“Piacere molto” and “piacere a tutti” are freely predictable combinations already explained by the definition and frame."}]}
+{"id":9,"better":"B","why":"B shows both the everyday impersonal bisogna and the rarer personal construction in which a plural subject takes bisognano.","A":[{"fault":"claim","where":"verb, grammar note","what":"Only in the third person singular is too strong. A plural subject is possible in the personal use."},{"fault":"missing-minor","where":"verb","what":"The sense ‘to be needed by someone’, as in mi bisognerebbero due giorni, is missing."}],"B":[{"fault":"claim","where":"verb 2, style","what":"Literary is too restrictive. The personal construction is uncommon but also occurs outside literary writing."},{"fault":"collocation","where":"verb 1","what":"“Bisogna dire che” and “bisogna ammettere che” end with an open clause position. They belong in frames with that position marked."},{"fault":"collocation","where":"verb 1","what":"“Non bisogna” gives ordinary negation and leaves the action unspecified."}]}
+{"id":10,"better":"B","why":"B explains why someone can be called un figo for style, confidence or ability, which makes fare il figo intelligible.","A":[{"fault":"wording","where":"noun 1","what":"Restricting un figo to a handsome man leaves out someone admired for being capable, stylish or cool, and fails to explain the showing-off in fare il figo."},{"fault":"fact","where":"adjective and noun, spellings","what":"Fico is a genuine variant word, but its spoken and inflected forms differ: fico/fichi and figo/fighi. Listing both as spellings of one lexeme conflicts with the stated lexeme rule."}],"B":[{"fault":"wording","where":"adjective 2","what":"Curato nell’aspetto makes careful grooming a requirement for physical attractiveness."},{"fault":"wording","where":"noun 1","what":"Ostenta blurs the difference between being admired and acting as if one deserves admiration. The showing-off reading is especially characteristic of fare il figo."}]}
+{"id":11,"better":"B","why":"B teaches the everyday expressions essere nei casini and piacere un casino, including the adverbial meaning ‘very much’.","A":[{"fault":"missing-minor","where":"noun 3","what":"The adverbial use of un casino is missing, as in mi sono divertito un casino."},{"fault":"collocation","where":"noun 2","what":"“Essere in un casino” and “mettersi in un casino” crowd out the more characteristic essere nei casini and mettersi nei casini."},{"fault":"claim","where":"noun 5, time label","what":"Casino di caccia is still the ordinary name for that kind of historical building. The age of the building does not make the expression dated."}],"B":[{"fault":"claim","where":"noun 1, inherited countability","what":"Count alone misses ordinary mass use for noise or disorder, as in qui c’è troppo casino."},{"fault":"wording","where":"noun 1","what":"Disordine, confusione e rumore suggests all three must occur together. A silent, untidy room can also be un casino."},{"fault":"claim","where":"noun 4, time label","what":"Dated is too strong for the brothel sense, which remains current in colloquial Italian."}]}
+```
+hook: Stop
+hook: Stop Completed
+tokens used
+104,149
+```json
+{"id":1,"better":"A","why":"A teaches the common short form ancor and gives a definition of àncora that also works for a boat on a lake.","A":[{"fault":"wording","where":"adverb 1","what":"The definition explains still, but leaves the learner to infer the not-yet meaning of non ancora."},{"fault":"missing-minor","where":"adverb","what":"Ancora, often repeated as ancora ancora, can express a qualified concession: Quello, ancora ancora, lo accetterei."}],"B":[{"fault":"missing-minor","where":"adverb","what":"The concessive use, especially ancora ancora meaning ‘just possibly’ or ‘at a pinch’, is missing."},{"fault":"wording","where":"noun 1","what":"Di ferro and in mare are too narrow. An anchor can be made of steel and used on inland water."}]}
+{"id":2,"better":"B","why":"B distinguishes fishing from the catch itself, so a learner can interpret both andare a pesca and una pesca abbondante.","A":[{"fault":"missing-minor","where":"pésca, noun","what":"The catch, meaning the fish or other animals caught, is missing."},{"fault":"missing-minor","where":"lexemes","what":"Pèsca is also an invariable colour adjective and masculine colour noun, as in due camicie pesca and il pesca."},{"fault":"wording","where":"pèsca, fruit definition","what":"Buccia vellutata excludes smooth-skinned varieties such as the pesca noce."},{"fault":"collocation","where":"pésca 2","what":"“Biglietto della pesca” is an ordinary description of a ticket for that particular draw."}],"B":[{"fault":"missing-minor","where":"lexemes","what":"Color pesca hints at the colour but does not teach the invariable adjective or masculine colour noun."},{"fault":"wording","where":"pèsca, fruit definition","what":"The requirement for velvety skin excludes the entry’s own pesca noce."},{"fault":"wording","where":"pésca 3","what":"The prizes need not be small."}]}
+{"id":3,"better":"B","why":"B explains the legal or social status asked for on forms and avoids making independence a requirement for a political state.","A":[{"fault":"wording","where":"noun 2","what":"Territorio indipendente excludes a constituent state such as lo stato della California."},{"fault":"missing-core","where":"noun 2","what":"Lo Stato can mean the public authorities or institutions, as in lavorare per lo Stato. The definition gives only the political community."},{"fault":"missing-minor","where":"noun 1","what":"Stato civile appears in the list, but the meaning ‘a person’s legal or social status’ is unexplained."}],"B":[{"fault":"missing-core","where":"noun 2","what":"The example uses lo Stato as the public authority responsible for education, a meaning the definition of a community of people leaves unexplained."},{"fault":"claim","where":"noun 3, countability","what":"Mass is too restrictive for a legal or social status. Un diverso stato giuridico and diversi stati giuridici are ordinary count uses."},{"fault":"collocation","where":"noun 3","what":"“Stato di famiglia” normally identifies a household record or its composition. The gloss about one person’s legal position does not explain it."}]}
+{"id":4,"better":"B","why":"B explains the shipping charge and andare in porto, and its example avoids A’s consequential confusion between possessing and carrying a pistol.","A":[{"fault":"fact","where":"noun 3, example","what":"The example says that possessing a pistol requires a carry licence. Possession and carrying are distinct."},{"fault":"wording","where":"noun 3","what":"Tenere con sé un oggetto is too broad for ordinary usage, and the definition misses the permit itself in avere il porto d’armi."},{"fault":"missing-minor","where":"noun","what":"The carriage or shipping charge in franco di porto and porto assegnato is missing."},{"fault":"wording","where":"noun 1","what":"Tratto di costa attrezzato excludes natural harbours and obscures river ports."},{"fault":"wording","where":"noun 4","what":"Port can also be dry or semi-dry."},{"fault":"fact","where":"lexemes, wine","what":"The grouping conceals a difference in inflection. Treccani records the wine name as invariable, whereas the plural for harbours is porti."}],"B":[{"fault":"wording","where":"noun 1","what":"Sulla costa obscures the ordinary use of porto for an inland river port."},{"fault":"wording","where":"noun 3","what":"The definition gives the act of carrying, but avere il porto d’armi in the example means having the permit."},{"fault":"claim","where":"noun 3","what":"Solo con una licenza makes a blanket legal restriction part of the word’s meaning."},{"fault":"wording","where":"noun 5","what":"Dolce excludes dry and semi-dry port."},{"fault":"fact","where":"lexemes, wine","what":"The single lexeme obscures the invariable wine name recorded by Treccani and the harbour plural porti."}]}
+{"id":5,"better":"B","why":"B explains why eggs belong in the cake example and gives the egg-shaped-object sense without limiting it to Easter gifts.","A":[{"fault":"wording","where":"noun 1","what":"Da cui nasce il piccolo makes hatching sound inevitable and leaves out the ordinary food use illustrated by the unfertilised eggs in a cake."},{"fault":"wording","where":"noun 2","what":"Regalato a Pasqua excludes objects such as un uovo di alabastro displayed as an ornament."},{"fault":"collocation","where":"noun 2","what":"“Rompere l’uovo” is freely formed and adds little to the two established chocolate-egg expressions."}],"B":[]}
+{"id":6,"better":"A","why":"A connects the two plurals to their usual meanings and explains the figurative use in il braccio destro and il braccio armato.","A":[{"fault":"claim","where":"plural note","what":"I bracci for all other senses is too categorical. The figurative plural meaning workers or labour is le braccia."},{"fault":"missing-minor","where":"noun","what":"The workforce meaning of braccia is missing, as in servono braccia per la raccolta."},{"fault":"wording","where":"noun 2","what":"A braccio di mare can be a narrow stretch between two coasts, with no identifiable central body from which it branches."}],"B":[{"fault":"missing-core","where":"noun","what":"The person or group that acts for someone else is missing, including the familiar braccio destro."},{"fault":"missing-minor","where":"noun","what":"Le braccia can mean the workers available to do manual labour. This use also helps explain the choice of plural."}]}
+{"id":7,"better":"B","why":"B distinguishes a difficulty to overcome, a question to investigate and a school exercise, each with an example that shows the difference.","A":[{"fault":"claim","where":"noun 3, register","what":"Calling a person un problema need not be informal."},{"fault":"split","where":"noun 3 versus noun 1","what":"The cosa part and the example about the dog largely repeat the ordinary difficulty sense. The distinct figurative use concerns a person who is difficult to understand or deal with."},{"fault":"wording","where":"noun 3","what":"Continue makes repeated trouble a requirement."}],"B":[{"fault":"missing-minor","where":"noun","what":"A person who is difficult to understand or deal with can themselves be called un problema."},{"fault":"collocation","where":"noun 2","what":"“Il problema principale” is a freely formed description with the general adjective principale."}]}
+{"id":8,"better":"A","why":"A covers piacersi and explains the choice expressed by a piacere, while B gives the clearer account of who likes what.","A":[{"fault":"wording","where":"verb 1, infinitive frame","what":"Piacere + inf hides the roles a learner needs in mi piace nuotare: nuotare is the subject and mi identifies the person who likes it."},{"fault":"wording","where":"verb 1","what":"The entry makes attraction explicit only in the reciprocal sense, although mi piace Luca can express one-sided romantic interest."},{"fault":"wording","where":"noun 1","what":"The definition gives only the feeling. In the example, un vero piacere names the activity that gives that feeling."},{"fault":"missing-minor","where":"verb","what":"The verb can also express someone’s will or choice, as in fa’ come ti pare e piace."},{"fault":"collocation","where":"noun 1","what":"“Avere il piacere” leaves the usual complement unmarked. The useful frame is avere il piacere di fare qualcosa."}],"B":[{"fault":"missing-minor","where":"verb","what":"The reflexive and reciprocal uses of piacersi are missing, as in oggi mi piaccio and si sono piaciuti subito."},{"fault":"missing-minor","where":"verb","what":"The will or choice expressed by the verb in come ti pare e piace is missing."},{"fault":"missing-minor","where":"noun","what":"Personal preference or discretion is missing. Sale a piacere tells the reader to choose the amount."},{"fault":"collocation","where":"noun 1","what":"“A piacere” is misplaced under the feeling of pleasure."},{"fault":"collocation","where":"verb 1","what":"“Piacere molto” and “piacere a tutti” are freely predictable combinations already explained by the definition and frame."}]}
+{"id":9,"better":"B","why":"B shows both the everyday impersonal bisogna and the rarer personal construction in which a plural subject takes bisognano.","A":[{"fault":"claim","where":"verb, grammar note","what":"Only in the third person singular is too strong. A plural subject is possible in the personal use."},{"fault":"missing-minor","where":"verb","what":"The sense ‘to be needed by someone’, as in mi bisognerebbero due giorni, is missing."}],"B":[{"fault":"claim","where":"verb 2, style","what":"Literary is too restrictive. The personal construction is uncommon but also occurs outside literary writing."},{"fault":"collocation","where":"verb 1","what":"“Bisogna dire che” and “bisogna ammettere che” end with an open clause position. They belong in frames with that position marked."},{"fault":"collocation","where":"verb 1","what":"“Non bisogna” gives ordinary negation and leaves the action unspecified."}]}
+{"id":10,"better":"B","why":"B explains why someone can be called un figo for style, confidence or ability, which makes fare il figo intelligible.","A":[{"fault":"wording","where":"noun 1","what":"Restricting un figo to a handsome man leaves out someone admired for being capable, stylish or cool, and fails to explain the showing-off in fare il figo."},{"fault":"fact","where":"adjective and noun, spellings","what":"Fico is a genuine variant word, but its spoken and inflected forms differ: fico/fichi and figo/fighi. Listing both as spellings of one lexeme conflicts with the stated lexeme rule."}],"B":[{"fault":"wording","where":"adjective 2","what":"Curato nell’aspetto makes careful grooming a requirement for physical attractiveness."},{"fault":"wording","where":"noun 1","what":"Ostenta blurs the difference between being admired and acting as if one deserves admiration. The showing-off reading is especially characteristic of fare il figo."}]}
+{"id":11,"better":"B","why":"B teaches the everyday expressions essere nei casini and piacere un casino, including the adverbial meaning ‘very much’.","A":[{"fault":"missing-minor","where":"noun 3","what":"The adverbial use of un casino is missing, as in mi sono divertito un casino."},{"fault":"collocation","where":"noun 2","what":"“Essere in un casino” and “mettersi in un casino” crowd out the more characteristic essere nei casini and mettersi nei casini."},{"fault":"claim","where":"noun 5, time label","what":"Casino di caccia is still the ordinary name for that kind of historical building. The age of the building does not make the expression dated."}],"B":[{"fault":"claim","where":"noun 1, inherited countability","what":"Count alone misses ordinary mass use for noise or disorder, as in qui c’è troppo casino."},{"fault":"wording","where":"noun 1","what":"Disordine, confusione e rumore suggests all three must occur together. A silent, untidy room can also be un casino."},{"fault":"claim","where":"noun 4, time label","what":"Dated is too strong for the brothel sense, which remains current in colloquial Italian."}]}
+```

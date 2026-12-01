@@ -1,0 +1,72 @@
+[
+ {
+  "id": 1,
+  "headword": "замок",
+  "kind": "homograph",
+  "A": "review-hard-agy-neon-medium",
+  "B": "review-hard-opus"
+ },
+ {
+  "id": 2,
+  "headword": "мука",
+  "kind": "homograph",
+  "A": "review-hard-opus",
+  "B": "review-hard-agy-neon-medium"
+ },
+ {
+  "id": 3,
+  "headword": "печь",
+  "kind": "form",
+  "A": "review-hard-opus",
+  "B": "review-hard-agy-neon-medium"
+ },
+ {
+  "id": 4,
+  "headword": "три",
+  "kind": "form",
+  "A": "review-hard-opus",
+  "B": "review-hard-agy-neon-medium"
+ },
+ {
+  "id": 5,
+  "headword": "кофе",
+  "kind": "noun",
+  "A": "review-hard-opus",
+  "B": "review-hard-agy-neon-medium"
+ },
+ {
+  "id": 6,
+  "headword": "человек",
+  "kind": "noun",
+  "A": "review-hard-opus",
+  "B": "review-hard-agy-neon-medium"
+ },
+ {
+  "id": 7,
+  "headword": "год",
+  "kind": "noun",
+  "A": "review-hard-agy-neon-medium",
+  "B": "review-hard-opus"
+ },
+ {
+  "id": 8,
+  "headword": "нравиться",
+  "kind": "verb",
+  "A": "review-hard-opus",
+  "B": "review-hard-agy-neon-medium"
+ },
+ {
+  "id": 9,
+  "headword": "блин",
+  "kind": "register",
+  "A": "review-hard-opus",
+  "B": "review-hard-agy-neon-medium"
+ },
+ {
+  "id": 10,
+  "headword": "нельзя",
+  "kind": "particle",
+  "A": "review-hard-agy-neon-medium",
+  "B": "review-hard-opus"
+ }
+]
