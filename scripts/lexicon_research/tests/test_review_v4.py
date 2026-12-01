@@ -352,6 +352,15 @@ def test_the_google_command_line_never_waits_on_the_keyring(monkeypatch, tmp_pat
     assert said.stdout.split() == [review_v4.AGY_NO_KEYRING["DBUS_SESSION_BUS_ADDRESS"], str(review_v4.AGY_HOME)]
     assert review_v4.AGY_HOME.name == "almonium-agy"  # its own login file, out of the owner's agy's reach
 
+def test_the_google_command_line_cannot_open_a_browser_to_sign_in(monkeypatch, tmp_path):
+    """Signed out, the CLI opened a tab a call and waited for a pasted code; its xdg-open now ends it instead."""
+    import subprocess
+    monkeypatch.setattr(review_v4, "AGY_NO_BROWSER", tmp_path / "bin")
+    env = review_v4.agy_env()
+    assert env["PATH"].split(":")[0] == str(tmp_path / "bin")
+    waiting = subprocess.Popen(["sh", "-c", "xdg-open https://accounts.google.com/o/oauth2/auth; sleep 30"], env=env)
+    assert waiting.wait(timeout=10) != 0  # the caller is ended, not left waiting
+
 def test_a_plans_seat_is_asked_through_the_book_processors_gateway(monkeypatch):
     monkeypatch.delenv("LEXICON_DIRECT")
     monkeypatch.setattr(review_v4, "GATEWAY", "/somewhere/plan-manage")

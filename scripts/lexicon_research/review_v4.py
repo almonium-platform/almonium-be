@@ -200,6 +200,21 @@ AGY_START_LOCK = Path(tempfile.gettempdir()) / "almonium-antigravity-start.lock"
 # The book processor's provider starts it in the same home.
 AGY_HOME = Path.home() / ".local" / "share" / "almonium-agy"
 AGY_NO_KEYRING = {"DBUS_SESSION_BUS_ADDRESS": "unix:path=/nonexistent/almonium-no-keyring", "HOME": str(AGY_HOME)}
+# Without a login the CLI opens a browser tab to sign in and waits for a code pasted back, which nothing here can
+# paste: one tab a call, and every call stuck (2 December 2026). It opens the tab with xdg-open from PATH, so the
+# writers' PATH starts with one that opens nothing and ends the CLI, and the call fails at once as signed out.
+AGY_NO_BROWSER = AGY_HOME / "bin"
+NO_BROWSER_SCRIPT = "#!/bin/sh\n# almonium: the writers' agy may not open a browser to sign in\nkill \"$PPID\" 2>/dev/null\nexit 1\n"
+
+
+def agy_env():
+    """The environment the writers' agy starts in: no keyring, a home of its own, no browser."""
+    opener = AGY_NO_BROWSER / "xdg-open"
+    if not opener.is_file() or opener.read_text() != NO_BROWSER_SCRIPT:
+        AGY_NO_BROWSER.mkdir(parents=True, exist_ok=True)
+        opener.write_text(NO_BROWSER_SCRIPT)
+        opener.chmod(0o755)
+    return {**os.environ, **AGY_NO_KEYRING, "PATH": f"{AGY_NO_BROWSER}{os.pathsep}{os.environ.get('PATH', '')}"}
 
 
 def agy_run(cmd, start_seconds=5.0):
@@ -210,7 +225,7 @@ def agy_run(cmd, start_seconds=5.0):
     with open(AGY_START_LOCK, "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         process = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, cwd=EMPTY, stdin=subprocess.DEVNULL,
-                                   env={**os.environ, **AGY_NO_KEYRING})
+                                   env=agy_env())
         try:
             process.wait(timeout=start_seconds)
         except subprocess.TimeoutExpired:
