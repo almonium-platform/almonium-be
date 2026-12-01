@@ -78,7 +78,8 @@ class Engine(
             run.s = run.s.copy(pending = null)
             run.answer(action)
         } else {
-            if (action !in interrupts(state, seat)) throw IllegalActionException("not_your_decision")
+            val trade = action.type == "propose_trade" && decision.kind.turnLevel && run.tradeLegal(seat, action)
+            if (!trade && action !in interrupts(state, seat)) throw IllegalActionException("not_your_decision")
             run.s = run.s.copy(pending = null)
             run.doTable(seat, action)
         }

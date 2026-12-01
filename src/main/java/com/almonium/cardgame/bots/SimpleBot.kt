@@ -107,6 +107,11 @@ class SimpleBot(
                     ?: legal.first()
             }
 
+            // The handoff: the first bots refuse every trade.
+            DecisionKind.ANSWER_TRADE -> {
+                Action("answer_trade", accept = false)
+            }
+
             DecisionKind.SHARE_WIN -> {
                 option("share")!!
             }

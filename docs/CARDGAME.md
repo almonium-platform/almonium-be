@@ -148,7 +148,7 @@ the card data, where the name, text and numbers are.
 ### Decisions
 
 `kind` is one of `SETUP`, `PREPARE`, `OPEN_BOOK`, `PASS_OR_FIGHT`, `PAY_TOLL`, `PHASE_THREE`,
-`END_TURN`, `DOUBLE_DOWN`, `FIGHT_ACTION`, `ANSWER_HELP`, `RESPOND`, `RUN_ORDER`, `RUN_AWAY`,
+`END_TURN`, `DOUBLE_DOWN`, `FIGHT_ACTION`, `ANSWER_HELP`, `ANSWER_TRADE`, `RESPOND`, `RUN_ORDER`, `RUN_AWAY`,
 `CHOOSE_CARDS`, `CHOOSE_PLAYER`, `CHOOSE_OPTION`, `CHARITY`, `SHARE_WIN`.
 
 A client never has to know the rules. It sends back one object from `legalActions`, unchanged.
@@ -165,6 +165,7 @@ A client never has to know the rules. It sends back one object from `legalAction
 | `DOUBLE_DOWN` | | `double_down` with `declare` true or false |
 | `FIGHT_ACTION` | | One action in the fight, or `pass` |
 | `ANSWER_HELP` | `fighter`, `treasure` | `answer_help` with `accept` |
+| `ANSWER_TRADE` | `from`: the seat that offers; `give`: the cards it gives; `take`: the cards it asks for, each `{card, def}` | `answer_trade` with `accept` |
 | `RESPOND` | `to`: a def, `run_away` or `die`; with a def, `card`: the instance being answered; with `run_away`, `runner`: seat; with `die`, `roll` and `roller` | Nullifier, Reflect, Dead End or Poetic Licence, or `pass` |
 | `RUN_ORDER` | `monsters`: keys | Which monster to run from next: `choose` with `option` = key |
 | `RUN_AWAY` | `monster`, `need` (the face the die must show or beat), and `bonus` before the roll or `roll` after it | Before a roll: Emergency Exit, Fire Exit Key, the Poet's discard, or `choose` `roll`. After a failed roll: the Ghostwriter's reroll or `pass` |
@@ -189,13 +190,17 @@ A client never has to know the rules. It sends back one object from `legalAction
 | `double_down` | `declare` |
 | `ask_help` | `seat`, `deal`: `{"treasure": 1}` |
 | `answer_help` | `accept` |
+| `propose_trade` | `to`, `give`, `take`: gear on the two tables, by instance id |
+| `answer_trade` | `accept` |
 | `play_card` | `card`, `targets`: `{"seat", "side", "monster", "card"}`, `option` |
 | `use_ability` | `role`, `ability`, `cost`, `targets` |
 | `choose` | `cards`, `seat`, `option` |
 
-Three actions may be built by a person and need not be in the list: `sell` with any items worth
-1,000 gold, `pay_gold` with any items that cover the price, and `ask_help` with any split of the
-treasure. The server checks them against the same rules. Everything else must match a listed
+Four actions may be built by a person and need not be in the list: `sell` with any items worth
+1,000 gold, `pay_gold` with any items that cover the price, `ask_help` with any split of the
+treasure, and `propose_trade`. A trade is never listed. The seat whose decision it is sends it as an
+`action`; any other seat sends it as an `interrupt`. It is accepted while the pending decision is a
+turn-level one (`PREPARE`, `PHASE_THREE`, `END_TURN`) and there is no fight. The server checks them against the same rules. Everything else must match a listed
 action exactly. In `play_card`, `targets.side` is `fighter` or `monsters`, `targets.monster` is a
 monster's `key`, and `option` is `add` or `defend` for a monster card.
 
@@ -210,7 +215,7 @@ Each event has a `type` and a flat payload. A card that only its owner may see a
 | Cards | `card_drawn`, `book_opened`, `card_played`, `card_cancelled`, `card_discarded`, `card_moved`, `hand_revealed`, `curse_applied` |
 | Player | `level_changed`, `gear_changed`, `role_changed`, `status_added`, `status_removed`, `objective_completed`, `checkpoint_fall` |
 | Fight | `fight_started`, `monster_added`, `monster_removed`, `help_asked`, `help_answered`, `helper_left`, `fighter_changed`, `double_down`, `totals_changed`, `fight_won`, `fight_lost`, `fight_ended`, `die_rolled`, `die_set`, `escaped`, `caught` |
-| Table | `event_started`, `event_ended` |
+| Table | `event_started`, `event_ended`, `trade_proposed`, `trade_done`, `trade_declined` |
 
 Common fields: `seat` (who it happened to or who did it), `card`, `def`, `from`, `to`, `roll`,
 `purpose` (of a die: `run_away`, `rough_draft`, `penalty`, `saucer`, `light_fingers`), `reason`.
@@ -232,6 +237,7 @@ Common fields: `seat` (who it happened to or who did it), `card`, `def`, `from`,
 | `monster_added` | `def`, `by`, `copy` |
 | `monster_removed` | `def`, `reason`: `defended` or `charmed` |
 | `hand_revealed` | `seat` whose hand, `to` who looks; `cards` only for the seat that looks |
+| `trade_proposed`, `trade_done` | `from`, `to`, `give` and `take` as lists of defs |
 | `game_over` | `winners`, `reason`: `level_10`, `clock`, `shared`, `duel`, `gold` or `stopped` |
 
 ## Storage
@@ -295,7 +301,11 @@ These are decisions the rulebook or the handoff left open. Each is a starting va
 - **Table actions are capped at 24 per phase** (`managementActionsPerPhase`), so a phase always ends.
 - **The help deal is a treasure count only.** Gear moving either way in a deal is not built. The
   helper draws their share from the deck; nobody picks particular cards.
-- **Trading is not built.** `propose_trade` and `answer_trade` are not accepted.
+- **Trading is gear for gear.** Either list may be empty, so a gift is a trade. Traded gear lands
+  on the new owner's table if it fits and they may use it, otherwise in their hand. The whole table
+  may propose six trades in one turn (`tradeOffersPerTurn`), so offers cannot hold a turn up. A
+  trade does not count toward the objective "take a piece of gear from another player". Bots
+  refuse every trade.
 - **The final duel compares level and gear only.** Cards are not played in it.
 - **A junk curse in a hand is always stuck**, however it got there, and is never cast from hand.
 - **The Editor's passive works on the second draw only**, not on treasure drawn face down.

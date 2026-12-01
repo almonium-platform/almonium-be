@@ -88,6 +88,7 @@ internal fun Run.freeFormLegal(
     a: Action,
 ): Boolean {
     val seat = decision.seat
+    if (a.type == "propose_trade") return decision.kind.turnLevel && tradeLegal(seat, a)
     if (a.type == "ask_help") {
         // Any split of the treasure is a legal deal; the listed ones are only a sample for bots.
         val share = a.deal?.treasure ?: 0
@@ -293,6 +294,26 @@ internal fun Run.doTable(
 
         "use_ability" -> {
             useAbility(seat, a)
+        }
+
+        "propose_trade" -> {
+            s = s.copy(turnFlags = s.turnFlags.copy(tradeOffers = s.turnFlags.tradeOffers + 1))
+            emit(
+                "trade_proposed",
+                "from" to seat,
+                "to" to a.to,
+                "give" to (a.give ?: emptyList()).map { s.cards[it] },
+                "take" to (a.take ?: emptyList()).map { s.cards[it] },
+            )
+            push(
+                Task(
+                    TaskKind.TRADE,
+                    seat = a.to!!,
+                    from = seat,
+                    ids = a.give ?: emptyList(),
+                    tag = (a.take ?: emptyList()).joinToString(","),
+                ),
+            )
         }
 
         else -> {
@@ -707,4 +728,65 @@ private fun Run.resolveScript(
             s = s.copy(tasks = s.tasks.mapIndexed { i, task -> if (i == index) task.copy(card = next, step = 1, tag = "forced") else task })
         }
     }
+}
+
+// ---- trading ----
+
+/** Gear on the table may be traded at any time outside a fight. Cards in hand cannot be traded. */
+internal fun Run.tradeLegal(
+    seat: Int,
+    a: Action,
+): Boolean {
+    val to = a.to ?: return false
+    val give = a.give ?: emptyList()
+    val take = a.take ?: emptyList()
+    if (s.fight != null || to == seat || to !in s.players.indices || seat !in s.players.indices) return false
+    if (give.isEmpty() && take.isEmpty()) return false
+    if (give.distinct().size != give.size || take.distinct().size != take.size) return false
+    if (s.turnFlags.tradeOffers >= cfg.tradeOffersPerTurn) return false
+    if (a != Action("propose_trade", to = to, give = a.give, take = a.take)) return false
+    return p(seat).gear.map { it.card }.containsAll(give) && p(to).gear.map { it.card }.containsAll(take)
+}
+
+private fun Task.taken(): List<Int> = tag.split(",").filter { it.isNotEmpty() }.map { it.toInt() }
+
+internal fun Run.stepTrade(t: Task) {
+    val stillThere = p(t.from).gear.map { it.card }.containsAll(t.ids) && p(t.seat).gear.map { it.card }.containsAll(t.taken())
+    if (s.fight != null || !stillThere) {
+        pop()
+        return
+    }
+    ask(
+        t.seat,
+        DecisionKind.ANSWER_TRADE,
+        listOf(Action("answer_trade", accept = false), Action("answer_trade", accept = true)),
+        mapOf(
+            "from" to t.from,
+            "give" to t.ids.map { mapOf("card" to it, "def" to s.cards[it]) },
+            "take" to t.taken().map { mapOf("card" to it, "def" to s.cards[it]) },
+        ),
+    )
+}
+
+/** Every deal is binding: an accepted trade moves the gear at once, onto the table where it fits. */
+internal fun Run.answerTrade(
+    t: Task,
+    a: Action,
+) {
+    pop()
+    if (a.accept != true) {
+        emit("trade_declined", "from" to t.from, "to" to t.seat)
+        return
+    }
+    val taken = t.taken()
+    // Both sides hand over first, so a swap between two full tables fits.
+    val out = t.ids.mapNotNull { c -> p(t.from).gear.firstOrNull { it.card == c } }
+    val back = taken.mapNotNull { c -> p(t.seat).gear.firstOrNull { it.card == c } }
+    setP(t.from) { it.copy(gear = it.gear - out.toSet(), exemptGear = it.exemptGear.takeIf { e -> e !in t.ids }) }
+    setP(t.seat) { it.copy(gear = it.gear - back.toSet(), exemptGear = it.exemptGear.takeIf { e -> e !in taken }) }
+    back.forEach { land(t.seat, t.from, it) }
+    out.forEach { land(t.from, t.seat, it) }
+    emit("trade_done", "from" to t.from, "to" to t.seat, "give" to t.ids.map { s.cards[it] }, "take" to taken.map { s.cards[it] })
+    enforceSlots(t.from)
+    enforceSlots(t.seat)
 }

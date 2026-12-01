@@ -119,6 +119,8 @@ data class GameConfig(
     val asksPerSeat: Int = 1,
     /** Table-management actions (equip, sell and so on) allowed in one phase, so a phase always ends. */
     val managementActionsPerPhase: Int = 24,
+    /** Trades that may be proposed in one turn by the whole table, so offers cannot hold a turn up. */
+    val tradeOffersPerTurn: Int = 6,
     /** A game that needs more decisions than this is stopped as a draw: it is a bug, not a result. */
     val maxDecisions: Int = 20_000,
 )
@@ -377,6 +379,7 @@ data class TurnFlags(
     val soldDouble: Boolean = false,
     val saucerUsed: Boolean = false,
     val managementActions: Int = 0,
+    val tradeOffers: Int = 0,
 )
 
 enum class Phase { SETUP, PREPARE, OPEN_BOOK, PHASE_THREE, END_TURN, OVER }

@@ -439,6 +439,18 @@ internal class Run(
     ) {
         val piece = p(from).gear.firstOrNull { it.card == card } ?: return
         setP(from) { it.copy(gear = it.gear - piece, exemptGear = it.exemptGear.takeIf { e -> e != card }) }
+        land(from, to, piece)
+        bump(to, "took_gear")
+        afterGearLost(from, card)
+    }
+
+    /** Puts a piece that has left one table in front of its new owner: on the table if it fits, else in hand. */
+    fun land(
+        from: Int,
+        to: Int,
+        piece: GearInPlay,
+    ) {
+        val card = piece.card
         val restricted = def(card).onlyFor?.let { !holds(to, it) && piece.permit == null } ?: false
         if (!restricted && fits(p(to).gear + piece)) {
             setP(to) { it.copy(gear = it.gear + piece) }
@@ -449,8 +461,6 @@ internal class Run(
         emit("card_moved", "card" to card, "def" to s.cards[card], "from" to from, "to" to to)
         emit("gear_changed", "seat" to from)
         emit("gear_changed", "seat" to to)
-        bump(to, "took_gear")
-        afterGearLost(from, card)
     }
 
     fun loseGear(
