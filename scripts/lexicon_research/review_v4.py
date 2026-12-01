@@ -192,6 +192,10 @@ def ask_gateway(seat, user, system=None, schema=None, purpose="lexicon_review"):
 
 
 AGY_START_LOCK = Path(tempfile.gettempdir()) / "almonium-antigravity-start.lock"  # the book processor's provider holds the same file
+# The command line keeps its login in the system keyring and in a file. The keyring locks when its daemon restarts
+# and answers late when it is busy, and either way the run is refused as signed out (20 November, 1 December 2026).
+# Given a session bus that cannot be reached, the command line skips the keyring at once and reads the file.
+AGY_NO_KEYRING = {"DBUS_SESSION_BUS_ADDRESS": "unix:path=/nonexistent/almonium-no-keyring"}
 
 
 def agy_run(cmd, start_seconds=5.0):
@@ -201,7 +205,8 @@ def agy_run(cmd, start_seconds=5.0):
     import fcntl
     with open(AGY_START_LOCK, "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        process = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, cwd=EMPTY, stdin=subprocess.DEVNULL)
+        process = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, cwd=EMPTY, stdin=subprocess.DEVNULL,
+                                   env={**os.environ, **AGY_NO_KEYRING})
         try:
             process.wait(timeout=start_seconds)
         except subprocess.TimeoutExpired:
