@@ -99,7 +99,10 @@ app:
   catalog:
     scheduled: true
     sparql-url: https://qlever.dev/api/wikidata
-    gutenberg-csv-url: https://www.gutenberg.org/cache/epub/feeds/pg_catalog.csv
+    # Tried in order: the main site, then the PGLAF mirror for when it is down.
+    gutenberg-csv-urls: >-
+      https://www.gutenberg.org/cache/epub/feeds/pg_catalog.csv,
+      https://gutenberg.pglaf.org/cache/epub/feeds/pg_catalog.csv
     title-languages: en,mul,de,uk,ru,fr,es,it,pl,pt,nl,cs,sv
     # Which library's text a reader's want is made from, per language of the text, best first; "*" is every
     # other language. A library that does not carry a language is not on its list.

@@ -1,9 +1,15 @@
 package com.almonium.learning.catalog.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.almonium.learning.catalog.service.GutenbergCatalogSource.Author;
+import com.sun.net.httpserver.HttpServer;
+import java.io.OutputStream;
 import java.io.StringReader;
+import java.net.InetSocketAddress;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class GutenbergCatalogSourceTest {
@@ -41,5 +47,80 @@ class GutenbergCatalogSourceTest {
         assertThat(GutenbergCatalogSource.authors("Anonymous")).isEmpty();
         assertThat(GutenbergCatalogSource.authors("Doe, Jane"))
                 .containsExactly(new Author("Jane Doe", "Doe", null, null));
+    }
+
+    static final String CATALOGUE = """
+            Text#,Type,Issued,Title,Language,Authors,Subjects,LoCC,Bookshelves
+            84,Text,1993-10-01,Frankenstein,en,"Shelley, Mary Wollstonecraft, 1797-1851",,,
+            """;
+
+    /** A stand-in for gutenberg.org and its mirror: each path answers with a status and a body. */
+    static HttpServer server(String mainBody, int mainStatus) throws Exception {
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/main", exchange -> answer(exchange, mainStatus, mainBody));
+        server.createContext("/mirror", exchange -> answer(exchange, 200, CATALOGUE));
+        server.createContext("/down", exchange -> answer(exchange, 503, "<h1>Down for maintenance</h1>"));
+        server.start();
+        return server;
+    }
+
+    static void answer(com.sun.net.httpserver.HttpExchange exchange, int status, String body)
+            throws java.io.IOException {
+        byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
+        exchange.sendResponseHeaders(status, bytes.length);
+        try (OutputStream out = exchange.getResponseBody()) {
+            out.write(bytes);
+        }
+    }
+
+    static String url(HttpServer server, String path) {
+        return "http://127.0.0.1:" + server.getAddress().getPort() + path;
+    }
+
+    @Test
+    void readsTheMainSiteWhenItAnswers() throws Exception {
+        HttpServer server = server(CATALOGUE.replace("Frankenstein", "Frankenstein (main)"), 200);
+        try {
+            var texts = new GutenbergCatalogSource(List.of(url(server, "/main"), url(server, "/mirror"))).fetch();
+            assertThat(texts).extracting(GutenbergCatalogSource.Text::title).containsExactly("Frankenstein (main)");
+        } finally {
+            server.stop(0);
+        }
+    }
+
+    @Test
+    void fallsBackToTheMirrorWhenTheMainSiteIsDown() throws Exception {
+        HttpServer server = server("<h1>Down for maintenance</h1>", 503);
+        try {
+            var texts = new GutenbergCatalogSource(List.of(url(server, "/main"), url(server, "/mirror"))).fetch();
+            assertThat(texts).extracting(GutenbergCatalogSource.Text::id).containsExactly(84);
+        } finally {
+            server.stop(0);
+        }
+    }
+
+    @Test
+    void aMaintenancePageAnsweredWithOkIsNotAnEmptyCatalogue() throws Exception {
+        HttpServer server = server("<html>Temporarily Down for Maintenance</html>", 200);
+        try {
+            var texts = new GutenbergCatalogSource(List.of(url(server, "/main"), url(server, "/mirror"))).fetch();
+            assertThat(texts).hasSize(1);
+        } finally {
+            server.stop(0);
+        }
+    }
+
+    @Test
+    void failsNamingEveryAddressWhenNoneServesTheCatalogue() throws Exception {
+        HttpServer server = server("<html>Temporarily Down for Maintenance</html>", 200);
+        try {
+            String main = url(server, "/main");
+            String down = url(server, "/down");
+            assertThatThrownBy(() -> new GutenbergCatalogSource(List.of(main, down)).fetch())
+                    .hasMessageContaining(main + ": answered something other than the catalogue")
+                    .hasMessageContaining(down + ": answered 503");
+        } finally {
+            server.stop(0);
+        }
     }
 }

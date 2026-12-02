@@ -193,7 +193,7 @@ variable.
 | --- | --- |
 | `app.catalog.scheduled` | `true` (`false` in tests) |
 | `app.catalog.sparql-url` | `https://qlever.dev/api/wikidata` |
-| `app.catalog.gutenberg-csv-url` | Gutenberg's `pg_catalog.csv` |
+| `app.catalog.gutenberg-csv-urls` | Gutenberg's `pg_catalog.csv`, tried in order: gutenberg.org, then the PGLAF mirror for when it is down |
 | `app.catalog.title-languages` | `en,mul,de,uk,ru,fr,es,it,pl,pt,nl,cs,sv` |
 | `app.rights.production-countries` | `UA,DE` |
 | `app.rights.unknown-country` | `DE` |

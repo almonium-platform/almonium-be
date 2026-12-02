@@ -21,6 +21,9 @@ import org.springframework.web.client.RestClient;
  * Project Gutenberg's catalogue file: one row per text, with the authors' life dates in the author field ("Shelley,
  * Mary Wollstonecraft, 1797-1851"). Gutenberg only checks United States copyright, so a row here is a text we could
  * start from, not a verdict; the copyright engine still judges the authors' dates.
+ *
+ * <p>The file is read from the first address that serves it: gutenberg.org, then the PGLAF mirror, which keeps
+ * answering while the main site is down for maintenance (it was from late November 2026 into December).
  */
 @Slf4j
 @Component
@@ -28,16 +31,20 @@ public class GutenbergCatalogSource {
     private static final Pattern DATES = Pattern.compile("(\\d{1,4})\\??\\s*(BCE)?\\s*-\\s*(\\d{1,4})\\??\\s*(BCE)?$");
     private static final Pattern ROLE = Pattern.compile("\\s*\\[[^\\]]*\\]\\s*$");
 
+    /** The catalogue's first column; a body that does not open with it is a maintenance page or an error. */
+    static final String HEADER = "Text#,";
+
     private final RestClient restClient;
-    private final String catalogueUrl;
+    private final List<String> catalogueUrls;
 
     public GutenbergCatalogSource(
-            @Value("${app.catalog.gutenberg-csv-url:https://www.gutenberg.org/cache/epub/feeds/pg_catalog.csv}")
-                    String catalogueUrl) {
+            @Value("${app.catalog.gutenberg-csv-urls:https://www.gutenberg.org/cache/epub/feeds/pg_catalog.csv,"
+                            + "https://gutenberg.pglaf.org/cache/epub/feeds/pg_catalog.csv}")
+                    List<String> catalogueUrls) {
         JdkClientHttpRequestFactory factory = new JdkClientHttpRequestFactory();
         factory.setReadTimeout(Duration.ofMinutes(5));
         this.restClient = RestClient.builder().requestFactory(factory).build();
-        this.catalogueUrl = catalogueUrl;
+        this.catalogueUrls = List.copyOf(catalogueUrls);
     }
 
     /** One author of a text: the name as "First Last", and the life years when Gutenberg records them. */
@@ -50,15 +57,41 @@ public class GutenbergCatalogSource {
         }
     }
 
+    /**
+     * Every text, from the first address that serves the catalogue. Fails, naming each address and why, when none
+     * does: an import without Gutenberg would delete every work only Gutenberg knows.
+     */
     public List<Text> fetch() {
-        List<Text> texts = restClient.get().uri(catalogueUrl).exchange((request, response) -> {
-            if (response.getStatusCode().isError()) {
-                throw new IllegalStateException("Gutenberg catalogue answered " + response.getStatusCode());
+        List<String> failures = new ArrayList<>();
+        for (String url : catalogueUrls) {
+            try {
+                List<Text> texts = fetch(url);
+                log.info("Gutenberg catalogue: {} texts from {}", texts.size(), url);
+                return texts;
+            } catch (RuntimeException exception) {
+                log.warn("Gutenberg catalogue at {} failed: {}", url, exception.getMessage());
+                failures.add(url + ": " + exception.getMessage());
             }
-            return parse(new BufferedReader(new InputStreamReader(response.getBody(), StandardCharsets.UTF_8)));
+        }
+        throw new IllegalStateException("Gutenberg catalogue unavailable: " + String.join("; ", failures));
+    }
+
+    private List<Text> fetch(String url) {
+        return restClient.get().uri(url).exchange((request, response) -> {
+            if (response.getStatusCode().isError()) {
+                throw new IllegalStateException("answered " + response.getStatusCode());
+            }
+            BufferedReader reader =
+                    new BufferedReader(new InputStreamReader(response.getBody(), StandardCharsets.UTF_8));
+            reader.mark(HEADER.length() + 1);
+            char[] start = new char[HEADER.length()];
+            int read = reader.read(start);
+            if (read < HEADER.length() || !HEADER.equals(new String(start))) {
+                throw new IllegalStateException("answered something other than the catalogue");
+            }
+            reader.reset();
+            return parse(reader);
         });
-        log.info("Gutenberg catalogue: {} texts", texts.size());
-        return texts;
     }
 
     static List<Text> parse(Reader reader) throws IOException {
