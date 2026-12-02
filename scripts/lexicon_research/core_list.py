@@ -44,7 +44,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lemma_gate  # noqa: E402
 import v3_entries  # noqa: E402
-from prompting import HERE  # noqa: E402
+from prompting import HERE, dictionary_folders  # noqa: E402
 
 WORD = re.compile(r"[^\W\d_]+(?:[-'’][^\W\d_]+)*")
 UNPOINTED = {"ru": ("е", "ё")}  # the letter print uses, the letter the lemma has
@@ -205,8 +205,8 @@ def as_written(lang, word, table):
 
 
 def written_v4(lang):
-    """The headwords that have an entry of the present shape, written or mended."""
-    return {f.stem.lower() for f in lemma_gate.OUT.glob(f"*-v4/{lang}/*.json") if not f.name.endswith(".meta.json")}
+    """The headwords that have an entry of the present shape, written, mended or written on another plan."""
+    return {f.stem.lower() for d in dictionary_folders(lang, lemma_gate.OUT) for f in d.glob("*.json") if not f.name.endswith(".meta.json")}
 
 
 def healthy(lang, floor=3.0, older=False):

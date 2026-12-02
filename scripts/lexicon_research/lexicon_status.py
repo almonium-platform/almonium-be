@@ -22,7 +22,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_v4  # noqa: E402
 import v3_entries  # noqa: E402
-from prompting import HERE, TARGET_LANGUAGES, VARIETIES, schema_of_meta  # noqa: E402
+from prompting import HERE, TARGET_LANGUAGES, VARIETIES, dictionary_folders, schema_of_meta  # noqa: E402
 
 OUT = HERE / "out"
 STATUS = OUT / "status"
@@ -72,7 +72,7 @@ def build(queue):
         row = {"lang": lang, "entries": 0, "rejected": 0, "by_writer": Counter(), "faults": Counter(), "with_faults": 0,
                "last_day": 0, "senses": []}
         written = set()
-        for folder in sorted(OUT.glob(f"*-v4/{lang}")):
+        for folder in dictionary_folders(lang, OUT):
             writer = folder.parent.name
             for path in folder.glob("*.json"):
                 if path.name.endswith(".meta.json"):

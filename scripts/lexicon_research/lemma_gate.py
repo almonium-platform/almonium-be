@@ -40,12 +40,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lemma_index import plain  # noqa: E402
+from prompting import dictionary_folders  # noqa: E402
 
 HERE = Path("scripts/lexicon_research")
 INDEX = HERE / "wiktionary"
 OUT = HERE / "out"
 RECORDS = OUT / "gate"
-V4_DIRS = "*-v4"  # every writer's directory of schema-3 entries
 CAPITALISED_NOUNS = {"de"}
 
 _record_lock = threading.Lock()
@@ -228,7 +228,7 @@ def _spelling_table(lang):
     with _covered_lock:
         if lang not in _covered:
             table = {}
-            for f in sorted(OUT.glob(f"{V4_DIRS}/{lang}/*.json")):
+            for f in (f for d in dictionary_folders(lang, OUT) for f in sorted(d.glob("*.json"))):
                 if f.name.endswith(".meta.json"):
                     continue
                 text = f.read_text(encoding="utf-8")

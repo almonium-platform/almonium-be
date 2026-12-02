@@ -29,6 +29,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path("scripts/lexicon_research")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from prompting import dictionary_folders  # noqa: E402
 OUT = HERE / "out"
 CLEAN = OUT / "lexicon-s4"  # schema 4; the name must not match a writer directory (*-v4)
 LANGS = ["en", "de", "fr", "es", "it", "pt", "ru", "uk"]
@@ -891,7 +893,7 @@ def clean_entry(lang, raw, meta, previous=None, duplicates=None, aliases=(), set
 def load_raw(lang):
     """headword -> (entry, meta) for every entry a v4 writer wrote, errors left out. The first writer directory wins."""
     found = {}
-    for d in sorted(OUT.glob(f"*-v4/{lang}")):
+    for d in dictionary_folders(lang, OUT):
         for f in sorted(d.glob("*.json")):
             if f.name.endswith(".meta.json") or f.stem in found:
                 continue

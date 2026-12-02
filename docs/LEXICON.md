@@ -83,7 +83,12 @@ Today, for schema 4:
    is of the shape before schema 4 is written afresh too, from `rewrite-<lang>.json` with
    `--rewrite-older`: the owner's decision of 18 November 2026, when a mend (`mend_v4.py`: the old
    entry converted by code, the model returning only a patch) had come to cost nine tenths of a new
-   entry and kept the older, narrower definitions. The older entry stays where it is.
+   entry and kept the older, narrower definitions. The older entry stays where it is. A writer on
+   Google's plan (`seat_writer.py --for-dictionary`, Gemini 4 Neon or Carbon) writes to a
+   `review-writer-*` folder marked `written-for-the-dictionary`; since 2 December 2026 every step
+   below reads those folders after the v4 writers' own (`prompting.dictionary_folders`), and where
+   both have a word the v4 writer's entry wins. Until then no ingest read them: 7,727 entries
+   (6,061 Italian by Carbon) were written and every other writer skipped their words.
 4. **Audit** (`check_v4.py`, free). Every fault a program can see, sorted into what is fixed for
    free, what needs a paid patch of one field, and what a rule must settle.
 5. **Ingest** (`ingest_v4.py`, free, rerunnable). Ids for lexemes and senses that survive a rewrite,

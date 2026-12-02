@@ -43,7 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import jsonschema  # noqa: E402
 import lemma_gate  # noqa: E402
 import v3_entries  # noqa: E402
-from prompting import HERE, PROMPT_VERSION, REGIONS, TARGET_LANGUAGES, SCHEMA_PATH, SCHEMA_VERSION, VARIETIES, system_prompt_v4  # noqa: E402
+from prompting import HERE, PROMPT_VERSION, REGIONS, TARGET_LANGUAGES, SCHEMA_PATH, SCHEMA_VERSION, VARIETIES, dictionary_folders, system_prompt_v4  # noqa: E402
 
 GATE = True  # --no-gate turns it off
 MEND_VERSION = "mend-v3"  # v3 with prompt v4.8: a patch may give a sense its collocations, which v2 could not
@@ -265,7 +265,7 @@ def mend_one(a, lang, system, row, retries=0):
     target = folder / f"{row['headword']}.json"
     if target.exists():
         return "skip"
-    if not a.eval and any((d / f"{row['headword']}.json").exists() for d in OUT.glob(f"*-v4/{lang}")):
+    if not a.eval and any((d / f"{row['headword']}.json").exists() for d in dictionary_folders(lang, OUT)):
         return "skip"
     writer, older = v3_entries.older_entry(lang, row["headword"])
     if older is None:

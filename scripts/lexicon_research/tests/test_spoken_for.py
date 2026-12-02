@@ -40,3 +40,17 @@ def test_a_word_any_writer_has_finished_is_already_written(tmp_path, monkeypatch
     assert not prompting.already_written("it", "cane")  # an older shape is mended, not a reason to skip here
     assert not prompting.already_written("de", "casa")
 
+
+
+def test_the_dictionary_reads_a_marked_folder_after_its_own(tmp_path):
+    out = tmp_path / "out"
+    own = out / "cc-claude-opus-5-5-v4" / "it"
+    marked = out / "review-writer-agy-neon-medium-healthy"
+    trial = out / "review-hard-agy-neon-medium" / "it"
+    for folder in (own, marked / "it", trial):
+        folder.mkdir(parents=True)
+    (marked / prompting.SPOKEN_FOR).write_text("")
+
+    # the dictionary's own writers first, so that where both have a word theirs wins; a trial is never read
+    assert prompting.dictionary_folders("it", out) == [own, marked / "it"]
+    assert prompting.dictionary_folders("de", out) == []

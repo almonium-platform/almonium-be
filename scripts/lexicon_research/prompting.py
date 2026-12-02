@@ -49,8 +49,9 @@ PILOT_LANGUAGES = ("ja",)
 
 
 # A folder out/review-*/ that holds this file is written for the dictionary by a writer on another plan
-# (seat_writer.py --for-dictionary): no ingest reads it yet, and every writer leaves its words alone, so
-# that two plans do not pay for the same word.
+# (seat_writer.py --for-dictionary): ingest, the status page, the lists and the checks read it after the
+# v4 writers' own folders (dictionary_folders), and every writer leaves its words alone, so that two plans
+# do not pay for the same word.
 SPOKEN_FOR = "written-for-the-dictionary"
 _spoken_for = {}
 
@@ -61,6 +62,14 @@ def spoken_for(lang, headword, but=None):
     if now - _spoken_for.get("at", 0) > 300:  # a folder marked while a writer runs is seen within five minutes
         _spoken_for.update(at=now, folders=[m.parent for m in (HERE / "out").glob(f"review-*/{SPOKEN_FOR}")])
     return any(d.name != but and (d / lang / f"{headword}.json").exists() for d in _spoken_for["folders"])
+
+def dictionary_folders(lang, out=None):
+    """Every folder whose entries are the dictionary's in this language: the v4 writers' own first, then those a
+    writer on another plan wrote for it (seat_writer.py --for-dictionary). Where two have a word, the first wins."""
+    out = out or HERE / "out"
+    marked = sorted(m.parent / lang for m in out.glob(f"review-*/{SPOKEN_FOR}") if (m.parent / lang).is_dir())
+    return sorted(out.glob(f"*-v4/{lang}")) + marked
+
 
 def already_written(lang, headword):
     """Whether any writer has this word for the dictionary: an entry in a folder of the current shape, or a

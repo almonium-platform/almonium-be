@@ -28,7 +28,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import jsonschema  # noqa: E402
 import ingest_v4  # noqa: E402
-from prompting import HERE, REGIONS, SCHEMA_PATH, TARGET_LANGUAGES, VARIETIES  # noqa: E402
+from prompting import HERE, REGIONS, SCHEMA_PATH, TARGET_LANGUAGES, VARIETIES, dictionary_folders  # noqa: E402
 
 SCHEMA = json.loads(SCHEMA_PATH.read_text())
 FORMULAS = re.compile(r"\b(the act of|the state of being|the process of|relating to|characteristic of|according to|"
@@ -298,7 +298,7 @@ def reject_kind(text):
 
 
 def audit(lang, show):
-    files = [f for d in sorted((HERE / "out").glob(f"*-v4/{lang}")) for f in sorted(d.glob("*.json")) if not f.name.endswith(".meta.json")]
+    files = [f for d in dictionary_folders(lang) for f in sorted(d.glob("*.json")) if not f.name.endswith(".meta.json")]
     if not files:
         return None
     inventories = {v: symbols(v) for v in VARIETIES[lang]}

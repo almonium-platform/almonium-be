@@ -181,6 +181,20 @@ def test_ingest_writes_clean_entries_and_a_second_run_writes_nothing(out):
     assert "id" not in json.loads((out / "cc-claude-opus-5-5-v4" / "en" / "color.json").read_text())["lexemes"][0]
 
 
+def test_ingest_takes_the_entries_written_for_the_dictionary_on_another_plan(out):
+    marked = out / "review-writer-agy-neon-medium-healthy"
+    (marked / "en").mkdir(parents=True)
+    (marked / "written-for-the-dictionary").write_text("")
+    e, meta = both_spellings()["color"]
+    (marked / "en" / "hue.json").write_text(json.dumps({**e, "headword": "hue"}, ensure_ascii=False))
+    (marked / "en" / "color.json").write_text(json.dumps(e, ensure_ascii=False))
+
+    raw = ingest_v4.load_raw("en")
+
+    assert raw["hue"][1]["writer"] == "review-writer-agy-neon-medium-healthy"
+    assert raw["color"][1]["writer"] == "cc-claude-opus-5-5-v4"  # the dictionary's own writer wins
+
+
 # ---------------------------------------------------------------- what the gate tells the writer
 
 
