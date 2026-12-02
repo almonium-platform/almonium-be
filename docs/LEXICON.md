@@ -1843,6 +1843,24 @@ unknown to Wiktionary, 2% names. Leaving out what the old gate would have let th
 13,000 calls. Of the mender's 48,500 older words the gate now stops 5,600 before a patch is paid
 for: 4,300 forms and 1,200 names that the older writers had been given.
 
+**The deep lists (3 December 2026).** The owner asked for lists 10,000 to 20,000 deep, English
+the deepest, written by Gemini 4 Neon at medium effort on Google's plan. The Wiktionary index on the
+laptop had been the one of 17 November, before names and forms were told apart (it called *Obama*
+and *possiamo* words); it was built again (`lemma_index.py --langs en,de,fr,es,it,pt`), then each
+`healthy-<lang>` was made at its own floor:
+
+| | floor (Zipf) | healthy | proper names dropped |
+|---|---:|---:|---:|
+| en | 1.0 | 29,178 | 43,174 |
+| de | 2.25 | 17,035 | 4,354 |
+| it | 2.0 | 19,128 | 3,929 |
+| es | 2.0 | 16,754 | 2,466 |
+| pt | 1.75 | 14,611 | 2,588 |
+| fr | 1.5 | 15,064 | 3,141 |
+
+English goes lowest because 59,600 of its words have an entry already: at Zipf 2.0 only 2,118 were
+left. The doubtful lists of these floors (38 MB, possessives, acronyms, brands) were not kept.
+
 `healthy-<lang>` replaces `core-<lang>`, `core-forms-<lang>` and what is unwritten of `v4-new`,
 `night*` and the English deep lists. Japanese has no such list: its frequency list needs a reading
 first (see "Japanese, on trial").
