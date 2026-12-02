@@ -59,6 +59,23 @@ def read_entry(path, lang, cache):
     return hit
 
 
+def list_progress(lang, written):
+    """How deep each list a writer is given goes and how much of it has an entry: the healthy and rewrite
+    lists, not the doubtful ones nobody runs."""
+    lower = {w.lower() for w in written}
+    rows = []
+    for path in sorted((HERE / "headwords").glob(f"*-{lang}.json")):
+        name = path.name[: -len(f"-{lang}.json")]
+        if not name.startswith(("healthy", "rewrite")) or "doubtful" in name:
+            continue
+        words = json.loads(path.read_text(encoding="utf-8"))
+        zipfs = [r["zipf"] for r in words if isinstance(r.get("zipf"), (int, float))]
+        done = sum(1 for r in words if r["headword"] in written or r["headword"].lower() in lower)
+        rows.append({"name": name, "words": len(words), "done": done,
+                     "top_zipf": max(zipfs) if zipfs else None, "deepest_zipf": min(zipfs) if zipfs else None})
+    return rows
+
+
 def build(queue):
     STATUS.mkdir(parents=True, exist_ok=True)
     cache_path = STATUS / "cache.json"
@@ -107,6 +124,7 @@ def build(queue):
                         w["costs"].append(meta["cost"])
                     if meta.get("out"):
                         w["out"].append(meta["out"])
+        row["lists"] = list_progress(lang, written)
         queue_file = HERE / "headwords" / f"{queue}-{lang}.json"
         queued = [r["headword"] for r in json.loads(queue_file.read_text())] if queue_file.exists() else []
         row["queue"] = len(queued)
