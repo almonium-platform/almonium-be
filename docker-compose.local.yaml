@@ -1,6 +1,7 @@
 services:
   # ───────────────────────────────────────────────────────── app ──
   almonium-be:
+    restart: unless-stopped  # comes back with the laptop (owner, 2 December 2026)
     container_name: almonium-be
     image: almonium-be
     build:
@@ -34,6 +35,7 @@ services:
         condition: service_healthy
 
   postgres:
+    restart: unless-stopped  # comes back with the laptop (owner, 2 December 2026)
     image: postgres:16
     container_name: almonium-postgres
     ports:
@@ -51,6 +53,7 @@ services:
       - postgres-data:/var/lib/postgresql/data
 
   rabbitmq:
+    restart: unless-stopped  # comes back with the laptop (owner, 2 December 2026)
     image: rabbitmq:4.1.0-management
     container_name: almonium-rabbitmq
     ports:
