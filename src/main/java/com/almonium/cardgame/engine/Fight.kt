@@ -964,9 +964,18 @@ internal fun Run.stepOffer(t: Task) {
     }
     val context =
         when (t.tag) {
-            "respond" -> mapOf("to" to s.cards[t.card], "card" to t.card)
-            "dead_end" -> mapOf("to" to "run_away", "runner" to t.n)
-            else -> mapOf("to" to "die", "roll" to s.lastRoll, "roller" to t.n)
+            "respond" -> {
+                val held = s.tasks.lastOrNull { it.kind == TaskKind.PLAY && it.card == t.card }
+                mapOf("to" to s.cards[t.card], "card" to t.card, "by" to held?.seat, "target" to held?.n?.takeIf { it >= 0 })
+            }
+
+            "dead_end" -> {
+                mapOf("to" to "run_away", "runner" to t.n)
+            }
+
+            else -> {
+                mapOf("to" to "die", "roll" to s.lastRoll, "roller" to t.n)
+            }
         }
     ask(seat, DecisionKind.RESPOND, actions + Action.PASS, context)
 }

@@ -168,7 +168,7 @@ A client never has to know the rules. It sends back one object from `legalAction
 | `FIGHT_ACTION` | | One action in the fight, or `pass` |
 | `ANSWER_HELP` | `fighter`, `treasure` | `answer_help` with `accept` |
 | `ANSWER_TRADE` | `from`: the seat that offers; `give`: the cards it gives; `take`: the cards it asks for, each `{card, def}` | `answer_trade` with `accept` |
-| `RESPOND` | `to`: a def, `run_away` or `die`; with a def, `card`: the instance being answered; with `run_away`, `runner`: seat; with `die`, `roll` and `roller` | Nullifier, Reflect, Dead End or Poetic Licence, or `pass` |
+| `RESPOND` | `to`: a def, `run_away` or `die`; with a def, `card`: the instance being answered, `by`: the seat that played it, `target`: the seat it is aimed at, when there is one; with `run_away`, `runner`: seat; with `die`, `roll` and `roller` | Nullifier, Reflect, Dead End or Poetic Licence, or `pass` |
 | `RUN_ORDER` | `monsters`: keys | Which monster to run from next: `choose` with `option` = key |
 | `RUN_AWAY` | `monster`, `need` (the face the die must show or beat), and `bonus` before the roll or `roll` after it | Before a roll: Emergency Exit, Fire Exit Key, the Poet's discard, or `choose` `roll`. After a failed roll: the Ghostwriter's reroll or `pass` |
 | `CHOOSE_CARDS` | `for`, `from` (whose cards), `count`, `to` (the seat that receives, when there is one) | Pick one card: `discard`, `give_card`, `lose_gear`, `fit_gear`, `give_gear`, `steal_gear`, `lose_role`. `give_gear` and `steal_gear` may carry genres after a colon: `give_gear:fantasy,scifi` |
@@ -240,6 +240,7 @@ Common fields: `seat` (who it happened to or who did it), `card`, `def`, `from`,
 | `monster_removed` | `def`, `reason`: `defended` or `charmed` |
 | `hand_revealed` | `seat` whose hand, `to` who looks; `cards` only for the seat that looks |
 | `trade_proposed`, `trade_done` | `from`, `to`, `give` and `take` as lists of defs |
+| `trade_declined` | `from`: the seat that offered, `to`: the seat that declined |
 | `game_over` | `winners`, `reason`: `level_10`, `clock`, `shared`, `duel`, `gold` or `stopped` |
 
 ## Storage
