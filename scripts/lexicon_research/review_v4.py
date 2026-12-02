@@ -171,11 +171,12 @@ def through_gateway(cli, effort, search, schema, check):
             and (cli == "codex" or (schema and not search)))
 
 
-def ask_gateway(seat, user, system=None, schema=None, purpose="lexicon_review"):
-    """One call through the book processor's gateway: (the answer, what it used). Wall when it holds the call."""
+def ask_gateway(seat, user, system=None, schema=None, purpose="lexicon_review", prompt_cache=False):
+    """One call through the book processor's gateway: (the answer, what it used). Wall when it holds the call.
+    prompt_cache: the instructions are the same for many requests (a writer's rules), so the provider keeps them cached."""
     cli, model, effort, *more = seat.split(":")
     request = {"seat": f"{GATEWAY_PROVIDER[cli]}:{model}:{effort}" + (":search" if "search" in more else ""), "purpose": purpose, "caller": "lexicon_research",
-               "instructions": system or ("You are an editor of dictionaries." if cli == "claude" else ""), "input": user, **({"schema": schema} if schema else {})}
+               "instructions": system or ("You are an editor of dictionaries." if cli == "claude" else ""), "input": user, **({"schema": schema} if schema else {}), **({"prompt_cache": True} if prompt_cache else {})}
     try:
         r = subprocess.run([GATEWAY, "ask"], input=json.dumps(request, ensure_ascii=False), capture_output=True, text=True, timeout=2400)
         said = json.loads(r.stdout.strip().splitlines()[-1])

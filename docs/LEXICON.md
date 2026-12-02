@@ -89,6 +89,12 @@ Today, for schema 4:
    below reads those folders after the v4 writers' own (`prompting.dictionary_folders`), and where
    both have a word the v4 writer's entry wins. Until then no ingest read them: 7,727 entries
    (6,061 Italian by Carbon) were written and every other writer skipped their words.
+   Since 3 December 2026 the writer asks through the book processor's gateway (`plan-manage ask`,
+   `review_v4.ask_gateway` with `prompt_cache`), which chooses the account, a plan signed in on the
+   machine or an API key, by the switches and limits on its dashboard; a provider switched off there
+   stops the writers. `seat_writer.py --for-dictionary` does the same. `LEXICON_DIRECT=1` calls the
+   CLI on the shell's own login as before. Measured on two words: 19,287 tokens read from the
+   cache, as before the change.
 4. **Audit** (`check_v4.py`, free). Every fault a program can see, sorted into what is fixed for
    free, what needs a paid patch of one field, and what a rule must settle.
 5. **Ingest** (`ingest_v4.py`, free, rerunnable). Ids for lexemes and senses that survive a rewrite,

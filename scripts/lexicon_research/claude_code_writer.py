@@ -1,9 +1,14 @@
 """Write entries through the Claude Code CLI on the owner's subscription instead of the API.
 
-Each entry is one `claude -p` call: a fresh headless session with no tools and the same system
-prompt as the bake-off, so nothing of any other conversation is in context. The CLI's JSON output
-gives the usage and the wall time of every call, which is how subscription cost is measured: the
-owner reads the weekly meter in /usage before and after a batch of known size.
+Each entry is one request to the book processor's AI gateway (review_v4.ask_gateway, its `manage.py ask`): the
+writer names the model and the effort, and the gateway chooses the account, a plan signed in on this machine
+or an API key the owner added, by the switches, order and limits on its dashboard. So a provider switched off
+there stops the writers too, and a writer is tied to no account. The call itself is still one `claude -p`: a
+fresh headless session with no tools and the same system prompt as the bake-off.
+
+LEXICON_DIRECT=1 calls the CLI here instead, on this shell's own login, as every writer did until 3 December
+2026: for a machine without the processor, or a model its gateway does not price. --pause-session and
+--stop-week pace only such a run; through the gateway the dashboard's limits of each account do.
 
 The subscription may be used this way only through the claude CLI itself, not through the Agent
 SDK or another harness.
@@ -32,6 +37,7 @@ from pathlib import Path
 
 sys.path.insert(0, "scripts/lexicon_research")
 import lemma_gate
+import review_v4
 import v3_entries
 from prompting import HERE, PILOT_LANGUAGES, PROMPT_VERSION, TARGET_LANGUAGES, SCHEMA_PATH, SCHEMA_VERSION, WRITER_SUFFIX, prompt_sha, since_v4, spoken_for, system_prompt, user_prompt
 
@@ -47,6 +53,9 @@ _schema = json.loads(SCHEMA_PATH.read_text())
 _schema.pop("$schema", None)
 _schema["definitions"] = _schema.pop("$defs")
 SCHEMA = json.dumps(_schema).replace("#/$defs/", "#/definitions/")
+GATEWAY_SCHEMA = json.loads(SCHEMA_PATH.read_text())  # the gateway takes the schema as written and fits it to the CLI itself
+DIRECT = bool(os.environ.get("LEXICON_DIRECT"))
+UNUSABLE = re.compile(r"does not fit the schema|no structured output|not JSON", re.I)  # the gateway's words for an answer that is no entry
 
 
 _gate, _checked, _stopped = threading.Lock(), 0.0, False
@@ -103,6 +112,45 @@ def allowed(pause_session, stop_week):
             return True
 
 
+def through_gateway(model, effort, lang, system, row, prompt, d, f, about_evidence, covered, retries=0):
+    """The word's one call, on whichever account the gateway opens for it. A held call (a provider switched off, an
+    account paused or at its limit, the owner's monthly cap) is waited out and counts nothing against the word; any
+    other failure is tried for a day, then left for the next run, with no file written."""
+    while True:
+        t0 = time.time()
+        try:
+            entry, usage = review_v4.ask_gateway(f"claude:{model}:{effort}", prompt, system, GATEWAY_SCHEMA, purpose="lexicon_entry", prompt_cache=True)
+            break
+        except review_v4.Wall as held:
+            print(f"held at {row['headword']} ({str(held)[:100]!r}); waiting ten minutes", flush=True)
+        except RuntimeError as broken:
+            if UNUSABLE.search(str(broken)):  # paid and not an entry: asking again at once would buy the same; the next run asks
+                print(f"cc-{model}{WRITER_SUFFIX} {lang} {row['headword']:22} unusable answer ({str(broken)[:100]!r})", flush=True)
+                return "error"
+            retries += 1
+            if retries > 144:
+                print(f"giving up for this run at {row['headword']}: {str(broken)[:120]!r}", flush=True)
+                return "error"
+            print(f"error at {row['headword']} ({str(broken)[:100]!r}); waiting ten minutes", flush=True)
+        if not rest(600):
+            return "stopped"
+    meta = {"wall_s": round(time.time() - t0, 1), "prompt_version": PROMPT_VERSION, "prompt_sha": hashlib.sha256(system.encode("utf-8")).hexdigest()[:12],
+            "schema_version": SCHEMA_VERSION, "headword": row["headword"], "set": row["set"], "model": model, "effort": effort, **about_evidence}
+    if covered:
+        meta["covered"] = [f"{lemma} ({pos})" for lemma, pos in covered]
+    # cost_usd is what the call cost the owner as the gateway counts it: a plan's share of the list price, or the list price on a key
+    meta.update({"through": "gateway", "account": usage.get("account"), "cost_usd": usage.get("cost_usd"), "found_again": usage.get("found_again"),
+                 "input_tokens": usage.get("input"), "output_tokens": usage.get("output"), "cache_read": usage.get("cache_read")})
+    f.write_text(json.dumps(entry, ensure_ascii=False, indent=1) + "\n")
+    (d / f"{row['headword']}.meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n")
+    if not TRIAL_FOLDER:
+        lemma_gate.register(lang, entry)
+    status = "error" if "error" in entry else f"{len(entry.get('lexemes', []))} lexemes"
+    print(f"cc-{model}{WRITER_SUFFIX} {lang} {row['headword']:22} {status:12} {meta['wall_s']}s out={meta.get('output_tokens')} cache_read={meta.get('cache_read')} "
+          f"on {meta.get('account')} cost~${meta.get('cost_usd')}", flush=True)
+    return status
+
+
 def write_one(model, effort, lang, system, row, pause_session=70, stop_week=0, retries=0):
     d = OUT / (TRIAL_FOLDER or f"cc-{model}{WRITER_SUFFIX}") / lang
     d.mkdir(parents=True, exist_ok=True)
@@ -120,7 +168,7 @@ def write_one(model, effort, lang, system, row, pause_session=70, stop_week=0, r
         return "older"
     if lemma_gate.stop(lang, row, f"cc-{model}{WRITER_SUFFIX}", GATE):
         return "gated"
-    if stopping() or not allowed(pause_session, stop_week):
+    if stopping() or (DIRECT and not allowed(pause_session, stop_week)):
         return "stopped"
     covered = lemma_gate.covered(lang, row["headword"]) if GATE else []
     shown = None
@@ -128,6 +176,9 @@ def write_one(model, effort, lang, system, row, pause_session=70, stop_week=0, r
         import wiktionary
         # from v4.11e the meanings of the language's own Wiktionary follow the English edition's record
         shown, listed = wiktionary.shown(lang, row["headword"], own=since_v4(PROMPT_VERSION, "v4.11e"))
+    if not DIRECT:
+        return through_gateway(model, effort, lang, system, row, user_prompt(lang, row, evidence=shown, covered=covered), d, f,
+                               {"evidence_chars": len(shown or ""), "evidence_senses": listed} if EVIDENCE else {}, covered)
     cmd = ["claude", "-p", user_prompt(lang, row, evidence=shown, covered=covered), "--model", model, "--effort", effort, "--tools", "",
            "--system-prompt", system, "--json-schema", SCHEMA, "--output-format", "json", "--no-session-persistence",
            "--strict-mcp-config", "--mcp-config", "{\"mcpServers\": {}}"]  # no MCP servers: their tool schemas would ride along in every call

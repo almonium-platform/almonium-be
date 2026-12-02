@@ -48,7 +48,9 @@ def write_one(a, lang, system, row):
         started = time.time()
         try:
             # what the provider let through against the schema is kept and marked: an entry that does not fit is a result
-            entry, usage = review_v4.ask(a.seat, user_prompt(lang, row), system, SCHEMA, strict=a.strict, check=False)
+            # a writer of the dictionary on a plan asks through the book processor's gateway (check=True is what sends it
+            # there), which chooses the account and obeys the dashboard's switches; a trial asks the provider itself
+            entry, usage = review_v4.ask(a.seat, user_prompt(lang, row), system, SCHEMA, strict=a.strict, check=bool(getattr(a, "for_dictionary", False)))
             break
         except review_v4.Wall as wall:
             if not getattr(a, "for_dictionary", False):
