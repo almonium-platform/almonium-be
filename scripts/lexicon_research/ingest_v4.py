@@ -231,7 +231,8 @@ _reviewed = {}
 
 
 def reviewed(lang):
-    """headword -> the outcomes of the review loop that hold operations, each for the written entry it names."""
+    """headword -> the outcomes of the review loop, each for the written entry it names: one without operations
+    still says the entry was read."""
     if lang not in _reviewed:
         found = defaultdict(list)
         for path in sorted((REVIEWED / lang).glob("*.outcome.json")):
@@ -239,7 +240,7 @@ def reviewed(lang):
                 record = json.loads(path.read_text(encoding="utf-8"))
             except json.JSONDecodeError:
                 continue
-            if record.get("ops") and record.get("raw_sha"):
+            if record.get("raw_sha"):
                 found[record.get("headword")].append(record)
         _reviewed[lang] = found
     return _reviewed[lang]
@@ -257,22 +258,23 @@ def read_frames(lang, lexeme):
 
 def apply_reviewed(lang, entry, raw_sha, records):
     """The entry with the review loop's patches for this written text, finding by finding: one whose places no longer
-    hold what it saw (a rule has changed the entry since) is left out whole. Says how many findings it mended.
-    A sense or lexeme a patch added gets its identifier here, as every other does."""
+    hold what it saw (a rule has changed the entry since) is left out whole. Says which findings it mended, as
+    (the outcome's entry, the finding's number). A sense or lexeme a patch added gets its identifier here, as every
+    other does."""
     from entry_patch import PatchError, apply_ops
 
-    done = 0
+    done = []
     for record in records:
         if record.get("raw_sha") != raw_sha:  # the outcome of an entry that has been written again since
             continue
         taken = []
-        for n in sorted({op["n"] for op in record["ops"]}):
+        for n in sorted({op["n"] for op in record.get("ops") or []}):
             try:
                 apply_ops(entry, taken + [op for op in record["ops"] if op["n"] == n])
             except PatchError:
                 continue
             taken += [op for op in record["ops"] if op["n"] == n]
-            done += 1
+            done.append((record.get("entry_sha"), n))
         if taken:
             entry["lexemes"] = apply_ops(entry, taken)["lexemes"]
     if done:
@@ -292,6 +294,28 @@ def apply_reviewed(lang, entry, raw_sha, records):
             sort_frames(lang, lexeme)
             read_frames(lang, lexeme)
     return done
+
+
+def review_stamp(records, raw_sha, entry_sha, mended):
+    """What an entry says of its review, or None when no model has read this written text: who read, answered and
+    ruled, how many findings there were and what became of them. The outcome is "clean" when nothing is left to do
+    and nothing was changed, "mended" when what held was put right, "open" when a finding waits for an answer, a
+    ruling or a patch that could be applied, and "outdated" when the review was of this written text before a rule
+    of ingest changed the entry it read. It is the pipeline's own, like source: readers of entries are not shown it."""
+    mine = [r for r in records if r.get("raw_sha") == raw_sha]
+    if not mine:
+        return None
+    record = next((r for r in mine if r.get("entry_sha") == entry_sha), mine[-1])
+    outcomes, seats = record.get("outcomes") or [], record.get("seats") or {}
+    done = {n for sha, n in mended if sha == record.get("entry_sha")}
+    dismissed = sum(o.get("end") == "dismissed" for o in outcomes)
+    left = len(outcomes) - len(done) - dismissed
+    stamp = {"loop": record.get("loop_version"), "at": record.get("at"), "entry_sha": record.get("entry_sha"),
+             "reader": seats.get("reader"), "writer": seats.get("writer"), "judge": seats.get("judge"),
+             "findings": len(outcomes), "mended": len(done), "dismissed": dismissed, "open": left,
+             "outcome": "outdated" if record.get("entry_sha") != entry_sha else "open" if left else "mended" if done else "clean"}
+    changes = [{"fault": o.get("fault"), "where": o.get("where")} for o in outcomes if o.get("n") in done]
+    return {**stamp, **({"changes": changes} if changes else {})}
 
 
 def kept(lang):
@@ -885,8 +909,14 @@ def clean_entry(lang, raw, meta, previous=None, duplicates=None, aliases=(), set
                        "prompt_sha": meta.get("prompt_sha") or (V4_SHA.get(lang) if meta.get("prompt_version") == "v4" else None)}
     if settle and (facts := apply_decisions(lang, entry, settled(lang).get(headword, []))):
         entry["facts_settled"] = facts
-    if outcomes and (mended := apply_reviewed(lang, entry, raw_sha, outcomes)):
-        entry["faults_mended"] = mended
+    if outcomes:
+        from entry_patch import sha_of
+        read_as = sha_of(entry)  # the entry as the review loop was shown it: before its patches and without its stamp
+        mended = apply_reviewed(lang, entry, raw_sha, outcomes)
+        if mended:
+            entry["faults_mended"] = len(mended)
+        if stamp := review_stamp(outcomes, raw_sha, read_as, mended):
+            entry["review"] = stamp
     return entry
 
 

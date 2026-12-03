@@ -652,7 +652,13 @@ def settle(loop, item, findings, answers, rulings, mends, table):
     if item.get("original") is not None:  # a planted fault: is the entry what it was before the planting, there
         mended = apply_ops(entry, ops)
         record["restored"] = all(value_at(mended, path) == was for path, was, _ in differences(item["original"], entry) if was is not MISSING)
-    (loop.dir(lang) / f"{item['headword']}.{item['entry_sha']}.outcome.json").write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    path = loop.dir(lang) / f"{item['headword']}.{item['entry_sha']}.outcome.json"
+    try:  # the day the outcome became what it is: a run that changes nothing leaves the day, and the file, as they were
+        before = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        before = {}
+    record["at"] = before["at"] if before.get("at") and {**before, "at": None} == {**record, "at": None} else time.strftime("%Y-%m-%d")
+    path.write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return record
 
 
@@ -694,14 +700,18 @@ def one(loop, item, table):
     return got
 
 
-def written_items(lang, version, take, model=None, draw=None):
+def written_items(lang, version, take, model=None, draw=None, words=None):
     """The entries of a prompt version as ingest would publish them without this loop, the most frequent words first.
     model keeps one writer's entries; draw names a seed and takes the words in an order drawn from it and not by
-    frequency, of the words that have a frequency at all, so a trial sees the dictionary's ordinary words."""
+    frequency, of the words that have a frequency at all, so a trial sees the dictionary's ordinary words. words keeps
+    only the headwords named: a draw moves when the writers add entries, so two trials that must read the same words
+    are given the list."""
     from wordfreq import zipf_frequency
     rows = [(headword, raw, meta) for headword, (raw, meta) in ingest_v4.load_raw(lang).items()
             if (not version or meta.get("prompt_version") == version) and (not model or meta.get("model") == model)]
     rows.sort(key=lambda row: (-zipf_frequency(row[0], lang), row[0]))
+    if words is not None:
+        rows = [row for row in rows if row[0] in set(words)]
     if draw:
         rows = [row for row in rows if row[0].isalpha() and zipf_frequency(row[0], lang) > 0]
         random.Random(f"{draw}-{lang}").shuffle(rows)
@@ -904,6 +914,7 @@ def main():
     ap.add_argument("--version", default=PROMPT_VERSION, help="the prompt version whose entries are looped; empty for every version")
     ap.add_argument("--model", default=None, help="only the entries this model wrote (claude-opus-5-5, gpt-6.1-sol, gemini-4-neon)")
     ap.add_argument("--draw", default=None, help="a seed: take the entries in an order drawn from it, not the most frequent first")
+    ap.add_argument("--words", default=None, help="a JSON file of headwords by language: only these entries are looped")
     ap.add_argument("--sample", default=None, help="loop a measured sample (measure/<name>) and not the dictionary's entries")
     ap.add_argument("--answers", default=None, help="with --sample: the readings are the chat answers filed under measure/<name>/answers")
     ap.add_argument("--decoys", default=None, help="loop right entries with one false finding each, made from this sample's planted faults")
@@ -930,8 +941,9 @@ def main():
     if a.judge_test:
         return judge_test(loop, langs, a.judge_test, a.take, a.workers)
     got = Counter()
+    words = json.loads(Path(a.words).read_text(encoding="utf-8")) if a.words else None
     for lang in langs:
-        items = decoy_items(a.decoys, lang, a.skip) if a.decoys else sample_items(a.sample, lang, a.take, a.answers) if a.sample else written_items(lang, a.version, a.take, a.model, a.draw)
+        items = decoy_items(a.decoys, lang, a.skip) if a.decoys else sample_items(a.sample, lang, a.take, a.answers) if a.sample else written_items(lang, a.version, a.take, a.model, a.draw, words.get(lang, []) if words else None)
         read(loop, lang, items)
         table = witness.facts(lang)
         with ThreadPoolExecutor(a.workers) as pool:

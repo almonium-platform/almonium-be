@@ -1610,6 +1610,23 @@ patch saw; a sense a patch adds gets its id and its frames read like any other, 
 how many faults were mended (`faults_mended`). A trial writes into another folder, which ingest
 does not read.
 
+**The stamp.** An entry whose written text the loop has read says so in `review`, whether or not
+anything was found: the loop's version, the day the outcome became what it is (`at`), the hash of
+the entry that was read (`entry_sha`), the three models (`reader`, `writer`, `judge`), the counts
+`findings`, `mended`, `dismissed` and `open`, and `outcome`:
+
+- `clean`: read, nothing changed and nothing left to do (no finding, or every one dismissed);
+- `mended`: every finding that held was put right; `changes` lists each by its fault and place;
+- `open`: a finding waits for an answer, a ruling or a patch that could be applied;
+- `outdated`: the review was of this written text, but a rule of ingest has changed the entry it
+  was shown since. Its patches are still applied where they hold; the entry should be read again.
+
+An entry without `review` has not been read. The stamp is the pipeline's own, like `source`: it is
+in the schema the backend validates and not in the one served to readers of entries, and no client
+shows it. It is added after the loop's own hash of the entry is taken (`clean_entry(review=False)`),
+so stamping an entry does not make the loop read it again. An entry written again loses its stamp
+with its patches, since both are for another text.
+
 **What is bought, and once.** Every paid answer is one file, named by the entry's content, the
 step, and a hash of the question and the model it was put to. A run that is stopped, or that meets
 a plan's wall, is started again and buys nothing twice; the wall is a stop of the run, never an

@@ -18,7 +18,7 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 class LexiconSchemaControllerTest {
     /** What the published schema keeps for the pipeline's own use; published_schema.py names the same. */
-    private static final List<String> INTERNAL = List.of("source", "dropped", "retired_lexemes");
+    private static final List<String> INTERNAL = List.of("source", "review", "dropped", "retired_lexemes");
 
     private final ObjectMapper trees = new ObjectMapper();
     private final MockMvc mvc =

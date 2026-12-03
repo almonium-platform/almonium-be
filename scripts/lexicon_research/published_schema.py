@@ -40,6 +40,13 @@ def published():
         "dropped": {"type": "array", "items": closed(["reason"], {"lemma": MAYBE_TEXT, "pos": MAYBE_TEXT, "reason": TEXT})},
         "retired_lexemes": {"type": "array", "items": closed(["id"], {"id": UUID, "lemma": MAYBE_TEXT, "pos": MAYBE_TEXT})},
         "source": closed([], {key: MAYBE_TEXT for key in ("writer", "model", "effort", "prompt_version", "prompt_sha")}),
+        "review": closed(["loop", "entry_sha", "findings", "mended", "dismissed", "open", "outcome"], {
+            "loop": TEXT, "at": MAYBE_TEXT, "entry_sha": TEXT, "reader": MAYBE_TEXT, "writer": MAYBE_TEXT, "judge": MAYBE_TEXT,
+            **{key: {"type": "integer", "minimum": 0} for key in ("findings", "mended", "dismissed", "open")},
+            "outcome": {"enum": ["clean", "mended", "open", "outdated"]},
+            "changes": {"type": "array", "minItems": 1, "items": closed(["fault"], {"fault": TEXT, "where": MAYBE_TEXT})},
+        }) | {"description": "The review loop's reading of this written text (review_v4.py): who read, answered and "
+                             "ruled, the findings and what became of them. Absent when no model has read it."},
     })
     # every other key of the entry is a count of what ingest put right (syllable_dots_added, frames_split)
     schema["additionalProperties"] = {"type": "integer", "minimum": 0}
@@ -76,7 +83,7 @@ def published():
 
 
 # what ingest keeps for the pipeline's own use: who wrote the entry and what ingest did to it
-INTERNAL = ("source", "dropped", "retired_lexemes")
+INTERNAL = ("source", "review", "dropped", "retired_lexemes")
 
 
 def public():

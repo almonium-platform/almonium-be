@@ -9,6 +9,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import entry_patch  # noqa: E402
 import ingest_v4  # noqa: E402
+import repair_v4  # noqa: E402
 import review_v4  # noqa: E402
 
 ENTRY = {"headword": "Haus", "lexemes": [{"lemma": "Haus", "pos": "NOUN", "grammar": {"gender": "Masc", "countability": "Count"},
@@ -176,6 +177,58 @@ def test_ingest_applies_an_outcome_to_the_written_text_it_was_made_for_and_to_no
     again = copy.deepcopy(raw)
     again["lexemes"][0]["senses"][0]["example"] = "Das Haus ist alt."  # written again: the outcome is of another text
     assert "faults_mended" not in ingest_v4.clean_entry("de", again, {}) and ingest_v4.clean_entry("de", copy.deepcopy(again), {})["lexemes"][0]["grammar"]["gender"] == "Masc"
+
+
+def test_a_published_entry_says_that_it_was_reviewed_and_what_became_of_the_findings(out):
+    raw = copy.deepcopy(ENTRY)
+    clean = ingest_v4.clean_entry("de", copy.deepcopy(raw), {}, review=False)
+    assert "review" not in ingest_v4.clean_entry("de", copy.deepcopy(raw), {})  # no model has read it
+    folder = out / "review-loop" / "de"
+    folder.mkdir(parents=True)
+
+    def file(entry_sha, outcomes, ops):
+        for old in folder.glob("*.json"):
+            old.unlink()
+        ingest_v4._reviewed.clear()
+        (folder / f"Haus.{entry_sha}.outcome.json").write_text(json.dumps({
+            "headword": "Haus", "loop_version": "loop-v1", "at": "2026-12-03", "entry_sha": entry_sha, "raw_sha": entry_patch.sha_of(raw),
+            "seats": {"reader": "codex:gpt-6.2-sol:medium", "writer": "claude:claude-opus-5-5:high", "judge": "agy:gemini-4-neon:medium"},
+            "outcomes": outcomes, "ops": ops}))
+        return ingest_v4.clean_entry("de", copy.deepcopy(raw), {})
+
+    read = file(entry_patch.sha_of(clean), [], [])  # read, and nothing found
+    assert read["review"] == {"loop": "loop-v1", "at": "2026-12-03", "entry_sha": entry_patch.sha_of(clean), "reader": "codex:gpt-6.2-sol:medium",
+                              "writer": "claude:claude-opus-5-5:high", "judge": "agy:gemini-4-neon:medium",
+                              "findings": 0, "mended": 0, "dismissed": 0, "open": 0, "outcome": "clean"}
+    assert {k: v for k, v in read.items() if k != "review"} == clean  # the stamp is all a reading without findings adds
+    assert repair_v4.clean_faults("de", read) == repair_v4.clean_faults("de", clean)  # and the backend's schema takes it
+    found = [{"n": 1, "fault": "fact", "where": "lexeme 1 gender", "end": "mended"}, {"n": 2, "fault": "claim", "where": "lexeme 1 note", "end": "dismissed"}]
+    gender = [{"n": 1, "op": "replace", "path": "/lexemes/0/grammar/gender", "value": "Neut", "was": "Masc"}]
+    mended = file(entry_patch.sha_of(clean), found, gender)
+    assert (mended["review"]["outcome"], mended["review"]["mended"], mended["review"]["dismissed"], mended["review"]["open"]) == ("mended", 1, 1, 0)
+    assert mended["review"]["changes"] == [{"fault": "fact", "where": "lexeme 1 gender"}] and mended["faults_mended"] == 1
+    assert not [fault for fault in repair_v4.clean_faults("de", mended) if "review" in str(fault)]
+    assert [fault for fault in repair_v4.clean_faults("de", {**mended, "review": {"outcome": "fine"}}) if "review" in str(fault)]
+    waiting = file(entry_patch.sha_of(clean), found + [{"n": 3, "fault": "fact", "where": "lexeme 1 plural", "end": "disputed, not ruled yet"}], gender)
+    assert (waiting["review"]["outcome"], waiting["review"]["open"]) == ("open", 1)
+    stale = [{"n": 1, "op": "replace", "path": "/lexemes/0/grammar/gender", "value": "Neut", "was": "Fem"}]  # the entry no longer holds what it saw
+    assert file(entry_patch.sha_of(clean), found, stale)["review"]["outcome"] == "open"
+    assert file("0123456789ab", found, gender)["review"]["outcome"] == "outdated"  # a rule of ingest has changed the entry since it was read
+    # the loop's own hash of the entry is taken without the stamp, so a reviewed entry is not read again for it
+    assert entry_patch.sha_of(ingest_v4.clean_entry("de", copy.deepcopy(raw), {}, review=False)) == entry_patch.sha_of(clean)
+
+
+def test_an_outcome_keeps_its_day_while_it_says_the_same(out, monkeypatch):
+    loop = review_v4.Loop(asker=Models([ACCEPT_GENDER] + REJECT, rulings=[{"n": 2, "upheld": False, "reason": "r"}, {"n": 4, "upheld": False, "reason": "r"}]), answers="chat")
+    it = item()
+    review_v4.read(loop, "de", [it])
+    monkeypatch.setattr(review_v4.time, "strftime", lambda fmt: "2026-12-03")
+    review_v4.one(loop, it, None)
+    path = next(loop.dir("de").glob("*.outcome.json"))
+    assert json.loads(path.read_text(encoding="utf-8"))["at"] == "2026-12-03"
+    monkeypatch.setattr(review_v4.time, "strftime", lambda fmt: "2026-12-09")
+    review_v4.one(loop, it, None)  # nothing is bought and nothing changes
+    assert json.loads(path.read_text(encoding="utf-8"))["at"] == "2026-12-03"
 
 
 def test_a_right_entry_with_a_false_finding_is_the_measure_of_a_writer_that_only_agrees(out, monkeypatch, capsys):
@@ -449,3 +502,4 @@ def test_a_trial_may_take_one_writers_entries_in_a_drawn_order(monkeypatch):
     drawn = [i["headword"] for i in review_v4.written_items("en", "v4.11", 0, model="gpt-6.1-sol", draw="seed")]
     assert sorted(drawn) == ["garden", "lurch"]  # a contraction is not an ordinary word
     assert drawn == [i["headword"] for i in review_v4.written_items("en", "v4.11", 0, model="gpt-6.1-sol", draw="seed")]
+    assert [i["headword"] for i in review_v4.written_items("en", "v4.11", 0, words=["lurch", "the", "absent"])] == ["the", "lurch"]  # a list names the words
