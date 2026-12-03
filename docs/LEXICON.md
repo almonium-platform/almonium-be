@@ -120,6 +120,13 @@ Today, for schema 4:
    dictionary, counted by kind of fault. See "Measuring the entries".
 10. **Publish** (`publish_entries.py`, free). The clean entries of `out/lexicon-s4/` go to the backend,
     which checks each against the published schema and takes it; see "The backend reads schema 4".
+    Since 3 December 2026 the Oracle host does steps 5 and 10 by itself: a timer there looks every
+    quarter of an hour for entries that arrived through the data repository, ingests, and sends
+    staging and then production what each has not taken yet (`publish_entries.py --changed-only`,
+    which remembers what a backend accepted in `out/lexicon-s4/_published/`). The host is the one
+    machine that publishes to those two, because the sense ids live in its `out/lexicon-s4/`
+    (copied there from the owner's machine that day); the owner's machine publishes to the local
+    backend only. Infra: `ansible/files/lexicon/publish-entries`.
 
 Steps 3, 7 and 8 are models, 7 only for the entries a program has named. Steps 2, 4, 5 and 6 are programs: they cost nothing, give the same answer
 every time, and can be run again over every entry whenever a rule is added. A fault found in a

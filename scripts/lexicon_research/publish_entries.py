@@ -10,11 +10,16 @@ its tables, so this costs no network call (pip install -r requirements.txt). Ent
 published schema (published_schema.py) and names the fault. The signature is HMAC-SHA256 of "{timestamp}." and the
 body under ALMONIUM_BOOKS_PUBLISHER_SECRET, exported or from the backend's .env (see backend_env.py); it is never
 printed.
+With --changed-only an entry the backend took before, unchanged since, is not sent again: what each backend
+accepted is remembered by a hash of the entry, its writer and its meta in out/lexicon-s4/_published/<backend>.json,
+so a pass after a few hundred new words sends those and not the whole dictionary. A refused entry is not
+remembered and is sent again next time. Without the flag everything is sent, and what is accepted is remembered
+all the same.
 Usage: publish_entries.py [--langs en,de] [--backend http://localhost:9998/v1] [--words lead,program]
-                          [--limit N] [--workers 4] [--batch 50]
+                          [--limit N] [--workers 4] [--batch 50] [--changed-only]
 (run from the backend repository root)
 """
-import argparse, hashlib, hmac, json, sys, threading, time
+import argparse, hashlib, hmac, json, re, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -27,6 +32,7 @@ from backend_env import publisher_secret
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
 CLEAN = OUT / "lexicon-s4"
+PUBLISHED = CLEAN / "_published"
 PATH = "/internal/lexicon/entries"
 TIMEOUT = 300
 
@@ -59,6 +65,42 @@ def publications(langs, limit, words=()):
                 return
 
 
+def fingerprint(publication):
+    """What makes a publication the same one: the entry, its writer and its meta, not the file's date."""
+    kept = {key: publication[key] for key in ("writer", "entry", "meta", "zipf")}
+    return hashlib.sha256(json.dumps(kept, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+
+def remembered_path(backend):
+    return PUBLISHED / (re.sub(r"[^a-z0-9]+", "-", backend.lower().split("://")[-1]).strip("-") + ".json")
+
+
+def remembered(backend):
+    """{"<lang>/<headword>": fingerprint} of what this backend accepted."""
+    path = remembered_path(backend)
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+
+
+def remember(backend, taken):
+    path = remembered_path(backend)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    scratch = path.with_suffix(".tmp")
+    scratch.write_text(json.dumps(taken, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+    scratch.replace(path)
+
+
+def to_send(items, taken, changed_only):
+    """The publications still owed to a backend, each with its key and fingerprint; counts the ones skipped."""
+    skipped = 0
+    for path, publication in items:
+        key, mark = f"{path.parent.name}/{path.stem}", fingerprint(publication)
+        if changed_only and taken.get(key) == mark:
+            skipped += 1
+            continue
+        yield path, publication, key, mark
+    to_send.skipped = skipped
+
+
 def batched(items, size):
     batch = []
     for item in items:
@@ -71,7 +113,7 @@ def batched(items, size):
 
 
 def send(backend, token, batch):
-    body = json.dumps([publication for _, publication in batch], ensure_ascii=False, separators=(",", ":")).encode()
+    body = json.dumps([item[1] for item in batch], ensure_ascii=False, separators=(",", ":")).encode()
     timestamp = str(int(time.time()))
     signature = hmac.new(token.encode(), f"{timestamp}.".encode() + body, hashlib.sha256).hexdigest()
     response = requests.put(
@@ -97,6 +139,7 @@ def main():
     parser.add_argument("--limit", type=int, default=0, help="stop after this many entries (0 = all)")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--batch", type=int, default=50)
+    parser.add_argument("--changed-only", action="store_true", help="skip what this backend took before, unchanged since")
     args = parser.parse_args()
 
     token = publisher_secret()
@@ -107,6 +150,7 @@ def main():
     rejections, reasons = [], {}
     lock = threading.Lock()
     started = time.time()
+    taken = remembered(args.backend)
 
     def work(batch):
         nonlocal accepted, rejected, failed_batches
@@ -120,10 +164,12 @@ def main():
                     rejections.append((f"batch of {len(batch)} from {batch[0][0].name}", str(exception)))
             return
         with lock:
-            for (path, _), result in zip(batch, results):
+            for (path, _, key, mark), result in zip(batch, results):
                 if result.get("accepted"):
                     accepted += 1
+                    taken[key] = mark
                 else:
+                    taken.pop(key, None)
                     rejected += 1
                     reason = result.get("message", "")
                     reasons[reason[:60]] = reasons.get(reason[:60], 0) + 1
@@ -134,10 +180,13 @@ def main():
                 print(f"{done} entries in {time.time() - started:.0f}s: {accepted} accepted, {rejected} rejected", flush=True)
 
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        for batch in batched(publications(langs, args.limit, words), args.batch):
+        for batch in batched(to_send(publications(langs, args.limit, words), taken, args.changed_only), args.batch):
             pool.submit(work, batch)
 
+    remember(args.backend, taken)
     elapsed = time.time() - started
+    if args.changed_only:
+        print(f"{to_send.skipped} unchanged since this backend took them, not sent")
     print(f"\n{accepted} accepted, {rejected} rejected ({failed_batches} whole batches failed) in {elapsed:.0f}s")
     for where, message in rejections:
         print(f"  {where}: {message}")
