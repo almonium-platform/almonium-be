@@ -37,3 +37,24 @@ def test_each_backend_has_its_own_memory(tmp_path, monkeypatch):
     assert publish_entries.remembered("https://staging.api.almonium.com/v1") == {"en/lead": "a"}
     assert publish_entries.remembered("https://api.almonium.com/v1") == {}
     assert publish_entries.remembered_path("https://api.almonium.com/v1").name == "api-almonium-com-v1.json"
+
+
+def test_a_clean_file_not_written_since_the_backend_took_it_is_not_read(tmp_path, monkeypatch):
+    monkeypatch.setattr(publish_entries, "OUT", tmp_path)
+    monkeypatch.setattr(publish_entries, "CLEAN", tmp_path / "lexicon-s4")
+    folder = tmp_path / "lexicon-s4" / "en"
+    folder.mkdir(parents=True)
+    for word in ("lead", "sign"):
+        (folder / f"{word}.json").write_text('{"headword": "%s", "source": {"writer": "cc-x-v4"}, "lexemes": []}' % word)
+
+    read = [path.stem for path, _ in publish_entries.publications(["en"], 0, untouched=lambda path: path.stem == "lead")]
+
+    assert read == ["sign"] and publish_entries.publications.unread == 1
+
+
+def test_an_entry_read_and_found_the_same_is_told_so_that_it_is_not_read_next_time():
+    lead = Path("out/lexicon-s4/en/lead.json")
+    taken, same = {"en/lead": publish_entries.fingerprint(publication("to guide"))}, []
+
+    assert list(publish_entries.to_send([(lead, publication("to guide"))], taken, True, same=lambda path, key: same.append(key))) == []
+    assert same == ["en/lead"]

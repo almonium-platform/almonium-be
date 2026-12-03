@@ -12,7 +12,8 @@ body under ALMONIUM_BOOKS_PUBLISHER_SECRET, exported or from the backend's .env 
 printed.
 With --changed-only an entry the backend took before, unchanged since, is not sent again: what each backend
 accepted is remembered by a hash of the entry, its writer and its meta in out/lexicon-s4/_published/<backend>.json,
-so a pass after a few hundred new words sends those and not the whole dictionary. A refused entry is not
+so a pass after a few hundred new words sends those and not the whole dictionary, and a clean file not written
+since the backend took it is not even read (<backend>.files.json, the dates of this machine's files). A refused entry is not
 remembered and is sent again next time. Without the flag everything is sent, and what is accepted is remembered
 all the same. What a backend refused in the pass, with its reason, is left beside it in
 <backend>.refused.json: the words that are missing from that backend's dictionary until they are mended.
@@ -38,9 +39,11 @@ PATH = "/internal/lexicon/entries"
 TIMEOUT = 300
 
 
-def publications(langs, limit, words=()):
-    """Yield (path, body) for every clean entry of the languages, with the meta of the entry it was derived from."""
+def publications(langs, limit, words=(), untouched=None):
+    """Yield (path, body) for every clean entry of the languages, with the meta of the entry it was derived from.
+    untouched(path) says a file need not be read at all: the backend has it as it is."""
     count = 0
+    publications.unread = 0
     for lang in langs:
         folder = CLEAN / lang
         if not folder.is_dir():
@@ -48,6 +51,9 @@ def publications(langs, limit, words=()):
             continue
         for path in sorted(folder.glob("*.json")):
             if path.name.startswith("_") or (words and path.stem not in words):  # _aliases.json, _report.json
+                continue
+            if untouched and untouched(path):
+                publications.unread += 1
                 continue
             entry = json.loads(path.read_text(encoding="utf-8"))
             writer = (entry.get("source") or {}).get("writer")
@@ -82,6 +88,11 @@ def remembered(backend):
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
 
 
+def file_mark(path):
+    stat = path.stat()
+    return [stat.st_mtime_ns, stat.st_size]
+
+
 def remember(backend, taken):
     path = remembered_path(backend)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -90,13 +101,16 @@ def remember(backend, taken):
     scratch.replace(path)
 
 
-def to_send(items, taken, changed_only):
-    """The publications still owed to a backend, each with its key and fingerprint; counts the ones skipped."""
+def to_send(items, taken, changed_only, same=None):
+    """The publications still owed to a backend, each with its key and fingerprint; counts the ones skipped.
+    same(path, key) is told of one read and found to be what the backend has."""
     skipped = 0
     for path, publication in items:
         key, mark = f"{path.parent.name}/{path.stem}", fingerprint(publication)
         if changed_only and taken.get(key) == mark:
             skipped += 1
+            if same:
+                same(path, key)
             continue
         yield path, publication, key, mark
     to_send.skipped = skipped
@@ -152,6 +166,14 @@ def main():
     lock = threading.Lock()
     started = time.time()
     taken = remembered(args.backend)
+    # the clean file as it was when the backend took it: one that has not been written since is not even read.
+    # This machine's own note (dates of files), kept beside what the backend accepted.
+    seen_path = remembered_path(args.backend).with_suffix(".files.json")
+    seen = json.loads(seen_path.read_text(encoding="utf-8")) if seen_path.is_file() else {}
+
+    def untouched(path):
+        key = f"{path.parent.name}/{path.stem}"
+        return key in taken and seen.get(key) == file_mark(path)
 
     def work(batch):
         nonlocal accepted, rejected, failed_batches
@@ -169,6 +191,7 @@ def main():
                 if result.get("accepted"):
                     accepted += 1
                     taken[key] = mark
+                    seen[key] = file_mark(path)
                 else:
                     taken.pop(key, None)
                     refused[key] = result.get("message", "")
@@ -182,17 +205,19 @@ def main():
                 print(f"{done} entries in {time.time() - started:.0f}s: {accepted} accepted, {rejected} rejected", flush=True)
 
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        for batch in batched(to_send(publications(langs, args.limit, words), taken, args.changed_only), args.batch):
+        entries = publications(langs, args.limit, words, untouched if args.changed_only else None)
+        for batch in batched(to_send(entries, taken, args.changed_only, same=lambda path, key: seen.__setitem__(key, file_mark(path))), args.batch):
             pool.submit(work, batch)
 
     remember(args.backend, taken)
+    seen_path.write_text(json.dumps(seen, ensure_ascii=False), encoding="utf-8")
     if not words and not args.limit and args.langs == parser.get_default("langs"):  # a whole pass: all that is refused
         remembered_path(args.backend).with_suffix(".refused.json").write_text(
             json.dumps(refused, ensure_ascii=False, sort_keys=True, indent=1), encoding="utf-8"
         )
     elapsed = time.time() - started
     if args.changed_only:
-        print(f"{to_send.skipped} unchanged since this backend took them, not sent")
+        print(f"{to_send.skipped + publications.unread} unchanged since this backend took them, not sent")
     print(f"\n{accepted} accepted, {rejected} rejected ({failed_batches} whole batches failed) in {elapsed:.0f}s")
     for where, message in rejections:
         print(f"  {where}: {message}")

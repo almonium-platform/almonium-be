@@ -103,7 +103,10 @@ Today, for schema 4:
    bought before came back from the ledger in 0.1 seconds at no cost.
 4. **Audit** (`check_v4.py`, free). Every fault a program can see, sorted into what is fixed for
    free, what needs a paid patch of one field, and what a rule must settle.
-5. **Ingest** (`ingest_v4.py`, free, rerunnable). Ids for lexemes and senses that survive a rewrite,
+5. **Ingest** (`ingest_v4.py`, free, rerunnable; since 3 December 2026 it derives again only the
+   entries something changed for, and `--all` derives every one: Italian's 15,700 take 7 seconds
+   whole and 2 to 3 with nothing changed, the rest being the reading of every entry to find the
+   words written under two spellings). Ids for lexemes and senses that survive a rewrite,
    leaked lexemes dropped, a word written under two spellings kept once with an alias, a headword
    rejected as an inflected form or a spelling pointed at the entry that holds its word, the
    sounds put in the form the dictionary prints (a syllable dot before every stress mark inside a

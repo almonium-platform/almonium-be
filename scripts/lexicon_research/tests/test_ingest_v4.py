@@ -412,3 +412,41 @@ def test_a_stressed_spelling_is_the_words_own_letters_with_the_mark():
     assert lexeme["pronunciations"][0]["reading"] == "зді" + acute + "йснювати" and lexeme["forms"][0]["reading"] == "зді" + acute + "йснюю"
     kana = {"lemma": "食べる", "pronunciations": [{"variety": "ja-JP", "reading": "たべる", "notation": "kana"}]}
     assert ingest_v4.settle_readings("ja", kana) == 0 and not list(ingest_v4.stressed_spellings(kana))  # a reading in kana is no stressed spelling
+
+
+def test_an_entry_is_derived_again_only_when_something_it_is_made_from_changed(out, monkeypatch):
+    first, _, _ = ingest_v4.ingest("en")
+    assert first["unchanged, not derived again"] == 0
+    def report():
+        counted = json.loads((out / "lexicon-s4" / "en" / "_report.json").read_text())
+        return {name: count for name, count in counted.items() if name != "files written" and count}
+
+    whole = report()
+    derived = []
+    real = ingest_v4.clean_entry
+    monkeypatch.setattr(ingest_v4, "clean_entry", lambda lang, raw, *rest, **more: derived.append(raw["headword"]) or real(lang, raw, *rest, **more))
+
+    second, _, _ = ingest_v4.ingest("en")
+    assert derived == [] and second["unchanged, not derived again"] == first["entries"]
+    assert report() == whole  # the counts are of every entry all the same
+
+    # a written entry changes: that one is derived again, and no other
+    written = sorted((out / "cc-claude-opus-5-5-v4" / "en").glob("*.json"))
+    one = next(f for f in written if not f.name.endswith(".meta.json") and json.loads(f.read_text()).get("lexemes"))
+    entry = json.loads(one.read_text())
+    entry["lexemes"][0]["senses"][0]["definition"] += " (said of anything)"
+    one.write_text(json.dumps(entry))
+    ingest_v4.ingest("en")
+    assert derived == [one.stem]
+
+    # a clean file another machine's sync replaced is derived again from what is written here
+    derived.clear()
+    clean = out / "lexicon-s4" / "en" / f"{one.stem}.json"
+    clean.write_text(clean.read_text() + "\n")
+    ingest_v4.ingest("en")
+    assert derived == [one.stem]
+
+    # asked for all of them, all of them
+    derived.clear()
+    ingest_v4.ingest("en", everything=True)
+    assert len(derived) == first["entries"]

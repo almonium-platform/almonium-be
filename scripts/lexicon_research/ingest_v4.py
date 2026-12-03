@@ -988,45 +988,83 @@ def find_duplicates(raw, zipf):
     return duplicates, aliases
 
 
-def ingest(lang, dry_run=False):
+def file_mark(path):
+    stat = path.stat()
+    return [stat.st_mtime_ns, stat.st_size]
+
+
+def code_mark():
+    """Changes whenever any script here does: a rule of ingest may have, so every entry is derived again."""
+    digest = hashlib.sha256()
+    for script in sorted(Path(__file__).resolve().parent.glob("*.py")):
+        digest.update(script.read_bytes())
+    return digest.hexdigest()[:16]
+
+
+def ingest(lang, dry_run=False, everything=False):
+    """Derive the clean entries of a language. An entry is derived again only when something it is made from
+    has changed: the written entry or its meta, a spelling it shares or covers, a decision of the second look or
+    the review loop about it, any script of this folder, or its clean file (another machine's, come in by the
+    sync). What each was made from is remembered in out/ingest-state/<lang>.json, which is this machine's own;
+    everything=True, or a lost file, derives them all. The whole language is still read each time, since which
+    words are one word under two spellings is a question about all of them."""
     raw = load_raw(lang)
     duplicates, aliases = find_duplicates(raw, zipf_of(lang))
     covered_by = defaultdict(set)
     for spelling, alias in aliases.items():
         covered_by[alias["to"]].add(spelling)
     counts = Counter(entries=len(raw))
+    state_path = OUT / "ingest-state" / f"{lang}.json"
+    state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.is_file() and not (dry_run or everything) else {}
+    code, decided, outcomes, made, skipped = code_mark(), settled(lang), reviewed(lang), {}, 0
     target = CLEAN / lang
     if not dry_run:
         target.mkdir(parents=True, exist_ok=True)
     for headword, (entry, meta) in raw.items():
         path = target / f"{headword}.json"
+        mark = hashlib.sha256(json.dumps(
+            [code, entry, meta, duplicates.get(headword), sorted(covered_by.get(headword, ())), decided.get(headword), outcomes.get(headword)],
+            ensure_ascii=False, sort_keys=True, default=str).encode("utf-8")).hexdigest()
+        known = state.get(headword)
+        if known and known["mark"] == mark and path.exists() and file_mark(path) == known["file"]:
+            counts.update(known["counts"])  # nothing it is made from has changed since it was made
+            skipped += 1
+            made[headword] = known
+            continue
+        own = Counter()
         previous = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
         clean = clean_entry(lang, entry, meta, previous, duplicates.get(headword), covered_by.get(headword, ()))
-        counts["lexemes"] += len(clean["lexemes"])
-        counts["senses"] += sum(len(lx.get("senses") or []) for lx in clean["lexemes"])
-        counts["rejects"] += bool(clean.get("reject"))
+        own["lexemes"] += len(clean["lexemes"])
+        own["senses"] += sum(len(lx.get("senses") or []) for lx in clean["lexemes"])
+        own["rejects"] += bool(clean.get("reject"))
         for d in clean.get("dropped", []):
-            counts["leaked lexemes dropped" if d["reason"].startswith("not the") else "duplicate lexemes dropped"] += 1
-        counts["senses retired"] += sum(len(lx.get("retired") or []) for lx in clean["lexemes"])
+            own["leaked lexemes dropped" if d["reason"].startswith("not the") else "duplicate lexemes dropped"] += 1
+        own["senses retired"] += sum(len(lx.get("retired") or []) for lx in clean["lexemes"])
         for name in SOUND_FIXES:
-            counts[name] += clean.get(name.replace(" ", "_").lower(), 0)
-        counts["pronominal senses given their auxiliary"] += clean.get("pronominal_auxiliaries_set", 0)
-        counts["word-level grammar moved to the senses"] += clean.get("word_grammar_moved_to_senses", 0)
-        counts["stress marks moved from a form to its reading"] += clean.get("stress_marks_moved_to_readings", 0)
-        counts["stressed spellings rebuilt from the spelling"] += clean.get("stressed_spellings_rebuilt", 0)
-        counts["facts set by a second look the sources confirm"] += clean.get("facts_settled", 0)
-        counts["faults a second model found and the review loop mended"] += clean.get("faults_mended", 0)
-        counts["frames with an open place respelled"] += clean.get("frames_respelled", 0)
-        counts["frames without an open place moved to the collocations"] += clean.get("frames_moved_to_collocations", 0)
-        counts["frames and collocations with a choice of words split"] += clean.get("frames_split", 0)
+            own[name] += clean.get(name.replace(" ", "_").lower(), 0)
+        own["pronominal senses given their auxiliary"] += clean.get("pronominal_auxiliaries_set", 0)
+        own["word-level grammar moved to the senses"] += clean.get("word_grammar_moved_to_senses", 0)
+        own["stress marks moved from a form to its reading"] += clean.get("stress_marks_moved_to_readings", 0)
+        own["stressed spellings rebuilt from the spelling"] += clean.get("stressed_spellings_rebuilt", 0)
+        own["facts set by a second look the sources confirm"] += clean.get("facts_settled", 0)
+        own["faults a second model found and the review loop mended"] += clean.get("faults_mended", 0)
+        own["frames with an open place respelled"] += clean.get("frames_respelled", 0)
+        own["frames without an open place moved to the collocations"] += clean.get("frames_moved_to_collocations", 0)
+        own["frames and collocations with a choice of words split"] += clean.get("frames_split", 0)
         text = json.dumps(clean, ensure_ascii=False, indent=1) + "\n"
         if not dry_run and (previous is None or path.read_text(encoding="utf-8") != text):
             path.write_text(text, encoding="utf-8")
             counts["files written"] += 1
+        counts.update(own)
+        if not dry_run:
+            made[headword] = {"mark": mark, "file": file_mark(path), "counts": dict(own)}
     counts["aliases"] = len(aliases)
     if not dry_run:
         (target / "_aliases.json").write_text(json.dumps(dict(sorted(aliases.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        state_path.parent.mkdir(parents=True, exist_ok=True)
+        state_path.write_text(json.dumps(made, ensure_ascii=False), encoding="utf-8")
         (target / "_report.json").write_text(json.dumps(dict(counts), indent=1) + "\n", encoding="utf-8")
+    counts["unchanged, not derived again"] = skipped  # of this run, so not in the report, which is shared
     return counts, duplicates, aliases
 
 
@@ -1034,9 +1072,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--langs", default=",".join(LANGS))
     ap.add_argument("--dry-run", action="store_true", help="count what would happen, write nothing")
+    ap.add_argument("--all", action="store_true", help="derive every entry again, also the ones nothing changed for")
     a = ap.parse_args()
     for lang in a.langs.split(","):
-        counts, _, aliases = ingest(lang, a.dry_run)
+        counts, _, aliases = ingest(lang, a.dry_run, a.all)
         if counts["entries"]:
             print(f"{lang}: {dict(counts)}")
             print("    aliases:", ", ".join(f"{k} -> {v['to']} ({v['as']})" for k, v in list(sorted(aliases.items()))[:8]))
