@@ -88,7 +88,7 @@ Today, for schema 4:
    `review-writer-*` folder marked `written-for-the-dictionary`; since 2 December 2026 every step
    below reads those folders with the v4 writers' own (`prompting.dictionary_folders`). Where two
    writers have a word, both files stay and ingest shows one by `prompting.WRITER_PREFERENCE`
-   (owner, 3 December 2026): Opus, Neon, Fable, Carbon, Codex, then mends, a refusal giving way to
+   (owner, 3 December 2026): Opus, Codex, Neon, Fable, Carbon, then mends, a refusal giving way to
    the next entry with senses. Until then no ingest read them: 7,727 entries
    (6,061 Italian by Carbon) were written and every other writer skipped their words.
    Since 3 December 2026 the writer asks through the book processor's gateway (`plan-manage ask`,

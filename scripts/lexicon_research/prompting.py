@@ -68,10 +68,10 @@ def spoken_for(lang, headword, but=None):
 # whose name holds the first matching key ranks there; one matching none comes after all of them.
 WRITER_PREFERENCE = (
     "cc-claude-opus",  # Opus 5.5 at high effort, and its rewrites of older entries: 79 of 80 hard words
+    "codex-",  # GPT Sol and Astra, under older prompts: second by the owner's choice of 3 December 2026
     "-neon-",  # Gemini 4 Neon at medium: ahead of Opus with the blind reader, on a small set
     "cc-claude-fable",  # Fable 5.2: 78 of 80
     "-carbon-",  # Gemini 4 Carbon at medium: 77 of 80
-    "codex-",  # GPT Sol and Astra, under older prompts; every entry outside the schema is theirs
     "mend-",  # an older entry patched, not written afresh
 )
 
