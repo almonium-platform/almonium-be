@@ -95,6 +95,10 @@ Today, for schema 4:
    stops the writers. `seat_writer.py --for-dictionary` does the same. `LEXICON_DIRECT=1` calls the
    CLI on the shell's own login as before. Measured on two words: 19,287 tokens read from the
    cache, as before the change.
+   With `ALMONIUM_GATEWAY_URL` set to the processor's API the request is handed to a plan worker that
+   is already running (`review_v4.ask_running_gateway`) instead of starting the command for each
+   word: a new word took 7.7 seconds that way against 26 to 32 through the command, and a word
+   bought before came back from the ledger in 0.1 seconds at no cost.
 4. **Audit** (`check_v4.py`, free). Every fault a program can see, sorted into what is fixed for
    free, what needs a paid patch of one field, and what a rule must settle.
 5. **Ingest** (`ingest_v4.py`, free, rerunnable). Ids for lexemes and senses that survive a rewrite,

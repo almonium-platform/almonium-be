@@ -396,3 +396,33 @@ def test_what_the_gateway_cannot_be_asked_goes_to_the_command_line(monkeypatch):
     assert not review_v4.through_gateway("claude", "high", True, review_v4.RULINGS, True)  # only Codex searches there
     assert not review_v4.through_gateway("openrouter", "medium", False, review_v4.RULINGS, True)  # paid by the call, not a plan
     assert review_v4.through_gateway("agy", "medium", False, review_v4.RULINGS, True)
+
+
+def test_with_its_address_set_the_running_gateway_is_asked_and_waited_for(monkeypatch):
+    monkeypatch.delenv("LEXICON_DIRECT")
+    monkeypatch.setenv("ALMONIUM_GATEWAY_URL", "http://books.test/api/v1/")
+    calls, waits = [], []
+    answers = iter([{"id": "r1", "status": "queued"}, {"status": "queued"}, {"status": "queued"},
+                    {"status": "completed", "text": json.dumps({"rulings": []}), "cached": False, "cost_usd": 0.002, "plan_account": "key-org",
+                     "usage": {"input_tokens": 10, "output_tokens": 5}}])
+
+    def send(method, path, body=None):
+        calls.append((method, path, body))
+        return next(answers)
+
+    said = review_v4.ask_running_gateway({"seat": "claude-code:claude-opus-5-5:high", "input": "x"}, send=send, pause=waits.append)
+    assert said["status"] == "completed" and said["plan_account"] == "key-org"
+    assert [(m, p) for m, p, _ in calls] == [("POST", "/internal/ai-requests/")] + [("GET", "/internal/ai-requests/r1/")] * 3
+    assert calls[0][2]["seat"] == "claude-code:claude-opus-5-5:high" and waits == [review_v4.GATEWAY_POLL_S] * 2
+
+    # the command is not started when the address is set, and a held request is the plan's wall as before
+    monkeypatch.setattr(review_v4.subprocess, "run", lambda *a, **k: (_ for _ in ()).throw(AssertionError("the command was started")))
+    monkeypatch.setattr(review_v4, "ask_running_gateway", lambda request: {"status": "held", "reason": "Claude is off"})
+    with pytest.raises(review_v4.Wall):
+        review_v4.ask_gateway("claude:claude-opus-5-5:high", "a word", "the rules", review_v4.RULINGS, prompt_cache=True)
+
+
+def test_a_gateway_that_never_answers_is_an_error_and_not_a_wait_without_end(monkeypatch):
+    monkeypatch.setenv("ALMONIUM_GATEWAY_URL", "http://books.test/api/v1")
+    with pytest.raises(OSError):
+        review_v4.ask_running_gateway({"seat": "s", "input": "x"}, send=lambda m, p, b=None: {"id": "r1", "status": "queued"}, pause=lambda s: None)

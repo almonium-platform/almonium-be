@@ -49,6 +49,9 @@ import subprocess
 import tempfile
 import sys
 import threading
+import time
+import urllib.error
+import urllib.request
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -171,6 +174,37 @@ def through_gateway(cli, effort, search, schema, check):
             and (cli == "codex" or (schema and not search)))
 
 
+GATEWAY_WAIT_S, GATEWAY_POLL_S = 2400, 2
+
+
+def ask_running_gateway(request, send=None, pause=time.sleep):
+    """The same request handed to the book processor's API (ALMONIUM_GATEWAY_URL, its /api/v1), where a plan worker that
+    is already running answers it: POST internal/ai-requests/, then its address is read until it is no longer queued.
+    Starting the command for every word took seventeen seconds before the model was asked (3 December 2026). The secret
+    is the processor's ALMONIUM_BOOKS_PUBLISHER_SECRET. OSError when the API cannot be reached or gives no answer in time."""
+    base, secret = os.environ["ALMONIUM_GATEWAY_URL"].rstrip("/"), os.environ.get("ALMONIUM_BOOKS_PUBLISHER_SECRET", "")
+
+    def http(method, path, body=None):
+        asked = urllib.request.Request(f"{base}{path}", method=method, data=json.dumps(body, ensure_ascii=False).encode("utf-8") if body is not None else None,
+                                       headers={"X-Almonium-Books-Secret": secret, "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(asked, timeout=60) as answer:
+                return json.loads(answer.read().decode("utf-8"))
+        except urllib.error.HTTPError as refused:  # an OSError already; its body says why
+            raise OSError(f"the gateway answered {refused.code}: {refused.read().decode('utf-8', 'replace')[:200]}") from refused
+
+    send = send or http
+    handed = send("POST", "/internal/ai-requests/", request)
+    waited = 0
+    while waited < GATEWAY_WAIT_S:
+        said = send("GET", f"/internal/ai-requests/{handed['id']}/")
+        if said.get("status") != "queued":
+            return said
+        pause(GATEWAY_POLL_S)
+        waited += GATEWAY_POLL_S
+    raise OSError(f"no plan worker answered within {GATEWAY_WAIT_S // 60} minutes")
+
+
 def ask_gateway(seat, user, system=None, schema=None, purpose="lexicon_review", prompt_cache=False):
     """One call through the book processor's gateway: (the answer, what it used). Wall when it holds the call.
     prompt_cache: the instructions are the same for many requests (a writer's rules), so the provider keeps them cached."""
@@ -178,8 +212,11 @@ def ask_gateway(seat, user, system=None, schema=None, purpose="lexicon_review", 
     request = {"seat": f"{GATEWAY_PROVIDER[cli]}:{model}:{effort}" + (":search" if "search" in more else ""), "purpose": purpose, "caller": "lexicon_research",
                "instructions": system or ("You are an editor of dictionaries." if cli == "claude" else ""), "input": user, **({"schema": schema} if schema else {}), **({"prompt_cache": True} if prompt_cache else {})}
     try:
-        r = subprocess.run([GATEWAY, "ask"], input=json.dumps(request, ensure_ascii=False), capture_output=True, text=True, timeout=2400)
-        said = json.loads(r.stdout.strip().splitlines()[-1])
+        if os.environ.get("ALMONIUM_GATEWAY_URL"):
+            said = ask_running_gateway(request)
+        else:
+            r = subprocess.run([GATEWAY, "ask"], input=json.dumps(request, ensure_ascii=False), capture_output=True, text=True, timeout=2400)
+            said = json.loads(r.stdout.strip().splitlines()[-1])
     except (subprocess.TimeoutExpired, OSError, json.JSONDecodeError, IndexError) as broken:
         raise RuntimeError(f"no answer from the gateway for {seat}: {str(broken)[:200]}") from broken
     if said.get("status") == "held":
