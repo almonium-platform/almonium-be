@@ -1,0 +1,232 @@
+[
+ {
+  "headword": "terribile",
+  "zipf": 4.5,
+  "part": "plain",
+  "id": 1
+ },
+ {
+  "headword": "meridionale",
+  "zipf": 4.49,
+  "part": "real",
+  "kinds": [
+   "sound"
+  ],
+  "witness": [
+   "meridionale it-IT: /me.ri.dʒo.ˈna.le/, the English Wiktionary: /me.ri.djoˈna.le/  [ʒ>j]",
+   "meridionale it-IT: /me.ri.dʒo.ˈna.le/, the English Wiktionary: /me.ri.djoˈna.le/  [ʒ>j]"
+  ],
+  "id": 2
+ },
+ {
+  "headword": "turismo",
+  "zipf": 4.59,
+  "part": "plain",
+  "id": 3
+ },
+ {
+  "headword": "permettere",
+  "zipf": 4.58,
+  "part": "plain",
+  "id": 4
+ },
+ {
+  "headword": "vendere",
+  "zipf": 4.58,
+  "part": "plain",
+  "id": 5
+ },
+ {
+  "headword": "successione",
+  "zipf": 4.2,
+  "part": "real",
+  "kinds": [
+   "sound"
+  ],
+  "witness": [
+   "successione it-IT: /suk.tʃes.ˈsjo.ne/, the English Wiktionary: /sut.t͡ʃesˈsjo.ne/  [k>t]"
+  ],
+  "id": 6
+ },
+ {
+  "headword": "circuito",
+  "zipf": 4.25,
+  "part": "real",
+  "kinds": [
+   "sound"
+  ],
+  "witness": [
+   "circuito it-IT: /tʃir.ˈku.i.to/, the English Wiktionary: /t͡ʃirˈkuj.to/  [i>j]"
+  ],
+  "id": 7
+ },
+ {
+  "headword": "boh",
+  "zipf": 4.49,
+  "part": "real",
+  "kinds": [
+   "sound"
+  ],
+  "witness": [
+   "boh it-IT: /ˈbɔ/, the English Wiktionary: [ˈbo] [ˈboh] [ˈboʔ]  [ɔ>o]"
+  ],
+  "id": 8
+ },
+ {
+  "headword": "contento",
+  "zipf": 4.54,
+  "part": "plain",
+  "id": 9
+ },
+ {
+  "headword": "fortemente",
+  "zipf": 4.57,
+  "part": "plain",
+  "id": 10
+ },
+ {
+  "headword": "pulizia",
+  "zipf": 4.29,
+  "part": "real",
+  "kinds": [
+   "sound"
+  ],
+  "witness": [
+   "pulizia it-IT: /pu.ˈlit.tsja/, the English Wiktionary: /pu.litˈt͡si.a/  [j>i]"
+  ],
+  "id": 11
+ },
+ {
+  "headword": "design",
+  "zipf": 4.46,
+  "part": "real",
+  "kinds": [
+   "sound"
+  ],
+  "witness": [
+   "design it-IT: /di.ˈzajn/, the English Wiktionary: /deˈzajn/  [i>e]"
+  ],
+  "id": 12
+ },
+ {
+  "headword": "eccezione",
+  "zipf": 4.58,
+  "part": "real",
+  "kinds": [
+   "sound"
+  ],
+  "witness": [
+   "eccezione it-IT: /ek.tʃet.ˈtsjo.ne/, the English Wiktionary: /et.t͡ʃetˈt͡sjo.ne/  [k>t]"
+  ],
+  "id": 13
+ },
+ {
+  "headword": "rubrica",
+  "zipf": 4.19,
+  "part": "real",
+  "kinds": [
+   "stress"
+  ],
+  "witness": [
+   "rubrica it-IT: /ˈru.bri.ka/, the English Wiktionary: /ruˈbri.ka/"
+  ],
+  "id": 14
+ },
+ {
+  "headword": "eventuale",
+  "zipf": 4.37,
+  "part": "real",
+  "kinds": [
+   "sound"
+  ],
+  "witness": [
+   "eventuale it-IT: /e.ven.tu.ˈa.le/, the English Wiktionary: /e.venˈtwa.le/  [u>w]"
+  ],
+  "id": 15
+ },
+ {
+  "headword": "priorità",
+  "zipf": 4.4,
+  "part": "real",
+  "kinds": [
+   "sound"
+  ],
+  "witness": [
+   "priorità it-IT: /pri.o.ri.ˈta/, the English Wiktionary: /prjo.riˈta/  [i>j]"
+  ],
+  "id": 16
+ },
+ {
+  "headword": "riempire",
+  "zipf": 4.07,
+  "part": "real",
+  "kinds": [
+   "sound"
+  ],
+  "witness": [
+   "riempire it-IT: /rjem.ˈpi.re/, the English Wiktionary: /ri.emˈpi.re/  [j>i]"
+  ],
+  "id": 17
+ },
+ {
+  "headword": "penale",
+  "zipf": 4.59,
+  "part": "real",
+  "kinds": [
+   "gender"
+  ],
+  "witness": [
+   "penale: Masc, the English Wiktionary: Fem"
+  ],
+  "id": 18
+ },
+ {
+  "headword": "ampio",
+  "zipf": 4.58,
+  "part": "plain",
+  "id": 19
+ },
+ {
+  "headword": "fermare",
+  "zipf": 4.54,
+  "part": "plain",
+  "id": 20
+ },
+ {
+  "headword": "assai",
+  "zipf": 4.5,
+  "part": "real",
+  "kinds": [
+   "sound"
+  ],
+  "witness": [
+   "assai it-IT: /as.ˈsa.i/, the English Wiktionary: /asˈsaj/  [i>j]",
+   "assai it-IT: /as.ˈsa.i/, the English Wiktionary: /asˈsaj/  [i>j]"
+  ],
+  "id": 21
+ },
+ {
+  "headword": "medioevo",
+  "zipf": 4.18,
+  "part": "real",
+  "kinds": [
+   "sound"
+  ],
+  "witness": [
+   "medioevo it-IT: /me.djo.ˈɛ.vo/, the English Wiktionary: /ˌmɛ.djoˈɛ.vo/  [e>ɛ]"
+  ],
+  "id": 22
+ },
+ {
+  "headword": "verifica",
+  "zipf": 4.46,
+  "part": "real",
+  "kinds": [
+   "stress"
+  ],
+  "witness": [
+   "verifica it-IT: /ˈve.ri.fi.ka/, the English Wiktionary: /veˈri.fi.ka/"
+  ],
+  "id": 23
+ }
+]

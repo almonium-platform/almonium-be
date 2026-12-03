@@ -1,0 +1,236 @@
+[
+ {
+  "headword": "design",
+  "zipf": 4.59,
+  "part": "real",
+  "kinds": [
+   "sound"
+  ],
+  "witness": [
+   "design pt-BR: /dʒi.ˈzajn/, the English Wiktionary: /deˈzaj.ni/ /d͡ʒiˈzaj.ni/  [->i]"
+  ],
+  "id": 1
+ },
+ {
+  "headword": "físico",
+  "zipf": 4.5,
+  "part": "plain",
+  "id": 2
+ },
+ {
+  "headword": "colégio",
+  "zipf": 4.62,
+  "part": "plain",
+  "id": 3
+ },
+ {
+  "headword": "alerta",
+  "zipf": 4.55,
+  "part": "real",
+  "kinds": [
+   "sound"
+  ],
+  "witness": [
+   "alerta pt-PT: /ɐ.ˈlɛɾ.tɐ/, the English Wiktionary: /aˈlɛɾ.tɐ/  [ɐ>a]",
+   "alerta pt-PT: /ɐ.ˈlɛɾ.tɐ/, the English Wiktionary: /aˈlɛɾ.tɐ/  [ɐ>a]",
+   "alerta pt-PT: /ɐ.ˈlɛɾ.tɐ/, the English Wiktionary: /aˈlɛɾ.tɐ/  [ɐ>a]",
+   "alerta pt-PT: /ɐ.ˈlɛɾ.tɐ/, the English Wiktionary: /aˈlɛɾ.tɐ/  [ɐ>a]"
+  ],
+  "id": 4
+ },
+ {
+  "headword": "namorada",
+  "zipf": 4.72,
+  "part": "plain",
+  "id": 5
+ },
+ {
+  "headword": "pra",
+  "zipf": 5.81,
+  "part": "real",
+  "kinds": [
+   "sound"
+  ],
+  "witness": [
+   "pra pt-PT: /ˈpɾa/, the English Wiktionary: /pɾɐ/  [a>ɐ]"
+  ],
+  "id": 6
+ },
+ {
+  "headword": "longa",
+  "zipf": 4.89,
+  "part": "real",
+  "kinds": [
+   "gender"
+  ],
+  "witness": [
+   "longa: Masc, the English Wiktionary: Fem"
+  ],
+  "id": 7
+ },
+ {
+  "headword": "edifício",
+  "zipf": 4.62,
+  "part": "real",
+  "kinds": [
+   "sound"
+  ],
+  "witness": [
+   "edifício pt-PT: /i.dɨ.ˈfi.sju/, the English Wiktionary: /i.diˈfi.sju/  [ɨ>i]"
+  ],
+  "id": 8
+ },
+ {
+  "headword": "fundação",
+  "zipf": 4.8,
+  "part": "plain",
+  "id": 9
+ },
+ {
+  "headword": "preocupação",
+  "zipf": 4.56,
+  "part": "real",
+  "kinds": [
+   "sound"
+  ],
+  "witness": [
+   "preocupação pt-PT: /pɾi.u.ku.pɐ.ˈsɐ̃w/, the English Wiktionary: /pɾi.ɔ.ku.pɐˈsɐ̃w̃/ /pɾjɔ.ku.pɐˈsɐ̃w̃/  [u>ɔ]"
+  ],
+  "id": 10
+ },
+ {
+  "headword": "beira",
+  "zipf": 4.52,
+  "part": "plain",
+  "id": 11
+ },
+ {
+  "headword": "amanhã",
+  "zipf": 5.24,
+  "part": "real",
+  "kinds": [
+   "sound"
+  ],
+  "witness": [
+   "amanhã pt-PT: /ɐ.mɐ.ˈɲɐ̃/, the English Wiktionary: /a.mɐˈɲɐ̃/  [ɐ>a]",
+   "amanhã pt-PT: /ɐ.mɐ.ˈɲɐ̃/, the English Wiktionary: /a.mɐˈɲɐ̃/  [ɐ>a]"
+  ],
+  "id": 12
+ },
+ {
+  "headword": "férias",
+  "zipf": 4.79,
+  "part": "real",
+  "kinds": [
+   "sound"
+  ],
+  "witness": [
+   "férias pt-BR: /ˈfɛ.ɾjas/, the English Wiktionary: /ˈfɛ.ɾjɐs/ /ˈfɛ.ɾi.ɐʃ/ /ˈfɛ.ɾjɐʃ/  [a>ɐ]"
+  ],
+  "id": 13
+ },
+ {
+  "headword": "shopping",
+  "zipf": 4.54,
+  "part": "real",
+  "kinds": [
+   "sound"
+  ],
+  "witness": [
+   "shopping pt-PT: /ˈʃɔ.pĩ/, the English Wiktionary: /ˈʃɔ.pĩɡ/  [->g]"
+  ],
+  "id": 14
+ },
+ {
+  "headword": "atualização",
+  "zipf": 4.57,
+  "part": "real",
+  "kinds": [
+   "sound"
+  ],
+  "witness": [
+   "atualização pt-PT: /a.tu.ɐ.li.zɐ.ˈsɐ̃w/, the English Wiktionary: /ɐ.twɐ.li.zɐˈsɐ̃w̃/  [a>ɐ]"
+  ],
+  "id": 15
+ },
+ {
+  "headword": "apoiar",
+  "zipf": 4.53,
+  "part": "real",
+  "kinds": [
+   "sound"
+  ],
+  "witness": [
+   "apoiar pt-PT: /ɐ.pu.ˈjaɾ/, the English Wiktionary: /ɐ.pojˈaɾ/  [u>o]"
+  ],
+  "id": 16
+ },
+ {
+  "headword": "porquê",
+  "zipf": 4.64,
+  "part": "real",
+  "kinds": [
+   "sound"
+  ],
+  "witness": [
+   "porquê pt-BR: /poɾ.ˈke/, the English Wiktionary: /puʁˈke/ /puɾˈke/ /puʁˈke/  [o>u]",
+   "porquê pt-BR: /poɾ.ˈke/, the English Wiktionary: /puʁˈke/ /puɾˈke/ /puʁˈke/  [o>u]"
+  ],
+  "id": 17
+ },
+ {
+  "headword": "cura",
+  "zipf": 4.51,
+  "part": "real",
+  "kinds": [
+   "gender"
+  ],
+  "witness": [
+   "cura: Masc, the English Wiktionary: Fem"
+  ],
+  "id": 18
+ },
+ {
+  "headword": "esposa",
+  "zipf": 4.99,
+  "part": "plain",
+  "id": 19
+ },
+ {
+  "headword": "qualquer",
+  "zipf": 5.79,
+  "part": "plain",
+  "id": 20
+ },
+ {
+  "headword": "porque",
+  "zipf": 6.0,
+  "part": "real",
+  "kinds": [
+   "sound"
+  ],
+  "witness": [
+   "porque pt-BR: /ˈpuɾ.ki/, the English Wiktionary: /puʁˈke/ /puɾˈke/ /puʁˈke/  [i>e]",
+   "porque pt-BR: /ˈpuɾ.ki/, the English Wiktionary: /puʁ ˈke/ /puɾ ˈke/ /puʁ ˈke/  [i>e]"
+  ],
+  "id": 21
+ },
+ {
+  "headword": "atuação",
+  "zipf": 4.62,
+  "part": "real",
+  "kinds": [
+   "sound"
+  ],
+  "witness": [
+   "atuação pt-PT: /a.tu.ɐ.ˈsɐ̃w/, the English Wiktionary: /ɐ.twɐˈsɐ̃w̃/  [a>ɐ]"
+  ],
+  "id": 22
+ },
+ {
+  "headword": "cima",
+  "zipf": 5.22,
+  "part": "plain",
+  "id": 23
+ }
+]

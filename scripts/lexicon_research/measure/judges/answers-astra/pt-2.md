@@ -1,0 +1,12 @@
+```json
+{"id":11,"findings":[{"fault":"fact","where":"lexeme 1 forms","what":"The plural is milhões, and the listed form milhãos is incorrect.","misleads":true}]}
+{"id":12,"findings":[{"fault":"missing-core","where":"lexeme 1 senses","what":"The electoral sense is missing, as when someone casts a voto or a candidate wins by one voto.","misleads":true}]}
+{"id":13,"findings":[{"fault":"missing-core","where":"lexeme 1 part of speech and senses","what":"Entretanto is also a common temporal adverb meaning “meanwhile” or “in the meantime.”","misleads":true}]}
+{"id":14,"findings":[{"fault":"claim","where":"lexeme 1 grammar, countability","what":"Web is ordinarily uncountable when it names the worldwide system of linked pages.","misleads":true},{"fault":"collocation","where":"lexeme 1 sense 1 collocations","what":"“Site na web” is freely formed from site and the already listed phrase na web.","misleads":false}]}
+{"id":15,"findings":[]}
+{"id":16,"findings":[{"fault":"missing-minor","where":"lexeme 1 senses","what":"Mostra can also mean a sample, such as a small quantity of merchandise shown to a buyer.","misleads":true}]}
+{"id":17,"findings":[{"fault":"claim","where":"lexeme 1 grammar, countability","what":"Juventude is ordinarily uncountable for the period of life in sense 1 and the quality of youthfulness in sense 3.","misleads":true},{"fault":"wording","where":"lexeme 1 sense 2 definition","what":"The definition excludes young adults, whom juventude can include when it means young people collectively.","misleads":true}]}
+{"id":18,"findings":[{"fault":"missing-minor","where":"lexeme 1 senses","what":"Inverno can also mean the rainy season in tropical climates.","misleads":true},{"fault":"collocation","where":"lexeme 1 sense 1 collocations","what":"“Inverno frio” is a freely formed description that a learner can build from the two words.","misleads":false}]}
+{"id":19,"findings":[{"fault":"fact","where":"lexeme 1 pronunciation, pt-BR and pt-PT","what":"Both transcriptions put the stress on the second syllable of Índia, whose stress falls on the initial í.","misleads":true}]}
+{"id":20,"findings":[{"fault":"claim","where":"lexeme 1 sense 1 formality","what":"Boa! as an exclamation of approval is informal.","misleads":true},{"fault":"missing-minor","where":"lexeme 2 senses","what":"Boa can also mean a long strip of feathers or fur worn around the neck.","misleads":true}]}
+```

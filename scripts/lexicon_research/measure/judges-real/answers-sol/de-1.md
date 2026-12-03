@@ -1,0 +1,12 @@
+```json
+{"id": 1, "findings": [{"fault": "claim", "where": "lexeme 1 sense 2 grammar note", "what": "The definite article is regularly omitted in coordinations such as ‘Union und SPD’.", "misleads": true}]}
+{"id": 2, "findings": [{"fault": "fact", "where": "lexeme 1 grammar gender", "what": "This sense also has feminine grammatical gender, beyond the use of the masculine noun for women.", "misleads": true}, {"fault": "wording", "where": "lexeme 2 sense 1 definition", "what": "The definition makes two tracks a strict upper limit for a single.", "misleads": true}]}
+{"id": 3, "findings": []}
+{"id": 4, "findings": []}
+{"id": 5, "findings": []}
+{"id": 6, "findings": [{"fault": "wording", "where": "lexeme 1 sense 2 definition", "what": "The definition leaves out turning to face a different direction or onto one’s side, although the latter use appears in the collocations.", "misleads": true}, {"fault": "missing-minor", "where": "lexeme 1 senses", "what": "The sense of making something by rolling or twisting is missing, as in ‘eine Zigarette drehen’.", "misleads": true}, {"fault": "missing-minor", "where": "lexeme 1 senses", "what": "The colloquial sense of contriving or arranging something is missing, as in ‘Da lässt sich was drehen’.", "misleads": true}]}
+{"id": 7, "findings": [{"fault": "wording", "where": "lexeme 1 sense 2 definition", "what": "The definition limits the adjustment to price increases, although real values also account for falling prices.", "misleads": true}]}
+{"id": 8, "findings": []}
+{"id": 9, "findings": [{"fault": "claim", "where": "lexeme 1 sense 2 grammar position and comparable", "what": "Political ‘link’ can be compared and occurs predicatively in ordinary uses such as ‘Die Partei ist linker geworden’.", "misleads": true}, {"fault": "wording", "where": "lexeme 1 sense 3 definition", "what": "The definition requires someone to have been harmed in secret, although the adjective can describe underhanded conduct regardless of its outcome.", "misleads": true}, {"fault": "wording", "where": "lexeme 2 sense 1 definition", "what": "A link can also lead to another location on the same page or to a file.", "misleads": true}]}
+{"id": 10, "findings": []}
+```

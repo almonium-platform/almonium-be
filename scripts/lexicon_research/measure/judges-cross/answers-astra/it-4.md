@@ -1,0 +1,13 @@
+```json
+{"id":34,"findings":[{"fault":"collocation","where":"lexeme 1 sense 1 collocations","what":"“Non bisogna” is the ordinary negation of the verb and has no distinctive collocational value.","misleads":false}]}
+{"id":35,"findings":[{"fault":"wording","where":"lexeme 2 sense 1 definition","what":"Calling a man “un figo” can refer to his good looks alone, so the definition makes self-confidence a requirement without justification.","misleads":true}]}
+{"id":36,"findings":[{"fault":"missing-minor","where":"lexeme 1 senses","what":"Piacersi can mean liking oneself or finding oneself attractive, as in “si piace molto”, and the entry gives only the reciprocal reading.","misleads":true},{"fault":"wording","where":"lexeme 2 sense 1 definition","what":"The definition covers the feeling of pleasure but leaves out a thing or experience that gives pleasure, the meaning illustrated by “i piaceri della vita”.","misleads":true}]}
+{"id":37,"findings":[]}
+{"id":38,"findings":[{"fault":"missing-minor","where":"lexeme 1 and colour use","what":"Pesca also names a colour and serves as an invariable colour adjective, as in “una camicia pesca”.","misleads":true}]}
+{"id":39,"findings":[{"fault":"collocation","where":"lexeme 1 sense 2 collocations","what":"“Schiudersi delle uova” mixes a verbal collocation (“le uova si schiudono”) with the nominal expression “lo schiudersi delle uova”.","misleads":false}]}
+{"id":40,"findings":[{"fault":"missing-core","where":"lexeme 1 sense 2 definition","what":"Stato commonly denotes the public authorities or state administration, as in “dipendente dello Stato”, whereas the definition covers only the political community.","misleads":true}]}
+{"id":41,"findings":[{"fault":"collocation","where":"lexeme 2 sense 4 collocations","what":"The list omits “braccio destro”, the usual expression for a leader’s closest and most trusted assistant, while including “braccio operativo”.","misleads":false}]}
+{"id":42,"findings":[{"fault":"missing-minor","where":"lexeme 1 senses","what":"Porto can mean the charge for carrying or delivering goods or mail, as in “spese di porto”.","misleads":true},{"fault":"claim","where":"lexeme 1 sense 3 countability","what":"The mass label fits the act of carrying a weapon, but the permit included in the definition is countable, as in “il rilascio di due porti d’armi”.","misleads":true}]}
+{"id":43,"findings":[]}
+{"id":44,"findings":[]}
+```

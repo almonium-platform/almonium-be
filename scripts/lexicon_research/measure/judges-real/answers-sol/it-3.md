@@ -1,0 +1,5 @@
+```json
+{"id":21,"findings":[{"fault":"fact","where":"lexemes 1 and 2 said","what":"The transcription represents the final i as a full vowel, although it is pronounced as a glide.","misleads":true},{"fault":"claim","where":"lexeme 2 sense 1 labels","what":"Adjectival assai also occurs in ordinary regional speech, so the literary label is too restrictive.","misleads":true},{"fault":"missing-minor","where":"entry lexemes","what":"The entry omits the indefinite pronoun use, as in «Ne ho assai».","misleads":true}]}
+{"id":22,"findings":[{"fault":"missing-minor","where":"lexeme 1 senses","what":"The entry omits the extended historical use for a period in another civilization, as in «medioevo giapponese».","misleads":true}]}
+{"id":23,"findings":[{"fault":"fact","where":"lexeme 1 said","what":"Standard Italian stresses the second syllable.","misleads":true},{"fault":"collocation","where":"lexeme 1 sense 2 collocations","what":"The list includes the less typical \"andare bene nella verifica\" and omits the common classroom expression \"fare una verifica\".","misleads":false}]}
+```

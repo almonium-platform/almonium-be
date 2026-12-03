@@ -1,0 +1,5 @@
+```json
+{"id": 21, "findings": [{"fault": "missing-core", "where": "lexemes 2 and 3, senses", "what": "The noun also denotes a person or thing occupying seventh place.", "misleads": true}, {"fault": "collocation", "where": "lexeme 1 sense 1 collocations", "what": "« Le septième jour » is an ordinary combination whose meaning follows directly from its parts.", "misleads": false}]}
+{"id": 22, "findings": [{"fault": "wording", "where": "lexeme 1 sense 1 definition", "what": "The definition limits treaty parties to states, although international organizations can also be parties.", "misleads": true}]}
+{"id": 23, "findings": [{"fault": "fact", "where": "lexeme 1 said", "what": "The second syllable has a nasal vowel /ɑ̃/, while the transcription gives the oral vowel /a/.", "misleads": true}, {"fault": "collocation", "where": "lexeme 1 sense 1 collocations", "what": "« Financer en partie » and « financer entièrement » are ordinary combinations whose meanings follow directly from their parts.", "misleads": false}]}
+```

@@ -1,0 +1,13 @@
+```json
+{"id":56,"findings":[{"fault":"missing-minor","where":"lexeme 1 senses","what":"The figurative sense of an operational arm of an organization or authority is missing.","misleads":true}]}
+{"id":57,"findings":[{"fault":"collocation","where":"lexeme 1 sense 1 collocations","what":"“Bisogna fare attenzione,” “bisogna avere pazienza,” and “bisogna fare presto” are predictable combinations of the infinitive frame with independently established phrases.","misleads":false}]}
+{"id":58,"findings":[{"fault":"missing-core","where":"lexeme 1 senses","what":"The common colloquial quantity and degree uses are missing, as in “un casino di gente” and “mi piace un casino.”","misleads":true}]}
+{"id":59,"findings":[{"fault":"wording","where":"lexeme 1 sense 3 example","what":"The example says that twenty minutes still remain without showing an addition to a previously stated or understood quantity.","misleads":false},{"fault":"claim","where":"lexeme 1 sense 5 labels","what":"The additive use meaning “inoltre” also occurs in ordinary Italian and does not require a formal register.","misleads":true}]}
+{"id":60,"findings":[]}
+{"id":61,"findings":[{"fault":"wording","where":"lexeme 1 sense 2 definition","what":"The definition limits the act of carrying something on one's person to firearms, although the noun also applies to carrying other objects in legal usage.","misleads":true}]}
+{"id":62,"findings":[{"fault":"wording","where":"lexeme 1 sense 3 definition","what":"“Continue” makes the sense too narrow because a person or thing can be a problem on a single occasion.","misleads":true},{"fault":"claim","where":"lexeme 1 sense 3 labels","what":"This use is standard in formal and informal contexts.","misleads":true}]}
+{"id":63,"findings":[{"fault":"wording","where":"lexeme 1 sense 7 definition","what":"The definition is broad enough to include any content shared with contacts, while “stato” refers to content shared through an app’s status feature.","misleads":true}]}
+{"id":64,"findings":[{"fault":"wording","where":"lexeme 1 sense 1 definition","what":"The definition requires velvety skin and therefore excludes smooth-skinned varieties such as the “pesca noce.”","misleads":true},{"fault":"missing-minor","where":"lexeme 1 senses","what":"The use of “pesca” for the peach color is missing.","misleads":true},{"fault":"missing-minor","where":"lexeme 2 senses","what":"The concrete sense of the catch or quantity caught is missing.","misleads":true}]}
+{"id":65,"findings":[]}
+{"id":66,"findings":[{"fault":"collocation","where":"lexeme 2 sense 3 collocations","what":"In “viaggio di piacere,” the noun denotes enjoyment as the purpose of the trip, so the phrase is misplaced under the count sense.","misleads":false}]}
+```

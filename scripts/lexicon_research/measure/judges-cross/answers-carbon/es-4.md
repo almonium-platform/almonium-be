@@ -1,0 +1,13 @@
+```json
+{"id": 34, "findings": []}
+{"id": 35, "findings": [{"fault": "fact", "where": "lexeme 1 forms", "what": "As a defective verb, soler lacks the gerund 'soliendo' in modern Spanish.", "misleads": true}]}
+{"id": 36, "findings": []}
+{"id": 37, "findings": [{"fault": "fact", "where": "lexeme 1 sense 1 frames", "what": "In 'gustar de algo' and 'gustar de + inf' (a separate, formal or literary sense), the subject is the person who likes rather than what pleases as the definition states.", "misleads": true}, {"fault": "fact", "where": "lexeme 1 sense 2 frames", "what": "In 'gustar de alguien' (also regional in Latin America), the subject is the person who feels attracted rather than the one who awakens attraction as the definition states.", "misleads": true}, {"fault": "collocation", "where": "lexeme 1 sense 1 collocations", "what": "'gustar cada vez más' and 'gustar a todo el mundo' are free combinations anyone would build from the meanings, while 'gustar mucho' and 'no gustar nada' are absent.", "misleads": false}]}
+{"id": 38, "findings": []}
+{"id": 39, "findings": [{"fault": "fact", "where": "lexeme 1 grammar", "what": "Singular 'agua' takes 'el' and 'un' only when the article immediately precedes the noun, not when a word intervenes as in 'la misma agua' or 'una buena agua'.", "misleads": true}, {"fault": "wording", "where": "lexeme 1 sense 2 definition", "what": "Defining 'aguas' as belonging to a place is narrower than the sense and contradicts the example 'aguas internacionales' and the collocation 'aguas profundas'.", "misleads": true}]}
+{"id": 40, "findings": [{"fault": "fact", "where": "lexeme 1 grammar", "what": "The lexeme note gives object pronoun 'te' and possessive 'tu', which is false for sense 2 where reverential 'vos' takes 'os' and 'vuestro'.", "misleads": true}, {"fault": "claim", "where": "lexeme 1 sense 1 regions", "what": "Familiar 'vos' is also used in Chile, Ecuador, western Venezuela, southern Mexico, and parts of Peru, so marking those six regions 'only' is too restrictive.", "misleads": true}]}
+{"id": 41, "findings": []}
+{"id": 42, "findings": []}
+{"id": 43, "findings": []}
+{"id": 44, "findings": [{"fault": "claim", "where": "lexeme 1 senses 1-4 regions", "what": "Non-sexual senses 1 to 4 are unmarked in general Spanish dictionaries and used normally across Colombia, Ecuador, Peru, and Panama, not mainly Spain and the Caribbean.", "misleads": true}, {"fault": "missing-minor", "where": "lexeme 1", "what": "The entry lacks common secondary senses listed in learner's dictionaries, such as understanding ('coger un chiste'), taking a direction ('coger a la derecha'), and acquiring a state or feeling ('coger velocidad', 'coger cariño').", "misleads": true}]}
+```

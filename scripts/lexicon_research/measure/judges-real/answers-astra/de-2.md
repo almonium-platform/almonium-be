@@ -1,0 +1,12 @@
+```json
+{"id":11,"findings":[{"fault":"wording","where":"lexeme 1 sense 1 definition","what":"Betroffen can identify whoever or whatever a measure concerns, even when the effect is indirect or carries no disadvantage.","misleads":true}]}
+{"id":12,"findings":[{"fault":"missing-minor","where":"lexeme 1 senses 1–4","what":"Haltung can also mean the outward conduct through which someone shows an attitude, as in „seine mutige Haltung vor Gericht“.","misleads":true}]}
+{"id":13,"findings":[{"fault":"wording","where":"lexeme 1 sense 1 definition","what":"Stock also covers a loose stick, such as one a dog fetches, whether or not anyone holds it.","misleads":true},{"fault":"missing-minor","where":"lexeme 1 senses","what":"Stock can also denote an individual plant, as when counting rose plants or grapevines.","misleads":true},{"fault":"missing-minor","where":"lexeme 1 senses","what":"Stock can also denote a beehive, as in „die Bienen kehren in den Stock zurück“.","misleads":true},{"fault":"claim","where":"lexeme 2 grammar, plural note","what":"Stöcke is also an established plural for floors, as in „die oberen Stöcke“.","misleads":true},{"fault":"wording","where":"lexeme 2 sense 1 definition","what":"Stock can denote a building level generally, so the definition excludes the ground floor too categorically.","misleads":true}]}
+{"id":14,"findings":[]}
+{"id":15,"findings":[{"fault":"collocation","where":"lexeme 1 sense 1 collocations","what":"„nicht gefallen“ is ordinary negation that a learner can build freely.","misleads":false},{"fault":"collocation","where":"lexeme 3 sense 1 collocations","what":"The list includes the relatively rare „nach Gefallen“ while omitting the common „Gefallen daran haben“.","misleads":false}]}
+{"id":16,"findings":[]}
+{"id":17,"findings":[]}
+{"id":18,"findings":[{"fault":"claim","where":"lexeme 1 grammar, article note","what":"A following modifier can also license the article, as in „das Österreich der Nachkriegszeit“.","misleads":true}]}
+{"id":19,"findings":[]}
+{"id":20,"findings":[{"fault":"wording","where":"lexeme 1 sense 1 definition","what":"Feedback can also be a response to a proposal, an experience or someone's behaviour, so limiting it to performance or work is too narrow.","misleads":true}]}
+```

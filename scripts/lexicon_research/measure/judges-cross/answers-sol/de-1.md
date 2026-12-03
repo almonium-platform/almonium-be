@@ -1,0 +1,13 @@
+```json
+{"id": 1, "findings": []}
+{"id": 2, "findings": [{"fault": "missing-minor", "where": "lexeme 1 senses", "what": "The sense of a workbench used for manual work is missing.", "misleads": true}, {"fault": "missing-minor", "where": "lexeme 2 senses", "what": "The gambling sense of the bank that takes stakes and pays winnings is missing.", "misleads": true}]}
+{"id": 3, "findings": [{"fault": "wording", "where": "lexeme 1 sense 1 definition", "what": "The reference to a computer makes the definition too narrow in ordinary usage, since a message sent from a phone is also an E-Mail.", "misleads": true}]}
+{"id": 4, "findings": [{"fault": "missing-minor", "where": "lexeme 2 senses", "what": "The sense referring to the state or motion of the sea, as in schwere See, is missing.", "misleads": true}]}
+{"id": 5, "findings": []}
+{"id": 6, "findings": []}
+{"id": 7, "findings": [{"fault": "missing-core", "where": "lexeme 1 senses", "what": "The common sense of sexually attractive or sexually arousing is missing.", "misleads": true}, {"fault": "claim", "where": "lexeme 1 sense 3 grammar position", "what": "The adjective can also be attributive in this sense, as in ein auf Macht geiler Politiker.", "misleads": true}]}
+{"id": 8, "findings": [{"fault": "wording", "where": "lexeme 1 sense 3 example", "what": "The sequence „aber doch, ich kann es“ sounds unnatural as a rebuttal in this sentence.", "misleads": false}, {"fault": "missing-minor", "where": "lexeme 1 senses", "what": "The use in questions that prompt recollection, as in „Wie hieß sie doch gleich?“, is missing.", "misleads": true}, {"fault": "missing-minor", "where": "lexeme 1 senses", "what": "The use that introduces a reason for the preceding statement, as in „Er schwieg, wusste er doch um die Gefahr“, is missing.", "misleads": true}]}
+{"id": 9, "findings": [{"fault": "fact", "where": "lexeme 2 part of speech", "what": "Both senses and examples show the adjective modern used adverbially and supply no separate adverb lexeme.", "misleads": true}]}
+{"id": 10, "findings": []}
+{"id": 11, "findings": [{"fault": "wording", "where": "lexeme 1 sense 1 definition", "what": "Band can also denote a narrow strip made of another material, such as paper, or used for another purpose, such as marking a boundary.", "misleads": true}, {"fault": "wording", "where": "lexeme 3 sense 1 definition", "what": "A standalone book can also be called a Band, as in ein schmaler Band mit Gedichten.", "misleads": true}]}
+```
