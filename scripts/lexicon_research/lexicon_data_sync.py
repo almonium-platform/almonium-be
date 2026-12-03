@@ -27,6 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import v3_entries  # noqa: E402
+from prompting import SPOKEN_FOR  # noqa: E402
 
 OUT = Path("scripts/lexicon_research/out").resolve()
 DATA = (Path(__file__).resolve().parents[3] / "almonium-lexicon-data" / ".git")
@@ -51,8 +52,12 @@ owner's machine by `lexicon_data_sync.py`; never edited by hand.
 
 
 def entry_dirs():
+    """Every folder that holds the dictionary's entries. A review- folder a writer on another plan wrote for the
+    dictionary (marked written-for-the-dictionary) is one: until 3 December 2026 it was left out, and the
+    Gemini entries were neither backed up nor shared."""
     names = set(v3_entries.writers())
-    names |= {d.name for d in OUT.iterdir() if d.is_dir() and (d.name.endswith("-v4") or d.name.startswith("mend-") or d.name == "carry")}
+    names |= {d.name for d in OUT.iterdir() if d.is_dir() and (d.name.endswith("-v4") or d.name.startswith("mend-") or d.name == "carry"
+                                                               or (d / SPOKEN_FOR).is_file())}
     return sorted(names)
 
 
