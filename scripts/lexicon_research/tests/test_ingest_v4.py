@@ -192,7 +192,25 @@ def test_ingest_takes_the_entries_written_for_the_dictionary_on_another_plan(out
     raw = ingest_v4.load_raw("en")
 
     assert raw["hue"][1]["writer"] == "review-writer-agy-neon-medium-healthy"
-    assert raw["color"][1]["writer"] == "cc-claude-opus-5-5-v4"  # the dictionary's own writer wins
+    assert raw["color"][1]["writer"] == "cc-claude-opus-5-5-v4"  # the preferred writer wins
+
+
+def test_a_refusal_gives_way_to_another_writers_entry_with_senses_and_both_files_stay(out):
+    marked = out / "review-writer-agy-neon-medium-healthy"
+    (marked / "en").mkdir(parents=True)
+    (marked / "written-for-the-dictionary").write_text("")
+    e, _ = both_spellings()["color"]
+    refusal = {"headword": "hue", "language": "en", "lexemes": [], "reject": "not a word of its own"}
+    (out / "cc-claude-opus-5-5-v4" / "en" / "hue.json").write_text(json.dumps(refusal))
+    (marked / "en" / "hue.json").write_text(json.dumps({**e, "headword": "hue"}, ensure_ascii=False))
+    (out / "cc-claude-opus-5-5-v4" / "en" / "tint.json").write_text(json.dumps({**refusal, "headword": "tint"}))
+    (marked / "en" / "tint.json").write_text(json.dumps({**refusal, "headword": "tint", "reject": "other"}))
+
+    raw = ingest_v4.load_raw("en")
+
+    assert raw["hue"][1]["writer"] == "review-writer-agy-neon-medium-healthy"
+    assert raw["tint"][0]["reject"] == "not a word of its own"  # two refusals: the preferred one stands
+    assert (out / "cc-claude-opus-5-5-v4" / "en" / "hue.json").exists()
 
 
 # ---------------------------------------------------------------- what the gate tells the writer

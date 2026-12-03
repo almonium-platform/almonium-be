@@ -63,12 +63,30 @@ def spoken_for(lang, headword, but=None):
         _spoken_for.update(at=now, folders=[m.parent for m in (HERE / "out").glob(f"review-*/{SPOKEN_FOR}")])
     return any(d.name != but and (d / lang / f"{headword}.json").exists() for d in _spoken_for["folders"])
 
+# Which writer's entry the dictionary shows when two wrote the same word (owner, 3 December 2026: keep both,
+# have a preference). Both files are always kept; ingest takes the first in this order that has senses. A folder
+# whose name holds the first matching key ranks there; one matching none comes after all of them.
+WRITER_PREFERENCE = (
+    "cc-claude-opus",  # Opus 5.5 at high effort, and its rewrites of older entries: 79 of 80 hard words
+    "-neon-",  # Gemini 4 Neon at medium: ahead of Opus with the blind reader, on a small set
+    "cc-claude-fable",  # Fable 5.2: 78 of 80
+    "-carbon-",  # Gemini 4 Carbon at medium: 77 of 80
+    "codex-",  # GPT Sol and Astra, under older prompts; every entry outside the schema is theirs
+    "mend-",  # an older entry patched, not written afresh
+)
+
+
+def writer_rank(folder_name):
+    return next((i for i, key in enumerate(WRITER_PREFERENCE) if key in folder_name), len(WRITER_PREFERENCE))
+
+
 def dictionary_folders(lang, out=None):
-    """Every folder whose entries are the dictionary's in this language: the v4 writers' own first, then those a
-    writer on another plan wrote for it (seat_writer.py --for-dictionary). Where two have a word, the first wins."""
+    """Every folder whose entries are the dictionary's in this language, the preferred writer first
+    (WRITER_PREFERENCE): the v4 writers' own and those a writer on another plan wrote for it
+    (seat_writer.py --for-dictionary)."""
     out = out or HERE / "out"
-    marked = sorted(m.parent / lang for m in out.glob(f"review-*/{SPOKEN_FOR}") if (m.parent / lang).is_dir())
-    return sorted(out.glob(f"*-v4/{lang}")) + marked
+    marked = [m.parent / lang for m in out.glob(f"review-*/{SPOKEN_FOR}") if (m.parent / lang).is_dir()]
+    return sorted([*out.glob(f"*-v4/{lang}"), *marked], key=lambda d: (writer_rank(d.parent.name), d.parent.name))
 
 
 def already_written(lang, headword):

@@ -51,6 +51,11 @@ def test_the_dictionary_reads_a_marked_folder_after_its_own(tmp_path):
         folder.mkdir(parents=True)
     (marked / prompting.SPOKEN_FOR).write_text("")
 
-    # the dictionary's own writers first, so that where both have a word theirs wins; a trial is never read
+    # the preferred writer first (Opus, then Neon); a trial is never read
     assert prompting.dictionary_folders("it", out) == [own, marked / "it"]
+    for name in ("codex-gpt-6.1-sol-high-v4", "cc-claude-fable-5-2-v4", "mend-claude-opus-5-5-v4", "aaa-new-v4"):
+        (out / name / "it").mkdir(parents=True)
+    assert [d.parent.name for d in prompting.dictionary_folders("it", out)] == [
+        "cc-claude-opus-5-5-v4", "review-writer-agy-neon-medium-healthy", "cc-claude-fable-5-2-v4",
+        "codex-gpt-6.1-sol-high-v4", "mend-claude-opus-5-5-v4", "aaa-new-v4"]
     assert prompting.dictionary_folders("de", out) == []

@@ -891,17 +891,23 @@ def clean_entry(lang, raw, meta, previous=None, duplicates=None, aliases=(), set
 
 
 def load_raw(lang):
-    """headword -> (entry, meta) for every entry a v4 writer wrote, errors left out. The first writer directory wins."""
+    """headword -> (entry, meta) for every entry a v4 writer wrote, errors left out. Where two writers have a word,
+    the preferred one's entry is taken (prompting.WRITER_PREFERENCE), unless it is a refusal and the other's has
+    senses. The other file stays where it is."""
     found = {}
     for d in dictionary_folders(lang, OUT):
         for f in sorted(d.glob("*.json")):
-            if f.name.endswith(".meta.json") or f.stem in found:
+            if f.name.endswith(".meta.json"):
+                continue
+            if f.stem in found and found[f.stem][0].get("lexemes"):
                 continue
             try:
                 entry = json.loads(f.read_text(encoding="utf-8"))
             except json.JSONDecodeError:
                 continue
             if not isinstance(entry, dict) or "error" in entry or "headword" not in entry:
+                continue
+            if f.stem in found and not entry.get("lexemes"):  # two refusals: the preferred writer's stands
                 continue
             meta_f = f.with_name(f.stem + ".meta.json")
             meta = json.loads(meta_f.read_text(encoding="utf-8")) if meta_f.exists() else {}
