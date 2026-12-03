@@ -35,6 +35,7 @@ none ruled wrongly. So neither test says which model to seat. This one is made t
   judge_set.py --read opus,astra          those candidates read the readers' set (--name judges-cross: the third part)
   judge_set.py --rule opus,carbon         those candidates rule
   judge_set.py --tally                    everything on file, counted
+  judge_set.py --council 3                what every three readers would have said together, from their own answers
   judge_set.py --real-build               entries of Opus a source contradicts, beside ones it agrees with: mistakes
                                           the writer really made, for --read ... --name judges-real
   judge_set.py --pairs A,B --langs en     over the words two writers both wrote: is a source against the first more
@@ -684,6 +685,45 @@ def tally_readers(langs):
         print(f"\nthe {len(heard)} entries with no planted fault: a counted fault named by no family in {families[0]}, by one in {families[1]}, by two in {families[2]}, by all three in {families[3]}")
 
 
+def council(votes, need):
+    """How many of the entries a council would fault: votes is one tuple of yes and no an entry, a vote a member."""
+    return sum(sum(v) >= need for v in votes)
+
+
+def tally_council(langs, size=3):
+    """What several readers together would have said, from the answers each gave alone: a planted fault named by
+    any member, or by most; an entry with nothing planted faulted by any, or by most. Nothing is asked. "Most" on a
+    clean entry is most faulting the entry, not most naming the same fault, so it is the council's worst case."""
+    from itertools import combinations
+    readers = [label for label in labels_on_file(NAME) if ":search" not in SEATS[label]]
+    said, tokens = {label: {} for label in readers}, {}
+    for label in readers:
+        used = Counter()
+        for lang in langs:
+            read, use = answers(NAME, label, lang)
+            used.update(use)
+            put = json.loads((measure.MEASURE / NAME / f"planted-{lang}.json").read_text(encoding="utf-8"))
+            for item in json.loads((measure.MEASURE / NAME / f"sample-{lang}.json").read_text(encoding="utf-8")) if read else []:
+                if item["id"] in read and item["headword"] not in excluded(lang):
+                    planted = item["part"] == "planted"
+                    said[label][lang, item["id"]] = (planted, named(put[item["headword"]], read[item["id"]]) if planted
+                                                     else bool({f["fault"] for f in read[item["id"]]} & set(COUNTED)))
+        tokens[label] = used["input"] + used["output"] + used["reasoning"]
+    print(f"\nCOUNCILS of {size}, from the answers each reader gave alone (planted faults named; clean entries faulted)\n")
+    rows = []
+    for members in [(r,) for r in readers] + list(combinations(readers, size)):
+        both = set.intersection(*(set(said[m]) for m in members))
+        faults = [tuple(said[m][k][1] for m in members) for k in sorted(both) if said[members[0]][k][0]]
+        clean = [tuple(said[m][k][1] for m in members) for k in sorted(both) if not said[members[0]][k][0]]
+        most = len(members) // 2 + 1
+        rows.append((len(members), -council(faults, most), council(clean, most), "+".join(members), faults, clean, most, sum(tokens[m] for m in members)))
+    for n, _, _, name, faults, clean, most, used in sorted(rows):
+        text = f"{name:22} alone: {council(faults, 1)}/{len(faults)}, {council(clean, 1)}/{len(clean)}" if n == 1 else \
+            (f"{name:22} any: {council(faults, 1)}/{len(faults)}, {council(clean, 1)}/{len(clean)}   most: {council(faults, most)}/{len(faults)}, {council(clean, most)}/{len(clean)}"
+             f"   all: {council(faults, n)}/{len(faults)}, {council(clean, n)}/{len(clean)}")
+        print(f"  {text}   {used / 1000:,.0f}k tokens")
+
+
 def tally_rulings(langs):
     rows = [row for row in rulings_of(langs) if row["headword"] not in excluded(row["lang"])]
     by_key = {(r["lang"], r["headword"], r["entry_sha"]): r for r in rows}
@@ -757,6 +797,7 @@ if __name__ == "__main__":
     ap.add_argument("--rule", default="", help="the candidates that rule")
     ap.add_argument("--dry", action="store_true", help="say what would be asked and ask nothing")
     ap.add_argument("--tally", action="store_true")
+    ap.add_argument("--council", type=int, default=0, help="what councils of this many readers would have said, from the answers on file")
     ap.add_argument("--pairs", default="", help="two writers' folders under out/, with a comma: where they are apart, is a source against the first?")
     a = ap.parse_args()
     langs = a.langs.split(",")
@@ -773,6 +814,8 @@ if __name__ == "__main__":
     if a.pairs:
         for lang in langs:
             pairs(lang, *a.pairs.split(","))
+    if a.council:
+        tally_council(langs, a.council)
     if a.tally:
         tally_readers(langs)
         tally_rulings(langs)

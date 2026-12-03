@@ -153,3 +153,8 @@ def test_two_writers_are_apart_on_a_fact_and_not_on_its_notation():
     assert judge_set.apart("de", other, VATER, TABLE) == [("gender", "differs", False), ("plural", "agrees", True)]
     other["lexemes"][0]["pos"] = "VERB"  # another word of the same spelling is not the same fact
     assert judge_set.apart("de", VATER, other, TABLE) == []
+
+
+def test_a_council_faults_an_entry_by_any_member_by_most_or_by_all():
+    votes = [(True, True, True), (True, False, False), (False, False, False), (True, True, False)]
+    assert [judge_set.council(votes, need) for need in (1, 2, 3)] == [3, 2, 1]
