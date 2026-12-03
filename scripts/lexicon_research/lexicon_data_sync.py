@@ -8,7 +8,7 @@ run, lets in only what holds entries: every writer directory (v4 and older), the
 directories and carry/ (the v3 glosses and cues kept for the gloss pass). Logs, caches, failed
 answers, the status page's file, audio and the derived lexicon stay out.
 
-A host timer runs it every three hours (almonium-lexicon-data-sync.timer); a run with nothing new
+A host timer runs it every five minutes (three hours until 3 December 2026; a run is some 13 seconds and 5 of CPU) (almonium-lexicon-data-sync.timer); a run with nothing new
 commits nothing.
 
 This machine is not the only one that writes. A cloud session writes entries in its own container,
@@ -45,7 +45,7 @@ The code that writes and checks them is `scripts/lexicon_research/` in `almonium
   gloss pass.
 
 Entries are written for en, de, fr, es, it and pt; Ukrainian is only the bridge language of the
-glosses (Ukrainian entries here are from before that rule). Committed every three hours from the
+glosses (Ukrainian entries here are from before that rule). Committed every five minutes from the
 owner's machine by `lexicon_data_sync.py`; never edited by hand.
 """
 

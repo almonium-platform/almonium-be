@@ -38,7 +38,7 @@ of its exact text are in each entry's `.meta.json`. A prompt change never starts
 
 - Code: `scripts/lexicon_research/` on `develop`. A push to `develop` deploys the backend.
 - Entries: the private repository `almonium-lexicon-data`, whose work tree is `out/` itself
-  (`lexicon_data_sync.py`, every three hours). The written text is paid for and never edited.
+  (`lexicon_data_sync.py`, every five minutes). The written text is paid for and never edited.
 - The owner's machine is not the only writer: a cloud session writes with the same writer into its
   own clone, and another machine or account may. Every run of the sync first takes in what the
   data repository holds, its own branch and every branch `claude/*`, then pushes; a word written
