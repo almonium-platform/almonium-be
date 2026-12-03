@@ -2707,8 +2707,9 @@ whenever the data repository has new commits, and the index of spellings when th
 `wiktionary/<lang>.tsv` files on the host differ from what it last sent whole (its mark is
 `~/lexicon/data/spellings-state.json`, written only after a load that ended well, so a failed
 one is tried again on the next pass). Audio is still sent from the laptop. Until staging asks
-production, the program publishes to staging as well; from then on staging refuses it with a 404
-and infra's branch `lexicon-prod-only` takes staging out of the program.
+production, the program publishes to staging as well. Infra's branch `lexicon-prod-only` takes
+staging out of the program just before staging is switched, because a staging that asks refuses
+a publication with a 404.
 
 **Books follow the same rule** and are written up in `docs/CI_CD_OVERVIEW.md` ("Runtime
 topology"): staging has no processor, reads production's, and orders nothing from it.
@@ -2718,11 +2719,14 @@ topology"): staging has no processor, reads production's, and orders nothing fro
 1. This backend release on both environments, both still `local`. Each hands the record of its
    dictionary change sets over to its own lexicon schema. Production now answers
    `/internal/lexicon/ask`.
-2. Only then infra sets staging to `LEXICON_SOURCE=remote` with
+2. Publishing to staging is taken out of the host's program (infra, `lexicon-prod-only`), before
+   staging is switched: the program counts a refusal as a failed batch and, by the rule it has
+   today, would then send nothing to production either. Its first pass afterwards loads the
+   index of spellings into production, about four minutes.
+3. Only then infra sets staging to `LEXICON_SOURCE=remote` with
    `LEXICON_REMOTE_URL=https://api.almonium.com/v1` (branch `staging-asks-prod-lexicon`), and
-   staging is redeployed. Set earlier, staging would ask a production that has no such endpoint
-   and every dictionary read there would fail.
-3. Publishing to staging is taken out of the host's program (infra, `lexicon-prod-only`).
+   staging is redeployed. Set before production runs step 1, staging would ask a production
+   that has no such endpoint and every dictionary read there would fail.
 4. Books: production's processor, deployed with `ALMONIUM_API_MIRROR_URLS`, announces the library
    to staging's backend (`manage.py announce_library`, once). Then what staging had of its own
    for books is removed in two pushes of infra: the staging processor's stack (branch
