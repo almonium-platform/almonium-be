@@ -5,8 +5,9 @@ paid entry, and a cloud session cannot read them. The data repository tracks out
 directory is ../almonium-lexicon-data/.git and its work tree is out/, so nothing is copied (the disk
 is nearly full and the entries are some 160,000 small files). out/.gitignore, rewritten on every
 run, lets in only what holds entries: every writer directory (v4 and older), the mender's
-directories and carry/ (the v3 glosses and cues kept for the gloss pass). Logs, caches, failed
-answers, the status page's file, audio and the derived lexicon stay out.
+directories, carry/ (the v3 glosses and cues kept for the gloss pass) and lexicon-s4/ (the clean
+entries, for the sense ids they carry; since 3 December 2026). Logs, caches, failed answers, the
+status page's file and audio stay out.
 
 A host timer runs it every five minutes (three hours until 3 December 2026; a run is some 13 seconds and 5 of CPU) (almonium-lexicon-data-sync.timer); a run with nothing new
 commits nothing.
@@ -30,6 +31,12 @@ import v3_entries  # noqa: E402
 from prompting import SPOKEN_FOR  # noqa: E402
 
 OUT = Path("scripts/lexicon_research/out").resolve()
+# The clean entries ingest_v4.py derives. They are derived, but they carry what cannot be derived
+# again: a sense whose definition was rewritten keeps its id only because ingest finds the entry
+# of its last run here. Shared like the written entries, so every machine that ingests continues
+# from the same ids and a lost disk loses none. What a backend took (_published/) is each
+# machine's own note and stays out.
+CLEAN = "lexicon-s4"
 DATA = (Path(__file__).resolve().parents[3] / "almonium-lexicon-data" / ".git")
 README = """# Almonium lexicon data
 
@@ -44,6 +51,9 @@ The code that writes and checks them is `scripts/lexicon_research/` in `almonium
 - `mend-*`: v3 entries mended into the v4 shape (`mend_v4.py`); `mend-eval-*` are its pilots.
 - `carry/<lang>/<headword>.json`: the v3 glosses and review cues of a mended word, kept for the
   gloss pass.
+- `lexicon-s4/<lang>/<headword>.json`: the clean entry `ingest_v4.py` derives from the written one,
+  which is what a backend is sent. Derived, and kept here because it holds the ids of senses: a
+  rewritten sense keeps its id only when ingest finds its last clean entry.
 
 Entries are written for en, de, fr, es, it and pt; Ukrainian is only the bridge language of the
 glosses (Ukrainian entries here are from before that rule). Committed every five minutes from the
@@ -56,7 +66,7 @@ def entry_dirs():
     dictionary (marked written-for-the-dictionary) is one: until 3 December 2026 it was left out, and the
     Gemini entries were neither backed up nor shared."""
     names = set(v3_entries.writers())
-    names |= {d.name for d in OUT.iterdir() if d.is_dir() and (d.name.endswith("-v4") or d.name.startswith("mend-") or d.name == "carry"
+    names |= {d.name for d in OUT.iterdir() if d.is_dir() and (d.name.endswith("-v4") or d.name.startswith("mend-") or d.name in ("carry", CLEAN)
                                                                or (d / SPOKEN_FOR).is_file())}
     return sorted(names)
 
@@ -93,7 +103,9 @@ def main():
     a = ap.parse_args()
     if not DATA.is_dir():
         sys.exit(f"no data repository at {DATA}: git clone git@github.com:almonium-platform/almonium-lexicon-data.git next to almonium-be")
-    (OUT / ".gitignore").write_text("/*\n!/.gitignore\n!/README.md\n" + "".join(f"!/{name}/\n" for name in entry_dirs()))
+    (OUT / ".gitignore").write_text(
+        "/*\n!/.gitignore\n!/README.md\n" + "".join(f"!/{name}/\n" for name in entry_dirs()) + f"/{CLEAN}/_published/\n"
+    )
     (OUT / "README.md").write_text(README)
     git("add", "-A")
     committed = bool(git("status", "--porcelain").stdout.strip())

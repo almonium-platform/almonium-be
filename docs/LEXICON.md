@@ -86,8 +86,10 @@ Today, for schema 4:
    entry and kept the older, narrower definitions. The older entry stays where it is. A writer on
    Google's plan (`seat_writer.py --for-dictionary`, Gemini 4 Neon or Carbon) writes to a
    `review-writer-*` folder marked `written-for-the-dictionary`; since 2 December 2026 every step
-   below reads those folders after the v4 writers' own (`prompting.dictionary_folders`), and where
-   both have a word the v4 writer's entry wins. Until then no ingest read them: 7,727 entries
+   below reads those folders with the v4 writers' own (`prompting.dictionary_folders`). Where two
+   writers have a word, both files stay and ingest shows one by `prompting.WRITER_PREFERENCE`
+   (owner, 3 December 2026): Opus, Neon, Fable, Carbon, Codex, then mends, a refusal giving way to
+   the next entry with senses. Until then no ingest read them: 7,727 entries
    (6,061 Italian by Carbon) were written and every other writer skipped their words.
    Since 3 December 2026 the writer asks through the book processor's gateway (`plan-manage ask`,
    `review_v4.ask_gateway` with `prompt_cache`), which chooses the account, a plan signed in on the
@@ -123,10 +125,9 @@ Today, for schema 4:
     Since 3 December 2026 the Oracle host does steps 5 and 10 by itself: a timer there looks every
     quarter of an hour for entries that arrived through the data repository, ingests, and sends
     staging and then production what each has not taken yet (`publish_entries.py --changed-only`,
-    which remembers what a backend accepted in `out/lexicon-s4/_published/`). The host is the one
-    machine that publishes to those two, because the sense ids live in its `out/lexicon-s4/`
-    (copied there from the owner's machine that day); the owner's machine publishes to the local
-    backend only. Infra: `ansible/files/lexicon/publish-entries`.
+    which remembers what a backend accepted in `out/lexicon-s4/_published/`). The host is the
+    machine that publishes to those two, so that one place decides what they hold; the owner's
+    machine publishes to the local backend. Infra: `ansible/files/lexicon/publish-entries`.
 
 Steps 3, 7 and 8 are models, 7 only for the entries a program has named. Steps 2, 4, 5 and 6 are programs: they cost nothing, give the same answer
 every time, and can be run again over every entry whenever a rule is added. A fault found in a
@@ -516,9 +517,10 @@ What the backend does with an entry (`LexiconPublicationService`):
   rewrite while the definition stays mostly the same words, which ingest decides against the clean
   entry of the last run. The backend's own matcher is gone. A card and a report name a sense by
   that key; the history of a key (`/ops`) shows every version that had it and the version that
-  dropped it. The ids live in `out/lexicon-s4/`, which the data repository does not track: a
-  machine that ingests from nothing gives a sense the id of its definition, so a definition
-  rewritten since the last publish gets a new key there. Publish from the machine that ingests.
+  dropped it. The ids live in `out/lexicon-s4/`, which the data repository tracks since
+  3 December 2026, so every machine that syncs ingests on from the same ids. A machine that
+  ingests from nothing gives a sense the id of its definition, so a definition rewritten since
+  the last publish would get a new key there: sync before ingesting.
 - **A lexeme** lands on the row of its language, lemma, part of speech and homograph number, so its
   pronunciations stay where they are and the clips recorded for them stay attached.
 - **Labels** are stored as written, each axis by itself; the single register of schema 3 is not
