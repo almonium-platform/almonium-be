@@ -282,6 +282,8 @@ public class BookProcessorClient {
 
     /** Best effort on the processor's side too: a batch already running may not stop, but nothing new starts. */
     public ProcessorTranslationStatus cancelTranslation(UUID editionId) {
+        // the processor finds the job by its edition alone, whoever asks
+        refuseWhereBooksAreOnlyRead();
         JsonNode response;
         try {
             response = restTemplate

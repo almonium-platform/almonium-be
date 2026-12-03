@@ -267,8 +267,9 @@ decision to staging's backend as well (`ALMONIUM_API_MIRROR_URLS` in the
 processor). Read-only means `BookProcessorClient` refuses, with a 409, what
 would make the processor work: a private import, a wanted or live book, a
 library ingest, a translation. Those would be made in production, reported to
-production's backend alone, and never arrive on staging. They are tried
-locally, against the local processor.
+production's backend alone, and never arrive on staging. Cancelling a
+translation is refused too: the processor finds the job by its edition alone.
+They are tried locally, against the local processor.
 
 ## Environment and secret flow
 

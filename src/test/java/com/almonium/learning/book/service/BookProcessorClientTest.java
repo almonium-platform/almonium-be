@@ -266,6 +266,7 @@ class BookProcessorClientTest {
                     () -> client.createPrivateImport(id, owner, "reader", file, "T", "A", "", Language.EN, 1999),
                     () -> client.updatePrivateImportMetadata(id, owner, "T", "A", "", Language.EN, 1999),
                     () -> client.startTranslation(id, "emma", Language.DE, "standard", "full"),
+                    () -> client.cancelTranslation(id),
                     () -> client.startLibraryIngest(id, id, owner, "T", "A", "", Language.EN, 1999),
                     () -> client.startSourceIngest(
                             id,
