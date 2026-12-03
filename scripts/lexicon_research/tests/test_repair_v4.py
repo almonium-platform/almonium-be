@@ -208,3 +208,24 @@ def test_ingest_keeps_out_an_entry_that_would_be_refused_even_before_the_repair_
     ingest_v4.ingest("en")
 
     assert not (out / "lexicon-s4" / "en" / "mute.json").exists() and (out / "lexicon-s4" / "en" / "lamp.json").is_file()
+
+
+def test_the_varieties_and_areas_are_the_backends_own():
+    """The checker stands in for the backend's rules, so its two lists are read against the backend's code."""
+    import re
+
+    java = Path(__file__).resolve().parents[3] / "src" / "main" / "java" / "com" / "almonium"
+    catalogue = (java / "analyzer" / "translator" / "model" / "enums" / "LanguageVariety.java").read_text()
+    assert set(re.findall(r'"([a-z]{2}-[A-Z]{2})"', catalogue)) == repair_v4.BACKEND_VARIETIES
+    schema = (java / "learning" / "lexicon" / "service" / "EntrySchema.java").read_text()
+    areas = re.search(r"UN_REGIONS = Set\.of\(([^)]*)\)", schema).group(1)
+    assert set(re.findall(r'"(\d{3})"', areas)) == repair_v4.BACKEND_UN_REGIONS
+
+
+def test_a_variety_the_catalogue_lacks_is_a_fault_and_a_rule_takes_it_out():
+    odd = entry("lamp", lexeme("lamp", grammar={"by_variety": {"en-US": {"note": "said so"}, "en-ZZ": {"note": "said so"}}}))
+    assert any("en-ZZ is not a variety of en" in fault for fault in repair_v4.said(repair_v4.faults("en", odd)))
+
+    mended, done = repair_v4.by_rule("en", odd)
+    assert "en-ZZ" not in mended["lexemes"][0]["grammar"]["by_variety"] and "en-US" in mended["lexemes"][0]["grammar"]["by_variety"]
+    assert not any("variety" in fault for fault in repair_v4.said(repair_v4.faults("en", mended)))

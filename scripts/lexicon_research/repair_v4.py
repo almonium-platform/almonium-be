@@ -63,6 +63,9 @@ OPS_SCHEMA = {
 
 # EntrySchema.UN_REGIONS in the backend: the UN areas a region may name besides a country
 BACKEND_UN_REGIONS = {"419", "029", "005", "013", "021", "150", "002", "142", "009"}
+# LanguageVariety in the backend: the varieties its catalogue has (a test holds the two lists together)
+BACKEND_VARIETIES = {"de-AT", "de-CH", "de-DE", "en-AU", "en-GB", "en-IN", "en-US", "es-AR", "es-CO", "es-ES", "es-MX", "fr-BE", "fr-CA",
+                     "fr-CH", "fr-FR", "it-IT", "ja-JP", "ko-KR", "nl-BE", "nl-NL", "pl-PL", "pt-BR", "pt-PT", "ru-RU", "uk-UA", "zh-CN", "zh-TW"}
 _validator = []
 
 
@@ -99,6 +102,27 @@ def region_faults(lang, entry):
     return found
 
 
+def variety_faults(lang, entry):
+    """The backend's other rule (EntrySchema.strayPlaces): wherever an entry names a variety, it is one the
+    catalogue has for the language."""
+    named = []
+    for i, lexeme in enumerate(entry.get("lexemes") or []):
+        if not isinstance(lexeme, dict):
+            continue
+        here = ["lexemes", i]
+        for place in ("spellings", "forms"):
+            for k, item in enumerate(lexeme.get(place) or []):
+                if isinstance(item, dict):
+                    named += [(here + [place, k, "varieties", v], variety) for v, variety in enumerate(item.get("varieties") or [])]
+                    if place == "forms" and isinstance(item.get("ipa"), dict):
+                        named += [(here + [place, k, "ipa", variety], variety) for variety in item["ipa"]]
+        if isinstance((lexeme.get("grammar") or {}).get("by_variety"), dict):
+            named += [(here + ["grammar", "by_variety", variety], variety) for variety in lexeme["grammar"]["by_variety"]]
+        named += [(here + ["pronunciations", k], (spoken or {}).get("variety")) for k, spoken in enumerate(lexeme.get("pronunciations") or [])]
+    return [(path, f"{variety} is not a variety of {lang}") for path, variety in named
+            if not (isinstance(variety, str) and variety.startswith(lang + "-") and variety in BACKEND_VARIETIES)]
+
+
 def faults(lang, entry, meta=None):
     """Every fault of a written entry as (path, message): what the backend's schema and its region rule say of
     the clean entry ingest derives from it. The places are the clean entry's, which are the written one's
@@ -115,7 +139,7 @@ def faults(lang, entry, meta=None):
 def clean_faults(lang, clean):
     """The faults of a clean entry, for ingest too: it keeps an entry with any out of what is published."""
     found = [(list(error.absolute_path), error.message[:200]) for error in validator().iter_errors(clean)]
-    return sorted(found, key=lambda fault: pointer(fault[0])) + region_faults(lang, clean)
+    return sorted(found, key=lambda fault: pointer(fault[0])) + region_faults(lang, clean) + variety_faults(lang, clean)
 
 
 def said(found):
@@ -180,6 +204,8 @@ def removable(lang, doc):
         elif error.validator in NOT_ALLOWED and path and not (len(path) >= 2 and path[-2] in WHOLE):
             found.append((path, error.message[:200], "not a value the schema allows"))
     found += [(path, message, "not a region the dictionary has") for path, message in region_faults(lang, clean)]
+    # a pronunciation in a variety the catalogue lacks is not taken out: it may be the lexeme's only one
+    found += [(path, message, "not a variety the dictionary has") for path, message in variety_faults(lang, clean) if "pronunciations" not in path]
     for path, message, why in found:
         try:
             at(doc, path)
