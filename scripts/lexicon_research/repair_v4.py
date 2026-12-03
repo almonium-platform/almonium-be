@@ -142,6 +142,20 @@ def clean_faults(lang, clean):
     return sorted(found, key=lambda fault: pointer(fault[0])) + region_faults(lang, clean) + variety_faults(lang, clean)
 
 
+def stamp(lang, entry):
+    """What every writer records beside an entry it has just written, the same for each of them: the machine
+    it was written on, and what the dictionary's check says of it. The entry is kept either way and the repair
+    step mends it; a writer never judges by a check of its own."""
+    import socket
+
+    told = {"written_on": socket.gethostname()}
+    try:
+        told["faults"] = said(faults(lang, entry))
+    except Exception as broken:  # an answer that was paid for is never lost to the check
+        told["faults"] = [f"the check could not run: {type(broken).__name__}: {str(broken)[:120]}"]
+    return told
+
+
 def said(found):
     return [f"{pointer(path)}: {message}" for path, message in found]
 

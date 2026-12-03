@@ -37,6 +37,7 @@ from pathlib import Path
 
 sys.path.insert(0, "scripts/lexicon_research")
 import lemma_gate
+import repair_v4
 import review_v4
 import v3_entries
 from prompting import HERE, PILOT_LANGUAGES, PROMPT_VERSION, TARGET_LANGUAGES, SCHEMA_PATH, SCHEMA_VERSION, WRITER_SUFFIX, prompt_sha, since_v4, spoken_for, system_prompt, user_prompt
@@ -142,6 +143,7 @@ def through_gateway(model, effort, lang, system, row, prompt, d, f, about_eviden
     meta.update({"through": "gateway", "account": usage.get("account"), "cost_usd": usage.get("cost_usd"), "found_again": usage.get("found_again"),
                  "input_tokens": usage.get("input"), "output_tokens": usage.get("output"), "cache_read": usage.get("cache_read")})
     f.write_text(json.dumps(entry, ensure_ascii=False, indent=1) + "\n")
+    meta.update(repair_v4.stamp(lang, entry))
     (d / f"{row['headword']}.meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n")
     if not TRIAL_FOLDER:
         lemma_gate.register(lang, entry)
@@ -231,6 +233,7 @@ def write_one(model, effort, lang, system, row, pause_session=70, stop_week=0, r
         print(f"cc-{model}{WRITER_SUFFIX} {lang} {row['headword']:22} unusable answer, kept under out/failed/", flush=True)
         return "error"
     f.write_text(json.dumps(entry, ensure_ascii=False, indent=1) + "\n")
+    meta.update(repair_v4.stamp(lang, entry))
     (d / f"{row['headword']}.meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n")
     if not TRIAL_FOLDER:
         lemma_gate.register(lang, entry)

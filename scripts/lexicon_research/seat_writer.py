@@ -25,6 +25,7 @@ from pathlib import Path
 HERE = Path("scripts/lexicon_research")
 sys.path.insert(0, str(HERE))
 import jsonschema  # noqa: E402
+import repair_v4  # noqa: E402
 import review_v4  # noqa: E402
 from prompting import PROMPT_VERSION, SCHEMA_PATH, SCHEMA_VERSION, SPOKEN_FOR, TARGET_LANGUAGES, WRITER_SUFFIX, spoken_for, system_prompt, user_prompt  # noqa: E402
 
@@ -72,6 +73,7 @@ def write_one(a, lang, system, row):
             "schema_version": SCHEMA_VERSION, "headword": row["headword"], "set": row.get("set"), "seat": a.seat, "model": a.seat.split(":")[1],
             "effort": (a.seat.split(":") + ["medium"])[2], "total_cost_usd": usage.get("cost_usd"), "input_tokens": usage.get("input"),
             "output_tokens": usage.get("output"), "reasoning_tokens": usage.get("reasoning"), "cache_read": usage.get("cache_read"), "schema_problems": problems}
+    meta.update(repair_v4.stamp(lang, entry))
     target.write_text(json.dumps(entry, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     target.with_name(target.stem + ".meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{a.out} {lang} {row['headword']:20} {len(entry.get('lexemes') or [])} lexemes {meta['wall_s']:6.1f}s out={usage.get('output')} thought={usage.get('reasoning')} "

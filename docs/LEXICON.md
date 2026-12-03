@@ -2323,6 +2323,13 @@ broken one it tries, cheapest first:
 A rewrite that is broken too ends it: the word is given up, on record, and asked for no more. A
 broken entry whose word another writer has written well is left alone and nothing is bought.
 
+Every writer treats an answer the same way (since 3 December 2026, `repair_v4.stamp`): the entry is
+saved as it came, and its `.meta.json` records `faults`, what this same check says of it, and
+`written_on`, the name of the machine that wrote it (`yoga` is the laptop, `almonium` the Oracle
+host). No writer has a check of its own that decides whether an entry is kept. Entries written
+before that day have no `written_on`; a Claude entry's `account` says it (`claude-home` is the
+server's), and the data repository's history names the machine that committed each file.
+
 The written file is never touched. The outcome is a record,
 `out/repair/<writer>/<lang>/<headword>.json`: what was wrong, what a rule did, each paid step with
 its cost, and the mended entry. Ingest takes that entry in place of the written one

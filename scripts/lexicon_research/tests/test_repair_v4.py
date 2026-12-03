@@ -229,3 +229,15 @@ def test_a_variety_the_catalogue_lacks_is_a_fault_and_a_rule_takes_it_out():
     mended, done = repair_v4.by_rule("en", odd)
     assert "en-ZZ" not in mended["lexemes"][0]["grammar"]["by_variety"] and "en-US" in mended["lexemes"][0]["grammar"]["by_variety"]
     assert not any("variety" in fault for fault in repair_v4.said(repair_v4.faults("en", mended)))
+
+
+def test_every_writer_records_the_machine_and_the_same_check(monkeypatch):
+    import socket
+
+    monkeypatch.setattr(socket, "gethostname", lambda: "yoga")
+    assert repair_v4.stamp("en", entry("lamp")) == {"written_on": "yoga", "faults": []}
+    assert "pronunciations" in repair_v4.stamp("en", silent("mute"))["faults"][0]
+
+    here = Path(repair_v4.__file__).parent
+    for writer in ("claude_code_writer.py", "codex_writer.py", "seat_writer.py"):
+        assert "meta.update(repair_v4.stamp(lang, entry))" in (here / writer).read_text(), writer

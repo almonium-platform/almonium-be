@@ -21,6 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, "scripts/lexicon_research")
 import lemma_gate
+import repair_v4
 import v3_entries
 from prompting import HERE, PROMPT_VERSION, TARGET_LANGUAGES, SCHEMA_VERSION, WRITER_SUFFIX, spoken_for, system_prompt, user_prompt
 
@@ -119,6 +120,7 @@ def write_one(model, effort, lang, system, row, shared=False, attempt=1):
         print(f"codex-{model}-{effort} {lang} {row['headword']:20} unusable answer, kept under out/failed/", flush=True)
         return "error"
     (d / f"{row['headword']}.json").write_text(json.dumps(entry, ensure_ascii=False, indent=1) + "\n")
+    meta.update(repair_v4.stamp(lang, entry))
     (d / f"{row['headword']}.meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n")
     lemma_gate.register(lang, entry)
     status = "error" if "error" in entry else f"{len(entry.get('lexemes', []))} lexemes"
