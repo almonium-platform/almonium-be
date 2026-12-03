@@ -2627,11 +2627,20 @@ filled, switched to and the old one dropped. An extension goes into infra's
 `postgres_database_extensions` before the release that needs it: the role that deploys first
 does not own the database.
 
-**No link from the dictionary into accounts.** A report on an entry and a comparison of two
-senses named an account through a foreign key to `user_core`; the account may now be either
-environment's, so the keys are dropped (`20261203-lexicon-no-user-links`) and
-`LexiconAccountTraces` clears the ids when an account is deleted. Reports from staging's testers
-arrive in the one queue, which is right: they are reports on the one dictionary.
+**What a member does to the dictionary lives with the members.** A report on an entry and the
+asking for a comparison of two senses were rows of the lexicon schema with a foreign key to
+`user_core`. From a shared schema that key could name one environment's accounts only. Links
+between schemas of one database work; what cannot work is one column pointing at two tables. So
+the rows moved to where the accounts are (`20261203-reader-marks-with-accounts`, in the master
+changelog): `entry_report` is each environment's own table, its reporter a foreign key again, and
+`sense_comparison_request` records who asked for a comparison that had to be written, which is
+what the daily allowance counts. The comparison itself stays in the lexicon, the same for
+everyone. Both tables name the word, the sense or the comparison by id, key or hash without a
+constraint, as a card names its sense: the dictionary is rewritten by publishing, and staging's
+rows must not weigh on that. The lexicon keeps no account's id
+(`20261203-lexicon-forget-accounts`); its old `entry_report` table and
+`sense_comparison.requested_by` stay, unused, until a later release drops them. Staging's
+testers' reports no longer reach production's queue.
 
 **Publishing.** Entries, audio and spellings are sent to production's API only. Staging's API
 still answers `/internal/lexicon/**` and would write the same tables, with whatever code staging

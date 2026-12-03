@@ -30,3 +30,5 @@ databaseChangeLog:
       file: db/changelog/changes/patches/20261203-lexicon-spelling.yaml
   - include:
       file: db/changelog/changes/lexicon/20261203-lexicon-no-user-links.yaml
+  - include:
+      file: db/changelog/changes/lexicon/20261203-lexicon-forget-accounts.yaml

@@ -1,0 +1,128 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261203-reader-marks-with-accounts
+      author: claude
+      comment: >-
+        What a member does to the dictionary lives with the members, and is linked to them. A report on an entry and
+        the asking for a comparison were rows of the dictionary's own schema, which two environments now share: a link
+        from there to an account can name one environment's accounts only, so the links had been dropped. entry_report
+        is the same table as before in this environment's schema, with its reporter a foreign key again. The word and
+        the sense it reports are kept by id and key without a constraint, as a card keeps its sense: the dictionary is
+        another schema's to rewrite. sense_comparison_request is who asked for a comparison that had to be written,
+        which is what a member's daily allowance counts; the comparison itself stays in the dictionary, the same for
+        everyone. Reports filed before this stay behind in the old table and are not carried over.
+      changes:
+        - createTable:
+            tableName: entry_report
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: language
+                  type: varchar(8)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: headword
+                  type: varchar(200)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: lexeme_id
+                  type: uuid
+              - column:
+                  name: sense_key
+                  type: uuid
+              - column:
+                  name: entry_version
+                  type: int
+                  constraints:
+                    nullable: false
+              - column:
+                  name: reason
+                  type: varchar(24)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: comment
+                  type: varchar(1000)
+              - column:
+                  name: context
+                  type: varchar(1000)
+              - column:
+                  name: book
+                  type: varchar(200)
+              - column:
+                  name: reporter_id
+                  type: uuid
+              - column:
+                  name: status
+                  type: varchar(16)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: handled_at
+                  type: timestamp with time zone
+        - addForeignKeyConstraint:
+            baseTableName: entry_report
+            baseColumnNames: reporter_id
+            constraintName: fk_entry_report_reporter
+            referencedTableName: user_core
+            referencedColumnNames: id
+            onDelete: SET NULL
+        - createIndex:
+            tableName: entry_report
+            indexName: ix_entry_report_open
+            columns:
+              - column:
+                  name: status
+              - column:
+                  name: language
+              - column:
+                  name: headword
+        - createTable:
+            tableName: sense_comparison_request
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: user_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: content_hash
+                  type: varchar(64)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: sense_comparison_request
+            baseColumnNames: user_id
+            constraintName: fk_sense_comparison_request_user
+            referencedTableName: user_core
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - createIndex:
+            tableName: sense_comparison_request
+            indexName: ix_sense_comparison_request_user
+            columns:
+              - column:
+                  name: user_id
+              - column:
+                  name: created_at

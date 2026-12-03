@@ -98,14 +98,18 @@ public class SenseComparisonStore {
                 .findFirst();
     }
 
-    /** Two requests for one pair may both reach the model; the first row stands and the second is dropped. */
+    /**
+     * Two requests for one pair may both reach the model; the first row stands and the second is dropped. The
+     * comparison is the dictionary's, the same for everyone. Who asked for the one that stands is written beside
+     * the accounts, where it counts against that member's allowance and goes when the account does.
+     */
     public void insert(NewComparison comparison, Instant now) {
-        jdbc.update(
+        int written = jdbc.update(
                 """
                 insert into lexicon.sense_comparison (id, content_hash, first_sense_key, second_sense_key,
-                    explanation_language, summary, model, prompt_tokens, completion_tokens, requested_by, created_at)
+                    explanation_language, summary, model, prompt_tokens, completion_tokens, created_at)
                 values (:id, :hash, :first, :second, :language, :summary, :model, :promptTokens, :completionTokens,
-                    :requestedBy, :createdAt)
+                    :createdAt)
                 on conflict (content_hash) do nothing
                 """,
                 new MapSqlParameterSource("id", UuidCreator.getTimeOrderedEpoch())
@@ -117,13 +121,24 @@ public class SenseComparisonStore {
                         .addValue("model", comparison.model())
                         .addValue("promptTokens", comparison.promptTokens())
                         .addValue("completionTokens", comparison.completionTokens())
-                        .addValue("requestedBy", comparison.requestedBy())
+                        .addValue("createdAt", Timestamp.from(now)));
+        if (written == 0 || comparison.requestedBy() == null) {
+            return;
+        }
+        jdbc.update(
+                """
+                insert into sense_comparison_request (id, user_id, content_hash, created_at)
+                values (:id, :user, :hash, :createdAt)
+                """,
+                new MapSqlParameterSource("id", UuidCreator.getTimeOrderedEpoch())
+                        .addValue("user", comparison.requestedBy())
+                        .addValue("hash", comparison.contentHash())
                         .addValue("createdAt", Timestamp.from(now)));
     }
 
     public long boughtSince(UUID userId, Instant since) {
         Long count = jdbc.queryForObject(
-                "select count(*) from lexicon.sense_comparison where requested_by = :user and created_at > :since",
+                "select count(*) from sense_comparison_request where user_id = :user and created_at > :since",
                 new MapSqlParameterSource("user", userId).addValue("since", Timestamp.from(since)),
                 Long.class);
         return count == null ? 0 : count;

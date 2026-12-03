@@ -88,6 +88,22 @@ class SenseComparisonStoreTest {
                 .isEqualTo(List.of(new SenseComparisonSpendLine("gpt-4.1-mini", 2, 500, 70)));
     }
 
+    @Test
+    void theDictionaryKeepsNoAccountAndWhoAskedGoesWithTheAccount() {
+        store.insert(comparison("hash-1", "First.", JOHN, 300, 40), now);
+
+        assertThat(jdbc.queryForObject(
+                        "select count(*) from lexicon.sense_comparison where requested_by is not null", Integer.class))
+                .isZero();
+        assertThat(store.boughtSince(JOHN, now.minusSeconds(60))).isEqualTo(1);
+
+        jdbc.update("delete from user_core where id = ?", JOHN);
+
+        assertThat(jdbc.queryForObject("select count(*) from sense_comparison_request", Integer.class))
+                .isZero();
+        assertThat(store.summary("hash-1")).contains("First.");
+    }
+
     private static NewComparison comparison(String hash, String summary, UUID user, int prompt, int completion) {
         return new NewComparison(
                 hash, UUID.randomUUID(), UUID.randomUUID(), "uk", summary, "gpt-4.1-mini", prompt, completion, user);

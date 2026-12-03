@@ -90,7 +90,7 @@ public class EntryReportStore {
         UUID id = UuidCreator.getTimeOrderedEpoch();
         jdbc.update(
                 """
-                insert into lexicon.entry_report (id, language, headword, lexeme_id, sense_key, entry_version, reason,
+                insert into entry_report (id, language, headword, lexeme_id, sense_key, entry_version, reason,
                     comment, context, book, reporter_id, status, created_at)
                 values (:id, :language, :headword, :lexemeId, :senseKey, :entryVersion, :reason,
                     :comment, :context, :book, :reporterId, :status, :createdAt)
@@ -133,7 +133,7 @@ public class EntryReportStore {
                            (select max(l.entry_version) from lexicon.lexeme l
                              where l.language = r.language and l.headword = r.headword),
                            0) as current_version
-                from lexicon.entry_report r
+                from entry_report r
                 where r.status = 'OPEN'
                 group by r.language, r.headword, r.sense_key, r.reason
                 order by zipf desc nulls last, reports desc, last_at desc
@@ -159,7 +159,7 @@ public class EntryReportStore {
                 """
                 select upper(language) as language, headword, sense_key, reason, comment, context, book,
                        entry_version, created_at
-                from lexicon.entry_report
+                from entry_report
                 where status = 'OPEN'
                 order by created_at desc
                 """,
@@ -179,7 +179,7 @@ public class EntryReportStore {
     public int resolve(String language, String headword, UUID senseKey, EntryReportReason reason, Instant now) {
         return jdbc.update(
                 """
-                update lexicon.entry_report set status = :resolved, handled_at = :now
+                update entry_report set status = :resolved, handled_at = :now
                 where status = 'OPEN' and language = :language and headword = :headword and reason = :reason
                   and sense_key is not distinct from cast(:senseKey as uuid)
                 """,

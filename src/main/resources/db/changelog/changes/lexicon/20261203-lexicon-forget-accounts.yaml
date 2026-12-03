@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261203-lexicon-forget-accounts
+      author: claude
+      comment: >-
+        The dictionary keeps no account's id. Who reported an entry and who asked for a comparison are recorded with
+        the accounts from now on (20261203-reader-marks-with-accounts); the ids written here before are cleared, since
+        nothing would clear them when an account is deleted. The columns and the old table of reports stay until no
+        running release reads them.
+      changes:
+        - sql:
+            sql: >-
+              update lexicon.entry_report set reporter_id = null where reporter_id is not null;
+              update lexicon.sense_comparison set requested_by = null where requested_by is not null

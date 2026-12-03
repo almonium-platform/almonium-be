@@ -7,7 +7,6 @@ import com.almonium.learning.lexicon.dto.response.EntryReportGroup;
 import com.almonium.learning.lexicon.model.enums.EntryReportReason;
 import com.almonium.learning.lexicon.repository.EntryReportStore.NewReport;
 import com.almonium.learning.lexicon.repository.EntryReportStore.Target;
-import com.almonium.learning.lexicon.service.LexiconAccountTraces;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
@@ -116,16 +115,18 @@ class EntryReportStoreTest {
     }
 
     @Test
-    void keepsAReportByAnAccountThisEnvironmentDoesNotHoldAndClearsADeletedAccountsId() {
+    void aReportIsKeptBesideTheAccountsAndOutlivesItsReporterWithoutTheirId() {
         UUID lexeme = lexeme("de", "Haus", "Haus", "5.50", 1);
-        UUID elsewhere = UUID.randomUUID();
-        report("de", new Target(lexeme, "Haus", 1), null, EntryReportReason.WRONG_SOUND, elsewhere, now);
         report("de", new Target(lexeme, "Haus", 1), null, EntryReportReason.WRONG_SOUND, JOHN, now);
+        report("de", new Target(lexeme, "Haus", 1), null, EntryReportReason.WRONG_SOUND, JANE, now);
 
-        new LexiconAccountTraces(new NamedParameterJdbcTemplate(jdbc)).forget(JOHN);
+        jdbc.update("delete from user_core where id = ?", JOHN);
 
-        assertThat(jdbc.queryForList("select reporter_id from lexicon.entry_report", UUID.class))
-                .containsExactlyInAnyOrder(elsewhere, null);
+        assertThat(jdbc.queryForList("select reporter_id from entry_report", UUID.class))
+                .containsExactlyInAnyOrder(JANE, null);
+        assertThat(jdbc.queryForObject("select count(*) from lexicon.entry_report", Integer.class))
+                .isZero();
+        assertThat(store.openGroups()).hasSize(1);
     }
 
     void report(String language, Target target, UUID key, EntryReportReason reason, UUID reporter, Instant at) {
