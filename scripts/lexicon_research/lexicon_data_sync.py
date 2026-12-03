@@ -6,8 +6,8 @@ directory is ../almonium-lexicon-data/.git and its work tree is out/, so nothing
 is nearly full and the entries are some 160,000 small files). out/.gitignore, rewritten on every
 run, lets in only what holds entries: every writer directory (v4 and older), the mender's
 directories, carry/ (the v3 glosses and cues kept for the gloss pass) and lexicon-s4/ (the clean
-entries, for the sense ids they carry; since 3 December 2026). Logs, caches, failed answers, the
-status page's file and audio stay out.
+entries, for the sense ids they carry; since 3 December 2026) and repair/ (what repair_v4.py found
+broken and how it was mended). Logs, caches, failed answers, the status page's file and audio stay out.
 
 A host timer runs it every five minutes (three hours until 3 December 2026; a run is some 13 seconds and 5 of CPU) (almonium-lexicon-data-sync.timer); a run with nothing new
 commits nothing.
@@ -51,6 +51,9 @@ The code that writes and checks them is `scripts/lexicon_research/` in `almonium
 - `mend-*`: v3 entries mended into the v4 shape (`mend_v4.py`); `mend-eval-*` are its pilots.
 - `carry/<lang>/<headword>.json`: the v3 glosses and review cues of a mended word, kept for the
   gloss pass.
+- `repair/<writer>/<lang>/<headword>.json`: a written entry the dictionary's schema does not allow, and
+  how it was mended (`repair_v4.py`): by a rule, by a small call for the broken places, by writing the word
+  again, or not at all. Ingest takes the mended entry in place of the written one.
 - `lexicon-s4/<lang>/<headword>.json`: the clean entry `ingest_v4.py` derives from the written one,
   which is what a backend is sent. Derived, and kept here because it holds the ids of senses: a
   rewritten sense keeps its id only when ingest finds its last clean entry.
@@ -66,7 +69,7 @@ def entry_dirs():
     dictionary (marked written-for-the-dictionary) is one: until 3 December 2026 it was left out, and the
     Gemini entries were neither backed up nor shared."""
     names = set(v3_entries.writers())
-    names |= {d.name for d in OUT.iterdir() if d.is_dir() and (d.name.endswith("-v4") or d.name.startswith("mend-") or d.name in ("carry", CLEAN)
+    names |= {d.name for d in OUT.iterdir() if d.is_dir() and (d.name.endswith("-v4") or d.name.startswith("mend-") or d.name in ("carry", CLEAN, "repair")
                                                                or (d / SPOKEN_FOR).is_file())}
     return sorted(names)
 

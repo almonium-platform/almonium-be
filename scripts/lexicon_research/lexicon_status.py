@@ -153,6 +153,12 @@ def build(queue):
                      "first": stamp(w["first"]), "last": stamp(w["last"])}
                     for name, w in sorted(writers.items(), key=lambda kv: -kv[1]["entries"])],
     }
+    repaired = OUT / "repair" / "_summary.json"  # what repair_v4.py found broken and what became of it
+    if repaired.is_file():
+        try:
+            status["repair"] = json.loads(repaired.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            pass
     cache_path.write_text(json.dumps(cache))
     target = STATUS / "status.json"
     partial = target.with_suffix(".json.part")

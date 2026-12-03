@@ -101,6 +101,8 @@ Today, for schema 4:
    is already running (`review_v4.ask_running_gateway`) instead of starting the command for each
    word: a new word took 7.7 seconds that way against 26 to 32 through the command, and a word
    bought before came back from the ledger in 0.1 seconds at no cost.
+   **Repair** (`repair_v4.py`; free rules, then a small paid call for an entry they cannot mend).
+   A written entry the schema does not allow is mended or kept out; see "Broken entries".
 4. **Audit** (`check_v4.py`, free). Every fault a program can see, sorted into what is fixed for
    free, what needs a paid patch of one field, and what a rule must settle.
 5. **Ingest** (`ingest_v4.py`, free, rerunnable; since 3 December 2026 it derives again only the
@@ -2292,6 +2294,53 @@ Nothing yet looks across entries except ingest's search for a word written under
 whether a relation's target exists, whether an antonym is named back by its opposite, whether two
 languages' entries are each other's translation are checks of step 3 and 4, and wait for them.
 
+## Broken entries
+
+A writer's answer is sometimes an entry the schema does not allow. Until 3 December 2026 nothing
+handled that. The Claude writer kept such an answer as an error file and, the file being there,
+never asked for the word again: 431 files, every one because a spelling's text was under the key
+an older prompt used. Another writer's broken entry was taken for an entry and refused by both
+backends at every publish: 47 that day, a missing pronunciation, a part of speech under another
+tag set's name (`INTERJ`), a region or a label outside the list, a field in the wrong place. Either
+way the word was missing and nothing said so.
+
+`repair_v4.py` looks at every written file that changed and judges it by what a backend would be
+sent: the clean entry ingest derives, against the published schema and the backend's region rule.
+Ingest already reads the shapes of older prompts, so most old entries pass as they are. For a
+broken one it tries, cheapest first:
+
+1. **A rule, free.** A key or a part of speech renamed to the name it has now. Then whatever the
+   schema does not allow and the entry may lack (a field with no place there, a label outside
+   the list, a region the dictionary has not) is taken out, one place at a time and only where
+   taking it out leaves fewer faults. A rule never writes a value and never takes out a lexeme or
+   a sense: a missing pronunciation is not a rule's.
+2. **An amend, under a cent.** The dictionary's writer (`claude:claude-opus-5-5:high`, one model
+   for every mend) is shown the entry and the faults by place, under the writer's own instructions,
+   and answers with operations on those places (`entry_patch.py`). They are applied and the entry
+   is judged again. The first three, on 3 December: 8 seconds and $0.001 to $0.006 each.
+3. **One rewrite.** The word is asked for again, whole.
+
+A rewrite that is broken too ends it: the word is given up, on record, and asked for no more. A
+broken entry whose word another writer has written well is left alone and nothing is bought.
+
+The written file is never touched. The outcome is a record,
+`out/repair/<writer>/<lang>/<headword>.json`: what was wrong, what a rule did, each paid step with
+its cost, and the mended entry. Ingest takes that entry in place of the written one
+(`repair_v4.apply_records`), and keeps a word that is waiting or given up out of the clean
+entries, so a backend is sent healthy entries only. Ingest also judges every clean entry it
+derives, so a broken one is held back even before the repair step has seen it
+(`out/ingest-state/<lang>.withheld.json`).
+
+The first scan of all six languages (128,000 files, two minutes; a later one reads only files
+written since): 495 broken, 480 mended by a rule (the 431 error files among them), 15 for a
+model, 4 of those words standing in another writer's entry.
+
+Records are in the data repository and every machine's ingest reads them. One machine writes
+them, the one whose timer runs the step (`systemd/almonium-lexicon-repair.timer`, every ten
+minutes, `--mend 20` a run and 100 calls a day at most): two would pay for the same word.
+`out/repair/_summary.json` counts the outcomes and lists the words that are not in the dictionary;
+`lexicon_status.py` carries it to the books dashboard's Entries section.
+
 ## Decisions
 
 - Opus at high effort writes. Low effort lost a blind comparison to the old entries 9:17; Haiku
@@ -2517,19 +2566,9 @@ page does not settle.
    Since 3 December 2026 `out/lexicon-s4/` is in the data repository, so the ids are on every
    machine that syncs.
 10. The lookup normaliser (apostrophes, soft hyphens).
-11. **Entries that come back broken: found, not yet repaired by anything.** On 3 December 2026
-   both backends refused 46 of 109,360 clean entries, 42 from the Codex writer and 4 from Opus:
-   no pronunciation (7), a part of speech or a domain outside the list (7), a region written as
-   a UN area (`en-014`, 6), a grammar key in the wrong place (the rest). Four of the words have
-   a second writer's entry; 42 have none, so those words are missing from the dictionary. What
-   exists: `check_v4.py` names an entry that fails the schema when it is run by hand, and every
-   publish pass leaves the refused entries with the backend's reason in
-   `out/lexicon-s4/_published/<backend>.refused.json`. What does not: nothing marks such an entry
-   where a person looks, and nothing writes it again. To be decided as one question with repair
-   and enrichment in general (the second look, the review loop, the pass over finished entries):
-   which faults a rule mends for free, which are written again automatically (a list of the
-   refused words fed to a writer is the cheap version, some $1 for these 46), and where the
-   count shows.
+11. ~~Entries that come back broken~~ Built on 3 December 2026: "Broken entries", below. Left of it:
+   the server shows no count yet (its dashboard has no status file), and whether the amend should
+   see Wiktionary's record for a missing pronunciation.
 12. **One lexicon for both environments, once the shape holds still** (the owner's thought of
    3 December 2026). Staging and production each load the same entries into their own database.
    That costs nothing in paid data (the entries exist once, as files) and it is what lets a

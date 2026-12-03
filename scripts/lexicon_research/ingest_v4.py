@@ -1008,7 +1008,11 @@ def ingest(lang, dry_run=False, everything=False):
     sync). What each was made from is remembered in out/ingest-state/<lang>.json, which is this machine's own;
     everything=True, or a lost file, derives them all. The whole language is still read each time, since which
     words are one word under two spellings is a question about all of them."""
+    import repair_v4  # here, since it reads clean_entry from this module
+
     raw = load_raw(lang)
+    # a broken entry gives way to its mended one, and a word not mended yet is kept out (repair_v4.py)
+    raw, withheld = repair_v4.apply_records(lang, raw, OUT)
     duplicates, aliases = find_duplicates(raw, zipf_of(lang))
     covered_by = defaultdict(set)
     for spelling, alias in aliases.items():
@@ -1051,6 +1055,10 @@ def ingest(lang, dry_run=False, everything=False):
         own["frames with an open place respelled"] += clean.get("frames_respelled", 0)
         own["frames without an open place moved to the collocations"] += clean.get("frames_moved_to_collocations", 0)
         own["frames and collocations with a choice of words split"] += clean.get("frames_split", 0)
+        broken = repair_v4.clean_faults(lang, clean)
+        if broken:  # what a backend would refuse is not made: the repair step finds it at its written file
+            withheld[headword] = [f"{repair_v4.pointer(where)}: {what}" for where, what in broken]
+            continue
         text = json.dumps(clean, ensure_ascii=False, indent=1) + "\n"
         if not dry_run and (previous is None or path.read_text(encoding="utf-8") != text):
             path.write_text(text, encoding="utf-8")
@@ -1059,7 +1067,12 @@ def ingest(lang, dry_run=False, everything=False):
         if not dry_run:
             made[headword] = {"mark": mark, "file": file_mark(path), "counts": dict(own)}
     counts["aliases"] = len(aliases)
+    counts["kept out until mended"] = len(withheld)
     if not dry_run:
+        for headword in withheld:  # the clean entry of a word that is broken now is not the word's any more
+            (target / f"{headword}.json").unlink(missing_ok=True)
+        (OUT / "ingest-state").mkdir(parents=True, exist_ok=True)
+        (OUT / "ingest-state" / f"{lang}.withheld.json").write_text(json.dumps(withheld, ensure_ascii=False, indent=1), encoding="utf-8")
         (target / "_aliases.json").write_text(json.dumps(dict(sorted(aliases.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         state_path.parent.mkdir(parents=True, exist_ok=True)
         state_path.write_text(json.dumps(made, ensure_ascii=False), encoding="utf-8")
