@@ -24,6 +24,8 @@ import com.almonium.learning.lexicon.controller.internal.LexiconPublicationContr
 import com.almonium.learning.lexicon.controller.internal.PronunciationClipController;
 import com.almonium.learning.lexicon.controller.open.LexiconClipController;
 import com.almonium.learning.lexicon.controller.open.LexiconOpenController;
+import com.almonium.learning.lexicon.door.Dictionary;
+import com.almonium.learning.lexicon.door.LocalDictionaryParts;
 import com.almonium.learning.lexicon.dto.response.ClipSubmissionResult;
 import com.almonium.learning.lexicon.dto.response.EntryPublicationResult;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse;
@@ -92,6 +94,7 @@ import tools.jackson.databind.node.ObjectNode;
     LexiconPublicationService.class,
     SenseHistoryService.class,
     LexiconLookupService.class,
+    LocalDictionaryParts.class,
     LexiconEntryMapper.class,
     AudioClipService.class,
     AudioClipMapper.class,
@@ -130,8 +133,8 @@ class LexiconPublicationFlowTest {
         }
 
         @Bean
-        LexiconOpenController openController(LexiconLookupService lookupService) {
-            return new LexiconOpenController(lookupService);
+        LexiconOpenController openController(Dictionary dictionary) {
+            return new LexiconOpenController(dictionary);
         }
 
         @Bean
@@ -171,7 +174,7 @@ class LexiconPublicationFlowTest {
         DiscoverController discoverController(
                 FrequencyService frequencyService,
                 LanguageProcessor languageProcessor,
-                LexiconLookupService lookupService,
+                Dictionary dictionary,
                 DiscoverLexiconMapper mapper,
                 DiscoverMemberLanguages memberLanguages) {
             return new DiscoverController(
@@ -179,7 +182,7 @@ class LexiconPublicationFlowTest {
                     new DiscoverLookupService(
                             languageProcessor,
                             frequencyService,
-                            lookupService,
+                            dictionary,
                             mapper,
                             mock(DiscoverLookupRecorder.class),
                             memberLanguages));

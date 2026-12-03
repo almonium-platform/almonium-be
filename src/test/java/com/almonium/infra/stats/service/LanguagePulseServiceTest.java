@@ -11,6 +11,7 @@ import com.almonium.infra.stats.repository.LanguagePulseStore.LearnerCounts;
 import com.almonium.infra.stats.repository.LanguagePulseStore.LemmaCount;
 import com.almonium.infra.stats.repository.LanguagePulseStore.LookupCounts;
 import com.almonium.infra.stats.repository.LanguagePulseStore.MissRow;
+import com.almonium.learning.lexicon.door.Dictionary;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
@@ -29,16 +30,19 @@ class LanguagePulseServiceTest {
     @Mock
     LanguagePulseStore store;
 
+    @Mock
+    Dictionary dictionary;
+
     @Test
     void joinsEveryLanguageAnyoneLearnsLooksUpOrTheLexiconHoldsMostLookedUpFirst() {
         when(store.learners(TODAY, WEEK_AGO))
                 .thenReturn(List.of(new LearnerCounts("EN", 5, 1, 3), new LearnerCounts("FR", 2, 0, 0)));
         when(store.lookups(TODAY, WEEK_AGO)).thenReturn(List.of(new LookupCounts("DE", 4, 30, 6, 12)));
-        when(store.lemmas()).thenReturn(List.of(new LemmaCount("EN", 900), new LemmaCount("DE", 40)));
+        when(dictionary.lemmas()).thenReturn(List.of(new LemmaCount("EN", 900), new LemmaCount("DE", 40)));
         when(store.topMisses(WEEK_AGO, LanguagePulseService.TOP_MISSES))
                 .thenReturn(List.of(new MissRow("DE", "kerl", 5, 3), new MissRow("DE", "brot", 2, 2)));
 
-        LanguagePulse pulse = new LanguagePulseService(store, Clock.fixed(NOW, ZoneOffset.UTC)).report(7);
+        LanguagePulse pulse = new LanguagePulseService(store, dictionary, Clock.fixed(NOW, ZoneOffset.UTC)).report(7);
 
         assertThat(pulse.since()).isEqualTo(WEEK_AGO);
         assertThat(pulse.languages())

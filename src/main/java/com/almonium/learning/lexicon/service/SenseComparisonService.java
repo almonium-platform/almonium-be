@@ -4,6 +4,7 @@ import com.almonium.analyzer.client.exception.ApiIntegrationException;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.config.properties.SenseComparisonProperties;
 import com.almonium.learning.almo.client.OpenAiChatClient;
+import com.almonium.learning.lexicon.door.Dictionary;
 import com.almonium.learning.lexicon.dto.request.SenseComparisonRequest;
 import com.almonium.learning.lexicon.dto.response.SenseComparisonResponse;
 import com.almonium.learning.lexicon.repository.SenseComparisonStore;
@@ -48,6 +49,7 @@ public class SenseComparisonService {
     static final int SUMMARY_LIMIT = 1200;
 
     private final SenseComparisonStore store;
+    private final Dictionary dictionary;
     private final OpenAiChatClient model;
     private final SenseComparisonProperties properties;
     private final ObjectMapper objectMapper;
@@ -98,7 +100,7 @@ public class SenseComparisonService {
     }
 
     private SenseFacts facts(UUID senseKey) {
-        return store.facts(senseKey).orElseThrow(() -> new EntityNotFoundException("No such dictionary sense."));
+        return dictionary.facts(senseKey).orElseThrow(() -> new EntityNotFoundException("No such dictionary sense."));
     }
 
     static String systemPrompt(Language explanationLanguage) {

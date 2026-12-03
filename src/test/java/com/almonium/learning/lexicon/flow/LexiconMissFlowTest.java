@@ -19,6 +19,8 @@ import com.almonium.learning.book.controller.internal.BooksSignature;
 import com.almonium.learning.lexicon.controller.internal.LexiconPublicationController;
 import com.almonium.learning.lexicon.controller.internal.SpellingIndexController;
 import com.almonium.learning.lexicon.controller.open.LexiconOpenController;
+import com.almonium.learning.lexicon.door.Dictionary;
+import com.almonium.learning.lexicon.door.LocalDictionaryParts;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse;
 import com.almonium.learning.lexicon.dto.response.LexiconMiss;
 import com.almonium.learning.lexicon.dto.response.LexiconSuggestion;
@@ -68,6 +70,7 @@ import tools.jackson.databind.node.ObjectNode;
 @Import({
     LexiconPublicationService.class,
     LexiconLookupService.class,
+    LocalDictionaryParts.class,
     LexiconEntryMapper.class,
     EntrySchema.class,
     DiscoverLexiconMapper.class,
@@ -107,8 +110,8 @@ class LexiconMissFlowTest {
         }
 
         @Bean
-        LexiconOpenController openController(LexiconLookupService lookupService) {
-            return new LexiconOpenController(lookupService);
+        LexiconOpenController openController(Dictionary dictionary) {
+            return new LexiconOpenController(dictionary);
         }
 
         @Bean
@@ -117,7 +120,7 @@ class LexiconMissFlowTest {
         }
 
         @Bean
-        DiscoverController discoverController(LexiconLookupService lookupService, DiscoverLexiconMapper mapper) {
+        DiscoverController discoverController(Dictionary dictionary, DiscoverLexiconMapper mapper) {
             DiscoverMemberLanguages memberLanguages = mock(DiscoverMemberLanguages.class);
             when(memberLanguages.current()).thenReturn(MemberLanguages.GUEST);
             FrequencyService frequencyService = mock(FrequencyService.class);
@@ -126,7 +129,7 @@ class LexiconMissFlowTest {
                     new DiscoverLookupService(
                             mock(LanguageProcessor.class),
                             frequencyService,
-                            lookupService,
+                            dictionary,
                             mapper,
                             mock(DiscoverLookupRecorder.class),
                             memberLanguages));

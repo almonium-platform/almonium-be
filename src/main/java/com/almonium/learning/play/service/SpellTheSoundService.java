@@ -7,12 +7,12 @@ import com.almonium.card.core.model.enums.LearningIntent;
 import com.almonium.card.core.model.enums.LearningItemType;
 import com.almonium.card.core.repository.LearningItemRepository;
 import com.almonium.card.core.service.LearnerFinder;
+import com.almonium.learning.lexicon.door.Dictionary;
 import com.almonium.learning.play.dto.request.SpellTheSoundAnswer;
 import com.almonium.learning.play.dto.response.SpellTheSoundGrade;
 import com.almonium.learning.play.dto.response.SpellTheSoundRound;
 import com.almonium.learning.play.dto.response.SpellTheSoundStatus;
 import com.almonium.learning.play.dto.response.SpellTheSoundWord;
-import com.almonium.learning.play.repository.SpellTheSoundStore;
 import com.almonium.learning.play.repository.SpellTheSoundStore.WordDetail;
 import com.almonium.learning.play.spelling.SoundSpellingIndex;
 import com.almonium.learning.play.spelling.SoundSpellingIndex.Word;
@@ -57,7 +57,7 @@ public class SpellTheSoundService {
     private final LearnerFinder learnerFinder;
     private final LearningItemRepository learningItemRepository;
     private final SoundSpellingIndex index;
-    private final SpellTheSoundStore store;
+    private final Dictionary dictionary;
     private final ReviewService reviewService;
 
     public SpellTheSoundStatus status(User user, Language language) {
@@ -90,7 +90,7 @@ public class SpellTheSoundService {
             if (asked.contains(candidate.word().lemma()) || homophones.stream().anyMatch(asked::contains)) {
                 continue;
             }
-            Optional<WordDetail> detail = store.detail(
+            Optional<WordDetail> detail = dictionary.detail(
                     lexiconLanguage,
                     variety,
                     candidate.word().lemma(),
@@ -112,7 +112,8 @@ public class SpellTheSoundService {
         String lexiconLanguage = lexiconLanguage(item.getLanguage());
         String lemma = lemma(item);
         String variety = variety(item.getOwner(), lexiconLanguage);
-        List<String> accepted = store.detail(lexiconLanguage, variety, lemma, item.getSenseKey())
+        List<String> accepted = dictionary
+                .detail(lexiconLanguage, variety, lemma, item.getSenseKey())
                 .map(detail -> accepted(detail))
                 .orElse(List.of(lemma));
         List<String> hints = Optional.ofNullable(request.hints()).orElseGet(List::of).stream()
@@ -187,7 +188,7 @@ public class SpellTheSoundService {
                 .filter(other -> accepted.stream().noneMatch(other::equalsIgnoreCase))
                 .limit(3)
                 .map(other -> new SpellTheSoundWord.Homophone(
-                        other, store.definition(lexiconLanguage, other).orElse(null)))
+                        other, dictionary.definition(lexiconLanguage, other).orElse(null)))
                 .toList();
         boolean hasContext = item.getSourceContext() != null
                 && item.getEntry() != null

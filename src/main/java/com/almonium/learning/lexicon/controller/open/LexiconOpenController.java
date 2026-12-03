@@ -1,8 +1,8 @@
 package com.almonium.learning.lexicon.controller.open;
 
+import com.almonium.learning.lexicon.door.Dictionary;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse;
 import com.almonium.learning.lexicon.dto.response.LexiconSuggestion;
-import com.almonium.learning.lexicon.service.LexiconLookupService;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -31,13 +31,13 @@ import org.springframework.web.bind.annotation.RestController;
 public class LexiconOpenController {
     private static final Duration FRESH_FOR = Duration.ofHours(1);
 
-    private final LexiconLookupService lookupService;
+    private final Dictionary dictionary;
 
     @GetMapping("/{language}/entries")
     public ResponseEntity<LexiconEntryResponse> entries(
             @PathVariable @Pattern(regexp = "^[a-z]{2}$") String language,
             @RequestParam @NotBlank @Size(max = 64) String text) {
-        return lookupService
+        return dictionary
                 .lookup(language, text)
                 .map(entry -> ResponseEntity.ok()
                         .cacheControl(CacheControl.maxAge(FRESH_FOR).cachePublic())
@@ -57,6 +57,6 @@ public class LexiconOpenController {
             @RequestParam(defaultValue = "6") @Min(1) @Max(10) int limit) {
         return ResponseEntity.ok()
                 .cacheControl(CacheControl.maxAge(FRESH_FOR).cachePublic())
-                .body(lookupService.suggest(language, prefix, fluent, limit));
+                .body(dictionary.suggest(language, prefix, fluent, limit));
     }
 }

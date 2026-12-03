@@ -13,6 +13,7 @@ import com.almonium.analyzer.client.exception.ApiIntegrationException;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.config.properties.SenseComparisonProperties;
 import com.almonium.learning.almo.client.OpenAiChatClient;
+import com.almonium.learning.lexicon.door.Dictionary;
 import com.almonium.learning.lexicon.dto.request.SenseComparisonRequest;
 import com.almonium.learning.lexicon.dto.response.SenseComparisonResponse;
 import com.almonium.learning.lexicon.repository.SenseComparisonStore;
@@ -45,6 +46,9 @@ class SenseComparisonServiceTest {
     private SenseComparisonStore store;
 
     @Mock
+    private Dictionary dictionary;
+
+    @Mock
     private OpenAiChatClient model;
 
     private final User user = User.builder().id(UUID.randomUUID()).build();
@@ -53,7 +57,12 @@ class SenseComparisonServiceTest {
     @BeforeEach
     void setUp() {
         service = new SenseComparisonService(
-                store, model, new SenseComparisonProperties(), new ObjectMapper(), Clock.fixed(NOW, ZoneOffset.UTC));
+                store,
+                dictionary,
+                model,
+                new SenseComparisonProperties(),
+                new ObjectMapper(),
+                Clock.fixed(NOW, ZoneOffset.UTC));
     }
 
     @Test
@@ -117,7 +126,7 @@ class SenseComparisonServiceTest {
 
         service.compare(user, request(BIG, LARGE, false));
         service.compare(user, new SenseComparisonRequest(BIG, LARGE, Language.DE, false));
-        when(store.facts(LARGE)).thenReturn(Optional.of(facts(LARGE, "large", "of great size", List.of())));
+        when(dictionary.facts(LARGE)).thenReturn(Optional.of(facts(LARGE, "large", "of great size", List.of())));
         service.compare(user, request(BIG, LARGE, false));
 
         assertThat(hashes.getAllValues()).doesNotHaveDuplicates().hasSize(3);
@@ -161,7 +170,7 @@ class SenseComparisonServiceTest {
 
     @Test
     void refusesASenseTheLexiconDoesNotHoldAndASenseAgainstItself() {
-        when(store.facts(BIG)).thenReturn(Optional.empty());
+        when(dictionary.facts(BIG)).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> service.compare(user, request(BIG, LARGE, true)))
                 .isInstanceOf(EntityNotFoundException.class);
@@ -171,8 +180,8 @@ class SenseComparisonServiceTest {
     }
 
     private void known() {
-        when(store.facts(BIG)).thenReturn(Optional.of(facts(BIG, "big", "large in size", List.of())));
-        when(store.facts(LARGE))
+        when(dictionary.facts(BIG)).thenReturn(Optional.of(facts(BIG, "big", "large in size", List.of())));
+        when(dictionary.facts(LARGE))
                 .thenReturn(Optional.of(facts(LARGE, "large", "big in size", List.of("They live in a large house."))));
     }
 

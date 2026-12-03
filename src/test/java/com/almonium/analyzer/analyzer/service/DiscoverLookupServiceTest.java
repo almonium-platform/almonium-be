@@ -18,6 +18,7 @@ import com.almonium.analyzer.translator.dto.DefinitionDto;
 import com.almonium.analyzer.translator.dto.TranslationCardDto;
 import com.almonium.analyzer.translator.dto.TranslationDto;
 import com.almonium.analyzer.translator.model.enums.Language;
+import com.almonium.learning.lexicon.door.Dictionary;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.Capabilities;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.ClipView;
@@ -27,7 +28,6 @@ import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.GlossView
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.LexemeView;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.PronunciationView;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.SenseView;
-import com.almonium.learning.lexicon.service.LexiconLookupService;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
@@ -49,7 +49,7 @@ class DiscoverLookupServiceTest {
     FrequencyService frequencyService;
 
     @Mock
-    LexiconLookupService lexiconLookupService;
+    Dictionary dictionary;
 
     @Mock
     DiscoverLookupRecorder lookupRecorder;
@@ -64,7 +64,7 @@ class DiscoverLookupServiceTest {
         service = new DiscoverLookupService(
                 languageProcessor,
                 frequencyService,
-                lexiconLookupService,
+                dictionary,
                 new DiscoverLexiconMapper(),
                 lookupRecorder,
                 memberLanguages);
@@ -86,7 +86,7 @@ class DiscoverLookupServiceTest {
                             .build()
                 })
                 .build();
-        when(lexiconLookupService.lookup("de", "Ausgabe")).thenReturn(Optional.empty());
+        when(dictionary.lookup("de", "Ausgabe")).thenReturn(Optional.empty());
         when(languageProcessor.translate("Ausgabe", Language.DE, Language.EN)).thenReturn(translation);
         when(frequencyService.getFrequency(Language.DE, "Ausgabe")).thenReturn(Optional.of(64));
 
@@ -110,7 +110,7 @@ class DiscoverLookupServiceTest {
 
     @Test
     void degradesToAnEmptySheetWhenExternalProvidersAreUnavailable() {
-        when(lexiconLookupService.lookup("de", "Ausgabe")).thenReturn(Optional.empty());
+        when(dictionary.lookup("de", "Ausgabe")).thenReturn(Optional.empty());
         when(languageProcessor.translate("Ausgabe", Language.DE, Language.EN))
                 .thenThrow(new IllegalStateException("translator unavailable"));
         when(frequencyService.getFrequency(Language.DE, "Ausgabe"))
@@ -155,7 +155,7 @@ class DiscoverLookupServiceTest {
         LexemeView noun = lexeme("bloke", "NOUN", List.of(american, british, americanAgain, plural), List.of(man));
         LexemeView verb = lexeme(
                 "bloke", "VERB", List.of(pronunciation(null, "en-GB", 1, "/bləʊk/", List.of())), List.of(boyfriend));
-        when(lexiconLookupService.lookup("en", "bloke"))
+        when(dictionary.lookup("en", "bloke"))
                 .thenReturn(Optional.of(new LexiconEntryResponse("en", "bloke", List.of(noun, verb))));
         when(frequencyService.getFrequency(Language.EN, "bloke")).thenReturn(Optional.of(40));
 
@@ -228,7 +228,7 @@ class DiscoverLookupServiceTest {
                         pronunciation(null, "en-GB", 1, "/ˈklɪə/", List.of()),
                         pronunciation(null, "en-US", 1, "/ˈklɪɹ/", List.of())),
                 List.of(sense(1, "away from something", "B2", Map.of(), List.of())));
-        when(lexiconLookupService.lookup("en", "clear"))
+        when(dictionary.lookup("en", "clear"))
                 .thenReturn(Optional.of(new LexiconEntryResponse("en", "clear", List.of(adjective, verb, adverb))));
 
         var result = service.lookup("clear", null, Language.EN, Language.UK);
@@ -274,7 +274,7 @@ class DiscoverLookupServiceTest {
                 "NOUN",
                 List.of(pronunciation(null, "en-US", 1, "/ˈboʊ/", List.of())),
                 List.of(sense(1, "a weapon made of curved wood", "B1", Map.of(), List.of())));
-        when(lexiconLookupService.lookup("en", "bow"))
+        when(dictionary.lookup("en", "bow"))
                 .thenReturn(Optional.of(new LexiconEntryResponse("en", "bow", List.of(bending, bend, weapon))));
 
         var result = service.lookup("bow", null, Language.EN, Language.UK);
@@ -302,7 +302,7 @@ class DiscoverLookupServiceTest {
                         pronunciation(null, "en-GB", 1, "/rɪˈsɜːtʃ/", List.of()),
                         pronunciation(null, "en-US", 1, "/rɪˈsɝtʃ/", List.of())),
                 List.of(sense(1, "to study carefully", "B2", Map.of(), List.of())));
-        when(lexiconLookupService.lookup("en", "research"))
+        when(dictionary.lookup("en", "research"))
                 .thenReturn(Optional.of(new LexiconEntryResponse("en", "research", List.of(noun, verb))));
 
         var result = service.lookup("research", null, Language.EN, Language.UK);
@@ -331,7 +331,7 @@ class DiscoverLookupServiceTest {
                 Map.of("de", List.of(new GlossView("leise lachen", null, null))),
                 List.of(new ExampleView("She chuckled.", "generated", null)));
         LexemeView verb = lexeme("chuckle", "VERB", List.of(), List.of(sense));
-        when(lexiconLookupService.lookup("en", "chuckle"))
+        when(dictionary.lookup("en", "chuckle"))
                 .thenReturn(Optional.of(new LexiconEntryResponse("en", "chuckle", List.of(verb))));
         when(frequencyService.getFrequency(Language.EN, "chuckle")).thenReturn(Optional.empty());
 
@@ -358,12 +358,12 @@ class DiscoverLookupServiceTest {
                         "A1",
                         Map.of("uk", List.of(new GlossView("слово", true, null))),
                         List.of())));
-        when(lexiconLookupService.lookup("fr", "word")).thenReturn(Optional.empty());
-        when(lexiconLookupService.matchingLanguages("fr", "word")).thenReturn(List.of("en", "de"));
+        when(dictionary.lookup("fr", "word")).thenReturn(Optional.empty());
+        when(dictionary.matchingLanguages("fr", "word")).thenReturn(List.of("en", "de"));
         when(memberLanguages.current())
                 .thenReturn(new MemberLanguages(
                         true, List.of(Language.FR, Language.EN, Language.DE), Set.of(Language.EN, Language.UK)));
-        when(lexiconLookupService.lookup("en", "word"))
+        when(dictionary.lookup("en", "word"))
                 .thenReturn(Optional.of(new LexiconEntryResponse("en", "word", List.of(noun))));
         when(frequencyService.getFrequency(Language.EN, "word")).thenReturn(Optional.of(80));
 
@@ -385,8 +385,8 @@ class DiscoverLookupServiceTest {
 
     @Test
     void reportsFluentLanguageMatchWithoutSwitchingWhenMemberDoesNotStudyThatLanguage() {
-        when(lexiconLookupService.lookup("fr", "word")).thenReturn(Optional.empty());
-        when(lexiconLookupService.matchingLanguages("fr", "word")).thenReturn(List.of("de", "en"));
+        when(dictionary.lookup("fr", "word")).thenReturn(Optional.empty());
+        when(dictionary.matchingLanguages("fr", "word")).thenReturn(List.of("de", "en"));
         when(memberLanguages.current())
                 .thenReturn(new MemberLanguages(true, List.of(Language.FR), Set.of(Language.EN)));
 
@@ -402,10 +402,10 @@ class DiscoverLookupServiceTest {
     @Test
     void redirectsGuestStandaloneMissToBestLexiconMatch() {
         LexemeView noun = lexeme("bloke", "NOUN", List.of(), List.of(sense(1, "a man", "B2", Map.of(), List.of())));
-        when(lexiconLookupService.lookup("es", "bloke")).thenReturn(Optional.empty());
-        when(lexiconLookupService.matchingLanguages("es", "bloke")).thenReturn(List.of("en"));
+        when(dictionary.lookup("es", "bloke")).thenReturn(Optional.empty());
+        when(dictionary.matchingLanguages("es", "bloke")).thenReturn(List.of("en"));
         when(memberLanguages.current()).thenReturn(MemberLanguages.GUEST);
-        when(lexiconLookupService.lookup("en", "bloke"))
+        when(dictionary.lookup("en", "bloke"))
                 .thenReturn(Optional.of(new LexiconEntryResponse("en", "bloke", List.of(noun))));
 
         var result = service.lookup("bloke", null, Language.ES, Language.UK);
@@ -419,27 +419,27 @@ class DiscoverLookupServiceTest {
 
     @Test
     void neverRedirectsContextualLookupWhenSentenceContextIsProvided() {
-        when(lexiconLookupService.lookup("fr", "word")).thenReturn(Optional.empty());
+        when(dictionary.lookup("fr", "word")).thenReturn(Optional.empty());
 
         var result = service.lookup("word", "Il a dit un word bizarre.", Language.FR, Language.EN);
 
         assertThat(result.language()).isEqualTo(Language.FR);
         assertThat(result.requestedLanguage()).isNull();
         assertThat(result.senses()).isEmpty();
-        verify(lexiconLookupService, never()).matchingLanguages(anyString(), anyString());
+        verify(dictionary, never()).matchingLanguages(anyString(), anyString());
         verify(lookupRecorder).record("word", Language.FR, Language.EN, AnsweredBy.NOTHING);
     }
 
     @Test
     void flagsScriptMismatchAndSkipsExternalProvidersWhenAlphabetCannotBelongToLanguage() {
-        when(lexiconLookupService.matchingLanguages("fr", "їжак")).thenReturn(List.of());
+        when(dictionary.matchingLanguages("fr", "їжак")).thenReturn(List.of());
 
         var result = service.lookup("їжак", null, Language.FR, Language.UK);
 
         assertThat(result.language()).isEqualTo(Language.FR);
         assertThat(result.senses()).isEmpty();
         assertThat(result.scriptMismatch()).isTrue();
-        verify(lexiconLookupService, never()).lookup(anyString(), anyString());
+        verify(dictionary, never()).lookup(anyString(), anyString());
         verify(languageProcessor, never()).translate(anyString(), any(), any());
         verify(frequencyService, never()).getFrequency(any(), anyString());
         verify(lookupRecorder, never()).record(anyString(), any(), any(), any());

@@ -1,14 +1,23 @@
 package com.almonium.learning.lexicon.repository;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 import com.almonium.config.PostgresContainer;
+import com.almonium.learning.lexicon.door.Dictionary;
+import com.almonium.learning.lexicon.door.Dictionary.Reported;
+import com.almonium.learning.lexicon.door.Dictionary.Standing;
 import com.almonium.learning.lexicon.dto.response.EntryReportGroup;
 import com.almonium.learning.lexicon.model.enums.EntryReportReason;
 import com.almonium.learning.lexicon.repository.EntryReportStore.NewReport;
 import com.almonium.learning.lexicon.repository.EntryReportStore.Target;
+import com.almonium.learning.lexicon.service.EntryReportService;
 import java.math.BigDecimal;
+import java.time.Clock;
 import java.time.Instant;
+import java.time.ZoneOffset;
 import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
@@ -77,7 +86,7 @@ class EntryReportStoreTest {
                 now.plusSeconds(5));
         report("de", new Target(common, "Haus", 2), null, EntryReportReason.WRONG_SOUND, JANE, now);
 
-        List<EntryReportGroup> groups = store.openGroups();
+        List<EntryReportGroup> groups = queue();
 
         assertThat(groups)
                 .extracting(EntryReportGroup::headword, EntryReportGroup::reason, EntryReportGroup::reports)
@@ -127,6 +136,25 @@ class EntryReportStoreTest {
         assertThat(jdbc.queryForObject("select count(*) from lexicon.entry_report", Integer.class))
                 .isZero();
         assertThat(store.openGroups()).hasSize(1);
+    }
+
+    /** The queue as an operator reads it: the store's groups with what the dictionary says of each now. */
+    List<EntryReportGroup> queue() {
+        Dictionary dictionary = mock(Dictionary.class);
+        when(dictionary.standing(anyList()))
+                .thenAnswer(asked -> asked.<List<Reported>>getArgument(0).stream()
+                        .map(store::standing)
+                        .toList());
+        return new EntryReportService(store, dictionary, Clock.fixed(now, ZoneOffset.UTC)).queue();
+    }
+
+    @Test
+    void aReportedSenseThatIsGoneStandsWithoutADefinitionAtTheVersionOfItsWord() {
+        lexeme("de", "Haus", "Haus", "5.50", 4);
+
+        assertThat(store.standing(new Reported("de", "Haus", UUID.randomUUID())))
+                .isEqualTo(new Standing(null, new BigDecimal("5.50"), 4));
+        assertThat(store.standing(new Reported("de", "Weg", null))).isEqualTo(new Standing(null, null, 0));
     }
 
     void report(String language, Target target, UUID key, EntryReportReason reason, UUID reporter, Instant at) {

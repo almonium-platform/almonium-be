@@ -9,9 +9,9 @@ import com.almonium.analyzer.analyzer.service.DiscoverMemberLanguages.MemberLang
 import com.almonium.analyzer.translator.dto.DefinitionDto;
 import com.almonium.analyzer.translator.dto.TranslationCardDto;
 import com.almonium.analyzer.translator.model.enums.Language;
+import com.almonium.learning.lexicon.door.Dictionary;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse;
 import com.almonium.learning.lexicon.dto.response.LexiconMiss;
-import com.almonium.learning.lexicon.service.LexiconLookupService;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -37,7 +37,7 @@ import org.springframework.stereotype.Service;
 public class DiscoverLookupService {
     private final LanguageProcessor languageProcessor;
     private final FrequencyService frequencyService;
-    private final LexiconLookupService lexiconLookupService;
+    private final Dictionary dictionary;
     private final DiscoverLexiconMapper lexiconMapper;
     private final DiscoverLookupRecorder lookupRecorder;
     private final DiscoverMemberLanguages memberLanguages;
@@ -54,7 +54,7 @@ public class DiscoverLookupService {
 
         if (scriptMatches) {
             frequency = frequencyResponse(entry, language);
-            Optional<LexiconEntryResponse> lexiconEntry = lexiconLookupService.lookup(code(language), entry);
+            Optional<LexiconEntryResponse> lexiconEntry = dictionary.lookup(code(language), entry);
             if (lexiconEntry.isPresent() && !lexiconEntry.get().lexemes().isEmpty()) {
                 LexiconEntryResponse found = lexiconEntry.get();
                 lookupRecorder.record(entry, language, translationLanguage, AnsweredBy.LEXICON);
@@ -115,7 +115,7 @@ public class DiscoverLookupService {
     /** What the word is when the lexicon has no entry for it; the sheet is never lost to a failure here. */
     private LexiconMiss explainMiss(String entry, Language language) {
         try {
-            return lexiconLookupService.explain(code(language), entry);
+            return dictionary.explain(code(language), entry);
         } catch (RuntimeException exception) {
             log.warn("Discover miss not explained for {} in {}: {}", loggable(entry), language, exception.getMessage());
             return null;
@@ -128,7 +128,7 @@ public class DiscoverLookupService {
             Language requestedTranslationLanguage,
             DiscoverFrequencyResponse requestedFrequency,
             boolean scriptMatches) {
-        List<Language> matches = toLanguages(lexiconLookupService.matchingLanguages(code(requestedLanguage), entry));
+        List<Language> matches = toLanguages(dictionary.matchingLanguages(code(requestedLanguage), entry));
         if (matches.isEmpty()) {
             return Optional.empty();
         }
@@ -143,7 +143,7 @@ public class DiscoverLookupService {
             List<Language> others = List.copyOf(redirectCandidates.subList(1, redirectCandidates.size()));
             Language resolvedTranslation =
                     resolveTranslationLanguage(resolved, requestedTranslationLanguage, member.fluent());
-            Optional<LexiconEntryResponse> found = lexiconLookupService.lookup(code(resolved), entry);
+            Optional<LexiconEntryResponse> found = dictionary.lookup(code(resolved), entry);
             if (found.isPresent() && !found.get().lexemes().isEmpty()) {
                 lookupRecorder.record(entry, resolved, resolvedTranslation, AnsweredBy.LEXICON);
                 return Optional.of(lexiconResponse(

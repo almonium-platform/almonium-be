@@ -1,5 +1,7 @@
 package com.almonium.learning.lexicon.repository;
 
+import com.almonium.learning.lexicon.door.Dictionary.Reported;
+import com.almonium.learning.lexicon.door.Dictionary.Standing;
 import com.almonium.learning.lexicon.dto.response.EntryReportGroup;
 import com.almonium.learning.lexicon.model.enums.EntryReportReason;
 import com.github.f4b6a3.uuid.UuidCreator;
@@ -112,8 +114,9 @@ public class EntryReportStore {
     }
 
     /**
-     * The open reports grouped by headword, sense and reason, the most common word first. A sense a rewrite dropped
-     * still groups by its key, with no definition.
+     * The open reports grouped by headword, sense and reason, in no order. What the dictionary says of each group
+     * now (the definition, how common the word is, the current version) is not here: it is asked of the dictionary,
+     * which may be another backend's.
      */
     public List<EntryReportGroup> openGroups() {
         return jdbc.query(
@@ -123,35 +126,48 @@ public class EntryReportStore {
                        count(distinct r.reporter_id) as reporters,
                        max(r.entry_version) as entry_version,
                        min(r.created_at) as first_at,
-                       max(r.created_at) as last_at,
-                       (select s.definition from lexicon.sense s where s.sense_key = r.sense_key) as definition,
-                       (select max(l.zipf) from lexicon.lexeme l
-                         where l.language = r.language and l.headword = r.headword) as zipf,
-                       coalesce(
-                           (select l.entry_version from lexicon.sense s join lexicon.lexeme l on l.id = s.lexeme_id
-                             where s.sense_key = r.sense_key),
-                           (select max(l.entry_version) from lexicon.lexeme l
-                             where l.language = r.language and l.headword = r.headword),
-                           0) as current_version
+                       max(r.created_at) as last_at
                 from entry_report r
                 where r.status = 'OPEN'
                 group by r.language, r.headword, r.sense_key, r.reason
-                order by zipf desc nulls last, reports desc, last_at desc
                 """,
                 (row, index) -> new EntryReportGroup(
                         row.getString("language"),
                         row.getString("headword"),
                         row.getObject("sense_key", UUID.class),
-                        row.getString("definition"),
+                        null,
                         EntryReportReason.valueOf(row.getString("reason")),
                         row.getLong("reports"),
                         row.getLong("reporters"),
-                        row.getObject("zipf", BigDecimal.class),
+                        null,
                         row.getInt("entry_version"),
-                        row.getInt("current_version"),
+                        0,
                         row.getTimestamp("first_at").toInstant(),
                         row.getTimestamp("last_at").toInstant(),
                         List.of()));
+    }
+
+    /** How a reported word or sense stands in the dictionary now. */
+    public Standing standing(Reported reported) {
+        return jdbc.queryForObject(
+                """
+                select (select s.definition from lexicon.sense s where s.sense_key = cast(:key as uuid)) as definition,
+                       (select max(l.zipf) from lexicon.lexeme l
+                         where l.language = :language and l.headword = :headword) as zipf,
+                       coalesce(
+                           (select l.entry_version from lexicon.sense s join lexicon.lexeme l on l.id = s.lexeme_id
+                             where s.sense_key = cast(:key as uuid)),
+                           (select max(l.entry_version) from lexicon.lexeme l
+                             where l.language = :language and l.headword = :headword),
+                           0) as current_version
+                """,
+                new MapSqlParameterSource("key", reported.senseKey())
+                        .addValue("language", reported.language())
+                        .addValue("headword", reported.headword()),
+                (row, index) -> new Standing(
+                        row.getString("definition"),
+                        row.getObject("zipf", BigDecimal.class),
+                        row.getInt("current_version")));
     }
 
     public List<OpenReport> openReports() {

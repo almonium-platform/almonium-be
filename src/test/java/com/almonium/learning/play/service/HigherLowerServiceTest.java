@@ -5,9 +5,9 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.almonium.analyzer.translator.model.enums.Language;
+import com.almonium.learning.lexicon.door.Dictionary;
 import com.almonium.learning.play.dto.response.HigherLowerRunResult;
 import com.almonium.learning.play.repository.HigherLowerBestStore;
-import com.almonium.learning.play.repository.HigherLowerWordStore;
 import com.almonium.user.core.model.entity.User;
 import java.util.Optional;
 import java.util.UUID;
@@ -20,7 +20,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 @ExtendWith(MockitoExtension.class)
 class HigherLowerServiceTest {
     @Mock
-    HigherLowerWordStore wordStore;
+    Dictionary dictionary;
 
     @Mock
     HigherLowerBestStore bestStore;
@@ -30,7 +30,7 @@ class HigherLowerServiceTest {
 
     @BeforeEach
     void setUp() {
-        service = new HigherLowerService(wordStore, bestStore);
+        service = new HigherLowerService(dictionary, bestStore);
         user = new User();
         user.setId(UUID.randomUUID());
     }
@@ -39,7 +39,7 @@ class HigherLowerServiceTest {
     void asksTheLexiconInItsOwnLowerCaseCodesWithTheReadersMeaningLanguage() {
         service.words(Language.DE, Language.UK);
 
-        verify(wordStore).sample("de", "uk", HigherLowerService.WORDS_PER_BAND);
+        verify(dictionary).sample("de", "uk", HigherLowerService.WORDS_PER_BAND);
     }
 
     @Test
@@ -48,9 +48,9 @@ class HigherLowerServiceTest {
         service.words(Language.EN, null);
         service.words(Language.FR, Language.FR);
 
-        verify(wordStore).sample("de", "en", HigherLowerService.WORDS_PER_BAND);
-        verify(wordStore).sample("en", "uk", HigherLowerService.WORDS_PER_BAND);
-        verify(wordStore).sample("fr", "en", HigherLowerService.WORDS_PER_BAND);
+        verify(dictionary).sample("de", "en", HigherLowerService.WORDS_PER_BAND);
+        verify(dictionary).sample("en", "uk", HigherLowerService.WORDS_PER_BAND);
+        verify(dictionary).sample("fr", "en", HigherLowerService.WORDS_PER_BAND);
     }
 
     @Test

@@ -1,6 +1,6 @@
 package com.almonium.learning.play.spelling;
 
-import com.almonium.learning.play.repository.SpellTheSoundStore;
+import com.almonium.learning.lexicon.door.Dictionary;
 import com.almonium.learning.play.repository.SpellTheSoundStore.Reading;
 import com.almonium.learning.play.spelling.SpellingAligner.Cell;
 import java.util.ArrayList;
@@ -35,7 +35,7 @@ public class SoundSpellingIndex {
     static final double RARE_SPELLING = 0.1;
     private static final Set<String> NEVER_MARKED = Set.of("ə", "ər");
 
-    private final SpellTheSoundStore store;
+    private final Dictionary dictionary;
     private final Map<String, Variety> varieties = new ConcurrentHashMap<>();
 
     /** A word laid over its sound: its cells, which of them are marked, and how many. */
@@ -66,7 +66,7 @@ public class SoundSpellingIndex {
 
     private Variety build(String language, String variety) {
         long started = System.currentTimeMillis();
-        List<Reading> readings = store.readings(language, variety);
+        List<Reading> readings = dictionary.readings(language, variety);
         Map<String, List<Cell>> aligned = new HashMap<>();
         Map<String, Reading> readingByLemma = new HashMap<>();
         Map<String, Integer> soundCount = new HashMap<>();

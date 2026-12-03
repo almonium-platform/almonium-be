@@ -1,0 +1,69 @@
+package com.almonium.learning.lexicon.door;
+
+import com.almonium.infra.stats.repository.LanguagePulseStore.LemmaCount;
+import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse;
+import com.almonium.learning.lexicon.dto.response.LexiconMiss;
+import com.almonium.learning.lexicon.dto.response.LexiconSuggestion;
+import com.almonium.learning.lexicon.dto.response.SenseHistoryResponse.SenseVersion;
+import com.almonium.learning.lexicon.repository.EntryReportStore.Target;
+import com.almonium.learning.lexicon.repository.SenseComparisonStore.SenseFacts;
+import com.almonium.learning.play.dto.response.HigherLowerWord;
+import com.almonium.learning.play.repository.SpellTheSoundStore.Reading;
+import com.almonium.learning.play.repository.SpellTheSoundStore.WordDetail;
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+/**
+ * Everything the application asks the dictionary. Nothing outside this package reads the lexicon's tables: it asks
+ * here, and {@link LocalDictionary} answers from the tables of this backend's own database. Languages are
+ * lower-case, as the lexicon spells them.
+ */
+public interface Dictionary {
+    Optional<LexiconEntryResponse> lookup(String language, String text);
+
+    /** What a reader's word is when {@link #lookup} has nothing under it. */
+    LexiconMiss explain(String language, String text);
+
+    List<String> matchingLanguages(String excludedLanguage, String text);
+
+    List<LexiconSuggestion> suggest(String language, String prefix, String fluent, int limit);
+
+    /** Words for Higher or Lower. */
+    List<HigherLowerWord> sample(String language, String fluent, int perBand);
+
+    /** Spell the Sound: every one-word lemma of the language with a reading in the variety. */
+    List<Reading> readings(String language, String variety);
+
+    Optional<WordDetail> detail(String language, String variety, String lemma, UUID senseKey);
+
+    Optional<String> definition(String language, String lemma);
+
+    /** How many lemmas each language has, upper-case language codes. */
+    List<LemmaCount> lemmas();
+
+    /** The lexeme a report on a sense is about. */
+    Optional<Target> senseTarget(String language, UUID senseKey);
+
+    /** The lexeme a report on a whole word is about. */
+    Optional<Target> wordTarget(String language, String headword);
+
+    /** How each reported word or sense stands now, in the order asked. */
+    List<Standing> standing(List<Reported> reported);
+
+    Optional<SenseFacts> facts(UUID senseKey);
+
+    /** Every published version of its entry that had the sense, and the one that dropped it. */
+    List<SenseVersion> senseVersions(UUID senseKey);
+
+    /** A word, or one of its senses when {@code senseKey} is given, that members have reported. */
+    record Reported(String language, String headword, UUID senseKey) {}
+
+    /**
+     * {@code definition} is the sense as it reads now, null for a whole word or a sense a rewrite dropped;
+     * {@code zipf} how common the word is, null when unknown; {@code currentVersion} the version of its entry, 0 when
+     * the word is gone.
+     */
+    record Standing(String definition, BigDecimal zipf, int currentVersion) {}
+}

@@ -7,6 +7,7 @@ import com.almonium.infra.stats.repository.LanguagePulseStore;
 import com.almonium.infra.stats.repository.LanguagePulseStore.LearnerCounts;
 import com.almonium.infra.stats.repository.LanguagePulseStore.LookupCounts;
 import com.almonium.infra.stats.repository.LanguagePulseStore.MissRow;
+import com.almonium.learning.lexicon.door.Dictionary;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -32,6 +33,7 @@ public class LanguagePulseService {
     static final int TOP_MISSES = 10;
 
     private final LanguagePulseStore store;
+    private final Dictionary dictionary;
     private final Clock clock;
 
     @Transactional(readOnly = true)
@@ -44,7 +46,7 @@ public class LanguagePulseService {
 
         Map<String, LearnerCounts> learners = byLanguage(store.learners(today, since), LearnerCounts::language);
         Map<String, LookupCounts> lookups = byLanguage(store.lookups(today, since), LookupCounts::language);
-        Map<String, Long> lemmas = store.lemmas().stream()
+        Map<String, Long> lemmas = dictionary.lemmas().stream()
                 .collect(Collectors.toMap(
                         LanguagePulseStore.LemmaCount::language, LanguagePulseStore.LemmaCount::lemmas));
         Map<String, List<Miss>> misses = store.topMisses(since, TOP_MISSES).stream()

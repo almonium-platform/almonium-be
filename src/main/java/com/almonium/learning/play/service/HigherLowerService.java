@@ -1,11 +1,11 @@
 package com.almonium.learning.play.service;
 
 import com.almonium.analyzer.translator.model.enums.Language;
+import com.almonium.learning.lexicon.door.Dictionary;
 import com.almonium.learning.play.dto.response.HigherLowerBest;
 import com.almonium.learning.play.dto.response.HigherLowerRunResult;
 import com.almonium.learning.play.dto.response.HigherLowerWord;
 import com.almonium.learning.play.repository.HigherLowerBestStore;
-import com.almonium.learning.play.repository.HigherLowerWordStore;
 import com.almonium.user.core.model.entity.User;
 import java.util.List;
 import java.util.Locale;
@@ -24,7 +24,7 @@ public class HigherLowerService {
     /** Words per quarter-Zipf band: a few hundred in all, enough that a run never exhausts the batch. */
     static final int WORDS_PER_BAND = 40;
 
-    private final HigherLowerWordStore wordStore;
+    private final Dictionary dictionary;
     private final HigherLowerBestStore bestStore;
 
     /**
@@ -35,7 +35,7 @@ public class HigherLowerService {
     public List<HigherLowerWord> words(Language language, Language fluent) {
         Language meanings =
                 fluent != null && fluent != language ? fluent : language == Language.EN ? Language.UK : Language.EN;
-        return wordStore.sample(lexiconCode(language), lexiconCode(meanings), WORDS_PER_BAND);
+        return dictionary.sample(lexiconCode(language), lexiconCode(meanings), WORDS_PER_BAND);
     }
 
     @Transactional(readOnly = true)
