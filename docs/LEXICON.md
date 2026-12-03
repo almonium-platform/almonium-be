@@ -2555,8 +2555,13 @@ topology"): staging has no processor, reads production's, and orders nothing fro
    the new schema, empty (staging's accounts and cards are not carried over), and finds the
    dictionary's record complete.
 5. Publishing resumed, to production only; the index of spellings loaded once
-   (`publish_spellings.py --backend https://api.almonium.com/v1`).
-6. The database `almonium_staging` dropped.
+   (`publish_spellings.py --backend https://api.almonium.com/v1`). Production's processor,
+   deployed with `ALMONIUM_API_MIRROR_URLS`, announces the library to staging's backend, whose
+   catalogue starts empty (`manage.py announce_library`, once).
+6. What staging had of its own removed, in two pushes of infra: the staging processor's stack
+   (branch `drop-staging-books`, taken away by the next books deployment), then the databases
+   `almonium_staging` and `almonium_books_staging` with the processor's roles and RabbitMQ vhost
+   (branch `drop-staging-databases`). Neither is dumped first.
 
 ## Decisions
 
