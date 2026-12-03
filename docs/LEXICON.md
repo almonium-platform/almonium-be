@@ -1285,11 +1285,40 @@ with Sol beside Neon in German (stress 0 and 67, sounds 3 and 58, gender 1 and 2
 German and French, and it flags one fact in twenty. It costs a second entry, so it is for the
 words two writers already have, not a reason to write every word twice.
 
+**Two readers on the dictionary's own entries.** The loop was then run twice over the same 283
+entries of Opus (the fifty most frequent of v4.11 a language: function words, and in English
+contractions and proper names), once with Fable as the reader and once with Sol, Opus answering
+and Neon ruling (`out/review-council-fable`, `out/review-council-sol`).
+
+| | Fable reads | Sol reads |
+|---|---|---|
+| entries with a counted finding | 19 | 130 |
+| findings | 19 | 175 |
+| accepted by Opus | 17 | 126 |
+| rejected, then upheld by Neon | 1 | 13 |
+| rejected, then dismissed by Neon | 1 | 36 |
+| mended | 17 | 111 |
+| upheld or accepted, and no patch held | 1 | 28 |
+| entries changed | 17 | 94 |
+
+Fable's reading cost $12.12 at list price, four cents an entry; Opus's answers and Neon's rulings
+cost under a dollar in either run. Of Fable's 17 findings that held, Sol named 10; of Sol's 121,
+Fable named 9. So on the commonest words the reader of another family finds seven times what
+Fable finds, and Opus agrees to most of it: the senses a function word is missing (Italian *dei*
+without its partitive, Portuguese *se* without the pronominal verbs, German *am* in *am besten*).
+This reverses the order the planted faults gave, where Sol was the noisy one. Two cautions: the
+writer agreeing is not proof (it mended Portuguese *mas* to a plural "mases"), and these are the
+hardest words of each language, not a sample of the dictionary. A finding only one reader named
+held up in 119 of 172 cases, so two readers disagreeing is no reason to doubt a finding; the
+writer's answer is the cheaper first filter, and the third model is asked only for what the
+writer rejects (49 rulings, where ruling on every finding one reader named alone would be 172).
+
 **What follows.**
 
-- Fable reads Opus's entries. It is as sharp on planted faults as any reader, the quietest on
-  entries with nothing wrong, sees Opus's real mistakes as often as another family does, and is
-  on the plan that writes. Opus must not read its own.
+- Opus must not read its own entries. Fable is the cheap reader: quiet, right when it speaks
+  (17 of 19 held), on the plan that writes. Sol is the reader that finds more, on the words tried
+  seven times more; whether those hold needs a look by a person or a lookup before Sol reads
+  the dictionary at large.
 - Neon is the reader of another family when one is wanted: as quiet as the Claude readers, and it
   named every planted fault. Astra and Sol fault three times as much; their findings need a ruling
   before they count.
