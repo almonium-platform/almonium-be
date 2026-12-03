@@ -62,7 +62,7 @@ def write_one(a, lang, system, row):
                 if a.stop_file and Path(a.stop_file).exists():
                     return "stopped"
                 time.sleep(10)
-        except RuntimeError as broken:  # not an entry and not a file: the next run asks again
+        except (RuntimeError, json.JSONDecodeError) as broken:  # not an entry and not a file: the next run asks again
             print(f"{a.out} {lang} {row['headword']:20} {str(broken)[:200]}", flush=True)
             return "error"
     with _lock:
