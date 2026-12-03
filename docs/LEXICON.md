@@ -2713,29 +2713,34 @@ still running in the other slot while this one starts; a later release drops it 
 set. Reports and comparisons written before 3 December 2026 are in that schema and are not
 carried over.
 
-**The order of the release**, which matters once. Each step is safe to stop after.
+**The release**, made on 3 December 2026 in this order. It is recorded because a second
+environment or a rebuilt host repeats it.
 
-1. Infra's branch `lexicon-service`, first commit: the database `almonium_lexicon` and its login
-   (the **Deploy Postgres DB** workflow runs by itself), and both backends are handed
-   `LEXICON_URL`, which the release running today ignores.
-2. The repository `almonium-lexicon` is created on GitHub and pushed: its pipeline builds the
-   image and deploys the service. Its migration makes the tables; they are empty.
-3. The host's publish timer is stopped, and the workflow "Move the dictionary into its own
-   database" (`playbook-move-lexicon-data.yaml`) copies the rows out of production's backend
-   database and compares the counts. About two minutes. The service now answers every question
-   as production does.
-4. Infra's second commit: the book processor's reading login is granted the new database and the
-   processor is redeployed to read it.
-5. This backend release, staging and then production. From here a backend holds no dictionary.
-6. The host's publishing is pointed at the service and its timer started (infra, the branch
-   `lexicon-prod-only` of the session that owns publishing).
-7. Books: production's processor announces the library to staging's backend
-   (`manage.py announce_library`, once), and what staging had of its own for books is removed in
-   two pushes of infra (`drop-staging-books`, then `drop-staging-databases`). Neither is dumped
-   first.
+1. Infra `950cd82`: the database `almonium_lexicon` and its login (the **Deploy Postgres DB**
+   workflow ran by itself), the service's deployment, and `LEXICON_URL` handed to both backends,
+   which the release then running ignored.
+2. The repository `almonium-lexicon` was created on GitHub and pushed: its pipeline built the
+   image and deployed the service. Its migration made the tables, empty.
+3. The host's publishing was stopped, and the workflow "Move the dictionary into its own
+   database" (`playbook-move-lexicon-data.yaml`) copied the rows out of production's backend
+   database and compared the counts: 158,889 lexemes, 267,889 senses, 228,127 entry versions.
+   Production had no pronunciation clips and no index of spellings, so the service began with
+   none.
+4. Infra `ae530a1`: the book processor's reading login was granted the new database, and
+   production's processor was redeployed with the image it already ran.
+5. The backend release (`9a667f95`), staging and then production. From there a backend holds no
+   dictionary.
+6. The host's publishing is pointed at the service and started again (infra, by the session that
+   owns publishing).
 
-Between steps 3 and 5 nothing may be published: an entry sent to a backend after the rows were
-copied would be left behind in the old schema.
+Between steps 3 and 5 nothing was published: an entry sent to a backend after the rows were
+copied would have been left behind in the old schema.
+
+Still open after it: the index of spellings and the clips are to be published to the service;
+the old `lexicon` schema is to be dropped from both backend databases; and the books steps:
+production's processor announces the library to staging's backend (`manage.py announce_library`,
+once), and what staging had of its own for books is removed in two pushes of infra
+(`drop-staging-books`, then `drop-staging-databases`), neither dumped first.
 
 ## Decisions
 
