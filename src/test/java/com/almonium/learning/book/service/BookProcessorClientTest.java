@@ -244,6 +244,60 @@ class BookProcessorClientTest {
         }
     }
 
+    @Test
+    void besideAnotherEnvironmentsProcessorItOrdersNothingAndStillReadsAndForgets() throws Exception {
+        java.util.List<String> asked = new java.util.concurrent.CopyOnWriteArrayList<>();
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/api/v1/", exchange -> {
+            asked.add(
+                    exchange.getRequestMethod() + " " + exchange.getRequestURI().getPath());
+            respond(exchange, 200, "{\"estimated_cost_usd\":\"1.50\"}");
+        });
+        server.start();
+
+        try {
+            BookProcessorClient client = client(server);
+            ReflectionTestUtils.setField(client, "readOnly", true);
+            java.util.UUID id = java.util.UUID.randomUUID();
+            java.util.UUID owner = java.util.UUID.randomUUID();
+            var file = new MockMultipartFile("file", "book.xml", "text/xml", "<TEI/>".getBytes(StandardCharsets.UTF_8));
+
+            java.util.List<org.assertj.core.api.ThrowableAssert.ThrowingCallable> orders = java.util.List.of(
+                    () -> client.createPrivateImport(id, owner, "reader", file, "T", "A", "", Language.EN, 1999),
+                    () -> client.updatePrivateImportMetadata(id, owner, "T", "A", "", Language.EN, 1999),
+                    () -> client.startTranslation(id, "emma", Language.DE, "standard", "full"),
+                    () -> client.startLibraryIngest(id, id, owner, "T", "A", "", Language.EN, 1999),
+                    () -> client.startSourceIngest(
+                            id,
+                            "https://example.org/emma.txt",
+                            "gutenberg",
+                            "https://example.org/emma",
+                            "T",
+                            "A",
+                            Language.EN,
+                            1815));
+            for (var order : orders) {
+                assertThatThrownBy(order)
+                        .isInstanceOfSatisfying(
+                                org.springframework.web.server.ResponseStatusException.class,
+                                refusal -> assertThat(refusal.getStatusCode().value())
+                                        .isEqualTo(409));
+            }
+            assertThat(asked).isEmpty();
+
+            assertThat(client.estimateTranslation("emma", Language.DE, "standard", "full")
+                            .estimatedCostUsd())
+                    .isEqualByComparingTo("1.50");
+            client.deletePrivateImport(id, owner);
+            assertThat(asked)
+                    .containsExactly(
+                            "GET /api/v1/internal/translations/estimate/",
+                            "DELETE /api/v1/internal/imports/" + id + "/");
+        } finally {
+            server.stop(0);
+        }
+    }
+
     private static BookProcessorClient client(HttpServer server) {
         RestTemplate restTemplate =
                 new com.almonium.config.RestTemplateConfig().restTemplate(new RestTemplateBuilder());

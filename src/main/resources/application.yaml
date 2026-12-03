@@ -76,6 +76,9 @@ app:
   books:
     publisher-secret: ${ALMONIUM_BOOKS_PUBLISHER_SECRET}
     processor-url: ${ALMONIUM_BOOKS_PROCESSOR_URL}
+    # True where processor-url is another environment's processor (staging reads production's): its books are read,
+    # and an import, a wanted book or a translation asked for here is refused before the processor hears of it.
+    read-only: ${ALMONIUM_BOOKS_READ_ONLY:false}
     # Where staff add an edition readers want; the /ops demand row links there with the work prefilled.
     editorial-url: ${ALMONIUM_BOOKS_EDITORIAL_URL:${ALMONIUM_BOOKS_PROCESSOR_URL}}
     # The month's ceiling on approved translation estimates; at the ceiling /ops stops approving and the queue keeps collecting.

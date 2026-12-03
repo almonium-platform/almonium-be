@@ -23,6 +23,7 @@ import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -32,6 +33,7 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.util.UriComponentsBuilder;
 import tools.jackson.databind.JsonNode;
 
@@ -46,6 +48,14 @@ public class BookProcessorClient {
     @Value("${app.books.publisher-secret}")
     private String sharedSecret;
 
+    /**
+     * True where the processor is another environment's: staging reads production's books and may ask it to make
+     * none. A private import or a wanted book ordered from here would be made there, reported to production's
+     * backend only, and never arrive.
+     */
+    @Value("${app.books.read-only:false}")
+    private boolean readOnly;
+
     public void createPrivateImport(
             UUID importId,
             UUID ownerId,
@@ -56,6 +66,7 @@ public class BookProcessorClient {
             String description,
             Language language,
             Integer publicationYear) {
+        refuseWhereBooksAreOnlyRead();
         MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
         body.add("import_id", importId.toString());
         body.add("owner_id", ownerId.toString());
@@ -94,6 +105,7 @@ public class BookProcessorClient {
             String description,
             Language language,
             Integer publicationYear) {
+        refuseWhereBooksAreOnlyRead();
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("title", title);
         body.put("author", author);
@@ -235,6 +247,7 @@ public class BookProcessorClient {
     /** Posts one translation job. Idempotent on {@code jobId}: the processor returns the edition it already made. */
     public ProcessorTranslationStatus startTranslation(
             UUID jobId, String editionSlug, Language language, String tier, String mode) {
+        refuseWhereBooksAreOnlyRead();
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("job_id", jobId.toString());
         body.put("edition_slug", editionSlug);
@@ -297,6 +310,7 @@ public class BookProcessorClient {
             String description,
             Language language,
             Integer publicationYear) {
+        refuseWhereBooksAreOnlyRead();
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("suggestion_id", suggestionId.toString());
         body.put("import_id", importId.toString());
@@ -375,6 +389,7 @@ public class BookProcessorClient {
             Integer publicationYear,
             boolean live,
             List<SourceText> fallbacks) {
+        refuseWhereBooksAreOnlyRead();
         String downloadUrl = source.downloadUrl();
         String sourceKind = source.sourceKind();
         String sourcePageUrl = source.sourcePageUrl();
@@ -419,6 +434,14 @@ public class BookProcessorClient {
 
     public ProcessorIngestStatus libraryIngestStatus(UUID editionId) {
         return ingestStatus(getJson(processorUrl + "/internal/library-ingests/" + editionId + "/", "ingest"));
+    }
+
+    private void refuseWhereBooksAreOnlyRead() {
+        if (readOnly) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "This environment reads production's library. Books are imported and made in production.");
+        }
     }
 
     private JsonNode getJson(String url, String what) {

@@ -44,6 +44,10 @@ Legend: ✅ allowed · ❌ refused by the backend · 🔢 allowed up to a limit
 | Import a private book | ❌ | ❌ | 🔢 | Free's limit is 0. **Gap:** the pricing page says "2 a month"; the backend allows 10 on the shelf at a time, with no monthly reset. |
 | Report a rights problem with a book | ✅ | ✅ | ✅ | A signed-out visitor must leave an email; 5 per address per hour |
 
+On staging the rows that make the processor work answer 409 for everyone: a private import, a
+live book, and on `/ops` a library ingest, a wanted book's start and a translation's approval.
+Staging reads production's library (`ALMONIUM_BOOKS_READ_ONLY`, `docs/CI_CD_OVERVIEW.md`).
+
 ### Dictionary (Discover / lexicon)
 
 | Action | Signed out | Free | Premium | Notes |

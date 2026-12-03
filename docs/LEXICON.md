@@ -2536,6 +2536,9 @@ arrive in the one queue, which is right: they are reports on the one dictionary.
 still answers `/internal/lexicon/**` and would write the same tables, with whatever code staging
 runs that day, so nothing addresses it.
 
+**Books follow the same rule** and are written up in `docs/CI_CD_OVERVIEW.md` ("Runtime
+topology"): staging has no processor, reads production's, and orders nothing from it.
+
 **The order of the move on the server**, which matters once:
 
 1. This release on both environments while they still have a database each. Each hands its

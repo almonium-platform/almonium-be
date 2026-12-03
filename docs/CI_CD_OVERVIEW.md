@@ -256,6 +256,20 @@ database server provisioning, users, PgBouncer, persistence, and backups are
 owned by the infrastructure repository. This makes backward-compatible schema
 changes especially important during a two-slot rollout.
 
+What Almonium publishes exists once, for both environments (decided 3 December
+2026). The dictionary is one `lexicon` schema that both backends read, with a
+changelog of its own; `docs/LEXICON.md`, "One dictionary for both
+environments", has the rules. The books are production's processor's: staging
+has no processor, its backend reads production's
+(`ALMONIUM_BOOKS_PROCESSOR_URL`) with `ALMONIUM_BOOKS_READ_ONLY=true`, and
+production's processor announces every publication, withdrawal and cover
+decision to staging's backend as well (`ALMONIUM_API_MIRROR_URLS` in the
+processor). Read-only means `BookProcessorClient` refuses, with a 409, what
+would make the processor work: a private import, a wanted or live book, a
+library ingest, a translation. Those would be made in production, reported to
+production's backend alone, and never arrive on staging. They are tried
+locally, against the local processor.
+
 ## Environment and secret flow
 
 The rendered Compose template is the final configuration junction:
