@@ -25,6 +25,7 @@ import org.springframework.stereotype.Component;
 
 /** The dictionary in this backend's own database: each question goes to the query that has always answered it. */
 @Component
+@HoldsTheDictionary
 @RequiredArgsConstructor
 public class LocalDictionary implements Dictionary {
     private final LexiconLookupService lookupService;

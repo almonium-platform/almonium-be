@@ -1,0 +1,154 @@
+package com.almonium.learning.lexicon.door;
+
+import com.almonium.analyzer.client.exception.ApiIntegrationException;
+import com.almonium.infra.stats.repository.LanguagePulseStore.LemmaCount;
+import com.almonium.learning.book.controller.internal.BooksSignature;
+import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse;
+import com.almonium.learning.lexicon.dto.response.LexiconMiss;
+import com.almonium.learning.lexicon.dto.response.LexiconSuggestion;
+import com.almonium.learning.lexicon.dto.response.SenseHistoryResponse.SenseVersion;
+import com.almonium.learning.lexicon.repository.EntryReportStore.Target;
+import com.almonium.learning.lexicon.repository.SenseComparisonStore.SenseFacts;
+import com.almonium.learning.play.dto.response.HigherLowerWord;
+import com.almonium.learning.play.repository.SpellTheSoundStore.Reading;
+import com.almonium.learning.play.repository.SpellTheSoundStore.WordDetail;
+import java.lang.reflect.Method;
+import java.time.Clock;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestClientException;
+import org.springframework.web.client.RestTemplate;
+
+/**
+ * The dictionary of another backend, asked over its internal surface with the signature the two environments share.
+ * Staging runs with this one and reads production's dictionary, so entries are published, voiced and corrected in
+ * one place only. An answer that does not come is a failed integration: the caller's request answers 502.
+ */
+@Component
+@AsksForTheDictionary
+public class RemoteDictionary implements Dictionary {
+    static final String PATH = "/internal/lexicon/ask";
+
+    private final RestTemplate restTemplate;
+    private final BooksSignature signature;
+    private final DictionaryWire wire;
+    private final Clock clock;
+    private final String remoteUrl;
+
+    public RemoteDictionary(
+            RestTemplate restTemplate,
+            BooksSignature signature,
+            DictionaryWire wire,
+            Clock clock,
+            @Value("${app.lexicon.remote-url}") String remoteUrl) {
+        if (remoteUrl == null || remoteUrl.isBlank()) {
+            throw new IllegalStateException(
+                    "app.lexicon.source is remote, so app.lexicon.remote-url must name the backend to ask");
+        }
+        this.restTemplate = restTemplate;
+        this.signature = signature;
+        this.wire = wire;
+        this.clock = clock;
+        this.remoteUrl = remoteUrl.replaceAll("/+$", "");
+    }
+
+    @Override
+    public Optional<LexiconEntryResponse> lookup(String language, String text) {
+        return ask("lookup", language, text);
+    }
+
+    @Override
+    public LexiconMiss explain(String language, String text) {
+        return ask("explain", language, text);
+    }
+
+    @Override
+    public List<String> matchingLanguages(String excludedLanguage, String text) {
+        return ask("matchingLanguages", excludedLanguage, text);
+    }
+
+    @Override
+    public List<LexiconSuggestion> suggest(String language, String prefix, String fluent, int limit) {
+        return ask("suggest", language, prefix, fluent, limit);
+    }
+
+    @Override
+    public List<HigherLowerWord> sample(String language, String fluent, int perBand) {
+        return ask("sample", language, fluent, perBand);
+    }
+
+    @Override
+    public List<Reading> readings(String language, String variety) {
+        return ask("readings", language, variety);
+    }
+
+    @Override
+    public Optional<WordDetail> detail(String language, String variety, String lemma, UUID senseKey) {
+        return ask("detail", language, variety, lemma, senseKey);
+    }
+
+    @Override
+    public Optional<String> definition(String language, String lemma) {
+        return ask("definition", language, lemma);
+    }
+
+    @Override
+    public List<LemmaCount> lemmas() {
+        return ask("lemmas");
+    }
+
+    @Override
+    public Optional<Target> senseTarget(String language, UUID senseKey) {
+        return ask("senseTarget", language, senseKey);
+    }
+
+    @Override
+    public Optional<Target> wordTarget(String language, String headword) {
+        return ask("wordTarget", language, headword);
+    }
+
+    @Override
+    public List<Standing> standing(List<Reported> reported) {
+        return reported.isEmpty() ? List.of() : ask("standing", reported);
+    }
+
+    @Override
+    public Optional<SenseFacts> facts(UUID senseKey) {
+        return ask("facts", senseKey);
+    }
+
+    @Override
+    public List<SenseVersion> senseVersions(UUID senseKey) {
+        return ask("senseVersions", senseKey);
+    }
+
+    @SuppressWarnings("unchecked")
+    private <T> T ask(String question, Object... arguments) {
+        Method method = DictionaryWire.question(question).orElseThrow();
+        byte[] body = wire.ask(question, arguments);
+        long timestamp = clock.instant().getEpochSecond();
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.set("X-Almonium-Books-Timestamp", Long.toString(timestamp));
+        headers.set("X-Almonium-Books-Signature", signature.sign(timestamp, body));
+        byte[] answer;
+        try {
+            answer = restTemplate
+                    .exchange(remoteUrl + PATH, HttpMethod.POST, new HttpEntity<>(body, headers), byte[].class)
+                    .getBody();
+        } catch (RestClientException exception) {
+            throw new ApiIntegrationException("The dictionary did not answer: " + question, exception);
+        }
+        if (answer == null) {
+            throw new ApiIntegrationException("The dictionary answered nothing: " + question);
+        }
+        return (T) wire.answered(method, answer);
+    }
+}

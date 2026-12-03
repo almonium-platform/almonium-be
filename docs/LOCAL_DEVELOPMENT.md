@@ -20,11 +20,11 @@ deployed staging and production topology and credentials:
   `ansible/playbook-deploy-almonium-be.yaml`.
 
 Production and staging are isolated by database credentials and RabbitMQ
-vhosts, but they share one server, and from the December 2026 move one
-database: production's tables are the schema `public` of `almonium`, staging's
-the schema `staging`, and the dictionary is the schema `lexicon`, which both
-read and migrate (`docs/LEXICON.md`, "One dictionary for both environments"). Their migrations are applied by the
-reviewed deployment artifact. Connecting a local process to either deployed
+vhosts, but they share one server. Each has a database of its own. The
+dictionary is production's: staging's backend asks production's for it
+(`LEXICON_SOURCE=remote`; `docs/LEXICON.md`, "One dictionary for both
+environments"). A local backend holds its own dictionary, the default. Their
+migrations are applied by the reviewed deployment artifact. Connecting a local process to either deployed
 database should be an explicit incident/debugging decision, not the normal
 development workflow.
 
@@ -156,10 +156,9 @@ and broker state.
   immutable. Corrections go into a new patch. Context-only seed configuration
   can be extended deliberately when a new environment reuses the same data.
 - Pushes to `develop` deploy the `staging` profile; that deployment applies
-  reviewed migrations to staging's schema, and any new change set of the
-  dictionary's changelog (`db.changelog-lexicon.yaml`) to the `lexicon` schema
-  production reads too. Such a change set may only add; `LexiconChangelogTest`
-  checks it.
+  reviewed migrations to staging's database: the master changelog, then the
+  dictionary's (`db.changelog-lexicon.yaml`) to its `lexicon` schema. A
+  dictionary change set may only add; `LexiconChangelogTest` checks it.
 - The dictionary's change sets live in `changes/lexicon/` and are included by
   `db.changelog-lexicon.yaml`, never by the master changelog.
 - Production applies the same committed migration chain through the manual

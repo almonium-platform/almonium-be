@@ -17,8 +17,10 @@ import java.util.UUID;
 
 /**
  * Everything the application asks the dictionary. Nothing outside this package reads the lexicon's tables: it asks
- * here, and {@link LocalDictionary} answers from the tables of this backend's own database. Languages are
- * lower-case, as the lexicon spells them.
+ * here. {@link LocalDictionary} answers from the tables of this backend's own database; {@link RemoteDictionary}
+ * asks the backend that holds the dictionary, which is how staging reads production's without a copy of its own.
+ * When the dictionary becomes a service of its own, what stands behind this interface moves there and the callers
+ * stay as they are. Languages are lower-case, as the lexicon spells them.
  */
 public interface Dictionary {
     Optional<LexiconEntryResponse> lookup(String language, String text);

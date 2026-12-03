@@ -1,6 +1,7 @@
 package com.almonium.learning.lexicon.controller.internal;
 
 import com.almonium.learning.book.controller.internal.BooksSignature;
+import com.almonium.learning.lexicon.door.HoldsTheDictionary;
 import com.almonium.learning.lexicon.dto.request.SpellingBatch;
 import com.almonium.learning.lexicon.dto.response.SpellingBatchResult;
 import com.almonium.learning.lexicon.service.SpellingIndexService;
@@ -19,6 +20,7 @@ import tools.jackson.databind.ObjectMapper;
  * build; the batch marked last removes what an older build held and this one does not.
  */
 @RestController
+@HoldsTheDictionary
 @RequestMapping("/internal/lexicon/spellings")
 @RequiredArgsConstructor
 public class SpellingIndexController {

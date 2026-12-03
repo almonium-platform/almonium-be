@@ -1,5 +1,6 @@
 package com.almonium.learning.lexicon.controller.open;
 
+import com.almonium.learning.lexicon.door.HoldsTheDictionary;
 import com.almonium.learning.lexicon.service.AudioClipService;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
  * through the backend rather than from the bucket so the bucket needs no public face.
  */
 @RestController
+@HoldsTheDictionary
 @RequestMapping("/public/lexicon/clips")
 @RequiredArgsConstructor
 public class LexiconClipController {

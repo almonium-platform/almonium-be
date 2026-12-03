@@ -1,6 +1,7 @@
 package com.almonium.learning.lexicon.controller.internal;
 
 import com.almonium.learning.book.controller.internal.BooksSignature;
+import com.almonium.learning.lexicon.door.HoldsTheDictionary;
 import com.almonium.learning.lexicon.dto.request.EntryPublication;
 import com.almonium.learning.lexicon.dto.response.EntryPublicationResult;
 import com.almonium.learning.lexicon.model.EntryDocument;
@@ -35,6 +36,7 @@ import tools.jackson.databind.ObjectMapper;
  */
 @Slf4j
 @RestController
+@HoldsTheDictionary
 @RequestMapping("/internal/lexicon/entries")
 @RequiredArgsConstructor
 public class LexiconPublicationController {

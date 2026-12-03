@@ -1,6 +1,7 @@
 package com.almonium.learning.lexicon.controller.internal;
 
 import com.almonium.learning.book.controller.internal.BooksSignature;
+import com.almonium.learning.lexicon.door.HoldsTheDictionary;
 import com.almonium.learning.lexicon.dto.request.ClipSubmission;
 import com.almonium.learning.lexicon.dto.response.ClipSubmissionResult;
 import com.almonium.learning.lexicon.dto.response.UnvoicedPronunciation;
@@ -28,6 +29,7 @@ import tools.jackson.databind.ObjectMapper;
  * signs an empty body.
  */
 @RestController
+@HoldsTheDictionary
 @RequestMapping("/internal/lexicon/pronunciations")
 @RequiredArgsConstructor
 public class PronunciationClipController {

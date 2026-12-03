@@ -257,9 +257,11 @@ owned by the infrastructure repository. This makes backward-compatible schema
 changes especially important during a two-slot rollout.
 
 What Almonium publishes exists once, for both environments (decided 3 December
-2026). The dictionary is one `lexicon` schema that both backends read, with a
-changelog of its own; `docs/LEXICON.md`, "One dictionary for both
-environments", has the rules. The books are production's processor's: staging
+2026). The dictionary is in production's database: staging's backend asks
+production's for it over the signed internal surface (`LEXICON_SOURCE=remote`,
+`LEXICON_REMOTE_URL`), takes no publication, and shows the dictionary as
+production's released code serves it; `docs/LEXICON.md`, "One dictionary for
+both environments", has the rules. The books are production's processor's: staging
 has no processor, its backend reads production's
 (`ALMONIUM_BOOKS_PROCESSOR_URL`) with `ALMONIUM_BOOKS_READ_ONLY=true`, and
 production's processor announces every publication, withdrawal and cover

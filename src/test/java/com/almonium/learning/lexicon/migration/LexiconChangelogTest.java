@@ -17,11 +17,11 @@ import org.yaml.snakeyaml.Yaml;
 /**
  * The two changelogs keep apart, and the dictionary's only adds.
  *
- * <p>The lexicon schema may be read by staging and production at once, and staging deploys first. So a change set of
- * the dictionary reaches production's data while production still runs the code of before: a dropped column or a
- * renamed table breaks it, and a column that must be filled refuses its writes. Such a change is made in two
- * releases, and the second, which removes what nothing reads any more, is named in {@link #REMOVES_WHAT_NOTHING_READS}
- * with the release that stopped reading it.
+ * <p>The dictionary is read by more than the code that ships a change to it: the other slot for the length of a
+ * rollout, and other backends once it is a service of its own. So a change set of the dictionary reaches data that
+ * code of before still reads and writes: a dropped column or a renamed table breaks it, and a column that must be
+ * filled refuses its writes. Such a change is made in two releases, and the second, which removes what nothing
+ * reads any more, is named in {@link #REMOVES_WHAT_NOTHING_READS} with the release that stopped reading it.
  */
 class LexiconChangelogTest {
     static final Path RESOURCES = Path.of("src/main/resources");

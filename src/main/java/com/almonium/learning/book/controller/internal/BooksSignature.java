@@ -26,12 +26,15 @@ public class BooksSignature {
     public void verify(long timestamp, String signature, byte[] body) {
         if (Math.abs(System.currentTimeMillis() / 1000 - timestamp) > MAX_AGE_SECONDS
                 || !MessageDigest.isEqual(
-                        java.util.HexFormat.of()
-                                .formatHex(hmac(timestamp + ".", body))
-                                .getBytes(StandardCharsets.UTF_8),
+                        sign(timestamp, body).getBytes(StandardCharsets.UTF_8),
                         signature.getBytes(StandardCharsets.UTF_8))) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
         }
+    }
+
+    /** The signature this backend puts on a call of its own to another backend's internal surface. */
+    public String sign(long timestamp, byte[] body) {
+        return java.util.HexFormat.of().formatHex(hmac(timestamp + ".", body));
     }
 
     private byte[] hmac(String prefix, byte[] body) {

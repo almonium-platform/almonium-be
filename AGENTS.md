@@ -94,12 +94,14 @@ executable source of truth when documentation differs.
 - Treat authorization as an invariant: loading an entity by ID is not enough;
   verify that the authenticated user owns or may access it.
 - Update Liquibase rather than editing an already-applied database change set.
+- The dictionary is production's, and staging's backend asks production's for
+  it. Code outside `learning/lexicon/door` never reads the lexicon's tables:
+  it asks `Dictionary`, and a new question is a new method there
+  (`ArchitectureTest` and `RemoteDictionaryTest` hold this).
 - The dictionary has its own changelog, `db.changelog-lexicon.yaml`, with new
-  change sets in `changes/lexicon/`: staging and production read one `lexicon`
-  schema, and a change set there reaches production's data when staging
-  deploys. It may only add; read `docs/LEXICON.md`, "One dictionary for both
-  environments", before writing one. Nothing in the master changelog touches
-  the `lexicon` schema.
+  change sets in `changes/lexicon/`. A change set there may only add; read
+  `docs/LEXICON.md`, "One dictionary for both environments", before writing
+  one. Nothing in the master changelog touches the `lexicon` schema.
 - Treat changes to `.env` variables as cross-repository changes: propagate the
   corresponding configuration updates to the `almonium-infra` repository and
   keep the application and infrastructure definitions in sync.

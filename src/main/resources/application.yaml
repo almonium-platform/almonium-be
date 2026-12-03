@@ -88,6 +88,12 @@ app:
     live:
       daily-limit: 5
       max-at-once: 4
+  # Where the dictionary is. "local": in this backend's own database, which also takes what is published into it.
+  # "remote": asked of the backend at remote-url (its API base, as https://api.almonium.com/v1) over its signed
+  # internal surface; staging reads production's that way, and nothing is published here.
+  lexicon:
+    source: ${LEXICON_SOURCE:local}
+    remote-url: ${LEXICON_REMOTE_URL:}
   # Pronunciation clips: files under local-dir by default, an S3-compatible bucket (Cloudflare R2) when deployed.
   audio:
     store: ${AUDIO_STORE:filesystem}
