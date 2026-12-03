@@ -2535,6 +2535,11 @@ arrive in the one queue, which is right: they are reports on the one dictionary.
 **Publishing.** Entries, audio and spellings are sent to production's API only. Staging's API
 still answers `/internal/lexicon/**` and would write the same tables, with whatever code staging
 runs that day, so nothing addresses it.
+The Oracle host's publish program does it (infra, `ansible/files/lexicon/publish-entries`, every
+five minutes): entries whenever the data repository has new commits, and the index of spellings
+when the `wiktionary/<lang>.tsv` files on the host differ from what it last sent whole (its mark
+is `~/lexicon/data/spellings-state.json`, written only after a load that ended well, so a failed
+one is tried again on the next pass). Audio is still sent from the laptop.
 
 **Books follow the same rule** and are written up in `docs/CI_CD_OVERVIEW.md` ("Runtime
 topology"): staging has no processor, reads production's, and orders nothing from it.
