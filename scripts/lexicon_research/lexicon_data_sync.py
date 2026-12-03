@@ -119,6 +119,29 @@ def name_the_machine():
     return named
 
 
+def hold_back():
+    """Nothing half made leaves this machine. The written entries that changed are looked at (repair_v4.scan:
+    free, and a rule mends what a rule can), and an entry written here that still waits for a paid mend is
+    taken out of what is about to be committed, with its record. It is shared once it is mended or given up,
+    and then with the record that says so. An entry shared before this rule stays shared."""
+    import repair_v4
+
+    held = []
+    for lang in repair_v4.LANGS:
+        repair_v4.scan(lang, OUT)
+        for record in repair_v4.records(lang, OUT):
+            written = OUT / record["of"]["path"]
+            if record["state"] != repair_v4.WAITING or not repair_v4.mine(written):
+                continue
+            names = [record["of"]["path"], str(written.with_name(written.stem + ".meta.json").relative_to(OUT)),
+                     str(repair_v4.record_path(OUT, record["writer"], lang, record["headword"]).relative_to(OUT))]
+            if git("cat-file", "-e", f"HEAD:{names[0]}", check=False).returncode != 0:  # not shared yet
+                held.append(names)
+    for names in held:
+        git("reset", "-q", "--", *names, check=False)
+    return len(held)
+
+
 def merge_cloud():
     """Take in every branch claude/* of the data repository; says how many brought something."""
     heads = git("ls-remote", "--heads", "origin", "claude/*", check=False).stdout.splitlines()
@@ -138,7 +161,10 @@ def main():
     name_the_machine()
     git("rm", "-r", "-q", "--cached", "--ignore-unmatch", *OWN, check=False)  # they were shared until 3 December 2026
     git("add", "-A")
-    committed = bool(git("status", "--porcelain").stdout.strip())
+    held = hold_back()
+    if held:
+        print(f"{held} broken entr{'y' if held == 1 else 'ies'} written here kept back until mended")
+    committed = git("diff", "--cached", "--quiet", check=False).returncode != 0  # what is kept back is not a change
     if committed:
         counted = git("diff", "--cached", "--shortstat").stdout.strip()
         git("commit", "-q", "-m", f"Entries as of {datetime.now():%Y-%m-%d %H:%M} ({counted})")

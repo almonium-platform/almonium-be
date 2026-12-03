@@ -241,3 +241,25 @@ def test_every_writer_records_the_machine_and_the_same_check(monkeypatch):
     here = Path(repair_v4.__file__).parent
     for writer in ("claude_code_writer.py", "codex_writer.py", "seat_writer.py"):
         assert "meta.update(repair_v4.stamp(lang, entry))" in (here / writer).read_text(), writer
+
+
+def test_a_machine_mends_only_what_it_wrote(out, monkeypatch):
+    import socket
+
+    def named(headword, machine):
+        path = out / WRITER / "en" / f"{headword}.meta.json"
+        path.write_text(json.dumps({**json.loads(path.read_text()), "written_on": machine}))
+
+    for word, machine in (("mute", "yoga"), ("hush", "almonium"), ("lost", "cloud")):
+        write(out, word, silent(word))
+        named(word, machine)
+
+    monkeypatch.setattr(socket, "gethostname", lambda: "almonium")
+    assert dict(repair_v4.scan("en", out)) == {repair_v4.WAITING: 1}
+    assert mend(out, said_by(SPOKEN))[0] == 1 and record(out, "hush")["state"] == repair_v4.AMENDED
+    assert record(out, "hush")["steps"][0]["on"] == "almonium"
+
+    # the laptop has its own and what cloud sessions wrote
+    monkeypatch.setattr(socket, "gethostname", lambda: "yoga")
+    assert dict(repair_v4.scan("en", out, everything=True)) == {repair_v4.WAITING: 2}
+    assert mend(out, said_by(SPOKEN, SPOKEN))[0] == 2 and record(out, "hush")["steps"][0]["on"] == "almonium"

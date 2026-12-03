@@ -2347,9 +2347,23 @@ The first scan of all six languages (128,000 files, two minutes; a later one rea
 written since): 495 broken, 480 mended by a rule (the 431 error files among them), 15 for a
 model, 4 of those words standing in another writer's entry.
 
-Records are in the data repository and every machine's ingest reads them. One machine writes
-them, the one whose timer runs the step (`systemd/almonium-lexicon-repair.timer`, every ten
-minutes, `--mend 20` a run and 100 calls a day at most): two would pay for the same word.
+**Nothing half made leaves a machine** (the owner, 3 December 2026: "no machine should produce
+such things, it should be part of the pipeline, to review and fix"). Each machine mends what it
+wrote, told by `written_on` in the entry's record (`repair_v4.mine`); what cloud sessions wrote has
+no machine to come back to and is the laptop's (`repair_v4.KEEPER`). So no word is paid for twice,
+and the server does not wait for the laptop. Two things hold it:
+
+- `lexicon_data_sync.py` looks at what changed before it commits (`hold_back`: the free scan, so a
+  rule has already mended what a rule can) and takes out of the commit an entry written here that
+  still waits for a paid mend, with its record. It is shared once it is mended or given up,
+  together with the record that says which. A machine whose plan is held keeps such an entry on
+  its disk until the plan answers; the dashboard counts it as waiting.
+- A timer on each machine runs the paid step every ten minutes, `--mend 20` a run and 100 calls a
+  day on that machine at most: on the laptop `systemd/almonium-lexicon-repair.timer`, on the
+  Oracle host infra's `almonium-lexicon-repair.timer`, which asks through the same capped `asks`
+  container as the host's writers.
+
+Records are in the data repository and every machine's ingest reads them.
 `out/repair/_summary.json` counts the outcomes and lists the words that are not in the dictionary;
 `lexicon_status.py` carries it to the books dashboard's Entries section.
 

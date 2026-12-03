@@ -323,6 +323,27 @@ def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+# an entry is mended by the machine that wrote it, so no machine shares one half made and no word is paid for
+# twice. What cloud sessions wrote has no machine to come back to: the laptop keeps those.
+KEEPER = {"cloud": "yoga"}
+
+
+def here():
+    import socket
+
+    return socket.gethostname()
+
+
+def mine(written):
+    """Whether the written entry at this path is this machine's to mend: its record names this machine, or no
+    machine yet (a writer started before 3 December 2026 writes none, and the sync names it before it shares)."""
+    try:
+        named = json.loads(written.with_name(written.stem + ".meta.json").read_text(encoding="utf-8")).get("written_on")
+    except (OSError, json.JSONDecodeError, AttributeError):
+        named = None
+    return named is None or KEEPER.get(named, named) == here()
+
+
 def scan(lang, out=None, everything=False):
     """Look at every written file of the language that changed since it was last looked at, and write a
     record for each broken one: mended by a rule where a rule can, waiting otherwise. Counts by outcome."""
@@ -342,6 +363,9 @@ def scan(lang, out=None, everything=False):
             stat = path.stat()
             mark = [stat.st_mtime_ns, stat.st_size]
             if seen["files"].get(relative) == mark:
+                files[relative] = mark
+                continue
+            if not mine(path):  # another machine's: it mends it and shares the record
                 files[relative] = mark
                 continue
             data = path.read_bytes()
@@ -428,7 +452,7 @@ def rewrite(lang, headword, seat, system, asking=ask):
 
 
 def step(kind, seat, usage, left):
-    return {"kind": kind, "at": now(), "seat": seat, "cost_usd": (usage or {}).get("cost_usd"), "account": (usage or {}).get("account"),
+    return {"kind": kind, "at": now(), "on": here(), "seat": seat, "cost_usd": (usage or {}).get("cost_usd"), "account": (usage or {}).get("account"),
             "output_tokens": (usage or {}).get("output"), "ok": not left, **({"left": left} if left else {})}
 
 
@@ -444,6 +468,8 @@ def mend(lang, limit, seat=SEAT, out=None, asking=ask):
             continue
         if another_writers(lang, record["headword"], record["writer"], out):
             continue  # the word has a healthy entry: nothing is bought for the broken one
+        if not mine(out / record["of"]["path"]):
+            continue
         written = json.loads((out / record["of"]["path"]).read_text(encoding="utf-8"))
         entry = candidate(written)
         while record["state"] == WAITING and calls < limit:
@@ -495,7 +521,7 @@ def mend(lang, limit, seat=SEAT, out=None, asking=ask):
 def calls_today(langs, out=None):
     """How many paid calls the records show for today: a run's allowance is what the day's leaves."""
     today = now()[:10]
-    return sum(str(one.get("at"))[:10] == today for lang in langs for record in records(lang, out) for one in record["steps"])
+    return sum(str(one.get("at"))[:10] == today and one.get("on", here()) == here() for lang in langs for record in records(lang, out) for one in record["steps"])
 
 
 def summary(out=None, langs=LANGS):
