@@ -86,7 +86,7 @@ def build(queue):
                                                    "efforts": Counter(), "prompts": Counter(), "schemas": Counter(),
                                                    "first": None, "last": None})
     for lang in TARGET_LANGUAGES:
-        row = {"lang": lang, "entries": 0, "rejected": 0, "by_writer": Counter(), "faults": Counter(), "with_faults": 0,
+        row = {"lang": lang, "entries": 0, "rejected": 0, "by_writer": Counter(), "by_machine": Counter(), "faults": Counter(), "with_faults": 0,
                "last_day": 0, "senses": []}
         written = set()
         for folder in dictionary_folders(lang, OUT):
@@ -115,11 +115,12 @@ def build(queue):
                         m = json.loads(meta_path.read_text())
                         meta = {"mtime": meta_path.stat().st_mtime, "model": m.get("model"), "effort": m.get("effort"),
                                 "prompt": m.get("prompt_version"), "schema": schema_of_meta(m),
-                                "cost": m.get("total_cost_usd"), "out": m.get("output_tokens")}
+                                "cost": m.get("total_cost_usd"), "out": m.get("output_tokens"), "machine": m.get("written_on")}
                         cache[str(meta_path)] = meta
                     for key, counter in (("model", "models"), ("effort", "efforts"), ("prompt", "prompts"), ("schema", "schemas")):
                         if meta.get(key):
                             w[counter][str(meta[key])] += 1
+                    row["by_machine"][meta.get("machine") or "not recorded"] += 1
                     if meta.get("cost"):
                         w["costs"].append(meta["cost"])
                     if meta.get("out"):
@@ -135,6 +136,7 @@ def build(queue):
         senses = row.pop("senses")
         row["senses_per_lexeme"] = round(statistics.mean(senses), 2) if senses else None
         row["by_writer"] = dict(row["by_writer"].most_common())
+        row["by_machine"] = dict(row["by_machine"].most_common())
         row["faults"] = dict(row["faults"].most_common())
         languages.append(row)
     stamp = lambda t: datetime.fromtimestamp(t, timezone.utc).isoformat() if t else None

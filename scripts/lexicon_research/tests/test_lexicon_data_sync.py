@@ -24,3 +24,22 @@ def test_what_a_machine_keeps_for_itself_is_not_shared(tmp_path, monkeypatch):
     monkeypatch.setattr(v3_entries, "writers", lambda: ["ingest-state", "repair-state"])  # as it took them for older writers
 
     assert lexicon_data_sync.entry_dirs() == ["cc-claude-opus-5-5-v4", "repair"]
+
+
+def test_a_new_record_without_a_machine_is_given_this_one(tmp_path, monkeypatch):
+    import json
+    import socket
+    import subprocess
+
+    monkeypatch.setattr(lexicon_data_sync, "OUT", tmp_path)
+    monkeypatch.setattr(lexicon_data_sync, "DATA", tmp_path / ".git")
+    monkeypatch.setattr(socket, "gethostname", lambda: "yoga")
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    folder = tmp_path / "cc-claude-opus-5-5-v4" / "es"
+    folder.mkdir(parents=True)
+    (folder / "niñez.meta.json").write_text(json.dumps({"model": "claude-opus-5-5"}))
+    (folder / "naval.meta.json").write_text(json.dumps({"model": "claude-opus-5-5", "written_on": "almonium"}))
+
+    assert lexicon_data_sync.name_the_machine() == 1
+    assert json.loads((folder / "niñez.meta.json").read_text())["written_on"] == "yoga"
+    assert json.loads((folder / "naval.meta.json").read_text())["written_on"] == "almonium"

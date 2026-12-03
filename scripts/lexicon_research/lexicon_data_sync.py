@@ -22,7 +22,7 @@ once more after taking that in.
 
 Usage: lexicon_data_sync.py [--no-push]   (run from the backend repository root)
 """
-import argparse, subprocess, sys
+import argparse, json, subprocess, sys
 from datetime import datetime
 from pathlib import Path
 
@@ -99,6 +99,26 @@ def take_in(ref):
     return True
 
 
+def name_the_machine():
+    """Every record of an entry that is new here and does not say where it was written gets this machine's
+    name: a writer started before 3 December 2026 does not write it, and what is new here was written here.
+    (What came from elsewhere is in the repository already, so it is not new.)"""
+    import socket
+
+    here, named = socket.gethostname(), 0
+    new = git("-c", "core.quotepath=off", "ls-files", "--others", "--exclude-standard", "-z", "--", "*.meta.json").stdout
+    for name in filter(None, new.split("\0")):
+        path = OUT / name
+        try:
+            meta = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if isinstance(meta, dict) and "written_on" not in meta:
+            path.write_text(json.dumps({**meta, "written_on": here}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            named += 1
+    return named
+
+
 def merge_cloud():
     """Take in every branch claude/* of the data repository; says how many brought something."""
     heads = git("ls-remote", "--heads", "origin", "claude/*", check=False).stdout.splitlines()
@@ -115,6 +135,7 @@ def main():
         "/*\n!/.gitignore\n!/README.md\n" + "".join(f"!/{name}/\n" for name in entry_dirs()) + f"/{CLEAN}/_published/\n"
     )
     (OUT / "README.md").write_text(README)
+    name_the_machine()
     git("rm", "-r", "-q", "--cached", "--ignore-unmatch", *OWN, check=False)  # they were shared until 3 December 2026
     git("add", "-A")
     committed = bool(git("status", "--porcelain").stdout.strip())

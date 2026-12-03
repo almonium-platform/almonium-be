@@ -2330,8 +2330,10 @@ Every writer treats an answer the same way (since 3 December 2026, `repair_v4.st
 saved as it came, and its `.meta.json` records `faults`, what this same check says of it, and
 `written_on`, the name of the machine that wrote it (`yoga` is the laptop, `almonium` the Oracle
 host). No writer has a check of its own that decides whether an entry is kept. Entries written
-before that day have no `written_on`; a Claude entry's `account` says it (`claude-home` is the
-server's), and the data repository's history names the machine that committed each file.
+before that day were given it afterwards from the data repository's history: 195,632 `yoga`, 12
+`almonium`, and 3,895 `cloud` (written by cloud sessions on `claude/*` branches). A writer started
+before that day does not write it, so `lexicon_data_sync.py` names the machine on every record that
+is new where it runs. `lexicon_status.py` counts entries by machine for the Entries page.
 
 The written file is never touched. The outcome is a record,
 `out/repair/<writer>/<lang>/<headword>.json`: what was wrong, what a rule did, each paid step with
