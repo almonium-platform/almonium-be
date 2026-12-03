@@ -10,6 +10,7 @@ import static org.mockito.Mockito.when;
 import com.almonium.auth.firebase.exception.FirebaseIdentityManagementException;
 import com.almonium.auth.firebase.gateway.FirebaseAuthGateway;
 import com.almonium.learning.book.service.UserBookImportService;
+import com.almonium.learning.lexicon.service.LexiconAccountTraces;
 import com.almonium.subscription.exception.PlanSubscriptionException;
 import com.almonium.subscription.model.entity.Plan;
 import com.almonium.subscription.service.FoundingMemberService;
@@ -42,6 +43,9 @@ class SensitiveAuthActionsServiceTest {
     UserBookImportService userBookImportService;
 
     @Mock
+    LexiconAccountTraces lexiconAccountTraces;
+
+    @Mock
     FirebaseAuthGateway firebaseAuthGateway;
 
     @Mock
@@ -59,6 +63,7 @@ class SensitiveAuthActionsServiceTest {
                 planSubscriptionService,
                 foundingMemberService,
                 userBookImportService,
+                lexiconAccountTraces,
                 firebaseAuthGateway,
                 userRepository,
                 eventPublisher);

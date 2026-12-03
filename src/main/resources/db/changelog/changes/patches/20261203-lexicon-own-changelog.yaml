@@ -1,0 +1,37 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261203-lexicon-schema
+      author: claude
+      comment: >-
+        The lexicon schema has to exist before its own changelog can keep its history there. Where it exists already
+        (every database but a new one, and a new environment's schema beside a dictionary another environment made)
+        nothing is done.
+      preConditions:
+        - onFail: MARK_RAN
+        - sqlCheck:
+            expectedResult: 0
+            sql: select count(*) from pg_namespace where nspname = 'lexicon'
+      changes:
+        - sql:
+            sql: CREATE SCHEMA lexicon
+  - changeSet:
+      id: 20261203-lexicon-history
+      author: claude
+      comment: >-
+        The dictionary's change sets ran from this changelog until 3 December 2026 and are recorded in this
+        environment's table. They run from db.changelog-lexicon.yaml now, which keeps its record in the lexicon
+        schema; without that record it would create every table again and fail. So a database that ran them here
+        starts the lexicon's record as a copy of its own: the change sets kept their ids and paths, and the rows of
+        the others are ignored there. A new database has nothing to copy, and an environment set beside a dictionary
+        that has its record leaves it alone.
+      preConditions:
+        - onFail: MARK_RAN
+        - sqlCheck:
+            expectedResult: 1
+            sql: >-
+              select count(*) from databasechangelog
+              where id = '20261018-lexicon-tables' and to_regclass('lexicon.databasechangelog') is null
+      changes:
+        - sql:
+            sql: create table lexicon.databasechangelog as table databasechangelog
+

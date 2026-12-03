@@ -66,6 +66,8 @@ of its exact text are in each entry's `.meta.json`. A prompt change never starts
 - A backend's table of spellings (what a word with no entry is: a form, a name, a misspelling)
   is loaded by `publish_spellings.py` from the same index, once per backend and again only after
   the index is rebuilt; see "When the dictionary has no entry".
+- The lexicon's tables have a changelog of their own, `db.changelog-lexicon.yaml`, because staging and
+  production read one lexicon schema: "One dictionary for both environments".
 - Backend: `learning/lexicon`. It reads schema 4 as ingest publishes it and nothing older; see "The
   backend reads schema 4". Its copy of the schema is derived (`published_schema.py`), and is derived
   again whenever the writers' schema gains a key, as it did with `context` on 19 November.
@@ -2479,6 +2481,75 @@ phrase is never asked for. Three things follow.
 the provider's translation shown meanwhile. Step 3: a cheap model's verdict on spellings
 Wiktionary does not know, and a daily ceiling on what readers' lookups may spend.
 
+## One dictionary for both environments
+
+Decided and built on 3 December 2026 (the owner: "it's time to have only one copy of entries,
+books, linguistic indexes"). Until then staging and production each held the whole lexicon,
+2.1 GB with the index of spellings, and every entry, clip and spelling was published twice.
+
+**What is one and what stays two.** What we publish is the same for everyone: entries, the index
+of spellings, the index of audio clips. That is the `lexicon` schema, and it exists once. What
+people make stays apart: accounts, cards, progress, in production's schema `public` and in
+staging's schema `staging`, both in the one database `almonium`, each under its own role. Neither
+role can read the other's schema. Both hold the role that owns `lexicon` and so read it, write it
+and migrate it (infra, `ansible/vars/stacks/db/vars.yaml`: `postgres_schema_tenants`,
+`postgres_shared_schemas`). One database and not two because the lexicon's tables are named
+`lexicon.…` everywhere in the code and the backend already takes its own schema from `DB_SCHEMA`:
+nothing in the queries changed, and no second connection was needed.
+
+**Two changelogs.** `db.changelog-master.yaml` is an environment's own tables and is recorded in
+that environment's schema. `db.changelog-lexicon.yaml` is the dictionary and is recorded in
+`lexicon.databasechangelog`; `LexiconMigration` runs it after the first, wherever Liquibase runs
+(the application and the database tests; it is an auto-configuration). Whichever backend starts
+first with a new change set applies it, the other finds it done, and Liquibase's lock in the same
+schema makes two that start together take turns. New dictionary change sets go in
+`changes/lexicon/`. The older ones stay under `changes/patches/` with their paths, which is how a
+database that ran them knows them. A database that ran them from the master changelog (every one
+made before this) copies its record into the lexicon schema once, on its first start with this
+release (`20261203-lexicon-history`); `LexiconMigration` refuses a lexicon that has tables and no
+record, which is what a second environment would see if it started before the first had done
+that.
+
+One change set was in both worlds, `20261101-sense-identity` (the dictionary's sense keys and the
+card's `sense_key`). It was split in two, each half marked done where its column exists. That is
+the one exception to "a committed change set is never edited".
+
+**A dictionary change reaches production's data when staging deploys.** Staging is first, so
+production still runs the code of before for a few minutes, or for days when a release is held.
+So a dictionary change set only adds: a table, a column that is nullable or has a default, an
+index. What the older code reads is removed in a later release, once production runs the code
+that stopped reading it. `LexiconChangelogTest` refuses a drop, a rename, a changed type, a NOT
+NULL and a table without `schemaName: lexicon` in `changes/lexicon/`, unless the change set is
+named there with its reason; it also refuses a dictionary table in the master changelog. A
+change too large for that (a new shape of entry) is built as a second schema beside the first,
+filled, switched to and the old one dropped. An extension goes into infra's
+`postgres_database_extensions` before the release that needs it: the role that deploys first
+does not own the database.
+
+**No link from the dictionary into accounts.** A report on an entry and a comparison of two
+senses named an account through a foreign key to `user_core`; the account may now be either
+environment's, so the keys are dropped (`20261203-lexicon-no-user-links`) and
+`LexiconAccountTraces` clears the ids when an account is deleted. Reports from staging's testers
+arrive in the one queue, which is right: they are reports on the one dictionary.
+
+**Publishing.** Entries, audio and spellings are sent to production's API only. Staging's API
+still answers `/internal/lexicon/**` and would write the same tables, with whatever code staging
+runs that day, so nothing addresses it.
+
+**The order of the move on the server**, which matters once:
+
+1. This release on both environments while they still have a database each. Each hands its
+   record over to its own lexicon schema.
+2. Entry publishing paused on the host.
+3. Infra's DB play: staging's role and schema in `almonium`, the owner role, the lexicon schema
+   handed to it. Production is not interrupted; it holds the owner role.
+4. Staging redeployed with `DB_NAME=almonium`, `DB_SCHEMA=staging`. It builds its own tables in
+   the new schema, empty (staging's accounts and cards are not carried over), and finds the
+   dictionary's record complete.
+5. Publishing resumed, to production only; the index of spellings loaded once
+   (`publish_spellings.py --backend https://api.almonium.com/v1`).
+6. The database `almonium_staging` dropped.
+
 ## Decisions
 
 - Opus at high effort writes. Low effort lost a blind comparison to the old entries 9:17; Haiku
@@ -2709,13 +2780,8 @@ page does not settle.
 11. ~~Entries that come back broken~~ Built on 3 December 2026: "Broken entries", below. Left of it:
    the server shows no count yet (its dashboard has no status file), and whether the amend should
    see Wiktionary's record for a missing pronunciation.
-12. **One lexicon for both environments, once the shape holds still** (the owner's thought of
-   3 December 2026). Staging and production each load the same entries into their own database.
-   That costs nothing in paid data (the entries exist once, as files) and it is what lets a
-   publish go to staging first and skip production when staging cannot read it; the price is two
-   copies to keep filled and eleven migrations so far that run in each. When the entry shape and
-   the lexicon's tables have stopped changing, consider one store that both backends read, with
-   only the adapter differing by environment.
+12. ~~One lexicon for both environments~~ Built on 3 December 2026 and waiting for its move on
+   the server: "One dictionary for both environments".
 
 ## Numbers
 

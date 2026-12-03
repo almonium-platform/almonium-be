@@ -1,4 +1,7 @@
 databaseChangeLog:
+  # The tables of one environment: accounts, cards, books, progress. The dictionary (the lexicon schema) has a
+  # changelog of its own, db.changelog-lexicon.yaml, which runs after this one and is tracked in the lexicon schema,
+  # because two environments may read one dictionary and only the first to deploy should change it.
   # Creation
   - include:
       file: db/changelog/changes/creation/create-event_publication-table.yaml
@@ -190,29 +193,13 @@ databaseChangeLog:
   - include:
       file: db/changelog/changes/patches/20261011-preparation-reporter.yaml
   - include:
-      file: db/changelog/changes/patches/20261018-lexicon.yaml
-  - include:
       file: db/changelog/changes/patches/20261024-catalog-source-shape.yaml
   - include:
       file: db/changelog/changes/patches/20261024-want-source.yaml
   - include:
-      file: db/changelog/changes/patches/20261026-lexicon-scopes.yaml
-  - include:
       file: db/changelog/changes/patches/20261026-discover-lookup.yaml
   - include:
-      file: db/changelog/changes/patches/20261101-sense-identity.yaml
-  - include:
-      file: db/changelog/changes/patches/20261101-homophones.yaml
-  - include:
-      file: db/changelog/changes/patches/20261117-entry-report.yaml
-  - include:
-      file: db/changelog/changes/patches/20261118-lexicon-schema-4.yaml
-  - include:
-      file: db/changelog/changes/patches/20261118-lexicon-drop-schema-3-columns.yaml
-  - include:
-      file: db/changelog/changes/patches/20261123-lexicon-cross-language-lookup.yaml
-  - include:
-      file: db/changelog/changes/patches/20261125-sense-comparison.yaml
+      file: db/changelog/changes/patches/20261101-sense-identity-card.yaml
   - include:
       file: db/changelog/changes/patches/20261127-card-source-place.yaml
   - include:
@@ -228,4 +215,4 @@ databaseChangeLog:
   - include:
       file: db/changelog/changes/patches/20261128-import-has-cover.yaml
   - include:
-      file: db/changelog/changes/patches/20261203-lexicon-spelling.yaml
+      file: db/changelog/changes/patches/20261203-lexicon-own-changelog.yaml

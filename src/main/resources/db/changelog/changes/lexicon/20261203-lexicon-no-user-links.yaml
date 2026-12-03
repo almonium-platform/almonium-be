@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261203-lexicon-no-user-links
+      author: claude
+      comment: >-
+        The dictionary no longer points into an environment's accounts. A report on an entry and a comparison of two
+        senses each named the account that asked through a foreign key to user_core; with one lexicon schema read by
+        staging and production the account may be either environment's, and a key can name only one table. The ids
+        stay as plain values, and deleting an account clears them (LexiconAccountTraces) as the keys' ON DELETE SET
+        NULL did.
+      changes:
+        - dropForeignKeyConstraint:
+            baseTableSchemaName: lexicon
+            baseTableName: entry_report
+            constraintName: fk_entry_report_reporter
+        - dropForeignKeyConstraint:
+            baseTableSchemaName: lexicon
+            baseTableName: sense_comparison
+            constraintName: fk_sense_comparison_requester

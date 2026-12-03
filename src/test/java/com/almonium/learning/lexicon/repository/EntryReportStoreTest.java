@@ -7,6 +7,7 @@ import com.almonium.learning.lexicon.dto.response.EntryReportGroup;
 import com.almonium.learning.lexicon.model.enums.EntryReportReason;
 import com.almonium.learning.lexicon.repository.EntryReportStore.NewReport;
 import com.almonium.learning.lexicon.repository.EntryReportStore.Target;
+import com.almonium.learning.lexicon.service.LexiconAccountTraces;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
@@ -112,6 +113,19 @@ class EntryReportStoreTest {
         assertThat(store.resolve("de", "Haus", key, EntryReportReason.WRONG_SOUND, now))
                 .isEqualTo(1);
         assertThat(store.openGroups()).isEmpty();
+    }
+
+    @Test
+    void keepsAReportByAnAccountThisEnvironmentDoesNotHoldAndClearsADeletedAccountsId() {
+        UUID lexeme = lexeme("de", "Haus", "Haus", "5.50", 1);
+        UUID elsewhere = UUID.randomUUID();
+        report("de", new Target(lexeme, "Haus", 1), null, EntryReportReason.WRONG_SOUND, elsewhere, now);
+        report("de", new Target(lexeme, "Haus", 1), null, EntryReportReason.WRONG_SOUND, JOHN, now);
+
+        new LexiconAccountTraces(new NamedParameterJdbcTemplate(jdbc)).forget(JOHN);
+
+        assertThat(jdbc.queryForList("select reporter_id from lexicon.entry_report", UUID.class))
+                .containsExactlyInAnyOrder(elsewhere, null);
     }
 
     void report(String language, Target target, UUID key, EntryReportReason reason, UUID reporter, Instant at) {

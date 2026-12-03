@@ -2,6 +2,7 @@ package com.almonium.auth.common.service;
 
 import com.almonium.auth.firebase.gateway.FirebaseAuthGateway;
 import com.almonium.learning.book.service.UserBookImportService;
+import com.almonium.learning.lexicon.service.LexiconAccountTraces;
 import com.almonium.subscription.model.entity.Plan;
 import com.almonium.subscription.service.FoundingMemberService;
 import com.almonium.subscription.service.PlanSubscriptionService;
@@ -26,6 +27,7 @@ public class SensitiveAuthActionsService {
     private final PlanSubscriptionService planSubscriptionService;
     private final FoundingMemberService foundingMemberService;
     private final UserBookImportService userBookImportService;
+    private final LexiconAccountTraces lexiconAccountTraces;
     private final FirebaseAuthGateway firebaseAuthGateway;
     private final UserRepository userRepository;
     private final ApplicationEventPublisher eventPublisher;
@@ -47,6 +49,7 @@ public class SensitiveAuthActionsService {
         // person with data we still held and no way to sign in to it. Firebase last: if it fails, the rollback
         // restores the rows it would otherwise have orphaned.
         foundingMemberService.releaseForDeletedAccount(user.getId());
+        lexiconAccountTraces.forget(user.getId());
         userRepository.delete(user);
         userRepository.flush();
         firebaseAuthGateway.deleteUser(user.getFirebaseUid());

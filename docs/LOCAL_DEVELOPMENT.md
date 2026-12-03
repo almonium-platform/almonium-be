@@ -20,7 +20,10 @@ deployed staging and production topology and credentials:
   `ansible/playbook-deploy-almonium-be.yaml`.
 
 Production and staging are isolated by database credentials and RabbitMQ
-vhosts, but they share one server. Their migrations are applied by the
+vhosts, but they share one server, and from the December 2026 move one
+database: production's tables are the schema `public` of `almonium`, staging's
+the schema `staging`, and the dictionary is the schema `lexicon`, which both
+read and migrate (`docs/LEXICON.md`, "One dictionary for both environments"). Their migrations are applied by the
 reviewed deployment artifact. Connecting a local process to either deployed
 database should be an explicit incident/debugging decision, not the normal
 development workflow.
@@ -85,8 +88,8 @@ the Liquibase context. This is an intentional naming convention:
 | Spring profile | Liquibase context | Database |
 | --- | --- | --- |
 | `local` | `local` | Docker `almonium_local` |
-| `staging` | `staging` | Deployed `almonium_staging` |
-| `prod` | `prod` | Deployed `almonium_prod` |
+| `staging` | `staging` | Schema `staging` of the deployed `almonium` (the database `almonium_staging` before the December 2026 move) |
+| `prod` | `prod` | Schema `public` of the deployed `almonium` |
 | `test` | `test` | Testcontainers PostgreSQL |
 
 Local IDE run configurations must therefore set `SPRING_PROFILE=local` (or
@@ -153,7 +156,12 @@ and broker state.
   immutable. Corrections go into a new patch. Context-only seed configuration
   can be extended deliberately when a new environment reuses the same data.
 - Pushes to `develop` deploy the `staging` profile; that deployment applies
-  reviewed migrations to `almonium_staging`.
+  reviewed migrations to staging's schema, and any new change set of the
+  dictionary's changelog (`db.changelog-lexicon.yaml`) to the `lexicon` schema
+  production reads too. Such a change set may only add; `LexiconChangelogTest`
+  checks it.
+- The dictionary's change sets live in `changes/lexicon/` and are included by
+  `db.changelog-lexicon.yaml`, never by the master changelog.
 - Production applies the same committed migration chain through the manual
   `main` deployment.
 - Do not run uncommitted migrations against staging or production. A local

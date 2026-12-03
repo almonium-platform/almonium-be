@@ -1,0 +1,32 @@
+databaseChangeLog:
+  # The dictionary: everything in the lexicon schema. It runs after db.changelog-master.yaml (LexiconMigration) and
+  # is tracked in lexicon.databasechangelog, not in an environment's own table: where staging and production read one
+  # lexicon schema, whichever deploys first applies a change set and the other finds it done.
+  #
+  # So a change set here reaches production's data when staging deploys, before production runs the code written
+  # for it. It may only add (a table, a nullable or defaulted column, an index); what the older code still reads is
+  # removed in a later release. LexiconChangelogTest refuses the rest unless the change set is named there.
+  # New files go in changes/lexicon/. Those under changes/patches/ are the ones that ran from the master changelog
+  # before 3 December 2026 and keep their paths, which is how a database that ran them knows them.
+  - include:
+      file: db/changelog/changes/patches/20261018-lexicon.yaml
+  - include:
+      file: db/changelog/changes/patches/20261026-lexicon-scopes.yaml
+  - include:
+      file: db/changelog/changes/lexicon/20261101-sense-identity-lexicon.yaml
+  - include:
+      file: db/changelog/changes/patches/20261101-homophones.yaml
+  - include:
+      file: db/changelog/changes/patches/20261117-entry-report.yaml
+  - include:
+      file: db/changelog/changes/patches/20261118-lexicon-schema-4.yaml
+  - include:
+      file: db/changelog/changes/patches/20261118-lexicon-drop-schema-3-columns.yaml
+  - include:
+      file: db/changelog/changes/patches/20261123-lexicon-cross-language-lookup.yaml
+  - include:
+      file: db/changelog/changes/patches/20261125-sense-comparison.yaml
+  - include:
+      file: db/changelog/changes/patches/20261203-lexicon-spelling.yaml
+  - include:
+      file: db/changelog/changes/lexicon/20261203-lexicon-no-user-links.yaml
