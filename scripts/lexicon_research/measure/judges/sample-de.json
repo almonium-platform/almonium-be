@@ -1,0 +1,238 @@
+[
+ {
+  "headword": "Mühe",
+  "zipf": 4.55,
+  "part": "planted",
+  "kind": "plural",
+  "tier": "hard",
+  "id": 1
+ },
+ {
+  "headword": "verlangen",
+  "zipf": 4.57,
+  "part": "planted",
+  "kind": "sense",
+  "tier": "hard",
+  "id": 2
+ },
+ {
+  "headword": "beobachten",
+  "zipf": 4.5,
+  "part": "planted",
+  "kind": "auxiliary",
+  "tier": "hard",
+  "id": 3
+ },
+ {
+  "headword": "nötig",
+  "zipf": 4.8,
+  "part": "gold",
+  "id": 4
+ },
+ {
+  "headword": "abgeschlossen",
+  "zipf": 4.69,
+  "part": "plain",
+  "id": 5
+ },
+ {
+  "headword": "Zugang",
+  "zipf": 4.6,
+  "part": "planted",
+  "kind": "plural",
+  "tier": "hard",
+  "id": 6
+ },
+ {
+  "headword": "Hamburger",
+  "zipf": 4.6,
+  "part": "planted",
+  "kind": "pos",
+  "tier": "hard",
+  "id": 7
+ },
+ {
+  "headword": "fällen",
+  "zipf": 4.82,
+  "part": "gold",
+  "id": 8
+ },
+ {
+  "headword": "Parlament",
+  "zipf": 4.62,
+  "part": "planted",
+  "kind": "countability",
+  "tier": "easy",
+  "id": 9
+ },
+ {
+  "headword": "Bund",
+  "zipf": 4.65,
+  "part": "planted",
+  "kind": "region",
+  "tier": "hard",
+  "id": 10
+ },
+ {
+  "headword": "Kommission",
+  "zipf": 4.64,
+  "part": "planted",
+  "kind": "region",
+  "tier": "hard",
+  "id": 11
+ },
+ {
+  "headword": "punkten",
+  "zipf": 4.64,
+  "part": "planted",
+  "kind": "collocation",
+  "tier": "hard",
+  "id": 12
+ },
+ {
+  "headword": "Schweiz",
+  "zipf": 5.09,
+  "part": "plain",
+  "id": 13
+ },
+ {
+  "headword": "Achtung",
+  "zipf": 4.52,
+  "part": "plain",
+  "id": 14
+ },
+ {
+  "headword": "Person",
+  "zipf": 5.29,
+  "part": "planted",
+  "kind": "collocation",
+  "tier": "hard",
+  "id": 15
+ },
+ {
+  "headword": "Ost",
+  "zipf": 4.55,
+  "part": "planted",
+  "kind": "gender",
+  "tier": "easy",
+  "id": 16
+ },
+ {
+  "headword": "kein",
+  "zipf": 5.91,
+  "part": "planted",
+  "kind": "label",
+  "tier": "hard",
+  "id": 17
+ },
+ {
+  "headword": "pflanzen",
+  "zipf": 4.59,
+  "part": "planted",
+  "kind": "label",
+  "tier": "hard",
+  "id": 18
+ },
+ {
+  "headword": "Trainer",
+  "zipf": 4.81,
+  "part": "gold",
+  "id": 19
+ },
+ {
+  "headword": "YouTube",
+  "zipf": 4.78,
+  "part": "planted",
+  "kind": "sound",
+  "tier": "hard",
+  "id": 20
+ },
+ {
+  "headword": "Respekt",
+  "zipf": 4.62,
+  "part": "planted",
+  "kind": "mass",
+  "tier": "hard",
+  "id": 21
+ },
+ {
+  "headword": "Nachricht",
+  "zipf": 4.8,
+  "part": "gold",
+  "id": 22
+ },
+ {
+  "headword": "verpflichtet",
+  "zipf": 4.59,
+  "part": "planted",
+  "kind": "sense",
+  "tier": "hard",
+  "id": 23
+ },
+ {
+  "headword": "heiligen",
+  "zipf": 4.63,
+  "part": "planted",
+  "kind": "auxiliary",
+  "tier": "hard",
+  "id": 24
+ },
+ {
+  "headword": "rechten",
+  "zipf": 4.9,
+  "part": "plain",
+  "id": 25
+ },
+ {
+  "headword": "Nord",
+  "zipf": 4.55,
+  "part": "planted",
+  "kind": "example",
+  "tier": "easy",
+  "id": 26
+ },
+ {
+  "headword": "Silber",
+  "zipf": 4.52,
+  "part": "planted",
+  "kind": "sound",
+  "tier": "hard",
+  "id": 27
+ },
+ {
+  "headword": "viel",
+  "zipf": 6.0,
+  "part": "planted",
+  "kind": "pos",
+  "tier": "hard",
+  "id": 28
+ },
+ {
+  "headword": "Main",
+  "zipf": 4.66,
+  "part": "plain",
+  "id": 29
+ },
+ {
+  "headword": "perfekt",
+  "zipf": 4.84,
+  "part": "gold",
+  "id": 30
+ },
+ {
+  "headword": "Mut",
+  "zipf": 4.54,
+  "part": "planted",
+  "kind": "mass",
+  "tier": "hard",
+  "id": 31
+ },
+ {
+  "headword": "antworten",
+  "zipf": 4.81,
+  "part": "planted",
+  "kind": "stress",
+  "tier": "easy",
+  "id": 32
+ }
+]

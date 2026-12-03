@@ -1,0 +1,464 @@
+[
+ {
+  "file": 1,
+  "headword": "tío",
+  "kind": "register",
+  "writer": "carbon",
+  "id": 1
+ },
+ {
+  "file": 1,
+  "headword": "coger",
+  "kind": "region",
+  "writer": "fable",
+  "id": 2
+ },
+ {
+  "file": 1,
+  "headword": "agua",
+  "kind": "noun",
+  "writer": "carbon",
+  "id": 3
+ },
+ {
+  "file": 1,
+  "headword": "vos",
+  "kind": "region",
+  "writer": "sol",
+  "id": 4
+ },
+ {
+  "file": 1,
+  "headword": "cura",
+  "kind": "homograph",
+  "writer": "fable",
+  "id": 5
+ },
+ {
+  "file": 1,
+  "headword": "soler",
+  "kind": "particle",
+  "writer": "neon",
+  "id": 6
+ },
+ {
+  "file": 1,
+  "headword": "ordenador",
+  "kind": "region",
+  "writer": "astra",
+  "id": 7
+ },
+ {
+  "file": 1,
+  "headword": "capital",
+  "kind": "homograph",
+  "writer": "opus",
+  "id": 8
+ },
+ {
+  "file": 1,
+  "headword": "problema",
+  "kind": "noun",
+  "writer": "neon",
+  "id": 9
+ },
+ {
+  "file": 1,
+  "headword": "vino",
+  "kind": "form",
+  "writer": "sol",
+  "id": 10
+ },
+ {
+  "file": 1,
+  "headword": "gustar",
+  "kind": "verb",
+  "writer": "opus",
+  "id": 11
+ },
+ {
+  "file": 2,
+  "headword": "problema",
+  "kind": "noun",
+  "writer": "opus",
+  "id": 12
+ },
+ {
+  "file": 2,
+  "headword": "gustar",
+  "kind": "verb",
+  "writer": "fable",
+  "id": 13
+ },
+ {
+  "file": 2,
+  "headword": "soler",
+  "kind": "particle",
+  "writer": "opus",
+  "id": 14
+ },
+ {
+  "file": 2,
+  "headword": "vino",
+  "kind": "form",
+  "writer": "carbon",
+  "id": 15
+ },
+ {
+  "file": 2,
+  "headword": "cura",
+  "kind": "homograph",
+  "writer": "astra",
+  "id": 16
+ },
+ {
+  "file": 2,
+  "headword": "vos",
+  "kind": "region",
+  "writer": "carbon",
+  "id": 17
+ },
+ {
+  "file": 2,
+  "headword": "tío",
+  "kind": "register",
+  "writer": "neon",
+  "id": 18
+ },
+ {
+  "file": 2,
+  "headword": "ordenador",
+  "kind": "region",
+  "writer": "sol",
+  "id": 19
+ },
+ {
+  "file": 2,
+  "headword": "coger",
+  "kind": "region",
+  "writer": "astra",
+  "id": 20
+ },
+ {
+  "file": 2,
+  "headword": "agua",
+  "kind": "noun",
+  "writer": "neon",
+  "id": 21
+ },
+ {
+  "file": 2,
+  "headword": "capital",
+  "kind": "homograph",
+  "writer": "fable",
+  "id": 22
+ },
+ {
+  "file": 3,
+  "headword": "soler",
+  "kind": "particle",
+  "writer": "fable",
+  "id": 23
+ },
+ {
+  "file": 3,
+  "headword": "cura",
+  "kind": "homograph",
+  "writer": "sol",
+  "id": 24
+ },
+ {
+  "file": 3,
+  "headword": "tío",
+  "kind": "register",
+  "writer": "opus",
+  "id": 25
+ },
+ {
+  "file": 3,
+  "headword": "problema",
+  "kind": "noun",
+  "writer": "fable",
+  "id": 26
+ },
+ {
+  "file": 3,
+  "headword": "vos",
+  "kind": "region",
+  "writer": "neon",
+  "id": 27
+ },
+ {
+  "file": 3,
+  "headword": "ordenador",
+  "kind": "region",
+  "writer": "carbon",
+  "id": 28
+ },
+ {
+  "file": 3,
+  "headword": "coger",
+  "kind": "region",
+  "writer": "sol",
+  "id": 29
+ },
+ {
+  "file": 3,
+  "headword": "vino",
+  "kind": "form",
+  "writer": "neon",
+  "id": 30
+ },
+ {
+  "file": 3,
+  "headword": "agua",
+  "kind": "noun",
+  "writer": "opus",
+  "id": 31
+ },
+ {
+  "file": 3,
+  "headword": "gustar",
+  "kind": "verb",
+  "writer": "astra",
+  "id": 32
+ },
+ {
+  "file": 3,
+  "headword": "capital",
+  "kind": "homograph",
+  "writer": "astra",
+  "id": 33
+ },
+ {
+  "file": 4,
+  "headword": "problema",
+  "kind": "noun",
+  "writer": "astra",
+  "id": 34
+ },
+ {
+  "file": 4,
+  "headword": "soler",
+  "kind": "particle",
+  "writer": "astra",
+  "id": 35
+ },
+ {
+  "file": 4,
+  "headword": "cura",
+  "kind": "homograph",
+  "writer": "carbon",
+  "id": 36
+ },
+ {
+  "file": 4,
+  "headword": "gustar",
+  "kind": "verb",
+  "writer": "sol",
+  "id": 37
+ },
+ {
+  "file": 4,
+  "headword": "ordenador",
+  "kind": "region",
+  "writer": "neon",
+  "id": 38
+ },
+ {
+  "file": 4,
+  "headword": "agua",
+  "kind": "noun",
+  "writer": "fable",
+  "id": 39
+ },
+ {
+  "file": 4,
+  "headword": "vos",
+  "kind": "region",
+  "writer": "opus",
+  "id": 40
+ },
+ {
+  "file": 4,
+  "headword": "tío",
+  "kind": "register",
+  "writer": "fable",
+  "id": 41
+ },
+ {
+  "file": 4,
+  "headword": "capital",
+  "kind": "homograph",
+  "writer": "sol",
+  "id": 42
+ },
+ {
+  "file": 4,
+  "headword": "vino",
+  "kind": "form",
+  "writer": "opus",
+  "id": 43
+ },
+ {
+  "file": 4,
+  "headword": "coger",
+  "kind": "region",
+  "writer": "carbon",
+  "id": 44
+ },
+ {
+  "file": 5,
+  "headword": "soler",
+  "kind": "particle",
+  "writer": "sol",
+  "id": 45
+ },
+ {
+  "file": 5,
+  "headword": "gustar",
+  "kind": "verb",
+  "writer": "carbon",
+  "id": 46
+ },
+ {
+  "file": 5,
+  "headword": "ordenador",
+  "kind": "region",
+  "writer": "opus",
+  "id": 47
+ },
+ {
+  "file": 5,
+  "headword": "cura",
+  "kind": "homograph",
+  "writer": "neon",
+  "id": 48
+ },
+ {
+  "file": 5,
+  "headword": "vos",
+  "kind": "region",
+  "writer": "fable",
+  "id": 49
+ },
+ {
+  "file": 5,
+  "headword": "vino",
+  "kind": "form",
+  "writer": "fable",
+  "id": 50
+ },
+ {
+  "file": 5,
+  "headword": "problema",
+  "kind": "noun",
+  "writer": "sol",
+  "id": 51
+ },
+ {
+  "file": 5,
+  "headword": "tío",
+  "kind": "register",
+  "writer": "astra",
+  "id": 52
+ },
+ {
+  "file": 5,
+  "headword": "coger",
+  "kind": "region",
+  "writer": "neon",
+  "id": 53
+ },
+ {
+  "file": 5,
+  "headword": "capital",
+  "kind": "homograph",
+  "writer": "carbon",
+  "id": 54
+ },
+ {
+  "file": 5,
+  "headword": "agua",
+  "kind": "noun",
+  "writer": "astra",
+  "id": 55
+ },
+ {
+  "file": 6,
+  "headword": "soler",
+  "kind": "particle",
+  "writer": "carbon",
+  "id": 56
+ },
+ {
+  "file": 6,
+  "headword": "agua",
+  "kind": "noun",
+  "writer": "sol",
+  "id": 57
+ },
+ {
+  "file": 6,
+  "headword": "tío",
+  "kind": "register",
+  "writer": "sol",
+  "id": 58
+ },
+ {
+  "file": 6,
+  "headword": "problema",
+  "kind": "noun",
+  "writer": "carbon",
+  "id": 59
+ },
+ {
+  "file": 6,
+  "headword": "vos",
+  "kind": "region",
+  "writer": "astra",
+  "id": 60
+ },
+ {
+  "file": 6,
+  "headword": "coger",
+  "kind": "region",
+  "writer": "opus",
+  "id": 61
+ },
+ {
+  "file": 6,
+  "headword": "cura",
+  "kind": "homograph",
+  "writer": "opus",
+  "id": 62
+ },
+ {
+  "file": 6,
+  "headword": "gustar",
+  "kind": "verb",
+  "writer": "neon",
+  "id": 63
+ },
+ {
+  "file": 6,
+  "headword": "vino",
+  "kind": "form",
+  "writer": "astra",
+  "id": 64
+ },
+ {
+  "file": 6,
+  "headword": "ordenador",
+  "kind": "region",
+  "writer": "fable",
+  "id": 65
+ },
+ {
+  "file": 6,
+  "headword": "capital",
+  "kind": "homograph",
+  "writer": "neon",
+  "id": 66
+ }
+]

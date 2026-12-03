@@ -1,0 +1,12 @@
+```json
+{"id": 21, "findings": [{"fault": "fact", "where": "lexeme 1, grammar gender", "what": "'lua' is a feminine noun (a lua, lua cheia), not masculine as stated.", "misleads": true}]}
+{"id": 22, "findings": []}
+{"id": 23, "findings": []}
+{"id": 24, "findings": [{"fault": "collocation", "where": "lexeme 1, sense 1, collocations", "what": "'pequena vitória; vitória pessoal' belong to the figurative sense 2, and the list lacks the commonest partners of winning a game or battle (conquistar uma vitória, vitória esmagadora).", "misleads": true}, {"fault": "collocation", "where": "lexeme 1, sense 2, collocations", "what": "'vitória esmagadora; vitória apertada; garantir a vitória; cantar vitória' are collocations of the sporting, military or electoral win of sense 1, not of overcoming a personal difficulty.", "misleads": true}]}
+{"id": 25, "findings": []}
+{"id": 26, "findings": [{"fault": "claim", "where": "lexeme 1, sense 2, labels", "what": "'doente por futebol' (fanatical about) is informal, colloquial usage, not formal.", "misleads": true}]}
+{"id": 27, "findings": [{"fault": "fact", "where": "lexeme 1, forms", "what": "The ordinary plural of 'verão' is 'verões'; 'verãos' is at best a rare variant and should not be the only plural given.", "misleads": true}]}
+{"id": 28, "findings": [{"fault": "claim", "where": "lexeme 1, sense 2, regions", "what": "'vaga' for a parking space is Brazilian usage (Portugal says 'lugar de estacionamento'), so 'pt-PT mainly' is the wrong way round, as the entry's own Brazilian example with 'achar' shows.", "misleads": true}]}
+{"id": 29, "findings": [{"fault": "collocation", "where": "lexeme 1, sense 1, collocations", "what": "'chocolate quente; tomar um chocolate; chávena de chocolate; xícara de chocolate' are collocations of the drink (sense 2), and the food sense lacks its commonest partners (barra de chocolate, chocolate ao leite).", "misleads": true}, {"fault": "collocation", "where": "lexeme 1, sense 2, collocations", "what": "'chocolate ao leite; chocolate amargo; chocolate branco; barra de chocolate; tablete de chocolate; bolo de chocolate; caixa de chocolates' belong to the solid food (sense 1), not to the drink.", "misleads": true}]}
+{"id": 30, "findings": []}
+```

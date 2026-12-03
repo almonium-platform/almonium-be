@@ -1,0 +1,6158 @@
+{
+ "televisione": {
+  "kind": "sound",
+  "where": "lexeme 1 said",
+  "was": "/te.le.vi.ˈzjo.ne/",
+  "now": "/tɛ.le.vi.ˈzjo.ne/",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "it",
+   "headword": "televisione",
+   "lexemes": [
+    {
+     "id": "49169393-8a94-5e65-a355-cc4e7afd3989",
+     "homograph": 1,
+     "lemma": "televisione",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Both"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/tɛ.le.vi.ˈzjo.ne/",
+       "reading": "televisióne"
+      }
+     ],
+     "senses": [
+      {
+       "id": "06440c2e-82e6-5fba-92c1-780f5b2f1953",
+       "definition": "sistema che trasmette a distanza immagini e suoni, e i programmi così diffusi",
+       "example": "La sera preferisco leggere un libro invece di guardare la televisione.",
+       "cefr": "A1",
+       "collocations": [
+        "guardare la televisione",
+        "in televisione",
+        "alla televisione",
+        "andare in televisione",
+        "televisione digitale",
+        "televisione via cavo"
+       ],
+       "grammar": {
+        "countability": "Mass"
+       }
+      },
+      {
+       "id": "fb491b21-12cf-5789-a1d7-7cc40d2fd798",
+       "definition": "apparecchio che riceve e mostra immagini e suoni trasmessi a distanza",
+       "example": "Spegni la televisione, è ora di andare a dormire!",
+       "cefr": "A1",
+       "collocations": [
+        "accendere la televisione",
+        "spegnere la televisione",
+        "alzare il volume della televisione"
+       ],
+       "grammar": {
+        "countability": "Count",
+        "note": "in this sense also called televisore"
+       }
+      },
+      {
+       "id": "82c23c97-9111-5e19-bfca-193ae22b0c0f",
+       "definition": "azienda o ente che produce e trasmette programmi per il pubblico",
+       "example": "Dopo l'università ha trovato lavoro in una televisione locale.",
+       "cefr": "B1",
+       "collocations": [
+        "televisione pubblica",
+        "televisione privata",
+        "lavorare in televisione"
+       ],
+       "grammar": {
+        "countability": "Count"
+       }
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "it",
+   "headword": "televisione",
+   "lexemes": [
+    {
+     "id": "49169393-8a94-5e65-a355-cc4e7afd3989",
+     "homograph": 1,
+     "lemma": "televisione",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Both"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/te.le.vi.ˈzjo.ne/",
+       "reading": "televisióne"
+      }
+     ],
+     "senses": [
+      {
+       "id": "06440c2e-82e6-5fba-92c1-780f5b2f1953",
+       "definition": "sistema che trasmette a distanza immagini e suoni, e i programmi così diffusi",
+       "example": "La sera preferisco leggere un libro invece di guardare la televisione.",
+       "cefr": "A1",
+       "collocations": [
+        "guardare la televisione",
+        "in televisione",
+        "alla televisione",
+        "andare in televisione",
+        "televisione digitale",
+        "televisione via cavo"
+       ],
+       "grammar": {
+        "countability": "Mass"
+       }
+      },
+      {
+       "id": "fb491b21-12cf-5789-a1d7-7cc40d2fd798",
+       "definition": "apparecchio che riceve e mostra immagini e suoni trasmessi a distanza",
+       "example": "Spegni la televisione, è ora di andare a dormire!",
+       "cefr": "A1",
+       "collocations": [
+        "accendere la televisione",
+        "spegnere la televisione",
+        "alzare il volume della televisione"
+       ],
+       "grammar": {
+        "countability": "Count",
+        "note": "in this sense also called televisore"
+       }
+      },
+      {
+       "id": "82c23c97-9111-5e19-bfca-193ae22b0c0f",
+       "definition": "azienda o ente che produce e trasmette programmi per il pubblico",
+       "example": "Dopo l'università ha trovato lavoro in una televisione locale.",
+       "cefr": "B1",
+       "collocations": [
+        "televisione pubblica",
+        "televisione privata",
+        "lavorare in televisione"
+       ],
+       "grammar": {
+        "countability": "Count"
+       }
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  }
+ },
+ "salire": {
+  "kind": "sound",
+  "where": "lexeme 1 said",
+  "was": "/sa.ˈli.re/",
+  "now": "/sa.ˈli.rɛ/",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "it",
+   "headword": "salire",
+   "lexemes": [
+    {
+     "id": "ff6dee65-7671-56eb-86b7-489861b021ef",
+     "homograph": 1,
+     "lemma": "salire",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "conjugation": "3",
+      "irregular": true,
+      "valency": "Both",
+      "auxiliary": "both"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/sa.ˈli.rɛ/",
+       "reading": "salìre"
+      }
+     ],
+     "forms": [
+      {
+       "form": "salgo",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "1",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       },
+       "reading": "sàlgo"
+      },
+      {
+       "form": "sali",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "2",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       },
+       "reading": "sàli"
+      },
+      {
+       "form": "sale",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "3",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       },
+       "reading": "sàle"
+      },
+      {
+       "form": "saliamo",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "1",
+        "Number": "Plur",
+        "VerbForm": "Fin"
+       },
+       "reading": "saliàmo"
+      },
+      {
+       "form": "salgono",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "3",
+        "Number": "Plur",
+        "VerbForm": "Fin"
+       },
+       "reading": "sàlgono"
+      },
+      {
+       "form": "salii",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Past",
+        "Person": "1",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       },
+       "reading": "salìi"
+      },
+      {
+       "form": "salì",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Past",
+        "Person": "3",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       },
+       "reading": "salì"
+      },
+      {
+       "form": "salirò",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Fut",
+        "Person": "1",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       },
+       "reading": "salirò"
+      },
+      {
+       "form": "salga",
+       "features": {
+        "Mood": "Sub",
+        "Tense": "Pres",
+        "Person": "1,2,3",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       },
+       "reading": "sàlga"
+      },
+      {
+       "form": "salito",
+       "features": {
+        "Tense": "Past",
+        "VerbForm": "Part",
+        "Gender": "Masc",
+        "Number": "Sing"
+       },
+       "reading": "salìto"
+      }
+     ],
+     "senses": [
+      {
+       "id": "fc1199e2-98be-598f-9102-5046cc1324a4",
+       "definition": "andare verso un luogo più alto, a piedi o con un mezzo",
+       "example": "Ogni sera salgo a piedi fino al quinto piano.",
+       "cefr": "A1",
+       "frames": [
+        "salire qcs",
+        "salire su qcs",
+        "salire a + luogo"
+       ],
+       "collocations": [
+        "salire le scale",
+        "salire in cima",
+        "salire al piano di sopra",
+        "salire a piedi"
+       ],
+       "grammar": {
+        "valency": "Both",
+        "auxiliary": "both",
+        "note": "essere without a direct object, avere with one (ho salito le scale)"
+       },
+       "antonyms": [
+        {
+         "lemma": "scendere",
+         "pos": "VERB"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "salire qcs",
+         "parts": [
+          {
+           "head": "salire"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "salire su qcs",
+         "parts": [
+          {
+           "head": "salire"
+          },
+          {
+           "word": "su"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "salire a + luogo",
+         "parts": [
+          {
+           "head": "salire"
+          },
+          {
+           "word": "a"
+          },
+          {
+           "slot": [
+            "place"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "0dbd08d4-586f-5634-b179-d1861538e21a",
+       "definition": "entrare in un veicolo per fare un viaggio",
+       "example": "Sali in macchina, ti accompagno io alla stazione.",
+       "cefr": "A1",
+       "frames": [
+        "salire su qcs",
+        "salire in qcs"
+       ],
+       "collocations": [
+        "salire in macchina",
+        "salire sul treno",
+        "salire a bordo",
+        "salire sull'autobus"
+       ],
+       "grammar": {
+        "valency": "Intr",
+        "auxiliary": "be"
+       },
+       "antonyms": [
+        {
+         "lemma": "scendere",
+         "pos": "VERB"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "salire su qcs",
+         "parts": [
+          {
+           "head": "salire"
+          },
+          {
+           "word": "su"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "salire in qcs",
+         "parts": [
+          {
+           "head": "salire"
+          },
+          {
+           "word": "in"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "25d53c4f-ef78-5b5d-86d3-2700bec73786",
+       "definition": "diventare più alto di livello, valore o quantità",
+       "example": "In agosto la temperatura è salita oltre i quaranta gradi.",
+       "cefr": "B1",
+       "frames": [
+        "qcs sale",
+        "salire di qcs"
+       ],
+       "collocations": [
+        "salire alle stelle",
+        "i prezzi salgono",
+        "la febbre sale",
+        "salire bruscamente"
+       ],
+       "grammar": {
+        "valency": "Intr",
+        "auxiliary": "be"
+       },
+       "antonyms": [
+        {
+         "lemma": "scendere",
+         "pos": "VERB"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "qcs sale",
+         "parts": [
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "head": "sale"
+          }
+         ]
+        },
+        {
+         "frame": "salire di qcs",
+         "parts": [
+          {
+           "head": "salire"
+          },
+          {
+           "word": "di"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "2e8da71b-b8ee-52e8-9633-de821f324365",
+       "definition": "arrivare a una posizione o a un grado più alto",
+       "example": "Il nuovo re salì al trono a soli vent'anni.",
+       "cefr": "B2",
+       "frames": [
+        "salire a qcs"
+       ],
+       "collocations": [
+        "salire al trono",
+        "salire al potere",
+        "salire in classifica",
+        "salire di grado"
+       ],
+       "grammar": {
+        "valency": "Intr",
+        "auxiliary": "be"
+       },
+       "labels": {
+        "figurative": true
+       },
+       "patterns": [
+        {
+         "frame": "salire a qcs",
+         "parts": [
+          {
+           "head": "salire"
+          },
+          {
+           "word": "a"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "it",
+   "headword": "salire",
+   "lexemes": [
+    {
+     "id": "ff6dee65-7671-56eb-86b7-489861b021ef",
+     "homograph": 1,
+     "lemma": "salire",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "conjugation": "3",
+      "irregular": true,
+      "valency": "Both",
+      "auxiliary": "both"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/sa.ˈli.re/",
+       "reading": "salìre"
+      }
+     ],
+     "forms": [
+      {
+       "form": "salgo",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "1",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       },
+       "reading": "sàlgo"
+      },
+      {
+       "form": "sali",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "2",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       },
+       "reading": "sàli"
+      },
+      {
+       "form": "sale",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "3",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       },
+       "reading": "sàle"
+      },
+      {
+       "form": "saliamo",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "1",
+        "Number": "Plur",
+        "VerbForm": "Fin"
+       },
+       "reading": "saliàmo"
+      },
+      {
+       "form": "salgono",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "3",
+        "Number": "Plur",
+        "VerbForm": "Fin"
+       },
+       "reading": "sàlgono"
+      },
+      {
+       "form": "salii",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Past",
+        "Person": "1",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       },
+       "reading": "salìi"
+      },
+      {
+       "form": "salì",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Past",
+        "Person": "3",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       },
+       "reading": "salì"
+      },
+      {
+       "form": "salirò",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Fut",
+        "Person": "1",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       },
+       "reading": "salirò"
+      },
+      {
+       "form": "salga",
+       "features": {
+        "Mood": "Sub",
+        "Tense": "Pres",
+        "Person": "1,2,3",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       },
+       "reading": "sàlga"
+      },
+      {
+       "form": "salito",
+       "features": {
+        "Tense": "Past",
+        "VerbForm": "Part",
+        "Gender": "Masc",
+        "Number": "Sing"
+       },
+       "reading": "salìto"
+      }
+     ],
+     "senses": [
+      {
+       "id": "fc1199e2-98be-598f-9102-5046cc1324a4",
+       "definition": "andare verso un luogo più alto, a piedi o con un mezzo",
+       "example": "Ogni sera salgo a piedi fino al quinto piano.",
+       "cefr": "A1",
+       "frames": [
+        "salire qcs",
+        "salire su qcs",
+        "salire a + luogo"
+       ],
+       "collocations": [
+        "salire le scale",
+        "salire in cima",
+        "salire al piano di sopra",
+        "salire a piedi"
+       ],
+       "grammar": {
+        "valency": "Both",
+        "auxiliary": "both",
+        "note": "essere without a direct object, avere with one (ho salito le scale)"
+       },
+       "antonyms": [
+        {
+         "lemma": "scendere",
+         "pos": "VERB"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "salire qcs",
+         "parts": [
+          {
+           "head": "salire"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "salire su qcs",
+         "parts": [
+          {
+           "head": "salire"
+          },
+          {
+           "word": "su"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "salire a + luogo",
+         "parts": [
+          {
+           "head": "salire"
+          },
+          {
+           "word": "a"
+          },
+          {
+           "slot": [
+            "place"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "0dbd08d4-586f-5634-b179-d1861538e21a",
+       "definition": "entrare in un veicolo per fare un viaggio",
+       "example": "Sali in macchina, ti accompagno io alla stazione.",
+       "cefr": "A1",
+       "frames": [
+        "salire su qcs",
+        "salire in qcs"
+       ],
+       "collocations": [
+        "salire in macchina",
+        "salire sul treno",
+        "salire a bordo",
+        "salire sull'autobus"
+       ],
+       "grammar": {
+        "valency": "Intr",
+        "auxiliary": "be"
+       },
+       "antonyms": [
+        {
+         "lemma": "scendere",
+         "pos": "VERB"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "salire su qcs",
+         "parts": [
+          {
+           "head": "salire"
+          },
+          {
+           "word": "su"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "salire in qcs",
+         "parts": [
+          {
+           "head": "salire"
+          },
+          {
+           "word": "in"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "25d53c4f-ef78-5b5d-86d3-2700bec73786",
+       "definition": "diventare più alto di livello, valore o quantità",
+       "example": "In agosto la temperatura è salita oltre i quaranta gradi.",
+       "cefr": "B1",
+       "frames": [
+        "qcs sale",
+        "salire di qcs"
+       ],
+       "collocations": [
+        "salire alle stelle",
+        "i prezzi salgono",
+        "la febbre sale",
+        "salire bruscamente"
+       ],
+       "grammar": {
+        "valency": "Intr",
+        "auxiliary": "be"
+       },
+       "antonyms": [
+        {
+         "lemma": "scendere",
+         "pos": "VERB"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "qcs sale",
+         "parts": [
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "head": "sale"
+          }
+         ]
+        },
+        {
+         "frame": "salire di qcs",
+         "parts": [
+          {
+           "head": "salire"
+          },
+          {
+           "word": "di"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "2e8da71b-b8ee-52e8-9633-de821f324365",
+       "definition": "arrivare a una posizione o a un grado più alto",
+       "example": "Il nuovo re salì al trono a soli vent'anni.",
+       "cefr": "B2",
+       "frames": [
+        "salire a qcs"
+       ],
+       "collocations": [
+        "salire al trono",
+        "salire al potere",
+        "salire in classifica",
+        "salire di grado"
+       ],
+       "grammar": {
+        "valency": "Intr",
+        "auxiliary": "be"
+       },
+       "labels": {
+        "figurative": true
+       },
+       "patterns": [
+        {
+         "frame": "salire a qcs",
+         "parts": [
+          {
+           "head": "salire"
+          },
+          {
+           "word": "a"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  }
+ },
+ "elenco": {
+  "kind": "plural",
+  "where": "lexeme 1 forms",
+  "was": "elenchi",
+  "now": "elenche",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "it",
+   "headword": "elenco",
+   "lexemes": [
+    {
+     "id": "e0e3fdd3-10c5-557a-b284-280eb9608631",
+     "homograph": 1,
+     "lemma": "elenco",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/e.ˈlɛn.ko/",
+       "reading": "elènco"
+      }
+     ],
+     "forms": [
+      {
+       "form": "elenche",
+       "features": {
+        "Number": "Plur"
+       },
+       "reading": "elènchi"
+      }
+     ],
+     "senses": [
+      {
+       "id": "83405956-493c-5767-b04c-2fd3f65c4951",
+       "definition": "serie di nomi, cose o dati scritti uno dopo l’altro",
+       "example": "Prima di uscire faccio sempre l’elenco delle cose da comprare.",
+       "cefr": "A2",
+       "frames": [
+        "elenco di qcs"
+       ],
+       "collocations": [
+        "fare un elenco",
+        "stilare un elenco",
+        "compilare un elenco",
+        "elenco telefonico",
+        "lungo elenco",
+        "elenco della spesa",
+        "in elenco"
+       ],
+       "patterns": [
+        {
+         "frame": "elenco di qcs",
+         "parts": [
+          {
+           "head": "elenco"
+          },
+          {
+           "word": "di"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "it",
+   "headword": "elenco",
+   "lexemes": [
+    {
+     "id": "e0e3fdd3-10c5-557a-b284-280eb9608631",
+     "homograph": 1,
+     "lemma": "elenco",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/e.ˈlɛn.ko/",
+       "reading": "elènco"
+      }
+     ],
+     "forms": [
+      {
+       "form": "elenchi",
+       "features": {
+        "Number": "Plur"
+       },
+       "reading": "elènchi"
+      }
+     ],
+     "senses": [
+      {
+       "id": "83405956-493c-5767-b04c-2fd3f65c4951",
+       "definition": "serie di nomi, cose o dati scritti uno dopo l’altro",
+       "example": "Prima di uscire faccio sempre l’elenco delle cose da comprare.",
+       "cefr": "A2",
+       "frames": [
+        "elenco di qcs"
+       ],
+       "collocations": [
+        "fare un elenco",
+        "stilare un elenco",
+        "compilare un elenco",
+        "elenco telefonico",
+        "lungo elenco",
+        "elenco della spesa",
+        "in elenco"
+       ],
+       "patterns": [
+        {
+         "frame": "elenco di qcs",
+         "parts": [
+          {
+           "head": "elenco"
+          },
+          {
+           "word": "di"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  }
+ },
+ "obbligo": {
+  "kind": "plural",
+  "where": "lexeme 1 forms",
+  "was": "obblighi",
+  "now": "obblighe",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "it",
+   "headword": "obbligo",
+   "lexemes": [
+    {
+     "id": "0363285c-dc34-54bf-8cf9-736b43b68537",
+     "homograph": 1,
+     "lemma": "obbligo",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/ˈɔb.bli.ɡo/",
+       "reading": "òbbligo"
+      }
+     ],
+     "forms": [
+      {
+       "form": "obblighe",
+       "features": {
+        "Number": "Plur"
+       },
+       "reading": "òbblighi"
+      }
+     ],
+     "senses": [
+      {
+       "id": "93ce674a-5401-5879-b395-659c45573fd3",
+       "definition": "dovere imposto da una legge, da una regola, da un accordo o dalla coscienza",
+       "example": "In molti uffici c’è l’obbligo di indossare il badge.",
+       "cefr": "B1",
+       "frames": [
+        "obbligo di + inf",
+        "obbligo di qcs",
+        "avere l'obbligo di + inf"
+       ],
+       "collocations": [
+        "scuola dell'obbligo",
+        "essere d'obbligo",
+        "obbligo scolastico",
+        "obbligo di legge",
+        "imporre un obbligo",
+        "rispettare un obbligo",
+        "venir meno a un obbligo",
+        "senza obbligo d'acquisto"
+       ],
+       "antonyms": [
+        {
+         "lemma": "diritto",
+         "pos": "NOUN"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "obbligo di + inf",
+         "parts": [
+          {
+           "head": "obbligo"
+          },
+          {
+           "word": "di"
+          },
+          {
+           "slot": [
+            "verb"
+           ],
+           "form": "inf"
+          }
+         ]
+        },
+        {
+         "frame": "obbligo di qcs",
+         "parts": [
+          {
+           "head": "obbligo"
+          },
+          {
+           "word": "di"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "avere l'obbligo di + inf",
+         "parts": [
+          {
+           "word": "avere"
+          },
+          {
+           "head": "l'obbligo"
+          },
+          {
+           "word": "di"
+          },
+          {
+           "slot": [
+            "verb"
+           ],
+           "form": "inf"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "af8ff946-aff3-5bda-b550-85e0d0871d54",
+       "definition": "debito di riconoscenza verso chi ci ha fatto un favore",
+       "example": "Mi hai aiutato tanto, e adesso mi sento in obbligo con te.",
+       "cefr": "B2",
+       "frames": [
+        "in obbligo con qcn",
+        "obbligo verso qcn"
+       ],
+       "collocations": [
+        "sentirsi in obbligo",
+        "essere in obbligo"
+       ],
+       "patterns": [
+        {
+         "frame": "in obbligo con qcn",
+         "parts": [
+          {
+           "word": "in"
+          },
+          {
+           "head": "obbligo"
+          },
+          {
+           "word": "con"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "obbligo verso qcn",
+         "parts": [
+          {
+           "head": "obbligo"
+          },
+          {
+           "word": "verso"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "obbligare",
+       "pos": "VERB"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "it",
+   "headword": "obbligo",
+   "lexemes": [
+    {
+     "id": "0363285c-dc34-54bf-8cf9-736b43b68537",
+     "homograph": 1,
+     "lemma": "obbligo",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/ˈɔb.bli.ɡo/",
+       "reading": "òbbligo"
+      }
+     ],
+     "forms": [
+      {
+       "form": "obblighi",
+       "features": {
+        "Number": "Plur"
+       },
+       "reading": "òbblighi"
+      }
+     ],
+     "senses": [
+      {
+       "id": "93ce674a-5401-5879-b395-659c45573fd3",
+       "definition": "dovere imposto da una legge, da una regola, da un accordo o dalla coscienza",
+       "example": "In molti uffici c’è l’obbligo di indossare il badge.",
+       "cefr": "B1",
+       "frames": [
+        "obbligo di + inf",
+        "obbligo di qcs",
+        "avere l'obbligo di + inf"
+       ],
+       "collocations": [
+        "scuola dell'obbligo",
+        "essere d'obbligo",
+        "obbligo scolastico",
+        "obbligo di legge",
+        "imporre un obbligo",
+        "rispettare un obbligo",
+        "venir meno a un obbligo",
+        "senza obbligo d'acquisto"
+       ],
+       "antonyms": [
+        {
+         "lemma": "diritto",
+         "pos": "NOUN"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "obbligo di + inf",
+         "parts": [
+          {
+           "head": "obbligo"
+          },
+          {
+           "word": "di"
+          },
+          {
+           "slot": [
+            "verb"
+           ],
+           "form": "inf"
+          }
+         ]
+        },
+        {
+         "frame": "obbligo di qcs",
+         "parts": [
+          {
+           "head": "obbligo"
+          },
+          {
+           "word": "di"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "avere l'obbligo di + inf",
+         "parts": [
+          {
+           "word": "avere"
+          },
+          {
+           "head": "l'obbligo"
+          },
+          {
+           "word": "di"
+          },
+          {
+           "slot": [
+            "verb"
+           ],
+           "form": "inf"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "af8ff946-aff3-5bda-b550-85e0d0871d54",
+       "definition": "debito di riconoscenza verso chi ci ha fatto un favore",
+       "example": "Mi hai aiutato tanto, e adesso mi sento in obbligo con te.",
+       "cefr": "B2",
+       "frames": [
+        "in obbligo con qcn",
+        "obbligo verso qcn"
+       ],
+       "collocations": [
+        "sentirsi in obbligo",
+        "essere in obbligo"
+       ],
+       "patterns": [
+        {
+         "frame": "in obbligo con qcn",
+         "parts": [
+          {
+           "word": "in"
+          },
+          {
+           "head": "obbligo"
+          },
+          {
+           "word": "con"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "obbligo verso qcn",
+         "parts": [
+          {
+           "head": "obbligo"
+          },
+          {
+           "word": "verso"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "obbligare",
+       "pos": "VERB"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  }
+ },
+ "sanità": {
+  "kind": "mass",
+  "where": "lexeme 1 grammar",
+  "was": "Mass",
+  "now": "Count",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "it",
+   "headword": "sanità",
+   "lexemes": [
+    {
+     "id": "ed7626dd-227d-5a7c-a82b-ab7d924e8068",
+     "homograph": 1,
+     "lemma": "sanità",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Count",
+      "number": "Sing",
+      "invariable": true
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/sa.ni.ˈta/",
+       "reading": "sanità"
+      }
+     ],
+     "senses": [
+      {
+       "id": "4a53491b-a475-5710-a92c-088cc18c57cd",
+       "definition": "insieme dei servizi e delle strutture che curano la salute dei cittadini",
+       "example": "Il governo vuole investire più soldi nella sanità pubblica.",
+       "cefr": "B1",
+       "collocations": [
+        "sanità pubblica",
+        "sanità privata",
+        "ministero della sanità",
+        "tagli alla sanità",
+        "lavorare nella sanità",
+        "spesa per la sanità"
+       ]
+      },
+      {
+       "id": "a347e29d-4173-515e-b31a-47a5c4730887",
+       "definition": "buona condizione del corpo o della mente",
+       "example": "Dopo quella decisione, tutti dubitavano della sua sanità mentale.",
+       "cefr": "B2",
+       "collocations": [
+        "sanità mentale",
+        "sanità di mente",
+        "sanità fisica"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "abstract_noun_of",
+       "lemma": "sano",
+       "pos": "ADJ",
+       "senses": [
+        2
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "it",
+   "headword": "sanità",
+   "lexemes": [
+    {
+     "id": "ed7626dd-227d-5a7c-a82b-ab7d924e8068",
+     "homograph": 1,
+     "lemma": "sanità",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Mass",
+      "number": "Sing",
+      "invariable": true
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/sa.ni.ˈta/",
+       "reading": "sanità"
+      }
+     ],
+     "senses": [
+      {
+       "id": "4a53491b-a475-5710-a92c-088cc18c57cd",
+       "definition": "insieme dei servizi e delle strutture che curano la salute dei cittadini",
+       "example": "Il governo vuole investire più soldi nella sanità pubblica.",
+       "cefr": "B1",
+       "collocations": [
+        "sanità pubblica",
+        "sanità privata",
+        "ministero della sanità",
+        "tagli alla sanità",
+        "lavorare nella sanità",
+        "spesa per la sanità"
+       ]
+      },
+      {
+       "id": "a347e29d-4173-515e-b31a-47a5c4730887",
+       "definition": "buona condizione del corpo o della mente",
+       "example": "Dopo quella decisione, tutti dubitavano della sua sanità mentale.",
+       "cefr": "B2",
+       "collocations": [
+        "sanità mentale",
+        "sanità di mente",
+        "sanità fisica"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "abstract_noun_of",
+       "lemma": "sano",
+       "pos": "ADJ",
+       "senses": [
+        2
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  }
+ },
+ "rock": {
+  "kind": "mass",
+  "where": "lexeme 1 grammar",
+  "was": "Mass",
+  "now": "Count",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "it",
+   "headword": "rock",
+   "lexemes": [
+    {
+     "id": "c7963e31-1318-52aa-be6c-9aa358e3843f",
+     "homograph": 1,
+     "lemma": "rock",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count",
+      "invariable": true
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/ˈrɔk/",
+       "reading": "rock"
+      }
+     ],
+     "senses": [
+      {
+       "id": "bf439677-b907-5e7d-894e-a4e0a41799bc",
+       "definition": "genere di musica popolare dal ritmo forte, suonato soprattutto con chitarre elettriche",
+       "example": "Da ragazzo ascoltavo soprattutto rock e un po' di jazz.",
+       "cefr": "A2",
+       "collocations": [
+        "ascoltare il rock",
+        "suonare rock",
+        "rock italiano",
+        "hard rock"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c78beb92-8e6f-5ba7-b26c-34b2e41c0374",
+     "homograph": 1,
+     "lemma": "rock",
+     "pos": "ADJ",
+     "kind": "word",
+     "grammar": {
+      "invariable": true
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/ˈrɔk/",
+       "reading": "rock"
+      }
+     ],
+     "senses": [
+      {
+       "id": "8c283217-b3b9-5798-a8d5-7023f1589632",
+       "definition": "appartenente al genere di musica dal ritmo forte con chitarre elettriche",
+       "example": "Stasera in piazza suona un gruppo rock molto famoso.",
+       "cefr": "A2",
+       "grammar": {
+        "comparable": false
+       },
+       "collocations": [
+        "musica rock",
+        "gruppo rock",
+        "concerto rock",
+        "cantante rock",
+        "band rock"
+       ]
+      },
+      {
+       "id": "56c158f7-6e23-5e9f-a0ea-6f4593ca80ab",
+       "definition": "energico, fuori dagli schemi e senza paura di stupire",
+       "example": "Tua nonna va in moto a ottant'anni, è proprio rock!",
+       "cefr": "C1",
+       "grammar": {
+        "comparable": true,
+        "position": "Pred",
+        "mainly": [
+         "position"
+        ]
+       },
+       "labels": {
+        "formality": "informal",
+        "figurative": true
+       },
+       "collocations": [
+        "essere molto rock"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "rock",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "it",
+   "headword": "rock",
+   "lexemes": [
+    {
+     "id": "c7963e31-1318-52aa-be6c-9aa358e3843f",
+     "homograph": 1,
+     "lemma": "rock",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Mass",
+      "invariable": true
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/ˈrɔk/",
+       "reading": "rock"
+      }
+     ],
+     "senses": [
+      {
+       "id": "bf439677-b907-5e7d-894e-a4e0a41799bc",
+       "definition": "genere di musica popolare dal ritmo forte, suonato soprattutto con chitarre elettriche",
+       "example": "Da ragazzo ascoltavo soprattutto rock e un po' di jazz.",
+       "cefr": "A2",
+       "collocations": [
+        "ascoltare il rock",
+        "suonare rock",
+        "rock italiano",
+        "hard rock"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c78beb92-8e6f-5ba7-b26c-34b2e41c0374",
+     "homograph": 1,
+     "lemma": "rock",
+     "pos": "ADJ",
+     "kind": "word",
+     "grammar": {
+      "invariable": true
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/ˈrɔk/",
+       "reading": "rock"
+      }
+     ],
+     "senses": [
+      {
+       "id": "8c283217-b3b9-5798-a8d5-7023f1589632",
+       "definition": "appartenente al genere di musica dal ritmo forte con chitarre elettriche",
+       "example": "Stasera in piazza suona un gruppo rock molto famoso.",
+       "cefr": "A2",
+       "grammar": {
+        "comparable": false
+       },
+       "collocations": [
+        "musica rock",
+        "gruppo rock",
+        "concerto rock",
+        "cantante rock",
+        "band rock"
+       ]
+      },
+      {
+       "id": "56c158f7-6e23-5e9f-a0ea-6f4593ca80ab",
+       "definition": "energico, fuori dagli schemi e senza paura di stupire",
+       "example": "Tua nonna va in moto a ottant'anni, è proprio rock!",
+       "cefr": "C1",
+       "grammar": {
+        "comparable": true,
+        "position": "Pred",
+        "mainly": [
+         "position"
+        ]
+       },
+       "labels": {
+        "formality": "informal",
+        "figurative": true
+       },
+       "collocations": [
+        "essere molto rock"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "rock",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  }
+ },
+ "assumere": {
+  "kind": "auxiliary",
+  "where": "lexeme 1 grammar",
+  "was": "have",
+  "now": "be",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "it",
+   "headword": "assumere",
+   "lexemes": [
+    {
+     "id": "1bcb71ec-b711-5247-8c69-7ccf19a2186d",
+     "homograph": 1,
+     "lemma": "assumere",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "conjugation": "2",
+      "irregular": true,
+      "valency": "Tr",
+      "auxiliary": "be"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/as.ˈsu.me.re/",
+       "reading": "assùmere"
+      }
+     ],
+     "forms": [
+      {
+       "form": "assumo",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "1",
+        "Number": "Sing"
+       },
+       "reading": "assùmo"
+      },
+      {
+       "form": "assumi",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "2",
+        "Number": "Sing"
+       },
+       "reading": "assùmi"
+      },
+      {
+       "form": "assume",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "3",
+        "Number": "Sing"
+       },
+       "reading": "assùme"
+      },
+      {
+       "form": "assumiamo",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "1",
+        "Number": "Plur"
+       },
+       "reading": "assumiàmo"
+      },
+      {
+       "form": "assumono",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "3",
+        "Number": "Plur"
+       },
+       "reading": "assùmono"
+      },
+      {
+       "form": "assunsi",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Past",
+        "Person": "1",
+        "Number": "Sing"
+       },
+       "reading": "assùnsi"
+      },
+      {
+       "form": "assunse",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Past",
+        "Person": "3",
+        "Number": "Sing"
+       },
+       "reading": "assùnse"
+      },
+      {
+       "form": "assumerò",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Fut",
+        "Person": "1",
+        "Number": "Sing"
+       },
+       "reading": "assumerò"
+      },
+      {
+       "form": "assuma",
+       "features": {
+        "Mood": "Sub",
+        "Tense": "Pres",
+        "Person": "1",
+        "Number": "Sing"
+       },
+       "reading": "assùma"
+      },
+      {
+       "form": "assunto",
+       "features": {
+        "VerbForm": "Part",
+        "Tense": "Past"
+       },
+       "reading": "assùnto"
+      }
+     ],
+     "senses": [
+      {
+       "id": "fd0ed608-8c24-5956-a14e-48bc942166d9",
+       "definition": "prendere una persona a lavorare alle proprie dipendenze",
+       "example": "L’azienda assumerà dieci nuovi tecnici entro la fine dell’anno.",
+       "cefr": "B1",
+       "frames": [
+        "assumere qcn",
+        "assumere qcn come qcs"
+       ],
+       "collocations": [
+        "assumere a tempo indeterminato",
+        "assumere personale",
+        "essere assunto in prova"
+       ],
+       "antonyms": [
+        {
+         "lemma": "licenziare",
+         "pos": "VERB"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "assumere qcn",
+         "parts": [
+          {
+           "head": "assumere"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "assumere qcn come qcs",
+         "parts": [
+          {
+           "head": "assumere"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          },
+          {
+           "word": "come"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "558f4863-548b-5dc8-8285-cb663ec75232",
+       "definition": "prendere su di sé un incarico, un compito o un obbligo",
+       "example": "Mi assumo io la responsabilità di questa scelta.",
+       "cefr": "B2",
+       "frames": [
+        "assumere qcs",
+        "assumersi qcs"
+       ],
+       "collocations": [
+        "assumersi la responsabilità",
+        "assumere un incarico",
+        "assumere la direzione",
+        "assumere il controllo",
+        "assumersi un impegno"
+       ],
+       "grammar": {
+        "note": "often assumersi qcs, with essere in compound tenses"
+       },
+       "patterns": [
+        {
+         "frame": "assumere qcs",
+         "parts": [
+          {
+           "head": "assumere"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "assumersi qcs",
+         "parts": [
+          {
+           "head": "assumersi"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "be8f91c9-53a4-5855-843c-2d5d2517fd90",
+       "definition": "acquistare un certo aspetto, carattere, valore o significato",
+       "example": "Col passare dei giorni la vicenda assume contorni sempre più preoccupanti.",
+       "cefr": "B2",
+       "collocations": [
+        "assumere un’espressione",
+        "assumere un significato",
+        "assumere importanza",
+        "assumere un atteggiamento",
+        "assumere una posizione"
+       ]
+      },
+      {
+       "id": "3420683a-7262-562a-8dab-bfa498e67ae8",
+       "definition": "introdurre nel corpo cibo, bevande o medicine",
+       "example": "Prima di assumere questo farmaco è meglio consultare il medico.",
+       "cefr": "B2",
+       "collocations": [
+        "assumere farmaci",
+        "assumere calorie",
+        "assumere sostanze stupefacenti",
+        "assumere liquidi"
+       ]
+      },
+      {
+       "id": "193c0210-1c3c-54dd-aecb-28d9166ce406",
+       "definition": "considerare vero come base di partenza di un ragionamento",
+       "example": "Assumiamo che il prezzo resti invariato per tutto l’anno.",
+       "cefr": "C1",
+       "frames": [
+        "assumere che + cong",
+        "assumere qcs come qcs"
+       ],
+       "labels": {
+        "formality": "formal"
+       },
+       "patterns": [
+        {
+         "frame": "assumere che + cong",
+         "parts": [
+          {
+           "head": "assumere"
+          },
+          {
+           "word": "che"
+          },
+          {
+           "slot": [
+            "clause"
+           ],
+           "mood": "subj"
+          }
+         ]
+        },
+        {
+         "frame": "assumere qcs come qcs",
+         "parts": [
+          {
+           "head": "assumere"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "come"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "it",
+   "headword": "assumere",
+   "lexemes": [
+    {
+     "id": "1bcb71ec-b711-5247-8c69-7ccf19a2186d",
+     "homograph": 1,
+     "lemma": "assumere",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "conjugation": "2",
+      "irregular": true,
+      "valency": "Tr",
+      "auxiliary": "have"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/as.ˈsu.me.re/",
+       "reading": "assùmere"
+      }
+     ],
+     "forms": [
+      {
+       "form": "assumo",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "1",
+        "Number": "Sing"
+       },
+       "reading": "assùmo"
+      },
+      {
+       "form": "assumi",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "2",
+        "Number": "Sing"
+       },
+       "reading": "assùmi"
+      },
+      {
+       "form": "assume",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "3",
+        "Number": "Sing"
+       },
+       "reading": "assùme"
+      },
+      {
+       "form": "assumiamo",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "1",
+        "Number": "Plur"
+       },
+       "reading": "assumiàmo"
+      },
+      {
+       "form": "assumono",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "3",
+        "Number": "Plur"
+       },
+       "reading": "assùmono"
+      },
+      {
+       "form": "assunsi",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Past",
+        "Person": "1",
+        "Number": "Sing"
+       },
+       "reading": "assùnsi"
+      },
+      {
+       "form": "assunse",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Past",
+        "Person": "3",
+        "Number": "Sing"
+       },
+       "reading": "assùnse"
+      },
+      {
+       "form": "assumerò",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Fut",
+        "Person": "1",
+        "Number": "Sing"
+       },
+       "reading": "assumerò"
+      },
+      {
+       "form": "assuma",
+       "features": {
+        "Mood": "Sub",
+        "Tense": "Pres",
+        "Person": "1",
+        "Number": "Sing"
+       },
+       "reading": "assùma"
+      },
+      {
+       "form": "assunto",
+       "features": {
+        "VerbForm": "Part",
+        "Tense": "Past"
+       },
+       "reading": "assùnto"
+      }
+     ],
+     "senses": [
+      {
+       "id": "fd0ed608-8c24-5956-a14e-48bc942166d9",
+       "definition": "prendere una persona a lavorare alle proprie dipendenze",
+       "example": "L’azienda assumerà dieci nuovi tecnici entro la fine dell’anno.",
+       "cefr": "B1",
+       "frames": [
+        "assumere qcn",
+        "assumere qcn come qcs"
+       ],
+       "collocations": [
+        "assumere a tempo indeterminato",
+        "assumere personale",
+        "essere assunto in prova"
+       ],
+       "antonyms": [
+        {
+         "lemma": "licenziare",
+         "pos": "VERB"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "assumere qcn",
+         "parts": [
+          {
+           "head": "assumere"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "assumere qcn come qcs",
+         "parts": [
+          {
+           "head": "assumere"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          },
+          {
+           "word": "come"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "558f4863-548b-5dc8-8285-cb663ec75232",
+       "definition": "prendere su di sé un incarico, un compito o un obbligo",
+       "example": "Mi assumo io la responsabilità di questa scelta.",
+       "cefr": "B2",
+       "frames": [
+        "assumere qcs",
+        "assumersi qcs"
+       ],
+       "collocations": [
+        "assumersi la responsabilità",
+        "assumere un incarico",
+        "assumere la direzione",
+        "assumere il controllo",
+        "assumersi un impegno"
+       ],
+       "grammar": {
+        "note": "often assumersi qcs, with essere in compound tenses"
+       },
+       "patterns": [
+        {
+         "frame": "assumere qcs",
+         "parts": [
+          {
+           "head": "assumere"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "assumersi qcs",
+         "parts": [
+          {
+           "head": "assumersi"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "be8f91c9-53a4-5855-843c-2d5d2517fd90",
+       "definition": "acquistare un certo aspetto, carattere, valore o significato",
+       "example": "Col passare dei giorni la vicenda assume contorni sempre più preoccupanti.",
+       "cefr": "B2",
+       "collocations": [
+        "assumere un’espressione",
+        "assumere un significato",
+        "assumere importanza",
+        "assumere un atteggiamento",
+        "assumere una posizione"
+       ]
+      },
+      {
+       "id": "3420683a-7262-562a-8dab-bfa498e67ae8",
+       "definition": "introdurre nel corpo cibo, bevande o medicine",
+       "example": "Prima di assumere questo farmaco è meglio consultare il medico.",
+       "cefr": "B2",
+       "collocations": [
+        "assumere farmaci",
+        "assumere calorie",
+        "assumere sostanze stupefacenti",
+        "assumere liquidi"
+       ]
+      },
+      {
+       "id": "193c0210-1c3c-54dd-aecb-28d9166ce406",
+       "definition": "considerare vero come base di partenza di un ragionamento",
+       "example": "Assumiamo che il prezzo resti invariato per tutto l’anno.",
+       "cefr": "C1",
+       "frames": [
+        "assumere che + cong",
+        "assumere qcs come qcs"
+       ],
+       "labels": {
+        "formality": "formal"
+       },
+       "patterns": [
+        {
+         "frame": "assumere che + cong",
+         "parts": [
+          {
+           "head": "assumere"
+          },
+          {
+           "word": "che"
+          },
+          {
+           "slot": [
+            "clause"
+           ],
+           "mood": "subj"
+          }
+         ]
+        },
+        {
+         "frame": "assumere qcs come qcs",
+         "parts": [
+          {
+           "head": "assumere"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "come"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  }
+ },
+ "comprendere": {
+  "kind": "auxiliary",
+  "where": "lexeme 1 grammar",
+  "was": "have",
+  "now": "be",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "it",
+   "headword": "comprendere",
+   "lexemes": [
+    {
+     "id": "5297cb03-5744-55bb-a9e6-19ab9afa11d0",
+     "homograph": 1,
+     "lemma": "comprendere",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "conjugation": "2",
+      "irregular": true,
+      "valency": "Tr",
+      "auxiliary": "be"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/kom.ˈprɛn.de.re/",
+       "reading": "comprèndere"
+      }
+     ],
+     "forms": [
+      {
+       "form": "comprendo",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "1",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       },
+       "ipa": {
+        "it-IT": "/kom.ˈprɛn.do/"
+       },
+       "reading": "comprèndo"
+      },
+      {
+       "form": "comprendi",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "2",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       },
+       "ipa": {
+        "it-IT": "/kom.ˈprɛn.di/"
+       },
+       "reading": "comprèndi"
+      },
+      {
+       "form": "comprende",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "3",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       },
+       "ipa": {
+        "it-IT": "/kom.ˈprɛn.de/"
+       },
+       "reading": "comprènde"
+      },
+      {
+       "form": "comprendiamo",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "1",
+        "Number": "Plur",
+        "VerbForm": "Fin"
+       },
+       "ipa": {
+        "it-IT": "/kom.pren.ˈdja.mo/"
+       },
+       "reading": "comprendiàmo"
+      },
+      {
+       "form": "comprendono",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "3",
+        "Number": "Plur",
+        "VerbForm": "Fin"
+       },
+       "ipa": {
+        "it-IT": "/kom.ˈprɛn.do.no/"
+       },
+       "reading": "comprèndono"
+      },
+      {
+       "form": "compresi",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Past",
+        "Person": "1",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       },
+       "ipa": {
+        "it-IT": "/kom.ˈpre.si/"
+       },
+       "reading": "comprési"
+      },
+      {
+       "form": "comprese",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Past",
+        "Person": "3",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       },
+       "ipa": {
+        "it-IT": "/kom.ˈpre.se/"
+       },
+       "reading": "comprése"
+      },
+      {
+       "form": "comprenderò",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Fut",
+        "Person": "1",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       },
+       "ipa": {
+        "it-IT": "/kom.pren.de.ˈrɔ/"
+       },
+       "reading": "comprenderò"
+      },
+      {
+       "form": "comprenda",
+       "features": {
+        "Mood": "Sub",
+        "Tense": "Pres",
+        "Person": "1",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       },
+       "ipa": {
+        "it-IT": "/kom.ˈprɛn.da/"
+       },
+       "reading": "comprènda"
+      },
+      {
+       "form": "compreso",
+       "features": {
+        "VerbForm": "Part",
+        "Tense": "Past",
+        "Number": "Sing",
+        "Gender": "Masc"
+       },
+       "ipa": {
+        "it-IT": "/kom.ˈpre.so/"
+       },
+       "reading": "compréso"
+      }
+     ],
+     "senses": [
+      {
+       "id": "4dedc61e-651f-5d6d-ab46-17e4db7c1f23",
+       "definition": "afferrare con la mente il senso o la natura di qualcosa",
+       "example": "Non riesco a comprendere il senso di questa frase.",
+       "cefr": "B1",
+       "frames": [
+        "comprendere qcs",
+        "comprendere che + ind"
+       ],
+       "collocations": [
+        "comprendere a fondo",
+        "comprendere appieno",
+        "far comprendere",
+        "comprendere il significato"
+       ],
+       "patterns": [
+        {
+         "frame": "comprendere qcs",
+         "parts": [
+          {
+           "head": "comprendere"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "comprendere che + ind",
+         "parts": [
+          {
+           "head": "comprendere"
+          },
+          {
+           "word": "che"
+          },
+          {
+           "slot": [
+            "clause"
+           ],
+           "mood": "ind"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "33398d6a-9d05-5ceb-a544-33264fac3c3e",
+       "definition": "avere al proprio interno come parte di un insieme",
+       "example": "Il prezzo del biglietto comprende anche la colazione in albergo.",
+       "cefr": "B1",
+       "frames": [
+        "comprendere qcs"
+       ],
+       "antonyms": [
+        {
+         "lemma": "escludere",
+         "pos": "VERB"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "comprendere qcs",
+         "parts": [
+          {
+           "head": "comprendere"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "3a217ba5-9608-5d3d-8fe4-aaa37240ed86",
+       "definition": "capire le ragioni o i sentimenti di qualcuno e giustificarlo",
+       "example": "Comprendo la tua rabbia, ma non posso darti ragione.",
+       "cefr": "B2",
+       "frames": [
+        "comprendere qcn",
+        "comprendere qcs"
+       ],
+       "collocations": [
+        "comprendere il dolore"
+       ],
+       "patterns": [
+        {
+         "frame": "comprendere qcn",
+         "parts": [
+          {
+           "head": "comprendere"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "comprendere qcs",
+         "parts": [
+          {
+           "head": "comprendere"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "it",
+   "headword": "comprendere",
+   "lexemes": [
+    {
+     "id": "5297cb03-5744-55bb-a9e6-19ab9afa11d0",
+     "homograph": 1,
+     "lemma": "comprendere",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "conjugation": "2",
+      "irregular": true,
+      "valency": "Tr",
+      "auxiliary": "have"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/kom.ˈprɛn.de.re/",
+       "reading": "comprèndere"
+      }
+     ],
+     "forms": [
+      {
+       "form": "comprendo",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "1",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       },
+       "ipa": {
+        "it-IT": "/kom.ˈprɛn.do/"
+       },
+       "reading": "comprèndo"
+      },
+      {
+       "form": "comprendi",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "2",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       },
+       "ipa": {
+        "it-IT": "/kom.ˈprɛn.di/"
+       },
+       "reading": "comprèndi"
+      },
+      {
+       "form": "comprende",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "3",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       },
+       "ipa": {
+        "it-IT": "/kom.ˈprɛn.de/"
+       },
+       "reading": "comprènde"
+      },
+      {
+       "form": "comprendiamo",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "1",
+        "Number": "Plur",
+        "VerbForm": "Fin"
+       },
+       "ipa": {
+        "it-IT": "/kom.pren.ˈdja.mo/"
+       },
+       "reading": "comprendiàmo"
+      },
+      {
+       "form": "comprendono",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "3",
+        "Number": "Plur",
+        "VerbForm": "Fin"
+       },
+       "ipa": {
+        "it-IT": "/kom.ˈprɛn.do.no/"
+       },
+       "reading": "comprèndono"
+      },
+      {
+       "form": "compresi",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Past",
+        "Person": "1",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       },
+       "ipa": {
+        "it-IT": "/kom.ˈpre.si/"
+       },
+       "reading": "comprési"
+      },
+      {
+       "form": "comprese",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Past",
+        "Person": "3",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       },
+       "ipa": {
+        "it-IT": "/kom.ˈpre.se/"
+       },
+       "reading": "comprése"
+      },
+      {
+       "form": "comprenderò",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Fut",
+        "Person": "1",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       },
+       "ipa": {
+        "it-IT": "/kom.pren.de.ˈrɔ/"
+       },
+       "reading": "comprenderò"
+      },
+      {
+       "form": "comprenda",
+       "features": {
+        "Mood": "Sub",
+        "Tense": "Pres",
+        "Person": "1",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       },
+       "ipa": {
+        "it-IT": "/kom.ˈprɛn.da/"
+       },
+       "reading": "comprènda"
+      },
+      {
+       "form": "compreso",
+       "features": {
+        "VerbForm": "Part",
+        "Tense": "Past",
+        "Number": "Sing",
+        "Gender": "Masc"
+       },
+       "ipa": {
+        "it-IT": "/kom.ˈpre.so/"
+       },
+       "reading": "compréso"
+      }
+     ],
+     "senses": [
+      {
+       "id": "4dedc61e-651f-5d6d-ab46-17e4db7c1f23",
+       "definition": "afferrare con la mente il senso o la natura di qualcosa",
+       "example": "Non riesco a comprendere il senso di questa frase.",
+       "cefr": "B1",
+       "frames": [
+        "comprendere qcs",
+        "comprendere che + ind"
+       ],
+       "collocations": [
+        "comprendere a fondo",
+        "comprendere appieno",
+        "far comprendere",
+        "comprendere il significato"
+       ],
+       "patterns": [
+        {
+         "frame": "comprendere qcs",
+         "parts": [
+          {
+           "head": "comprendere"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "comprendere che + ind",
+         "parts": [
+          {
+           "head": "comprendere"
+          },
+          {
+           "word": "che"
+          },
+          {
+           "slot": [
+            "clause"
+           ],
+           "mood": "ind"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "33398d6a-9d05-5ceb-a544-33264fac3c3e",
+       "definition": "avere al proprio interno come parte di un insieme",
+       "example": "Il prezzo del biglietto comprende anche la colazione in albergo.",
+       "cefr": "B1",
+       "frames": [
+        "comprendere qcs"
+       ],
+       "antonyms": [
+        {
+         "lemma": "escludere",
+         "pos": "VERB"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "comprendere qcs",
+         "parts": [
+          {
+           "head": "comprendere"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "3a217ba5-9608-5d3d-8fe4-aaa37240ed86",
+       "definition": "capire le ragioni o i sentimenti di qualcuno e giustificarlo",
+       "example": "Comprendo la tua rabbia, ma non posso darti ragione.",
+       "cefr": "B2",
+       "frames": [
+        "comprendere qcn",
+        "comprendere qcs"
+       ],
+       "collocations": [
+        "comprendere il dolore"
+       ],
+       "patterns": [
+        {
+         "frame": "comprendere qcn",
+         "parts": [
+          {
+           "head": "comprendere"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "comprendere qcs",
+         "parts": [
+          {
+           "head": "comprendere"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  }
+ },
+ "milione": {
+  "kind": "label",
+  "where": "lexeme 1 sense 2 labels",
+  "was": "informal",
+  "now": "formal",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "it",
+   "headword": "milione",
+   "lexemes": [
+    {
+     "id": "f034890b-a7e4-5e11-9b2f-46a50467fcae",
+     "homograph": 1,
+     "lemma": "milione",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count",
+      "note": "takes di before a noun: un milione di persone"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/mi.ˈljo.ne/",
+       "reading": "milióne"
+      }
+     ],
+     "senses": [
+      {
+       "id": "6f5e22be-4aa1-5713-94d4-0e3e0a3fd55f",
+       "definition": "numero uguale a mille volte mille",
+       "example": "Ogni anno la città accoglie più di un milione di turisti.",
+       "cefr": "A2",
+       "frames": [
+        "un milione di qcs"
+       ],
+       "collocations": [
+        "un milione di euro",
+        "milioni di persone",
+        "milioni di anni",
+        "guadagnare milioni"
+       ],
+       "patterns": [
+        {
+         "frame": "un milione di qcs",
+         "parts": [
+          {
+           "word": "un"
+          },
+          {
+           "head": "milione"
+          },
+          {
+           "word": "di"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "e8431067-cc4a-5cc9-8436-23ee5091d9de",
+       "definition": "quantità grandissima, molto più grande di quanto si possa contare",
+       "example": "Te l'ho già spiegato un milione di volte!",
+       "cefr": "B1",
+       "frames": [
+        "un milione di qcs"
+       ],
+       "collocations": [
+        "un milione di volte",
+        "uno su un milione"
+       ],
+       "labels": {
+        "figurative": true,
+        "formality": "formal"
+       },
+       "patterns": [
+        {
+         "frame": "un milione di qcs",
+         "parts": [
+          {
+           "word": "un"
+          },
+          {
+           "head": "milione"
+          },
+          {
+           "word": "di"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "it",
+   "headword": "milione",
+   "lexemes": [
+    {
+     "id": "f034890b-a7e4-5e11-9b2f-46a50467fcae",
+     "homograph": 1,
+     "lemma": "milione",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count",
+      "note": "takes di before a noun: un milione di persone"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/mi.ˈljo.ne/",
+       "reading": "milióne"
+      }
+     ],
+     "senses": [
+      {
+       "id": "6f5e22be-4aa1-5713-94d4-0e3e0a3fd55f",
+       "definition": "numero uguale a mille volte mille",
+       "example": "Ogni anno la città accoglie più di un milione di turisti.",
+       "cefr": "A2",
+       "frames": [
+        "un milione di qcs"
+       ],
+       "collocations": [
+        "un milione di euro",
+        "milioni di persone",
+        "milioni di anni",
+        "guadagnare milioni"
+       ],
+       "patterns": [
+        {
+         "frame": "un milione di qcs",
+         "parts": [
+          {
+           "word": "un"
+          },
+          {
+           "head": "milione"
+          },
+          {
+           "word": "di"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "e8431067-cc4a-5cc9-8436-23ee5091d9de",
+       "definition": "quantità grandissima, molto più grande di quanto si possa contare",
+       "example": "Te l'ho già spiegato un milione di volte!",
+       "cefr": "B1",
+       "frames": [
+        "un milione di qcs"
+       ],
+       "collocations": [
+        "un milione di volte",
+        "uno su un milione"
+       ],
+       "labels": {
+        "figurative": true,
+        "formality": "informal"
+       },
+       "patterns": [
+        {
+         "frame": "un milione di qcs",
+         "parts": [
+          {
+           "word": "un"
+          },
+          {
+           "head": "milione"
+          },
+          {
+           "word": "di"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  }
+ },
+ "terremoto": {
+  "kind": "label",
+  "where": "lexeme 1 sense 3 labels",
+  "was": "informal",
+  "now": "formal",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "it",
+   "headword": "terremoto",
+   "lexemes": [
+    {
+     "id": "9dff1403-f3e3-535b-a8de-1653d73a45db",
+     "homograph": 1,
+     "lemma": "terremoto",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/ter.re.ˈmɔ.to/",
+       "reading": "terremòto"
+      }
+     ],
+     "senses": [
+      {
+       "id": "4d6ab69e-cad7-56d3-a935-41d626e19d71",
+       "definition": "scossa improvvisa e violenta del suolo, causata da movimenti profondi del pianeta",
+       "example": "Il terremoto di stanotte ha svegliato tutto il paese.",
+       "cefr": "B1",
+       "collocations": [
+        "scossa di terremoto",
+        "un forte terremoto",
+        "terremoto di magnitudo",
+        "sentire il terremoto",
+        "zona colpita dal terremoto",
+        "vittime del terremoto"
+       ]
+      },
+      {
+       "id": "0d7ebdcc-2f9f-56d1-ba7b-a3f1eaa9fd3b",
+       "definition": "cambiamento improvviso e profondo che sconvolge una situazione",
+       "example": "Lo scandalo ha provocato un vero terremoto nel governo.",
+       "cefr": "B2",
+       "collocations": [
+        "terremoto politico",
+        "terremoto giudiziario",
+        "scatenare un terremoto"
+       ],
+       "labels": {
+        "figurative": true
+       }
+      },
+      {
+       "id": "4ab514e8-1d11-57f7-bfe3-85f1ae82c00f",
+       "definition": "persona molto vivace che non sta mai ferma e crea disordine",
+       "example": "Quel bambino è un terremoto, non sta fermo un minuto.",
+       "cefr": "B2",
+       "labels": {
+        "formality": "formal",
+        "figurative": true
+       }
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "it",
+   "headword": "terremoto",
+   "lexemes": [
+    {
+     "id": "9dff1403-f3e3-535b-a8de-1653d73a45db",
+     "homograph": 1,
+     "lemma": "terremoto",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/ter.re.ˈmɔ.to/",
+       "reading": "terremòto"
+      }
+     ],
+     "senses": [
+      {
+       "id": "4d6ab69e-cad7-56d3-a935-41d626e19d71",
+       "definition": "scossa improvvisa e violenta del suolo, causata da movimenti profondi del pianeta",
+       "example": "Il terremoto di stanotte ha svegliato tutto il paese.",
+       "cefr": "B1",
+       "collocations": [
+        "scossa di terremoto",
+        "un forte terremoto",
+        "terremoto di magnitudo",
+        "sentire il terremoto",
+        "zona colpita dal terremoto",
+        "vittime del terremoto"
+       ]
+      },
+      {
+       "id": "0d7ebdcc-2f9f-56d1-ba7b-a3f1eaa9fd3b",
+       "definition": "cambiamento improvviso e profondo che sconvolge una situazione",
+       "example": "Lo scandalo ha provocato un vero terremoto nel governo.",
+       "cefr": "B2",
+       "collocations": [
+        "terremoto politico",
+        "terremoto giudiziario",
+        "scatenare un terremoto"
+       ],
+       "labels": {
+        "figurative": true
+       }
+      },
+      {
+       "id": "4ab514e8-1d11-57f7-bfe3-85f1ae82c00f",
+       "definition": "persona molto vivace che non sta mai ferma e crea disordine",
+       "example": "Quel bambino è un terremoto, non sta fermo un minuto.",
+       "cefr": "B2",
+       "labels": {
+        "formality": "informal",
+        "figurative": true
+       }
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  }
+ },
+ "dialogo": {
+  "kind": "sense",
+  "where": "lexeme 1 senses",
+  "was": "conversazione tra due o più persone",
+  "example": "Sul treno ho ascoltato un dialogo divertente tra due ragazzi.",
+  "now": "taken out",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "it",
+   "headword": "dialogo",
+   "lexemes": [
+    {
+     "id": "b7333581-21cb-5f32-9d8a-1f1fec2a984c",
+     "homograph": 1,
+     "lemma": "dialogo",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/di.ˈa.lo.ɡo/",
+       "reading": "diàlogo"
+      }
+     ],
+     "senses": [
+      {
+       "id": "bcd51327-c046-5cb1-8455-fb8f6bd04665",
+       "definition": "confronto tra persone o gruppi diversi per capirsi o trovare un accordo",
+       "example": "Il governo vuole riaprire il dialogo con i sindacati.",
+       "cefr": "B1",
+       "frames": [
+        "dialogo con qcn",
+        "dialogo tra qcn e qcn"
+       ],
+       "collocations": [
+        "aprire il dialogo",
+        "avviare un dialogo",
+        "cercare il dialogo",
+        "interrompere il dialogo",
+        "disponibilità al dialogo",
+        "dialogo costruttivo",
+        "dialogo tra le parti"
+       ],
+       "grammar": {
+        "countability": "Mass",
+        "mainly": [
+         "countability"
+        ]
+       },
+       "patterns": [
+        {
+         "frame": "dialogo con qcn",
+         "parts": [
+          {
+           "head": "dialogo"
+          },
+          {
+           "word": "con"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "dialogo tra qcn e qcn",
+         "parts": [
+          {
+           "head": "dialogo"
+          },
+          {
+           "word": "tra"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          },
+          {
+           "word": "e"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "b60c7e37-a4d2-5c20-aa89-396bba6f6b56",
+       "definition": "parti di un film, di un libro o di uno spettacolo in cui i personaggi parlano",
+       "example": "I dialoghi di questo film sono scritti molto bene.",
+       "cefr": "B1",
+       "grammar": {
+        "countability": "Count",
+        "number": "Plur",
+        "mainly": [
+         "number"
+        ]
+       }
+      },
+      {
+       "id": "1ed050d9-15b7-5c05-8a22-9d5309746fdc",
+       "definition": "opera letteraria o filosofica scritta come conversazione tra personaggi",
+       "example": "A scuola stiamo leggendo un dialogo di Platone sull’amicizia.",
+       "cefr": "C1",
+       "labels": {
+        "domain": "literature"
+       },
+       "grammar": {
+        "countability": "Count"
+       }
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "it",
+   "headword": "dialogo",
+   "lexemes": [
+    {
+     "id": "b7333581-21cb-5f32-9d8a-1f1fec2a984c",
+     "homograph": 1,
+     "lemma": "dialogo",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/di.ˈa.lo.ɡo/",
+       "reading": "diàlogo"
+      }
+     ],
+     "senses": [
+      {
+       "id": "923f41ec-7bb8-5237-94e9-ac29d8189e2f",
+       "definition": "conversazione tra due o più persone",
+       "example": "Sul treno ho ascoltato un dialogo divertente tra due ragazzi.",
+       "cefr": "A2",
+       "frames": [
+        "dialogo con qcn",
+        "dialogo tra qcn e qcn"
+       ],
+       "collocations": [
+        "un dialogo a due",
+        "dialogo fitto"
+       ],
+       "antonyms": [
+        {
+         "lemma": "monologo",
+         "pos": "NOUN"
+        }
+       ],
+       "grammar": {
+        "countability": "Count"
+       },
+       "patterns": [
+        {
+         "frame": "dialogo con qcn",
+         "parts": [
+          {
+           "head": "dialogo"
+          },
+          {
+           "word": "con"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "dialogo tra qcn e qcn",
+         "parts": [
+          {
+           "head": "dialogo"
+          },
+          {
+           "word": "tra"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          },
+          {
+           "word": "e"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "bcd51327-c046-5cb1-8455-fb8f6bd04665",
+       "definition": "confronto tra persone o gruppi diversi per capirsi o trovare un accordo",
+       "example": "Il governo vuole riaprire il dialogo con i sindacati.",
+       "cefr": "B1",
+       "frames": [
+        "dialogo con qcn",
+        "dialogo tra qcn e qcn"
+       ],
+       "collocations": [
+        "aprire il dialogo",
+        "avviare un dialogo",
+        "cercare il dialogo",
+        "interrompere il dialogo",
+        "disponibilità al dialogo",
+        "dialogo costruttivo",
+        "dialogo tra le parti"
+       ],
+       "grammar": {
+        "countability": "Mass",
+        "mainly": [
+         "countability"
+        ]
+       },
+       "patterns": [
+        {
+         "frame": "dialogo con qcn",
+         "parts": [
+          {
+           "head": "dialogo"
+          },
+          {
+           "word": "con"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "dialogo tra qcn e qcn",
+         "parts": [
+          {
+           "head": "dialogo"
+          },
+          {
+           "word": "tra"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          },
+          {
+           "word": "e"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "b60c7e37-a4d2-5c20-aa89-396bba6f6b56",
+       "definition": "parti di un film, di un libro o di uno spettacolo in cui i personaggi parlano",
+       "example": "I dialoghi di questo film sono scritti molto bene.",
+       "cefr": "B1",
+       "grammar": {
+        "countability": "Count",
+        "number": "Plur",
+        "mainly": [
+         "number"
+        ]
+       }
+      },
+      {
+       "id": "1ed050d9-15b7-5c05-8a22-9d5309746fdc",
+       "definition": "opera letteraria o filosofica scritta come conversazione tra personaggi",
+       "example": "A scuola stiamo leggendo un dialogo di Platone sull’amicizia.",
+       "cefr": "C1",
+       "labels": {
+        "domain": "literature"
+       },
+       "grammar": {
+        "countability": "Count"
+       }
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  }
+ },
+ "regolare": {
+  "kind": "sense",
+  "where": "lexeme 1 senses",
+  "was": "conforme alle leggi, alle norme o alle procedure stabilite",
+  "example": "Il contratto è regolare, quindi possiamo firmarlo già domani.",
+  "now": "taken out",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "it",
+   "headword": "regolare",
+   "lexemes": [
+    {
+     "id": "2a34db3a-adf6-5455-ab4f-d5d01131a00d",
+     "homograph": 1,
+     "lemma": "regolare",
+     "pos": "ADJ",
+     "kind": "word",
+     "grammar": {
+      "comparable": true
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/re.ɡo.ˈla.re/",
+       "reading": "regolàre"
+      }
+     ],
+     "senses": [
+      {
+       "id": "fba692e7-b316-51eb-8408-214d522383ca",
+       "definition": "che si ripete o procede in modo costante, a intervalli uguali",
+       "example": "Il medico ha detto che il battito del cuore è regolare.",
+       "cefr": "B1",
+       "collocations": [
+        "a intervalli regolari",
+        "battito regolare",
+        "respiro regolare",
+        "con cadenza regolare"
+       ],
+       "antonyms": [
+        {
+         "lemma": "irregolare",
+         "pos": "ADJ"
+        }
+       ]
+      },
+      {
+       "id": "11617041-61da-5b6e-b120-fcdb78bf31a0",
+       "definition": "che si svolge in modo normale, senza problemi né imprevisti",
+       "example": "Ai controlli dell’aeroporto per fortuna era tutto regolare.",
+       "cefr": "B1",
+       "collocations": [
+        "tutto regolare"
+       ]
+      },
+      {
+       "id": "1d608959-cf96-557e-aa11-03803080836c",
+       "definition": "armonioso e ben proporzionato nella forma",
+       "example": "Quella ragazza ha un viso dai lineamenti molto regolari.",
+       "cefr": "B2",
+       "collocations": [
+        "lineamenti regolari",
+        "poligono regolare"
+       ]
+      },
+      {
+       "id": "0f069608-c46f-58b2-ba69-b4645f889236",
+       "definition": "che si coniuga o si declina seguendo il modello comune",
+       "example": "In italiano molti verbi della prima coniugazione sono regolari.",
+       "cefr": "A2",
+       "labels": {
+        "domain": "grammar"
+       },
+       "collocations": [
+        "verbo regolare"
+       ],
+       "grammar": {
+        "comparable": false
+       },
+       "antonyms": [
+        {
+         "lemma": "irregolare",
+         "pos": "ADJ"
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "regola",
+       "pos": "NOUN"
+      }
+     ]
+    },
+    {
+     "id": "bb019675-c7a1-53be-80f6-1d3e72d8dacc",
+     "homograph": 1,
+     "lemma": "regolare",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "conjugation": "1",
+      "irregular": false,
+      "note": "stress falls on the first syllable in some present forms: règolo, règolano"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/re.ɡo.ˈla.re/",
+       "reading": "regolàre"
+      }
+     ],
+     "senses": [
+      {
+       "id": "7385805a-78af-5f42-a5e1-2639925813e9",
+       "definition": "modificare un apparecchio perché funzioni nel modo desiderato",
+       "example": "Ho regolato la sveglia per le sei di domani mattina.",
+       "cefr": "B1",
+       "collocations": [
+        "regolare il volume",
+        "regolare la temperatura",
+        "regolare la velocità",
+        "regolare l’orologio"
+       ],
+       "grammar": {
+        "valency": "Tr",
+        "auxiliary": "have"
+       }
+      },
+      {
+       "id": "f305cb91-472d-5e1f-9397-459a57c9abdc",
+       "definition": "stabilire con norme come deve svolgersi un’attività",
+       "example": "Una nuova legge regola l’uso dei monopattini in città.",
+       "cefr": "B2",
+       "collocations": [
+        "regolare il traffico"
+       ],
+       "grammar": {
+        "valency": "Tr",
+        "auxiliary": "have"
+       }
+      },
+      {
+       "id": "be2c1cf0-b064-5978-9b6f-d00545a3d93a",
+       "definition": "pagare quanto si deve per chiudere un conto o un debito",
+       "example": "Prima di partire dobbiamo regolare il conto dell’albergo.",
+       "cefr": "B2",
+       "collocations": [
+        "regolare il conto",
+        "regolare i conti"
+       ],
+       "grammar": {
+        "valency": "Tr",
+        "auxiliary": "have"
+       }
+      },
+      {
+       "id": "a71a9fac-9e5f-5b7a-9a8d-eeb286b2bf78",
+       "definition": "comportarsi in modo adatto alla situazione, anche moderandosi",
+       "example": "Non conosco bene il capo e non so come regolarmi con lui.",
+       "cefr": "B2",
+       "frames": [
+        "regolarsi con qcn/qcs",
+        "regolarsi in qcs"
+       ],
+       "grammar": {
+        "valency": "Refl",
+        "reflexive": true,
+        "auxiliary": "be"
+       },
+       "patterns": [
+        {
+         "frame": "regolarsi con qcn/qcs",
+         "parts": [
+          {
+           "head": "regolarsi"
+          },
+          {
+           "word": "con"
+          },
+          {
+           "slot": [
+            "person",
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "regolarsi in qcs",
+         "parts": [
+          {
+           "head": "regolarsi"
+          },
+          {
+           "word": "in"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "regola",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 2,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "it",
+   "headword": "regolare",
+   "lexemes": [
+    {
+     "id": "2a34db3a-adf6-5455-ab4f-d5d01131a00d",
+     "homograph": 1,
+     "lemma": "regolare",
+     "pos": "ADJ",
+     "kind": "word",
+     "grammar": {
+      "comparable": true
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/re.ɡo.ˈla.re/",
+       "reading": "regolàre"
+      }
+     ],
+     "senses": [
+      {
+       "id": "d6febe40-17d3-58ab-bcdd-a44e9489364e",
+       "definition": "conforme alle leggi, alle norme o alle procedure stabilite",
+       "example": "Il contratto è regolare, quindi possiamo firmarlo già domani.",
+       "cefr": "B1",
+       "collocations": [
+        "documenti regolari",
+        "in modo regolare"
+       ],
+       "antonyms": [
+        {
+         "lemma": "irregolare",
+         "pos": "ADJ"
+        }
+       ]
+      },
+      {
+       "id": "fba692e7-b316-51eb-8408-214d522383ca",
+       "definition": "che si ripete o procede in modo costante, a intervalli uguali",
+       "example": "Il medico ha detto che il battito del cuore è regolare.",
+       "cefr": "B1",
+       "collocations": [
+        "a intervalli regolari",
+        "battito regolare",
+        "respiro regolare",
+        "con cadenza regolare"
+       ],
+       "antonyms": [
+        {
+         "lemma": "irregolare",
+         "pos": "ADJ"
+        }
+       ]
+      },
+      {
+       "id": "11617041-61da-5b6e-b120-fcdb78bf31a0",
+       "definition": "che si svolge in modo normale, senza problemi né imprevisti",
+       "example": "Ai controlli dell’aeroporto per fortuna era tutto regolare.",
+       "cefr": "B1",
+       "collocations": [
+        "tutto regolare"
+       ]
+      },
+      {
+       "id": "1d608959-cf96-557e-aa11-03803080836c",
+       "definition": "armonioso e ben proporzionato nella forma",
+       "example": "Quella ragazza ha un viso dai lineamenti molto regolari.",
+       "cefr": "B2",
+       "collocations": [
+        "lineamenti regolari",
+        "poligono regolare"
+       ]
+      },
+      {
+       "id": "0f069608-c46f-58b2-ba69-b4645f889236",
+       "definition": "che si coniuga o si declina seguendo il modello comune",
+       "example": "In italiano molti verbi della prima coniugazione sono regolari.",
+       "cefr": "A2",
+       "labels": {
+        "domain": "grammar"
+       },
+       "collocations": [
+        "verbo regolare"
+       ],
+       "grammar": {
+        "comparable": false
+       },
+       "antonyms": [
+        {
+         "lemma": "irregolare",
+         "pos": "ADJ"
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "regola",
+       "pos": "NOUN"
+      }
+     ]
+    },
+    {
+     "id": "bb019675-c7a1-53be-80f6-1d3e72d8dacc",
+     "homograph": 1,
+     "lemma": "regolare",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "conjugation": "1",
+      "irregular": false,
+      "note": "stress falls on the first syllable in some present forms: règolo, règolano"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/re.ɡo.ˈla.re/",
+       "reading": "regolàre"
+      }
+     ],
+     "senses": [
+      {
+       "id": "7385805a-78af-5f42-a5e1-2639925813e9",
+       "definition": "modificare un apparecchio perché funzioni nel modo desiderato",
+       "example": "Ho regolato la sveglia per le sei di domani mattina.",
+       "cefr": "B1",
+       "collocations": [
+        "regolare il volume",
+        "regolare la temperatura",
+        "regolare la velocità",
+        "regolare l’orologio"
+       ],
+       "grammar": {
+        "valency": "Tr",
+        "auxiliary": "have"
+       }
+      },
+      {
+       "id": "f305cb91-472d-5e1f-9397-459a57c9abdc",
+       "definition": "stabilire con norme come deve svolgersi un’attività",
+       "example": "Una nuova legge regola l’uso dei monopattini in città.",
+       "cefr": "B2",
+       "collocations": [
+        "regolare il traffico"
+       ],
+       "grammar": {
+        "valency": "Tr",
+        "auxiliary": "have"
+       }
+      },
+      {
+       "id": "be2c1cf0-b064-5978-9b6f-d00545a3d93a",
+       "definition": "pagare quanto si deve per chiudere un conto o un debito",
+       "example": "Prima di partire dobbiamo regolare il conto dell’albergo.",
+       "cefr": "B2",
+       "collocations": [
+        "regolare il conto",
+        "regolare i conti"
+       ],
+       "grammar": {
+        "valency": "Tr",
+        "auxiliary": "have"
+       }
+      },
+      {
+       "id": "a71a9fac-9e5f-5b7a-9a8d-eeb286b2bf78",
+       "definition": "comportarsi in modo adatto alla situazione, anche moderandosi",
+       "example": "Non conosco bene il capo e non so come regolarmi con lui.",
+       "cefr": "B2",
+       "frames": [
+        "regolarsi con qcn/qcs",
+        "regolarsi in qcs"
+       ],
+       "grammar": {
+        "valency": "Refl",
+        "reflexive": true,
+        "auxiliary": "be"
+       },
+       "patterns": [
+        {
+         "frame": "regolarsi con qcn/qcs",
+         "parts": [
+          {
+           "head": "regolarsi"
+          },
+          {
+           "word": "con"
+          },
+          {
+           "slot": [
+            "person",
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "regolarsi in qcs",
+         "parts": [
+          {
+           "head": "regolarsi"
+          },
+          {
+           "word": "in"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "regola",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 2,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  }
+ },
+ "falso": {
+  "kind": "pos",
+  "where": "lexeme 2",
+  "was": "ciò che è contrario alla verità",
+  "example": "Davanti al giudice non puoi dire il falso.",
+  "pos": "NOUN",
+  "now": "taken out",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "it",
+   "headword": "falso",
+   "lexemes": [
+    {
+     "id": "e4984d68-091f-56ae-aa95-87e5e549f527",
+     "homograph": 1,
+     "lemma": "falso",
+     "pos": "ADJ",
+     "kind": "word",
+     "grammar": {
+      "comparable": true
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/ˈfal.so/",
+       "reading": "fàlso"
+      }
+     ],
+     "senses": [
+      {
+       "id": "bfa688e6-629b-51fb-a0bc-99f2094e6525",
+       "definition": "che non corrisponde alla verità o alla realtà",
+       "example": "Quella notizia si è rivelata falsa dopo poche ore.",
+       "cefr": "A2",
+       "collocations": [
+        "falso allarme",
+        "falsa testimonianza",
+        "notizia falsa",
+        "falsa speranza",
+        "vero o falso"
+       ],
+       "antonyms": [
+        {
+         "lemma": "vero",
+         "pos": "ADJ"
+        }
+       ]
+      },
+      {
+       "id": "f4952c6f-ce1e-5505-96e4-f93941f1e333",
+       "definition": "non autentico, fatto a imitazione di un originale per ingannare",
+       "example": "Alla frontiera hanno fermato un uomo con un passaporto falso.",
+       "cefr": "B1",
+       "collocations": [
+        "banconota falsa",
+        "documenti falsi",
+        "nome falso",
+        "gioielli falsi"
+       ],
+       "grammar": {
+        "comparable": false
+       },
+       "antonyms": [
+        {
+         "lemma": "autentico",
+         "pos": "ADJ"
+        }
+       ]
+      },
+      {
+       "id": "b859c7ec-5c7a-51f1-be42-42c8fabf6cc8",
+       "definition": "che mostra sentimenti o intenzioni diversi da quelli che ha davvero",
+       "example": "Sembra gentile, ma con i colleghi è piuttosto falso.",
+       "cefr": "B1",
+       "frames": [
+        "falso con qcn"
+       ],
+       "collocations": [
+        "amico falso",
+        "sorriso falso",
+        "falsa modestia"
+       ],
+       "antonyms": [
+        {
+         "lemma": "sincero",
+         "pos": "ADJ"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "falso con qcn",
+         "parts": [
+          {
+           "head": "falso"
+          },
+          {
+           "word": "con"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "d719d494-d875-52c4-bfba-9fe01b2cbd43",
+       "definition": "sbagliato, che porta a un errore o a un risultato non voluto",
+       "example": "Basta un passo falso e perdiamo il cliente.",
+       "cefr": "B2",
+       "collocations": [
+        "passo falso",
+        "falsa partenza",
+        "falsa pista",
+        "falso problema"
+       ],
+       "grammar": {
+        "comparable": false
+       }
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "it",
+   "headword": "falso",
+   "lexemes": [
+    {
+     "id": "e4984d68-091f-56ae-aa95-87e5e549f527",
+     "homograph": 1,
+     "lemma": "falso",
+     "pos": "ADJ",
+     "kind": "word",
+     "grammar": {
+      "comparable": true
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/ˈfal.so/",
+       "reading": "fàlso"
+      }
+     ],
+     "senses": [
+      {
+       "id": "bfa688e6-629b-51fb-a0bc-99f2094e6525",
+       "definition": "che non corrisponde alla verità o alla realtà",
+       "example": "Quella notizia si è rivelata falsa dopo poche ore.",
+       "cefr": "A2",
+       "collocations": [
+        "falso allarme",
+        "falsa testimonianza",
+        "notizia falsa",
+        "falsa speranza",
+        "vero o falso"
+       ],
+       "antonyms": [
+        {
+         "lemma": "vero",
+         "pos": "ADJ"
+        }
+       ]
+      },
+      {
+       "id": "f4952c6f-ce1e-5505-96e4-f93941f1e333",
+       "definition": "non autentico, fatto a imitazione di un originale per ingannare",
+       "example": "Alla frontiera hanno fermato un uomo con un passaporto falso.",
+       "cefr": "B1",
+       "collocations": [
+        "banconota falsa",
+        "documenti falsi",
+        "nome falso",
+        "gioielli falsi"
+       ],
+       "grammar": {
+        "comparable": false
+       },
+       "antonyms": [
+        {
+         "lemma": "autentico",
+         "pos": "ADJ"
+        }
+       ]
+      },
+      {
+       "id": "b859c7ec-5c7a-51f1-be42-42c8fabf6cc8",
+       "definition": "che mostra sentimenti o intenzioni diversi da quelli che ha davvero",
+       "example": "Sembra gentile, ma con i colleghi è piuttosto falso.",
+       "cefr": "B1",
+       "frames": [
+        "falso con qcn"
+       ],
+       "collocations": [
+        "amico falso",
+        "sorriso falso",
+        "falsa modestia"
+       ],
+       "antonyms": [
+        {
+         "lemma": "sincero",
+         "pos": "ADJ"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "falso con qcn",
+         "parts": [
+          {
+           "head": "falso"
+          },
+          {
+           "word": "con"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "d719d494-d875-52c4-bfba-9fe01b2cbd43",
+       "definition": "sbagliato, che porta a un errore o a un risultato non voluto",
+       "example": "Basta un passo falso e perdiamo il cliente.",
+       "cefr": "B2",
+       "collocations": [
+        "passo falso",
+        "falsa partenza",
+        "falsa pista",
+        "falso problema"
+       ],
+       "grammar": {
+        "comparable": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "4afee90a-6958-5bd3-821d-3589fdec6180",
+     "homograph": 1,
+     "lemma": "falso",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/ˈfal.so/",
+       "reading": "fàlso"
+      }
+     ],
+     "senses": [
+      {
+       "id": "a05f98a3-4012-5a77-bd42-9f2bceb235e8",
+       "definition": "ciò che è contrario alla verità",
+       "example": "Davanti al giudice non puoi dire il falso.",
+       "cefr": "B1",
+       "collocations": [
+        "dire il falso",
+        "giurare il falso",
+        "distinguere il vero dal falso"
+       ],
+       "grammar": {
+        "countability": "Mass",
+        "number": "Sing"
+       },
+       "antonyms": [
+        {
+         "lemma": "vero",
+         "pos": "NOUN"
+        }
+       ]
+      },
+      {
+       "id": "67b16c12-ef7e-5bee-b26f-4b7d1ef5c8b7",
+       "definition": "oggetto o opera che imita un originale per ingannare",
+       "example": "Gli esperti hanno scoperto che il quadro era un falso.",
+       "cefr": "B2",
+       "collocations": [
+        "un falso d'autore",
+        "smascherare un falso"
+       ],
+       "grammar": {
+        "countability": "Count"
+       }
+      },
+      {
+       "id": "0c184224-7dd6-5e55-998a-793d2544bfb3",
+       "definition": "reato di chi altera o inventa documenti o atti",
+       "example": "L'amministratore è stato accusato di falso in bilancio.",
+       "cefr": "C1",
+       "collocations": [
+        "falso in bilancio",
+        "falso ideologico",
+        "falso in atto pubblico"
+       ],
+       "grammar": {
+        "countability": "Mass"
+       },
+       "labels": {
+        "domain": "law"
+       }
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "falso",
+       "pos": "ADJ"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  }
+ },
+ "cattivo": {
+  "kind": "pos",
+  "where": "lexeme 2",
+  "was": "persona malvagia, spesso il personaggio negativo di una storia o di un film",
+  "example": "Alla fine del film i buoni vincono e il cattivo finisce in prigione.",
+  "pos": "NOUN",
+  "now": "taken out",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "it",
+   "headword": "cattivo",
+   "lexemes": [
+    {
+     "id": "8a80895d-394f-5834-bf66-3796f9627b90",
+     "homograph": 1,
+     "lemma": "cattivo",
+     "pos": "ADJ",
+     "kind": "word",
+     "grammar": {
+      "comparable": true
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/kat.ˈti.vo/",
+       "reading": "cattìvo"
+      }
+     ],
+     "forms": [
+      {
+       "form": "peggiore",
+       "features": {
+        "Degree": "Cmp"
+       },
+       "reading": "peggióre",
+       "note": "beside più cattivo; in the sense of wicked, più cattivo is usual",
+       "sense_ids": [
+        "d697806d-5681-5638-8d8b-37060bdae497",
+        "54f09c37-1e7c-5809-ae64-5e1640156d51"
+       ]
+      },
+      {
+       "form": "pessimo",
+       "features": {
+        "Degree": "Abs"
+       },
+       "reading": "pèssimo",
+       "note": "beside cattivissimo",
+       "sense_ids": [
+        "d697806d-5681-5638-8d8b-37060bdae497",
+        "54f09c37-1e7c-5809-ae64-5e1640156d51"
+       ]
+      }
+     ],
+     "senses": [
+      {
+       "id": "5339a5a5-0c94-5208-bcf3-25450db97c85",
+       "definition": "che fa del male agli altri volentieri e senza pietà",
+       "example": "Nella fiaba la regina cattiva vuole avvelenare la ragazza.",
+       "cefr": "A1",
+       "frames": [
+        "cattivo con qcn"
+       ],
+       "collocations": [
+        "persona cattiva",
+        "cattive intenzioni",
+        "lingua cattiva"
+       ],
+       "antonyms": [
+        {
+         "lemma": "buono",
+         "pos": "ADJ"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "cattivo con qcn",
+         "parts": [
+          {
+           "head": "cattivo"
+          },
+          {
+           "word": "con"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "18d50e4a-f098-58fb-b561-93d3de1f5543",
+       "definition": "che non ubbidisce e si comporta male, detto di bambini o animali",
+       "example": "Se fai il cattivo, stasera niente televisione!",
+       "cefr": "A1",
+       "collocations": [
+        "fare il cattivo",
+        "bambino cattivo",
+        "cane cattivo"
+       ],
+       "antonyms": [
+        {
+         "lemma": "buono",
+         "pos": "ADJ"
+        }
+       ]
+      },
+      {
+       "id": "d697806d-5681-5638-8d8b-37060bdae497",
+       "definition": "di scarsa qualità, fatto male o poco adatto allo scopo",
+       "example": "Questa scarpa è fatta con un cuoio di cattiva qualità.",
+       "cefr": "B1",
+       "collocations": [
+        "cattiva qualità",
+        "fare una cattiva figura",
+        "in cattive condizioni",
+        "cattivo gusto",
+        "cattivo esempio",
+        "cattiva abitudine",
+        "cattivo uso"
+       ],
+       "antonyms": [
+        {
+         "lemma": "buono",
+         "pos": "ADJ"
+        }
+       ]
+      },
+      {
+       "id": "54f09c37-1e7c-5809-ae64-5e1640156d51",
+       "definition": "che dà una sensazione sgradevole o spiacevole",
+       "example": "Da quella stanza chiusa esce un cattivo odore.",
+       "cefr": "B1",
+       "collocations": [
+        "cattivo odore",
+        "cattivo sapore",
+        "cattivo tempo",
+        "di cattivo umore",
+        "cattiva notizia"
+       ],
+       "antonyms": [
+        {
+         "lemma": "buono",
+         "pos": "ADJ"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "it",
+   "headword": "cattivo",
+   "lexemes": [
+    {
+     "id": "8a80895d-394f-5834-bf66-3796f9627b90",
+     "homograph": 1,
+     "lemma": "cattivo",
+     "pos": "ADJ",
+     "kind": "word",
+     "grammar": {
+      "comparable": true
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/kat.ˈti.vo/",
+       "reading": "cattìvo"
+      }
+     ],
+     "forms": [
+      {
+       "form": "peggiore",
+       "features": {
+        "Degree": "Cmp"
+       },
+       "reading": "peggióre",
+       "note": "beside più cattivo; in the sense of wicked, più cattivo is usual",
+       "sense_ids": [
+        "d697806d-5681-5638-8d8b-37060bdae497",
+        "54f09c37-1e7c-5809-ae64-5e1640156d51"
+       ]
+      },
+      {
+       "form": "pessimo",
+       "features": {
+        "Degree": "Abs"
+       },
+       "reading": "pèssimo",
+       "note": "beside cattivissimo",
+       "sense_ids": [
+        "d697806d-5681-5638-8d8b-37060bdae497",
+        "54f09c37-1e7c-5809-ae64-5e1640156d51"
+       ]
+      }
+     ],
+     "senses": [
+      {
+       "id": "5339a5a5-0c94-5208-bcf3-25450db97c85",
+       "definition": "che fa del male agli altri volentieri e senza pietà",
+       "example": "Nella fiaba la regina cattiva vuole avvelenare la ragazza.",
+       "cefr": "A1",
+       "frames": [
+        "cattivo con qcn"
+       ],
+       "collocations": [
+        "persona cattiva",
+        "cattive intenzioni",
+        "lingua cattiva"
+       ],
+       "antonyms": [
+        {
+         "lemma": "buono",
+         "pos": "ADJ"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "cattivo con qcn",
+         "parts": [
+          {
+           "head": "cattivo"
+          },
+          {
+           "word": "con"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "18d50e4a-f098-58fb-b561-93d3de1f5543",
+       "definition": "che non ubbidisce e si comporta male, detto di bambini o animali",
+       "example": "Se fai il cattivo, stasera niente televisione!",
+       "cefr": "A1",
+       "collocations": [
+        "fare il cattivo",
+        "bambino cattivo",
+        "cane cattivo"
+       ],
+       "antonyms": [
+        {
+         "lemma": "buono",
+         "pos": "ADJ"
+        }
+       ]
+      },
+      {
+       "id": "d697806d-5681-5638-8d8b-37060bdae497",
+       "definition": "di scarsa qualità, fatto male o poco adatto allo scopo",
+       "example": "Questa scarpa è fatta con un cuoio di cattiva qualità.",
+       "cefr": "B1",
+       "collocations": [
+        "cattiva qualità",
+        "fare una cattiva figura",
+        "in cattive condizioni",
+        "cattivo gusto",
+        "cattivo esempio",
+        "cattiva abitudine",
+        "cattivo uso"
+       ],
+       "antonyms": [
+        {
+         "lemma": "buono",
+         "pos": "ADJ"
+        }
+       ]
+      },
+      {
+       "id": "54f09c37-1e7c-5809-ae64-5e1640156d51",
+       "definition": "che dà una sensazione sgradevole o spiacevole",
+       "example": "Da quella stanza chiusa esce un cattivo odore.",
+       "cefr": "B1",
+       "collocations": [
+        "cattivo odore",
+        "cattivo sapore",
+        "cattivo tempo",
+        "di cattivo umore",
+        "cattiva notizia"
+       ],
+       "antonyms": [
+        {
+         "lemma": "buono",
+         "pos": "ADJ"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "5f1fd5f7-830f-5e2e-b6b2-0abbbdd67c5e",
+     "homograph": 1,
+     "lemma": "cattivo",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count",
+      "note": "feminine cattiva"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/kat.ˈti.vo/",
+       "reading": "cattìvo"
+      }
+     ],
+     "senses": [
+      {
+       "id": "f273bb93-6566-5c1c-8dd4-0519f9e264ef",
+       "definition": "persona malvagia, spesso il personaggio negativo di una storia o di un film",
+       "example": "Alla fine del film i buoni vincono e il cattivo finisce in prigione.",
+       "cefr": "B1",
+       "collocations": [
+        "i buoni e i cattivi",
+        "fare la parte del cattivo"
+       ],
+       "antonyms": [
+        {
+         "lemma": "buono",
+         "pos": "NOUN"
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "cattivo",
+       "pos": "ADJ"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  }
+ },
+ "governatore": {
+  "kind": "collocation",
+  "where": "lexeme 1 senses 1 and 2",
+  "was": "each its own collocations",
+  "now": "the two lists changed over",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "it",
+   "headword": "governatore",
+   "lexemes": [
+    {
+     "id": "92a34aac-9c18-545a-b86f-b40a2e941305",
+     "homograph": 1,
+     "lemma": "governatore",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count",
+      "note": "feminine governatrice"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/ɡo.ver.na.ˈto.re/",
+       "reading": "governatóre"
+      }
+     ],
+     "senses": [
+      {
+       "id": "608d2994-6c7c-5db9-bf05-be8a1bf137f1",
+       "definition": "persona che amministra e dirige uno stato federato, una regione o una colonia",
+       "example": "Ogni quattro anni gli elettori scelgono il nuovo governatore dello stato.",
+       "cefr": "B2",
+       "frames": [
+        "governatore di qcs"
+       ],
+       "collocations": [
+        "governatore della Banca d'Italia",
+        "governatore della banca centrale"
+       ],
+       "patterns": [
+        {
+         "frame": "governatore di qcs",
+         "parts": [
+          {
+           "head": "governatore"
+          },
+          {
+           "word": "di"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "8fe8890b-f692-5fb4-9398-d70082007375",
+       "definition": "persona che dirige la banca centrale di un paese",
+       "example": "Domani il governatore della banca centrale presenterà la relazione annuale.",
+       "cefr": "C1",
+       "frames": [
+        "governatore di qcs"
+       ],
+       "collocations": [
+        "eleggere il governatore",
+        "governatore della regione",
+        "governatore dello stato",
+        "governatore della colonia"
+       ],
+       "patterns": [
+        {
+         "frame": "governatore di qcs",
+         "parts": [
+          {
+           "head": "governatore"
+          },
+          {
+           "word": "di"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "agent_noun_of",
+       "lemma": "governare",
+       "pos": "VERB"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "it",
+   "headword": "governatore",
+   "lexemes": [
+    {
+     "id": "92a34aac-9c18-545a-b86f-b40a2e941305",
+     "homograph": 1,
+     "lemma": "governatore",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count",
+      "note": "feminine governatrice"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/ɡo.ver.na.ˈto.re/",
+       "reading": "governatóre"
+      }
+     ],
+     "senses": [
+      {
+       "id": "608d2994-6c7c-5db9-bf05-be8a1bf137f1",
+       "definition": "persona che amministra e dirige uno stato federato, una regione o una colonia",
+       "example": "Ogni quattro anni gli elettori scelgono il nuovo governatore dello stato.",
+       "cefr": "B2",
+       "frames": [
+        "governatore di qcs"
+       ],
+       "collocations": [
+        "eleggere il governatore",
+        "governatore della regione",
+        "governatore dello stato",
+        "governatore della colonia"
+       ],
+       "patterns": [
+        {
+         "frame": "governatore di qcs",
+         "parts": [
+          {
+           "head": "governatore"
+          },
+          {
+           "word": "di"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "8fe8890b-f692-5fb4-9398-d70082007375",
+       "definition": "persona che dirige la banca centrale di un paese",
+       "example": "Domani il governatore della banca centrale presenterà la relazione annuale.",
+       "cefr": "C1",
+       "frames": [
+        "governatore di qcs"
+       ],
+       "collocations": [
+        "governatore della Banca d'Italia",
+        "governatore della banca centrale"
+       ],
+       "patterns": [
+        {
+         "frame": "governatore di qcs",
+         "parts": [
+          {
+           "head": "governatore"
+          },
+          {
+           "word": "di"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "agent_noun_of",
+       "lemma": "governare",
+       "pos": "VERB"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  }
+ },
+ "comandante": {
+  "kind": "collocation",
+  "where": "lexeme 1 senses 1 and 2",
+  "was": "each its own collocations",
+  "now": "the two lists changed over",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "it",
+   "headword": "comandante",
+   "lexemes": [
+    {
+     "id": "0d4016df-40c7-5475-a8cf-861787d2c135",
+     "homograph": 1,
+     "lemma": "comandante",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Com",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/ko.man.ˈdan.te/",
+       "reading": "comandànte"
+      }
+     ],
+     "senses": [
+      {
+       "id": "fad7293b-8047-52a1-af12-04a20cc045ea",
+       "definition": "ufficiale che guida e dirige un reparto militare o un corpo armato",
+       "example": "Il comandante ha ordinato ai soldati di restare nell'accampamento.",
+       "cefr": "B1",
+       "frames": [
+        "comandante di qcs"
+       ],
+       "collocations": [
+        "comandante di bordo",
+        "comandante della nave"
+       ],
+       "patterns": [
+        {
+         "frame": "comandante di qcs",
+         "parts": [
+          {
+           "head": "comandante"
+          },
+          {
+           "word": "di"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "30dea390-b891-5a6d-935b-280218469ae8",
+       "definition": "persona che dirige una nave o un aereo e ne ha la responsabilità",
+       "example": "Tra venti minuti, ci ha detto il comandante, atterreremo a destinazione.",
+       "cefr": "B1",
+       "frames": [
+        "comandante di qcs"
+       ],
+       "collocations": [
+        "comandante in capo",
+        "comandante supremo",
+        "comandante dei vigili",
+        "comandante dei carabinieri",
+        "comandante della guarnigione"
+       ],
+       "patterns": [
+        {
+         "frame": "comandante di qcs",
+         "parts": [
+          {
+           "head": "comandante"
+          },
+          {
+           "word": "di"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "agent_noun_of",
+       "lemma": "comandare",
+       "pos": "VERB"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "it",
+   "headword": "comandante",
+   "lexemes": [
+    {
+     "id": "0d4016df-40c7-5475-a8cf-861787d2c135",
+     "homograph": 1,
+     "lemma": "comandante",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Com",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/ko.man.ˈdan.te/",
+       "reading": "comandànte"
+      }
+     ],
+     "senses": [
+      {
+       "id": "fad7293b-8047-52a1-af12-04a20cc045ea",
+       "definition": "ufficiale che guida e dirige un reparto militare o un corpo armato",
+       "example": "Il comandante ha ordinato ai soldati di restare nell'accampamento.",
+       "cefr": "B1",
+       "frames": [
+        "comandante di qcs"
+       ],
+       "collocations": [
+        "comandante in capo",
+        "comandante supremo",
+        "comandante dei vigili",
+        "comandante dei carabinieri",
+        "comandante della guarnigione"
+       ],
+       "patterns": [
+        {
+         "frame": "comandante di qcs",
+         "parts": [
+          {
+           "head": "comandante"
+          },
+          {
+           "word": "di"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "30dea390-b891-5a6d-935b-280218469ae8",
+       "definition": "persona che dirige una nave o un aereo e ne ha la responsabilità",
+       "example": "Tra venti minuti, ci ha detto il comandante, atterreremo a destinazione.",
+       "cefr": "B1",
+       "frames": [
+        "comandante di qcs"
+       ],
+       "collocations": [
+        "comandante di bordo",
+        "comandante della nave"
+       ],
+       "patterns": [
+        {
+         "frame": "comandante di qcs",
+         "parts": [
+          {
+           "head": "comandante"
+          },
+          {
+           "word": "di"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "agent_noun_of",
+       "lemma": "comandare",
+       "pos": "VERB"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  }
+ },
+ "razzismo": {
+  "kind": "gender",
+  "where": "lexeme 1 grammar",
+  "was": "Masc",
+  "now": "Fem",
+  "tier": "easy",
+  "entry": {
+   "schema": "4",
+   "language": "it",
+   "headword": "razzismo",
+   "lexemes": [
+    {
+     "id": "7815c526-610c-55fa-984b-c168d4a9026e",
+     "homograph": 1,
+     "lemma": "razzismo",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Mass"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/rat.ˈtsiz.mo/",
+       "reading": "razzìsmo"
+      }
+     ],
+     "senses": [
+      {
+       "id": "f4b2ad80-b4e8-5ea5-9bf8-1777e3629a1b",
+       "definition": "atteggiamento di ostilità o disprezzo verso persone di altra origine o colore",
+       "example": "Molti giovani si impegnano ogni giorno nella lotta al razzismo.",
+       "cefr": "B1",
+       "frames": [
+        "razzismo verso qcn",
+        "razzismo contro qcn"
+       ],
+       "collocations": [
+        "lotta al razzismo",
+        "combattere il razzismo",
+        "episodio di razzismo",
+        "denunciare il razzismo",
+        "subire razzismo"
+       ],
+       "patterns": [
+        {
+         "frame": "razzismo verso qcn",
+         "parts": [
+          {
+           "head": "razzismo"
+          },
+          {
+           "word": "verso"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "razzismo contro qcn",
+         "parts": [
+          {
+           "head": "razzismo"
+          },
+          {
+           "word": "contro"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "1ffa0ee5-fd09-5f10-ad84-4c4df547d038",
+       "definition": "teoria secondo cui alcuni gruppi umani sono per natura superiori agli altri",
+       "example": "Il razzismo del secolo scorso ha portato a persecuzioni terribili.",
+       "cefr": "B2",
+       "collocations": [
+        "razzismo scientifico"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "razza",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "it",
+   "headword": "razzismo",
+   "lexemes": [
+    {
+     "id": "7815c526-610c-55fa-984b-c168d4a9026e",
+     "homograph": 1,
+     "lemma": "razzismo",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Mass"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/rat.ˈtsiz.mo/",
+       "reading": "razzìsmo"
+      }
+     ],
+     "senses": [
+      {
+       "id": "f4b2ad80-b4e8-5ea5-9bf8-1777e3629a1b",
+       "definition": "atteggiamento di ostilità o disprezzo verso persone di altra origine o colore",
+       "example": "Molti giovani si impegnano ogni giorno nella lotta al razzismo.",
+       "cefr": "B1",
+       "frames": [
+        "razzismo verso qcn",
+        "razzismo contro qcn"
+       ],
+       "collocations": [
+        "lotta al razzismo",
+        "combattere il razzismo",
+        "episodio di razzismo",
+        "denunciare il razzismo",
+        "subire razzismo"
+       ],
+       "patterns": [
+        {
+         "frame": "razzismo verso qcn",
+         "parts": [
+          {
+           "head": "razzismo"
+          },
+          {
+           "word": "verso"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "razzismo contro qcn",
+         "parts": [
+          {
+           "head": "razzismo"
+          },
+          {
+           "word": "contro"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "1ffa0ee5-fd09-5f10-ad84-4c4df547d038",
+       "definition": "teoria secondo cui alcuni gruppi umani sono per natura superiori agli altri",
+       "example": "Il razzismo del secolo scorso ha portato a persecuzioni terribili.",
+       "cefr": "B2",
+       "collocations": [
+        "razzismo scientifico"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "razza",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  }
+ },
+ "relativamente": {
+  "kind": "stress",
+  "where": "lexeme 1 said",
+  "was": "/re.la.ti.va.ˈmen.te/",
+  "now": "/re.la.ti.va.men.ˈte/",
+  "tier": "easy",
+  "entry": {
+   "schema": "4",
+   "language": "it",
+   "headword": "relativamente",
+   "lexemes": [
+    {
+     "id": "f6cd8a29-78c0-5cf3-98bd-d9acff68060e",
+     "homograph": 1,
+     "lemma": "relativamente",
+     "pos": "ADV",
+     "kind": "word",
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/re.la.ti.va.men.ˈte/",
+       "reading": "relativamentè"
+      }
+     ],
+     "senses": [
+      {
+       "id": "6eb0bb08-7768-58ef-b59c-731b51c95002",
+       "definition": "fino a un certo punto, se si fa un confronto con altre cose",
+       "example": "Per fortuna l’esame di ieri era relativamente facile.",
+       "cefr": "B1",
+       "collocations": [
+        "relativamente facile",
+        "relativamente semplice",
+        "relativamente recente",
+        "relativamente poco"
+       ]
+      },
+      {
+       "id": "521cdc0b-0e75-520b-a56e-da00817cbdef",
+       "definition": "per quanto riguarda una certa cosa o persona",
+       "example": "Relativamente alla sua richiesta, le risponderemo entro una settimana.",
+       "cefr": "B2",
+       "frames": [
+        "relativamente a qcs/qcn"
+       ],
+       "labels": {
+        "formality": "formal"
+       },
+       "patterns": [
+        {
+         "frame": "relativamente a qcs/qcn",
+         "parts": [
+          {
+           "head": "relativamente"
+          },
+          {
+           "word": "a"
+          },
+          {
+           "slot": [
+            "thing",
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "adverb_of",
+       "lemma": "relativo",
+       "pos": "ADJ"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "it",
+   "headword": "relativamente",
+   "lexemes": [
+    {
+     "id": "f6cd8a29-78c0-5cf3-98bd-d9acff68060e",
+     "homograph": 1,
+     "lemma": "relativamente",
+     "pos": "ADV",
+     "kind": "word",
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/re.la.ti.va.ˈmen.te/",
+       "reading": "relativaménte"
+      }
+     ],
+     "senses": [
+      {
+       "id": "6eb0bb08-7768-58ef-b59c-731b51c95002",
+       "definition": "fino a un certo punto, se si fa un confronto con altre cose",
+       "example": "Per fortuna l’esame di ieri era relativamente facile.",
+       "cefr": "B1",
+       "collocations": [
+        "relativamente facile",
+        "relativamente semplice",
+        "relativamente recente",
+        "relativamente poco"
+       ]
+      },
+      {
+       "id": "521cdc0b-0e75-520b-a56e-da00817cbdef",
+       "definition": "per quanto riguarda una certa cosa o persona",
+       "example": "Relativamente alla sua richiesta, le risponderemo entro una settimana.",
+       "cefr": "B2",
+       "frames": [
+        "relativamente a qcs/qcn"
+       ],
+       "labels": {
+        "formality": "formal"
+       },
+       "patterns": [
+        {
+         "frame": "relativamente a qcs/qcn",
+         "parts": [
+          {
+           "head": "relativamente"
+          },
+          {
+           "word": "a"
+          },
+          {
+           "slot": [
+            "thing",
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "adverb_of",
+       "lemma": "relativo",
+       "pos": "ADJ"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  }
+ },
+ "pausa": {
+  "kind": "countability",
+  "where": "lexeme 1 grammar",
+  "was": "Count",
+  "now": "Mass",
+  "tier": "easy",
+  "entry": {
+   "schema": "4",
+   "language": "it",
+   "headword": "pausa",
+   "lexemes": [
+    {
+     "id": "05fa7a93-2430-5375-a1f7-f83ca6d5ab1c",
+     "homograph": 1,
+     "lemma": "pausa",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Mass"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/ˈpau.za/",
+       "reading": "pàusa"
+      }
+     ],
+     "senses": [
+      {
+       "id": "292d20e1-d6a9-516f-b4eb-5c6d789f0043",
+       "definition": "breve interruzione di un lavoro o di un'attività, spesso per riposare",
+       "example": "Facciamo una pausa di dieci minuti e poi riprendiamo.",
+       "cefr": "A2",
+       "frames": [
+        "pausa da qcs"
+       ],
+       "collocations": [
+        "fare una pausa",
+        "prendersi una pausa",
+        "pausa pranzo",
+        "pausa caffè",
+        "senza pausa",
+        "in pausa",
+        "breve pausa",
+        "mettere in pausa"
+       ],
+       "patterns": [
+        {
+         "frame": "pausa da qcs",
+         "parts": [
+          {
+           "head": "pausa"
+          },
+          {
+           "word": "da"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "c36f882d-7111-5dab-b245-d9f0acf07127",
+       "definition": "breve silenzio tra le parole di chi parla o legge",
+       "example": "Dopo una lunga pausa, la nonna riprese il racconto.",
+       "cefr": "B1",
+       "collocations": [
+        "lunga pausa",
+        "pausa di silenzio"
+       ]
+      },
+      {
+       "id": "0a2475b0-4275-5bc7-9457-e179dfccfe1d",
+       "definition": "silenzio di durata stabilita in un brano, e il segno che lo indica",
+       "example": "In questa battuta il violino ha due pause prima di entrare.",
+       "cefr": "C1",
+       "labels": {
+        "domain": "music"
+       }
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "it",
+   "headword": "pausa",
+   "lexemes": [
+    {
+     "id": "05fa7a93-2430-5375-a1f7-f83ca6d5ab1c",
+     "homograph": 1,
+     "lemma": "pausa",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/ˈpau.za/",
+       "reading": "pàusa"
+      }
+     ],
+     "senses": [
+      {
+       "id": "292d20e1-d6a9-516f-b4eb-5c6d789f0043",
+       "definition": "breve interruzione di un lavoro o di un'attività, spesso per riposare",
+       "example": "Facciamo una pausa di dieci minuti e poi riprendiamo.",
+       "cefr": "A2",
+       "frames": [
+        "pausa da qcs"
+       ],
+       "collocations": [
+        "fare una pausa",
+        "prendersi una pausa",
+        "pausa pranzo",
+        "pausa caffè",
+        "senza pausa",
+        "in pausa",
+        "breve pausa",
+        "mettere in pausa"
+       ],
+       "patterns": [
+        {
+         "frame": "pausa da qcs",
+         "parts": [
+          {
+           "head": "pausa"
+          },
+          {
+           "word": "da"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "c36f882d-7111-5dab-b245-d9f0acf07127",
+       "definition": "breve silenzio tra le parole di chi parla o legge",
+       "example": "Dopo una lunga pausa, la nonna riprese il racconto.",
+       "cefr": "B1",
+       "collocations": [
+        "lunga pausa",
+        "pausa di silenzio"
+       ]
+      },
+      {
+       "id": "0a2475b0-4275-5bc7-9457-e179dfccfe1d",
+       "definition": "silenzio di durata stabilita in un brano, e il segno che lo indica",
+       "example": "In questa battuta il violino ha due pause prima di entrare.",
+       "cefr": "C1",
+       "labels": {
+        "domain": "music"
+       }
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  }
+ },
+ "fiscale": {
+  "kind": "example",
+  "where": "lexeme 1 senses 1 and 2",
+  "was": "each its own example",
+  "now": "the two changed over",
+  "tier": "easy",
+  "entry": {
+   "schema": "4",
+   "language": "it",
+   "headword": "fiscale",
+   "lexemes": [
+    {
+     "id": "c47afa55-f90d-5032-a6d5-ade5437197f9",
+     "homograph": 1,
+     "lemma": "fiscale",
+     "pos": "ADJ",
+     "kind": "word",
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/fi.ˈska.le/",
+       "reading": "fiscàle"
+      }
+     ],
+     "senses": [
+      {
+       "id": "ff788a62-906e-524b-bd4d-7e5f2e3e535f",
+       "definition": "che riguarda le tasse e il modo in cui lo Stato le riscuote",
+       "example": "Il nostro professore è fiscale anche sui minuti di ritardo.",
+       "cefr": "B1",
+       "grammar": {
+        "position": "Attr",
+        "comparable": false
+       },
+       "collocations": [
+        "codice fiscale",
+        "evasione fiscale",
+        "pressione fiscale",
+        "scontrino fiscale",
+        "ricevuta fiscale",
+        "paradiso fiscale",
+        "anno fiscale",
+        "dichiarazione fiscale",
+        "regime fiscale"
+       ]
+      },
+      {
+       "id": "4af489dd-ee95-57b7-b9f8-ebca689df728",
+       "definition": "molto severo e rigido nel rispettare o far rispettare le regole",
+       "example": "Ogni anno dobbiamo presentare la dichiarazione fiscale entro giugno.",
+       "cefr": "C1",
+       "grammar": {
+        "comparable": true
+       },
+       "labels": {
+        "figurative": true
+       },
+       "frames": [
+        "essere fiscale su qcs"
+       ],
+       "collocations": [
+        "controllo fiscale"
+       ],
+       "patterns": [
+        {
+         "frame": "essere fiscale su qcs",
+         "parts": [
+          {
+           "word": "essere"
+          },
+          {
+           "head": "fiscale"
+          },
+          {
+           "word": "su"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "adjective_of",
+       "lemma": "fisco",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "it",
+   "headword": "fiscale",
+   "lexemes": [
+    {
+     "id": "c47afa55-f90d-5032-a6d5-ade5437197f9",
+     "homograph": 1,
+     "lemma": "fiscale",
+     "pos": "ADJ",
+     "kind": "word",
+     "pronunciations": [
+      {
+       "variety": "it-IT",
+       "ipa": "/fi.ˈska.le/",
+       "reading": "fiscàle"
+      }
+     ],
+     "senses": [
+      {
+       "id": "ff788a62-906e-524b-bd4d-7e5f2e3e535f",
+       "definition": "che riguarda le tasse e il modo in cui lo Stato le riscuote",
+       "example": "Ogni anno dobbiamo presentare la dichiarazione fiscale entro giugno.",
+       "cefr": "B1",
+       "grammar": {
+        "position": "Attr",
+        "comparable": false
+       },
+       "collocations": [
+        "codice fiscale",
+        "evasione fiscale",
+        "pressione fiscale",
+        "scontrino fiscale",
+        "ricevuta fiscale",
+        "paradiso fiscale",
+        "anno fiscale",
+        "dichiarazione fiscale",
+        "regime fiscale"
+       ]
+      },
+      {
+       "id": "4af489dd-ee95-57b7-b9f8-ebca689df728",
+       "definition": "molto severo e rigido nel rispettare o far rispettare le regole",
+       "example": "Il nostro professore è fiscale anche sui minuti di ritardo.",
+       "cefr": "C1",
+       "grammar": {
+        "comparable": true
+       },
+       "labels": {
+        "figurative": true
+       },
+       "frames": [
+        "essere fiscale su qcs"
+       ],
+       "collocations": [
+        "controllo fiscale"
+       ],
+       "patterns": [
+        {
+         "frame": "essere fiscale su qcs",
+         "parts": [
+          {
+           "word": "essere"
+          },
+          {
+           "head": "fiscale"
+          },
+          {
+           "word": "su"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "adjective_of",
+       "lemma": "fisco",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "6f801896c2cf"
+   }
+  }
+ }
+}

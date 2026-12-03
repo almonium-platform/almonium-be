@@ -1,0 +1,4 @@
+```json
+{"id": 31, "findings": [{"fault": "missing-core", "where": "lexeme 1, senses", "what": "The entry lacks the commonest general meaning, the overall assessment or results of an action or period (faire le bilan de qqch, dresser un bilan, bilan positif).", "misleads": true}]}
+{"id": 32, "findings": [{"fault": "missing-core", "where": "entry, lexemes", "what": "The masculine noun 'le numérique' (digital technology as a field, e.g. 'les métiers du numérique') is absent, although it is very common in ordinary text.", "misleads": true}, {"fault": "wording", "where": "lexeme 1, sense 1, definition", "what": "The definition covers only devices that encode information as numbers, but the collocations listed under it (l'ère numérique, la fracture numérique, transition numérique) need the wider meaning 'relating to computer and internet technologies'.", "misleads": false}]}
+```

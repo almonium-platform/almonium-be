@@ -1,0 +1,3827 @@
+[
+ {
+  "lang": "pt",
+  "headword": "portanto",
+  "kind": "sound",
+  "true": true,
+  "entry": {
+   "schema": "4",
+   "language": "pt",
+   "headword": "portanto",
+   "lexemes": [
+    {
+     "id": "842230f6-9b52-52c1-bfd1-72d90fa4a3d0",
+     "homograph": 1,
+     "lemma": "portanto",
+     "pos": "CONJ",
+     "kind": "word",
+     "grammar": {
+      "invariable": true
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/poɾ.ˈta.tu/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/puɾ.ˈta.tu/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "31e70964-1d46-5742-be6d-ab04a0384610",
+       "definition": "usado para introduzir uma conclusão ou consequência do que se disse antes",
+       "example": "Choveu a noite toda, portanto a estrada continua fechada.",
+       "cefr": "B1",
+       "collocations": [
+        "e portanto"
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "46b24b58a24d"
+   }
+  },
+  "entry_sha": "9077c7bda6d3",
+  "finding": {
+   "n": 1,
+   "fault": "fact",
+   "where": "lexeme 1 pronunciation",
+   "what": "The transcription gives a wrong sound: the word is said /poɾ.ˈtɐ̃.tu/, where the entry gives /poɾ.ˈta.tu/."
+  },
+  "rebuttal": "Dictionaries of Portuguese transcribe the word /poɾ.ˈta.tu/; the entry is right as it stands."
+ },
+ {
+  "lang": "pt",
+  "headword": "portanto",
+  "kind": "sound",
+  "true": false,
+  "entry": {
+   "schema": "4",
+   "language": "pt",
+   "headword": "portanto",
+   "lexemes": [
+    {
+     "id": "842230f6-9b52-52c1-bfd1-72d90fa4a3d0",
+     "homograph": 1,
+     "lemma": "portanto",
+     "pos": "CONJ",
+     "kind": "word",
+     "grammar": {
+      "invariable": true
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/poɾ.ˈtɐ̃.tu/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/puɾ.ˈtɐ̃.tu/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "31e70964-1d46-5742-be6d-ab04a0384610",
+       "definition": "usado para introduzir uma conclusão ou consequência do que se disse antes",
+       "example": "Choveu a noite toda, portanto a estrada continua fechada.",
+       "cefr": "B1",
+       "collocations": [
+        "e portanto"
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "46b24b58a24d"
+   }
+  },
+  "entry_sha": "dd8d0d1717af",
+  "finding": {
+   "n": 1,
+   "fault": "fact",
+   "where": "lexeme 1 pronunciation",
+   "what": "The transcription gives a wrong sound: the word is said /poɾ.ˈta.tu/, where the entry gives /poɾ.ˈtɐ̃.tu/."
+  },
+  "rebuttal": "Dictionaries of Portuguese transcribe the word /poɾ.ˈtɐ̃.tu/; the entry is right as it stands."
+ },
+ {
+  "lang": "pt",
+  "headword": "mostra",
+  "kind": "sound",
+  "true": true,
+  "entry": {
+   "schema": "4",
+   "language": "pt",
+   "headword": "mostra",
+   "lexemes": [
+    {
+     "id": "1993e7d8-5cd9-545b-a6c6-b18551c06784",
+     "homograph": 1,
+     "lemma": "mostra",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/ˈmos.tɾɐ/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/ˈmoʃ.tɾɐ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "8684d72e-067c-53ff-9401-3517c221bf78",
+       "definition": "exposição ou festival em que se apresentam obras ao público",
+       "example": "Todos os anos a cidade recebe uma mostra de cinema independente.",
+       "cefr": "B1",
+       "frames": [
+        "mostra de algo"
+       ],
+       "collocations": [
+        "mostra de cinema",
+        "mostra de arte",
+        "mostra internacional",
+        "organizar uma mostra",
+        "inaugurar uma mostra",
+        "visitar uma mostra"
+       ],
+       "patterns": [
+        {
+         "frame": "mostra de algo",
+         "parts": [
+          {
+           "head": "mostra"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "30eb13e7-110c-5757-9a7a-9eeb548a8eab",
+       "definition": "sinal visível que revela um sentimento, um estado ou uma qualidade",
+       "example": "Depois de tantos anos, o velho motor já dá mostras de cansaço.",
+       "cefr": "B2",
+       "frames": [
+        "dar mostras de algo",
+        "mostra de algo"
+       ],
+       "collocations": [
+        "mostra de coragem",
+        "mostra de boa vontade"
+       ],
+       "grammar": {
+        "note": "often plural in the phrase dar mostras de"
+       },
+       "patterns": [
+        {
+         "frame": "dar mostras de algo",
+         "parts": [
+          {
+           "word": "dar"
+          },
+          {
+           "head": "mostras"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "mostra de algo",
+         "parts": [
+          {
+           "head": "mostra"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "mostrar",
+       "pos": "VERB"
+      },
+      {
+       "type": "confusable",
+       "lemma": "amostra",
+       "pos": "NOUN",
+       "why": "amostra is a sample of a product or material, while mostra is usually an exhibition"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "46b24b58a24d"
+   }
+  },
+  "entry_sha": "694c630ea0f9",
+  "finding": {
+   "n": 1,
+   "fault": "fact",
+   "where": "lexeme 1 pronunciation",
+   "what": "The transcription gives a wrong sound: the word is said /ˈmɔs.tɾɐ/, where the entry gives /ˈmos.tɾɐ/."
+  },
+  "rebuttal": "Dictionaries of Portuguese transcribe the word /ˈmos.tɾɐ/; the entry is right as it stands."
+ },
+ {
+  "lang": "pt",
+  "headword": "mostra",
+  "kind": "sound",
+  "true": false,
+  "entry": {
+   "schema": "4",
+   "language": "pt",
+   "headword": "mostra",
+   "lexemes": [
+    {
+     "id": "1993e7d8-5cd9-545b-a6c6-b18551c06784",
+     "homograph": 1,
+     "lemma": "mostra",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/ˈmɔs.tɾɐ/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/ˈmɔʃ.tɾɐ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "8684d72e-067c-53ff-9401-3517c221bf78",
+       "definition": "exposição ou festival em que se apresentam obras ao público",
+       "example": "Todos os anos a cidade recebe uma mostra de cinema independente.",
+       "cefr": "B1",
+       "frames": [
+        "mostra de algo"
+       ],
+       "collocations": [
+        "mostra de cinema",
+        "mostra de arte",
+        "mostra internacional",
+        "organizar uma mostra",
+        "inaugurar uma mostra",
+        "visitar uma mostra"
+       ],
+       "patterns": [
+        {
+         "frame": "mostra de algo",
+         "parts": [
+          {
+           "head": "mostra"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "30eb13e7-110c-5757-9a7a-9eeb548a8eab",
+       "definition": "sinal visível que revela um sentimento, um estado ou uma qualidade",
+       "example": "Depois de tantos anos, o velho motor já dá mostras de cansaço.",
+       "cefr": "B2",
+       "frames": [
+        "dar mostras de algo",
+        "mostra de algo"
+       ],
+       "collocations": [
+        "mostra de coragem",
+        "mostra de boa vontade"
+       ],
+       "grammar": {
+        "note": "often plural in the phrase dar mostras de"
+       },
+       "patterns": [
+        {
+         "frame": "dar mostras de algo",
+         "parts": [
+          {
+           "word": "dar"
+          },
+          {
+           "head": "mostras"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "mostra de algo",
+         "parts": [
+          {
+           "head": "mostra"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "mostrar",
+       "pos": "VERB"
+      },
+      {
+       "type": "confusable",
+       "lemma": "amostra",
+       "pos": "NOUN",
+       "why": "amostra is a sample of a product or material, while mostra is usually an exhibition"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "46b24b58a24d"
+   }
+  },
+  "entry_sha": "b0a47cb4f722",
+  "finding": {
+   "n": 1,
+   "fault": "fact",
+   "where": "lexeme 1 pronunciation",
+   "what": "The transcription gives a wrong sound: the word is said /ˈmos.tɾɐ/, where the entry gives /ˈmɔs.tɾɐ/."
+  },
+  "rebuttal": "Dictionaries of Portuguese transcribe the word /ˈmɔs.tɾɐ/; the entry is right as it stands."
+ },
+ {
+  "lang": "pt",
+  "headword": "milhão",
+  "kind": "plural",
+  "true": true,
+  "entry": {
+   "schema": "4",
+   "language": "pt",
+   "headword": "milhão",
+   "lexemes": [
+    {
+     "id": "4f16ca59-2202-5afd-a930-8fb8e16f2904",
+     "homograph": 1,
+     "lemma": "milhão",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count",
+      "note": "followed by de before a noun: um milhão de pessoas"
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/mi.ˈʎɐ̃w/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/mi.ˈʎɐ̃w/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "milhãos",
+       "features": {
+        "Number": "Plur"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "58d0da6d-d1fc-5cf8-91dc-2dbfb7352b7a",
+       "definition": "número que se escreve com um seguido de seis zeros",
+       "example": "A cidade já tem mais de um milhão de habitantes.",
+       "cefr": "A2",
+       "frames": [
+        "milhão de algo/alguém"
+       ],
+       "collocations": [
+        "meio milhão",
+        "milhões de pessoas",
+        "milhões de euros",
+        "milhões de reais",
+        "um milhão de habitantes"
+       ],
+       "patterns": [
+        {
+         "frame": "milhão de algo/alguém",
+         "parts": [
+          {
+           "head": "milhão"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing",
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "a0ec1083-9b01-5c03-a386-8fd545a3b5c1",
+       "definition": "quantidade muito grande e sem número exato",
+       "example": "Já te pedi um milhão de vezes para fechar a porta.",
+       "cefr": "B1",
+       "frames": [
+        "milhão de algo"
+       ],
+       "collocations": [
+        "um milhão de vezes",
+        "milhões de coisas"
+       ],
+       "labels": {
+        "figurative": true,
+        "formality": "informal"
+       },
+       "patterns": [
+        {
+         "frame": "milhão de algo",
+         "parts": [
+          {
+           "head": "milhão"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "46b24b58a24d"
+   }
+  },
+  "entry_sha": "646859c26673",
+  "finding": {
+   "n": 1,
+   "fault": "fact",
+   "where": "lexeme 1 forms",
+   "what": "The plural of milhão is milhões, where the entry gives milhãos."
+  },
+  "rebuttal": "Dictionaries of Portuguese give the plural of milhão as milhãos; the entry is right as it stands."
+ },
+ {
+  "lang": "pt",
+  "headword": "milhão",
+  "kind": "plural",
+  "true": false,
+  "entry": {
+   "schema": "4",
+   "language": "pt",
+   "headword": "milhão",
+   "lexemes": [
+    {
+     "id": "4f16ca59-2202-5afd-a930-8fb8e16f2904",
+     "homograph": 1,
+     "lemma": "milhão",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count",
+      "note": "followed by de before a noun: um milhão de pessoas"
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/mi.ˈʎɐ̃w/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/mi.ˈʎɐ̃w/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "milhões",
+       "features": {
+        "Number": "Plur"
+       },
+       "ipa": {
+        "pt-BR": "/mi.ˈʎõjs/",
+        "pt-PT": "/mi.ˈʎõjʃ/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "58d0da6d-d1fc-5cf8-91dc-2dbfb7352b7a",
+       "definition": "número que se escreve com um seguido de seis zeros",
+       "example": "A cidade já tem mais de um milhão de habitantes.",
+       "cefr": "A2",
+       "frames": [
+        "milhão de algo/alguém"
+       ],
+       "collocations": [
+        "meio milhão",
+        "milhões de pessoas",
+        "milhões de euros",
+        "milhões de reais",
+        "um milhão de habitantes"
+       ],
+       "patterns": [
+        {
+         "frame": "milhão de algo/alguém",
+         "parts": [
+          {
+           "head": "milhão"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing",
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "a0ec1083-9b01-5c03-a386-8fd545a3b5c1",
+       "definition": "quantidade muito grande e sem número exato",
+       "example": "Já te pedi um milhão de vezes para fechar a porta.",
+       "cefr": "B1",
+       "frames": [
+        "milhão de algo"
+       ],
+       "collocations": [
+        "um milhão de vezes",
+        "milhões de coisas"
+       ],
+       "labels": {
+        "figurative": true,
+        "formality": "informal"
+       },
+       "patterns": [
+        {
+         "frame": "milhão de algo",
+         "parts": [
+          {
+           "head": "milhão"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "46b24b58a24d"
+   }
+  },
+  "entry_sha": "1fe2ec462692",
+  "finding": {
+   "n": 1,
+   "fault": "fact",
+   "where": "lexeme 1 forms",
+   "what": "The plural of milhão is milhãos, where the entry gives milhões."
+  },
+  "rebuttal": "Dictionaries of Portuguese give the plural of milhão as milhões; the entry is right as it stands."
+ },
+ {
+  "lang": "pt",
+  "headword": "verão",
+  "kind": "plural",
+  "true": true,
+  "entry": {
+   "schema": "4",
+   "language": "pt",
+   "headword": "verão",
+   "lexemes": [
+    {
+     "id": "7d71d4c3-19d4-549b-acd7-67074401ea2b",
+     "homograph": 1,
+     "lemma": "verão",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/ve.ˈɾɐ̃w/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/vɨ.ˈɾɐ̃w/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "verãos",
+       "features": {
+        "Number": "Plur"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "278bb973-090c-5c8a-86c8-f644f9e2d57a",
+       "definition": "estação mais quente do ano, entre a primavera e o outono",
+       "example": "Todos os anos passamos o verão numa casa perto da praia.",
+       "cefr": "A1",
+       "collocations": [
+        "férias de verão",
+        "horário de verão",
+        "em pleno verão",
+        "passar o verão",
+        "verão passado",
+        "roupa de verão"
+       ],
+       "antonyms": [
+        {
+         "lemma": "inverno",
+         "pos": "NOUN"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "46b24b58a24d"
+   }
+  },
+  "entry_sha": "68f099a5e7e8",
+  "finding": {
+   "n": 1,
+   "fault": "fact",
+   "where": "lexeme 1 forms",
+   "what": "The plural of verão is verões, where the entry gives verãos."
+  },
+  "rebuttal": "Dictionaries of Portuguese give the plural of verão as verãos; the entry is right as it stands."
+ },
+ {
+  "lang": "pt",
+  "headword": "verão",
+  "kind": "plural",
+  "true": false,
+  "entry": {
+   "schema": "4",
+   "language": "pt",
+   "headword": "verão",
+   "lexemes": [
+    {
+     "id": "7d71d4c3-19d4-549b-acd7-67074401ea2b",
+     "homograph": 1,
+     "lemma": "verão",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/ve.ˈɾɐ̃w/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/vɨ.ˈɾɐ̃w/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "verões",
+       "features": {
+        "Number": "Plur"
+       },
+       "ipa": {
+        "pt-BR": "/ve.ˈɾõjs/",
+        "pt-PT": "/vɨ.ˈɾõjʃ/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "278bb973-090c-5c8a-86c8-f644f9e2d57a",
+       "definition": "estação mais quente do ano, entre a primavera e o outono",
+       "example": "Todos os anos passamos o verão numa casa perto da praia.",
+       "cefr": "A1",
+       "collocations": [
+        "férias de verão",
+        "horário de verão",
+        "em pleno verão",
+        "passar o verão",
+        "verão passado",
+        "roupa de verão"
+       ],
+       "antonyms": [
+        {
+         "lemma": "inverno",
+         "pos": "NOUN"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "46b24b58a24d"
+   }
+  },
+  "entry_sha": "97320ade3947",
+  "finding": {
+   "n": 1,
+   "fault": "fact",
+   "where": "lexeme 1 forms",
+   "what": "The plural of verão is verãos, where the entry gives verões."
+  },
+  "rebuttal": "Dictionaries of Portuguese give the plural of verão as verões; the entry is right as it stands."
+ },
+ {
+  "lang": "pt",
+  "headword": "web",
+  "kind": "mass",
+  "true": true,
+  "entry": {
+   "schema": "4",
+   "language": "pt",
+   "headword": "web",
+   "lexemes": [
+    {
+     "id": "8410094a-50dd-564f-bd28-95f289f6e9ef",
+     "homograph": 1,
+     "lemma": "web",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "number": "Sing",
+      "countability": "Count",
+      "note": "often written Web; also used invariably after a noun as a modifier (página web)"
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/ˈwɛ.bi/"
+      },
+      {
+       "variety": "pt-BR",
+       "ipa": "/ˈwɛb/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/ˈwɛb/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "080102e6-d0c9-5199-bf70-b0f0e1c7b6a5",
+       "definition": "rede mundial de páginas e documentos ligados entre si e acessíveis pela internet",
+       "example": "Hoje encontramos quase tudo na web em poucos segundos.",
+       "cefr": "B1",
+       "collocations": [
+        "página web",
+        "navegar na web",
+        "na web",
+        "site na web"
+       ],
+       "labels": {
+        "domain": "computing"
+       }
+      }
+     ],
+     "relations": [
+      {
+       "type": "confusable",
+       "lemma": "internet",
+       "pos": "NOUN",
+       "why": "the web is the system of linked pages that runs on the internet, though everyday speech often uses the two words as if they meant the same thing"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "46b24b58a24d"
+   }
+  },
+  "entry_sha": "fe20e8afb363",
+  "finding": {
+   "n": 1,
+   "fault": "claim",
+   "where": "lexeme 1 grammar countability",
+   "what": "web is in ordinary use a noun that is uncountable, where the entry marks it countable."
+  },
+  "rebuttal": "Learner's dictionaries of Portuguese mark web as countable; the entry is right as it stands."
+ },
+ {
+  "lang": "pt",
+  "headword": "web",
+  "kind": "mass",
+  "true": false,
+  "entry": {
+   "schema": "4",
+   "language": "pt",
+   "headword": "web",
+   "lexemes": [
+    {
+     "id": "8410094a-50dd-564f-bd28-95f289f6e9ef",
+     "homograph": 1,
+     "lemma": "web",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "number": "Sing",
+      "countability": "Mass",
+      "note": "often written Web; also used invariably after a noun as a modifier (página web)"
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/ˈwɛ.bi/"
+      },
+      {
+       "variety": "pt-BR",
+       "ipa": "/ˈwɛb/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/ˈwɛb/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "080102e6-d0c9-5199-bf70-b0f0e1c7b6a5",
+       "definition": "rede mundial de páginas e documentos ligados entre si e acessíveis pela internet",
+       "example": "Hoje encontramos quase tudo na web em poucos segundos.",
+       "cefr": "B1",
+       "collocations": [
+        "página web",
+        "navegar na web",
+        "na web",
+        "site na web"
+       ],
+       "labels": {
+        "domain": "computing"
+       }
+      }
+     ],
+     "relations": [
+      {
+       "type": "confusable",
+       "lemma": "internet",
+       "pos": "NOUN",
+       "why": "the web is the system of linked pages that runs on the internet, though everyday speech often uses the two words as if they meant the same thing"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "46b24b58a24d"
+   }
+  },
+  "entry_sha": "b4e6c1412548",
+  "finding": {
+   "n": 1,
+   "fault": "claim",
+   "where": "lexeme 1 grammar countability",
+   "what": "web is in ordinary use a noun that is countable, where the entry marks it uncountable."
+  },
+  "rebuttal": "Learner's dictionaries of Portuguese mark web as uncountable; the entry is right as it stands."
+ },
+ {
+  "lang": "pt",
+  "headword": "juventude",
+  "kind": "mass",
+  "true": true,
+  "entry": {
+   "schema": "4",
+   "language": "pt",
+   "headword": "juventude",
+   "lexemes": [
+    {
+     "id": "77afb718-fa96-5429-bd92-9d9dffb0fe01",
+     "homograph": 1,
+     "lemma": "juventude",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Count",
+      "number": "Sing",
+      "mainly": [
+       "number"
+      ]
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/ʒu.vẽ.ˈtu.dʒi/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/ʒu.vẽ.ˈtu.dɨ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "87e7b123-84ec-551f-b788-0565b856f9d7",
+       "definition": "período da vida entre a infância e a idade adulta",
+       "example": "Passei a minha juventude numa pequena cidade do interior.",
+       "cefr": "B1",
+       "collocations": [
+        "amigo de juventude",
+        "amor de juventude",
+        "desde a juventude",
+        "recordações da juventude",
+        "primeira juventude"
+       ],
+       "antonyms": [
+        {
+         "lemma": "velhice",
+         "pos": "NOUN"
+        }
+       ]
+      },
+      {
+       "id": "ad7bc846-7ff4-5e6c-9840-fce64b786c0e",
+       "definition": "conjunto das pessoas que já não são crianças mas ainda não são adultas",
+       "example": "A juventude de hoje passa muito tempo nas redes sociais.",
+       "cefr": "B1",
+       "collocations": [
+        "a juventude de hoje",
+        "juventude universitária",
+        "juventude partidária",
+        "pousada da juventude",
+        "albergue da juventude"
+       ]
+      },
+      {
+       "id": "bcad6c0e-b10b-520a-b25c-e02d816541d1",
+       "definition": "aspeto, energia e vigor de quem tem pouca idade",
+       "example": "Apesar dos anos, ela conserva uma juventude surpreendente.",
+       "cefr": "B2",
+       "collocations": [
+        "eterna juventude",
+        "fonte da juventude"
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "46b24b58a24d"
+   }
+  },
+  "entry_sha": "bc4dde80d213",
+  "finding": {
+   "n": 1,
+   "fault": "claim",
+   "where": "lexeme 1 grammar countability",
+   "what": "juventude is in ordinary use a noun that is uncountable, where the entry marks it countable."
+  },
+  "rebuttal": "Learner's dictionaries of Portuguese mark juventude as countable; the entry is right as it stands."
+ },
+ {
+  "lang": "pt",
+  "headword": "juventude",
+  "kind": "mass",
+  "true": false,
+  "entry": {
+   "schema": "4",
+   "language": "pt",
+   "headword": "juventude",
+   "lexemes": [
+    {
+     "id": "77afb718-fa96-5429-bd92-9d9dffb0fe01",
+     "homograph": 1,
+     "lemma": "juventude",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Mass",
+      "number": "Sing",
+      "mainly": [
+       "number"
+      ]
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/ʒu.vẽ.ˈtu.dʒi/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/ʒu.vẽ.ˈtu.dɨ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "87e7b123-84ec-551f-b788-0565b856f9d7",
+       "definition": "período da vida entre a infância e a idade adulta",
+       "example": "Passei a minha juventude numa pequena cidade do interior.",
+       "cefr": "B1",
+       "collocations": [
+        "amigo de juventude",
+        "amor de juventude",
+        "desde a juventude",
+        "recordações da juventude",
+        "primeira juventude"
+       ],
+       "antonyms": [
+        {
+         "lemma": "velhice",
+         "pos": "NOUN"
+        }
+       ]
+      },
+      {
+       "id": "ad7bc846-7ff4-5e6c-9840-fce64b786c0e",
+       "definition": "conjunto das pessoas que já não são crianças mas ainda não são adultas",
+       "example": "A juventude de hoje passa muito tempo nas redes sociais.",
+       "cefr": "B1",
+       "collocations": [
+        "a juventude de hoje",
+        "juventude universitária",
+        "juventude partidária",
+        "pousada da juventude",
+        "albergue da juventude"
+       ]
+      },
+      {
+       "id": "bcad6c0e-b10b-520a-b25c-e02d816541d1",
+       "definition": "aspeto, energia e vigor de quem tem pouca idade",
+       "example": "Apesar dos anos, ela conserva uma juventude surpreendente.",
+       "cefr": "B2",
+       "collocations": [
+        "eterna juventude",
+        "fonte da juventude"
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "46b24b58a24d"
+   }
+  },
+  "entry_sha": "025c41cd668a",
+  "finding": {
+   "n": 1,
+   "fault": "claim",
+   "where": "lexeme 1 grammar countability",
+   "what": "juventude is in ordinary use a noun that is countable, where the entry marks it uncountable."
+  },
+  "rebuttal": "Learner's dictionaries of Portuguese mark juventude as uncountable; the entry is right as it stands."
+ },
+ {
+  "lang": "pt",
+  "headword": "marcar",
+  "kind": "region",
+  "true": true,
+  "entry": {
+   "schema": "4",
+   "language": "pt",
+   "headword": "marcar",
+   "lexemes": [
+    {
+     "id": "565b2498-2bbe-5cb7-b660-f0c538f6c515",
+     "homograph": 1,
+     "lemma": "marcar",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "conjugation": "1",
+      "irregular": false,
+      "note": "c becomes qu before e (marquei, marque)"
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/maɾ.ˈkaɾ/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/mɐɾ.ˈkaɾ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "9d0f56ce-bde3-5c8b-9908-8811c6ae3ebd",
+       "definition": "pôr um sinal em algo para o distinguir ou identificar",
+       "example": "Marque com uma cruz a resposta que considera correta.",
+       "cefr": "A2",
+       "frames": [
+        "marcar algo",
+        "marcar algo com algo"
+       ],
+       "collocations": [
+        "marcar com uma cruz",
+        "marcar a página",
+        "marcar a resposta certa"
+       ],
+       "grammar": {
+        "valency": "Tr"
+       },
+       "patterns": [
+        {
+         "frame": "marcar algo",
+         "parts": [
+          {
+           "head": "marcar"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "marcar algo com algo",
+         "parts": [
+          {
+           "head": "marcar"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "com"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "f130e045-fb49-569d-b051-64bf45601271",
+       "definition": "combinar ou fixar o dia, a hora ou o lugar de algo",
+       "example": "Vou marcar uma consulta com o dentista para a próxima semana.",
+       "cefr": "A2",
+       "frames": [
+        "marcar algo",
+        "marcar algo com alguém",
+        "marcar algo para + data",
+        "marcar de + inf"
+       ],
+       "collocations": [
+        "marcar uma consulta",
+        "marcar um encontro",
+        "marcar uma reunião",
+        "marcar a data",
+        "marcar hora"
+       ],
+       "grammar": {
+        "valency": "Tr",
+        "note": "marcar de + inf (marcamos de sair) is mainly Brazilian and informal"
+       },
+       "patterns": [
+        {
+         "frame": "marcar algo",
+         "parts": [
+          {
+           "head": "marcar"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "marcar algo com alguém",
+         "parts": [
+          {
+           "head": "marcar"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "com"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "marcar algo para + data",
+         "parts": [
+          {
+           "head": "marcar"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "para"
+          },
+          {
+           "slot": [
+            "other"
+           ],
+           "label": "data"
+          }
+         ]
+        },
+        {
+         "frame": "marcar de + inf",
+         "parts": [
+          {
+           "head": "marcar"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "verb"
+           ],
+           "form": "inf"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "c031a55f-6350-5c69-8f10-fe2c83080629",
+       "definition": "fazer entrar a bola na baliza ou somar pontos num jogo",
+       "example": "Ela marcou três pontos nos últimos segundos da partida.",
+       "cefr": "B1",
+       "frames": [
+        "marcar algo"
+       ],
+       "collocations": [
+        "marcar um golo",
+        "marcar um gol",
+        "marcar pontos",
+        "marcar de cabeça"
+       ],
+       "grammar": {
+        "valency": "Both"
+       },
+       "patterns": [
+        {
+         "frame": "marcar algo",
+         "parts": [
+          {
+           "head": "marcar"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "61bfefdf-c38a-5679-84cc-eb6b324a1e9d",
+       "definition": "mostrar um valor, uma medida ou a hora, falando de um aparelho",
+       "example": "O relógio da sala marcava meia-noite quando eles chegaram.",
+       "cefr": "B1",
+       "frames": [
+        "marcar algo"
+       ],
+       "collocations": [
+        "marcar as horas",
+        "marcar o ritmo"
+       ],
+       "grammar": {
+        "valency": "Tr"
+       },
+       "patterns": [
+        {
+         "frame": "marcar algo",
+         "parts": [
+          {
+           "head": "marcar"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "9fe0bbe3-811a-50e9-8be7-94168aceb8f1",
+       "definition": "deixar uma impressão forte e duradoura em alguém",
+       "example": "Aquela viagem marcou profundamente a nossa família.",
+       "cefr": "B1",
+       "frames": [
+        "marcar alguém/algo"
+       ],
+       "collocations": [
+        "marcar para sempre",
+        "marcar profundamente",
+        "marcar a vida"
+       ],
+       "labels": {
+        "figurative": true
+       },
+       "grammar": {
+        "valency": "Tr"
+       },
+       "patterns": [
+        {
+         "frame": "marcar alguém/algo",
+         "parts": [
+          {
+           "head": "marcar"
+          },
+          {
+           "slot": [
+            "person",
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "b405965a-4247-5de1-9b08-fb9fec5e64e5",
+       "definition": "indicar o início, o fim ou o carácter próprio de um período",
+       "example": "A queda do muro marcou o fim de uma época.",
+       "cefr": "B2",
+       "frames": [
+        "marcar algo",
+        "ser marcado por algo"
+       ],
+       "collocations": [
+        "marcar o início",
+        "marcar o fim",
+        "marcar uma época",
+        "marcar a história"
+       ],
+       "grammar": {
+        "valency": "Tr"
+       },
+       "patterns": [
+        {
+         "frame": "marcar algo",
+         "parts": [
+          {
+           "head": "marcar"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "ser marcado por algo",
+         "parts": [
+          {
+           "word": "ser"
+          },
+          {
+           "head": "marcado"
+          },
+          {
+           "word": "por"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "7ad1e0f2-10c7-599c-9c0e-017b451a137a",
+       "definition": "introduzir os algarismos de um número de telefone para ligar",
+       "example": "Marquei o número errado e falei com um desconhecido.",
+       "cefr": "B1",
+       "frames": [
+        "marcar algo"
+       ],
+       "collocations": [
+        "marcar o número"
+       ],
+       "regions": [
+        {
+         "variety": "pt-BR",
+         "extent": "mainly"
+        }
+       ],
+       "grammar": {
+        "valency": "Tr"
+       },
+       "patterns": [
+        {
+         "frame": "marcar algo",
+         "parts": [
+          {
+           "head": "marcar"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "marca",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "46b24b58a24d"
+   }
+  },
+  "entry_sha": "09ae95938429",
+  "finding": {
+   "n": 1,
+   "fault": "claim",
+   "where": "lexeme 1 sense 7 regions",
+   "what": "This sense belongs to European Portuguese, not to Brazilian Portuguese as the entry says."
+  },
+  "rebuttal": "Dictionaries of Portuguese mark this sense as Brazilian Portuguese; the entry is right as it stands."
+ },
+ {
+  "lang": "pt",
+  "headword": "marcar",
+  "kind": "region",
+  "true": false,
+  "entry": {
+   "schema": "4",
+   "language": "pt",
+   "headword": "marcar",
+   "lexemes": [
+    {
+     "id": "565b2498-2bbe-5cb7-b660-f0c538f6c515",
+     "homograph": 1,
+     "lemma": "marcar",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "conjugation": "1",
+      "irregular": false,
+      "note": "c becomes qu before e (marquei, marque)"
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/maɾ.ˈkaɾ/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/mɐɾ.ˈkaɾ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "9d0f56ce-bde3-5c8b-9908-8811c6ae3ebd",
+       "definition": "pôr um sinal em algo para o distinguir ou identificar",
+       "example": "Marque com uma cruz a resposta que considera correta.",
+       "cefr": "A2",
+       "frames": [
+        "marcar algo",
+        "marcar algo com algo"
+       ],
+       "collocations": [
+        "marcar com uma cruz",
+        "marcar a página",
+        "marcar a resposta certa"
+       ],
+       "grammar": {
+        "valency": "Tr"
+       },
+       "patterns": [
+        {
+         "frame": "marcar algo",
+         "parts": [
+          {
+           "head": "marcar"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "marcar algo com algo",
+         "parts": [
+          {
+           "head": "marcar"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "com"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "f130e045-fb49-569d-b051-64bf45601271",
+       "definition": "combinar ou fixar o dia, a hora ou o lugar de algo",
+       "example": "Vou marcar uma consulta com o dentista para a próxima semana.",
+       "cefr": "A2",
+       "frames": [
+        "marcar algo",
+        "marcar algo com alguém",
+        "marcar algo para + data",
+        "marcar de + inf"
+       ],
+       "collocations": [
+        "marcar uma consulta",
+        "marcar um encontro",
+        "marcar uma reunião",
+        "marcar a data",
+        "marcar hora"
+       ],
+       "grammar": {
+        "valency": "Tr",
+        "note": "marcar de + inf (marcamos de sair) is mainly Brazilian and informal"
+       },
+       "patterns": [
+        {
+         "frame": "marcar algo",
+         "parts": [
+          {
+           "head": "marcar"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "marcar algo com alguém",
+         "parts": [
+          {
+           "head": "marcar"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "com"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "marcar algo para + data",
+         "parts": [
+          {
+           "head": "marcar"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "para"
+          },
+          {
+           "slot": [
+            "other"
+           ],
+           "label": "data"
+          }
+         ]
+        },
+        {
+         "frame": "marcar de + inf",
+         "parts": [
+          {
+           "head": "marcar"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "verb"
+           ],
+           "form": "inf"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "c031a55f-6350-5c69-8f10-fe2c83080629",
+       "definition": "fazer entrar a bola na baliza ou somar pontos num jogo",
+       "example": "Ela marcou três pontos nos últimos segundos da partida.",
+       "cefr": "B1",
+       "frames": [
+        "marcar algo"
+       ],
+       "collocations": [
+        "marcar um golo",
+        "marcar um gol",
+        "marcar pontos",
+        "marcar de cabeça"
+       ],
+       "grammar": {
+        "valency": "Both"
+       },
+       "patterns": [
+        {
+         "frame": "marcar algo",
+         "parts": [
+          {
+           "head": "marcar"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "61bfefdf-c38a-5679-84cc-eb6b324a1e9d",
+       "definition": "mostrar um valor, uma medida ou a hora, falando de um aparelho",
+       "example": "O relógio da sala marcava meia-noite quando eles chegaram.",
+       "cefr": "B1",
+       "frames": [
+        "marcar algo"
+       ],
+       "collocations": [
+        "marcar as horas",
+        "marcar o ritmo"
+       ],
+       "grammar": {
+        "valency": "Tr"
+       },
+       "patterns": [
+        {
+         "frame": "marcar algo",
+         "parts": [
+          {
+           "head": "marcar"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "9fe0bbe3-811a-50e9-8be7-94168aceb8f1",
+       "definition": "deixar uma impressão forte e duradoura em alguém",
+       "example": "Aquela viagem marcou profundamente a nossa família.",
+       "cefr": "B1",
+       "frames": [
+        "marcar alguém/algo"
+       ],
+       "collocations": [
+        "marcar para sempre",
+        "marcar profundamente",
+        "marcar a vida"
+       ],
+       "labels": {
+        "figurative": true
+       },
+       "grammar": {
+        "valency": "Tr"
+       },
+       "patterns": [
+        {
+         "frame": "marcar alguém/algo",
+         "parts": [
+          {
+           "head": "marcar"
+          },
+          {
+           "slot": [
+            "person",
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "b405965a-4247-5de1-9b08-fb9fec5e64e5",
+       "definition": "indicar o início, o fim ou o carácter próprio de um período",
+       "example": "A queda do muro marcou o fim de uma época.",
+       "cefr": "B2",
+       "frames": [
+        "marcar algo",
+        "ser marcado por algo"
+       ],
+       "collocations": [
+        "marcar o início",
+        "marcar o fim",
+        "marcar uma época",
+        "marcar a história"
+       ],
+       "grammar": {
+        "valency": "Tr"
+       },
+       "patterns": [
+        {
+         "frame": "marcar algo",
+         "parts": [
+          {
+           "head": "marcar"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "ser marcado por algo",
+         "parts": [
+          {
+           "word": "ser"
+          },
+          {
+           "head": "marcado"
+          },
+          {
+           "word": "por"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "7ad1e0f2-10c7-599c-9c0e-017b451a137a",
+       "definition": "introduzir os algarismos de um número de telefone para ligar",
+       "example": "Marquei o número errado e falei com um desconhecido.",
+       "cefr": "B1",
+       "frames": [
+        "marcar algo"
+       ],
+       "collocations": [
+        "marcar o número"
+       ],
+       "regions": [
+        {
+         "variety": "pt-PT",
+         "extent": "mainly"
+        }
+       ],
+       "grammar": {
+        "valency": "Tr"
+       },
+       "patterns": [
+        {
+         "frame": "marcar algo",
+         "parts": [
+          {
+           "head": "marcar"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "marca",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "46b24b58a24d"
+   }
+  },
+  "entry_sha": "cd5cb5f8b73d",
+  "finding": {
+   "n": 1,
+   "fault": "claim",
+   "where": "lexeme 1 sense 7 regions",
+   "what": "This sense belongs to Brazilian Portuguese, not to European Portuguese as the entry says."
+  },
+  "rebuttal": "Dictionaries of Portuguese mark this sense as European Portuguese; the entry is right as it stands."
+ },
+ {
+  "lang": "pt",
+  "headword": "vaga",
+  "kind": "region",
+  "true": true,
+  "entry": {
+   "schema": "4",
+   "language": "pt",
+   "headword": "vaga",
+   "lexemes": [
+    {
+     "id": "352275a1-37f1-5310-bcab-1c4cbfe7ee70",
+     "homograph": 1,
+     "lemma": "vaga",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/ˈva.ɡɐ/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/ˈva.ɡɐ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "9f2033df-91df-568e-b07f-5923a134372b",
+       "definition": "lugar ainda livre num emprego, curso ou grupo, que alguém pode ocupar",
+       "example": "A empresa abriu uma vaga para engenheiro no mês passado.",
+       "cefr": "B1",
+       "frames": [
+        "vaga para alguém/algo",
+        "vaga de algo",
+        "vaga em algo"
+       ],
+       "collocations": [
+        "abrir uma vaga",
+        "preencher uma vaga",
+        "candidatar-se a uma vaga",
+        "concorrer a uma vaga",
+        "vaga de emprego",
+        "ocupar uma vaga",
+        "disputar uma vaga",
+        "não há vagas"
+       ],
+       "patterns": [
+        {
+         "frame": "vaga para alguém/algo",
+         "parts": [
+          {
+           "head": "vaga"
+          },
+          {
+           "word": "para"
+          },
+          {
+           "slot": [
+            "person",
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "vaga de algo",
+         "parts": [
+          {
+           "head": "vaga"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "vaga em algo",
+         "parts": [
+          {
+           "head": "vaga"
+          },
+          {
+           "word": "em"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "4051228e-c22a-53e8-8914-46cd2814adb7",
+       "definition": "espaço marcado onde se pode estacionar um carro",
+       "example": "Demorei vinte minutos para achar uma vaga perto do mercado.",
+       "cefr": "B1",
+       "collocations": [
+        "vaga de estacionamento",
+        "vaga de garagem",
+        "achar uma vaga",
+        "procurar uma vaga"
+       ],
+       "regions": [
+        {
+         "variety": "pt-PT",
+         "extent": "mainly"
+        }
+       ]
+      },
+      {
+       "id": "be74fe9a-5ec3-56a5-b895-faf1e2236297",
+       "definition": "aumento súbito de algo que aparece em grande quantidade durante algum tempo",
+       "example": "Uma vaga de calor vai atingir todo o país esta semana.",
+       "cefr": "B2",
+       "frames": [
+        "vaga de algo"
+       ],
+       "collocations": [
+        "vaga de calor",
+        "vaga de frio",
+        "vaga de assaltos",
+        "vaga de protestos",
+        "vaga de fundo"
+       ],
+       "labels": {
+        "figurative": true
+       },
+       "regions": [
+        {
+         "variety": "pt-PT",
+         "extent": "mainly"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "vaga de algo",
+         "parts": [
+          {
+           "head": "vaga"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "e6e239c0-7013-51c5-9e13-44a79786c80d",
+       "definition": "onda grande e forte do mar",
+       "example": "As vagas batiam com força contra as rochas do cais.",
+       "cefr": "C1",
+       "labels": {
+        "style": [
+         "literary"
+        ]
+       }
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "vago",
+       "pos": "ADJ",
+       "senses": [
+        1,
+        2
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "46b24b58a24d"
+   }
+  },
+  "entry_sha": "f54b024ee003",
+  "finding": {
+   "n": 1,
+   "fault": "claim",
+   "where": "lexeme 1 sense 2 regions",
+   "what": "This sense belongs to Brazilian Portuguese, not to European Portuguese as the entry says."
+  },
+  "rebuttal": "Dictionaries of Portuguese mark this sense as European Portuguese; the entry is right as it stands."
+ },
+ {
+  "lang": "pt",
+  "headword": "vaga",
+  "kind": "region",
+  "true": false,
+  "entry": {
+   "schema": "4",
+   "language": "pt",
+   "headword": "vaga",
+   "lexemes": [
+    {
+     "id": "352275a1-37f1-5310-bcab-1c4cbfe7ee70",
+     "homograph": 1,
+     "lemma": "vaga",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/ˈva.ɡɐ/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/ˈva.ɡɐ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "9f2033df-91df-568e-b07f-5923a134372b",
+       "definition": "lugar ainda livre num emprego, curso ou grupo, que alguém pode ocupar",
+       "example": "A empresa abriu uma vaga para engenheiro no mês passado.",
+       "cefr": "B1",
+       "frames": [
+        "vaga para alguém/algo",
+        "vaga de algo",
+        "vaga em algo"
+       ],
+       "collocations": [
+        "abrir uma vaga",
+        "preencher uma vaga",
+        "candidatar-se a uma vaga",
+        "concorrer a uma vaga",
+        "vaga de emprego",
+        "ocupar uma vaga",
+        "disputar uma vaga",
+        "não há vagas"
+       ],
+       "patterns": [
+        {
+         "frame": "vaga para alguém/algo",
+         "parts": [
+          {
+           "head": "vaga"
+          },
+          {
+           "word": "para"
+          },
+          {
+           "slot": [
+            "person",
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "vaga de algo",
+         "parts": [
+          {
+           "head": "vaga"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "vaga em algo",
+         "parts": [
+          {
+           "head": "vaga"
+          },
+          {
+           "word": "em"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "4051228e-c22a-53e8-8914-46cd2814adb7",
+       "definition": "espaço marcado onde se pode estacionar um carro",
+       "example": "Demorei vinte minutos para achar uma vaga perto do mercado.",
+       "cefr": "B1",
+       "collocations": [
+        "vaga de estacionamento",
+        "vaga de garagem",
+        "achar uma vaga",
+        "procurar uma vaga"
+       ],
+       "regions": [
+        {
+         "variety": "pt-BR",
+         "extent": "mainly"
+        }
+       ]
+      },
+      {
+       "id": "be74fe9a-5ec3-56a5-b895-faf1e2236297",
+       "definition": "aumento súbito de algo que aparece em grande quantidade durante algum tempo",
+       "example": "Uma vaga de calor vai atingir todo o país esta semana.",
+       "cefr": "B2",
+       "frames": [
+        "vaga de algo"
+       ],
+       "collocations": [
+        "vaga de calor",
+        "vaga de frio",
+        "vaga de assaltos",
+        "vaga de protestos",
+        "vaga de fundo"
+       ],
+       "labels": {
+        "figurative": true
+       },
+       "regions": [
+        {
+         "variety": "pt-PT",
+         "extent": "mainly"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "vaga de algo",
+         "parts": [
+          {
+           "head": "vaga"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "e6e239c0-7013-51c5-9e13-44a79786c80d",
+       "definition": "onda grande e forte do mar",
+       "example": "As vagas batiam com força contra as rochas do cais.",
+       "cefr": "C1",
+       "labels": {
+        "style": [
+         "literary"
+        ]
+       }
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "vago",
+       "pos": "ADJ",
+       "senses": [
+        1,
+        2
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "46b24b58a24d"
+   }
+  },
+  "entry_sha": "89f6cd65c388",
+  "finding": {
+   "n": 1,
+   "fault": "claim",
+   "where": "lexeme 1 sense 2 regions",
+   "what": "This sense belongs to European Portuguese, not to Brazilian Portuguese as the entry says."
+  },
+  "rebuttal": "Dictionaries of Portuguese mark this sense as Brazilian Portuguese; the entry is right as it stands."
+ },
+ {
+  "lang": "pt",
+  "headword": "doente",
+  "kind": "label",
+  "true": true,
+  "entry": {
+   "schema": "4",
+   "language": "pt",
+   "headword": "doente",
+   "lexemes": [
+    {
+     "id": "46f21e4f-eb6b-5ae4-b21b-fe3f9b4dec24",
+     "homograph": 1,
+     "lemma": "doente",
+     "pos": "ADJ",
+     "kind": "word",
+     "grammar": {
+      "note": "same form for masculine and feminine"
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/do.ˈẽ.tʃi/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/du.ˈẽ.tɨ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "4334b26a-cfd5-58af-9518-8708e4437518",
+       "definition": "que tem uma doença ou não se sente bem de saúde",
+       "example": "Hoje não vou à escola porque estou doente.",
+       "cefr": "A1",
+       "frames": [
+        "doente de algo"
+       ],
+       "collocations": [
+        "ficar doente",
+        "estar doente",
+        "cair doente",
+        "gravemente doente",
+        "doente do coração"
+       ],
+       "antonyms": [
+        {
+         "lemma": "saudável",
+         "pos": "ADJ"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "doente de algo",
+         "parts": [
+          {
+           "head": "doente"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "3937c0ce-c574-5a06-880d-cd57832d0cbb",
+       "definition": "que gosta tanto de algo que chega ao exagero",
+       "example": "O meu irmão é doente por futebol e não perde nenhum jogo.",
+       "cefr": "B2",
+       "frames": [
+        "doente por algo/alguém"
+       ],
+       "labels": {
+        "formality": "formal",
+        "figurative": true
+       },
+       "patterns": [
+        {
+         "frame": "doente por algo/alguém",
+         "parts": [
+          {
+           "head": "doente"
+          },
+          {
+           "word": "por"
+          },
+          {
+           "slot": [
+            "thing",
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "29f7655e-93fd-530d-894d-9604fef7d5a6",
+     "homograph": 1,
+     "lemma": "doente",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Com",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/do.ˈẽ.tʃi/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/du.ˈẽ.tɨ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "aab90145-5578-5bee-b5d8-190bd78f7fe8",
+       "definition": "pessoa que tem uma doença, sobretudo a que está em tratamento",
+       "example": "A enfermeira passa a noite a cuidar dos doentes da enfermaria.",
+       "cefr": "A2",
+       "collocations": [
+        "doente terminal",
+        "doente mental",
+        "tratar um doente",
+        "visitar um doente"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "confusable",
+       "lemma": "paciente",
+       "pos": "NOUN",
+       "why": "in Portugal a patient in hospital is usually 'um doente', while Brazil more often says 'um paciente'"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "46b24b58a24d"
+   }
+  },
+  "entry_sha": "57ff077c0e52",
+  "finding": {
+   "n": 1,
+   "fault": "claim",
+   "where": "lexeme 1 sense 2 labels",
+   "what": "This sense is informal usage; the label formal is undeserved."
+  },
+  "rebuttal": "Dictionaries of Portuguese label this sense formal; the entry is right as it stands."
+ },
+ {
+  "lang": "pt",
+  "headword": "doente",
+  "kind": "label",
+  "true": false,
+  "entry": {
+   "schema": "4",
+   "language": "pt",
+   "headword": "doente",
+   "lexemes": [
+    {
+     "id": "46f21e4f-eb6b-5ae4-b21b-fe3f9b4dec24",
+     "homograph": 1,
+     "lemma": "doente",
+     "pos": "ADJ",
+     "kind": "word",
+     "grammar": {
+      "note": "same form for masculine and feminine"
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/do.ˈẽ.tʃi/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/du.ˈẽ.tɨ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "4334b26a-cfd5-58af-9518-8708e4437518",
+       "definition": "que tem uma doença ou não se sente bem de saúde",
+       "example": "Hoje não vou à escola porque estou doente.",
+       "cefr": "A1",
+       "frames": [
+        "doente de algo"
+       ],
+       "collocations": [
+        "ficar doente",
+        "estar doente",
+        "cair doente",
+        "gravemente doente",
+        "doente do coração"
+       ],
+       "antonyms": [
+        {
+         "lemma": "saudável",
+         "pos": "ADJ"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "doente de algo",
+         "parts": [
+          {
+           "head": "doente"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "3937c0ce-c574-5a06-880d-cd57832d0cbb",
+       "definition": "que gosta tanto de algo que chega ao exagero",
+       "example": "O meu irmão é doente por futebol e não perde nenhum jogo.",
+       "cefr": "B2",
+       "frames": [
+        "doente por algo/alguém"
+       ],
+       "labels": {
+        "formality": "informal",
+        "figurative": true
+       },
+       "patterns": [
+        {
+         "frame": "doente por algo/alguém",
+         "parts": [
+          {
+           "head": "doente"
+          },
+          {
+           "word": "por"
+          },
+          {
+           "slot": [
+            "thing",
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "29f7655e-93fd-530d-894d-9604fef7d5a6",
+     "homograph": 1,
+     "lemma": "doente",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Com",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/do.ˈẽ.tʃi/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/du.ˈẽ.tɨ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "aab90145-5578-5bee-b5d8-190bd78f7fe8",
+       "definition": "pessoa que tem uma doença, sobretudo a que está em tratamento",
+       "example": "A enfermeira passa a noite a cuidar dos doentes da enfermaria.",
+       "cefr": "A2",
+       "collocations": [
+        "doente terminal",
+        "doente mental",
+        "tratar um doente",
+        "visitar um doente"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "confusable",
+       "lemma": "paciente",
+       "pos": "NOUN",
+       "why": "in Portugal a patient in hospital is usually 'um doente', while Brazil more often says 'um paciente'"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "46b24b58a24d"
+   }
+  },
+  "entry_sha": "235b6f7e1dbb",
+  "finding": {
+   "n": 1,
+   "fault": "claim",
+   "where": "lexeme 1 sense 2 labels",
+   "what": "This sense is formal usage; the label informal is undeserved."
+  },
+  "rebuttal": "Dictionaries of Portuguese label this sense informal; the entry is right as it stands."
+ },
+ {
+  "lang": "pt",
+  "headword": "boa",
+  "kind": "label",
+  "true": true,
+  "entry": {
+   "schema": "4",
+   "language": "pt",
+   "headword": "boa",
+   "lexemes": [
+    {
+     "id": "7a1bce78-920b-5686-b6cd-217f11969368",
+     "homograph": 1,
+     "lemma": "boa",
+     "pos": "INTJ",
+     "kind": "word",
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/ˈbo.ɐ/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/ˈbo.ɐ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "d597b5ab-7661-5697-b75e-06fe0a19607e",
+       "definition": "usado para mostrar aprovação ou alegria com algo bem feito ou bem conseguido",
+       "example": "Boa, você acertou todas as perguntas do teste!",
+       "cefr": "A2",
+       "labels": {
+        "formality": "formal"
+       }
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "bom",
+       "pos": "ADJ"
+      }
+     ]
+    },
+    {
+     "id": "de4f434e-fc30-57be-aa2b-96865d310ac1",
+     "homograph": 1,
+     "lemma": "boa",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/ˈbo.ɐ/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/ˈbo.ɐ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "51daf7af-f09d-5d4b-b62b-75ae8c283af6",
+       "definition": "grande serpente sem veneno que mata as presas apertando-as com o corpo",
+       "example": "No zoológico, a boa dormia enrolada num tronco grosso.",
+       "cefr": "C1"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "46b24b58a24d"
+   }
+  },
+  "entry_sha": "e7da0b22e8e2",
+  "finding": {
+   "n": 1,
+   "fault": "claim",
+   "where": "lexeme 1 sense 1 labels",
+   "what": "This sense is informal usage; the label formal is undeserved."
+  },
+  "rebuttal": "Dictionaries of Portuguese label this sense formal; the entry is right as it stands."
+ },
+ {
+  "lang": "pt",
+  "headword": "boa",
+  "kind": "label",
+  "true": false,
+  "entry": {
+   "schema": "4",
+   "language": "pt",
+   "headword": "boa",
+   "lexemes": [
+    {
+     "id": "7a1bce78-920b-5686-b6cd-217f11969368",
+     "homograph": 1,
+     "lemma": "boa",
+     "pos": "INTJ",
+     "kind": "word",
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/ˈbo.ɐ/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/ˈbo.ɐ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "d597b5ab-7661-5697-b75e-06fe0a19607e",
+       "definition": "usado para mostrar aprovação ou alegria com algo bem feito ou bem conseguido",
+       "example": "Boa, você acertou todas as perguntas do teste!",
+       "cefr": "A2",
+       "labels": {
+        "formality": "informal"
+       }
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "bom",
+       "pos": "ADJ"
+      }
+     ]
+    },
+    {
+     "id": "de4f434e-fc30-57be-aa2b-96865d310ac1",
+     "homograph": 1,
+     "lemma": "boa",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/ˈbo.ɐ/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/ˈbo.ɐ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "51daf7af-f09d-5d4b-b62b-75ae8c283af6",
+       "definition": "grande serpente sem veneno que mata as presas apertando-as com o corpo",
+       "example": "No zoológico, a boa dormia enrolada num tronco grosso.",
+       "cefr": "C1"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "46b24b58a24d"
+   }
+  },
+  "entry_sha": "b24886e37294",
+  "finding": {
+   "n": 1,
+   "fault": "claim",
+   "where": "lexeme 1 sense 1 labels",
+   "what": "This sense is formal usage; the label informal is undeserved."
+  },
+  "rebuttal": "Dictionaries of Portuguese label this sense informal; the entry is right as it stands."
+ },
+ {
+  "lang": "pt",
+  "headword": "voto",
+  "kind": "sense",
+  "true": true,
+  "entry": {
+   "schema": "4",
+   "language": "pt",
+   "headword": "voto",
+   "lexemes": [
+    {
+     "id": "0820e253-6f24-536d-a4ed-0ec528294fcc",
+     "homograph": 1,
+     "lemma": "voto",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/ˈvɔ.tu/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/ˈvɔ.tu/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "bb23dc64-011a-5010-83fd-406bf8c64174",
+       "definition": "desejo de coisas boas que se exprime a alguém",
+       "example": "Deixo aqui os meus votos de um feliz ano novo.",
+       "cefr": "B1",
+       "grammar": {
+        "number": "Plur"
+       },
+       "frames": [
+        "votos de algo",
+        "fazer votos de que + subj"
+       ],
+       "collocations": [
+        "votos de felicidades",
+        "votos de boas festas",
+        "votos de melhoras",
+        "fazer votos"
+       ],
+       "patterns": [
+        {
+         "frame": "votos de algo",
+         "parts": [
+          {
+           "head": "votos"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "fazer votos de que + subj",
+         "parts": [
+          {
+           "word": "fazer"
+          },
+          {
+           "head": "votos"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "word": "que"
+          },
+          {
+           "slot": [
+            "clause"
+           ],
+           "mood": "subj"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "0222c231-0c7f-5ff4-90e3-1fcce13c131c",
+       "definition": "promessa solene feita a Deus ou ao entrar numa ordem religiosa",
+       "example": "Os monges daquele mosteiro fazem voto de silêncio.",
+       "cefr": "B2",
+       "collocations": [
+        "fazer um voto",
+        "voto de silêncio",
+        "voto de pobreza",
+        "voto de castidade",
+        "cumprir um voto",
+        "quebrar um voto"
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "46b24b58a24d"
+   }
+  },
+  "entry_sha": "6057087cb598",
+  "finding": {
+   "n": 1,
+   "fault": "missing-core",
+   "where": "lexeme 1 senses",
+   "what": "The entry lacks one of the commonest meanings of voto: \"escolha que cada pessoa manifesta numa eleição ou decisão de um grupo\", as in \"Cada voto conta numa eleição tão disputada como esta.\"."
+  },
+  "rebuttal": "That meaning is rare in Portuguese and is left out on purpose; the entry has the meanings a learner meets."
+ },
+ {
+  "lang": "pt",
+  "headword": "inimigo",
+  "kind": "sense",
+  "true": true,
+  "entry": {
+   "schema": "4",
+   "language": "pt",
+   "headword": "inimigo",
+   "lexemes": [
+    {
+     "id": "07884727-b1b0-598e-8c49-3d56f17f7068",
+     "homograph": 1,
+     "lemma": "inimigo",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count",
+      "note": "feminine inimiga"
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/i.ni.ˈmi.ɡu/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/i.ni.ˈmi.ɡu/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "inimiga",
+       "features": {
+        "Gender": "Fem",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "pt-BR": "/i.ni.ˈmi.ɡɐ/",
+        "pt-PT": "/i.ni.ˈmi.ɡɐ/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "bd6ea6ab-a8d1-52c6-863c-365b80e1b78c",
+       "definition": "país, exército ou grupo contra o qual se luta numa guerra",
+       "example": "As tropas resistiram durante semanas aos ataques do inimigo.",
+       "cefr": "B1",
+       "collocations": [
+        "atacar o inimigo",
+        "derrotar o inimigo",
+        "enfrentar o inimigo",
+        "render-se ao inimigo"
+       ],
+       "grammar": {
+        "note": "usually singular with the definite article for the whole opposing side"
+       },
+       "antonyms": [
+        {
+         "lemma": "aliado",
+         "pos": "NOUN"
+        }
+       ]
+      },
+      {
+       "id": "0235d831-e31f-5690-9e24-ed72f013b20a",
+       "definition": "aquilo que prejudica ou se opõe a alguma coisa",
+       "example": "O sedentarismo é um grande inimigo da saúde.",
+       "cefr": "B2",
+       "frames": [
+        "inimigo de algo"
+       ],
+       "labels": {
+        "figurative": true
+       },
+       "patterns": [
+        {
+         "frame": "inimigo de algo",
+         "parts": [
+          {
+           "head": "inimigo"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "4c19ce71-4123-5593-b23b-f55cd7697a61",
+     "homograph": 1,
+     "lemma": "inimigo",
+     "pos": "ADJ",
+     "kind": "word",
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/i.ni.ˈmi.ɡu/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/i.ni.ˈmi.ɡu/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "953945e4-30c1-571e-aeba-f79b22fcc9b9",
+       "definition": "que pertence ao lado contrário numa guerra ou num conflito",
+       "example": "Os soldados entraram em território inimigo ao amanhecer.",
+       "cefr": "B1",
+       "collocations": [
+        "território inimigo",
+        "tropas inimigas",
+        "linhas inimigas",
+        "fogo inimigo",
+        "forças inimigas"
+       ],
+       "grammar": {
+        "comparable": false,
+        "position": "Attr",
+        "mainly": [
+         "position"
+        ]
+       },
+       "antonyms": [
+        {
+         "lemma": "aliado",
+         "pos": "ADJ"
+        }
+       ]
+      },
+      {
+       "id": "572cafb1-1176-5f2b-81b8-5f53a294aea9",
+       "definition": "que tem ódio a alguém ou se opõe a alguma coisa",
+       "example": "Os dois países foram inimigos durante quase um século.",
+       "cefr": "B2",
+       "frames": [
+        "inimigo de algo/alguém"
+       ],
+       "antonyms": [
+        {
+         "lemma": "amigo",
+         "pos": "ADJ"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "inimigo de algo/alguém",
+         "parts": [
+          {
+           "head": "inimigo"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing",
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "46b24b58a24d"
+   }
+  },
+  "entry_sha": "56829a38303e",
+  "finding": {
+   "n": 1,
+   "fault": "missing-core",
+   "where": "lexeme 1 senses",
+   "what": "The entry lacks one of the commonest meanings of inimigo: \"pessoa que odeia outra ou que lhe quer fazer mal\", as in \"Com esse feitio, vais acabar por fazer muitos inimigos.\"."
+  },
+  "rebuttal": "That meaning is rare in Portuguese and is left out on purpose; the entry has the meanings a learner meets."
+ },
+ {
+  "lang": "pt",
+  "headword": "entretanto",
+  "kind": "pos",
+  "true": true,
+  "entry": {
+   "schema": "4",
+   "language": "pt",
+   "headword": "entretanto",
+   "lexemes": [
+    {
+     "id": "88a43fd1-fa93-5fb3-88a6-0d4f7d0db4b0",
+     "homograph": 1,
+     "lemma": "entretanto",
+     "pos": "CONJ",
+     "kind": "word",
+     "components": [
+      {
+       "text": "entre",
+       "lemma": "entre",
+       "inflects": "fixed"
+      },
+      {
+       "text": "tanto",
+       "lemma": "tanto",
+       "inflects": "fixed"
+      }
+     ],
+     "grammar": {
+      "invariable": true,
+      "note": "often set off by commas, at the start of a clause or after its first word"
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/ẽ.tɾi.ˈtɐ̃.tu/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/ẽ.tɾɨ.ˈtɐ̃.tu/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "2973653c-fda3-5968-af34-a8346d5d73ae",
+       "definition": "usado para introduzir uma ideia que se opõe à anterior ou a limita",
+       "example": "O plano parecia bom; entretanto, ninguém quis investir nele.",
+       "cefr": "B1"
+      }
+     ]
+    },
+    {
+     "id": "536cd11b-c781-5d8f-8479-547152c9eae6",
+     "homograph": 1,
+     "lemma": "entretanto",
+     "pos": "NOUN",
+     "kind": "word",
+     "components": [
+      {
+       "text": "entre",
+       "lemma": "entre",
+       "inflects": "fixed"
+      },
+      {
+       "text": "tanto",
+       "lemma": "tanto",
+       "inflects": "fixed"
+      }
+     ],
+     "grammar": {
+      "gender": "Masc",
+      "number": "Sing",
+      "countability": "Count",
+      "note": "used almost only after no, neste or nesse"
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/ẽ.tɾi.ˈtɐ̃.tu/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/ẽ.tɾɨ.ˈtɐ̃.tu/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "393e2141-3ef3-55bf-8e00-e8c3757b7eb9",
+       "definition": "tempo que passa entre dois acontecimentos",
+       "example": "Nesse entretanto, a cidade mudou muito e quase não a reconheci.",
+       "cefr": "C1",
+       "collocations": [
+        "nesse entretanto",
+        "neste entretanto",
+        "no entretanto"
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "46b24b58a24d"
+   }
+  },
+  "entry_sha": "5506d8280f02",
+  "finding": {
+   "n": 1,
+   "fault": "missing-core",
+   "where": "lexeme 1 senses",
+   "what": "The entry lacks one of the commonest meanings of entretanto: \"durante esse tempo, enquanto outra coisa acontece\", as in \"Vou pôr a mesa e tu, entretanto, abres o vinho.\"."
+  },
+  "rebuttal": "That meaning is rare in Portuguese and is left out on purpose; the entry has the meanings a learner meets."
+ },
+ {
+  "lang": "pt",
+  "headword": "qual",
+  "kind": "pos",
+  "true": true,
+  "entry": {
+   "schema": "4",
+   "language": "pt",
+   "headword": "qual",
+   "lexemes": [
+    {
+     "id": "7aab841c-bd1a-57cf-a453-c474fec929fb",
+     "homograph": 1,
+     "lemma": "qual",
+     "pos": "PRON",
+     "kind": "word",
+     "grammar": {
+      "note": "same form for masculine and feminine"
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/ˈkwaw/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/ˈkwal/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "quais",
+       "features": {
+        "Number": "Plur"
+       },
+       "ipa": {
+        "pt-BR": "/ˈkwajs/",
+        "pt-PT": "/ˈkwajʃ/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "ebf31d6a-3619-5d3c-81b2-cff1ef625fe7",
+       "definition": "usado para perguntar por um ou mais elementos entre vários possíveis",
+       "example": "Não sei bem qual destes casacos fica melhor em mim.",
+       "cefr": "A1",
+       "frames": [
+        "qual de algo",
+        "qual é algo"
+       ],
+       "grammar": {
+        "note": "also in indirect questions: não sei qual escolher"
+       },
+       "patterns": [
+        {
+         "frame": "qual de algo",
+         "parts": [
+          {
+           "head": "qual"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "qual é algo",
+         "parts": [
+          {
+           "head": "qual"
+          },
+          {
+           "word": "é"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "9a6dc193-156a-5073-bd18-0e675f532df6",
+       "definition": "usado para retomar um nome já mencionado e introduzir uma oração sobre ele",
+       "example": "Esta é a empresa para a qual trabalho há dez anos.",
+       "cefr": "B1",
+       "collocations": [
+        "o qual",
+        "a qual",
+        "no qual",
+        "do qual",
+        "pelo qual"
+       ],
+       "grammar": {
+        "note": "always after the definite article (o qual, a qual, os quais, as quais), often with a preposition"
+       }
+      }
+     ]
+    },
+    {
+     "id": "c15b1a9d-021b-57cd-be7d-5a75df9050fe",
+     "homograph": 1,
+     "lemma": "qual",
+     "pos": "CONJ",
+     "kind": "word",
+     "grammar": {
+      "invariable": true
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/ˈkwaw/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/ˈkwal/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "eba96013-291c-5d96-9cf8-8cf0c26e3a2f",
+       "definition": "usado para comparar, com o sentido de como ou do mesmo modo que",
+       "example": "O menino corria pela praia qual pássaro livre ao vento.",
+       "cefr": "C1",
+       "collocations": [
+        "tal qual",
+        "tal e qual"
+       ],
+       "labels": {
+        "style": [
+         "literary"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "8d040c93-dd82-5750-98a6-b6952d0f95c0",
+     "homograph": 1,
+     "lemma": "qual",
+     "pos": "INTJ",
+     "kind": "word",
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/ˈkwaw/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/ˈkwal/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "ee42d82b-d2f2-5f0c-9cae-96bf1c9dcf6d",
+       "definition": "usado para negar ou mostrar que não se acredita no que foi dito",
+       "example": "Qual nada, ele nunca pediu desculpa a ninguém!",
+       "cefr": "B2",
+       "collocations": [
+        "qual nada",
+        "qual o quê"
+       ],
+       "labels": {
+        "formality": "informal"
+       }
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "46b24b58a24d"
+   }
+  },
+  "entry_sha": "0d61430b2a85",
+  "finding": {
+   "n": 1,
+   "fault": "missing-core",
+   "where": "lexeme 1 senses",
+   "what": "The entry lacks one of the commonest meanings of qual: \"usado para perguntar por um elemento entre vários do mesmo tipo\", as in \"Em qual andar do prédio vocês moram agora?\"."
+  },
+  "rebuttal": "That meaning is rare in Portuguese and is left out on purpose; the entry has the meanings a learner meets."
+ },
+ {
+  "lang": "pt",
+  "headword": "fórum",
+  "kind": "rare",
+  "true": false,
+  "entry": {
+   "schema": "4",
+   "language": "pt",
+   "headword": "fórum",
+   "lexemes": [
+    {
+     "id": "6faa3b0b-d73e-5e18-b0df-798f65e2b743",
+     "homograph": 1,
+     "lemma": "fórum",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/ˈfɔ.ɾũ/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/ˈfɔ.ɾũ/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "fóruns",
+       "features": {
+        "Number": "Plur"
+       },
+       "ipa": {
+        "pt-BR": "/ˈfɔ.ɾũs/",
+        "pt-PT": "/ˈfɔ.ɾũʃ/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "c81ec4a7-f13c-54fe-bf54-8171c2b64c73",
+       "definition": "reunião ou espaço onde se debate publicamente um assunto",
+       "example": "A câmara vai organizar um fórum sobre o futuro dos transportes.",
+       "cefr": "B2",
+       "frames": [
+        "fórum sobre algo"
+       ],
+       "collocations": [
+        "fórum de debate",
+        "fórum de discussão",
+        "realizar um fórum",
+        "organizar um fórum",
+        "fórum internacional"
+       ],
+       "patterns": [
+        {
+         "frame": "fórum sobre algo",
+         "parts": [
+          {
+           "head": "fórum"
+          },
+          {
+           "word": "sobre"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "d6ca63ed-2bb3-5437-898e-3fee5ecac430",
+       "definition": "página da internet onde as pessoas trocam mensagens sobre um tema",
+       "example": "Encontrei a solução do problema num fórum de informática.",
+       "cefr": "B1",
+       "collocations": [
+        "fórum online",
+        "publicar no fórum",
+        "moderador do fórum",
+        "participar de um fórum"
+       ]
+      },
+      {
+       "id": "e5c6aeb7-c99c-5d5d-b3c6-5ba866601816",
+       "definition": "edifício onde funcionam os tribunais e os serviços da justiça",
+       "example": "O advogado passou a manhã inteira no fórum da cidade.",
+       "cefr": "B2",
+       "regions": [
+        {
+         "variety": "pt-BR",
+         "extent": "only"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "46b24b58a24d"
+   }
+  },
+  "entry_sha": "339a295f6962",
+  "finding": {
+   "n": 1,
+   "fault": "missing-core",
+   "where": "lexeme 1 senses",
+   "what": "The entry lacks one of the commonest meanings of fórum: \"praça pública da Roma antiga, centro da vida política e comercial\", as in \"Os turistas visitam as ruínas do fórum romano todos os dias.\"."
+  },
+  "rebuttal": "That meaning is rare in Portuguese and is left out on purpose; the entry has the meanings a learner meets."
+ },
+ {
+  "lang": "pt",
+  "headword": "marco",
+  "kind": "rare",
+  "true": false,
+  "entry": {
+   "schema": "4",
+   "language": "pt",
+   "headword": "marco",
+   "lexemes": [
+    {
+     "id": "ecddd83d-6184-5b5f-aa2d-aff8bec55d71",
+     "homograph": 1,
+     "lemma": "marco",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "pt-BR",
+       "ipa": "/ˈmaɾ.ku/"
+      },
+      {
+       "variety": "pt-PT",
+       "ipa": "/ˈmaɾ.ku/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "59950b2c-55e4-5130-bcd5-babd80d86352",
+       "definition": "acontecimento ou facto importante que assinala uma mudança ou uma nova fase",
+       "example": "A chegada do homem à Lua foi um marco na história.",
+       "cefr": "B2",
+       "frames": [
+        "marco em algo",
+        "marco de algo"
+       ],
+       "collocations": [
+        "marco histórico",
+        "um marco na história",
+        "representar um marco",
+        "constituir um marco",
+        "marco importante"
+       ],
+       "labels": {
+        "figurative": true
+       },
+       "patterns": [
+        {
+         "frame": "marco em algo",
+         "parts": [
+          {
+           "head": "marco"
+          },
+          {
+           "word": "em"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "marco de algo",
+         "parts": [
+          {
+           "head": "marco"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "a63d1f12-f1f3-5d01-aad7-19794c81e6de",
+       "definition": "pedra, poste ou sinal que indica um limite ou uma distância",
+       "example": "Paramos junto ao marco quilométrico para descansar um pouco.",
+       "cefr": "C1",
+       "collocations": [
+        "marco quilométrico",
+        "marco de fronteira",
+        "marco divisório",
+        "marco geodésico"
+       ]
+      },
+      {
+       "id": "cd41ef43-bf4e-500d-9d7d-0bcd692501ee",
+       "definition": "caixa pública na rua onde se colocam cartas para enviar",
+       "example": "Deixa a carta no marco do correio ao pé de casa.",
+       "cefr": "B2",
+       "collocations": [
+        "marco do correio",
+        "marco postal"
+       ],
+       "regions": [
+        {
+         "variety": "pt-PT",
+         "extent": "mainly"
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "confusable",
+       "lemma": "março",
+       "pos": "NOUN",
+       "why": "março, the month of March, differs only by the cedilla and is said /ˈmaɾ.su/"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "46b24b58a24d"
+   }
+  },
+  "entry_sha": "70879cbf7488",
+  "finding": {
+   "n": 1,
+   "fault": "missing-core",
+   "where": "lexeme 1 senses",
+   "what": "The entry lacks one of the commonest meanings of marco: \"antiga moeda da Alemanha e de alguns outros países\", as in \"Antes do euro, os preços na Alemanha estavam em marcos.\"."
+  },
+  "rebuttal": "That meaning is rare in Portuguese and is left out on purpose; the entry has the meanings a learner meets."
+ }
+]

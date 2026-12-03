@@ -1,0 +1,12 @@
+```json
+{"id": 21, "findings": [{"fault": "fact", "where": "lexeme 1 sense 1 opposites", "what": "'éxito' is an opposite of sense 2 (a failure or fiasco), not of sense 1 (a catastrophe causing severe damage or deaths).", "misleads": true}, {"fault": "claim", "where": "lexeme 1 sense 2 labels", "what": "Sense 2 is neutral everyday Spanish rather than formal.", "misleads": true}]}
+{"id": 22, "findings": [{"fault": "missing-core", "where": "lexeme 1", "what": "Lacks the core financial meaning of a loan of money or credit for deferred payment (as in pedir un crédito, tarjeta de crédito, or comprar a crédito).", "misleads": true}]}
+{"id": 23, "findings": [{"fault": "fact", "where": "lexeme 1 said", "what": "The loanword 'bullying' is pronounced in Spanish with /l/ (/ˈbu.lin/), not with /ʝ/ (/ˈbu.ʝin/).", "misleads": true}, {"fault": "claim", "where": "lexeme 1 grammar", "what": "'bullying' is uncountable (Mass) in ordinary Spanish use (hacer bullying, sufrir bullying), not countable (Count).", "misleads": true}]}
+{"id": 24, "findings": [{"fault": "missing-core", "where": "lexeme 1", "what": "Lacks the core everyday meanings of taking action or intervening (hay que actuar) and behaving in a particular way (actuar de buena fe).", "misleads": true}, {"fault": "fact", "where": "lexeme 1 grammar", "what": "Stress does not fall on 'ú' throughout the present subjunctive, since the first- and second-person plural forms are 'actuemos' and 'actuéis'.", "misleads": true}]}
+{"id": 25, "findings": [{"fault": "fact", "where": "lexeme 1 said", "what": "The transcription /le.i.ˈdo/ places the stress on the last syllable instead of on /i/ (/le.ˈi.do/).", "misleads": true}]}
+{"id": 26, "findings": []}
+{"id": 27, "findings": [{"fault": "claim", "where": "lexeme 1 grammar", "what": "The lexeme is marked uncountable (Mass) with no override on senses 2 and 3, even though sense 2 ('una marina', a seascape painting) and sense 3 are countable.", "misleads": true}, {"fault": "missing-minor", "where": "lexeme 1", "what": "Lacks the non-regional sense of a marina or harbor for pleasure boats (embarcadero o puerto deportivo).", "misleads": true}]}
+{"id": 28, "findings": [{"fault": "fact", "where": "lexeme 1 grammar", "what": "'ciudadanía' is a feminine noun, not masculine.", "misleads": true}]}
+{"id": 29, "findings": [{"fault": "fact", "where": "lexeme 1 forms", "what": "The plural of 'cruz' is 'cruces', spelled with 'c', not 'cruzes'.", "misleads": true}]}
+{"id": 30, "findings": []}
+```

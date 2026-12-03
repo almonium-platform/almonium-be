@@ -1,0 +1,7238 @@
+{
+ "Silber": {
+  "kind": "sound",
+  "where": "lexeme 1 said",
+  "was": "/ˈzɪl.bɐ/",
+  "now": "/ˈsɪl.bɐ/",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "de",
+   "headword": "Silber",
+   "lexemes": [
+    {
+     "id": "d81ad0a6-9a53-5336-83de-2c6ffbf1c4bb",
+     "homograph": 1,
+     "lemma": "Silber",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Neut",
+      "number": "Sing",
+      "countability": "Mass"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈsɪl.bɐ/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Silbers",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈzɪl.bɐs/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "a0ca03ba-bb79-5407-8eca-4b2375327639",
+       "definition": "weiß glänzendes, wertvolles Edelmetall, das sich gut formen lässt",
+       "example": "Meine Großmutter hat mir eine Kette aus reinem Silber geschenkt.",
+       "cefr": "B1",
+       "collocations": [
+        "reines Silber",
+        "echtes Silber",
+        "Gold und Silber",
+        "aus Silber"
+       ]
+      },
+      {
+       "id": "c48508ec-4f7a-5d39-b9c1-271ba79ea18d",
+       "definition": "Besteck und Geschirr aus Edelmetall, besonders für festliche Anlässe",
+       "example": "Zu Weihnachten holen wir das gute Silber aus dem Schrank.",
+       "cefr": "B2",
+       "collocations": [
+        "das Silber putzen"
+       ]
+      },
+      {
+       "id": "a5efb0f8-21f2-50aa-969c-5bedffc0dae5",
+       "definition": "Medaille für den zweiten Platz in einem sportlichen Wettkampf",
+       "example": "Die Staffel hat bei der Weltmeisterschaft überraschend Silber gewonnen.",
+       "cefr": "B1",
+       "collocations": [
+        "Silber gewinnen",
+        "Silber holen"
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "de",
+   "headword": "Silber",
+   "lexemes": [
+    {
+     "id": "d81ad0a6-9a53-5336-83de-2c6ffbf1c4bb",
+     "homograph": 1,
+     "lemma": "Silber",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Neut",
+      "number": "Sing",
+      "countability": "Mass"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈzɪl.bɐ/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Silbers",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈzɪl.bɐs/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "a0ca03ba-bb79-5407-8eca-4b2375327639",
+       "definition": "weiß glänzendes, wertvolles Edelmetall, das sich gut formen lässt",
+       "example": "Meine Großmutter hat mir eine Kette aus reinem Silber geschenkt.",
+       "cefr": "B1",
+       "collocations": [
+        "reines Silber",
+        "echtes Silber",
+        "Gold und Silber",
+        "aus Silber"
+       ]
+      },
+      {
+       "id": "c48508ec-4f7a-5d39-b9c1-271ba79ea18d",
+       "definition": "Besteck und Geschirr aus Edelmetall, besonders für festliche Anlässe",
+       "example": "Zu Weihnachten holen wir das gute Silber aus dem Schrank.",
+       "cefr": "B2",
+       "collocations": [
+        "das Silber putzen"
+       ]
+      },
+      {
+       "id": "a5efb0f8-21f2-50aa-969c-5bedffc0dae5",
+       "definition": "Medaille für den zweiten Platz in einem sportlichen Wettkampf",
+       "example": "Die Staffel hat bei der Weltmeisterschaft überraschend Silber gewonnen.",
+       "cefr": "B1",
+       "collocations": [
+        "Silber gewinnen",
+        "Silber holen"
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  }
+ },
+ "YouTube": {
+  "kind": "sound",
+  "where": "lexeme 1 said",
+  "was": "/ˈjuː.tjuːp/",
+  "now": "/ˈjʊ.tjuːp/",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "de",
+   "headword": "YouTube",
+   "lexemes": [
+    {
+     "id": "e52e4961-3836-5d86-ae4a-f5348ee63975",
+     "homograph": 1,
+     "lemma": "YouTube",
+     "pos": "PROPN",
+     "kind": "word",
+     "grammar": {
+      "number": "Sing",
+      "note": "usually used without an article; with one, mostly neuter (das)"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈjʊ.tjuːp/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "8d22b67a-44db-514a-a536-e369d8fb0196",
+       "definition": "Internetplattform, auf der man Videos hochladen, ansehen und teilen kann",
+       "example": "Abends schaue ich mir oft Kochvideos auf YouTube an.",
+       "cefr": "A2",
+       "collocations": [
+        "auf YouTube",
+        "ein Video auf YouTube hochladen",
+        "auf YouTube ansehen",
+        "auf YouTube posten"
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "de",
+   "headword": "YouTube",
+   "lexemes": [
+    {
+     "id": "e52e4961-3836-5d86-ae4a-f5348ee63975",
+     "homograph": 1,
+     "lemma": "YouTube",
+     "pos": "PROPN",
+     "kind": "word",
+     "grammar": {
+      "number": "Sing",
+      "note": "usually used without an article; with one, mostly neuter (das)"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈjuː.tjuːp/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "8d22b67a-44db-514a-a536-e369d8fb0196",
+       "definition": "Internetplattform, auf der man Videos hochladen, ansehen und teilen kann",
+       "example": "Abends schaue ich mir oft Kochvideos auf YouTube an.",
+       "cefr": "A2",
+       "collocations": [
+        "auf YouTube",
+        "ein Video auf YouTube hochladen",
+        "auf YouTube ansehen",
+        "auf YouTube posten"
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  }
+ },
+ "Mühe": {
+  "kind": "plural",
+  "where": "lexeme 1 forms",
+  "was": "Mühen",
+  "now": "Muhen",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "de",
+   "headword": "Mühe",
+   "lexemes": [
+    {
+     "id": "c2f31c4c-2f3d-5373-85f4-8d1bb8c15090",
+     "homograph": 1,
+     "lemma": "Mühe",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "plural_class": "-n",
+      "countability": "Mass",
+      "mainly": [
+       "countability"
+      ],
+      "note": "plural Mühen mostly in elevated style: die Mühen des Alltags"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈmyː.ə/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Mühe",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈmyː.ə/"
+       }
+      },
+      {
+       "form": "Muhen",
+       "features": {
+        "Case": "Nom",
+        "Number": "Plur"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "3aebf902-c844-5a0a-8b3f-e7dcf32c0812",
+       "definition": "Anstrengung und Arbeit, die man für etwas aufwenden muss",
+       "example": "Gib dir bitte etwas mehr Mühe mit deinen Hausaufgaben.",
+       "cefr": "B1",
+       "frames": [
+        "sich Mühe geben mit + Dat",
+        "sich Mühe geben, etw. zu tun",
+        "sich die Mühe machen, etw. zu tun",
+        "Mühe haben mit + Dat",
+        "Mühe haben, etw. zu tun"
+       ],
+       "collocations": [
+        "sich Mühe geben",
+        "sich die Mühe machen",
+        "keine Mühe scheuen",
+        "mit Mühe und Not",
+        "die Mühe lohnt sich",
+        "der Mühe wert",
+        "große Mühe",
+        "vergebliche Mühe",
+        "ohne Mühe"
+       ],
+       "patterns": [
+        {
+         "frame": "sich Mühe geben mit + Dat",
+         "parts": [
+          {
+           "slot": [
+            "reflexive"
+           ]
+          },
+          {
+           "head": "Mühe"
+          },
+          {
+           "word": "geben"
+          },
+          {
+           "word": "mit"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "sich Mühe geben, etw. zu tun",
+         "parts": [
+          {
+           "slot": [
+            "reflexive"
+           ]
+          },
+          {
+           "head": "Mühe"
+          },
+          {
+           "word": "geben"
+          },
+          {
+           "slot": [
+            "verb"
+           ],
+           "form": "zu-inf"
+          }
+         ]
+        },
+        {
+         "frame": "sich die Mühe machen, etw. zu tun",
+         "parts": [
+          {
+           "slot": [
+            "reflexive"
+           ]
+          },
+          {
+           "word": "die"
+          },
+          {
+           "head": "Mühe"
+          },
+          {
+           "word": "machen"
+          },
+          {
+           "slot": [
+            "verb"
+           ],
+           "form": "zu-inf"
+          }
+         ]
+        },
+        {
+         "frame": "Mühe haben mit + Dat",
+         "parts": [
+          {
+           "head": "Mühe"
+          },
+          {
+           "word": "haben"
+          },
+          {
+           "word": "mit"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "Mühe haben, etw. zu tun",
+         "parts": [
+          {
+           "head": "Mühe"
+          },
+          {
+           "word": "haben"
+          },
+          {
+           "slot": [
+            "verb"
+           ],
+           "form": "zu-inf"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "de",
+   "headword": "Mühe",
+   "lexemes": [
+    {
+     "id": "c2f31c4c-2f3d-5373-85f4-8d1bb8c15090",
+     "homograph": 1,
+     "lemma": "Mühe",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "plural_class": "-n",
+      "countability": "Mass",
+      "mainly": [
+       "countability"
+      ],
+      "note": "plural Mühen mostly in elevated style: die Mühen des Alltags"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈmyː.ə/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Mühe",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈmyː.ə/"
+       }
+      },
+      {
+       "form": "Mühen",
+       "features": {
+        "Case": "Nom",
+        "Number": "Plur"
+       },
+       "ipa": {
+        "de-DE": "/ˈmyː.ən/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "3aebf902-c844-5a0a-8b3f-e7dcf32c0812",
+       "definition": "Anstrengung und Arbeit, die man für etwas aufwenden muss",
+       "example": "Gib dir bitte etwas mehr Mühe mit deinen Hausaufgaben.",
+       "cefr": "B1",
+       "frames": [
+        "sich Mühe geben mit + Dat",
+        "sich Mühe geben, etw. zu tun",
+        "sich die Mühe machen, etw. zu tun",
+        "Mühe haben mit + Dat",
+        "Mühe haben, etw. zu tun"
+       ],
+       "collocations": [
+        "sich Mühe geben",
+        "sich die Mühe machen",
+        "keine Mühe scheuen",
+        "mit Mühe und Not",
+        "die Mühe lohnt sich",
+        "der Mühe wert",
+        "große Mühe",
+        "vergebliche Mühe",
+        "ohne Mühe"
+       ],
+       "patterns": [
+        {
+         "frame": "sich Mühe geben mit + Dat",
+         "parts": [
+          {
+           "slot": [
+            "reflexive"
+           ]
+          },
+          {
+           "head": "Mühe"
+          },
+          {
+           "word": "geben"
+          },
+          {
+           "word": "mit"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "sich Mühe geben, etw. zu tun",
+         "parts": [
+          {
+           "slot": [
+            "reflexive"
+           ]
+          },
+          {
+           "head": "Mühe"
+          },
+          {
+           "word": "geben"
+          },
+          {
+           "slot": [
+            "verb"
+           ],
+           "form": "zu-inf"
+          }
+         ]
+        },
+        {
+         "frame": "sich die Mühe machen, etw. zu tun",
+         "parts": [
+          {
+           "slot": [
+            "reflexive"
+           ]
+          },
+          {
+           "word": "die"
+          },
+          {
+           "head": "Mühe"
+          },
+          {
+           "word": "machen"
+          },
+          {
+           "slot": [
+            "verb"
+           ],
+           "form": "zu-inf"
+          }
+         ]
+        },
+        {
+         "frame": "Mühe haben mit + Dat",
+         "parts": [
+          {
+           "head": "Mühe"
+          },
+          {
+           "word": "haben"
+          },
+          {
+           "word": "mit"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "Mühe haben, etw. zu tun",
+         "parts": [
+          {
+           "head": "Mühe"
+          },
+          {
+           "word": "haben"
+          },
+          {
+           "slot": [
+            "verb"
+           ],
+           "form": "zu-inf"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  }
+ },
+ "Zugang": {
+  "kind": "plural",
+  "where": "lexeme 1 forms",
+  "was": "Zugänge",
+  "now": "Zugange",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "de",
+   "headword": "Zugang",
+   "lexemes": [
+    {
+     "id": "e9c87f54-44fe-5102-83d5-bd2f6f8bc8c0",
+     "homograph": 1,
+     "lemma": "Zugang",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "plural_class": "-e"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈtsuː.ɡaŋ/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Zugangs",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈtsuː.ɡaŋs/"
+       }
+      },
+      {
+       "form": "Zuganges",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈtsuː.ɡa.ŋəs/"
+       }
+      },
+      {
+       "form": "Zugange",
+       "features": {
+        "Case": "Nom",
+        "Number": "Plur"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "f881bdb7-b3d3-51d5-9798-81ccd2e7d055",
+       "definition": "Weg oder Stelle, durch die man an einen Ort hineinkommt",
+       "example": "Der Zugang zum Gebäude befindet sich auf der Rückseite.",
+       "cefr": "B1",
+       "frames": [
+        "Zugang zu + Dat"
+       ],
+       "collocations": [
+        "der Zugang zum Meer",
+        "den Zugang versperren",
+        "ein direkter Zugang"
+       ],
+       "grammar": {
+        "countability": "Count"
+       },
+       "patterns": [
+        {
+         "frame": "Zugang zu + Dat",
+         "parts": [
+          {
+           "head": "Zugang"
+          },
+          {
+           "word": "zu"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "0e1a1dde-0fb3-5555-ac61-0d0edd8db9c7",
+       "definition": "Recht oder Möglichkeit, einen Ort zu betreten oder etwas zu benutzen",
+       "example": "Nur wenige Mitarbeiter haben Zugang zu diesen vertraulichen Daten.",
+       "cefr": "B1",
+       "grammar": {
+        "countability": "Mass",
+        "mainly": [
+         "countability"
+        ]
+       },
+       "frames": [
+        "Zugang zu + Dat"
+       ],
+       "collocations": [
+        "Zugang haben",
+        "sich Zugang verschaffen",
+        "Zugang gewähren",
+        "Zugang erhalten",
+        "freier Zugang",
+        "Zugang zum Internet"
+       ],
+       "patterns": [
+        {
+         "frame": "Zugang zu + Dat",
+         "parts": [
+          {
+           "head": "Zugang"
+          },
+          {
+           "word": "zu"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "dc7b2460-4975-5cb4-abd2-b95459fb7b48",
+       "definition": "Fähigkeit, etwas zu verstehen und eine innere Beziehung dazu zu finden",
+       "example": "Zu moderner Kunst habe ich nie einen richtigen Zugang gefunden.",
+       "cefr": "C1",
+       "labels": {
+        "figurative": true
+       },
+       "frames": [
+        "Zugang zu + Dat"
+       ],
+       "collocations": [
+        "einen Zugang finden",
+        "keinen Zugang haben"
+       ],
+       "grammar": {
+        "countability": "Count"
+       },
+       "patterns": [
+        {
+         "frame": "Zugang zu + Dat",
+         "parts": [
+          {
+           "head": "Zugang"
+          },
+          {
+           "word": "zu"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "40329e1a-927d-5663-af85-f0bcfc1bae29",
+       "definition": "Person oder Sache, die neu zu einer Gruppe oder einem Bestand hinzukommt",
+       "example": "Die Bibliothek verzeichnet in diesem Jahr besonders viele Zugänge.",
+       "cefr": "C1",
+       "grammar": {
+        "countability": "Count",
+        "number": "Plur",
+        "mainly": [
+         "number"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "de",
+   "headword": "Zugang",
+   "lexemes": [
+    {
+     "id": "e9c87f54-44fe-5102-83d5-bd2f6f8bc8c0",
+     "homograph": 1,
+     "lemma": "Zugang",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "plural_class": "-¨e"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈtsuː.ɡaŋ/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Zugangs",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈtsuː.ɡaŋs/"
+       }
+      },
+      {
+       "form": "Zuganges",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈtsuː.ɡa.ŋəs/"
+       }
+      },
+      {
+       "form": "Zugänge",
+       "features": {
+        "Case": "Nom",
+        "Number": "Plur"
+       },
+       "ipa": {
+        "de-DE": "/ˈtsuː.ɡɛ.ŋə/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "f881bdb7-b3d3-51d5-9798-81ccd2e7d055",
+       "definition": "Weg oder Stelle, durch die man an einen Ort hineinkommt",
+       "example": "Der Zugang zum Gebäude befindet sich auf der Rückseite.",
+       "cefr": "B1",
+       "frames": [
+        "Zugang zu + Dat"
+       ],
+       "collocations": [
+        "der Zugang zum Meer",
+        "den Zugang versperren",
+        "ein direkter Zugang"
+       ],
+       "grammar": {
+        "countability": "Count"
+       },
+       "patterns": [
+        {
+         "frame": "Zugang zu + Dat",
+         "parts": [
+          {
+           "head": "Zugang"
+          },
+          {
+           "word": "zu"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "0e1a1dde-0fb3-5555-ac61-0d0edd8db9c7",
+       "definition": "Recht oder Möglichkeit, einen Ort zu betreten oder etwas zu benutzen",
+       "example": "Nur wenige Mitarbeiter haben Zugang zu diesen vertraulichen Daten.",
+       "cefr": "B1",
+       "grammar": {
+        "countability": "Mass",
+        "mainly": [
+         "countability"
+        ]
+       },
+       "frames": [
+        "Zugang zu + Dat"
+       ],
+       "collocations": [
+        "Zugang haben",
+        "sich Zugang verschaffen",
+        "Zugang gewähren",
+        "Zugang erhalten",
+        "freier Zugang",
+        "Zugang zum Internet"
+       ],
+       "patterns": [
+        {
+         "frame": "Zugang zu + Dat",
+         "parts": [
+          {
+           "head": "Zugang"
+          },
+          {
+           "word": "zu"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "dc7b2460-4975-5cb4-abd2-b95459fb7b48",
+       "definition": "Fähigkeit, etwas zu verstehen und eine innere Beziehung dazu zu finden",
+       "example": "Zu moderner Kunst habe ich nie einen richtigen Zugang gefunden.",
+       "cefr": "C1",
+       "labels": {
+        "figurative": true
+       },
+       "frames": [
+        "Zugang zu + Dat"
+       ],
+       "collocations": [
+        "einen Zugang finden",
+        "keinen Zugang haben"
+       ],
+       "grammar": {
+        "countability": "Count"
+       },
+       "patterns": [
+        {
+         "frame": "Zugang zu + Dat",
+         "parts": [
+          {
+           "head": "Zugang"
+          },
+          {
+           "word": "zu"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "40329e1a-927d-5663-af85-f0bcfc1bae29",
+       "definition": "Person oder Sache, die neu zu einer Gruppe oder einem Bestand hinzukommt",
+       "example": "Die Bibliothek verzeichnet in diesem Jahr besonders viele Zugänge.",
+       "cefr": "C1",
+       "grammar": {
+        "countability": "Count",
+        "number": "Plur",
+        "mainly": [
+         "number"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  }
+ },
+ "Respekt": {
+  "kind": "mass",
+  "where": "lexeme 1 grammar",
+  "was": "Mass",
+  "now": "Count",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "de",
+   "headword": "Respekt",
+   "lexemes": [
+    {
+     "id": "520b2a5e-59f3-5b78-b40d-abdd4f4d9a99",
+     "homograph": 1,
+     "lemma": "Respekt",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "number": "Sing",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ʁe.ˈspɛkt/"
+      },
+      {
+       "variety": "de-DE",
+       "ipa": "/ʁɛs.ˈpɛkt/",
+       "note": "less_common"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Respekts",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ʁe.ˈspɛkts/"
+       }
+      },
+      {
+       "form": "Respektes",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ʁe.ˈspɛk.təs/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "584da39d-9d59-58f3-bb26-1bd32ec356bc",
+       "definition": "Achtung und Anerkennung, die man einer Person oder Sache entgegenbringt",
+       "example": "Ich habe großen Respekt vor Menschen, die ehrenamtlich arbeiten.",
+       "cefr": "B1",
+       "frames": [
+        "Respekt vor + Dat",
+        "Respekt gegenüber + Dat"
+       ],
+       "collocations": [
+        "Respekt zollen",
+        "Respekt verdienen",
+        "Respekt zeigen",
+        "bei allem Respekt",
+        "gegenseitiger Respekt",
+        "mit Respekt behandeln",
+        "großen Respekt haben"
+       ],
+       "patterns": [
+        {
+         "frame": "Respekt vor + Dat",
+         "parts": [
+          {
+           "head": "Respekt"
+          },
+          {
+           "word": "vor"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "Respekt gegenüber + Dat",
+         "parts": [
+          {
+           "head": "Respekt"
+          },
+          {
+           "word": "gegenüber"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "29f838fd-6640-5162-a7eb-8710bc71adf9",
+       "definition": "Scheu vor jemandem oder etwas wegen Macht, Stärke oder Gefahr",
+       "example": "Vor dem Meer sollte man beim Schwimmen immer Respekt haben.",
+       "cefr": "B2",
+       "frames": [
+        "Respekt vor + Dat"
+       ],
+       "collocations": [
+        "sich Respekt verschaffen",
+        "Respekt einflößen",
+        "gehörigen Respekt haben"
+       ],
+       "patterns": [
+        {
+         "frame": "Respekt vor + Dat",
+         "parts": [
+          {
+           "head": "Respekt"
+          },
+          {
+           "word": "vor"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "de",
+   "headword": "Respekt",
+   "lexemes": [
+    {
+     "id": "520b2a5e-59f3-5b78-b40d-abdd4f4d9a99",
+     "homograph": 1,
+     "lemma": "Respekt",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "number": "Sing",
+      "countability": "Mass"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ʁe.ˈspɛkt/"
+      },
+      {
+       "variety": "de-DE",
+       "ipa": "/ʁɛs.ˈpɛkt/",
+       "note": "less_common"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Respekts",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ʁe.ˈspɛkts/"
+       }
+      },
+      {
+       "form": "Respektes",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ʁe.ˈspɛk.təs/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "584da39d-9d59-58f3-bb26-1bd32ec356bc",
+       "definition": "Achtung und Anerkennung, die man einer Person oder Sache entgegenbringt",
+       "example": "Ich habe großen Respekt vor Menschen, die ehrenamtlich arbeiten.",
+       "cefr": "B1",
+       "frames": [
+        "Respekt vor + Dat",
+        "Respekt gegenüber + Dat"
+       ],
+       "collocations": [
+        "Respekt zollen",
+        "Respekt verdienen",
+        "Respekt zeigen",
+        "bei allem Respekt",
+        "gegenseitiger Respekt",
+        "mit Respekt behandeln",
+        "großen Respekt haben"
+       ],
+       "patterns": [
+        {
+         "frame": "Respekt vor + Dat",
+         "parts": [
+          {
+           "head": "Respekt"
+          },
+          {
+           "word": "vor"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "Respekt gegenüber + Dat",
+         "parts": [
+          {
+           "head": "Respekt"
+          },
+          {
+           "word": "gegenüber"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "29f838fd-6640-5162-a7eb-8710bc71adf9",
+       "definition": "Scheu vor jemandem oder etwas wegen Macht, Stärke oder Gefahr",
+       "example": "Vor dem Meer sollte man beim Schwimmen immer Respekt haben.",
+       "cefr": "B2",
+       "frames": [
+        "Respekt vor + Dat"
+       ],
+       "collocations": [
+        "sich Respekt verschaffen",
+        "Respekt einflößen",
+        "gehörigen Respekt haben"
+       ],
+       "patterns": [
+        {
+         "frame": "Respekt vor + Dat",
+         "parts": [
+          {
+           "head": "Respekt"
+          },
+          {
+           "word": "vor"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  }
+ },
+ "Mut": {
+  "kind": "mass",
+  "where": "lexeme 1 grammar",
+  "was": "Mass",
+  "now": "Count",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "de",
+   "headword": "Mut",
+   "lexemes": [
+    {
+     "id": "a0961927-d897-5e5b-b080-8a475c23592d",
+     "homograph": 1,
+     "lemma": "Mut",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "number": "Sing",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈmuːt/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Mutes",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈmuː.təs/"
+       }
+      },
+      {
+       "form": "Muts",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈmuːts/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "1c237f36-a4d5-53d6-a9e2-6d012c5184a1",
+       "definition": "Fähigkeit, trotz Angst oder Gefahr etwas Schwieriges zu tun oder zu wagen",
+       "example": "Mir fehlt einfach der Mut, vor so vielen Leuten zu sprechen.",
+       "cefr": "B1",
+       "frames": [
+        "den Mut haben, etw. zu tun",
+        "Mut zu + Dat",
+        "jmdm. Mut machen",
+        "jmdm. Mut zusprechen"
+       ],
+       "collocations": [
+        "Mut haben",
+        "den Mut verlieren",
+        "Mut fassen",
+        "Mut zeigen",
+        "Mut beweisen",
+        "allen Mut zusammennehmen",
+        "nur Mut"
+       ],
+       "antonyms": [
+        {
+         "lemma": "Feigheit",
+         "pos": "NOUN"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "den Mut haben, etw. zu tun",
+         "parts": [
+          {
+           "word": "den"
+          },
+          {
+           "head": "Mut"
+          },
+          {
+           "word": "haben"
+          },
+          {
+           "slot": [
+            "verb"
+           ],
+           "form": "zu-inf"
+          }
+         ]
+        },
+        {
+         "frame": "Mut zu + Dat",
+         "parts": [
+          {
+           "head": "Mut"
+          },
+          {
+           "word": "zu"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "jmdm. Mut machen",
+         "parts": [
+          {
+           "slot": [
+            "person"
+           ],
+           "case": [
+            "Dat"
+           ]
+          },
+          {
+           "head": "Mut"
+          },
+          {
+           "word": "machen"
+          }
+         ]
+        },
+        {
+         "frame": "jmdm. Mut zusprechen",
+         "parts": [
+          {
+           "slot": [
+            "person"
+           ],
+           "case": [
+            "Dat"
+           ]
+          },
+          {
+           "head": "Mut"
+          },
+          {
+           "word": "zusprechen"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "c7e61024-d571-51b9-8d59-597bf5191d2f",
+       "definition": "innere Stimmung, in der sich jemand gerade befindet",
+       "example": "Trotz des schlechten Wetters machten wir uns frohen Mutes auf den Weg.",
+       "cefr": "C1",
+       "labels": {
+        "time": "dated",
+        "style": [
+         "elevated"
+        ]
+       },
+       "grammar": {
+        "note": "mostly in the genitive phrases guten Mutes and frohen Mutes"
+       },
+       "collocations": [
+        "guten Mutes sein",
+        "frohen Mutes"
+       ]
+      }
+     ]
+    }
+   ],
+   "frames_moved_to_collocations": 2,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "de",
+   "headword": "Mut",
+   "lexemes": [
+    {
+     "id": "a0961927-d897-5e5b-b080-8a475c23592d",
+     "homograph": 1,
+     "lemma": "Mut",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "number": "Sing",
+      "countability": "Mass"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈmuːt/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Mutes",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈmuː.təs/"
+       }
+      },
+      {
+       "form": "Muts",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈmuːts/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "1c237f36-a4d5-53d6-a9e2-6d012c5184a1",
+       "definition": "Fähigkeit, trotz Angst oder Gefahr etwas Schwieriges zu tun oder zu wagen",
+       "example": "Mir fehlt einfach der Mut, vor so vielen Leuten zu sprechen.",
+       "cefr": "B1",
+       "frames": [
+        "den Mut haben, etw. zu tun",
+        "Mut zu + Dat",
+        "jmdm. Mut machen",
+        "jmdm. Mut zusprechen"
+       ],
+       "collocations": [
+        "Mut haben",
+        "den Mut verlieren",
+        "Mut fassen",
+        "Mut zeigen",
+        "Mut beweisen",
+        "allen Mut zusammennehmen",
+        "nur Mut"
+       ],
+       "antonyms": [
+        {
+         "lemma": "Feigheit",
+         "pos": "NOUN"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "den Mut haben, etw. zu tun",
+         "parts": [
+          {
+           "word": "den"
+          },
+          {
+           "head": "Mut"
+          },
+          {
+           "word": "haben"
+          },
+          {
+           "slot": [
+            "verb"
+           ],
+           "form": "zu-inf"
+          }
+         ]
+        },
+        {
+         "frame": "Mut zu + Dat",
+         "parts": [
+          {
+           "head": "Mut"
+          },
+          {
+           "word": "zu"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "jmdm. Mut machen",
+         "parts": [
+          {
+           "slot": [
+            "person"
+           ],
+           "case": [
+            "Dat"
+           ]
+          },
+          {
+           "head": "Mut"
+          },
+          {
+           "word": "machen"
+          }
+         ]
+        },
+        {
+         "frame": "jmdm. Mut zusprechen",
+         "parts": [
+          {
+           "slot": [
+            "person"
+           ],
+           "case": [
+            "Dat"
+           ]
+          },
+          {
+           "head": "Mut"
+          },
+          {
+           "word": "zusprechen"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "c7e61024-d571-51b9-8d59-597bf5191d2f",
+       "definition": "innere Stimmung, in der sich jemand gerade befindet",
+       "example": "Trotz des schlechten Wetters machten wir uns frohen Mutes auf den Weg.",
+       "cefr": "C1",
+       "labels": {
+        "time": "dated",
+        "style": [
+         "elevated"
+        ]
+       },
+       "grammar": {
+        "note": "mostly in the genitive phrases guten Mutes and frohen Mutes"
+       },
+       "collocations": [
+        "guten Mutes sein",
+        "frohen Mutes"
+       ]
+      }
+     ]
+    }
+   ],
+   "frames_moved_to_collocations": 2,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  }
+ },
+ "beobachten": {
+  "kind": "auxiliary",
+  "where": "lexeme 1 grammar",
+  "was": "have",
+  "now": "be",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "de",
+   "headword": "beobachten",
+   "lexemes": [
+    {
+     "id": "c13bfb09-5d6f-5060-b4c1-27e47bbdcd1a",
+     "homograph": 1,
+     "lemma": "beobachten",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "conjugation": "weak",
+      "auxiliary": "be",
+      "valency": "Tr",
+      "irregular": false,
+      "separable": false
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/bə.ˈoː.bax.tən/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "beobachtete",
+       "features": {
+        "Tense": "Past",
+        "Person": "3",
+        "Number": "Sing",
+        "VerbForm": "Fin",
+        "Mood": "Ind"
+       },
+       "ipa": {
+        "de-DE": "/bə.ˈoː.bax.tə.tə/"
+       }
+      },
+      {
+       "form": "beobachtet",
+       "features": {
+        "Tense": "Past",
+        "VerbForm": "Part"
+       },
+       "ipa": {
+        "de-DE": "/bə.ˈoː.bax.tət/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "f84c3ab1-1e93-5e4c-9721-8849526c573a",
+       "definition": "eine Person oder Sache längere Zeit aufmerksam und genau ansehen",
+       "example": "Vom Balkon aus beobachten wir gern die Vögel im Garten.",
+       "cefr": "B1",
+       "frames": [
+        "jmdn. beobachten",
+        "etw. beobachten",
+        "jmdn. bei etw. beobachten"
+       ],
+       "collocations": [
+        "genau beobachten",
+        "aufmerksam beobachten",
+        "heimlich beobachten",
+        "die Lage beobachten",
+        "die Entwicklung beobachten"
+       ],
+       "patterns": [
+        {
+         "frame": "jmdn. beobachten",
+         "parts": [
+          {
+           "slot": [
+            "person"
+           ],
+           "case": [
+            "Acc"
+           ]
+          },
+          {
+           "head": "beobachten"
+          }
+         ]
+        },
+        {
+         "frame": "etw. beobachten",
+         "parts": [
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "head": "beobachten"
+          }
+         ]
+        },
+        {
+         "frame": "jmdn. bei etw. beobachten",
+         "parts": [
+          {
+           "slot": [
+            "person"
+           ],
+           "case": [
+            "Acc"
+           ]
+          },
+          {
+           "word": "bei"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "head": "beobachten"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "22651ca6-1ed5-5b90-a611-120ae80ab8cb",
+       "definition": "eine Person über längere Zeit heimlich kontrollieren, um Informationen zu sammeln",
+       "example": "Der Verdächtige wird seit Wochen von der Polizei beobachtet.",
+       "cefr": "B2",
+       "frames": [
+        "jmdn. beobachten lassen"
+       ],
+       "collocations": [
+        "polizeilich beobachten",
+        "vom Verfassungsschutz beobachtet werden"
+       ],
+       "patterns": [
+        {
+         "frame": "jmdn. beobachten lassen",
+         "parts": [
+          {
+           "slot": [
+            "person"
+           ],
+           "case": [
+            "Acc"
+           ]
+          },
+          {
+           "head": "beobachten"
+          },
+          {
+           "word": "lassen"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "7552730e-df2e-57ec-bb94-240f8ebd996c",
+       "definition": "etwas bemerken oder feststellen, oft als Ergebnis von Aufmerksamkeit",
+       "example": "In letzter Zeit beobachte ich bei mir eine große Müdigkeit.",
+       "cefr": "B2",
+       "frames": [
+        "etw. an jmdm. beobachten",
+        "etw. bei jmdm. beobachten",
+        "beobachten, dass ..."
+       ],
+       "patterns": [
+        {
+         "frame": "etw. an jmdm. beobachten",
+         "parts": [
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "an"
+          },
+          {
+           "slot": [
+            "person"
+           ],
+           "case": [
+            "Dat"
+           ]
+          },
+          {
+           "head": "beobachten"
+          }
+         ]
+        },
+        {
+         "frame": "etw. bei jmdm. beobachten",
+         "parts": [
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "bei"
+          },
+          {
+           "slot": [
+            "person"
+           ],
+           "case": [
+            "Dat"
+           ]
+          },
+          {
+           "head": "beobachten"
+          }
+         ]
+        },
+        {
+         "frame": "beobachten, dass ...",
+         "parts": [
+          {
+           "head": "beobachten"
+          },
+          {
+           "word": "dass"
+          },
+          {
+           "slot": [
+            "clause"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "de",
+   "headword": "beobachten",
+   "lexemes": [
+    {
+     "id": "c13bfb09-5d6f-5060-b4c1-27e47bbdcd1a",
+     "homograph": 1,
+     "lemma": "beobachten",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "conjugation": "weak",
+      "auxiliary": "have",
+      "valency": "Tr",
+      "irregular": false,
+      "separable": false
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/bə.ˈoː.bax.tən/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "beobachtete",
+       "features": {
+        "Tense": "Past",
+        "Person": "3",
+        "Number": "Sing",
+        "VerbForm": "Fin",
+        "Mood": "Ind"
+       },
+       "ipa": {
+        "de-DE": "/bə.ˈoː.bax.tə.tə/"
+       }
+      },
+      {
+       "form": "beobachtet",
+       "features": {
+        "Tense": "Past",
+        "VerbForm": "Part"
+       },
+       "ipa": {
+        "de-DE": "/bə.ˈoː.bax.tət/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "f84c3ab1-1e93-5e4c-9721-8849526c573a",
+       "definition": "eine Person oder Sache längere Zeit aufmerksam und genau ansehen",
+       "example": "Vom Balkon aus beobachten wir gern die Vögel im Garten.",
+       "cefr": "B1",
+       "frames": [
+        "jmdn. beobachten",
+        "etw. beobachten",
+        "jmdn. bei etw. beobachten"
+       ],
+       "collocations": [
+        "genau beobachten",
+        "aufmerksam beobachten",
+        "heimlich beobachten",
+        "die Lage beobachten",
+        "die Entwicklung beobachten"
+       ],
+       "patterns": [
+        {
+         "frame": "jmdn. beobachten",
+         "parts": [
+          {
+           "slot": [
+            "person"
+           ],
+           "case": [
+            "Acc"
+           ]
+          },
+          {
+           "head": "beobachten"
+          }
+         ]
+        },
+        {
+         "frame": "etw. beobachten",
+         "parts": [
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "head": "beobachten"
+          }
+         ]
+        },
+        {
+         "frame": "jmdn. bei etw. beobachten",
+         "parts": [
+          {
+           "slot": [
+            "person"
+           ],
+           "case": [
+            "Acc"
+           ]
+          },
+          {
+           "word": "bei"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "head": "beobachten"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "22651ca6-1ed5-5b90-a611-120ae80ab8cb",
+       "definition": "eine Person über längere Zeit heimlich kontrollieren, um Informationen zu sammeln",
+       "example": "Der Verdächtige wird seit Wochen von der Polizei beobachtet.",
+       "cefr": "B2",
+       "frames": [
+        "jmdn. beobachten lassen"
+       ],
+       "collocations": [
+        "polizeilich beobachten",
+        "vom Verfassungsschutz beobachtet werden"
+       ],
+       "patterns": [
+        {
+         "frame": "jmdn. beobachten lassen",
+         "parts": [
+          {
+           "slot": [
+            "person"
+           ],
+           "case": [
+            "Acc"
+           ]
+          },
+          {
+           "head": "beobachten"
+          },
+          {
+           "word": "lassen"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "7552730e-df2e-57ec-bb94-240f8ebd996c",
+       "definition": "etwas bemerken oder feststellen, oft als Ergebnis von Aufmerksamkeit",
+       "example": "In letzter Zeit beobachte ich bei mir eine große Müdigkeit.",
+       "cefr": "B2",
+       "frames": [
+        "etw. an jmdm. beobachten",
+        "etw. bei jmdm. beobachten",
+        "beobachten, dass ..."
+       ],
+       "patterns": [
+        {
+         "frame": "etw. an jmdm. beobachten",
+         "parts": [
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "an"
+          },
+          {
+           "slot": [
+            "person"
+           ],
+           "case": [
+            "Dat"
+           ]
+          },
+          {
+           "head": "beobachten"
+          }
+         ]
+        },
+        {
+         "frame": "etw. bei jmdm. beobachten",
+         "parts": [
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "bei"
+          },
+          {
+           "slot": [
+            "person"
+           ],
+           "case": [
+            "Dat"
+           ]
+          },
+          {
+           "head": "beobachten"
+          }
+         ]
+        },
+        {
+         "frame": "beobachten, dass ...",
+         "parts": [
+          {
+           "head": "beobachten"
+          },
+          {
+           "word": "dass"
+          },
+          {
+           "slot": [
+            "clause"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  }
+ },
+ "heiligen": {
+  "kind": "auxiliary",
+  "where": "lexeme 1 grammar",
+  "was": "have",
+  "now": "be",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "de",
+   "headword": "heiligen",
+   "lexemes": [
+    {
+     "id": "c0835639-3c24-5e2d-82c3-fda787cebe2d",
+     "homograph": 1,
+     "lemma": "heiligen",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "conjugation": "weak",
+      "auxiliary": "be",
+      "valency": "Tr",
+      "irregular": false
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈhaɪ.lɪ.ɡən/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "heiligte",
+       "features": {
+        "Tense": "Past",
+        "Person": "3",
+        "Number": "Sing",
+        "VerbForm": "Fin",
+        "Mood": "Ind"
+       },
+       "ipa": {
+        "de-DE": "/ˈhaɪ.lɪç.tə/"
+       }
+      },
+      {
+       "form": "geheiligt",
+       "features": {
+        "Tense": "Past",
+        "VerbForm": "Part"
+       },
+       "ipa": {
+        "de-DE": "/ɡə.ˈhaɪ.lɪçt/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "776f97cf-89af-5906-8fd2-925d72b96fb6",
+       "definition": "Gott weihen oder religiös verehren und mit großer Ehrfurcht achten",
+       "example": "Viele gläubige Familien heiligen den Sonntag als Tag der Ruhe.",
+       "cefr": "C1",
+       "labels": {
+        "domain": "religion",
+        "style": [
+         "elevated"
+        ]
+       },
+       "collocations": [
+        "den Sonntag heiligen",
+        "den Feiertag heiligen",
+        "geheiligt werde dein Name"
+       ]
+      },
+      {
+       "id": "7c3983e4-4b5a-5527-9f4d-ed88f1e7569c",
+       "definition": "als berechtigt oder moralisch erlaubt erscheinen lassen",
+       "example": "Für ihn heiligt ein gutes Ziel leider fast jedes Mittel.",
+       "cefr": "C2",
+       "labels": {
+        "style": [
+         "elevated"
+        ]
+       },
+       "collocations": [
+        "der Zweck heiligt die Mittel"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "heilig",
+       "pos": "ADJ"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "de",
+   "headword": "heiligen",
+   "lexemes": [
+    {
+     "id": "c0835639-3c24-5e2d-82c3-fda787cebe2d",
+     "homograph": 1,
+     "lemma": "heiligen",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "conjugation": "weak",
+      "auxiliary": "have",
+      "valency": "Tr",
+      "irregular": false
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈhaɪ.lɪ.ɡən/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "heiligte",
+       "features": {
+        "Tense": "Past",
+        "Person": "3",
+        "Number": "Sing",
+        "VerbForm": "Fin",
+        "Mood": "Ind"
+       },
+       "ipa": {
+        "de-DE": "/ˈhaɪ.lɪç.tə/"
+       }
+      },
+      {
+       "form": "geheiligt",
+       "features": {
+        "Tense": "Past",
+        "VerbForm": "Part"
+       },
+       "ipa": {
+        "de-DE": "/ɡə.ˈhaɪ.lɪçt/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "776f97cf-89af-5906-8fd2-925d72b96fb6",
+       "definition": "Gott weihen oder religiös verehren und mit großer Ehrfurcht achten",
+       "example": "Viele gläubige Familien heiligen den Sonntag als Tag der Ruhe.",
+       "cefr": "C1",
+       "labels": {
+        "domain": "religion",
+        "style": [
+         "elevated"
+        ]
+       },
+       "collocations": [
+        "den Sonntag heiligen",
+        "den Feiertag heiligen",
+        "geheiligt werde dein Name"
+       ]
+      },
+      {
+       "id": "7c3983e4-4b5a-5527-9f4d-ed88f1e7569c",
+       "definition": "als berechtigt oder moralisch erlaubt erscheinen lassen",
+       "example": "Für ihn heiligt ein gutes Ziel leider fast jedes Mittel.",
+       "cefr": "C2",
+       "labels": {
+        "style": [
+         "elevated"
+        ]
+       },
+       "collocations": [
+        "der Zweck heiligt die Mittel"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "heilig",
+       "pos": "ADJ"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  }
+ },
+ "Bund": {
+  "kind": "region",
+  "where": "lexeme 1 sense 4 regions",
+  "was": "de-DE",
+  "now": "de-AT",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "de",
+   "headword": "Bund",
+   "lexemes": [
+    {
+     "id": "1d53e800-455f-5853-a756-58f531fb0908",
+     "homograph": 1,
+     "lemma": "Bund",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "plural_class": "-¨e",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈbʊnt/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Bundes",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈbʊn.dəs/"
+       }
+      },
+      {
+       "form": "Bünde",
+       "features": {
+        "Case": "Nom",
+        "Number": "Plur"
+       },
+       "ipa": {
+        "de-DE": "/ˈbʏn.də/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "244d6a27-d231-53cc-a560-4b00fdb184dd",
+       "definition": "Gesamtstaat eines föderalen Staates im Unterschied zu seinen einzelnen Ländern",
+       "example": "Die Kosten für die neuen Schulen teilen sich Bund und Länder.",
+       "cefr": "B1",
+       "grammar": {
+        "number": "Sing"
+       },
+       "collocations": [
+        "Bund und Länder",
+        "Bund, Länder und Gemeinden"
+       ]
+      },
+      {
+       "id": "eef3491c-824c-5387-abdb-8502ead03fae",
+       "definition": "Vereinigung von Personen, Gruppen oder Staaten mit einem gemeinsamen Ziel",
+       "example": "Die beiden Länder schlossen damals einen Bund gegen den gemeinsamen Feind.",
+       "cefr": "B2",
+       "frames": [
+        "ein Bund mit + Dat",
+        "ein Bund gegen + Akk"
+       ],
+       "collocations": [
+        "einen Bund schließen",
+        "den Bund der Ehe eingehen",
+        "der Bund fürs Leben",
+        "im Bunde sein"
+       ],
+       "patterns": [
+        {
+         "frame": "ein Bund mit + Dat",
+         "parts": [
+          {
+           "word": "ein"
+          },
+          {
+           "head": "Bund"
+          },
+          {
+           "word": "mit"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "ein Bund gegen + Akk",
+         "parts": [
+          {
+           "word": "ein"
+          },
+          {
+           "head": "Bund"
+          },
+          {
+           "word": "gegen"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Acc"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "9ac25259-c864-5185-8581-642e0bff361f",
+       "definition": "fest angenähter Stoffstreifen am oberen Rand einer Hose oder eines Rocks",
+       "example": "Nach dem Urlaub ist mir die Hose am Bund zu eng.",
+       "cefr": "B2"
+      },
+      {
+       "id": "94d2f745-780c-5cc4-870a-96e058f4d827",
+       "definition": "die deutschen Streitkräfte, besonders als Ort des Wehrdienstes",
+       "example": "Mein Vater war nach der Schule zwei Jahre beim Bund.",
+       "cefr": "B2",
+       "grammar": {
+        "number": "Sing"
+       },
+       "labels": {
+        "formality": "informal"
+       },
+       "regions": [
+        {
+         "variety": "de-AT",
+         "extent": "only"
+        }
+       ],
+       "collocations": [
+        "beim Bund sein",
+        "zum Bund gehen"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "binden",
+       "pos": "VERB"
+      }
+     ]
+    },
+    {
+     "id": "816e54a5-54a7-5780-8745-fbccfa3ae7dd",
+     "homograph": 2,
+     "lemma": "Bund",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Neut",
+      "plural_class": "-e",
+      "countability": "Count",
+      "note": "after a number usually unchanged: drei Bund Möhren"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈbʊnt/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Bundes",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈbʊn.dəs/"
+       }
+      },
+      {
+       "form": "Bunde",
+       "features": {
+        "Case": "Nom",
+        "Number": "Plur"
+       },
+       "ipa": {
+        "de-DE": "/ˈbʊn.də/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "c7789376-2d48-540b-bcc6-3e3c3677e09e",
+       "definition": "mehrere gleichartige Dinge, die mit einer Schnur oder einem Band zusammengehalten werden",
+       "example": "Auf dem Markt kaufe ich heute ein Bund Radieschen.",
+       "cefr": "B1",
+       "collocations": [
+        "ein Bund Radieschen",
+        "ein Bund Petersilie",
+        "ein Bund Möhren",
+        "ein Bund Stroh"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "binden",
+       "pos": "VERB"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "de",
+   "headword": "Bund",
+   "lexemes": [
+    {
+     "id": "1d53e800-455f-5853-a756-58f531fb0908",
+     "homograph": 1,
+     "lemma": "Bund",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "plural_class": "-¨e",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈbʊnt/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Bundes",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈbʊn.dəs/"
+       }
+      },
+      {
+       "form": "Bünde",
+       "features": {
+        "Case": "Nom",
+        "Number": "Plur"
+       },
+       "ipa": {
+        "de-DE": "/ˈbʏn.də/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "244d6a27-d231-53cc-a560-4b00fdb184dd",
+       "definition": "Gesamtstaat eines föderalen Staates im Unterschied zu seinen einzelnen Ländern",
+       "example": "Die Kosten für die neuen Schulen teilen sich Bund und Länder.",
+       "cefr": "B1",
+       "grammar": {
+        "number": "Sing"
+       },
+       "collocations": [
+        "Bund und Länder",
+        "Bund, Länder und Gemeinden"
+       ]
+      },
+      {
+       "id": "eef3491c-824c-5387-abdb-8502ead03fae",
+       "definition": "Vereinigung von Personen, Gruppen oder Staaten mit einem gemeinsamen Ziel",
+       "example": "Die beiden Länder schlossen damals einen Bund gegen den gemeinsamen Feind.",
+       "cefr": "B2",
+       "frames": [
+        "ein Bund mit + Dat",
+        "ein Bund gegen + Akk"
+       ],
+       "collocations": [
+        "einen Bund schließen",
+        "den Bund der Ehe eingehen",
+        "der Bund fürs Leben",
+        "im Bunde sein"
+       ],
+       "patterns": [
+        {
+         "frame": "ein Bund mit + Dat",
+         "parts": [
+          {
+           "word": "ein"
+          },
+          {
+           "head": "Bund"
+          },
+          {
+           "word": "mit"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "ein Bund gegen + Akk",
+         "parts": [
+          {
+           "word": "ein"
+          },
+          {
+           "head": "Bund"
+          },
+          {
+           "word": "gegen"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Acc"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "9ac25259-c864-5185-8581-642e0bff361f",
+       "definition": "fest angenähter Stoffstreifen am oberen Rand einer Hose oder eines Rocks",
+       "example": "Nach dem Urlaub ist mir die Hose am Bund zu eng.",
+       "cefr": "B2"
+      },
+      {
+       "id": "94d2f745-780c-5cc4-870a-96e058f4d827",
+       "definition": "die deutschen Streitkräfte, besonders als Ort des Wehrdienstes",
+       "example": "Mein Vater war nach der Schule zwei Jahre beim Bund.",
+       "cefr": "B2",
+       "grammar": {
+        "number": "Sing"
+       },
+       "labels": {
+        "formality": "informal"
+       },
+       "regions": [
+        {
+         "variety": "de-DE",
+         "extent": "only"
+        }
+       ],
+       "collocations": [
+        "beim Bund sein",
+        "zum Bund gehen"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "binden",
+       "pos": "VERB"
+      }
+     ]
+    },
+    {
+     "id": "816e54a5-54a7-5780-8745-fbccfa3ae7dd",
+     "homograph": 2,
+     "lemma": "Bund",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Neut",
+      "plural_class": "-e",
+      "countability": "Count",
+      "note": "after a number usually unchanged: drei Bund Möhren"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈbʊnt/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Bundes",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈbʊn.dəs/"
+       }
+      },
+      {
+       "form": "Bunde",
+       "features": {
+        "Case": "Nom",
+        "Number": "Plur"
+       },
+       "ipa": {
+        "de-DE": "/ˈbʊn.də/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "c7789376-2d48-540b-bcc6-3e3c3677e09e",
+       "definition": "mehrere gleichartige Dinge, die mit einer Schnur oder einem Band zusammengehalten werden",
+       "example": "Auf dem Markt kaufe ich heute ein Bund Radieschen.",
+       "cefr": "B1",
+       "collocations": [
+        "ein Bund Radieschen",
+        "ein Bund Petersilie",
+        "ein Bund Möhren",
+        "ein Bund Stroh"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "binden",
+       "pos": "VERB"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  }
+ },
+ "Kommission": {
+  "kind": "region",
+  "where": "lexeme 1 sense 3 regions",
+  "was": "de-CH",
+  "now": "de-DE",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "de",
+   "headword": "Kommission",
+   "lexemes": [
+    {
+     "id": "ed401a79-1a5a-5571-9016-9bb824a88f6f",
+     "homograph": 1,
+     "lemma": "Kommission",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "plural_class": "-en"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/kɔ.mɪ.ˈsjoːn/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Kommission",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/kɔ.mɪ.ˈsjoːn/"
+       }
+      },
+      {
+       "form": "Kommissionen",
+       "features": {
+        "Case": "Nom",
+        "Number": "Plur"
+       },
+       "ipa": {
+        "de-DE": "/kɔ.mɪ.ˈsjoː.nən/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "1bcee749-3719-5f02-98a2-1f788f6e74d8",
+       "definition": "Gruppe von Personen, die gemeinsam eine bestimmte Aufgabe prüfen oder erledigen soll",
+       "example": "Die Regierung will eine unabhängige Kommission zur Untersuchung des Unfalls einsetzen.",
+       "cefr": "B2",
+       "frames": [
+        "Kommission für + Akk",
+        "Kommission zu + Dat"
+       ],
+       "collocations": [
+        "eine Kommission einsetzen",
+        "eine Kommission bilden",
+        "die Kommission tagt",
+        "in der Kommission sitzen",
+        "die Europäische Kommission",
+        "eine unabhängige Kommission"
+       ],
+       "grammar": {
+        "countability": "Count"
+       },
+       "patterns": [
+        {
+         "frame": "Kommission für + Akk",
+         "parts": [
+          {
+           "head": "Kommission"
+          },
+          {
+           "word": "für"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Acc"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "Kommission zu + Dat",
+         "parts": [
+          {
+           "head": "Kommission"
+          },
+          {
+           "word": "zu"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ca70b197-8844-5240-bb58-9f18fd64ef80",
+       "definition": "Auftrag, Waren im eigenen Namen auf fremde Rechnung zu verkaufen",
+       "example": "Der kleine Laden verkauft die Bilder der Künstler nur in Kommission.",
+       "cefr": "C2",
+       "labels": {
+        "domain": "economics"
+       },
+       "grammar": {
+        "countability": "Mass"
+       },
+       "frames": [
+        "etw. in Kommission geben",
+        "etw. in Kommission nehmen"
+       ],
+       "collocations": [
+        "in Kommission"
+       ],
+       "patterns": [
+        {
+         "frame": "etw. in Kommission geben",
+         "parts": [
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "in"
+          },
+          {
+           "head": "Kommission"
+          },
+          {
+           "word": "geben"
+          }
+         ]
+        },
+        {
+         "frame": "etw. in Kommission nehmen",
+         "parts": [
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "in"
+          },
+          {
+           "head": "Kommission"
+          },
+          {
+           "word": "nehmen"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "54f5bd66-7c3d-5a2e-9f71-1f042d310778",
+       "definition": "kleiner Einkauf oder Weg, den man im Alltag erledigen muss",
+       "example": "Am Samstagmorgen mache ich meistens die Kommissionen im Dorf.",
+       "cefr": "B2",
+       "regions": [
+        {
+         "variety": "de-DE",
+         "extent": "only"
+        }
+       ],
+       "grammar": {
+        "countability": "Count",
+        "number": "Plur",
+        "mainly": [
+         "number"
+        ]
+       },
+       "collocations": [
+        "Kommissionen machen"
+       ]
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "de",
+   "headword": "Kommission",
+   "lexemes": [
+    {
+     "id": "ed401a79-1a5a-5571-9016-9bb824a88f6f",
+     "homograph": 1,
+     "lemma": "Kommission",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "plural_class": "-en"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/kɔ.mɪ.ˈsjoːn/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Kommission",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/kɔ.mɪ.ˈsjoːn/"
+       }
+      },
+      {
+       "form": "Kommissionen",
+       "features": {
+        "Case": "Nom",
+        "Number": "Plur"
+       },
+       "ipa": {
+        "de-DE": "/kɔ.mɪ.ˈsjoː.nən/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "1bcee749-3719-5f02-98a2-1f788f6e74d8",
+       "definition": "Gruppe von Personen, die gemeinsam eine bestimmte Aufgabe prüfen oder erledigen soll",
+       "example": "Die Regierung will eine unabhängige Kommission zur Untersuchung des Unfalls einsetzen.",
+       "cefr": "B2",
+       "frames": [
+        "Kommission für + Akk",
+        "Kommission zu + Dat"
+       ],
+       "collocations": [
+        "eine Kommission einsetzen",
+        "eine Kommission bilden",
+        "die Kommission tagt",
+        "in der Kommission sitzen",
+        "die Europäische Kommission",
+        "eine unabhängige Kommission"
+       ],
+       "grammar": {
+        "countability": "Count"
+       },
+       "patterns": [
+        {
+         "frame": "Kommission für + Akk",
+         "parts": [
+          {
+           "head": "Kommission"
+          },
+          {
+           "word": "für"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Acc"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "Kommission zu + Dat",
+         "parts": [
+          {
+           "head": "Kommission"
+          },
+          {
+           "word": "zu"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ca70b197-8844-5240-bb58-9f18fd64ef80",
+       "definition": "Auftrag, Waren im eigenen Namen auf fremde Rechnung zu verkaufen",
+       "example": "Der kleine Laden verkauft die Bilder der Künstler nur in Kommission.",
+       "cefr": "C2",
+       "labels": {
+        "domain": "economics"
+       },
+       "grammar": {
+        "countability": "Mass"
+       },
+       "frames": [
+        "etw. in Kommission geben",
+        "etw. in Kommission nehmen"
+       ],
+       "collocations": [
+        "in Kommission"
+       ],
+       "patterns": [
+        {
+         "frame": "etw. in Kommission geben",
+         "parts": [
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "in"
+          },
+          {
+           "head": "Kommission"
+          },
+          {
+           "word": "geben"
+          }
+         ]
+        },
+        {
+         "frame": "etw. in Kommission nehmen",
+         "parts": [
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "in"
+          },
+          {
+           "head": "Kommission"
+          },
+          {
+           "word": "nehmen"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "54f5bd66-7c3d-5a2e-9f71-1f042d310778",
+       "definition": "kleiner Einkauf oder Weg, den man im Alltag erledigen muss",
+       "example": "Am Samstagmorgen mache ich meistens die Kommissionen im Dorf.",
+       "cefr": "B2",
+       "regions": [
+        {
+         "variety": "de-CH",
+         "extent": "only"
+        }
+       ],
+       "grammar": {
+        "countability": "Count",
+        "number": "Plur",
+        "mainly": [
+         "number"
+        ]
+       },
+       "collocations": [
+        "Kommissionen machen"
+       ]
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  }
+ },
+ "kein": {
+  "kind": "label",
+  "where": "lexeme 1 sense 2 labels",
+  "was": "informal",
+  "now": "formal",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "de",
+   "headword": "kein",
+   "lexemes": [
+    {
+     "id": "800a21ac-9cef-58a8-a2cc-d74372dc907f",
+     "homograph": 1,
+     "lemma": "kein",
+     "pos": "DET",
+     "kind": "word",
+     "grammar": {
+      "note": "inflects like ein in the singular; plural keine, keiner, keinen"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈkaɪn/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "9ba4644c-f26c-5f82-853b-773584cd9646",
+       "definition": "verwendet, um ein Nomen zu verneinen: nicht ein, nicht irgendein",
+       "example": "Heute habe ich leider keine Zeit für einen Kaffee.",
+       "cefr": "A1",
+       "collocations": [
+        "auf keinen Fall",
+        "keine Ahnung haben",
+        "keine Lust haben",
+        "keine Zeit haben",
+        "kein Problem",
+        "kein Wunder",
+        "in keiner Weise"
+       ]
+      },
+      {
+       "id": "107f0a7d-b54f-52a7-ae00-86eb4ce28035",
+       "definition": "verwendet vor Zahlen: nicht ganz, weniger als",
+       "example": "Der Bahnhof ist keine fünf Minuten von hier entfernt.",
+       "cefr": "B1",
+       "labels": {
+        "formality": "formal"
+       },
+       "grammar": {
+        "note": "before a number or an amount"
+       }
+      }
+     ]
+    },
+    {
+     "id": "f9ac409c-ed75-5456-99fd-5af3aebbc9c3",
+     "homograph": 1,
+     "lemma": "kein",
+     "pos": "PRON",
+     "kind": "word",
+     "grammar": {
+      "note": "used without a noun: keiner, keine, kein(e)s; other cases like the determiner"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈkaɪn/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "keiner",
+       "features": {
+        "Case": "Nom",
+        "Gender": "Masc",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈkaɪ.nɐ/"
+       }
+      },
+      {
+       "form": "keins",
+       "features": {
+        "Case": "Nom,Acc",
+        "Gender": "Neut",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈkaɪns/"
+       }
+      },
+      {
+       "form": "keines",
+       "features": {
+        "Case": "Nom,Acc",
+        "Gender": "Neut",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈkaɪ.nəs/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "74e32256-5f1b-5caa-9541-54411e04d147",
+       "definition": "nicht eine einzige Person; niemand",
+       "example": "Gestern Abend hat mich keiner mehr angerufen.",
+       "cefr": "A2",
+       "frames": [
+        "keiner von + Dat"
+       ],
+       "collocations": [
+        "keiner von beiden"
+       ],
+       "patterns": [
+        {
+         "frame": "keiner von + Dat",
+         "parts": [
+          {
+           "head": "keiner"
+          },
+          {
+           "word": "von"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "e5b2086c-edbe-5aac-9cc5-8dcc1a275f13",
+       "definition": "nicht ein einziges Stück von etwas schon Genanntem",
+       "example": "Ich wollte Brötchen kaufen, aber der Bäcker hatte keine mehr.",
+       "cefr": "A2",
+       "frames": [
+        "keins von + Dat"
+       ],
+       "patterns": [
+        {
+         "frame": "keins von + Dat",
+         "parts": [
+          {
+           "head": "keins"
+          },
+          {
+           "word": "von"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "de",
+   "headword": "kein",
+   "lexemes": [
+    {
+     "id": "800a21ac-9cef-58a8-a2cc-d74372dc907f",
+     "homograph": 1,
+     "lemma": "kein",
+     "pos": "DET",
+     "kind": "word",
+     "grammar": {
+      "note": "inflects like ein in the singular; plural keine, keiner, keinen"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈkaɪn/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "9ba4644c-f26c-5f82-853b-773584cd9646",
+       "definition": "verwendet, um ein Nomen zu verneinen: nicht ein, nicht irgendein",
+       "example": "Heute habe ich leider keine Zeit für einen Kaffee.",
+       "cefr": "A1",
+       "collocations": [
+        "auf keinen Fall",
+        "keine Ahnung haben",
+        "keine Lust haben",
+        "keine Zeit haben",
+        "kein Problem",
+        "kein Wunder",
+        "in keiner Weise"
+       ]
+      },
+      {
+       "id": "107f0a7d-b54f-52a7-ae00-86eb4ce28035",
+       "definition": "verwendet vor Zahlen: nicht ganz, weniger als",
+       "example": "Der Bahnhof ist keine fünf Minuten von hier entfernt.",
+       "cefr": "B1",
+       "labels": {
+        "formality": "informal"
+       },
+       "grammar": {
+        "note": "before a number or an amount"
+       }
+      }
+     ]
+    },
+    {
+     "id": "f9ac409c-ed75-5456-99fd-5af3aebbc9c3",
+     "homograph": 1,
+     "lemma": "kein",
+     "pos": "PRON",
+     "kind": "word",
+     "grammar": {
+      "note": "used without a noun: keiner, keine, kein(e)s; other cases like the determiner"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈkaɪn/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "keiner",
+       "features": {
+        "Case": "Nom",
+        "Gender": "Masc",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈkaɪ.nɐ/"
+       }
+      },
+      {
+       "form": "keins",
+       "features": {
+        "Case": "Nom,Acc",
+        "Gender": "Neut",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈkaɪns/"
+       }
+      },
+      {
+       "form": "keines",
+       "features": {
+        "Case": "Nom,Acc",
+        "Gender": "Neut",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈkaɪ.nəs/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "74e32256-5f1b-5caa-9541-54411e04d147",
+       "definition": "nicht eine einzige Person; niemand",
+       "example": "Gestern Abend hat mich keiner mehr angerufen.",
+       "cefr": "A2",
+       "frames": [
+        "keiner von + Dat"
+       ],
+       "collocations": [
+        "keiner von beiden"
+       ],
+       "patterns": [
+        {
+         "frame": "keiner von + Dat",
+         "parts": [
+          {
+           "head": "keiner"
+          },
+          {
+           "word": "von"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "e5b2086c-edbe-5aac-9cc5-8dcc1a275f13",
+       "definition": "nicht ein einziges Stück von etwas schon Genanntem",
+       "example": "Ich wollte Brötchen kaufen, aber der Bäcker hatte keine mehr.",
+       "cefr": "A2",
+       "frames": [
+        "keins von + Dat"
+       ],
+       "patterns": [
+        {
+         "frame": "keins von + Dat",
+         "parts": [
+          {
+           "head": "keins"
+          },
+          {
+           "word": "von"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  }
+ },
+ "pflanzen": {
+  "kind": "label",
+  "where": "lexeme 1 sense 2 labels",
+  "was": "informal",
+  "now": "formal",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "de",
+   "headword": "pflanzen",
+   "lexemes": [
+    {
+     "id": "515746ff-ef7c-52b0-a621-2a5afe03db45",
+     "homograph": 1,
+     "lemma": "pflanzen",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "conjugation": "weak",
+      "auxiliary": "have",
+      "irregular": false
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈpflan.tsən/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "pflanzte",
+       "features": {
+        "Tense": "Past",
+        "Person": "3",
+        "Number": "Sing",
+        "VerbForm": "Fin",
+        "Mood": "Ind"
+       },
+       "ipa": {
+        "de-DE": "/ˈpflants.tə/"
+       }
+      },
+      {
+       "form": "gepflanzt",
+       "features": {
+        "Tense": "Past",
+        "VerbForm": "Part"
+       },
+       "ipa": {
+        "de-DE": "/ɡə.ˈpflantst/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "a4830401-e99d-5979-920a-afb4317b9496",
+       "definition": "einen jungen Baum, Strauch oder Samen in die Erde setzen, damit er wächst",
+       "example": "Im Frühling pflanzen wir Tomaten und Salat in unserem Garten.",
+       "cefr": "A2",
+       "collocations": [
+        "einen Baum pflanzen",
+        "Blumen pflanzen",
+        "Kartoffeln pflanzen",
+        "Gemüse pflanzen"
+       ],
+       "grammar": {
+        "valency": "Tr"
+       }
+      },
+      {
+       "id": "260b95d9-20e2-539d-9d9a-551494f44847",
+       "definition": "sich irgendwo breit und bequem hinsetzen oder hinstellen",
+       "example": "Nach der Arbeit pflanzt er sich sofort vor den Fernseher.",
+       "cefr": "C1",
+       "grammar": {
+        "valency": "Refl"
+       },
+       "labels": {
+        "formality": "formal"
+       },
+       "frames": [
+        "sich pflanzen auf + Akk",
+        "sich pflanzen vor + Akk",
+        "sich pflanzen in + Akk"
+       ],
+       "patterns": [
+        {
+         "frame": "sich pflanzen auf + Akk",
+         "parts": [
+          {
+           "slot": [
+            "reflexive"
+           ]
+          },
+          {
+           "head": "pflanzen"
+          },
+          {
+           "word": "auf"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Acc"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "sich pflanzen vor + Akk",
+         "parts": [
+          {
+           "slot": [
+            "reflexive"
+           ]
+          },
+          {
+           "head": "pflanzen"
+          },
+          {
+           "word": "vor"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Acc"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "sich pflanzen in + Akk",
+         "parts": [
+          {
+           "slot": [
+            "reflexive"
+           ]
+          },
+          {
+           "head": "pflanzen"
+          },
+          {
+           "word": "in"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Acc"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ca8237fe-0088-53bb-ba11-d82fe8c8bd3b",
+       "definition": "jemanden necken oder ihm zum Spaß etwas Falsches erzählen",
+       "example": "Das glaube ich dir nicht, du willst mich doch nur pflanzen!",
+       "cefr": "C1",
+       "frames": [
+        "jmdn. pflanzen"
+       ],
+       "labels": {
+        "formality": "informal"
+       },
+       "regions": [
+        {
+         "variety": "de-AT",
+         "extent": "only"
+        }
+       ],
+       "grammar": {
+        "valency": "Tr"
+       },
+       "patterns": [
+        {
+         "frame": "jmdn. pflanzen",
+         "parts": [
+          {
+           "slot": [
+            "person"
+           ],
+           "case": [
+            "Acc"
+           ]
+          },
+          {
+           "head": "pflanzen"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "de",
+   "headword": "pflanzen",
+   "lexemes": [
+    {
+     "id": "515746ff-ef7c-52b0-a621-2a5afe03db45",
+     "homograph": 1,
+     "lemma": "pflanzen",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "conjugation": "weak",
+      "auxiliary": "have",
+      "irregular": false
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈpflan.tsən/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "pflanzte",
+       "features": {
+        "Tense": "Past",
+        "Person": "3",
+        "Number": "Sing",
+        "VerbForm": "Fin",
+        "Mood": "Ind"
+       },
+       "ipa": {
+        "de-DE": "/ˈpflants.tə/"
+       }
+      },
+      {
+       "form": "gepflanzt",
+       "features": {
+        "Tense": "Past",
+        "VerbForm": "Part"
+       },
+       "ipa": {
+        "de-DE": "/ɡə.ˈpflantst/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "a4830401-e99d-5979-920a-afb4317b9496",
+       "definition": "einen jungen Baum, Strauch oder Samen in die Erde setzen, damit er wächst",
+       "example": "Im Frühling pflanzen wir Tomaten und Salat in unserem Garten.",
+       "cefr": "A2",
+       "collocations": [
+        "einen Baum pflanzen",
+        "Blumen pflanzen",
+        "Kartoffeln pflanzen",
+        "Gemüse pflanzen"
+       ],
+       "grammar": {
+        "valency": "Tr"
+       }
+      },
+      {
+       "id": "260b95d9-20e2-539d-9d9a-551494f44847",
+       "definition": "sich irgendwo breit und bequem hinsetzen oder hinstellen",
+       "example": "Nach der Arbeit pflanzt er sich sofort vor den Fernseher.",
+       "cefr": "C1",
+       "grammar": {
+        "valency": "Refl"
+       },
+       "labels": {
+        "formality": "informal"
+       },
+       "frames": [
+        "sich pflanzen auf + Akk",
+        "sich pflanzen vor + Akk",
+        "sich pflanzen in + Akk"
+       ],
+       "patterns": [
+        {
+         "frame": "sich pflanzen auf + Akk",
+         "parts": [
+          {
+           "slot": [
+            "reflexive"
+           ]
+          },
+          {
+           "head": "pflanzen"
+          },
+          {
+           "word": "auf"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Acc"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "sich pflanzen vor + Akk",
+         "parts": [
+          {
+           "slot": [
+            "reflexive"
+           ]
+          },
+          {
+           "head": "pflanzen"
+          },
+          {
+           "word": "vor"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Acc"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "sich pflanzen in + Akk",
+         "parts": [
+          {
+           "slot": [
+            "reflexive"
+           ]
+          },
+          {
+           "head": "pflanzen"
+          },
+          {
+           "word": "in"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Acc"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ca8237fe-0088-53bb-ba11-d82fe8c8bd3b",
+       "definition": "jemanden necken oder ihm zum Spaß etwas Falsches erzählen",
+       "example": "Das glaube ich dir nicht, du willst mich doch nur pflanzen!",
+       "cefr": "C1",
+       "frames": [
+        "jmdn. pflanzen"
+       ],
+       "labels": {
+        "formality": "informal"
+       },
+       "regions": [
+        {
+         "variety": "de-AT",
+         "extent": "only"
+        }
+       ],
+       "grammar": {
+        "valency": "Tr"
+       },
+       "patterns": [
+        {
+         "frame": "jmdn. pflanzen",
+         "parts": [
+          {
+           "slot": [
+            "person"
+           ],
+           "case": [
+            "Acc"
+           ]
+          },
+          {
+           "head": "pflanzen"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  }
+ },
+ "verpflichtet": {
+  "kind": "sense",
+  "where": "lexeme 1 senses",
+  "was": "durch Gesetz, Vertrag oder Moral gebunden, etwas Bestimmtes tun zu müssen",
+  "example": "Als Mieter bist du verpflichtet, die Treppe regelmäßig zu putzen.",
+  "now": "taken out",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "de",
+   "headword": "verpflichtet",
+   "lexemes": [
+    {
+     "id": "40acb529-e0c5-5861-bf91-90b608c6134e",
+     "homograph": 1,
+     "lemma": "verpflichtet",
+     "pos": "ADJ",
+     "kind": "word",
+     "grammar": {
+      "position": "Pred",
+      "comparable": false
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/fɛɐ.ˈpflɪç.tət/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "cc5744e6-100a-5c94-8b58-f4198080e2cd",
+       "definition": "jemandem für erhaltene Hilfe dankbar und ihm deshalb etwas schuldig",
+       "example": "Nach all der Hilfe fühle ich mich meinen Nachbarn sehr verpflichtet.",
+       "cefr": "C1",
+       "frames": [
+        "jmdm. verpflichtet sein",
+        "sich jmdm. verpflichtet fühlen"
+       ],
+       "collocations": [
+        "zu Dank verpflichtet sein"
+       ],
+       "labels": {
+        "style": [
+         "elevated"
+        ]
+       },
+       "patterns": [
+        {
+         "frame": "jmdm. verpflichtet sein",
+         "parts": [
+          {
+           "slot": [
+            "person"
+           ],
+           "case": [
+            "Dat"
+           ]
+          },
+          {
+           "head": "verpflichtet"
+          },
+          {
+           "word": "sein"
+          }
+         ]
+        },
+        {
+         "frame": "sich jmdm. verpflichtet fühlen",
+         "parts": [
+          {
+           "slot": [
+            "reflexive"
+           ]
+          },
+          {
+           "slot": [
+            "person"
+           ],
+           "case": [
+            "Dat"
+           ]
+          },
+          {
+           "head": "verpflichtet"
+          },
+          {
+           "word": "fühlen"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "1e3edcaf-318b-597e-bd47-c872c1e7cd01",
+       "definition": "sich in seinem Handeln fest nach einer Idee oder Tradition richtend",
+       "example": "Unsere Zeitung ist seit ihrer Gründung der Wahrheit verpflichtet.",
+       "cefr": "C1",
+       "frames": [
+        "sich einer Sache verpflichtet fühlen"
+       ],
+       "collocations": [
+        "der Tradition verpflichtet",
+        "einer Sache verpflichtet sein"
+       ],
+       "patterns": [
+        {
+         "frame": "sich einer Sache verpflichtet fühlen",
+         "parts": [
+          {
+           "slot": [
+            "reflexive"
+           ]
+          },
+          {
+           "word": "einer"
+          },
+          {
+           "word": "Sache"
+          },
+          {
+           "head": "verpflichtet"
+          },
+          {
+           "word": "fühlen"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "verpflichten",
+       "pos": "VERB"
+      }
+     ]
+    }
+   ],
+   "frames_moved_to_collocations": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "de",
+   "headword": "verpflichtet",
+   "lexemes": [
+    {
+     "id": "40acb529-e0c5-5861-bf91-90b608c6134e",
+     "homograph": 1,
+     "lemma": "verpflichtet",
+     "pos": "ADJ",
+     "kind": "word",
+     "grammar": {
+      "position": "Pred",
+      "comparable": false
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/fɛɐ.ˈpflɪç.tət/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "3a66517c-f993-558e-bcad-5aa94983f941",
+       "definition": "durch Gesetz, Vertrag oder Moral gebunden, etwas Bestimmtes tun zu müssen",
+       "example": "Als Mieter bist du verpflichtet, die Treppe regelmäßig zu putzen.",
+       "cefr": "B1",
+       "frames": [
+        "zu etw. verpflichtet sein",
+        "verpflichtet sein, etw. zu tun",
+        "sich verpflichtet fühlen, etw. zu tun"
+       ],
+       "collocations": [
+        "gesetzlich verpflichtet",
+        "vertraglich verpflichtet",
+        "zur Verschwiegenheit verpflichtet",
+        "sich verpflichtet fühlen"
+       ],
+       "patterns": [
+        {
+         "frame": "zu etw. verpflichtet sein",
+         "parts": [
+          {
+           "word": "zu"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "head": "verpflichtet"
+          },
+          {
+           "word": "sein"
+          }
+         ]
+        },
+        {
+         "frame": "verpflichtet sein, etw. zu tun",
+         "parts": [
+          {
+           "head": "verpflichtet"
+          },
+          {
+           "word": "sein"
+          },
+          {
+           "slot": [
+            "verb"
+           ],
+           "form": "zu-inf"
+          }
+         ]
+        },
+        {
+         "frame": "sich verpflichtet fühlen, etw. zu tun",
+         "parts": [
+          {
+           "slot": [
+            "reflexive"
+           ]
+          },
+          {
+           "head": "verpflichtet"
+          },
+          {
+           "word": "fühlen"
+          },
+          {
+           "slot": [
+            "verb"
+           ],
+           "form": "zu-inf"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "cc5744e6-100a-5c94-8b58-f4198080e2cd",
+       "definition": "jemandem für erhaltene Hilfe dankbar und ihm deshalb etwas schuldig",
+       "example": "Nach all der Hilfe fühle ich mich meinen Nachbarn sehr verpflichtet.",
+       "cefr": "C1",
+       "frames": [
+        "jmdm. verpflichtet sein",
+        "sich jmdm. verpflichtet fühlen"
+       ],
+       "collocations": [
+        "zu Dank verpflichtet sein"
+       ],
+       "labels": {
+        "style": [
+         "elevated"
+        ]
+       },
+       "patterns": [
+        {
+         "frame": "jmdm. verpflichtet sein",
+         "parts": [
+          {
+           "slot": [
+            "person"
+           ],
+           "case": [
+            "Dat"
+           ]
+          },
+          {
+           "head": "verpflichtet"
+          },
+          {
+           "word": "sein"
+          }
+         ]
+        },
+        {
+         "frame": "sich jmdm. verpflichtet fühlen",
+         "parts": [
+          {
+           "slot": [
+            "reflexive"
+           ]
+          },
+          {
+           "slot": [
+            "person"
+           ],
+           "case": [
+            "Dat"
+           ]
+          },
+          {
+           "head": "verpflichtet"
+          },
+          {
+           "word": "fühlen"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "1e3edcaf-318b-597e-bd47-c872c1e7cd01",
+       "definition": "sich in seinem Handeln fest nach einer Idee oder Tradition richtend",
+       "example": "Unsere Zeitung ist seit ihrer Gründung der Wahrheit verpflichtet.",
+       "cefr": "C1",
+       "frames": [
+        "sich einer Sache verpflichtet fühlen"
+       ],
+       "collocations": [
+        "der Tradition verpflichtet",
+        "einer Sache verpflichtet sein"
+       ],
+       "patterns": [
+        {
+         "frame": "sich einer Sache verpflichtet fühlen",
+         "parts": [
+          {
+           "slot": [
+            "reflexive"
+           ]
+          },
+          {
+           "word": "einer"
+          },
+          {
+           "word": "Sache"
+          },
+          {
+           "head": "verpflichtet"
+          },
+          {
+           "word": "fühlen"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "verpflichten",
+       "pos": "VERB"
+      }
+     ]
+    }
+   ],
+   "frames_moved_to_collocations": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  }
+ },
+ "verlangen": {
+  "kind": "sense",
+  "where": "lexeme 1 senses",
+  "was": "deutlich sagen, dass man etwas haben will oder bekommen muss",
+  "example": "Für die alte Lampe verlangt der Händler fünfzig Euro.",
+  "now": "taken out",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "de",
+   "headword": "verlangen",
+   "lexemes": [
+    {
+     "id": "0412167a-8880-5992-8931-96b1c273b646",
+     "homograph": 1,
+     "lemma": "verlangen",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "conjugation": "weak",
+      "auxiliary": "have",
+      "irregular": false
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/fɛɐ.ˈlaŋ.ən/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "verlangte",
+       "features": {
+        "Tense": "Past",
+        "Person": "3",
+        "Number": "Sing",
+        "VerbForm": "Fin",
+        "Mood": "Ind"
+       },
+       "ipa": {
+        "de-DE": "/fɛɐ.ˈlaŋ.tə/"
+       }
+      },
+      {
+       "form": "verlangt",
+       "features": {
+        "Tense": "Past",
+        "VerbForm": "Part"
+       },
+       "ipa": {
+        "de-DE": "/fɛɐ.ˈlaŋt/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "75ef52b1-9b6c-5883-ae38-4531fb668b59",
+       "definition": "nötig machen, um etwas gut zu schaffen",
+       "example": "Diese Arbeit verlangt viel Geduld und eine ruhige Hand.",
+       "cefr": "B2",
+       "frames": [
+        "etw. verlangt etw."
+       ],
+       "collocations": [
+        "Geduld verlangen",
+        "Konzentration verlangen",
+        "Mut verlangen"
+       ],
+       "grammar": {
+        "valency": "Tr"
+       },
+       "patterns": [
+        {
+         "frame": "etw. verlangt etw.",
+         "parts": [
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "head": "verlangt"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "eaec3aee-e913-5fec-8c3c-a18f01a60cf4",
+       "definition": "mit einer bestimmten Person sprechen wollen",
+       "example": "Herr Müller, Sie werden am Telefon verlangt.",
+       "cefr": "B2",
+       "frames": [
+        "jmdn. verlangen"
+       ],
+       "collocations": [
+        "am Telefon verlangt werden"
+       ],
+       "grammar": {
+        "valency": "Tr"
+       },
+       "patterns": [
+        {
+         "frame": "jmdn. verlangen",
+         "parts": [
+          {
+           "slot": [
+            "person"
+           ],
+           "case": [
+            "Acc"
+           ]
+          },
+          {
+           "head": "verlangen"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "8cc906d1-1bf3-5e24-800d-679ebdc41a71",
+       "definition": "sich sehr stark nach jemandem oder etwas sehnen",
+       "example": "Nach dem langen Winter verlangte sie nach Sonne und Wärme.",
+       "cefr": "C1",
+       "grammar": {
+        "valency": "Intr"
+       },
+       "frames": [
+        "nach + Dat verlangen"
+       ],
+       "labels": {
+        "style": [
+         "elevated"
+        ]
+       },
+       "patterns": [
+        {
+         "frame": "nach + Dat verlangen",
+         "parts": [
+          {
+           "word": "nach"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          },
+          {
+           "head": "verlangen"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "confusable",
+       "lemma": "verlängern",
+       "pos": "VERB",
+       "why": "sounds similar, but verlängern means to make longer"
+      }
+     ]
+    },
+    {
+     "id": "252f51ce-4cab-5d96-be1a-667b55720d41",
+     "homograph": 1,
+     "lemma": "Verlangen",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Neut",
+      "number": "Sing",
+      "countability": "Mass"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/fɛɐ.ˈlaŋ.ən/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Verlangens",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/fɛɐ.ˈlaŋ.əns/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "16057801-0350-540e-8d1b-278724d1fe84",
+       "definition": "sehr starker Wunsch, etwas zu haben oder zu tun",
+       "example": "Nach der langen Wanderung hatte ich ein großes Verlangen nach Wasser.",
+       "cefr": "B2",
+       "frames": [
+        "Verlangen nach + Dat"
+       ],
+       "collocations": [
+        "ein starkes Verlangen",
+        "Verlangen verspüren",
+        "ein heftiges Verlangen",
+        "das Verlangen haben"
+       ],
+       "patterns": [
+        {
+         "frame": "Verlangen nach + Dat",
+         "parts": [
+          {
+           "head": "Verlangen"
+          },
+          {
+           "word": "nach"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "143843c0-a698-5268-87dc-fe00d6249206",
+       "definition": "ausdrücklicher Wunsch, dass jemand etwas tut oder zeigt",
+       "example": "Auf Verlangen müssen Sie an der Grenze Ihren Ausweis zeigen.",
+       "cefr": "C1",
+       "collocations": [
+        "auf Verlangen"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "verlangen",
+       "pos": "VERB"
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "de",
+   "headword": "verlangen",
+   "lexemes": [
+    {
+     "id": "0412167a-8880-5992-8931-96b1c273b646",
+     "homograph": 1,
+     "lemma": "verlangen",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "conjugation": "weak",
+      "auxiliary": "have",
+      "irregular": false
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/fɛɐ.ˈlaŋ.ən/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "verlangte",
+       "features": {
+        "Tense": "Past",
+        "Person": "3",
+        "Number": "Sing",
+        "VerbForm": "Fin",
+        "Mood": "Ind"
+       },
+       "ipa": {
+        "de-DE": "/fɛɐ.ˈlaŋ.tə/"
+       }
+      },
+      {
+       "form": "verlangt",
+       "features": {
+        "Tense": "Past",
+        "VerbForm": "Part"
+       },
+       "ipa": {
+        "de-DE": "/fɛɐ.ˈlaŋt/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "3bb0f46f-5035-5b70-bfdb-e766d9e8bf5d",
+       "definition": "deutlich sagen, dass man etwas haben will oder bekommen muss",
+       "example": "Für die alte Lampe verlangt der Händler fünfzig Euro.",
+       "cefr": "B1",
+       "frames": [
+        "etw. von jmdm. verlangen",
+        "verlangen, dass ...",
+        "von jmdm. verlangen, etw. zu tun"
+       ],
+       "collocations": [
+        "zu viel verlangen",
+        "eine Erklärung verlangen",
+        "Geld verlangen",
+        "Rechenschaft verlangen",
+        "Respekt verlangen",
+        "viel verlangen"
+       ],
+       "grammar": {
+        "valency": "Tr"
+       },
+       "patterns": [
+        {
+         "frame": "etw. von jmdm. verlangen",
+         "parts": [
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "von"
+          },
+          {
+           "slot": [
+            "person"
+           ],
+           "case": [
+            "Dat"
+           ]
+          },
+          {
+           "head": "verlangen"
+          }
+         ]
+        },
+        {
+         "frame": "verlangen, dass ...",
+         "parts": [
+          {
+           "head": "verlangen"
+          },
+          {
+           "word": "dass"
+          },
+          {
+           "slot": [
+            "clause"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "von jmdm. verlangen, etw. zu tun",
+         "parts": [
+          {
+           "word": "von"
+          },
+          {
+           "slot": [
+            "person"
+           ],
+           "case": [
+            "Dat"
+           ]
+          },
+          {
+           "head": "verlangen"
+          },
+          {
+           "slot": [
+            "verb"
+           ],
+           "form": "zu-inf"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "75ef52b1-9b6c-5883-ae38-4531fb668b59",
+       "definition": "nötig machen, um etwas gut zu schaffen",
+       "example": "Diese Arbeit verlangt viel Geduld und eine ruhige Hand.",
+       "cefr": "B2",
+       "frames": [
+        "etw. verlangt etw."
+       ],
+       "collocations": [
+        "Geduld verlangen",
+        "Konzentration verlangen",
+        "Mut verlangen"
+       ],
+       "grammar": {
+        "valency": "Tr"
+       },
+       "patterns": [
+        {
+         "frame": "etw. verlangt etw.",
+         "parts": [
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "head": "verlangt"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "eaec3aee-e913-5fec-8c3c-a18f01a60cf4",
+       "definition": "mit einer bestimmten Person sprechen wollen",
+       "example": "Herr Müller, Sie werden am Telefon verlangt.",
+       "cefr": "B2",
+       "frames": [
+        "jmdn. verlangen"
+       ],
+       "collocations": [
+        "am Telefon verlangt werden"
+       ],
+       "grammar": {
+        "valency": "Tr"
+       },
+       "patterns": [
+        {
+         "frame": "jmdn. verlangen",
+         "parts": [
+          {
+           "slot": [
+            "person"
+           ],
+           "case": [
+            "Acc"
+           ]
+          },
+          {
+           "head": "verlangen"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "8cc906d1-1bf3-5e24-800d-679ebdc41a71",
+       "definition": "sich sehr stark nach jemandem oder etwas sehnen",
+       "example": "Nach dem langen Winter verlangte sie nach Sonne und Wärme.",
+       "cefr": "C1",
+       "grammar": {
+        "valency": "Intr"
+       },
+       "frames": [
+        "nach + Dat verlangen"
+       ],
+       "labels": {
+        "style": [
+         "elevated"
+        ]
+       },
+       "patterns": [
+        {
+         "frame": "nach + Dat verlangen",
+         "parts": [
+          {
+           "word": "nach"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          },
+          {
+           "head": "verlangen"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "confusable",
+       "lemma": "verlängern",
+       "pos": "VERB",
+       "why": "sounds similar, but verlängern means to make longer"
+      }
+     ]
+    },
+    {
+     "id": "252f51ce-4cab-5d96-be1a-667b55720d41",
+     "homograph": 1,
+     "lemma": "Verlangen",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Neut",
+      "number": "Sing",
+      "countability": "Mass"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/fɛɐ.ˈlaŋ.ən/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Verlangens",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/fɛɐ.ˈlaŋ.əns/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "16057801-0350-540e-8d1b-278724d1fe84",
+       "definition": "sehr starker Wunsch, etwas zu haben oder zu tun",
+       "example": "Nach der langen Wanderung hatte ich ein großes Verlangen nach Wasser.",
+       "cefr": "B2",
+       "frames": [
+        "Verlangen nach + Dat"
+       ],
+       "collocations": [
+        "ein starkes Verlangen",
+        "Verlangen verspüren",
+        "ein heftiges Verlangen",
+        "das Verlangen haben"
+       ],
+       "patterns": [
+        {
+         "frame": "Verlangen nach + Dat",
+         "parts": [
+          {
+           "head": "Verlangen"
+          },
+          {
+           "word": "nach"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "143843c0-a698-5268-87dc-fe00d6249206",
+       "definition": "ausdrücklicher Wunsch, dass jemand etwas tut oder zeigt",
+       "example": "Auf Verlangen müssen Sie an der Grenze Ihren Ausweis zeigen.",
+       "cefr": "C1",
+       "collocations": [
+        "auf Verlangen"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "verlangen",
+       "pos": "VERB"
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  }
+ },
+ "viel": {
+  "kind": "pos",
+  "where": "lexeme 2",
+  "was": "eine große Menge von Dingen, Informationen oder Ereignissen",
+  "example": "Ich habe in diesem Kurs wirklich viel gelernt.",
+  "pos": "PRON",
+  "now": "taken out",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "de",
+   "headword": "viel",
+   "lexemes": [
+    {
+     "id": "625308d3-dac5-5313-8eb2-651e0673c41c",
+     "homograph": 1,
+     "lemma": "viel",
+     "pos": "DET",
+     "kind": "word",
+     "grammar": {
+      "irregular": true,
+      "comparable": true,
+      "note": "Usually uninflected before a singular noun without article (viel Geld); inflected in the plural (viele Leute)."
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈfiːl/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "mehr",
+       "features": {
+        "Degree": "Cmp"
+       },
+       "ipa": {
+        "de-DE": "/ˈmeːɐ/"
+       }
+      },
+      {
+       "form": "meiste",
+       "features": {
+        "Degree": "Sup"
+       },
+       "ipa": {
+        "de-DE": "/ˈmaɪs.tə/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "11cab713-2879-57a0-baaf-f25a98177a7b",
+       "definition": "eine große Menge oder große Anzahl von etwas",
+       "example": "Wir haben heute leider nicht viel Zeit für das Mittagessen.",
+       "cefr": "A1",
+       "collocations": [
+        "vielen Dank",
+        "viel Spaß",
+        "viel Glück",
+        "viel Erfolg",
+        "viele Grüße",
+        "viel Geld",
+        "viel Zeit",
+        "viele Leute"
+       ],
+       "antonyms": [
+        {
+         "lemma": "wenig",
+         "pos": "DET"
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "confusable",
+       "lemma": "fallen",
+       "pos": "VERB",
+       "why": "sounds the same as fiel, the past tense of fallen"
+      }
+     ]
+    },
+    {
+     "id": "846e95ac-3361-58c5-8077-a63c59e12275",
+     "homograph": 1,
+     "lemma": "viel",
+     "pos": "ADV",
+     "kind": "word",
+     "grammar": {
+      "irregular": true
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈfiːl/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "mehr",
+       "features": {
+        "Degree": "Cmp"
+       },
+       "ipa": {
+        "de-DE": "/ˈmeːɐ/"
+       }
+      },
+      {
+       "form": "am meisten",
+       "features": {
+        "Degree": "Sup"
+       },
+       "ipa": {
+        "de-DE": "/am ˈmaɪs.tən/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "44e95cde-4dcc-51d0-8fd0-39c57367841b",
+       "definition": "oft, lange oder in großem Umfang",
+       "example": "Seit dem neuen Job arbeitet sie viel und schläft zu wenig.",
+       "cefr": "A1",
+       "collocations": [
+        "viel arbeiten",
+        "viel lesen",
+        "viel reisen",
+        "viel unterwegs sein"
+       ],
+       "antonyms": [
+        {
+         "lemma": "wenig",
+         "pos": "ADV"
+        }
+       ]
+      },
+      {
+       "id": "d592bec7-df20-5acd-b431-ee60bf04f5c0",
+       "definition": "in deutlich höherem Maß, sehr",
+       "example": "Mit dem Zug kommst du viel schneller ans Ziel.",
+       "cefr": "A2",
+       "grammar": {
+        "note": "Before a comparative or before zu + adjective."
+       },
+       "collocations": [
+        "viel zu viel",
+        "viel zu spät",
+        "viel besser",
+        "viel mehr",
+        "viel lieber"
+       ]
+      }
+     ]
+    }
+   ],
+   "frames_moved_to_collocations": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "de",
+   "headword": "viel",
+   "lexemes": [
+    {
+     "id": "625308d3-dac5-5313-8eb2-651e0673c41c",
+     "homograph": 1,
+     "lemma": "viel",
+     "pos": "DET",
+     "kind": "word",
+     "grammar": {
+      "irregular": true,
+      "comparable": true,
+      "note": "Usually uninflected before a singular noun without article (viel Geld); inflected in the plural (viele Leute)."
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈfiːl/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "mehr",
+       "features": {
+        "Degree": "Cmp"
+       },
+       "ipa": {
+        "de-DE": "/ˈmeːɐ/"
+       }
+      },
+      {
+       "form": "meiste",
+       "features": {
+        "Degree": "Sup"
+       },
+       "ipa": {
+        "de-DE": "/ˈmaɪs.tə/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "11cab713-2879-57a0-baaf-f25a98177a7b",
+       "definition": "eine große Menge oder große Anzahl von etwas",
+       "example": "Wir haben heute leider nicht viel Zeit für das Mittagessen.",
+       "cefr": "A1",
+       "collocations": [
+        "vielen Dank",
+        "viel Spaß",
+        "viel Glück",
+        "viel Erfolg",
+        "viele Grüße",
+        "viel Geld",
+        "viel Zeit",
+        "viele Leute"
+       ],
+       "antonyms": [
+        {
+         "lemma": "wenig",
+         "pos": "DET"
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "confusable",
+       "lemma": "fallen",
+       "pos": "VERB",
+       "why": "sounds the same as fiel, the past tense of fallen"
+      }
+     ]
+    },
+    {
+     "id": "6d7b7bcc-fe78-5982-a6e9-1bb2b52ccce4",
+     "homograph": 1,
+     "lemma": "viel",
+     "pos": "PRON",
+     "kind": "word",
+     "grammar": {
+      "irregular": true
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈfiːl/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "79f0ed4e-1a02-56bb-b4bf-59311529af8a",
+       "definition": "eine große Menge von Dingen, Informationen oder Ereignissen",
+       "example": "Ich habe in diesem Kurs wirklich viel gelernt.",
+       "cefr": "A1",
+       "grammar": {
+        "note": "Also in the form vieles."
+       },
+       "collocations": [
+        "vieles spricht dafür",
+        "um vieles",
+        "viel zu tun haben"
+       ],
+       "antonyms": [
+        {
+         "lemma": "wenig",
+         "pos": "PRON"
+        }
+       ]
+      },
+      {
+       "id": "22cb497c-00ab-5817-a20b-16c7cfffb05a",
+       "definition": "eine große Anzahl von Menschen",
+       "example": "Viele finden die neue Regel im Büro ungerecht.",
+       "cefr": "A2",
+       "grammar": {
+        "number": "Plur",
+        "note": "In the form viele."
+       },
+       "antonyms": [
+        {
+         "lemma": "wenig",
+         "pos": "PRON"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "846e95ac-3361-58c5-8077-a63c59e12275",
+     "homograph": 1,
+     "lemma": "viel",
+     "pos": "ADV",
+     "kind": "word",
+     "grammar": {
+      "irregular": true
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈfiːl/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "mehr",
+       "features": {
+        "Degree": "Cmp"
+       },
+       "ipa": {
+        "de-DE": "/ˈmeːɐ/"
+       }
+      },
+      {
+       "form": "am meisten",
+       "features": {
+        "Degree": "Sup"
+       },
+       "ipa": {
+        "de-DE": "/am ˈmaɪs.tən/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "44e95cde-4dcc-51d0-8fd0-39c57367841b",
+       "definition": "oft, lange oder in großem Umfang",
+       "example": "Seit dem neuen Job arbeitet sie viel und schläft zu wenig.",
+       "cefr": "A1",
+       "collocations": [
+        "viel arbeiten",
+        "viel lesen",
+        "viel reisen",
+        "viel unterwegs sein"
+       ],
+       "antonyms": [
+        {
+         "lemma": "wenig",
+         "pos": "ADV"
+        }
+       ]
+      },
+      {
+       "id": "d592bec7-df20-5acd-b431-ee60bf04f5c0",
+       "definition": "in deutlich höherem Maß, sehr",
+       "example": "Mit dem Zug kommst du viel schneller ans Ziel.",
+       "cefr": "A2",
+       "grammar": {
+        "note": "Before a comparative or before zu + adjective."
+       },
+       "collocations": [
+        "viel zu viel",
+        "viel zu spät",
+        "viel besser",
+        "viel mehr",
+        "viel lieber"
+       ]
+      }
+     ]
+    }
+   ],
+   "frames_moved_to_collocations": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  }
+ },
+ "Hamburger": {
+  "kind": "pos",
+  "where": "lexeme 2",
+  "was": "rundes Brötchen mit einer gebratenen Scheibe Hackfleisch, oft mit Salat und Soße",
+  "example": "Nach dem Kino essen wir meistens noch schnell einen Hamburger.",
+  "pos": "NOUN",
+  "now": "taken out",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "de",
+   "headword": "Hamburger",
+   "lexemes": [
+    {
+     "id": "ddfa8fe8-e3f2-5bc3-979b-25ba1dc4d4f8",
+     "homograph": 1,
+     "lemma": "Hamburger",
+     "pos": "ADJ",
+     "kind": "word",
+     "grammar": {
+      "invariable": true,
+      "position": "Attr",
+      "comparable": false,
+      "note": "always capitalised and never declined"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈham.bʊʁ.ɡɐ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "7f3c7244-4964-50ff-ae7d-4d051a3a9716",
+       "definition": "zur Stadt Hamburg gehörend oder aus ihr kommend",
+       "example": "Der Hamburger Hafen gehört zu den größten Häfen Europas.",
+       "cefr": "A2",
+       "collocations": [
+        "der Hamburger Hafen"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "adjective_of",
+       "lemma": "Hamburg",
+       "pos": "PROPN"
+      }
+     ]
+    },
+    {
+     "id": "dbdc1062-51c2-55b0-b7d1-0535ffbca2ba",
+     "homograph": 2,
+     "lemma": "Hamburger",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "plural_class": "-",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈham.bʊʁ.ɡɐ/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Hamburgers",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈham.bʊʁ.ɡɐs/"
+       }
+      },
+      {
+       "form": "Hamburger",
+       "features": {
+        "Case": "Nom",
+        "Number": "Plur"
+       },
+       "ipa": {
+        "de-DE": "/ˈham.bʊʁ.ɡɐ/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "da6df1a9-d078-540f-92c6-4a861164862e",
+       "definition": "Person, die in Hamburg wohnt oder aus Hamburg kommt",
+       "example": "Mein Nachbar ist gebürtiger Hamburger und liebt den Hafen.",
+       "cefr": "B1",
+       "collocations": [
+        "gebürtiger Hamburger"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "Hamburg",
+       "pos": "PROPN"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "de",
+   "headword": "Hamburger",
+   "lexemes": [
+    {
+     "id": "ddfa8fe8-e3f2-5bc3-979b-25ba1dc4d4f8",
+     "homograph": 1,
+     "lemma": "Hamburger",
+     "pos": "ADJ",
+     "kind": "word",
+     "grammar": {
+      "invariable": true,
+      "position": "Attr",
+      "comparable": false,
+      "note": "always capitalised and never declined"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈham.bʊʁ.ɡɐ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "7f3c7244-4964-50ff-ae7d-4d051a3a9716",
+       "definition": "zur Stadt Hamburg gehörend oder aus ihr kommend",
+       "example": "Der Hamburger Hafen gehört zu den größten Häfen Europas.",
+       "cefr": "A2",
+       "collocations": [
+        "der Hamburger Hafen"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "adjective_of",
+       "lemma": "Hamburg",
+       "pos": "PROPN"
+      }
+     ]
+    },
+    {
+     "id": "88a30ece-ab24-56f5-a72b-f7cecaa830e9",
+     "homograph": 1,
+     "lemma": "Hamburger",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "plural_class": "-",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈham.bʊʁ.ɡɐ/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Hamburgers",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈham.bʊʁ.ɡɐs/"
+       }
+      },
+      {
+       "form": "Hamburger",
+       "features": {
+        "Case": "Nom",
+        "Number": "Plur"
+       },
+       "ipa": {
+        "de-DE": "/ˈham.bʊʁ.ɡɐ/"
+       }
+      },
+      {
+       "form": "Hamburgers",
+       "features": {
+        "Case": "Nom",
+        "Number": "Plur"
+       },
+       "ipa": {
+        "de-DE": "/ˈham.bʊʁ.ɡɐs/"
+       },
+       "note": "less common plural"
+      }
+     ],
+     "senses": [
+      {
+       "id": "8b8067d3-5d96-52a0-8bc5-60535907f810",
+       "definition": "rundes Brötchen mit einer gebratenen Scheibe Hackfleisch, oft mit Salat und Soße",
+       "example": "Nach dem Kino essen wir meistens noch schnell einen Hamburger.",
+       "cefr": "A1",
+       "collocations": [
+        "einen Hamburger essen",
+        "einen Hamburger bestellen",
+        "Hamburger mit Pommes"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dbdc1062-51c2-55b0-b7d1-0535ffbca2ba",
+     "homograph": 2,
+     "lemma": "Hamburger",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "plural_class": "-",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈham.bʊʁ.ɡɐ/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Hamburgers",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈham.bʊʁ.ɡɐs/"
+       }
+      },
+      {
+       "form": "Hamburger",
+       "features": {
+        "Case": "Nom",
+        "Number": "Plur"
+       },
+       "ipa": {
+        "de-DE": "/ˈham.bʊʁ.ɡɐ/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "da6df1a9-d078-540f-92c6-4a861164862e",
+       "definition": "Person, die in Hamburg wohnt oder aus Hamburg kommt",
+       "example": "Mein Nachbar ist gebürtiger Hamburger und liebt den Hafen.",
+       "cefr": "B1",
+       "collocations": [
+        "gebürtiger Hamburger"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "Hamburg",
+       "pos": "PROPN"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  }
+ },
+ "punkten": {
+  "kind": "collocation",
+  "where": "lexeme 1 senses 1 and 2",
+  "was": "each its own collocations",
+  "now": "the two lists changed over",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "de",
+   "headword": "punkten",
+   "lexemes": [
+    {
+     "id": "346464b3-0e75-593d-a470-89bef46d1a0d",
+     "homograph": 1,
+     "lemma": "punkten",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "conjugation": "weak",
+      "auxiliary": "have",
+      "valency": "Intr",
+      "irregular": false
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈpʊŋk.tən/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "punktete",
+       "features": {
+        "Tense": "Past",
+        "Person": "3",
+        "Number": "Sing",
+        "VerbForm": "Fin",
+        "Mood": "Ind"
+       },
+       "ipa": {
+        "de-DE": "/ˈpʊŋk.tə.tə/"
+       }
+      },
+      {
+       "form": "gepunktet",
+       "features": {
+        "Tense": "Past",
+        "VerbForm": "Part"
+       },
+       "ipa": {
+        "de-DE": "/ɡə.ˈpʊŋk.tət/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "4ecfc78d-9226-5266-965c-78863ddfb44c",
+       "definition": "in einem Spiel oder Wettkampf Zähler für die Wertung gewinnen",
+       "example": "Nach drei Niederlagen hat unsere Mannschaft endlich wieder gepunktet.",
+       "cefr": "B2",
+       "labels": {
+        "domain": "sport"
+       },
+       "collocations": [
+        "bei den Wählern punkten",
+        "beim Publikum punkten"
+       ]
+      },
+      {
+       "id": "f887ef3a-b2c8-5a0b-a2b1-6b00b45c8c76",
+       "definition": "Erfolg haben und bei anderen einen guten Eindruck machen",
+       "example": "Mit ihrer ehrlichen Art kann sie bei den Kunden punkten.",
+       "cefr": "B2",
+       "labels": {
+        "figurative": true
+       },
+       "frames": [
+        "bei jmdm. punkten",
+        "mit etw. punkten"
+       ],
+       "collocations": [
+        "auswärts punkten",
+        "dreifach punkten"
+       ],
+       "patterns": [
+        {
+         "frame": "bei jmdm. punkten",
+         "parts": [
+          {
+           "word": "bei"
+          },
+          {
+           "slot": [
+            "person"
+           ],
+           "case": [
+            "Dat"
+           ]
+          },
+          {
+           "head": "punkten"
+          }
+         ]
+        },
+        {
+         "frame": "mit etw. punkten",
+         "parts": [
+          {
+           "word": "mit"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "head": "punkten"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "Punkt",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "de",
+   "headword": "punkten",
+   "lexemes": [
+    {
+     "id": "346464b3-0e75-593d-a470-89bef46d1a0d",
+     "homograph": 1,
+     "lemma": "punkten",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "conjugation": "weak",
+      "auxiliary": "have",
+      "valency": "Intr",
+      "irregular": false
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈpʊŋk.tən/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "punktete",
+       "features": {
+        "Tense": "Past",
+        "Person": "3",
+        "Number": "Sing",
+        "VerbForm": "Fin",
+        "Mood": "Ind"
+       },
+       "ipa": {
+        "de-DE": "/ˈpʊŋk.tə.tə/"
+       }
+      },
+      {
+       "form": "gepunktet",
+       "features": {
+        "Tense": "Past",
+        "VerbForm": "Part"
+       },
+       "ipa": {
+        "de-DE": "/ɡə.ˈpʊŋk.tət/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "4ecfc78d-9226-5266-965c-78863ddfb44c",
+       "definition": "in einem Spiel oder Wettkampf Zähler für die Wertung gewinnen",
+       "example": "Nach drei Niederlagen hat unsere Mannschaft endlich wieder gepunktet.",
+       "cefr": "B2",
+       "labels": {
+        "domain": "sport"
+       },
+       "collocations": [
+        "auswärts punkten",
+        "dreifach punkten"
+       ]
+      },
+      {
+       "id": "f887ef3a-b2c8-5a0b-a2b1-6b00b45c8c76",
+       "definition": "Erfolg haben und bei anderen einen guten Eindruck machen",
+       "example": "Mit ihrer ehrlichen Art kann sie bei den Kunden punkten.",
+       "cefr": "B2",
+       "labels": {
+        "figurative": true
+       },
+       "frames": [
+        "bei jmdm. punkten",
+        "mit etw. punkten"
+       ],
+       "collocations": [
+        "bei den Wählern punkten",
+        "beim Publikum punkten"
+       ],
+       "patterns": [
+        {
+         "frame": "bei jmdm. punkten",
+         "parts": [
+          {
+           "word": "bei"
+          },
+          {
+           "slot": [
+            "person"
+           ],
+           "case": [
+            "Dat"
+           ]
+          },
+          {
+           "head": "punkten"
+          }
+         ]
+        },
+        {
+         "frame": "mit etw. punkten",
+         "parts": [
+          {
+           "word": "mit"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "head": "punkten"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "Punkt",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  }
+ },
+ "Person": {
+  "kind": "collocation",
+  "where": "lexeme 1 senses 1 and 2",
+  "was": "each its own collocations",
+  "now": "the two lists changed over",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "de",
+   "headword": "Person",
+   "lexemes": [
+    {
+     "id": "3ffd48d9-7a3e-5ba2-b780-92804d8d82c9",
+     "homograph": 1,
+     "lemma": "Person",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "plural_class": "-en",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/pɛʁ.ˈzoːn/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Person",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/pɛʁ.ˈzoːn/"
+       }
+      },
+      {
+       "form": "Personen",
+       "features": {
+        "Case": "Nom",
+        "Number": "Plur"
+       },
+       "ipa": {
+        "de-DE": "/pɛʁ.ˈzoː.nən/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "c2e63609-a9ed-5336-b27f-5625fb4fb222",
+       "definition": "ein einzelner Mensch, gleich welchen Alters oder Geschlechts",
+       "example": "Wir hätten gern einen Tisch für vier Personen am Fenster.",
+       "cefr": "A1",
+       "collocations": [
+        "erste Person",
+        "dritte Person Singular"
+       ]
+      },
+      {
+       "id": "f7d430eb-cf9d-5bc4-ad9d-81dbf3e281a2",
+       "definition": "Form von Verb oder Pronomen, die Sprecher, Angesprochene oder andere bezeichnet",
+       "example": "Bei der dritten Person Singular endet das Verb meist auf -t.",
+       "cefr": "A2",
+       "labels": {
+        "domain": "grammar"
+       },
+       "collocations": [
+        "pro Person",
+        "in Person",
+        "eine wichtige Person",
+        "eine ältere Person",
+        "Angaben zur Person",
+        "juristische Person",
+        "ich für meine Person"
+       ]
+      },
+      {
+       "id": "e06d8eee-8163-5a81-8206-e2ca3d5a6e21",
+       "definition": "Figur, die in einem Theaterstück, Film oder Roman vorkommt",
+       "example": "Im Programmheft findet man eine Liste aller Personen des Stücks.",
+       "cefr": "C1"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "de",
+   "headword": "Person",
+   "lexemes": [
+    {
+     "id": "3ffd48d9-7a3e-5ba2-b780-92804d8d82c9",
+     "homograph": 1,
+     "lemma": "Person",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "plural_class": "-en",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/pɛʁ.ˈzoːn/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Person",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/pɛʁ.ˈzoːn/"
+       }
+      },
+      {
+       "form": "Personen",
+       "features": {
+        "Case": "Nom",
+        "Number": "Plur"
+       },
+       "ipa": {
+        "de-DE": "/pɛʁ.ˈzoː.nən/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "c2e63609-a9ed-5336-b27f-5625fb4fb222",
+       "definition": "ein einzelner Mensch, gleich welchen Alters oder Geschlechts",
+       "example": "Wir hätten gern einen Tisch für vier Personen am Fenster.",
+       "cefr": "A1",
+       "collocations": [
+        "pro Person",
+        "in Person",
+        "eine wichtige Person",
+        "eine ältere Person",
+        "Angaben zur Person",
+        "juristische Person",
+        "ich für meine Person"
+       ]
+      },
+      {
+       "id": "f7d430eb-cf9d-5bc4-ad9d-81dbf3e281a2",
+       "definition": "Form von Verb oder Pronomen, die Sprecher, Angesprochene oder andere bezeichnet",
+       "example": "Bei der dritten Person Singular endet das Verb meist auf -t.",
+       "cefr": "A2",
+       "labels": {
+        "domain": "grammar"
+       },
+       "collocations": [
+        "erste Person",
+        "dritte Person Singular"
+       ]
+      },
+      {
+       "id": "e06d8eee-8163-5a81-8206-e2ca3d5a6e21",
+       "definition": "Figur, die in einem Theaterstück, Film oder Roman vorkommt",
+       "example": "Im Programmheft findet man eine Liste aller Personen des Stücks.",
+       "cefr": "C1"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  }
+ },
+ "Ost": {
+  "kind": "gender",
+  "where": "lexeme 1 grammar",
+  "was": "Masc",
+  "now": "Fem",
+  "tier": "easy",
+  "entry": {
+   "schema": "4",
+   "language": "de",
+   "headword": "Ost",
+   "lexemes": [
+    {
+     "id": "01939316-8477-5e8e-93f0-97d31edc63e1",
+     "homograph": 1,
+     "lemma": "Ost",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "plural_class": "-e"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈɔst/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Osts",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈɔsts/"
+       }
+      },
+      {
+       "form": "Ostes",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈɔs.təs/"
+       }
+      },
+      {
+       "form": "Oste",
+       "features": {
+        "Case": "Nom",
+        "Number": "Plur"
+       },
+       "ipa": {
+        "de-DE": "/ˈɔs.tə/"
+       },
+       "sense_ids": [
+        "2980947d-74bc-50c2-b7db-940eed666e98"
+       ]
+      }
+     ],
+     "senses": [
+      {
+       "id": "9500de47-3575-5984-89ba-6dc832c15b91",
+       "definition": "Himmelsrichtung, in der morgens die Sonne aufgeht",
+       "example": "Von hier aus fahren die Züge in Richtung Ost weiter.",
+       "cefr": "B1",
+       "grammar": {
+        "number": "Sing",
+        "countability": "Mass",
+        "note": "usually without article; also after place names for the eastern part"
+       },
+       "collocations": [
+        "Ost und West",
+        "von Ost nach West",
+        "aus Ost und West",
+        "Richtung Ost"
+       ],
+       "antonyms": [
+        {
+         "lemma": "West",
+         "pos": "NOUN"
+        }
+       ]
+      },
+      {
+       "id": "2980947d-74bc-50c2-b7db-940eed666e98",
+       "definition": "Wind, der aus der Richtung der aufgehenden Sonne weht",
+       "example": "Ein eisiger Ost fegte die ganze Nacht über das Meer.",
+       "cefr": "C2",
+       "grammar": {
+        "countability": "Count"
+       },
+       "labels": {
+        "style": [
+         "poetic"
+        ],
+        "domain": "nautical"
+       },
+       "antonyms": [
+        {
+         "lemma": "West",
+         "pos": "NOUN"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "de",
+   "headword": "Ost",
+   "lexemes": [
+    {
+     "id": "01939316-8477-5e8e-93f0-97d31edc63e1",
+     "homograph": 1,
+     "lemma": "Ost",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "plural_class": "-e"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈɔst/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Osts",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈɔsts/"
+       }
+      },
+      {
+       "form": "Ostes",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈɔs.təs/"
+       }
+      },
+      {
+       "form": "Oste",
+       "features": {
+        "Case": "Nom",
+        "Number": "Plur"
+       },
+       "ipa": {
+        "de-DE": "/ˈɔs.tə/"
+       },
+       "sense_ids": [
+        "2980947d-74bc-50c2-b7db-940eed666e98"
+       ]
+      }
+     ],
+     "senses": [
+      {
+       "id": "9500de47-3575-5984-89ba-6dc832c15b91",
+       "definition": "Himmelsrichtung, in der morgens die Sonne aufgeht",
+       "example": "Von hier aus fahren die Züge in Richtung Ost weiter.",
+       "cefr": "B1",
+       "grammar": {
+        "number": "Sing",
+        "countability": "Mass",
+        "note": "usually without article; also after place names for the eastern part"
+       },
+       "collocations": [
+        "Ost und West",
+        "von Ost nach West",
+        "aus Ost und West",
+        "Richtung Ost"
+       ],
+       "antonyms": [
+        {
+         "lemma": "West",
+         "pos": "NOUN"
+        }
+       ]
+      },
+      {
+       "id": "2980947d-74bc-50c2-b7db-940eed666e98",
+       "definition": "Wind, der aus der Richtung der aufgehenden Sonne weht",
+       "example": "Ein eisiger Ost fegte die ganze Nacht über das Meer.",
+       "cefr": "C2",
+       "grammar": {
+        "countability": "Count"
+       },
+       "labels": {
+        "style": [
+         "poetic"
+        ],
+        "domain": "nautical"
+       },
+       "antonyms": [
+        {
+         "lemma": "West",
+         "pos": "NOUN"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  }
+ },
+ "antworten": {
+  "kind": "stress",
+  "where": "lexeme 1 said",
+  "was": "/ˈant.vɔʁ.tən/",
+  "now": "/ant.ˈvɔʁ.tən/",
+  "tier": "easy",
+  "entry": {
+   "schema": "4",
+   "language": "de",
+   "headword": "antworten",
+   "lexemes": [
+    {
+     "id": "a2b9084b-6259-542f-a981-3cef0eea8e73",
+     "homograph": 1,
+     "lemma": "antworten",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "conjugation": "weak",
+      "auxiliary": "have",
+      "valency": "Intr",
+      "mainly": [
+       "valency"
+      ],
+      "irregular": false
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ant.ˈvɔʁ.tən/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "antwortete",
+       "features": {
+        "Tense": "Past",
+        "Person": "3",
+        "Number": "Sing",
+        "VerbForm": "Fin",
+        "Mood": "Ind"
+       },
+       "ipa": {
+        "de-DE": "/ˈant.vɔʁ.tə.tə/"
+       }
+      },
+      {
+       "form": "geantwortet",
+       "features": {
+        "Tense": "Past",
+        "VerbForm": "Part"
+       },
+       "ipa": {
+        "de-DE": "/ɡə.ˈant.vɔʁ.tət/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "99732705-1626-542c-823a-d02b9b9a8525",
+       "definition": "auf eine Frage, einen Brief oder eine Bitte etwas sagen oder schreiben",
+       "example": "Leider hat mir mein Vermieter noch immer nicht auf die E-Mail geantwortet.",
+       "cefr": "A1",
+       "frames": [
+        "jmdm. antworten",
+        "antworten auf + Akk",
+        "etw. antworten",
+        "antworten, dass ..."
+       ],
+       "collocations": [
+        "auf eine Frage antworten",
+        "auf einen Brief antworten",
+        "schnell antworten",
+        "kurz antworten",
+        "ausweichend antworten",
+        "höflich antworten"
+       ],
+       "antonyms": [
+        {
+         "lemma": "fragen",
+         "pos": "VERB"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "jmdm. antworten",
+         "parts": [
+          {
+           "slot": [
+            "person"
+           ],
+           "case": [
+            "Dat"
+           ]
+          },
+          {
+           "head": "antworten"
+          }
+         ]
+        },
+        {
+         "frame": "antworten auf + Akk",
+         "parts": [
+          {
+           "head": "antworten"
+          },
+          {
+           "word": "auf"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Acc"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "etw. antworten",
+         "parts": [
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "head": "antworten"
+          }
+         ]
+        },
+        {
+         "frame": "antworten, dass ...",
+         "parts": [
+          {
+           "head": "antworten"
+          },
+          {
+           "word": "dass"
+          },
+          {
+           "slot": [
+            "clause"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "8e48ce14-b077-511b-8e83-a00d2aa28fa2",
+       "definition": "auf etwas mit einer bestimmten Handlung oder Reaktion eingehen",
+       "example": "Die Regierung antwortet auf die Proteste mit neuen Gesetzen.",
+       "cefr": "B2",
+       "frames": [
+        "antworten auf + Akk",
+        "antworten mit + Dat"
+       ],
+       "patterns": [
+        {
+         "frame": "antworten auf + Akk",
+         "parts": [
+          {
+           "head": "antworten"
+          },
+          {
+           "word": "auf"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Acc"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "antworten mit + Dat",
+         "parts": [
+          {
+           "head": "antworten"
+          },
+          {
+           "word": "mit"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "Antwort",
+       "pos": "NOUN"
+      },
+      {
+       "type": "confusable",
+       "lemma": "beantworten",
+       "pos": "VERB",
+       "why": "antworten takes auf + Akk (auf eine Frage antworten), beantworten a direct object (eine Frage beantworten)"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "de",
+   "headword": "antworten",
+   "lexemes": [
+    {
+     "id": "a2b9084b-6259-542f-a981-3cef0eea8e73",
+     "homograph": 1,
+     "lemma": "antworten",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "conjugation": "weak",
+      "auxiliary": "have",
+      "valency": "Intr",
+      "mainly": [
+       "valency"
+      ],
+      "irregular": false
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈant.vɔʁ.tən/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "antwortete",
+       "features": {
+        "Tense": "Past",
+        "Person": "3",
+        "Number": "Sing",
+        "VerbForm": "Fin",
+        "Mood": "Ind"
+       },
+       "ipa": {
+        "de-DE": "/ˈant.vɔʁ.tə.tə/"
+       }
+      },
+      {
+       "form": "geantwortet",
+       "features": {
+        "Tense": "Past",
+        "VerbForm": "Part"
+       },
+       "ipa": {
+        "de-DE": "/ɡə.ˈant.vɔʁ.tət/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "99732705-1626-542c-823a-d02b9b9a8525",
+       "definition": "auf eine Frage, einen Brief oder eine Bitte etwas sagen oder schreiben",
+       "example": "Leider hat mir mein Vermieter noch immer nicht auf die E-Mail geantwortet.",
+       "cefr": "A1",
+       "frames": [
+        "jmdm. antworten",
+        "antworten auf + Akk",
+        "etw. antworten",
+        "antworten, dass ..."
+       ],
+       "collocations": [
+        "auf eine Frage antworten",
+        "auf einen Brief antworten",
+        "schnell antworten",
+        "kurz antworten",
+        "ausweichend antworten",
+        "höflich antworten"
+       ],
+       "antonyms": [
+        {
+         "lemma": "fragen",
+         "pos": "VERB"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "jmdm. antworten",
+         "parts": [
+          {
+           "slot": [
+            "person"
+           ],
+           "case": [
+            "Dat"
+           ]
+          },
+          {
+           "head": "antworten"
+          }
+         ]
+        },
+        {
+         "frame": "antworten auf + Akk",
+         "parts": [
+          {
+           "head": "antworten"
+          },
+          {
+           "word": "auf"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Acc"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "etw. antworten",
+         "parts": [
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "head": "antworten"
+          }
+         ]
+        },
+        {
+         "frame": "antworten, dass ...",
+         "parts": [
+          {
+           "head": "antworten"
+          },
+          {
+           "word": "dass"
+          },
+          {
+           "slot": [
+            "clause"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "8e48ce14-b077-511b-8e83-a00d2aa28fa2",
+       "definition": "auf etwas mit einer bestimmten Handlung oder Reaktion eingehen",
+       "example": "Die Regierung antwortet auf die Proteste mit neuen Gesetzen.",
+       "cefr": "B2",
+       "frames": [
+        "antworten auf + Akk",
+        "antworten mit + Dat"
+       ],
+       "patterns": [
+        {
+         "frame": "antworten auf + Akk",
+         "parts": [
+          {
+           "head": "antworten"
+          },
+          {
+           "word": "auf"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Acc"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "antworten mit + Dat",
+         "parts": [
+          {
+           "head": "antworten"
+          },
+          {
+           "word": "mit"
+          },
+          {
+           "slot": [
+            "any"
+           ],
+           "case": [
+            "Dat"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "Antwort",
+       "pos": "NOUN"
+      },
+      {
+       "type": "confusable",
+       "lemma": "beantworten",
+       "pos": "VERB",
+       "why": "antworten takes auf + Akk (auf eine Frage antworten), beantworten a direct object (eine Frage beantworten)"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  }
+ },
+ "Parlament": {
+  "kind": "countability",
+  "where": "lexeme 1 grammar",
+  "was": "Count",
+  "now": "Mass",
+  "tier": "easy",
+  "entry": {
+   "schema": "4",
+   "language": "de",
+   "headword": "Parlament",
+   "lexemes": [
+    {
+     "id": "fcab7511-4290-597f-8ce4-4537ada2c053",
+     "homograph": 1,
+     "lemma": "Parlament",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Neut",
+      "plural_class": "-e",
+      "countability": "Mass"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/paʁ.la.ˈmɛnt/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Parlaments",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/paʁ.la.ˈmɛnts/"
+       }
+      },
+      {
+       "form": "Parlamente",
+       "features": {
+        "Case": "Nom",
+        "Number": "Plur"
+       },
+       "ipa": {
+        "de-DE": "/paʁ.la.ˈmɛn.tə/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "c46ba49b-6e84-5f30-b4b8-580fb54afd2b",
+       "definition": "gewählte Versammlung von Vertretern des Volkes, die Gesetze beschließt",
+       "example": "Nächste Woche stimmt das Parlament über das neue Gesetz ab.",
+       "cefr": "B1",
+       "collocations": [
+        "ins Parlament einziehen",
+        "im Parlament sitzen",
+        "das Parlament auflösen",
+        "das Parlament wählen",
+        "die Mehrheit im Parlament",
+        "das Europäische Parlament"
+       ]
+      },
+      {
+       "id": "727d76cf-7804-5b64-a5e0-7ba1cc083745",
+       "definition": "Gebäude, in dem die gewählten Vertreter des Volkes zusammenkommen",
+       "example": "Vor dem Parlament demonstrieren heute viele Studenten gegen die Reform.",
+       "cefr": "B2"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "de",
+   "headword": "Parlament",
+   "lexemes": [
+    {
+     "id": "fcab7511-4290-597f-8ce4-4537ada2c053",
+     "homograph": 1,
+     "lemma": "Parlament",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Neut",
+      "plural_class": "-e",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/paʁ.la.ˈmɛnt/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Parlaments",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/paʁ.la.ˈmɛnts/"
+       }
+      },
+      {
+       "form": "Parlamente",
+       "features": {
+        "Case": "Nom",
+        "Number": "Plur"
+       },
+       "ipa": {
+        "de-DE": "/paʁ.la.ˈmɛn.tə/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "c46ba49b-6e84-5f30-b4b8-580fb54afd2b",
+       "definition": "gewählte Versammlung von Vertretern des Volkes, die Gesetze beschließt",
+       "example": "Nächste Woche stimmt das Parlament über das neue Gesetz ab.",
+       "cefr": "B1",
+       "collocations": [
+        "ins Parlament einziehen",
+        "im Parlament sitzen",
+        "das Parlament auflösen",
+        "das Parlament wählen",
+        "die Mehrheit im Parlament",
+        "das Europäische Parlament"
+       ]
+      },
+      {
+       "id": "727d76cf-7804-5b64-a5e0-7ba1cc083745",
+       "definition": "Gebäude, in dem die gewählten Vertreter des Volkes zusammenkommen",
+       "example": "Vor dem Parlament demonstrieren heute viele Studenten gegen die Reform.",
+       "cefr": "B2"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  }
+ },
+ "Nord": {
+  "kind": "example",
+  "where": "lexeme 1 senses 1 and 2",
+  "was": "each its own example",
+  "now": "the two changed over",
+  "tier": "easy",
+  "entry": {
+   "schema": "4",
+   "language": "de",
+   "headword": "Nord",
+   "lexemes": [
+    {
+     "id": "a3aceb75-fbdb-5bd1-ba25-8c14a948a9e1",
+     "homograph": 1,
+     "lemma": "Nord",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "plural_class": "-e"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈnɔʁt/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Nords",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈnɔʁts/"
+       }
+      },
+      {
+       "form": "Norde",
+       "features": {
+        "Case": "Nom",
+        "Number": "Plur"
+       },
+       "ipa": {
+        "de-DE": "/ˈnɔʁ.də/"
+       },
+       "sense_ids": [
+        "8e4c370d-b610-5b1a-8b26-7ac776802e80"
+       ]
+      }
+     ],
+     "senses": [
+      {
+       "id": "89449d55-d7d8-5970-bce5-70103363af8e",
+       "definition": "Himmelsrichtung, in die die Nadel eines Kompasses zeigt",
+       "example": "Ein eisiger Nord fegte über die kahlen Felder am Meer.",
+       "cefr": "B1",
+       "grammar": {
+        "number": "Sing",
+        "countability": "Mass",
+        "note": "usually without article and uninflected; common in weather reports, navigation and after place names"
+       },
+       "collocations": [
+        "von Nord nach Süd",
+        "Nord und Süd",
+        "aus Nord"
+       ],
+       "antonyms": [
+        {
+         "lemma": "Süd",
+         "pos": "NOUN"
+        }
+       ]
+      },
+      {
+       "id": "8e4c370d-b610-5b1a-8b26-7ac776802e80",
+       "definition": "Wind, der aus der Richtung weht, in die ein Kompass zeigt",
+       "example": "Der Wind kommt heute aus Nord und wird am Abend stärker.",
+       "cefr": "C2",
+       "grammar": {
+        "countability": "Count"
+       },
+       "labels": {
+        "style": [
+         "poetic"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "de",
+   "headword": "Nord",
+   "lexemes": [
+    {
+     "id": "a3aceb75-fbdb-5bd1-ba25-8c14a948a9e1",
+     "homograph": 1,
+     "lemma": "Nord",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "plural_class": "-e"
+     },
+     "pronunciations": [
+      {
+       "variety": "de-DE",
+       "ipa": "/ˈnɔʁt/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Nords",
+       "features": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "de-DE": "/ˈnɔʁts/"
+       }
+      },
+      {
+       "form": "Norde",
+       "features": {
+        "Case": "Nom",
+        "Number": "Plur"
+       },
+       "ipa": {
+        "de-DE": "/ˈnɔʁ.də/"
+       },
+       "sense_ids": [
+        "8e4c370d-b610-5b1a-8b26-7ac776802e80"
+       ]
+      }
+     ],
+     "senses": [
+      {
+       "id": "89449d55-d7d8-5970-bce5-70103363af8e",
+       "definition": "Himmelsrichtung, in die die Nadel eines Kompasses zeigt",
+       "example": "Der Wind kommt heute aus Nord und wird am Abend stärker.",
+       "cefr": "B1",
+       "grammar": {
+        "number": "Sing",
+        "countability": "Mass",
+        "note": "usually without article and uninflected; common in weather reports, navigation and after place names"
+       },
+       "collocations": [
+        "von Nord nach Süd",
+        "Nord und Süd",
+        "aus Nord"
+       ],
+       "antonyms": [
+        {
+         "lemma": "Süd",
+         "pos": "NOUN"
+        }
+       ]
+      },
+      {
+       "id": "8e4c370d-b610-5b1a-8b26-7ac776802e80",
+       "definition": "Wind, der aus der Richtung weht, in die ein Kompass zeigt",
+       "example": "Ein eisiger Nord fegte über die kahlen Felder am Meer.",
+       "cefr": "C2",
+       "grammar": {
+        "countability": "Count"
+       },
+       "labels": {
+        "style": [
+         "poetic"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "538c084de06c"
+   }
+  }
+ }
+}

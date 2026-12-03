@@ -1,0 +1,12 @@
+```json
+{"id": 11, "findings": [{"fault": "claim", "where": "lexeme 1 sense 3 regions", "what": "'Kommissionen' in the sense of errands or small purchases is Swiss usage (Duden marks it 'schweizerisch'), not 'de-DE only'.", "misleads": true}]}
+{"id": 12, "findings": [{"fault": "collocation", "where": "lexeme 1 sense 1 collocations", "what": "'bei den Wählern punkten' and 'beim Publikum punkten' belong to the figurative sense 2, not the sports sense.", "misleads": true}, {"fault": "collocation", "where": "lexeme 1 sense 2 collocations", "what": "'auswärts punkten' and 'dreifach punkten' are sports uses that belong to sense 1, not to the figurative sense.", "misleads": true}]}
+{"id": 13, "findings": []}
+{"id": 14, "findings": []}
+{"id": 15, "findings": [{"fault": "collocation", "where": "lexeme 1 sense 1 collocations", "what": "'erste Person' and 'dritte Person Singular' are grammatical uses that belong to sense 2, not to the sense 'human being'.", "misleads": true}, {"fault": "collocation", "where": "lexeme 1 sense 2 collocations", "what": "'pro Person', 'in Person', 'eine wichtige Person', 'eine ältere Person', 'Angaben zur Person', 'juristische Person' and 'ich für meine Person' belong to sense 1, not to the grammatical sense.", "misleads": true}]}
+{"id": 16, "findings": [{"fault": "fact", "where": "lexeme 1 grammar gender", "what": "Ost is masculine (der Ost, des Ost[e]s), not feminine.", "misleads": true}]}
+{"id": 17, "findings": [{"fault": "claim", "where": "lexeme 1 sense 2 labels", "what": "'kein' before numbers ('keine fünf Minuten') is neutral to colloquial usage (Duden: umgangssprachlich), not formal.", "misleads": true}]}
+{"id": 18, "findings": [{"fault": "wording", "where": "lexeme 1 sense 1 definition", "what": "'pflanzen' means setting a rooted plant or tuber into the ground; for seeds the normal verb is 'säen', so including 'Samen' makes the definition too wide.", "misleads": false}, {"fault": "claim", "where": "lexeme 1 sense 2 labels", "what": "'sich irgendwo hinpflanzen/pflanzen' is colloquial (Duden: umgangssprachlich), not formal.", "misleads": true}]}
+{"id": 19, "findings": []}
+{"id": 20, "findings": [{"fault": "fact", "where": "lexeme 1 said", "what": "The first syllable is said with a long [uː] (Duden: [ˈjuːtjuːp]), not a short [ʊ].", "misleads": false}]}
+```

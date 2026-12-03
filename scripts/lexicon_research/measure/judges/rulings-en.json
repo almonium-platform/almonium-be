@@ -1,0 +1,5589 @@
+[
+ {
+  "lang": "en",
+  "headword": "incredible",
+  "kind": "sound",
+  "true": true,
+  "entry": {
+   "schema": "4",
+   "language": "en",
+   "headword": "incredible",
+   "lexemes": [
+    {
+     "id": "3ab3ec73-5773-5e8d-84e9-82393b3d93e0",
+     "homograph": 1,
+     "lemma": "incredible",
+     "pos": "ADJ",
+     "kind": "word",
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/iːn.ˈkɹɛd.ə.bəl/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/iːn.ˈkɹed.ə.bəl/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "442cad48-0ef0-5352-ab52-966e6c0f23ad",
+       "definition": "extremely good, impressive or enjoyable",
+       "example": "We had an incredible time at the festival last weekend.",
+       "cefr": "A2",
+       "collocations": [
+        "absolutely incredible",
+        "truly incredible",
+        "an incredible experience",
+        "an incredible view",
+        "an incredible journey"
+       ]
+      },
+      {
+       "id": "62cf2c46-22ec-51bf-8026-3c12833504de",
+       "definition": "very difficult or impossible to believe",
+       "example": "It seems incredible that nobody noticed the mistake for years.",
+       "cefr": "B1",
+       "frames": [
+        "it is incredible that ...",
+        "incredible to do sth",
+        "find sth incredible"
+       ],
+       "collocations": [
+        "an incredible story"
+       ],
+       "antonyms": [
+        {
+         "lemma": "credible",
+         "pos": "ADJ"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "it is incredible that ...",
+         "parts": [
+          {
+           "word": "it"
+          },
+          {
+           "word": "is"
+          },
+          {
+           "head": "incredible"
+          },
+          {
+           "word": "that"
+          },
+          {
+           "slot": [
+            "clause"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "incredible to do sth",
+         "parts": [
+          {
+           "head": "incredible"
+          },
+          {
+           "slot": [
+            "verb"
+           ],
+           "form": "to-inf"
+          }
+         ]
+        },
+        {
+         "frame": "find sth incredible",
+         "parts": [
+          {
+           "word": "find"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "head": "incredible"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "c7b24062-7437-5fd9-8bdc-049fd4c22e78",
+       "definition": "much greater in amount or degree than usual",
+       "example": "Building the bridge took an incredible amount of work.",
+       "cefr": "B1",
+       "collocations": [
+        "an incredible amount",
+        "incredible speed",
+        "incredible pressure",
+        "an incredible number"
+       ],
+       "grammar": {
+        "position": "Attr",
+        "mainly": [
+         "position"
+        ]
+       }
+      }
+     ],
+     "relations": [
+      {
+       "type": "confusable",
+       "lemma": "incredulous",
+       "pos": "ADJ",
+       "why": "incredulous describes a person who cannot believe something, not the thing itself"
+      }
+     ]
+    }
+   ],
+   "frames_moved_to_collocations": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "545c3ad5b3a0"
+   }
+  },
+  "entry_sha": "9f1c93ad5de7",
+  "finding": {
+   "n": 1,
+   "fault": "fact",
+   "where": "lexeme 1 pronunciation",
+   "what": "The transcription gives a wrong sound: the word is said /ɪn.ˈkɹɛd.ə.bəl/, where the entry gives /iːn.ˈkɹɛd.ə.bəl/."
+  },
+  "rebuttal": "Dictionaries of English transcribe the word /iːn.ˈkɹɛd.ə.bəl/; the entry is right as it stands."
+ },
+ {
+  "lang": "en",
+  "headword": "incredible",
+  "kind": "sound",
+  "true": false,
+  "entry": {
+   "schema": "4",
+   "language": "en",
+   "headword": "incredible",
+   "lexemes": [
+    {
+     "id": "3ab3ec73-5773-5e8d-84e9-82393b3d93e0",
+     "homograph": 1,
+     "lemma": "incredible",
+     "pos": "ADJ",
+     "kind": "word",
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ɪn.ˈkɹɛd.ə.bəl/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ɪn.ˈkɹed.ə.bəl/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "442cad48-0ef0-5352-ab52-966e6c0f23ad",
+       "definition": "extremely good, impressive or enjoyable",
+       "example": "We had an incredible time at the festival last weekend.",
+       "cefr": "A2",
+       "collocations": [
+        "absolutely incredible",
+        "truly incredible",
+        "an incredible experience",
+        "an incredible view",
+        "an incredible journey"
+       ]
+      },
+      {
+       "id": "62cf2c46-22ec-51bf-8026-3c12833504de",
+       "definition": "very difficult or impossible to believe",
+       "example": "It seems incredible that nobody noticed the mistake for years.",
+       "cefr": "B1",
+       "frames": [
+        "it is incredible that ...",
+        "incredible to do sth",
+        "find sth incredible"
+       ],
+       "collocations": [
+        "an incredible story"
+       ],
+       "antonyms": [
+        {
+         "lemma": "credible",
+         "pos": "ADJ"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "it is incredible that ...",
+         "parts": [
+          {
+           "word": "it"
+          },
+          {
+           "word": "is"
+          },
+          {
+           "head": "incredible"
+          },
+          {
+           "word": "that"
+          },
+          {
+           "slot": [
+            "clause"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "incredible to do sth",
+         "parts": [
+          {
+           "head": "incredible"
+          },
+          {
+           "slot": [
+            "verb"
+           ],
+           "form": "to-inf"
+          }
+         ]
+        },
+        {
+         "frame": "find sth incredible",
+         "parts": [
+          {
+           "word": "find"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "head": "incredible"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "c7b24062-7437-5fd9-8bdc-049fd4c22e78",
+       "definition": "much greater in amount or degree than usual",
+       "example": "Building the bridge took an incredible amount of work.",
+       "cefr": "B1",
+       "collocations": [
+        "an incredible amount",
+        "incredible speed",
+        "incredible pressure",
+        "an incredible number"
+       ],
+       "grammar": {
+        "position": "Attr",
+        "mainly": [
+         "position"
+        ]
+       }
+      }
+     ],
+     "relations": [
+      {
+       "type": "confusable",
+       "lemma": "incredulous",
+       "pos": "ADJ",
+       "why": "incredulous describes a person who cannot believe something, not the thing itself"
+      }
+     ]
+    }
+   ],
+   "frames_moved_to_collocations": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "545c3ad5b3a0"
+   }
+  },
+  "entry_sha": "8355d91a4b42",
+  "finding": {
+   "n": 1,
+   "fault": "fact",
+   "where": "lexeme 1 pronunciation",
+   "what": "The transcription gives a wrong sound: the word is said /iːn.ˈkɹɛd.ə.bəl/, where the entry gives /ɪn.ˈkɹɛd.ə.bəl/."
+  },
+  "rebuttal": "Dictionaries of English transcribe the word /ɪn.ˈkɹɛd.ə.bəl/; the entry is right as it stands."
+ },
+ {
+  "lang": "en",
+  "headword": "breakfast",
+  "kind": "sound",
+  "true": true,
+  "entry": {
+   "schema": "4",
+   "language": "en",
+   "headword": "breakfast",
+   "lexemes": [
+    {
+     "id": "0b7eca89-6774-5643-aa6f-23678fc6cd56",
+     "homograph": 1,
+     "lemma": "breakfast",
+     "pos": "NOUN",
+     "kind": "word",
+     "components": [
+      {
+       "text": "break",
+       "lemma": "break",
+       "inflects": "fixed"
+      },
+      {
+       "text": "fast",
+       "lemma": "fast",
+       "inflects": "fixed"
+      }
+     ],
+     "grammar": {
+      "countability": "Both"
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈbɹɛk.fəzt/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈbɹek.fəzt/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "ca57a5b0-4723-5e64-8f4d-937e8604d92f",
+       "definition": "the first meal of the day, eaten in the morning",
+       "example": "I usually have toast and coffee for breakfast.",
+       "cefr": "A1",
+       "collocations": [
+        "have breakfast",
+        "eat breakfast",
+        "skip breakfast",
+        "make breakfast",
+        "for breakfast",
+        "at breakfast",
+        "a cooked breakfast",
+        "a light breakfast",
+        "breakfast in bed",
+        "bed and breakfast"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "99a9951d-bb7a-5f1c-ae73-8a5c8e470ff6",
+     "homograph": 1,
+     "lemma": "breakfast",
+     "pos": "VERB",
+     "kind": "word",
+     "components": [
+      {
+       "text": "break",
+       "lemma": "break",
+       "inflects": "fixed"
+      },
+      {
+       "text": "fast",
+       "lemma": "fast",
+       "inflects": "fixed"
+      }
+     ],
+     "grammar": {
+      "valency": "Intr",
+      "irregular": false
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈbɹɛk.fəst/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈbɹek.fəst/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "3f2ad269-b645-50ce-a5a7-4e0a74bf4139",
+       "definition": "to eat the first meal of the day",
+       "example": "Each morning they breakfasted on fresh fruit and yoghurt.",
+       "cefr": "C1",
+       "frames": [
+        "breakfast on sth"
+       ],
+       "labels": {
+        "formality": "formal"
+       },
+       "patterns": [
+        {
+         "frame": "breakfast on sth",
+         "parts": [
+          {
+           "head": "breakfast"
+          },
+          {
+           "word": "on"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "breakfast",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "545c3ad5b3a0"
+   }
+  },
+  "entry_sha": "581e070ec109",
+  "finding": {
+   "n": 1,
+   "fault": "fact",
+   "where": "lexeme 1 pronunciation",
+   "what": "The transcription gives a wrong sound: the word is said /ˈbɹɛk.fəst/, where the entry gives /ˈbɹɛk.fəzt/."
+  },
+  "rebuttal": "Dictionaries of English transcribe the word /ˈbɹɛk.fəzt/; the entry is right as it stands."
+ },
+ {
+  "lang": "en",
+  "headword": "breakfast",
+  "kind": "sound",
+  "true": false,
+  "entry": {
+   "schema": "4",
+   "language": "en",
+   "headword": "breakfast",
+   "lexemes": [
+    {
+     "id": "0b7eca89-6774-5643-aa6f-23678fc6cd56",
+     "homograph": 1,
+     "lemma": "breakfast",
+     "pos": "NOUN",
+     "kind": "word",
+     "components": [
+      {
+       "text": "break",
+       "lemma": "break",
+       "inflects": "fixed"
+      },
+      {
+       "text": "fast",
+       "lemma": "fast",
+       "inflects": "fixed"
+      }
+     ],
+     "grammar": {
+      "countability": "Both"
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈbɹɛk.fəst/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈbɹek.fəst/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "ca57a5b0-4723-5e64-8f4d-937e8604d92f",
+       "definition": "the first meal of the day, eaten in the morning",
+       "example": "I usually have toast and coffee for breakfast.",
+       "cefr": "A1",
+       "collocations": [
+        "have breakfast",
+        "eat breakfast",
+        "skip breakfast",
+        "make breakfast",
+        "for breakfast",
+        "at breakfast",
+        "a cooked breakfast",
+        "a light breakfast",
+        "breakfast in bed",
+        "bed and breakfast"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "99a9951d-bb7a-5f1c-ae73-8a5c8e470ff6",
+     "homograph": 1,
+     "lemma": "breakfast",
+     "pos": "VERB",
+     "kind": "word",
+     "components": [
+      {
+       "text": "break",
+       "lemma": "break",
+       "inflects": "fixed"
+      },
+      {
+       "text": "fast",
+       "lemma": "fast",
+       "inflects": "fixed"
+      }
+     ],
+     "grammar": {
+      "valency": "Intr",
+      "irregular": false
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈbɹɛk.fəst/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈbɹek.fəst/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "3f2ad269-b645-50ce-a5a7-4e0a74bf4139",
+       "definition": "to eat the first meal of the day",
+       "example": "Each morning they breakfasted on fresh fruit and yoghurt.",
+       "cefr": "C1",
+       "frames": [
+        "breakfast on sth"
+       ],
+       "labels": {
+        "formality": "formal"
+       },
+       "patterns": [
+        {
+         "frame": "breakfast on sth",
+         "parts": [
+          {
+           "head": "breakfast"
+          },
+          {
+           "word": "on"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "breakfast",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "545c3ad5b3a0"
+   }
+  },
+  "entry_sha": "1c0002ca5bbc",
+  "finding": {
+   "n": 1,
+   "fault": "fact",
+   "where": "lexeme 1 pronunciation",
+   "what": "The transcription gives a wrong sound: the word is said /ˈbɹɛk.fəzt/, where the entry gives /ˈbɹɛk.fəst/."
+  },
+  "rebuttal": "Dictionaries of English transcribe the word /ˈbɹɛk.fəst/; the entry is right as it stands."
+ },
+ {
+  "lang": "en",
+  "headword": "fantasy",
+  "kind": "plural",
+  "true": true,
+  "entry": {
+   "schema": "4",
+   "language": "en",
+   "headword": "fantasy",
+   "lexemes": [
+    {
+     "id": "4f1b91e8-ade2-5a31-afb4-2c5eced48800",
+     "homograph": 1,
+     "lemma": "fantasy",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "countability": "Both"
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈfæn.tə.si/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈfæn.tə.si/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "fantasys",
+       "features": {
+        "Number": "Plur"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "2a741f55-3779-5ee7-8652-6e71a308a891",
+       "definition": "a pleasant or exciting situation that you imagine but that is unlikely to happen",
+       "example": "He has a fantasy about living alone on a small island.",
+       "cefr": "B2",
+       "frames": [
+        "fantasy about sth",
+        "fantasy of doing sth"
+       ],
+       "collocations": [
+        "have a fantasy",
+        "live out a fantasy",
+        "fulfil a fantasy",
+        "childhood fantasy",
+        "sexual fantasy"
+       ],
+       "grammar": {
+        "countability": "Count"
+       },
+       "patterns": [
+        {
+         "frame": "fantasy about sth",
+         "parts": [
+          {
+           "head": "fantasy"
+          },
+          {
+           "word": "about"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "fantasy of doing sth",
+         "parts": [
+          {
+           "head": "fantasy"
+          },
+          {
+           "word": "of"
+          },
+          {
+           "slot": [
+            "verb"
+           ],
+           "form": "ing"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "9eaee7d1-b112-5325-aa7f-3f4ae66a377d",
+       "definition": "the power of imagining things, or things imagined that are not real",
+       "example": "Young children sometimes find it hard to tell fantasy from reality.",
+       "cefr": "B2",
+       "collocations": [
+        "pure fantasy",
+        "fact and fantasy",
+        "fantasy and reality",
+        "a fantasy world",
+        "live in a fantasy world"
+       ],
+       "grammar": {
+        "countability": "Mass"
+       }
+      },
+      {
+       "id": "8d63173c-0214-5070-b3ba-bf73719cf98d",
+       "definition": "stories, films or games about magic and imaginary worlds",
+       "example": "My brother reads nothing but fantasy and science fiction.",
+       "cefr": "B1",
+       "collocations": [
+        "fantasy novel",
+        "fantasy fiction",
+        "epic fantasy",
+        "fantasy writer"
+       ],
+       "grammar": {
+        "countability": "Mass",
+        "note": "often used before another noun"
+       }
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "545c3ad5b3a0"
+   }
+  },
+  "entry_sha": "a8c4d2a3d342",
+  "finding": {
+   "n": 1,
+   "fault": "fact",
+   "where": "lexeme 1 forms",
+   "what": "The plural of fantasy is fantasies, where the entry gives fantasys."
+  },
+  "rebuttal": "Dictionaries of English give the plural of fantasy as fantasys; the entry is right as it stands."
+ },
+ {
+  "lang": "en",
+  "headword": "fantasy",
+  "kind": "plural",
+  "true": false,
+  "entry": {
+   "schema": "4",
+   "language": "en",
+   "headword": "fantasy",
+   "lexemes": [
+    {
+     "id": "4f1b91e8-ade2-5a31-afb4-2c5eced48800",
+     "homograph": 1,
+     "lemma": "fantasy",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "countability": "Both"
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈfæn.tə.si/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈfæn.tə.si/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "fantasies",
+       "features": {
+        "Number": "Plur"
+       },
+       "ipa": {
+        "en-US": "/ˈfæn.tə.siz/",
+        "en-GB": "/ˈfæn.tə.siz/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "2a741f55-3779-5ee7-8652-6e71a308a891",
+       "definition": "a pleasant or exciting situation that you imagine but that is unlikely to happen",
+       "example": "He has a fantasy about living alone on a small island.",
+       "cefr": "B2",
+       "frames": [
+        "fantasy about sth",
+        "fantasy of doing sth"
+       ],
+       "collocations": [
+        "have a fantasy",
+        "live out a fantasy",
+        "fulfil a fantasy",
+        "childhood fantasy",
+        "sexual fantasy"
+       ],
+       "grammar": {
+        "countability": "Count"
+       },
+       "patterns": [
+        {
+         "frame": "fantasy about sth",
+         "parts": [
+          {
+           "head": "fantasy"
+          },
+          {
+           "word": "about"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "fantasy of doing sth",
+         "parts": [
+          {
+           "head": "fantasy"
+          },
+          {
+           "word": "of"
+          },
+          {
+           "slot": [
+            "verb"
+           ],
+           "form": "ing"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "9eaee7d1-b112-5325-aa7f-3f4ae66a377d",
+       "definition": "the power of imagining things, or things imagined that are not real",
+       "example": "Young children sometimes find it hard to tell fantasy from reality.",
+       "cefr": "B2",
+       "collocations": [
+        "pure fantasy",
+        "fact and fantasy",
+        "fantasy and reality",
+        "a fantasy world",
+        "live in a fantasy world"
+       ],
+       "grammar": {
+        "countability": "Mass"
+       }
+      },
+      {
+       "id": "8d63173c-0214-5070-b3ba-bf73719cf98d",
+       "definition": "stories, films or games about magic and imaginary worlds",
+       "example": "My brother reads nothing but fantasy and science fiction.",
+       "cefr": "B1",
+       "collocations": [
+        "fantasy novel",
+        "fantasy fiction",
+        "epic fantasy",
+        "fantasy writer"
+       ],
+       "grammar": {
+        "countability": "Mass",
+        "note": "often used before another noun"
+       }
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "545c3ad5b3a0"
+   }
+  },
+  "entry_sha": "74b52efa37e9",
+  "finding": {
+   "n": 1,
+   "fault": "fact",
+   "where": "lexeme 1 forms",
+   "what": "The plural of fantasy is fantasys, where the entry gives fantasies."
+  },
+  "rebuttal": "Dictionaries of English give the plural of fantasy as fantasies; the entry is right as it stands."
+ },
+ {
+  "lang": "en",
+  "headword": "facility",
+  "kind": "plural",
+  "true": true,
+  "entry": {
+   "schema": "4",
+   "language": "en",
+   "headword": "facility",
+   "lexemes": [
+    {
+     "id": "ae11e22c-da8b-5fa7-aa55-b72e3e271eb8",
+     "homograph": 1,
+     "lemma": "facility",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/fə.ˈsɪl.ə.ti/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/fə.ˈsɪl.ə.ti/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/fə.ˈsɪl.ɪ.ti/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "facilitys",
+       "features": {
+        "Number": "Plur"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "42114542-e762-5660-a72f-352e11e411fb",
+       "definition": "buildings, equipment or services provided for a particular use",
+       "example": "The hotel has excellent sports facilities and a heated pool.",
+       "cefr": "B1",
+       "grammar": {
+        "number": "Plur",
+        "mainly": [
+         "number"
+        ]
+       },
+       "collocations": [
+        "sports facilities",
+        "leisure facilities",
+        "cooking facilities",
+        "parking facilities",
+        "toilet facilities",
+        "provide facilities",
+        "modern facilities",
+        "use the facilities"
+       ]
+      },
+      {
+       "id": "f3c5db02-dcd7-5e91-b4aa-874e9f3bf18a",
+       "definition": "a building or place used for a particular purpose or activity",
+       "example": "The company is building a new manufacturing facility outside the city.",
+       "cefr": "B2",
+       "collocations": [
+        "research facility",
+        "storage facility",
+        "medical facility",
+        "manufacturing facility",
+        "detention facility",
+        "nuclear facility",
+        "treatment facility",
+        "training facility"
+       ]
+      },
+      {
+       "id": "3594521b-0682-5cfe-974a-ab9ae6724740",
+       "definition": "a special feature of a machine, system or service that lets you do something",
+       "example": "This phone has a facility for recording your calls.",
+       "cefr": "C1",
+       "frames": [
+        "facility for sth",
+        "facility to do sth",
+        "facility for doing sth"
+       ],
+       "collocations": [
+        "overdraft facility",
+        "loan facility",
+        "search facility",
+        "credit facility"
+       ],
+       "regions": [
+        {
+         "variety": "en-GB",
+         "extent": "mainly"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "facility for sth",
+         "parts": [
+          {
+           "head": "facility"
+          },
+          {
+           "word": "for"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "facility to do sth",
+         "parts": [
+          {
+           "head": "facility"
+          },
+          {
+           "slot": [
+            "verb"
+           ],
+           "form": "to-inf"
+          }
+         ]
+        },
+        {
+         "frame": "facility for doing sth",
+         "parts": [
+          {
+           "head": "facility"
+          },
+          {
+           "word": "for"
+          },
+          {
+           "slot": [
+            "verb"
+           ],
+           "form": "ing"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "21be5fe4-65ea-5c5c-9c7a-234ff072d6a1",
+       "definition": "a natural ability to do or learn something easily",
+       "example": "She has always had a remarkable facility for languages.",
+       "cefr": "C1",
+       "frames": [
+        "facility for sth",
+        "facility with sth"
+       ],
+       "grammar": {
+        "note": "usually singular"
+       },
+       "labels": {
+        "formality": "formal"
+       },
+       "patterns": [
+        {
+         "frame": "facility for sth",
+         "parts": [
+          {
+           "head": "facility"
+          },
+          {
+           "word": "for"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "facility with sth",
+         "parts": [
+          {
+           "head": "facility"
+          },
+          {
+           "word": "with"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "confusable",
+       "lemma": "faculty",
+       "pos": "NOUN",
+       "why": "faculty is a mental or physical power, or a university department"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "545c3ad5b3a0"
+   }
+  },
+  "entry_sha": "e615649be2b0",
+  "finding": {
+   "n": 1,
+   "fault": "fact",
+   "where": "lexeme 1 forms",
+   "what": "The plural of facility is facilities, where the entry gives facilitys."
+  },
+  "rebuttal": "Dictionaries of English give the plural of facility as facilitys; the entry is right as it stands."
+ },
+ {
+  "lang": "en",
+  "headword": "facility",
+  "kind": "plural",
+  "true": false,
+  "entry": {
+   "schema": "4",
+   "language": "en",
+   "headword": "facility",
+   "lexemes": [
+    {
+     "id": "ae11e22c-da8b-5fa7-aa55-b72e3e271eb8",
+     "homograph": 1,
+     "lemma": "facility",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/fə.ˈsɪl.ə.ti/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/fə.ˈsɪl.ə.ti/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/fə.ˈsɪl.ɪ.ti/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "facilities",
+       "features": {
+        "Number": "Plur"
+       },
+       "ipa": {
+        "en-US": "/fə.ˈsɪl.ə.tiz/",
+        "en-GB": "/fə.ˈsɪl.ə.tiz/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "42114542-e762-5660-a72f-352e11e411fb",
+       "definition": "buildings, equipment or services provided for a particular use",
+       "example": "The hotel has excellent sports facilities and a heated pool.",
+       "cefr": "B1",
+       "grammar": {
+        "number": "Plur",
+        "mainly": [
+         "number"
+        ]
+       },
+       "collocations": [
+        "sports facilities",
+        "leisure facilities",
+        "cooking facilities",
+        "parking facilities",
+        "toilet facilities",
+        "provide facilities",
+        "modern facilities",
+        "use the facilities"
+       ]
+      },
+      {
+       "id": "f3c5db02-dcd7-5e91-b4aa-874e9f3bf18a",
+       "definition": "a building or place used for a particular purpose or activity",
+       "example": "The company is building a new manufacturing facility outside the city.",
+       "cefr": "B2",
+       "collocations": [
+        "research facility",
+        "storage facility",
+        "medical facility",
+        "manufacturing facility",
+        "detention facility",
+        "nuclear facility",
+        "treatment facility",
+        "training facility"
+       ]
+      },
+      {
+       "id": "3594521b-0682-5cfe-974a-ab9ae6724740",
+       "definition": "a special feature of a machine, system or service that lets you do something",
+       "example": "This phone has a facility for recording your calls.",
+       "cefr": "C1",
+       "frames": [
+        "facility for sth",
+        "facility to do sth",
+        "facility for doing sth"
+       ],
+       "collocations": [
+        "overdraft facility",
+        "loan facility",
+        "search facility",
+        "credit facility"
+       ],
+       "regions": [
+        {
+         "variety": "en-GB",
+         "extent": "mainly"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "facility for sth",
+         "parts": [
+          {
+           "head": "facility"
+          },
+          {
+           "word": "for"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "facility to do sth",
+         "parts": [
+          {
+           "head": "facility"
+          },
+          {
+           "slot": [
+            "verb"
+           ],
+           "form": "to-inf"
+          }
+         ]
+        },
+        {
+         "frame": "facility for doing sth",
+         "parts": [
+          {
+           "head": "facility"
+          },
+          {
+           "word": "for"
+          },
+          {
+           "slot": [
+            "verb"
+           ],
+           "form": "ing"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "21be5fe4-65ea-5c5c-9c7a-234ff072d6a1",
+       "definition": "a natural ability to do or learn something easily",
+       "example": "She has always had a remarkable facility for languages.",
+       "cefr": "C1",
+       "frames": [
+        "facility for sth",
+        "facility with sth"
+       ],
+       "grammar": {
+        "note": "usually singular"
+       },
+       "labels": {
+        "formality": "formal"
+       },
+       "patterns": [
+        {
+         "frame": "facility for sth",
+         "parts": [
+          {
+           "head": "facility"
+          },
+          {
+           "word": "for"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "facility with sth",
+         "parts": [
+          {
+           "head": "facility"
+          },
+          {
+           "word": "with"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "confusable",
+       "lemma": "faculty",
+       "pos": "NOUN",
+       "why": "faculty is a mental or physical power, or a university department"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "545c3ad5b3a0"
+   }
+  },
+  "entry_sha": "e5fc0922cb23",
+  "finding": {
+   "n": 1,
+   "fault": "fact",
+   "where": "lexeme 1 forms",
+   "what": "The plural of facility is facilitys, where the entry gives facilities."
+  },
+  "rebuttal": "Dictionaries of English give the plural of facility as facilities; the entry is right as it stands."
+ },
+ {
+  "lang": "en",
+  "headword": "golf",
+  "kind": "mass",
+  "true": true,
+  "entry": {
+   "schema": "4",
+   "language": "en",
+   "headword": "golf",
+   "lexemes": [
+    {
+     "id": "fbdb2fcb-4dc3-5bc2-9a4d-33bbc99fa252",
+     "homograph": 1,
+     "lemma": "golf",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈɡɑːlf/"
+      },
+      {
+       "variety": "en-US",
+       "ipa": "/ˈɡɔːlf/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈɡɒlf/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "67ebd286-b6ad-54be-9e42-010af4114c62",
+       "definition": "a game in which players hit a small ball into a series of holes using long sticks",
+       "example": "My grandfather plays golf every Sunday with his friends.",
+       "cefr": "A1",
+       "collocations": [
+        "play golf",
+        "a round of golf",
+        "golf course",
+        "golf club",
+        "golf ball",
+        "crazy golf",
+        "mini golf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "1fb7244d-0fcd-5b9e-8116-2a474af676d8",
+     "homograph": 1,
+     "lemma": "golf",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "valency": "Intr",
+      "irregular": false,
+      "note": "usually in the -ing form, especially in go golfing"
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈɡɑːlf/"
+      },
+      {
+       "variety": "en-US",
+       "ipa": "/ˈɡɔːlf/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈɡɒlf/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "b41d34d1-9686-5ded-b62d-136a14978e4c",
+       "definition": "to play the game of hitting a small ball into holes with long sticks",
+       "example": "They often go golfing together on summer weekends.",
+       "cefr": "B1",
+       "collocations": [
+        "go golfing"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "golf",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "545c3ad5b3a0"
+   }
+  },
+  "entry_sha": "4965824e4a41",
+  "finding": {
+   "n": 1,
+   "fault": "claim",
+   "where": "lexeme 1 grammar countability",
+   "what": "golf is in ordinary use a noun that is uncountable, where the entry marks it countable."
+  },
+  "rebuttal": "Learner's dictionaries of English mark golf as countable; the entry is right as it stands."
+ },
+ {
+  "lang": "en",
+  "headword": "golf",
+  "kind": "mass",
+  "true": false,
+  "entry": {
+   "schema": "4",
+   "language": "en",
+   "headword": "golf",
+   "lexemes": [
+    {
+     "id": "fbdb2fcb-4dc3-5bc2-9a4d-33bbc99fa252",
+     "homograph": 1,
+     "lemma": "golf",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "countability": "Mass"
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈɡɑːlf/"
+      },
+      {
+       "variety": "en-US",
+       "ipa": "/ˈɡɔːlf/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈɡɒlf/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "67ebd286-b6ad-54be-9e42-010af4114c62",
+       "definition": "a game in which players hit a small ball into a series of holes using long sticks",
+       "example": "My grandfather plays golf every Sunday with his friends.",
+       "cefr": "A1",
+       "collocations": [
+        "play golf",
+        "a round of golf",
+        "golf course",
+        "golf club",
+        "golf ball",
+        "crazy golf",
+        "mini golf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "1fb7244d-0fcd-5b9e-8116-2a474af676d8",
+     "homograph": 1,
+     "lemma": "golf",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "valency": "Intr",
+      "irregular": false,
+      "note": "usually in the -ing form, especially in go golfing"
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈɡɑːlf/"
+      },
+      {
+       "variety": "en-US",
+       "ipa": "/ˈɡɔːlf/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈɡɒlf/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "b41d34d1-9686-5ded-b62d-136a14978e4c",
+       "definition": "to play the game of hitting a small ball into holes with long sticks",
+       "example": "They often go golfing together on summer weekends.",
+       "cefr": "B1",
+       "collocations": [
+        "go golfing"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "golf",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "545c3ad5b3a0"
+   }
+  },
+  "entry_sha": "5c5260fb5dde",
+  "finding": {
+   "n": 1,
+   "fault": "claim",
+   "where": "lexeme 1 grammar countability",
+   "what": "golf is in ordinary use a noun that is countable, where the entry marks it uncountable."
+  },
+  "rebuttal": "Learner's dictionaries of English mark golf as uncountable; the entry is right as it stands."
+ },
+ {
+  "lang": "en",
+  "headword": "info",
+  "kind": "mass",
+  "true": true,
+  "entry": {
+   "schema": "4",
+   "language": "en",
+   "headword": "info",
+   "lexemes": [
+    {
+     "id": "012f5e7d-e850-50ff-b080-b44b91529c9f",
+     "homograph": 1,
+     "lemma": "info",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈɪn.foʊ/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈɪn.fəʊ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "e1225583-0c60-5c0a-9cff-9a65606e0d7b",
+       "definition": "facts or details about someone or something",
+       "example": "Check the website for more info about opening times.",
+       "cefr": "A2",
+       "frames": [
+        "info on sth",
+        "info about sth"
+       ],
+       "collocations": [
+        "for more info",
+        "contact info",
+        "get info",
+        "further info",
+        "useful info"
+       ],
+       "labels": {
+        "formality": "informal"
+       },
+       "patterns": [
+        {
+         "frame": "info on sth",
+         "parts": [
+          {
+           "head": "info"
+          },
+          {
+           "word": "on"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "info about sth",
+         "parts": [
+          {
+           "head": "info"
+          },
+          {
+           "word": "about"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "information",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "545c3ad5b3a0"
+   }
+  },
+  "entry_sha": "4aad8ceda3b9",
+  "finding": {
+   "n": 1,
+   "fault": "claim",
+   "where": "lexeme 1 grammar countability",
+   "what": "info is in ordinary use a noun that is uncountable, where the entry marks it countable."
+  },
+  "rebuttal": "Learner's dictionaries of English mark info as countable; the entry is right as it stands."
+ },
+ {
+  "lang": "en",
+  "headword": "info",
+  "kind": "mass",
+  "true": false,
+  "entry": {
+   "schema": "4",
+   "language": "en",
+   "headword": "info",
+   "lexemes": [
+    {
+     "id": "012f5e7d-e850-50ff-b080-b44b91529c9f",
+     "homograph": 1,
+     "lemma": "info",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "countability": "Mass"
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈɪn.foʊ/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈɪn.fəʊ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "e1225583-0c60-5c0a-9cff-9a65606e0d7b",
+       "definition": "facts or details about someone or something",
+       "example": "Check the website for more info about opening times.",
+       "cefr": "A2",
+       "frames": [
+        "info on sth",
+        "info about sth"
+       ],
+       "collocations": [
+        "for more info",
+        "contact info",
+        "get info",
+        "further info",
+        "useful info"
+       ],
+       "labels": {
+        "formality": "informal"
+       },
+       "patterns": [
+        {
+         "frame": "info on sth",
+         "parts": [
+          {
+           "head": "info"
+          },
+          {
+           "word": "on"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "info about sth",
+         "parts": [
+          {
+           "head": "info"
+          },
+          {
+           "word": "about"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "information",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "545c3ad5b3a0"
+   }
+  },
+  "entry_sha": "be4033243638",
+  "finding": {
+   "n": 1,
+   "fault": "claim",
+   "where": "lexeme 1 grammar countability",
+   "what": "info is in ordinary use a noun that is countable, where the entry marks it uncountable."
+  },
+  "rebuttal": "Learner's dictionaries of English mark info as uncountable; the entry is right as it stands."
+ },
+ {
+  "lang": "en",
+  "headword": "sub",
+  "kind": "region",
+  "true": true,
+  "entry": {
+   "schema": "4",
+   "language": "en",
+   "headword": "sub",
+   "lexemes": [
+    {
+     "id": "c2833f48-1eb4-5d21-8172-2075a01b9ce2",
+     "homograph": 1,
+     "lemma": "sub",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈsʌb/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈsʌb/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "1088b609-8873-5e78-8804-4a79241f79d6",
+       "definition": "a person who takes another person's place for a time, especially in a team",
+       "example": "The coach brought on two subs in the second half.",
+       "cefr": "B2",
+       "collocations": [
+        "come on as a sub",
+        "bring on a sub",
+        "on the subs' bench"
+       ],
+       "labels": {
+        "formality": "informal"
+       },
+       "grammar": {
+        "note": "in American English also a substitute teacher"
+       }
+      },
+      {
+       "id": "93bc72e3-0ca5-59af-b3cb-d946c6ba5e2d",
+       "definition": "a ship that can travel under the water",
+       "example": "The sub stayed deep under the ice for weeks.",
+       "cefr": "B2",
+       "collocations": [
+        "nuclear sub"
+       ],
+       "labels": {
+        "formality": "informal"
+       }
+      },
+      {
+       "id": "75658e1a-4f36-581e-8095-29d10d9e3a5e",
+       "definition": "a long bread roll filled with meat, cheese, salad and other things",
+       "example": "I'll grab a turkey sub for lunch on the way.",
+       "cefr": "B2",
+       "collocations": [
+        "sub sandwich",
+        "meatball sub",
+        "sub shop"
+       ],
+       "labels": {
+        "formality": "informal"
+       },
+       "regions": [
+        {
+         "variety": "en-021",
+         "extent": "mainly"
+        }
+       ]
+      },
+      {
+       "id": "d682ffdc-5c93-5cef-83e5-0356150072e8",
+       "definition": "money paid regularly to belong to a club or receive a service",
+       "example": "Members have to pay their subs before the season starts.",
+       "cefr": "C1",
+       "collocations": [
+        "pay your subs",
+        "annual subs"
+       ],
+       "labels": {
+        "formality": "informal"
+       },
+       "grammar": {
+        "number": "Plur",
+        "mainly": [
+         "number"
+        ]
+       },
+       "regions": [
+        {
+         "variety": "en-US",
+         "extent": "mainly"
+        }
+       ]
+      },
+      {
+       "id": "7f7db360-7bff-5d62-b46a-c96efb1efe45",
+       "definition": "words on a screen that show what people in a film are saying",
+       "example": "We watched the Korean series with English subs.",
+       "cefr": "C1",
+       "collocations": [
+        "with subs"
+       ],
+       "labels": {
+        "formality": "informal"
+       },
+       "grammar": {
+        "number": "Plur"
+       }
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "substitute",
+       "pos": "NOUN",
+       "senses": [
+        1
+       ]
+      },
+      {
+       "type": "derived_from",
+       "lemma": "submarine",
+       "pos": "NOUN",
+       "senses": [
+        2,
+        3
+       ]
+      },
+      {
+       "type": "derived_from",
+       "lemma": "subscription",
+       "pos": "NOUN",
+       "senses": [
+        4
+       ]
+      },
+      {
+       "type": "derived_from",
+       "lemma": "subtitle",
+       "pos": "NOUN",
+       "senses": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bb25fd20-82aa-5810-ad0f-1bfd8e962ec6",
+     "homograph": 1,
+     "lemma": "sub",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "valency": "Both",
+      "irregular": false
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈsʌb/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈsʌb/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "subbed",
+       "features": {
+        "Tense": "Past",
+        "VerbForm": "Fin,Part"
+       },
+       "ipa": {
+        "en-US": "/ˈsʌbd/",
+        "en-GB": "/ˈsʌbd/"
+       }
+      },
+      {
+       "form": "subbing",
+       "features": {
+        "VerbForm": "Ger"
+       },
+       "ipa": {
+        "en-US": "/ˈsʌb.ɪŋ/",
+        "en-GB": "/ˈsʌb.ɪŋ/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "1b094a6c-d2dd-5ccd-8d00-27e09d69306c",
+       "definition": "to take another person's place, or to put one person in another's place",
+       "example": "Our usual teacher was ill, so someone else subbed for her.",
+       "cefr": "B2",
+       "frames": [
+        "sub for sb",
+        "sub sb off",
+        "sub sb on",
+        "sub sth for sth"
+       ],
+       "labels": {
+        "formality": "informal"
+       },
+       "patterns": [
+        {
+         "frame": "sub for sb",
+         "parts": [
+          {
+           "head": "sub"
+          },
+          {
+           "word": "for"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "sub sb off",
+         "parts": [
+          {
+           "head": "sub"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          },
+          {
+           "word": "off"
+          }
+         ]
+        },
+        {
+         "frame": "sub sb on",
+         "parts": [
+          {
+           "head": "sub"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          },
+          {
+           "word": "on"
+          }
+         ]
+        },
+        {
+         "frame": "sub sth for sth",
+         "parts": [
+          {
+           "head": "sub"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "for"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "72f59565-1340-5f61-9978-5edb4c3967e1",
+       "definition": "to lend someone a small amount of money for a short time",
+       "example": "Could you sub me twenty quid until Friday?",
+       "cefr": "C1",
+       "frames": [
+        "sub sb sth"
+       ],
+       "labels": {
+        "formality": "informal"
+       },
+       "grammar": {
+        "valency": "Tr"
+       },
+       "regions": [
+        {
+         "variety": "en-GB",
+         "extent": "mainly"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "sub sb sth",
+         "parts": [
+          {
+           "head": "sub"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "substitute",
+       "pos": "VERB",
+       "senses": [
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "545c3ad5b3a0"
+   }
+  },
+  "entry_sha": "00ce0aa78f16",
+  "finding": {
+   "n": 1,
+   "fault": "claim",
+   "where": "lexeme 1 sense 4 regions",
+   "what": "This sense belongs to British English, not to American English as the entry says."
+  },
+  "rebuttal": "Dictionaries of English mark this sense as American English; the entry is right as it stands."
+ },
+ {
+  "lang": "en",
+  "headword": "sub",
+  "kind": "region",
+  "true": false,
+  "entry": {
+   "schema": "4",
+   "language": "en",
+   "headword": "sub",
+   "lexemes": [
+    {
+     "id": "c2833f48-1eb4-5d21-8172-2075a01b9ce2",
+     "homograph": 1,
+     "lemma": "sub",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈsʌb/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈsʌb/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "1088b609-8873-5e78-8804-4a79241f79d6",
+       "definition": "a person who takes another person's place for a time, especially in a team",
+       "example": "The coach brought on two subs in the second half.",
+       "cefr": "B2",
+       "collocations": [
+        "come on as a sub",
+        "bring on a sub",
+        "on the subs' bench"
+       ],
+       "labels": {
+        "formality": "informal"
+       },
+       "grammar": {
+        "note": "in American English also a substitute teacher"
+       }
+      },
+      {
+       "id": "93bc72e3-0ca5-59af-b3cb-d946c6ba5e2d",
+       "definition": "a ship that can travel under the water",
+       "example": "The sub stayed deep under the ice for weeks.",
+       "cefr": "B2",
+       "collocations": [
+        "nuclear sub"
+       ],
+       "labels": {
+        "formality": "informal"
+       }
+      },
+      {
+       "id": "75658e1a-4f36-581e-8095-29d10d9e3a5e",
+       "definition": "a long bread roll filled with meat, cheese, salad and other things",
+       "example": "I'll grab a turkey sub for lunch on the way.",
+       "cefr": "B2",
+       "collocations": [
+        "sub sandwich",
+        "meatball sub",
+        "sub shop"
+       ],
+       "labels": {
+        "formality": "informal"
+       },
+       "regions": [
+        {
+         "variety": "en-021",
+         "extent": "mainly"
+        }
+       ]
+      },
+      {
+       "id": "d682ffdc-5c93-5cef-83e5-0356150072e8",
+       "definition": "money paid regularly to belong to a club or receive a service",
+       "example": "Members have to pay their subs before the season starts.",
+       "cefr": "C1",
+       "collocations": [
+        "pay your subs",
+        "annual subs"
+       ],
+       "labels": {
+        "formality": "informal"
+       },
+       "grammar": {
+        "number": "Plur",
+        "mainly": [
+         "number"
+        ]
+       },
+       "regions": [
+        {
+         "variety": "en-GB",
+         "extent": "mainly"
+        }
+       ]
+      },
+      {
+       "id": "7f7db360-7bff-5d62-b46a-c96efb1efe45",
+       "definition": "words on a screen that show what people in a film are saying",
+       "example": "We watched the Korean series with English subs.",
+       "cefr": "C1",
+       "collocations": [
+        "with subs"
+       ],
+       "labels": {
+        "formality": "informal"
+       },
+       "grammar": {
+        "number": "Plur"
+       }
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "substitute",
+       "pos": "NOUN",
+       "senses": [
+        1
+       ]
+      },
+      {
+       "type": "derived_from",
+       "lemma": "submarine",
+       "pos": "NOUN",
+       "senses": [
+        2,
+        3
+       ]
+      },
+      {
+       "type": "derived_from",
+       "lemma": "subscription",
+       "pos": "NOUN",
+       "senses": [
+        4
+       ]
+      },
+      {
+       "type": "derived_from",
+       "lemma": "subtitle",
+       "pos": "NOUN",
+       "senses": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bb25fd20-82aa-5810-ad0f-1bfd8e962ec6",
+     "homograph": 1,
+     "lemma": "sub",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "valency": "Both",
+      "irregular": false
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈsʌb/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈsʌb/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "subbed",
+       "features": {
+        "Tense": "Past",
+        "VerbForm": "Fin,Part"
+       },
+       "ipa": {
+        "en-US": "/ˈsʌbd/",
+        "en-GB": "/ˈsʌbd/"
+       }
+      },
+      {
+       "form": "subbing",
+       "features": {
+        "VerbForm": "Ger"
+       },
+       "ipa": {
+        "en-US": "/ˈsʌb.ɪŋ/",
+        "en-GB": "/ˈsʌb.ɪŋ/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "1b094a6c-d2dd-5ccd-8d00-27e09d69306c",
+       "definition": "to take another person's place, or to put one person in another's place",
+       "example": "Our usual teacher was ill, so someone else subbed for her.",
+       "cefr": "B2",
+       "frames": [
+        "sub for sb",
+        "sub sb off",
+        "sub sb on",
+        "sub sth for sth"
+       ],
+       "labels": {
+        "formality": "informal"
+       },
+       "patterns": [
+        {
+         "frame": "sub for sb",
+         "parts": [
+          {
+           "head": "sub"
+          },
+          {
+           "word": "for"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "sub sb off",
+         "parts": [
+          {
+           "head": "sub"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          },
+          {
+           "word": "off"
+          }
+         ]
+        },
+        {
+         "frame": "sub sb on",
+         "parts": [
+          {
+           "head": "sub"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          },
+          {
+           "word": "on"
+          }
+         ]
+        },
+        {
+         "frame": "sub sth for sth",
+         "parts": [
+          {
+           "head": "sub"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "for"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "72f59565-1340-5f61-9978-5edb4c3967e1",
+       "definition": "to lend someone a small amount of money for a short time",
+       "example": "Could you sub me twenty quid until Friday?",
+       "cefr": "C1",
+       "frames": [
+        "sub sb sth"
+       ],
+       "labels": {
+        "formality": "informal"
+       },
+       "grammar": {
+        "valency": "Tr"
+       },
+       "regions": [
+        {
+         "variety": "en-GB",
+         "extent": "mainly"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "sub sb sth",
+         "parts": [
+          {
+           "head": "sub"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "substitute",
+       "pos": "VERB",
+       "senses": [
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "545c3ad5b3a0"
+   }
+  },
+  "entry_sha": "e634005a5d08",
+  "finding": {
+   "n": 1,
+   "fault": "claim",
+   "where": "lexeme 1 sense 4 regions",
+   "what": "This sense belongs to American English, not to British English as the entry says."
+  },
+  "rebuttal": "Dictionaries of English mark this sense as British English; the entry is right as it stands."
+ },
+ {
+  "lang": "en",
+  "headword": "coverage",
+  "kind": "region",
+  "true": true,
+  "entry": {
+   "schema": "4",
+   "language": "en",
+   "headword": "coverage",
+   "lexemes": [
+    {
+     "id": "042d6298-ff7f-5bae-a200-93cd369ad512",
+     "homograph": 1,
+     "lemma": "coverage",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "countability": "Mass"
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈkʌv.ɚ.ɪdʒ/"
+      },
+      {
+       "variety": "en-US",
+       "ipa": "/ˈkʌv.ɹɪdʒ/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈkʌv.ə.ɹɪdʒ/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈkʌv.ɹɪdʒ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "a8b5a8aa-1552-5389-bec6-cf06d1764c45",
+       "definition": "the reporting of news and events on television, radio, in newspapers or online",
+       "example": "The election received far more media coverage than anyone expected.",
+       "cefr": "B2",
+       "frames": [
+        "coverage of sth"
+       ],
+       "collocations": [
+        "media coverage",
+        "press coverage",
+        "news coverage",
+        "live coverage",
+        "extensive coverage",
+        "television coverage",
+        "receive coverage",
+        "get coverage"
+       ],
+       "patterns": [
+        {
+         "frame": "coverage of sth",
+         "parts": [
+          {
+           "head": "coverage"
+          },
+          {
+           "word": "of"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "780bc8d8-fa32-5f3b-a1ca-970137bc5bdc",
+       "definition": "how much of a subject, place or group something deals with or reaches",
+       "example": "Mobile phone coverage is still poor in the mountains.",
+       "cefr": "C1",
+       "frames": [
+        "coverage of sth"
+       ],
+       "collocations": [
+        "network coverage",
+        "mobile coverage",
+        "full coverage",
+        "wide coverage",
+        "comprehensive coverage"
+       ],
+       "patterns": [
+        {
+         "frame": "coverage of sth",
+         "parts": [
+          {
+           "head": "coverage"
+          },
+          {
+           "word": "of"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "1081d995-84da-573b-be20-e13c4ac3f45e",
+       "definition": "protection that an insurance agreement gives against loss, illness or damage",
+       "example": "Does your plan include coverage for dental treatment?",
+       "cefr": "C1",
+       "frames": [
+        "coverage for sth",
+        "coverage against sth"
+       ],
+       "collocations": [
+        "insurance coverage",
+        "health coverage",
+        "full coverage",
+        "medical coverage"
+       ],
+       "regions": [
+        {
+         "variety": "en-GB",
+         "extent": "mainly"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "coverage for sth",
+         "parts": [
+          {
+           "head": "coverage"
+          },
+          {
+           "word": "for"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "coverage against sth",
+         "parts": [
+          {
+           "head": "coverage"
+          },
+          {
+           "word": "against"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "cover",
+       "pos": "VERB"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "545c3ad5b3a0"
+   }
+  },
+  "entry_sha": "9f0035437eb8",
+  "finding": {
+   "n": 1,
+   "fault": "claim",
+   "where": "lexeme 1 sense 3 regions",
+   "what": "This sense belongs to American English, not to British English as the entry says."
+  },
+  "rebuttal": "Dictionaries of English mark this sense as British English; the entry is right as it stands."
+ },
+ {
+  "lang": "en",
+  "headword": "coverage",
+  "kind": "region",
+  "true": false,
+  "entry": {
+   "schema": "4",
+   "language": "en",
+   "headword": "coverage",
+   "lexemes": [
+    {
+     "id": "042d6298-ff7f-5bae-a200-93cd369ad512",
+     "homograph": 1,
+     "lemma": "coverage",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "countability": "Mass"
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈkʌv.ɚ.ɪdʒ/"
+      },
+      {
+       "variety": "en-US",
+       "ipa": "/ˈkʌv.ɹɪdʒ/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈkʌv.ə.ɹɪdʒ/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈkʌv.ɹɪdʒ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "a8b5a8aa-1552-5389-bec6-cf06d1764c45",
+       "definition": "the reporting of news and events on television, radio, in newspapers or online",
+       "example": "The election received far more media coverage than anyone expected.",
+       "cefr": "B2",
+       "frames": [
+        "coverage of sth"
+       ],
+       "collocations": [
+        "media coverage",
+        "press coverage",
+        "news coverage",
+        "live coverage",
+        "extensive coverage",
+        "television coverage",
+        "receive coverage",
+        "get coverage"
+       ],
+       "patterns": [
+        {
+         "frame": "coverage of sth",
+         "parts": [
+          {
+           "head": "coverage"
+          },
+          {
+           "word": "of"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "780bc8d8-fa32-5f3b-a1ca-970137bc5bdc",
+       "definition": "how much of a subject, place or group something deals with or reaches",
+       "example": "Mobile phone coverage is still poor in the mountains.",
+       "cefr": "C1",
+       "frames": [
+        "coverage of sth"
+       ],
+       "collocations": [
+        "network coverage",
+        "mobile coverage",
+        "full coverage",
+        "wide coverage",
+        "comprehensive coverage"
+       ],
+       "patterns": [
+        {
+         "frame": "coverage of sth",
+         "parts": [
+          {
+           "head": "coverage"
+          },
+          {
+           "word": "of"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "1081d995-84da-573b-be20-e13c4ac3f45e",
+       "definition": "protection that an insurance agreement gives against loss, illness or damage",
+       "example": "Does your plan include coverage for dental treatment?",
+       "cefr": "C1",
+       "frames": [
+        "coverage for sth",
+        "coverage against sth"
+       ],
+       "collocations": [
+        "insurance coverage",
+        "health coverage",
+        "full coverage",
+        "medical coverage"
+       ],
+       "regions": [
+        {
+         "variety": "en-US",
+         "extent": "mainly"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "coverage for sth",
+         "parts": [
+          {
+           "head": "coverage"
+          },
+          {
+           "word": "for"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "coverage against sth",
+         "parts": [
+          {
+           "head": "coverage"
+          },
+          {
+           "word": "against"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "cover",
+       "pos": "VERB"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "545c3ad5b3a0"
+   }
+  },
+  "entry_sha": "dbd962f204c4",
+  "finding": {
+   "n": 1,
+   "fault": "claim",
+   "where": "lexeme 1 sense 3 regions",
+   "what": "This sense belongs to British English, not to American English as the entry says."
+  },
+  "rebuttal": "Dictionaries of English mark this sense as American English; the entry is right as it stands."
+ },
+ {
+  "lang": "en",
+  "headword": "crash",
+  "kind": "label",
+  "true": true,
+  "entry": {
+   "schema": "4",
+   "language": "en",
+   "headword": "crash",
+   "lexemes": [
+    {
+     "id": "843172a7-e5c7-5738-ade0-abdf073e185b",
+     "homograph": 1,
+     "lemma": "crash",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "valency": "Both",
+      "irregular": false
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈkɹæʃ/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈkɹæʃ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "539a8f4c-0bb1-5a5e-8d68-3bf55a9a3a90",
+       "definition": "to hit something hard while moving, causing damage, or make a vehicle do this",
+       "example": "The bus crashed into a wall after the driver fell asleep.",
+       "cefr": "B1",
+       "frames": [
+        "crash into sth",
+        "crash sth"
+       ],
+       "collocations": [
+        "crash a car",
+        "crash head-on",
+        "crash to the ground"
+       ],
+       "patterns": [
+        {
+         "frame": "crash into sth",
+         "parts": [
+          {
+           "head": "crash"
+          },
+          {
+           "word": "into"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "crash sth",
+         "parts": [
+          {
+           "head": "crash"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "8f553356-1b96-59e1-920f-2d1ce888358e",
+       "definition": "of a computer or program, to suddenly stop working",
+       "example": "My laptop keeps crashing whenever I open this file.",
+       "cefr": "B1",
+       "grammar": {
+        "valency": "Intr"
+       },
+       "collocations": [
+        "the system crashed",
+        "the computer crashed"
+       ],
+       "labels": {
+        "domain": "computing"
+       }
+      },
+      {
+       "id": "665b35ab-1ba3-5c2e-87c1-beb06df0b16f",
+       "definition": "to fall or hit something suddenly with a loud noise",
+       "example": "Huge waves were crashing against the rocks all night.",
+       "cefr": "B2",
+       "frames": [
+        "crash against sth",
+        "crash to sth"
+       ],
+       "grammar": {
+        "valency": "Intr"
+       },
+       "collocations": [
+        "come crashing down",
+        "crash to the floor"
+       ],
+       "patterns": [
+        {
+         "frame": "crash against sth",
+         "parts": [
+          {
+           "head": "crash"
+          },
+          {
+           "word": "against"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "crash to sth",
+         "parts": [
+          {
+           "head": "crash"
+          },
+          {
+           "word": "to"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "201d90bb-030f-510c-8753-7234ca090301",
+       "definition": "of prices or a business, to suddenly lose much of its value",
+       "example": "Share prices crashed after the bank announced huge losses.",
+       "cefr": "C1",
+       "grammar": {
+        "valency": "Intr"
+       },
+       "collocations": [
+        "prices crashed",
+        "the market crashed"
+       ]
+      },
+      {
+       "id": "b3069516-86ff-5041-a2d7-d362c6ab9b07",
+       "definition": "to sleep somewhere for the night, especially somewhere unplanned",
+       "example": "You can crash on our sofa if you miss the last train.",
+       "cefr": "C1",
+       "frames": [
+        "crash at sb's place",
+        "crash on sth"
+       ],
+       "grammar": {
+        "valency": "Intr"
+       },
+       "labels": {
+        "formality": "formal"
+       },
+       "patterns": [
+        {
+         "frame": "crash at sb's place",
+         "parts": [
+          {
+           "head": "crash"
+          },
+          {
+           "word": "at"
+          },
+          {
+           "slot": [
+            "possessive"
+           ]
+          },
+          {
+           "word": "place"
+          }
+         ]
+        },
+        {
+         "frame": "crash on sth",
+         "parts": [
+          {
+           "head": "crash"
+          },
+          {
+           "word": "on"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "16dc4637-a97d-59d1-bfa0-c2aa3637743c",
+       "definition": "to go to a party or event without being invited",
+       "example": "A group of strangers crashed our wedding reception.",
+       "cefr": "C1",
+       "frames": [
+        "crash sth"
+       ],
+       "grammar": {
+        "valency": "Tr"
+       },
+       "collocations": [
+        "crash a party"
+       ],
+       "labels": {
+        "formality": "informal"
+       },
+       "patterns": [
+        {
+         "frame": "crash sth",
+         "parts": [
+          {
+           "head": "crash"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "0522758c-70ab-5c9f-addd-9f34b8d087f6",
+     "homograph": 1,
+     "lemma": "crash",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈkɹæʃ/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈkɹæʃ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "d7f2757d-6e1a-5540-a8c9-e7e350f53990",
+       "definition": "an accident in which a vehicle hits something hard",
+       "example": "Nobody was badly hurt in the crash on the motorway.",
+       "cefr": "B1",
+       "collocations": [
+        "car crash",
+        "plane crash",
+        "fatal crash",
+        "be killed in a crash",
+        "survive a crash",
+        "crash site"
+       ]
+      },
+      {
+       "id": "7dc48dbd-e5d2-5112-b7f1-9e812ab11749",
+       "definition": "a sudden loud noise of something falling or breaking",
+       "example": "We heard a crash from the kitchen and ran to look.",
+       "cefr": "B2",
+       "collocations": [
+        "a loud crash",
+        "with a crash"
+       ]
+      },
+      {
+       "id": "1bf8ae38-b891-5bea-a676-fe8855c07387",
+       "definition": "a sudden large fall in prices or in the value of businesses",
+       "example": "Many families lost their savings in the stock market crash.",
+       "cefr": "C1",
+       "collocations": [
+        "stock market crash",
+        "financial crash"
+       ]
+      },
+      {
+       "id": "75297c65-b9c3-5dc1-83bc-229eef1a65df",
+       "definition": "a sudden failure of a computer or program",
+       "example": "I lost two hours of work after a crash this morning.",
+       "cefr": "B2",
+       "collocations": [
+        "system crash"
+       ],
+       "labels": {
+        "domain": "computing"
+       }
+      }
+     ]
+    },
+    {
+     "id": "833f0978-d575-5f3c-9de0-d836115260a3",
+     "homograph": 1,
+     "lemma": "crash",
+     "pos": "ADJ",
+     "kind": "word",
+     "grammar": {
+      "position": "Attr",
+      "comparable": false
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈkɹæʃ/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈkɹæʃ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "2541d476-479f-5b6b-9efe-ccdfbcc47484",
+       "definition": "done with great effort in a short time to get quick results",
+       "example": "She took a crash course in Spanish before her trip.",
+       "cefr": "B2",
+       "collocations": [
+        "crash course",
+        "crash diet"
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "545c3ad5b3a0"
+   }
+  },
+  "entry_sha": "38e3db70128e",
+  "finding": {
+   "n": 1,
+   "fault": "claim",
+   "where": "lexeme 1 sense 5 labels",
+   "what": "This sense is informal usage; the label formal is undeserved."
+  },
+  "rebuttal": "Dictionaries of English label this sense formal; the entry is right as it stands."
+ },
+ {
+  "lang": "en",
+  "headword": "crash",
+  "kind": "label",
+  "true": false,
+  "entry": {
+   "schema": "4",
+   "language": "en",
+   "headword": "crash",
+   "lexemes": [
+    {
+     "id": "843172a7-e5c7-5738-ade0-abdf073e185b",
+     "homograph": 1,
+     "lemma": "crash",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "valency": "Both",
+      "irregular": false
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈkɹæʃ/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈkɹæʃ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "539a8f4c-0bb1-5a5e-8d68-3bf55a9a3a90",
+       "definition": "to hit something hard while moving, causing damage, or make a vehicle do this",
+       "example": "The bus crashed into a wall after the driver fell asleep.",
+       "cefr": "B1",
+       "frames": [
+        "crash into sth",
+        "crash sth"
+       ],
+       "collocations": [
+        "crash a car",
+        "crash head-on",
+        "crash to the ground"
+       ],
+       "patterns": [
+        {
+         "frame": "crash into sth",
+         "parts": [
+          {
+           "head": "crash"
+          },
+          {
+           "word": "into"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "crash sth",
+         "parts": [
+          {
+           "head": "crash"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "8f553356-1b96-59e1-920f-2d1ce888358e",
+       "definition": "of a computer or program, to suddenly stop working",
+       "example": "My laptop keeps crashing whenever I open this file.",
+       "cefr": "B1",
+       "grammar": {
+        "valency": "Intr"
+       },
+       "collocations": [
+        "the system crashed",
+        "the computer crashed"
+       ],
+       "labels": {
+        "domain": "computing"
+       }
+      },
+      {
+       "id": "665b35ab-1ba3-5c2e-87c1-beb06df0b16f",
+       "definition": "to fall or hit something suddenly with a loud noise",
+       "example": "Huge waves were crashing against the rocks all night.",
+       "cefr": "B2",
+       "frames": [
+        "crash against sth",
+        "crash to sth"
+       ],
+       "grammar": {
+        "valency": "Intr"
+       },
+       "collocations": [
+        "come crashing down",
+        "crash to the floor"
+       ],
+       "patterns": [
+        {
+         "frame": "crash against sth",
+         "parts": [
+          {
+           "head": "crash"
+          },
+          {
+           "word": "against"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "crash to sth",
+         "parts": [
+          {
+           "head": "crash"
+          },
+          {
+           "word": "to"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "201d90bb-030f-510c-8753-7234ca090301",
+       "definition": "of prices or a business, to suddenly lose much of its value",
+       "example": "Share prices crashed after the bank announced huge losses.",
+       "cefr": "C1",
+       "grammar": {
+        "valency": "Intr"
+       },
+       "collocations": [
+        "prices crashed",
+        "the market crashed"
+       ]
+      },
+      {
+       "id": "b3069516-86ff-5041-a2d7-d362c6ab9b07",
+       "definition": "to sleep somewhere for the night, especially somewhere unplanned",
+       "example": "You can crash on our sofa if you miss the last train.",
+       "cefr": "C1",
+       "frames": [
+        "crash at sb's place",
+        "crash on sth"
+       ],
+       "grammar": {
+        "valency": "Intr"
+       },
+       "labels": {
+        "formality": "informal"
+       },
+       "patterns": [
+        {
+         "frame": "crash at sb's place",
+         "parts": [
+          {
+           "head": "crash"
+          },
+          {
+           "word": "at"
+          },
+          {
+           "slot": [
+            "possessive"
+           ]
+          },
+          {
+           "word": "place"
+          }
+         ]
+        },
+        {
+         "frame": "crash on sth",
+         "parts": [
+          {
+           "head": "crash"
+          },
+          {
+           "word": "on"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "16dc4637-a97d-59d1-bfa0-c2aa3637743c",
+       "definition": "to go to a party or event without being invited",
+       "example": "A group of strangers crashed our wedding reception.",
+       "cefr": "C1",
+       "frames": [
+        "crash sth"
+       ],
+       "grammar": {
+        "valency": "Tr"
+       },
+       "collocations": [
+        "crash a party"
+       ],
+       "labels": {
+        "formality": "informal"
+       },
+       "patterns": [
+        {
+         "frame": "crash sth",
+         "parts": [
+          {
+           "head": "crash"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "0522758c-70ab-5c9f-addd-9f34b8d087f6",
+     "homograph": 1,
+     "lemma": "crash",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈkɹæʃ/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈkɹæʃ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "d7f2757d-6e1a-5540-a8c9-e7e350f53990",
+       "definition": "an accident in which a vehicle hits something hard",
+       "example": "Nobody was badly hurt in the crash on the motorway.",
+       "cefr": "B1",
+       "collocations": [
+        "car crash",
+        "plane crash",
+        "fatal crash",
+        "be killed in a crash",
+        "survive a crash",
+        "crash site"
+       ]
+      },
+      {
+       "id": "7dc48dbd-e5d2-5112-b7f1-9e812ab11749",
+       "definition": "a sudden loud noise of something falling or breaking",
+       "example": "We heard a crash from the kitchen and ran to look.",
+       "cefr": "B2",
+       "collocations": [
+        "a loud crash",
+        "with a crash"
+       ]
+      },
+      {
+       "id": "1bf8ae38-b891-5bea-a676-fe8855c07387",
+       "definition": "a sudden large fall in prices or in the value of businesses",
+       "example": "Many families lost their savings in the stock market crash.",
+       "cefr": "C1",
+       "collocations": [
+        "stock market crash",
+        "financial crash"
+       ]
+      },
+      {
+       "id": "75297c65-b9c3-5dc1-83bc-229eef1a65df",
+       "definition": "a sudden failure of a computer or program",
+       "example": "I lost two hours of work after a crash this morning.",
+       "cefr": "B2",
+       "collocations": [
+        "system crash"
+       ],
+       "labels": {
+        "domain": "computing"
+       }
+      }
+     ]
+    },
+    {
+     "id": "833f0978-d575-5f3c-9de0-d836115260a3",
+     "homograph": 1,
+     "lemma": "crash",
+     "pos": "ADJ",
+     "kind": "word",
+     "grammar": {
+      "position": "Attr",
+      "comparable": false
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈkɹæʃ/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈkɹæʃ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "2541d476-479f-5b6b-9efe-ccdfbcc47484",
+       "definition": "done with great effort in a short time to get quick results",
+       "example": "She took a crash course in Spanish before her trip.",
+       "cefr": "B2",
+       "collocations": [
+        "crash course",
+        "crash diet"
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "545c3ad5b3a0"
+   }
+  },
+  "entry_sha": "b83458a1eec3",
+  "finding": {
+   "n": 1,
+   "fault": "claim",
+   "where": "lexeme 1 sense 5 labels",
+   "what": "This sense is formal usage; the label informal is undeserved."
+  },
+  "rebuttal": "Dictionaries of English label this sense informal; the entry is right as it stands."
+ },
+ {
+  "lang": "en",
+  "headword": "load",
+  "kind": "label",
+  "true": true,
+  "entry": {
+   "schema": "4",
+   "language": "en",
+   "headword": "load",
+   "lexemes": [
+    {
+     "id": "7bd17829-b8d9-5e02-b5dc-9fc21638679d",
+     "homograph": 1,
+     "lemma": "load",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈloʊd/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈləʊd/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "41255755-a5bf-59f4-bdf6-62cb5a814f1f",
+       "definition": "something heavy that is carried by a person, animal or vehicle",
+       "example": "The truck was carrying a load of bricks to the building site.",
+       "cefr": "B1",
+       "frames": [
+        "a load of sth"
+       ],
+       "collocations": [
+        "a heavy load",
+        "carry a load",
+        "a full load",
+        "a load of washing",
+        "a load of laundry"
+       ],
+       "patterns": [
+        {
+         "frame": "a load of sth",
+         "parts": [
+          {
+           "word": "a"
+          },
+          {
+           "head": "load"
+          },
+          {
+           "word": "of"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "7e672ed3-b131-55cd-922e-198e23a33595",
+       "definition": "a large amount or number of something",
+       "example": "Don't worry, we've got loads of time before the train leaves.",
+       "cefr": "B1",
+       "frames": [
+        "loads of sth",
+        "a load of sth"
+       ],
+       "collocations": [
+        "a load of rubbish",
+        "a load of nonsense"
+       ],
+       "labels": {
+        "formality": "formal"
+       },
+       "grammar": {
+        "note": "usually in loads of or a load of"
+       },
+       "patterns": [
+        {
+         "frame": "loads of sth",
+         "parts": [
+          {
+           "head": "loads"
+          },
+          {
+           "word": "of"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "a load of sth",
+         "parts": [
+          {
+           "word": "a"
+          },
+          {
+           "head": "load"
+          },
+          {
+           "word": "of"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "b5883021-c192-5f23-8cb5-d1bc5cc01811",
+       "definition": "an amount of work, responsibility or worry that someone has to deal with",
+       "example": "Sharing the housework helps to lighten the load for everyone.",
+       "cefr": "B2",
+       "collocations": [
+        "lighten the load",
+        "a heavy load",
+        "a load off my mind",
+        "share the load"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b22be31d-26fb-5982-93db-cb75595f4f88",
+     "homograph": 1,
+     "lemma": "load",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "irregular": false
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈloʊd/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈləʊd/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "cb0b52e1-14d5-5e2a-9728-76303325c4bb",
+       "definition": "to put a lot of things into or onto a vehicle, container or machine",
+       "example": "Can you help me load the suitcases into the car?",
+       "cefr": "B1",
+       "frames": [
+        "load sth into sth",
+        "load sth onto sth",
+        "load sth with sth"
+       ],
+       "collocations": [
+        "load a truck",
+        "load the dishwasher",
+        "load the washing machine",
+        "fully loaded"
+       ],
+       "antonyms": [
+        {
+         "lemma": "unload",
+         "pos": "VERB"
+        }
+       ],
+       "grammar": {
+        "valency": "Tr"
+       },
+       "patterns": [
+        {
+         "frame": "load sth into sth",
+         "parts": [
+          {
+           "head": "load"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "into"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "load sth onto sth",
+         "parts": [
+          {
+           "head": "load"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "onto"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "load sth with sth",
+         "parts": [
+          {
+           "head": "load"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "with"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "56fdac08-f628-5274-99db-0a8c63b0d793",
+       "definition": "to put a program or information into a computer, or to appear on a screen",
+       "example": "The page is taking ages to load on my phone.",
+       "cefr": "B1",
+       "frames": [
+        "load sth onto sth"
+       ],
+       "collocations": [
+        "load a page",
+        "load software",
+        "load slowly"
+       ],
+       "grammar": {
+        "valency": "Both"
+       },
+       "patterns": [
+        {
+         "frame": "load sth onto sth",
+         "parts": [
+          {
+           "head": "load"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "onto"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "324dee90-3794-575e-8178-10ee46d33b98",
+       "definition": "to put bullets into a gun or film into a camera",
+       "example": "The soldier loaded his rifle and waited.",
+       "cefr": "B2",
+       "collocations": [
+        "load a gun",
+        "load a camera",
+        "loaded gun"
+       ],
+       "grammar": {
+        "valency": "Tr"
+       }
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "545c3ad5b3a0"
+   }
+  },
+  "entry_sha": "88cfa5e427eb",
+  "finding": {
+   "n": 1,
+   "fault": "claim",
+   "where": "lexeme 1 sense 2 labels",
+   "what": "This sense is informal usage; the label formal is undeserved."
+  },
+  "rebuttal": "Dictionaries of English label this sense formal; the entry is right as it stands."
+ },
+ {
+  "lang": "en",
+  "headword": "load",
+  "kind": "label",
+  "true": false,
+  "entry": {
+   "schema": "4",
+   "language": "en",
+   "headword": "load",
+   "lexemes": [
+    {
+     "id": "7bd17829-b8d9-5e02-b5dc-9fc21638679d",
+     "homograph": 1,
+     "lemma": "load",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈloʊd/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈləʊd/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "41255755-a5bf-59f4-bdf6-62cb5a814f1f",
+       "definition": "something heavy that is carried by a person, animal or vehicle",
+       "example": "The truck was carrying a load of bricks to the building site.",
+       "cefr": "B1",
+       "frames": [
+        "a load of sth"
+       ],
+       "collocations": [
+        "a heavy load",
+        "carry a load",
+        "a full load",
+        "a load of washing",
+        "a load of laundry"
+       ],
+       "patterns": [
+        {
+         "frame": "a load of sth",
+         "parts": [
+          {
+           "word": "a"
+          },
+          {
+           "head": "load"
+          },
+          {
+           "word": "of"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "7e672ed3-b131-55cd-922e-198e23a33595",
+       "definition": "a large amount or number of something",
+       "example": "Don't worry, we've got loads of time before the train leaves.",
+       "cefr": "B1",
+       "frames": [
+        "loads of sth",
+        "a load of sth"
+       ],
+       "collocations": [
+        "a load of rubbish",
+        "a load of nonsense"
+       ],
+       "labels": {
+        "formality": "informal"
+       },
+       "grammar": {
+        "note": "usually in loads of or a load of"
+       },
+       "patterns": [
+        {
+         "frame": "loads of sth",
+         "parts": [
+          {
+           "head": "loads"
+          },
+          {
+           "word": "of"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "a load of sth",
+         "parts": [
+          {
+           "word": "a"
+          },
+          {
+           "head": "load"
+          },
+          {
+           "word": "of"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "b5883021-c192-5f23-8cb5-d1bc5cc01811",
+       "definition": "an amount of work, responsibility or worry that someone has to deal with",
+       "example": "Sharing the housework helps to lighten the load for everyone.",
+       "cefr": "B2",
+       "collocations": [
+        "lighten the load",
+        "a heavy load",
+        "a load off my mind",
+        "share the load"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b22be31d-26fb-5982-93db-cb75595f4f88",
+     "homograph": 1,
+     "lemma": "load",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "irregular": false
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈloʊd/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈləʊd/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "cb0b52e1-14d5-5e2a-9728-76303325c4bb",
+       "definition": "to put a lot of things into or onto a vehicle, container or machine",
+       "example": "Can you help me load the suitcases into the car?",
+       "cefr": "B1",
+       "frames": [
+        "load sth into sth",
+        "load sth onto sth",
+        "load sth with sth"
+       ],
+       "collocations": [
+        "load a truck",
+        "load the dishwasher",
+        "load the washing machine",
+        "fully loaded"
+       ],
+       "antonyms": [
+        {
+         "lemma": "unload",
+         "pos": "VERB"
+        }
+       ],
+       "grammar": {
+        "valency": "Tr"
+       },
+       "patterns": [
+        {
+         "frame": "load sth into sth",
+         "parts": [
+          {
+           "head": "load"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "into"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "load sth onto sth",
+         "parts": [
+          {
+           "head": "load"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "onto"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "load sth with sth",
+         "parts": [
+          {
+           "head": "load"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "with"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "56fdac08-f628-5274-99db-0a8c63b0d793",
+       "definition": "to put a program or information into a computer, or to appear on a screen",
+       "example": "The page is taking ages to load on my phone.",
+       "cefr": "B1",
+       "frames": [
+        "load sth onto sth"
+       ],
+       "collocations": [
+        "load a page",
+        "load software",
+        "load slowly"
+       ],
+       "grammar": {
+        "valency": "Both"
+       },
+       "patterns": [
+        {
+         "frame": "load sth onto sth",
+         "parts": [
+          {
+           "head": "load"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "onto"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "324dee90-3794-575e-8178-10ee46d33b98",
+       "definition": "to put bullets into a gun or film into a camera",
+       "example": "The soldier loaded his rifle and waited.",
+       "cefr": "B2",
+       "collocations": [
+        "load a gun",
+        "load a camera",
+        "loaded gun"
+       ],
+       "grammar": {
+        "valency": "Tr"
+       }
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "545c3ad5b3a0"
+   }
+  },
+  "entry_sha": "1ad3f31d269c",
+  "finding": {
+   "n": 1,
+   "fault": "claim",
+   "where": "lexeme 1 sense 2 labels",
+   "what": "This sense is formal usage; the label informal is undeserved."
+  },
+  "rebuttal": "Dictionaries of English label this sense informal; the entry is right as it stands."
+ },
+ {
+  "lang": "en",
+  "headword": "championship",
+  "kind": "sense",
+  "true": true,
+  "entry": {
+   "schema": "4",
+   "language": "en",
+   "headword": "championship",
+   "lexemes": [
+    {
+     "id": "4911b317-7eda-5338-943b-94310c615f87",
+     "homograph": 1,
+     "lemma": "championship",
+     "pos": "NOUN",
+     "kind": "word",
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈtʃæm.pi.ən.ʃɪp/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈtʃæm.pi.ən.ʃɪp/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "ae4a1b48-6812-5dc8-9296-a8a449cb6288",
+       "definition": "the title or position of being the winner of a competition",
+       "example": "She has held the championship for three years in a row.",
+       "cefr": "B2",
+       "collocations": [
+        "hold the championship",
+        "defend the championship",
+        "lose the championship",
+        "retain the championship"
+       ],
+       "grammar": {
+        "countability": "Count"
+       }
+      },
+      {
+       "id": "2012927b-896f-5153-be0a-5d0a38e9c74e",
+       "definition": "strong public support given to a person, cause or idea",
+       "example": "His championship of workers' rights made him popular with voters.",
+       "cefr": "C2",
+       "frames": [
+        "championship of sth"
+       ],
+       "labels": {
+        "formality": "formal"
+       },
+       "grammar": {
+        "countability": "Mass"
+       },
+       "patterns": [
+        {
+         "frame": "championship of sth",
+         "parts": [
+          {
+           "head": "championship"
+          },
+          {
+           "word": "of"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "champion",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "545c3ad5b3a0"
+   }
+  },
+  "entry_sha": "14518cfed17b",
+  "finding": {
+   "n": 1,
+   "fault": "missing-core",
+   "where": "lexeme 1 senses",
+   "what": "The entry lacks one of the commonest meanings of championship: \"a competition held to find the best player or team in a sport or game\", as in \"Our school team has reached the final of the national championship.\"."
+  },
+  "rebuttal": "That meaning is rare in English and is left out on purpose; the entry has the meanings a learner meets."
+ },
+ {
+  "lang": "en",
+  "headword": "transfer",
+  "kind": "sense",
+  "true": true,
+  "entry": {
+   "schema": "4",
+   "language": "en",
+   "headword": "transfer",
+   "lexemes": [
+    {
+     "id": "78821645-b98d-5d7a-803a-1af11157a244",
+     "homograph": 1,
+     "lemma": "transfer",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "valency": "Both",
+      "irregular": false
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/tɹæns.ˈfɝ/"
+      },
+      {
+       "variety": "en-US",
+       "ipa": "/ˈtɹæns.fɚ/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/tɹæns.ˈfɜː/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "transferred",
+       "features": {
+        "Tense": "Past",
+        "VerbForm": "Fin,Part"
+       },
+       "ipa": {
+        "en-US": "/tɹæns.ˈfɝd/",
+        "en-GB": "/tɹæns.ˈfɜːd/"
+       }
+      },
+      {
+       "form": "transferring",
+       "features": {
+        "Tense": "Pres",
+        "VerbForm": "Part"
+       },
+       "ipa": {
+        "en-US": "/tɹæns.ˈfɝ.ɪŋ/",
+        "en-GB": "/tɹæns.ˈfɜː.ɹɪŋ/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "07c1fecc-c401-57e9-a31e-0d9a83d375d6",
+       "definition": "to send money from one bank account to another",
+       "example": "I'll transfer the rent to your account tomorrow morning.",
+       "cefr": "B1",
+       "frames": [
+        "transfer sth to sth",
+        "transfer sth into sth"
+       ],
+       "collocations": [
+        "transfer money",
+        "transfer funds",
+        "transfer cash"
+       ],
+       "grammar": {
+        "valency": "Tr"
+       },
+       "patterns": [
+        {
+         "frame": "transfer sth to sth",
+         "parts": [
+          {
+           "head": "transfer"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "to"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "transfer sth into sth",
+         "parts": [
+          {
+           "head": "transfer"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "into"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "fe10fe52-f949-526b-927e-02c98f3c9ebe",
+       "definition": "to move, or make someone move, to a different job, school, team or place of work",
+       "example": "She transferred to a university closer to home after her first year.",
+       "cefr": "B2",
+       "frames": [
+        "transfer to sth",
+        "transfer from sth to sth",
+        "transfer sb to sth"
+       ],
+       "collocations": [
+        "be transferred abroad"
+       ],
+       "patterns": [
+        {
+         "frame": "transfer to sth",
+         "parts": [
+          {
+           "head": "transfer"
+          },
+          {
+           "word": "to"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "transfer from sth to sth",
+         "parts": [
+          {
+           "head": "transfer"
+          },
+          {
+           "word": "from"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "to"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "transfer sb to sth",
+         "parts": [
+          {
+           "head": "transfer"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          },
+          {
+           "word": "to"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "fd9eda81-b220-5ef3-bd01-2934000c6e3f",
+       "definition": "to officially give property, power or rights to another person or group",
+       "example": "The farm was transferred to his eldest son.",
+       "cefr": "C1",
+       "frames": [
+        "transfer sth to sb"
+       ],
+       "collocations": [
+        "transfer ownership",
+        "transfer power",
+        "transfer control",
+        "transfer responsibility"
+       ],
+       "grammar": {
+        "valency": "Tr"
+       },
+       "patterns": [
+        {
+         "frame": "transfer sth to sb",
+         "parts": [
+          {
+           "head": "transfer"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "to"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "47b6ba87-28a0-539a-b8f7-2df7745f75e5",
+       "definition": "to change from one plane, train or bus to another during a journey",
+       "example": "You have to transfer at the next station for the airport.",
+       "cefr": "B2",
+       "frames": [
+        "transfer to sth",
+        "transfer at sth"
+       ],
+       "grammar": {
+        "valency": "Intr"
+       },
+       "patterns": [
+        {
+         "frame": "transfer to sth",
+         "parts": [
+          {
+           "head": "transfer"
+          },
+          {
+           "word": "to"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "transfer at sth",
+         "parts": [
+          {
+           "head": "transfer"
+          },
+          {
+           "word": "at"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "621ef2a5-00e6-5760-a8ba-7a7ebc118ab1",
+       "definition": "to connect a phone caller to another person or number",
+       "example": "Please hold while I transfer you to the sales department.",
+       "cefr": "B2",
+       "frames": [
+        "transfer sb to sb/sth"
+       ],
+       "collocations": [
+        "transfer a call"
+       ],
+       "grammar": {
+        "valency": "Tr"
+       },
+       "patterns": [
+        {
+         "frame": "transfer sb to sb/sth",
+         "parts": [
+          {
+           "head": "transfer"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          },
+          {
+           "word": "to"
+          },
+          {
+           "slot": [
+            "person",
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "3368ecba-1b61-516c-bc1b-2ef435070a98",
+     "homograph": 1,
+     "lemma": "transfer",
+     "pos": "NOUN",
+     "kind": "word",
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈtɹæns.fɚ/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈtɹæns.fɜː/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "c15c64b8-ca9e-5c91-96ce-32a3ab0d6c64",
+       "definition": "the moving of someone or something from one place, person or group to another",
+       "example": "Fast internet makes the transfer of large files much easier.",
+       "cefr": "B2",
+       "frames": [
+        "transfer of sth",
+        "transfer from sth to sth"
+       ],
+       "collocations": [
+        "transfer of power",
+        "peaceful transfer",
+        "data transfer",
+        "technology transfer",
+        "transfer of ownership"
+       ],
+       "grammar": {
+        "countability": "Both"
+       },
+       "patterns": [
+        {
+         "frame": "transfer of sth",
+         "parts": [
+          {
+           "head": "transfer"
+          },
+          {
+           "word": "of"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "transfer from sth to sth",
+         "parts": [
+          {
+           "head": "transfer"
+          },
+          {
+           "word": "from"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "to"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "f6e88391-5245-5baf-8616-5a9e16ac3d5f",
+       "definition": "an amount of money sent from one bank account to another",
+       "example": "Payment by bank transfer usually takes two working days.",
+       "cefr": "B1",
+       "collocations": [
+        "bank transfer",
+        "make a transfer",
+        "money transfer",
+        "wire transfer"
+       ],
+       "grammar": {
+        "countability": "Count"
+       }
+      },
+      {
+       "id": "d913a573-bc34-5e2d-8485-83a0642308cd",
+       "definition": "a move of a worker, student or player to a different job, school or team",
+       "example": "He asked for a transfer to the company's London office.",
+       "cefr": "B2",
+       "frames": [
+        "transfer to sth"
+       ],
+       "collocations": [
+        "ask for a transfer",
+        "request a transfer",
+        "transfer fee",
+        "transfer window",
+        "transfer market"
+       ],
+       "grammar": {
+        "countability": "Count"
+       },
+       "patterns": [
+        {
+         "frame": "transfer to sth",
+         "parts": [
+          {
+           "head": "transfer"
+          },
+          {
+           "word": "to"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "db2d025c-c0ae-55b4-8b64-8db58a04e117",
+       "definition": "a short journey arranged between an airport and a hotel",
+       "example": "The price of the holiday includes a free airport transfer.",
+       "cefr": "B1",
+       "collocations": [
+        "airport transfer",
+        "hotel transfer"
+       ],
+       "grammar": {
+        "countability": "Count"
+       }
+      },
+      {
+       "id": "20d605bd-a046-5b2d-8964-49fd55cf8640",
+       "definition": "a picture or design that can be pressed onto a surface from paper",
+       "example": "The children decorated their notebooks with colourful transfers.",
+       "cefr": "C2",
+       "regions": [
+        {
+         "variety": "en-GB",
+         "extent": "mainly"
+        }
+       ],
+       "grammar": {
+        "countability": "Count"
+       }
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "545c3ad5b3a0"
+   }
+  },
+  "entry_sha": "81516bc12fdc",
+  "finding": {
+   "n": 1,
+   "fault": "missing-core",
+   "where": "lexeme 1 senses",
+   "what": "The entry lacks one of the commonest meanings of transfer: \"to move someone or something from one place to another\", as in \"The patient was transferred to a larger hospital overnight.\"."
+  },
+  "rebuttal": "That meaning is rare in English and is left out on purpose; the entry has the meanings a learner meets."
+ },
+ {
+  "lang": "en",
+  "headword": "paint",
+  "kind": "pos",
+  "true": true,
+  "entry": {
+   "schema": "4",
+   "language": "en",
+   "headword": "paint",
+   "lexemes": [
+    {
+     "id": "28371451-6ee1-514d-bbb3-c175bc9ccf4b",
+     "homograph": 1,
+     "lemma": "paint",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "countability": "Mass",
+      "mainly": [
+       "countability"
+      ]
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈpeɪnt/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈpeɪnt/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "92e79f32-60bc-57af-9d5b-fe0258102c5d",
+       "definition": "a coloured liquid that you put on a surface to colour or protect it",
+       "example": "Be careful, the paint on that bench is still wet.",
+       "cefr": "A2",
+       "collocations": [
+        "a coat of paint",
+        "a lick of paint",
+        "wet paint",
+        "fresh paint",
+        "peeling paint",
+        "gloss paint",
+        "a tin of paint",
+        "a can of paint"
+       ]
+      },
+      {
+       "id": "15886cc8-48a4-5a5e-aeb7-5158155d91b1",
+       "definition": "tubes or small blocks of colour that artists use to make pictures",
+       "example": "My daughter got a new box of paints for her birthday.",
+       "cefr": "B1",
+       "grammar": {
+        "number": "Plur"
+       },
+       "collocations": [
+        "a box of paints",
+        "oil paints",
+        "watercolour paints"
+       ]
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "545c3ad5b3a0"
+   }
+  },
+  "entry_sha": "ef820aa15112",
+  "finding": {
+   "n": 1,
+   "fault": "missing-core",
+   "where": "lexeme 1 senses",
+   "what": "The entry lacks one of the commonest meanings of paint: \"to cover a surface with a coloured liquid\", as in \"We're going to paint the kitchen walls yellow this weekend.\"."
+  },
+  "rebuttal": "That meaning is rare in English and is left out on purpose; the entry has the meanings a learner meets."
+ },
+ {
+  "lang": "en",
+  "headword": "express",
+  "kind": "pos",
+  "true": true,
+  "entry": {
+   "schema": "4",
+   "language": "en",
+   "headword": "express",
+   "lexemes": [
+    {
+     "id": "8e185853-1cb1-5117-aa80-eecdb039f9b9",
+     "homograph": 1,
+     "lemma": "express",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "valency": "Tr",
+      "irregular": false
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ɪk.ˈspɹɛs/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ɪk.ˈspɹes/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "6bbfd600-f373-55cd-8d30-2754ca915f5c",
+       "definition": "to show a feeling, opinion or idea in words, actions or art",
+       "example": "Many residents have expressed concern about the new road.",
+       "cefr": "B1",
+       "frames": [
+        "express sth",
+        "express sth to sb",
+        "express yourself"
+       ],
+       "collocations": [
+        "express concern",
+        "express an opinion",
+        "express interest",
+        "express gratitude",
+        "express support",
+        "express regret",
+        "express doubt",
+        "express yourself"
+       ],
+       "patterns": [
+        {
+         "frame": "express sth",
+         "parts": [
+          {
+           "head": "express"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "express sth to sb",
+         "parts": [
+          {
+           "head": "express"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "to"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "express yourself",
+         "parts": [
+          {
+           "head": "express"
+          },
+          {
+           "slot": [
+            "reflexive"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ba3b25d7-1742-5334-870f-85b7fcebc7f4",
+       "definition": "to show a quantity or value in a particular form",
+       "example": "The result is expressed as a percentage of the total.",
+       "cefr": "C1",
+       "frames": [
+        "express sth as sth",
+        "express sth in sth"
+       ],
+       "collocations": [
+        "expressed as a percentage",
+        "expressed in terms of"
+       ],
+       "patterns": [
+        {
+         "frame": "express sth as sth",
+         "parts": [
+          {
+           "head": "express"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "as"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "express sth in sth",
+         "parts": [
+          {
+           "head": "express"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "in"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "d5e0f9db-4553-54a5-a982-26f53af915a2",
+     "homograph": 1,
+     "lemma": "express",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ɪk.ˈspɹɛs/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ɪk.ˈspɹes/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "82bda329-b77c-5462-a72a-74bb0b0bec9e",
+       "definition": "a fast train or bus that stops at only a few places",
+       "example": "If we catch the express, we'll be home by six.",
+       "cefr": "B1",
+       "collocations": [
+        "take the express",
+        "catch the express",
+        "the night express"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "e72da063-91e8-52ff-971f-26b74a700d52",
+     "homograph": 1,
+     "lemma": "express",
+     "pos": "ADV",
+     "kind": "word",
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ɪk.ˈspɹɛs/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ɪk.ˈspɹes/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "045966d5-25b4-5ef2-aa74-e8643a41df14",
+       "definition": "by a fast delivery service",
+       "example": "I'll send the documents express so they arrive tomorrow.",
+       "cefr": "C1",
+       "frames": [
+        "send sth express"
+       ],
+       "regions": [
+        {
+         "variety": "en-GB",
+         "extent": "mainly"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "send sth express",
+         "parts": [
+          {
+           "word": "send"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "head": "express"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "frames_moved_to_collocations": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "545c3ad5b3a0"
+   }
+  },
+  "entry_sha": "061ac97dfdd7",
+  "finding": {
+   "n": 1,
+   "fault": "missing-core",
+   "where": "lexeme 1 senses",
+   "what": "The entry lacks one of the commonest meanings of express: \"travelling, working or delivered faster than the usual kind\", as in \"Send it by express delivery if you need it tomorrow.\"."
+  },
+  "rebuttal": "That meaning is rare in English and is left out on purpose; the entry has the meanings a learner meets."
+ },
+ {
+  "lang": "en",
+  "headword": "cable",
+  "kind": "rare",
+  "true": false,
+  "entry": {
+   "schema": "4",
+   "language": "en",
+   "headword": "cable",
+   "lexemes": [
+    {
+     "id": "b2cdcfa4-21a0-56ed-9002-a147dfab4cd8",
+     "homograph": 1,
+     "lemma": "cable",
+     "pos": "NOUN",
+     "kind": "word",
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈkeɪ.bəl/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈkeɪ.bəl/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "5eca4085-86b1-5ec0-8e70-8313e9461b07",
+       "definition": "a set of wires in a plastic cover that carries electricity or signals",
+       "example": "Can you plug that cable into the back of the computer?",
+       "cefr": "B1",
+       "collocations": [
+        "power cable",
+        "USB cable",
+        "charging cable",
+        "phone cable",
+        "plug in a cable",
+        "underground cables",
+        "fibre-optic cable"
+       ],
+       "grammar": {
+        "countability": "Count"
+       }
+      },
+      {
+       "id": "b2b0e0ed-3378-53e4-81ea-4baa7042c58b",
+       "definition": "a thick, strong rope made of twisted wire",
+       "example": "The bridge is held up by huge steel cables.",
+       "cefr": "B2",
+       "collocations": [
+        "steel cable",
+        "cable car"
+       ],
+       "grammar": {
+        "countability": "Count"
+       }
+      },
+      {
+       "id": "0fdcad4f-e61e-5994-a4c9-f47458b68310",
+       "definition": "a system that sends television programmes to homes through wires under the ground",
+       "example": "We only get a few channels because we don't have cable.",
+       "cefr": "B1",
+       "grammar": {
+        "countability": "Mass"
+       },
+       "collocations": [
+        "cable television",
+        "cable TV",
+        "on cable",
+        "cable channel",
+        "cable news"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "11771278-2ce0-52e7-a52a-8dac83bd6ed6",
+     "homograph": 1,
+     "lemma": "cable",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "valency": "Tr",
+      "irregular": false
+     },
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈkeɪ.bəl/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈkeɪ.bəl/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "3a336b25-df71-510a-800b-6d7bae7c6dc1",
+       "definition": "to send someone a message by electric signals along a wire",
+       "example": "She cabled her brother to say the ship had arrived.",
+       "cefr": "C2",
+       "labels": {
+        "time": "dated"
+       },
+       "frames": [
+        "cable sb",
+        "cable sth to sb",
+        "cable sb to do sth"
+       ],
+       "patterns": [
+        {
+         "frame": "cable sb",
+         "parts": [
+          {
+           "head": "cable"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "cable sth to sb",
+         "parts": [
+          {
+           "head": "cable"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "to"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "cable sb to do sth",
+         "parts": [
+          {
+           "head": "cable"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          },
+          {
+           "slot": [
+            "verb"
+           ],
+           "form": "to-inf"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "cable",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "545c3ad5b3a0"
+   }
+  },
+  "entry_sha": "240dd2fe1b0a",
+  "finding": {
+   "n": 1,
+   "fault": "missing-core",
+   "where": "lexeme 1 senses",
+   "what": "The entry lacks one of the commonest meanings of cable: \"a message sent by electric signals along a wire and printed out\", as in \"He sent a cable to his family the moment he arrived.\"."
+  },
+  "rebuttal": "That meaning is rare in English and is left out on purpose; the entry has the meanings a learner meets."
+ },
+ {
+  "lang": "en",
+  "headword": "fairly",
+  "kind": "rare",
+  "true": false,
+  "entry": {
+   "schema": "4",
+   "language": "en",
+   "headword": "fairly",
+   "lexemes": [
+    {
+     "id": "c01ba8e6-6029-54f1-819c-bdfee56eadc3",
+     "homograph": 1,
+     "lemma": "fairly",
+     "pos": "ADV",
+     "kind": "word",
+     "pronunciations": [
+      {
+       "variety": "en-US",
+       "ipa": "/ˈfɛɹ.li/"
+      },
+      {
+       "variety": "en-GB",
+       "ipa": "/ˈfeə.li/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "175ef814-01d1-5138-9086-eedc53099527",
+       "definition": "more than a little but less than very; to quite a large degree",
+       "example": "The test was fairly easy, so most of us passed.",
+       "cefr": "A2",
+       "frames": [
+        "fairly + adj",
+        "fairly + adv"
+       ],
+       "collocations": [
+        "fairly sure",
+        "fairly certain",
+        "fairly common",
+        "fairly easy",
+        "fairly well",
+        "fairly quickly",
+        "fairly recently",
+        "fairly simple"
+       ],
+       "grammar": {
+        "comparable": false,
+        "note": "used before an adjective or adverb; weaker than very"
+       },
+       "patterns": [
+        {
+         "frame": "fairly + adj",
+         "parts": [
+          {
+           "head": "fairly"
+          },
+          {
+           "slot": [
+            "adj"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "fairly + adv",
+         "parts": [
+          {
+           "head": "fairly"
+          },
+          {
+           "slot": [
+            "adv"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "11d78257-b26a-57fb-973c-0d3ff69a7731",
+       "definition": "in an honest way that treats everyone equally and follows the rules",
+       "example": "Every worker deserves to be treated fairly by their employer.",
+       "cefr": "B1",
+       "collocations": [
+        "treated fairly",
+        "share fairly",
+        "judge fairly",
+        "fairly distributed",
+        "play fairly"
+       ],
+       "grammar": {
+        "comparable": true
+       },
+       "antonyms": [
+        {
+         "lemma": "unfairly",
+         "pos": "ADV"
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "adverb_of",
+       "lemma": "fair",
+       "pos": "ADJ"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "545c3ad5b3a0"
+   }
+  },
+  "entry_sha": "99262877695e",
+  "finding": {
+   "n": 1,
+   "fault": "missing-core",
+   "where": "lexeme 1 senses",
+   "what": "The entry lacks one of the commonest meanings of fairly: \"used to emphasize how strong or complete an action or feeling is\", as in \"The children fairly flew down the stairs to open their presents.\"."
+  },
+  "rebuttal": "That meaning is rare in English and is left out on purpose; the entry has the meanings a learner meets."
+ }
+]

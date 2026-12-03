@@ -1,0 +1,12 @@
+```json
+{"id": 11, "findings": []}
+{"id": 12, "findings": []}
+{"id": 13, "findings": [{"fault": "claim", "where": "lexeme 1, grammar countability", "what": "pausa is an ordinary countable noun (una pausa, due pause, as the entry's own examples show), so 'Mass' is wrong.", "misleads": true}]}
+{"id": 14, "findings": [{"fault": "claim", "where": "lexeme 1, grammar countability", "what": "sanità is an uncountable noun used only in the singular (no 'una sanità, due sanità'), so 'Count' is wrong.", "misleads": true}]}
+{"id": 15, "findings": [{"fault": "fact", "where": "lexeme 1, grammar auxiliary", "what": "assumere is transitive and forms its compound tenses with avere (ha assunto); essere appears only in the reflexive assumersi.", "misleads": true}]}
+{"id": 16, "findings": [{"fault": "fact", "where": "lexeme 1, said", "what": "The stress falls on the penultimate syllable, /re.la.ti.va.ˈmen.te/ (relativaménte), not on the final -te.", "misleads": true}]}
+{"id": 17, "findings": [{"fault": "fact", "where": "lexeme 1, grammar auxiliary", "what": "comprendere is transitive and takes avere in compound tenses (ho compreso), not essere.", "misleads": true}]}
+{"id": 18, "findings": [{"fault": "claim", "where": "lexeme 1, grammar countability", "what": "rock as a genre of music is uncountable (ascoltare il rock, suonare rock), so a learner's dictionary would print Mass, not Count.", "misleads": false}]}
+{"id": 19, "findings": [{"fault": "fact", "where": "lexeme 1, said", "what": "The unstressed first vowel is close /e/, /te.le.vi.ˈzjo.ne/, not open /ɛ/.", "misleads": false}]}
+{"id": 20, "findings": [{"fault": "collocation", "where": "lexeme 1, sense 1 collocations", "what": "\"comandante di bordo\" and \"comandante della nave\" belong to the ship or aircraft sense (sense 2), not to the military sense, which is left without its own commonest partners.", "misleads": true}, {"fault": "collocation", "where": "lexeme 1, sense 2 collocations", "what": "\"comandante in capo\", \"comandante supremo\", \"comandante dei vigili\", \"comandante dei carabinieri\" and \"comandante della guarnigione\" are military or police collocations of sense 1, not of the ship or aircraft sense.", "misleads": true}]}
+```

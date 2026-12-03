@@ -1,0 +1,11 @@
+```json
+{"id":21,"findings":[]}
+{"id":22,"findings":[{"fault":"fact","where":"lexeme 1 said","what":"Both transcriptions misplace the primary stress, which falls on the first syllable.","misleads":true}]}
+{"id":23,"findings":[{"fault":"collocation","where":"lexeme 1 sense 2 collocations","what":"“Relevant information”, “relevant experience” and “the relevant authorities” ordinarily illustrate sense 1, where relevance is to the matter at hand.","misleads":true}]}
+{"id":24,"findings":[{"fault":"claim","where":"lexeme 1 grammar countability","what":"“Info” is uncountable in this sense.","misleads":true}]}
+{"id":25,"findings":[{"fault":"fact","where":"lexeme 1 said","what":"Both noun transcriptions give a /z/ sound before the final /t/, where the word has /s/.","misleads":true}]}
+{"id":26,"findings":[]}
+{"id":27,"findings":[{"fault":"claim","where":"lexeme 1 sense 2 grammar valency","what":"The computing sense also takes a direct object, as in “The update crashed my laptop”.","misleads":true},{"fault":"wording","where":"lexeme 1 sense 3 definition","what":"The verb can describe noisy movement without a fall or impact, as in “They were crashing around upstairs”.","misleads":true},{"fault":"claim","where":"lexeme 1 sense 5 labels","what":"“Crash” meaning to sleep somewhere is informal.","misleads":true},{"fault":"missing-minor","where":"lexeme 1 senses","what":"The verb can mean to go to sleep quickly from tiredness, including at home.","misleads":true},{"fault":"missing-minor","where":"lexeme 1 senses","what":"The verb can mean to make a sudden loud noise, as when thunder crashes overhead.","misleads":true},{"fault":"wording","where":"lexeme 2 sense 2 definition","what":"A crash can also be a sudden loud sound such as a crash of thunder.","misleads":true}]}
+{"id":28,"findings":[]}
+{"id":29,"findings":[{"fault":"fact","where":"lexeme 1 forms","what":"The listed plural “facilitys” is misspelled.","misleads":true},{"fault":"claim","where":"lexeme 1 grammar countability","what":"The ability sense also allows uncountable use, as in “She showed great facility with languages”.","misleads":true}]}
+```

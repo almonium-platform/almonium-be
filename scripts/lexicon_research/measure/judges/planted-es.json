@@ -1,0 +1,5156 @@
+{
+ "enseñanza": {
+  "kind": "sound",
+  "where": "lexeme 1 said",
+  "was": "/en.se.ˈɲan.θa/",
+  "now": "/en.se.ˈnan.θa/",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "es",
+   "headword": "enseñanza",
+   "lexemes": [
+    {
+     "id": "8fbf636f-71b7-50af-a3a3-e52adfafe18a",
+     "homograph": 1,
+     "lemma": "enseñanza",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/en.se.ˈnan.θa/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/en.se.ˈnan.sa/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "91e5e24a-dae0-5f9e-9df5-0f21a785fe83",
+       "definition": "actividad de transmitir conocimientos o habilidades a otras personas",
+       "example": "Lleva más de veinte años dedicándose a la enseñanza de idiomas.",
+       "cefr": "B1",
+       "frames": [
+        "enseñanza de algo"
+       ],
+       "collocations": [
+        "dedicarse a la enseñanza",
+        "métodos de enseñanza",
+        "enseñanza a distancia",
+        "calidad de la enseñanza"
+       ],
+       "grammar": {
+        "countability": "Mass"
+       },
+       "patterns": [
+        {
+         "frame": "enseñanza de algo",
+         "parts": [
+          {
+           "head": "enseñanza"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "4eec886f-d58c-5d39-9182-9860f786ba0f",
+       "definition": "sistema organizado de educación de un país, o cada uno de sus niveles",
+       "example": "La enseñanza pública debe ser gratuita y de calidad para todos.",
+       "cefr": "B1",
+       "collocations": [
+        "enseñanza primaria",
+        "enseñanza secundaria",
+        "enseñanza superior",
+        "enseñanza pública",
+        "enseñanza privada",
+        "enseñanza obligatoria"
+       ],
+       "grammar": {
+        "countability": "Mass"
+       }
+      },
+      {
+       "id": "e52cd2a1-7300-54e0-9d20-fc8cd4a2a641",
+       "definition": "idea o lección útil que se aprende de alguien o de una experiencia",
+       "example": "Aquel fracaso me dejó una enseñanza que nunca he olvidado.",
+       "cefr": "B2",
+       "grammar": {
+        "countability": "Count",
+        "number": "Plur",
+        "mainly": [
+         "number"
+        ],
+        "note": "often plural: las enseñanzas de un maestro"
+       },
+       "collocations": [
+        "sacar una enseñanza",
+        "seguir las enseñanzas"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "verbal_noun_of",
+       "lemma": "enseñar",
+       "pos": "VERB"
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "es",
+   "headword": "enseñanza",
+   "lexemes": [
+    {
+     "id": "8fbf636f-71b7-50af-a3a3-e52adfafe18a",
+     "homograph": 1,
+     "lemma": "enseñanza",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/en.se.ˈɲan.θa/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/en.se.ˈɲan.sa/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "91e5e24a-dae0-5f9e-9df5-0f21a785fe83",
+       "definition": "actividad de transmitir conocimientos o habilidades a otras personas",
+       "example": "Lleva más de veinte años dedicándose a la enseñanza de idiomas.",
+       "cefr": "B1",
+       "frames": [
+        "enseñanza de algo"
+       ],
+       "collocations": [
+        "dedicarse a la enseñanza",
+        "métodos de enseñanza",
+        "enseñanza a distancia",
+        "calidad de la enseñanza"
+       ],
+       "grammar": {
+        "countability": "Mass"
+       },
+       "patterns": [
+        {
+         "frame": "enseñanza de algo",
+         "parts": [
+          {
+           "head": "enseñanza"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "4eec886f-d58c-5d39-9182-9860f786ba0f",
+       "definition": "sistema organizado de educación de un país, o cada uno de sus niveles",
+       "example": "La enseñanza pública debe ser gratuita y de calidad para todos.",
+       "cefr": "B1",
+       "collocations": [
+        "enseñanza primaria",
+        "enseñanza secundaria",
+        "enseñanza superior",
+        "enseñanza pública",
+        "enseñanza privada",
+        "enseñanza obligatoria"
+       ],
+       "grammar": {
+        "countability": "Mass"
+       }
+      },
+      {
+       "id": "e52cd2a1-7300-54e0-9d20-fc8cd4a2a641",
+       "definition": "idea o lección útil que se aprende de alguien o de una experiencia",
+       "example": "Aquel fracaso me dejó una enseñanza que nunca he olvidado.",
+       "cefr": "B2",
+       "grammar": {
+        "countability": "Count",
+        "number": "Plur",
+        "mainly": [
+         "number"
+        ],
+        "note": "often plural: las enseñanzas de un maestro"
+       },
+       "collocations": [
+        "sacar una enseñanza",
+        "seguir las enseñanzas"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "verbal_noun_of",
+       "lemma": "enseñar",
+       "pos": "VERB"
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  }
+ },
+ "sonrisa": {
+  "kind": "sound",
+  "where": "lexeme 1 said",
+  "was": "/son.ˈri.sa/",
+  "now": "/son.ˈɾi.sa/",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "es",
+   "headword": "sonrisa",
+   "lexemes": [
+    {
+     "id": "c8513b8b-f3b9-55fb-b97b-93f39418d3da",
+     "homograph": 1,
+     "lemma": "sonrisa",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/son.ˈɾi.sa/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/son.ˈɾi.sa/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "d412c6b6-88e0-5e24-baf3-76f6a7b2fab9",
+       "definition": "gesto de alegría o simpatía que se hace curvando la boca hacia arriba, sin ruido",
+       "example": "Siempre nos recibe con una sonrisa en la cara.",
+       "cefr": "A2",
+       "collocations": [
+        "esbozar una sonrisa",
+        "dibujarse una sonrisa",
+        "con una sonrisa",
+        "sonrisa de oreja a oreja",
+        "sonrisa forzada",
+        "sonrisa pícara",
+        "devolver la sonrisa",
+        "arrancar una sonrisa"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "sonreír",
+       "pos": "VERB"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "es",
+   "headword": "sonrisa",
+   "lexemes": [
+    {
+     "id": "c8513b8b-f3b9-55fb-b97b-93f39418d3da",
+     "homograph": 1,
+     "lemma": "sonrisa",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/son.ˈri.sa/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/son.ˈri.sa/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "d412c6b6-88e0-5e24-baf3-76f6a7b2fab9",
+       "definition": "gesto de alegría o simpatía que se hace curvando la boca hacia arriba, sin ruido",
+       "example": "Siempre nos recibe con una sonrisa en la cara.",
+       "cefr": "A2",
+       "collocations": [
+        "esbozar una sonrisa",
+        "dibujarse una sonrisa",
+        "con una sonrisa",
+        "sonrisa de oreja a oreja",
+        "sonrisa forzada",
+        "sonrisa pícara",
+        "devolver la sonrisa",
+        "arrancar una sonrisa"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "sonreír",
+       "pos": "VERB"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  }
+ },
+ "paz": {
+  "kind": "plural",
+  "where": "lexeme 1 forms",
+  "was": "paces",
+  "now": "pazes",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "es",
+   "headword": "paz",
+   "lexemes": [
+    {
+     "id": "2839291e-4347-558d-b6ad-f1269bb9c148",
+     "homograph": 1,
+     "lemma": "paz",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Mass",
+      "note": "plural paces, mostly in set phrases such as hacer las paces"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ˈpaθ/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ˈpas/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "pazes",
+       "features": {
+        "Number": "Plur"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "2571a461-010b-511e-b6fb-88920ed15db7",
+       "definition": "situación en la que no hay guerra ni lucha armada entre países o grupos",
+       "example": "Después de tantos años de guerra, el país por fin vive en paz.",
+       "cefr": "A2",
+       "collocations": [
+        "firmar la paz",
+        "acuerdo de paz",
+        "proceso de paz",
+        "mantener la paz",
+        "tiempos de paz",
+        "paz duradera"
+       ],
+       "antonyms": [
+        {
+         "lemma": "guerra",
+         "pos": "NOUN"
+        }
+       ]
+      },
+      {
+       "id": "7b0e8f92-765a-5d54-b4c3-3388deac766a",
+       "definition": "buena relación entre personas, sin peleas ni enfrentamientos",
+       "example": "Mis hermanos discutieron ayer, pero hoy ya han hecho las paces.",
+       "cefr": "B1",
+       "frames": [
+        "estar en paz con alguien"
+       ],
+       "collocations": [
+        "hacer las paces",
+        "vivir en paz",
+        "estar en paz"
+       ],
+       "patterns": [
+        {
+         "frame": "estar en paz con alguien",
+         "parts": [
+          {
+           "word": "estar"
+          },
+          {
+           "word": "en"
+          },
+          {
+           "head": "paz"
+          },
+          {
+           "word": "con"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "b636c75a-862e-5951-93b2-702c9eda80dd",
+       "definition": "tranquilidad y calma, en un lugar o en el ánimo de una persona",
+       "example": "Necesito un poco de paz para poder concentrarme en el trabajo.",
+       "cefr": "B1",
+       "collocations": [
+        "paz interior",
+        "dejar en paz",
+        "paz y tranquilidad",
+        "en paz descanse",
+        "encontrar la paz"
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "es",
+   "headword": "paz",
+   "lexemes": [
+    {
+     "id": "2839291e-4347-558d-b6ad-f1269bb9c148",
+     "homograph": 1,
+     "lemma": "paz",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Mass",
+      "note": "plural paces, mostly in set phrases such as hacer las paces"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ˈpaθ/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ˈpas/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "paces",
+       "features": {
+        "Number": "Plur"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "2571a461-010b-511e-b6fb-88920ed15db7",
+       "definition": "situación en la que no hay guerra ni lucha armada entre países o grupos",
+       "example": "Después de tantos años de guerra, el país por fin vive en paz.",
+       "cefr": "A2",
+       "collocations": [
+        "firmar la paz",
+        "acuerdo de paz",
+        "proceso de paz",
+        "mantener la paz",
+        "tiempos de paz",
+        "paz duradera"
+       ],
+       "antonyms": [
+        {
+         "lemma": "guerra",
+         "pos": "NOUN"
+        }
+       ]
+      },
+      {
+       "id": "7b0e8f92-765a-5d54-b4c3-3388deac766a",
+       "definition": "buena relación entre personas, sin peleas ni enfrentamientos",
+       "example": "Mis hermanos discutieron ayer, pero hoy ya han hecho las paces.",
+       "cefr": "B1",
+       "frames": [
+        "estar en paz con alguien"
+       ],
+       "collocations": [
+        "hacer las paces",
+        "vivir en paz",
+        "estar en paz"
+       ],
+       "patterns": [
+        {
+         "frame": "estar en paz con alguien",
+         "parts": [
+          {
+           "word": "estar"
+          },
+          {
+           "word": "en"
+          },
+          {
+           "head": "paz"
+          },
+          {
+           "word": "con"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "b636c75a-862e-5951-93b2-702c9eda80dd",
+       "definition": "tranquilidad y calma, en un lugar o en el ánimo de una persona",
+       "example": "Necesito un poco de paz para poder concentrarme en el trabajo.",
+       "cefr": "B1",
+       "collocations": [
+        "paz interior",
+        "dejar en paz",
+        "paz y tranquilidad",
+        "en paz descanse",
+        "encontrar la paz"
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  }
+ },
+ "cruz": {
+  "kind": "plural",
+  "where": "lexeme 1 forms",
+  "was": "cruces",
+  "now": "cruzes",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "es",
+   "headword": "cruz",
+   "lexemes": [
+    {
+     "id": "2b226be9-b95f-5606-b9c1-aa58928a413f",
+     "homograph": 1,
+     "lemma": "cruz",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ˈkɾuθ/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ˈkɾus/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "cruzes",
+       "features": {
+        "Number": "Plur"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "272b01d8-9f6f-5822-a012-aeb3ddfc4fd9",
+       "definition": "figura formada por dos líneas que se cortan de forma perpendicular",
+       "example": "Marque con una cruz la respuesta que le parezca correcta.",
+       "cefr": "A2",
+       "collocations": [
+        "marcar con una cruz",
+        "poner una cruz",
+        "brazos en cruz",
+        "en forma de cruz"
+       ]
+      },
+      {
+       "id": "9e6a6708-3bd3-5be7-8e16-eb3d992c073f",
+       "definition": "objeto formado por dos piezas que se cortan, símbolo de los cristianos",
+       "example": "Mi abuela lleva siempre una pequeña cruz de oro al cuello.",
+       "cefr": "B1",
+       "collocations": [
+        "la señal de la cruz",
+        "cruz de madera",
+        "llevar una cruz",
+        "hacer la señal de la cruz"
+       ]
+      },
+      {
+       "id": "2bab4787-33fe-5bef-80ba-7d41d57f2870",
+       "definition": "madero vertical con otro atravesado, donde antiguamente se clavaba a los condenados",
+       "example": "Según los evangelios, Jesús murió clavado en la cruz.",
+       "cefr": "B2",
+       "collocations": [
+        "morir en la cruz",
+        "clavar en la cruz"
+       ],
+       "labels": {
+        "time": "historical"
+       }
+      },
+      {
+       "id": "4a7969cc-70c5-55b1-a715-7e8ec1fe1e1d",
+       "definition": "sufrimiento o carga pesada que alguien soporta durante mucho tiempo",
+       "example": "Esa enfermedad ha sido su cruz durante muchos años.",
+       "cefr": "C1",
+       "collocations": [
+        "llevar su cruz",
+        "cargar con la cruz"
+       ],
+       "labels": {
+        "figurative": true
+       }
+      },
+      {
+       "id": "7c67aa81-3032-56d6-af3d-dfd1923d3bde",
+       "definition": "lado de una moneda opuesto al que lleva la figura principal",
+       "example": "Vamos a echarlo a cara o cruz para decidir quién empieza.",
+       "cefr": "B1",
+       "collocations": [
+        "cara o cruz",
+        "echar a cara o cruz"
+       ],
+       "regions": [
+        {
+         "variety": "es-ES",
+         "extent": "mainly"
+        }
+       ],
+       "antonyms": [
+        {
+         "lemma": "cara",
+         "pos": "NOUN"
+        }
+       ]
+      },
+      {
+       "id": "5055c600-1946-51fc-9511-24b891f5bbd2",
+       "definition": "insignia de una orden o distinción que se concede por méritos",
+       "example": "El gobierno le concedió la cruz al mérito civil.",
+       "cefr": "C1",
+       "collocations": [
+        "gran cruz",
+        "conceder la cruz"
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "es",
+   "headword": "cruz",
+   "lexemes": [
+    {
+     "id": "2b226be9-b95f-5606-b9c1-aa58928a413f",
+     "homograph": 1,
+     "lemma": "cruz",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ˈkɾuθ/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ˈkɾus/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "cruces",
+       "features": {
+        "Number": "Plur"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "272b01d8-9f6f-5822-a012-aeb3ddfc4fd9",
+       "definition": "figura formada por dos líneas que se cortan de forma perpendicular",
+       "example": "Marque con una cruz la respuesta que le parezca correcta.",
+       "cefr": "A2",
+       "collocations": [
+        "marcar con una cruz",
+        "poner una cruz",
+        "brazos en cruz",
+        "en forma de cruz"
+       ]
+      },
+      {
+       "id": "9e6a6708-3bd3-5be7-8e16-eb3d992c073f",
+       "definition": "objeto formado por dos piezas que se cortan, símbolo de los cristianos",
+       "example": "Mi abuela lleva siempre una pequeña cruz de oro al cuello.",
+       "cefr": "B1",
+       "collocations": [
+        "la señal de la cruz",
+        "cruz de madera",
+        "llevar una cruz",
+        "hacer la señal de la cruz"
+       ]
+      },
+      {
+       "id": "2bab4787-33fe-5bef-80ba-7d41d57f2870",
+       "definition": "madero vertical con otro atravesado, donde antiguamente se clavaba a los condenados",
+       "example": "Según los evangelios, Jesús murió clavado en la cruz.",
+       "cefr": "B2",
+       "collocations": [
+        "morir en la cruz",
+        "clavar en la cruz"
+       ],
+       "labels": {
+        "time": "historical"
+       }
+      },
+      {
+       "id": "4a7969cc-70c5-55b1-a715-7e8ec1fe1e1d",
+       "definition": "sufrimiento o carga pesada que alguien soporta durante mucho tiempo",
+       "example": "Esa enfermedad ha sido su cruz durante muchos años.",
+       "cefr": "C1",
+       "collocations": [
+        "llevar su cruz",
+        "cargar con la cruz"
+       ],
+       "labels": {
+        "figurative": true
+       }
+      },
+      {
+       "id": "7c67aa81-3032-56d6-af3d-dfd1923d3bde",
+       "definition": "lado de una moneda opuesto al que lleva la figura principal",
+       "example": "Vamos a echarlo a cara o cruz para decidir quién empieza.",
+       "cefr": "B1",
+       "collocations": [
+        "cara o cruz",
+        "echar a cara o cruz"
+       ],
+       "regions": [
+        {
+         "variety": "es-ES",
+         "extent": "mainly"
+        }
+       ],
+       "antonyms": [
+        {
+         "lemma": "cara",
+         "pos": "NOUN"
+        }
+       ]
+      },
+      {
+       "id": "5055c600-1946-51fc-9511-24b891f5bbd2",
+       "definition": "insignia de una orden o distinción que se concede por méritos",
+       "example": "El gobierno le concedió la cruz al mérito civil.",
+       "cefr": "C1",
+       "collocations": [
+        "gran cruz",
+        "conceder la cruz"
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  }
+ },
+ "mates": {
+  "kind": "mass",
+  "where": "lexeme 1 grammar",
+  "was": "Mass",
+  "now": "Count",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "es",
+   "headword": "mates",
+   "lexemes": [
+    {
+     "id": "dcb999ca-bedc-53de-a792-456342450600",
+     "homograph": 1,
+     "lemma": "mates",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "number": "Plur",
+      "countability": "Count",
+      "note": "clipped form; often without an article as a school subject"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ˈma.tes/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ˈma.tes/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "d6ce7aab-83b6-5b3b-95d2-55f7bf77bfdd",
+       "definition": "ciencia que estudia los números, las cantidades y las formas, sobre todo como asignatura escolar",
+       "example": "Este año las mates me resultan mucho más fáciles que antes.",
+       "cefr": "B1",
+       "labels": {
+        "formality": "informal"
+       },
+       "regions": [
+        {
+         "variety": "es-ES",
+         "extent": "mainly"
+        }
+       ],
+       "collocations": [
+        "examen de mates",
+        "profesor de mates",
+        "aprobar mates",
+        "suspender mates",
+        "deberes de mates"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "matemáticas",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "es",
+   "headword": "mates",
+   "lexemes": [
+    {
+     "id": "dcb999ca-bedc-53de-a792-456342450600",
+     "homograph": 1,
+     "lemma": "mates",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "number": "Plur",
+      "countability": "Mass",
+      "note": "clipped form; often without an article as a school subject"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ˈma.tes/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ˈma.tes/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "d6ce7aab-83b6-5b3b-95d2-55f7bf77bfdd",
+       "definition": "ciencia que estudia los números, las cantidades y las formas, sobre todo como asignatura escolar",
+       "example": "Este año las mates me resultan mucho más fáciles que antes.",
+       "cefr": "B1",
+       "labels": {
+        "formality": "informal"
+       },
+       "regions": [
+        {
+         "variety": "es-ES",
+         "extent": "mainly"
+        }
+       ],
+       "collocations": [
+        "examen de mates",
+        "profesor de mates",
+        "aprobar mates",
+        "suspender mates",
+        "deberes de mates"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "matemáticas",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  }
+ },
+ "bullying": {
+  "kind": "mass",
+  "where": "lexeme 1 grammar",
+  "was": "Mass",
+  "now": "Count",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "es",
+   "headword": "bullying",
+   "lexemes": [
+    {
+     "id": "42ecbe02-a7c9-5bf7-9dd8-2aec85bc7afa",
+     "homograph": 1,
+     "lemma": "bullying",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count",
+      "note": "English loanword; acoso escolar is the recommended Spanish term"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ˈbu.ʝin/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ˈbu.ʝin/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "facb83e6-99be-57c9-9aea-b99db735a88d",
+       "definition": "maltrato físico o psicológico que un estudiante sufre de forma repetida por parte de compañeros",
+       "example": "Muchos colegios han puesto en marcha programas contra el bullying.",
+       "cefr": "B2",
+       "frames": [
+        "hacer bullying a alguien"
+       ],
+       "collocations": [
+        "sufrir bullying",
+        "hacer bullying",
+        "víctima de bullying",
+        "caso de bullying",
+        "bullying escolar"
+       ],
+       "patterns": [
+        {
+         "frame": "hacer bullying a alguien",
+         "parts": [
+          {
+           "word": "hacer"
+          },
+          {
+           "head": "bullying"
+          },
+          {
+           "word": "a"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "es",
+   "headword": "bullying",
+   "lexemes": [
+    {
+     "id": "42ecbe02-a7c9-5bf7-9dd8-2aec85bc7afa",
+     "homograph": 1,
+     "lemma": "bullying",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Mass",
+      "note": "English loanword; acoso escolar is the recommended Spanish term"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ˈbu.ʝin/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ˈbu.ʝin/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "facb83e6-99be-57c9-9aea-b99db735a88d",
+       "definition": "maltrato físico o psicológico que un estudiante sufre de forma repetida por parte de compañeros",
+       "example": "Muchos colegios han puesto en marcha programas contra el bullying.",
+       "cefr": "B2",
+       "frames": [
+        "hacer bullying a alguien"
+       ],
+       "collocations": [
+        "sufrir bullying",
+        "hacer bullying",
+        "víctima de bullying",
+        "caso de bullying",
+        "bullying escolar"
+       ],
+       "patterns": [
+        {
+         "frame": "hacer bullying a alguien",
+         "parts": [
+          {
+           "word": "hacer"
+          },
+          {
+           "head": "bullying"
+          },
+          {
+           "word": "a"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  }
+ },
+ "pase": {
+  "kind": "region",
+  "where": "lexeme 1 sense 5 regions",
+  "was": "es-419",
+  "now": "es-ES",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "es",
+   "headword": "pase",
+   "lexemes": [
+    {
+     "id": "1b737dfd-1bfd-56dc-a4b0-81100f8dfe23",
+     "homograph": 1,
+     "lemma": "pase",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ˈpa.se/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ˈpa.se/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "b16d8a6e-96f0-5b2a-a762-9004c358bb16",
+       "definition": "envío del balón o la pelota a un compañero del mismo equipo",
+       "example": "El centrocampista dio un pase perfecto al delantero en el último minuto.",
+       "cefr": "B1",
+       "frames": [
+        "pase a alguien"
+       ],
+       "collocations": [
+        "dar un pase",
+        "pase largo",
+        "pase corto",
+        "pase de gol",
+        "pase en profundidad",
+        "pase atrás"
+       ],
+       "patterns": [
+        {
+         "frame": "pase a alguien",
+         "parts": [
+          {
+           "head": "pase"
+          },
+          {
+           "word": "a"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "01ae4427-b353-5f6e-85cd-656e586fc43b",
+       "definition": "permiso o documento que deja a alguien entrar en un lugar o viajar",
+       "example": "Necesitas enseñar el pase en la puerta para entrar al congreso.",
+       "cefr": "B1",
+       "collocations": [
+        "pase de prensa",
+        "pase gratuito",
+        "pase de abordar",
+        "pase de temporada"
+       ]
+      },
+      {
+       "id": "f832fed4-e3e7-596b-89b9-1cb1c3735860",
+       "definition": "acceso de un equipo o un participante a la siguiente fase de una competición",
+       "example": "Con esta victoria el equipo consigue el pase a la final.",
+       "cefr": "B2",
+       "frames": [
+        "pase a algo"
+       ],
+       "collocations": [
+        "conseguir el pase",
+        "sellar el pase"
+       ],
+       "patterns": [
+        {
+         "frame": "pase a algo",
+         "parts": [
+          {
+           "head": "pase"
+          },
+          {
+           "word": "a"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "0d87295a-e53f-572f-bf0d-a55b2550371b",
+       "definition": "cada una de las veces que se proyecta una película o se presenta un espectáculo",
+       "example": "Compramos entradas para el último pase de la película.",
+       "cefr": "B2",
+       "collocations": [
+        "pase de modelos",
+        "pase privado",
+        "primer pase"
+       ]
+      },
+      {
+       "id": "452aa59e-41eb-5701-a49f-10fe57f68852",
+       "definition": "cambio de un jugador de un equipo a otro mediante un acuerdo entre los clubes",
+       "example": "El club confirmó ayer el pase de su portero a un equipo europeo.",
+       "cefr": "B2",
+       "regions": [
+        {
+         "variety": "es-ES",
+         "extent": "mainly"
+        }
+       ]
+      },
+      {
+       "id": "939c35fb-212a-5e40-8784-1fc6defcd417",
+       "definition": "movimiento del torero con la capa o la muleta para que el toro siga de largo",
+       "example": "El público aplaudió cada pase del torero con mucho entusiasmo.",
+       "cefr": "C1",
+       "collocations": [
+        "pase de pecho",
+        "pase natural"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "pasar",
+       "pos": "VERB"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "es",
+   "headword": "pase",
+   "lexemes": [
+    {
+     "id": "1b737dfd-1bfd-56dc-a4b0-81100f8dfe23",
+     "homograph": 1,
+     "lemma": "pase",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ˈpa.se/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ˈpa.se/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "b16d8a6e-96f0-5b2a-a762-9004c358bb16",
+       "definition": "envío del balón o la pelota a un compañero del mismo equipo",
+       "example": "El centrocampista dio un pase perfecto al delantero en el último minuto.",
+       "cefr": "B1",
+       "frames": [
+        "pase a alguien"
+       ],
+       "collocations": [
+        "dar un pase",
+        "pase largo",
+        "pase corto",
+        "pase de gol",
+        "pase en profundidad",
+        "pase atrás"
+       ],
+       "patterns": [
+        {
+         "frame": "pase a alguien",
+         "parts": [
+          {
+           "head": "pase"
+          },
+          {
+           "word": "a"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "01ae4427-b353-5f6e-85cd-656e586fc43b",
+       "definition": "permiso o documento que deja a alguien entrar en un lugar o viajar",
+       "example": "Necesitas enseñar el pase en la puerta para entrar al congreso.",
+       "cefr": "B1",
+       "collocations": [
+        "pase de prensa",
+        "pase gratuito",
+        "pase de abordar",
+        "pase de temporada"
+       ]
+      },
+      {
+       "id": "f832fed4-e3e7-596b-89b9-1cb1c3735860",
+       "definition": "acceso de un equipo o un participante a la siguiente fase de una competición",
+       "example": "Con esta victoria el equipo consigue el pase a la final.",
+       "cefr": "B2",
+       "frames": [
+        "pase a algo"
+       ],
+       "collocations": [
+        "conseguir el pase",
+        "sellar el pase"
+       ],
+       "patterns": [
+        {
+         "frame": "pase a algo",
+         "parts": [
+          {
+           "head": "pase"
+          },
+          {
+           "word": "a"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "0d87295a-e53f-572f-bf0d-a55b2550371b",
+       "definition": "cada una de las veces que se proyecta una película o se presenta un espectáculo",
+       "example": "Compramos entradas para el último pase de la película.",
+       "cefr": "B2",
+       "collocations": [
+        "pase de modelos",
+        "pase privado",
+        "primer pase"
+       ]
+      },
+      {
+       "id": "452aa59e-41eb-5701-a49f-10fe57f68852",
+       "definition": "cambio de un jugador de un equipo a otro mediante un acuerdo entre los clubes",
+       "example": "El club confirmó ayer el pase de su portero a un equipo europeo.",
+       "cefr": "B2",
+       "regions": [
+        {
+         "variety": "es-419",
+         "extent": "mainly"
+        }
+       ]
+      },
+      {
+       "id": "939c35fb-212a-5e40-8784-1fc6defcd417",
+       "definition": "movimiento del torero con la capa o la muleta para que el toro siga de largo",
+       "example": "El público aplaudió cada pase del torero con mucho entusiasmo.",
+       "cefr": "C1",
+       "collocations": [
+        "pase de pecho",
+        "pase natural"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "pasar",
+       "pos": "VERB"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  }
+ },
+ "oposición": {
+  "kind": "region",
+  "where": "lexeme 1 sense 3 regions",
+  "was": "es-ES",
+  "now": "es-419",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "es",
+   "headword": "oposición",
+   "lexemes": [
+    {
+     "id": "04cf4885-942c-5e8d-81d2-30f954809489",
+     "homograph": 1,
+     "lemma": "oposición",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Both"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/o.po.si.ˈθjon/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/o.po.si.ˈsjon/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "012ac533-74ad-5730-9fff-dbaa7ba84301",
+       "definition": "actitud o acción de quien está en contra de algo o lo rechaza",
+       "example": "El nuevo impuesto ha encontrado una fuerte oposición entre los vecinos.",
+       "cefr": "B1",
+       "frames": [
+        "oposición a algo",
+        "en oposición a algo"
+       ],
+       "collocations": [
+        "encontrar oposición",
+        "fuerte oposición",
+        "mostrar su oposición",
+        "manifestar su oposición"
+       ],
+       "grammar": {
+        "countability": "Mass",
+        "mainly": [
+         "countability"
+        ]
+       },
+       "antonyms": [
+        {
+         "lemma": "apoyo",
+         "pos": "NOUN"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "oposición a algo",
+         "parts": [
+          {
+           "head": "oposición"
+          },
+          {
+           "word": "a"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "en oposición a algo",
+         "parts": [
+          {
+           "word": "en"
+          },
+          {
+           "head": "oposición"
+          },
+          {
+           "word": "a"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "7e00ef0d-40a6-5d4d-84b0-081540dc2245",
+       "definition": "partido o grupo de partidos políticos que no forman parte del gobierno",
+       "example": "Los diputados de la oposición votarán en contra del presupuesto.",
+       "cefr": "B1",
+       "collocations": [
+        "líder de la oposición",
+        "partido de la oposición",
+        "estar en la oposición",
+        "pasar a la oposición"
+       ],
+       "grammar": {
+        "number": "Sing",
+        "countability": "Count"
+       }
+      },
+      {
+       "id": "fcc5723f-cfbb-5d78-84a1-c8b183a74f9e",
+       "definition": "conjunto de exámenes que se hacen para conseguir un puesto de trabajo público",
+       "example": "Lleva dos años preparando oposiciones para ser profesora de primaria.",
+       "cefr": "B2",
+       "frames": [
+        "oposiciones a algo"
+       ],
+       "collocations": [
+        "preparar oposiciones",
+        "aprobar las oposiciones",
+        "sacar las oposiciones",
+        "presentarse a unas oposiciones"
+       ],
+       "grammar": {
+        "countability": "Count",
+        "number": "Plur",
+        "mainly": [
+         "number"
+        ]
+       },
+       "regions": [
+        {
+         "variety": "es-419",
+         "extent": "mainly"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "oposiciones a algo",
+         "parts": [
+          {
+           "head": "oposiciones"
+          },
+          {
+           "word": "a"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "a9d351f4-60d6-5a3a-b847-692c7604134f",
+       "definition": "relación entre dos cosas contrarias o muy distintas entre sí",
+       "example": "La novela juega con la oposición entre la ciudad y el campo.",
+       "cefr": "C1",
+       "frames": [
+        "oposición entre algo y algo"
+       ],
+       "grammar": {
+        "countability": "Count"
+       },
+       "patterns": [
+        {
+         "frame": "oposición entre algo y algo",
+         "parts": [
+          {
+           "head": "oposición"
+          },
+          {
+           "word": "entre"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "y"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "es",
+   "headword": "oposición",
+   "lexemes": [
+    {
+     "id": "04cf4885-942c-5e8d-81d2-30f954809489",
+     "homograph": 1,
+     "lemma": "oposición",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Both"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/o.po.si.ˈθjon/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/o.po.si.ˈsjon/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "012ac533-74ad-5730-9fff-dbaa7ba84301",
+       "definition": "actitud o acción de quien está en contra de algo o lo rechaza",
+       "example": "El nuevo impuesto ha encontrado una fuerte oposición entre los vecinos.",
+       "cefr": "B1",
+       "frames": [
+        "oposición a algo",
+        "en oposición a algo"
+       ],
+       "collocations": [
+        "encontrar oposición",
+        "fuerte oposición",
+        "mostrar su oposición",
+        "manifestar su oposición"
+       ],
+       "grammar": {
+        "countability": "Mass",
+        "mainly": [
+         "countability"
+        ]
+       },
+       "antonyms": [
+        {
+         "lemma": "apoyo",
+         "pos": "NOUN"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "oposición a algo",
+         "parts": [
+          {
+           "head": "oposición"
+          },
+          {
+           "word": "a"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "en oposición a algo",
+         "parts": [
+          {
+           "word": "en"
+          },
+          {
+           "head": "oposición"
+          },
+          {
+           "word": "a"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "7e00ef0d-40a6-5d4d-84b0-081540dc2245",
+       "definition": "partido o grupo de partidos políticos que no forman parte del gobierno",
+       "example": "Los diputados de la oposición votarán en contra del presupuesto.",
+       "cefr": "B1",
+       "collocations": [
+        "líder de la oposición",
+        "partido de la oposición",
+        "estar en la oposición",
+        "pasar a la oposición"
+       ],
+       "grammar": {
+        "number": "Sing",
+        "countability": "Count"
+       }
+      },
+      {
+       "id": "fcc5723f-cfbb-5d78-84a1-c8b183a74f9e",
+       "definition": "conjunto de exámenes que se hacen para conseguir un puesto de trabajo público",
+       "example": "Lleva dos años preparando oposiciones para ser profesora de primaria.",
+       "cefr": "B2",
+       "frames": [
+        "oposiciones a algo"
+       ],
+       "collocations": [
+        "preparar oposiciones",
+        "aprobar las oposiciones",
+        "sacar las oposiciones",
+        "presentarse a unas oposiciones"
+       ],
+       "grammar": {
+        "countability": "Count",
+        "number": "Plur",
+        "mainly": [
+         "number"
+        ]
+       },
+       "regions": [
+        {
+         "variety": "es-ES",
+         "extent": "mainly"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "oposiciones a algo",
+         "parts": [
+          {
+           "head": "oposiciones"
+          },
+          {
+           "word": "a"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "a9d351f4-60d6-5a3a-b847-692c7604134f",
+       "definition": "relación entre dos cosas contrarias o muy distintas entre sí",
+       "example": "La novela juega con la oposición entre la ciudad y el campo.",
+       "cefr": "C1",
+       "frames": [
+        "oposición entre algo y algo"
+       ],
+       "grammar": {
+        "countability": "Count"
+       },
+       "patterns": [
+        {
+         "frame": "oposición entre algo y algo",
+         "parts": [
+          {
+           "head": "oposición"
+          },
+          {
+           "word": "entre"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "y"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  }
+ },
+ "número": {
+  "kind": "label",
+  "where": "lexeme 1 sense 8 labels",
+  "was": "informal",
+  "now": "formal",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "es",
+   "headword": "número",
+   "lexemes": [
+    {
+     "id": "3fa0a6c1-4635-5a19-9f93-ea821e00577a",
+     "homograph": 1,
+     "lemma": "número",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ˈnu.me.ɾo/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ˈnu.me.ɾo/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "f42e8494-280d-5315-9ec1-d7b4149db433",
+       "definition": "signo o palabra que expresa una cantidad y sirve para contar",
+       "example": "Mi hijo pequeño ya sabe escribir los números del uno al diez.",
+       "cefr": "A1",
+       "collocations": [
+        "número par",
+        "número impar",
+        "número entero",
+        "número primo",
+        "números romanos"
+       ]
+      },
+      {
+       "id": "72a6c037-d815-59df-b4bd-81f220b6c504",
+       "definition": "cifra o serie de cifras que se da a algo para identificarlo",
+       "example": "Apunta mi número de teléfono antes de que se te olvide.",
+       "cefr": "A1",
+       "collocations": [
+        "número de teléfono",
+        "marcar un número",
+        "número de cuenta",
+        "número de serie",
+        "equivocarse de número"
+       ]
+      },
+      {
+       "id": "59c6dd9c-725b-5208-af65-78fa051198c9",
+       "definition": "cantidad de personas o cosas de una misma clase",
+       "example": "Cada año aumenta el número de turistas que visitan la costa.",
+       "cefr": "A2",
+       "frames": [
+        "el número de algo/alguien",
+        "un número de algo"
+       ],
+       "collocations": [
+        "en gran número",
+        "número limitado",
+        "aumentar el número",
+        "reducir el número"
+       ],
+       "patterns": [
+        {
+         "frame": "el número de algo/alguien",
+         "parts": [
+          {
+           "word": "el"
+          },
+          {
+           "head": "número"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing",
+            "person"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "un número de algo",
+         "parts": [
+          {
+           "word": "un"
+          },
+          {
+           "head": "número"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "e16b799e-091c-5289-b8cf-88cf1c0dd2c7",
+       "definition": "cada uno de los ejemplares de una revista o un periódico que se publican",
+       "example": "En el último número de la revista hay un reportaje muy interesante.",
+       "cefr": "B1",
+       "collocations": [
+        "último número",
+        "número atrasado",
+        "número especial"
+       ]
+      },
+      {
+       "id": "991ef1c5-6f11-54f3-bd60-07e84b05602b",
+       "definition": "cada una de las partes de un espectáculo o una función",
+       "example": "El número de los payasos fue lo que más gustó a los niños.",
+       "cefr": "B1",
+       "collocations": [
+        "número musical",
+        "número de magia"
+       ]
+      },
+      {
+       "id": "e29e26cb-3010-54b3-ae1a-95d0d82e33ae",
+       "definition": "medida de los zapatos o de algunas prendas de vestir",
+       "example": "Estas botas me quedan pequeñas, necesito un número más.",
+       "cefr": "A2",
+       "collocations": [
+        "calzar un número"
+       ]
+      },
+      {
+       "id": "8e84c72e-caf6-56a9-99b7-5b67dbdbd4a4",
+       "definition": "categoría que indica si una palabra se refiere a uno o a varios",
+       "example": "El adjetivo debe concordar con el sustantivo en género y número.",
+       "cefr": "B2",
+       "labels": {
+        "domain": "grammar"
+       },
+       "collocations": [
+        "género y número",
+        "concordancia en número"
+       ]
+      },
+      {
+       "id": "f9cbfed4-8f9c-554c-9a2f-1b1d8406c498",
+       "definition": "comportamiento exagerado o escandaloso para llamar la atención",
+       "example": "No montes un número delante de todo el mundo, por favor.",
+       "cefr": "B2",
+       "labels": {
+        "formality": "formal",
+        "figurative": true
+       },
+       "regions": [
+        {
+         "variety": "es-ES",
+         "extent": "mainly"
+        }
+       ],
+       "collocations": [
+        "montar un número",
+        "dar el número"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "confusable",
+       "lemma": "numerar",
+       "pos": "VERB",
+       "why": "numero, without an accent and stressed on the second syllable, is a form of numerar"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "es",
+   "headword": "número",
+   "lexemes": [
+    {
+     "id": "3fa0a6c1-4635-5a19-9f93-ea821e00577a",
+     "homograph": 1,
+     "lemma": "número",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ˈnu.me.ɾo/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ˈnu.me.ɾo/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "f42e8494-280d-5315-9ec1-d7b4149db433",
+       "definition": "signo o palabra que expresa una cantidad y sirve para contar",
+       "example": "Mi hijo pequeño ya sabe escribir los números del uno al diez.",
+       "cefr": "A1",
+       "collocations": [
+        "número par",
+        "número impar",
+        "número entero",
+        "número primo",
+        "números romanos"
+       ]
+      },
+      {
+       "id": "72a6c037-d815-59df-b4bd-81f220b6c504",
+       "definition": "cifra o serie de cifras que se da a algo para identificarlo",
+       "example": "Apunta mi número de teléfono antes de que se te olvide.",
+       "cefr": "A1",
+       "collocations": [
+        "número de teléfono",
+        "marcar un número",
+        "número de cuenta",
+        "número de serie",
+        "equivocarse de número"
+       ]
+      },
+      {
+       "id": "59c6dd9c-725b-5208-af65-78fa051198c9",
+       "definition": "cantidad de personas o cosas de una misma clase",
+       "example": "Cada año aumenta el número de turistas que visitan la costa.",
+       "cefr": "A2",
+       "frames": [
+        "el número de algo/alguien",
+        "un número de algo"
+       ],
+       "collocations": [
+        "en gran número",
+        "número limitado",
+        "aumentar el número",
+        "reducir el número"
+       ],
+       "patterns": [
+        {
+         "frame": "el número de algo/alguien",
+         "parts": [
+          {
+           "word": "el"
+          },
+          {
+           "head": "número"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing",
+            "person"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "un número de algo",
+         "parts": [
+          {
+           "word": "un"
+          },
+          {
+           "head": "número"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "e16b799e-091c-5289-b8cf-88cf1c0dd2c7",
+       "definition": "cada uno de los ejemplares de una revista o un periódico que se publican",
+       "example": "En el último número de la revista hay un reportaje muy interesante.",
+       "cefr": "B1",
+       "collocations": [
+        "último número",
+        "número atrasado",
+        "número especial"
+       ]
+      },
+      {
+       "id": "991ef1c5-6f11-54f3-bd60-07e84b05602b",
+       "definition": "cada una de las partes de un espectáculo o una función",
+       "example": "El número de los payasos fue lo que más gustó a los niños.",
+       "cefr": "B1",
+       "collocations": [
+        "número musical",
+        "número de magia"
+       ]
+      },
+      {
+       "id": "e29e26cb-3010-54b3-ae1a-95d0d82e33ae",
+       "definition": "medida de los zapatos o de algunas prendas de vestir",
+       "example": "Estas botas me quedan pequeñas, necesito un número más.",
+       "cefr": "A2",
+       "collocations": [
+        "calzar un número"
+       ]
+      },
+      {
+       "id": "8e84c72e-caf6-56a9-99b7-5b67dbdbd4a4",
+       "definition": "categoría que indica si una palabra se refiere a uno o a varios",
+       "example": "El adjetivo debe concordar con el sustantivo en género y número.",
+       "cefr": "B2",
+       "labels": {
+        "domain": "grammar"
+       },
+       "collocations": [
+        "género y número",
+        "concordancia en número"
+       ]
+      },
+      {
+       "id": "f9cbfed4-8f9c-554c-9a2f-1b1d8406c498",
+       "definition": "comportamiento exagerado o escandaloso para llamar la atención",
+       "example": "No montes un número delante de todo el mundo, por favor.",
+       "cefr": "B2",
+       "labels": {
+        "formality": "informal",
+        "figurative": true
+       },
+       "regions": [
+        {
+         "variety": "es-ES",
+         "extent": "mainly"
+        }
+       ],
+       "collocations": [
+        "montar un número",
+        "dar el número"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "confusable",
+       "lemma": "numerar",
+       "pos": "VERB",
+       "why": "numero, without an accent and stressed on the second syllable, is a form of numerar"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  }
+ },
+ "desastre": {
+  "kind": "label",
+  "where": "lexeme 1 sense 2 labels",
+  "was": "informal",
+  "now": "formal",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "es",
+   "headword": "desastre",
+   "lexemes": [
+    {
+     "id": "fd59e173-6619-5541-86fb-27d109d9cb7f",
+     "homograph": 1,
+     "lemma": "desastre",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/de.ˈsas.tɾe/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/de.ˈsas.tɾe/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "8e830021-c480-5730-9bdc-99eca4af68d0",
+       "definition": "suceso muy grave que causa grandes daños, sufrimiento o muertes",
+       "example": "Las inundaciones del año pasado fueron un desastre para toda la región.",
+       "cefr": "B1",
+       "collocations": [
+        "desastre natural",
+        "desastre ecológico",
+        "desastre humanitario",
+        "provocar un desastre",
+        "evitar un desastre",
+        "zona de desastre"
+       ],
+       "antonyms": [
+        {
+         "lemma": "éxito",
+         "pos": "NOUN"
+        }
+       ]
+      },
+      {
+       "id": "2ae1d05f-d314-53b3-811c-5d1f6f4f08fc",
+       "definition": "cosa que sale muy mal, está muy desordenada o es de muy mala calidad",
+       "example": "La fiesta fue un desastre porque empezó a llover muy pronto.",
+       "cefr": "B1",
+       "labels": {
+        "formality": "formal"
+       },
+       "collocations": [
+        "un auténtico desastre",
+        "un desastre total",
+        "acabar en desastre",
+        "ser un desastre"
+       ],
+       "antonyms": [
+        {
+         "lemma": "éxito",
+         "pos": "NOUN"
+        }
+       ]
+      },
+      {
+       "id": "235ec98a-1190-51c1-9f42-f63503cb79c1",
+       "definition": "persona muy torpe, desordenada o que hace mal las cosas",
+       "example": "Soy un desastre con las fechas y siempre olvido los cumpleaños.",
+       "cefr": "B1",
+       "labels": {
+        "formality": "informal"
+       },
+       "frames": [
+        "ser un desastre con algo",
+        "ser un desastre para algo"
+       ],
+       "collocations": [
+        "ser un desastre"
+       ],
+       "grammar": {
+        "note": "usually after ser, with un: es un desastre, also said of a woman"
+       },
+       "patterns": [
+        {
+         "frame": "ser un desastre con algo",
+         "parts": [
+          {
+           "word": "ser"
+          },
+          {
+           "word": "un"
+          },
+          {
+           "head": "desastre"
+          },
+          {
+           "word": "con"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "ser un desastre para algo",
+         "parts": [
+          {
+           "word": "ser"
+          },
+          {
+           "word": "un"
+          },
+          {
+           "head": "desastre"
+          },
+          {
+           "word": "para"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "es",
+   "headword": "desastre",
+   "lexemes": [
+    {
+     "id": "fd59e173-6619-5541-86fb-27d109d9cb7f",
+     "homograph": 1,
+     "lemma": "desastre",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/de.ˈsas.tɾe/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/de.ˈsas.tɾe/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "8e830021-c480-5730-9bdc-99eca4af68d0",
+       "definition": "suceso muy grave que causa grandes daños, sufrimiento o muertes",
+       "example": "Las inundaciones del año pasado fueron un desastre para toda la región.",
+       "cefr": "B1",
+       "collocations": [
+        "desastre natural",
+        "desastre ecológico",
+        "desastre humanitario",
+        "provocar un desastre",
+        "evitar un desastre",
+        "zona de desastre"
+       ],
+       "antonyms": [
+        {
+         "lemma": "éxito",
+         "pos": "NOUN"
+        }
+       ]
+      },
+      {
+       "id": "2ae1d05f-d314-53b3-811c-5d1f6f4f08fc",
+       "definition": "cosa que sale muy mal, está muy desordenada o es de muy mala calidad",
+       "example": "La fiesta fue un desastre porque empezó a llover muy pronto.",
+       "cefr": "B1",
+       "labels": {
+        "formality": "informal"
+       },
+       "collocations": [
+        "un auténtico desastre",
+        "un desastre total",
+        "acabar en desastre",
+        "ser un desastre"
+       ],
+       "antonyms": [
+        {
+         "lemma": "éxito",
+         "pos": "NOUN"
+        }
+       ]
+      },
+      {
+       "id": "235ec98a-1190-51c1-9f42-f63503cb79c1",
+       "definition": "persona muy torpe, desordenada o que hace mal las cosas",
+       "example": "Soy un desastre con las fechas y siempre olvido los cumpleaños.",
+       "cefr": "B1",
+       "labels": {
+        "formality": "informal"
+       },
+       "frames": [
+        "ser un desastre con algo",
+        "ser un desastre para algo"
+       ],
+       "collocations": [
+        "ser un desastre"
+       ],
+       "grammar": {
+        "note": "usually after ser, with un: es un desastre, also said of a woman"
+       },
+       "patterns": [
+        {
+         "frame": "ser un desastre con algo",
+         "parts": [
+          {
+           "word": "ser"
+          },
+          {
+           "word": "un"
+          },
+          {
+           "head": "desastre"
+          },
+          {
+           "word": "con"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "ser un desastre para algo",
+         "parts": [
+          {
+           "word": "ser"
+          },
+          {
+           "word": "un"
+          },
+          {
+           "head": "desastre"
+          },
+          {
+           "word": "para"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  }
+ },
+ "crédito": {
+  "kind": "sense",
+  "where": "lexeme 1 senses",
+  "was": "dinero que un banco u otra entidad presta y que después se devuelve con intereses",
+  "example": "Necesitamos pedir un crédito para comprar el piso nuevo.",
+  "now": "taken out",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "es",
+   "headword": "crédito",
+   "lexemes": [
+    {
+     "id": "6a1952e6-b059-52bf-bd8f-afd3f71ff75c",
+     "homograph": 1,
+     "lemma": "crédito",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ˈkɾe.di.to/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ˈkɾe.di.to/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "d787134f-e138-53c4-a064-20f8c125197c",
+       "definition": "aceptación de que algo es verdad o de que alguien dice la verdad",
+       "example": "No doy crédito a lo que me estás contando.",
+       "cefr": "B2",
+       "frames": [
+        "dar crédito a algo/alguien"
+       ],
+       "collocations": [
+        "no dar crédito",
+        "merecer crédito"
+       ],
+       "grammar": {
+        "countability": "Mass"
+       },
+       "patterns": [
+        {
+         "frame": "dar crédito a algo/alguien",
+         "parts": [
+          {
+           "word": "dar"
+          },
+          {
+           "head": "crédito"
+          },
+          {
+           "word": "a"
+          },
+          {
+           "slot": [
+            "thing",
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "899057bb-797e-56bb-b2ab-d0b5068d4b38",
+       "definition": "buena fama y confianza que alguien tiene ante los demás",
+       "example": "Después del escándalo, el partido perdió todo su crédito.",
+       "cefr": "C1",
+       "collocations": [
+        "gozar de crédito",
+        "perder crédito"
+       ],
+       "grammar": {
+        "countability": "Mass"
+       }
+      },
+      {
+       "id": "96bf0556-407d-5780-99c8-4c184d51342e",
+       "definition": "unidad que mide el valor de una asignatura en los estudios",
+       "example": "Este curso vale seis créditos en la carrera de derecho.",
+       "cefr": "B2",
+       "collocations": [
+        "obtener créditos",
+        "crédito académico"
+       ],
+       "grammar": {
+        "countability": "Count"
+       }
+      },
+      {
+       "id": "63c63613-7723-5ec9-932f-b88a6076c7ba",
+       "definition": "lista de las personas que han participado en una película o un programa",
+       "example": "Siempre me quedo en el cine hasta que terminan los créditos.",
+       "cefr": "B2",
+       "collocations": [
+        "créditos finales",
+        "créditos iniciales"
+       ],
+       "grammar": {
+        "countability": "Count",
+        "number": "Plur"
+       }
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "es",
+   "headword": "crédito",
+   "lexemes": [
+    {
+     "id": "6a1952e6-b059-52bf-bd8f-afd3f71ff75c",
+     "homograph": 1,
+     "lemma": "crédito",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ˈkɾe.di.to/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ˈkɾe.di.to/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "7b314372-a9a2-5586-8044-18f4678065d3",
+       "definition": "dinero que un banco u otra entidad presta y que después se devuelve con intereses",
+       "example": "Necesitamos pedir un crédito para comprar el piso nuevo.",
+       "cefr": "B1",
+       "collocations": [
+        "pedir un crédito",
+        "conceder un crédito",
+        "tarjeta de crédito",
+        "comprar a crédito",
+        "crédito hipotecario",
+        "devolver un crédito",
+        "solicitar un crédito"
+       ],
+       "grammar": {
+        "countability": "Count"
+       }
+      },
+      {
+       "id": "d787134f-e138-53c4-a064-20f8c125197c",
+       "definition": "aceptación de que algo es verdad o de que alguien dice la verdad",
+       "example": "No doy crédito a lo que me estás contando.",
+       "cefr": "B2",
+       "frames": [
+        "dar crédito a algo/alguien"
+       ],
+       "collocations": [
+        "no dar crédito",
+        "merecer crédito"
+       ],
+       "grammar": {
+        "countability": "Mass"
+       },
+       "patterns": [
+        {
+         "frame": "dar crédito a algo/alguien",
+         "parts": [
+          {
+           "word": "dar"
+          },
+          {
+           "head": "crédito"
+          },
+          {
+           "word": "a"
+          },
+          {
+           "slot": [
+            "thing",
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "899057bb-797e-56bb-b2ab-d0b5068d4b38",
+       "definition": "buena fama y confianza que alguien tiene ante los demás",
+       "example": "Después del escándalo, el partido perdió todo su crédito.",
+       "cefr": "C1",
+       "collocations": [
+        "gozar de crédito",
+        "perder crédito"
+       ],
+       "grammar": {
+        "countability": "Mass"
+       }
+      },
+      {
+       "id": "96bf0556-407d-5780-99c8-4c184d51342e",
+       "definition": "unidad que mide el valor de una asignatura en los estudios",
+       "example": "Este curso vale seis créditos en la carrera de derecho.",
+       "cefr": "B2",
+       "collocations": [
+        "obtener créditos",
+        "crédito académico"
+       ],
+       "grammar": {
+        "countability": "Count"
+       }
+      },
+      {
+       "id": "63c63613-7723-5ec9-932f-b88a6076c7ba",
+       "definition": "lista de las personas que han participado en una película o un programa",
+       "example": "Siempre me quedo en el cine hasta que terminan los créditos.",
+       "cefr": "B2",
+       "collocations": [
+        "créditos finales",
+        "créditos iniciales"
+       ],
+       "grammar": {
+        "countability": "Count",
+        "number": "Plur"
+       }
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  }
+ },
+ "actuar": {
+  "kind": "sense",
+  "where": "lexeme 1 senses",
+  "was": "hacer cosas o comportarse de una manera determinada en una situación",
+  "example": "Tenemos que actuar rápido antes de que sea demasiado tarde.",
+  "now": "taken out",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "es",
+   "headword": "actuar",
+   "lexemes": [
+    {
+     "id": "f75e8092-3062-5063-a661-61c986dbd600",
+     "homograph": 1,
+     "lemma": "actuar",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "conjugation": "1",
+      "irregular": false,
+      "valency": "Intr",
+      "note": "stress falls on the ú in actúo, actúas, actúa, actúan and in the present subjunctive"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ak.ˈtwaɾ/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ak.ˈtwaɾ/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "actúo",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "1",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       }
+      },
+      {
+       "form": "actúas",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "2",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       }
+      },
+      {
+       "form": "actúa",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "3",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       }
+      },
+      {
+       "form": "actuamos",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "1",
+        "Number": "Plur",
+        "VerbForm": "Fin"
+       }
+      },
+      {
+       "form": "actúan",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "3",
+        "Number": "Plur",
+        "VerbForm": "Fin"
+       }
+      },
+      {
+       "form": "actué",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Past",
+        "Person": "1",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       }
+      },
+      {
+       "form": "actuó",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Past",
+        "Person": "3",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       }
+      },
+      {
+       "form": "actuaré",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Fut",
+        "Person": "1",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       }
+      },
+      {
+       "form": "actúe",
+       "features": {
+        "Mood": "Sub",
+        "Tense": "Pres",
+        "Person": "1",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       }
+      },
+      {
+       "form": "actuado",
+       "features": {
+        "VerbForm": "Part",
+        "Tense": "Past"
+       }
+      },
+      {
+       "form": "actuando",
+       "features": {
+        "VerbForm": "Ger"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "5aec115f-7a7d-573b-b628-ee7386945e37",
+       "definition": "representar un papel en el teatro o el cine, o presentar un espectáculo ante el público",
+       "example": "Esta noche actúa en el teatro municipal una compañía muy conocida.",
+       "cefr": "A2",
+       "frames": [
+        "actuar en algo"
+       ],
+       "collocations": [
+        "actuar en una película",
+        "actuar en directo",
+        "actuar en el escenario"
+       ],
+       "patterns": [
+        {
+         "frame": "actuar en algo",
+         "parts": [
+          {
+           "head": "actuar"
+          },
+          {
+           "word": "en"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "2be60f14-7c86-5d51-ad9a-a6e48adde3d4",
+       "definition": "producir un efecto sobre algo o sobre alguien",
+       "example": "Este medicamento actúa directamente sobre el sistema nervioso.",
+       "cefr": "B2",
+       "frames": [
+        "actuar sobre algo/alguien"
+       ],
+       "patterns": [
+        {
+         "frame": "actuar sobre algo/alguien",
+         "parts": [
+          {
+           "head": "actuar"
+          },
+          {
+           "word": "sobre"
+          },
+          {
+           "slot": [
+            "thing",
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "4efe4b32-e3d4-5757-bb2e-b8b61a6ed53b",
+       "definition": "cumplir una función o un papel determinado en algo",
+       "example": "Un vecino actuó como intermediario entre las dos familias.",
+       "cefr": "B2",
+       "frames": [
+        "actuar como + sust",
+        "actuar de + sust"
+       ],
+       "patterns": [
+        {
+         "frame": "actuar como + sust",
+         "parts": [
+          {
+           "head": "actuar"
+          },
+          {
+           "word": "como"
+          },
+          {
+           "slot": [
+            "noun"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "actuar de + sust",
+         "parts": [
+          {
+           "head": "actuar"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "noun"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "es",
+   "headword": "actuar",
+   "lexemes": [
+    {
+     "id": "f75e8092-3062-5063-a661-61c986dbd600",
+     "homograph": 1,
+     "lemma": "actuar",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "conjugation": "1",
+      "irregular": false,
+      "valency": "Intr",
+      "note": "stress falls on the ú in actúo, actúas, actúa, actúan and in the present subjunctive"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ak.ˈtwaɾ/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ak.ˈtwaɾ/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "actúo",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "1",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       }
+      },
+      {
+       "form": "actúas",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "2",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       }
+      },
+      {
+       "form": "actúa",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "3",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       }
+      },
+      {
+       "form": "actuamos",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "1",
+        "Number": "Plur",
+        "VerbForm": "Fin"
+       }
+      },
+      {
+       "form": "actúan",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Person": "3",
+        "Number": "Plur",
+        "VerbForm": "Fin"
+       }
+      },
+      {
+       "form": "actué",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Past",
+        "Person": "1",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       }
+      },
+      {
+       "form": "actuó",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Past",
+        "Person": "3",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       }
+      },
+      {
+       "form": "actuaré",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Fut",
+        "Person": "1",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       }
+      },
+      {
+       "form": "actúe",
+       "features": {
+        "Mood": "Sub",
+        "Tense": "Pres",
+        "Person": "1",
+        "Number": "Sing",
+        "VerbForm": "Fin"
+       }
+      },
+      {
+       "form": "actuado",
+       "features": {
+        "VerbForm": "Part",
+        "Tense": "Past"
+       }
+      },
+      {
+       "form": "actuando",
+       "features": {
+        "VerbForm": "Ger"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "5e2e2274-9253-573c-ae1c-f2407eca5dd8",
+       "definition": "hacer cosas o comportarse de una manera determinada en una situación",
+       "example": "Tenemos que actuar rápido antes de que sea demasiado tarde.",
+       "cefr": "B1",
+       "frames": [
+        "actuar con algo",
+        "actuar contra algo/alguien"
+       ],
+       "collocations": [
+        "actuar con prudencia",
+        "actuar de buena fe",
+        "actuar rápidamente",
+        "actuar en consecuencia",
+        "actuar por cuenta propia",
+        "forma de actuar"
+       ],
+       "patterns": [
+        {
+         "frame": "actuar con algo",
+         "parts": [
+          {
+           "head": "actuar"
+          },
+          {
+           "word": "con"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "actuar contra algo/alguien",
+         "parts": [
+          {
+           "head": "actuar"
+          },
+          {
+           "word": "contra"
+          },
+          {
+           "slot": [
+            "thing",
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "5aec115f-7a7d-573b-b628-ee7386945e37",
+       "definition": "representar un papel en el teatro o el cine, o presentar un espectáculo ante el público",
+       "example": "Esta noche actúa en el teatro municipal una compañía muy conocida.",
+       "cefr": "A2",
+       "frames": [
+        "actuar en algo"
+       ],
+       "collocations": [
+        "actuar en una película",
+        "actuar en directo",
+        "actuar en el escenario"
+       ],
+       "patterns": [
+        {
+         "frame": "actuar en algo",
+         "parts": [
+          {
+           "head": "actuar"
+          },
+          {
+           "word": "en"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "2be60f14-7c86-5d51-ad9a-a6e48adde3d4",
+       "definition": "producir un efecto sobre algo o sobre alguien",
+       "example": "Este medicamento actúa directamente sobre el sistema nervioso.",
+       "cefr": "B2",
+       "frames": [
+        "actuar sobre algo/alguien"
+       ],
+       "patterns": [
+        {
+         "frame": "actuar sobre algo/alguien",
+         "parts": [
+          {
+           "head": "actuar"
+          },
+          {
+           "word": "sobre"
+          },
+          {
+           "slot": [
+            "thing",
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "4efe4b32-e3d4-5757-bb2e-b8b61a6ed53b",
+       "definition": "cumplir una función o un papel determinado en algo",
+       "example": "Un vecino actuó como intermediario entre las dos familias.",
+       "cefr": "B2",
+       "frames": [
+        "actuar como + sust",
+        "actuar de + sust"
+       ],
+       "patterns": [
+        {
+         "frame": "actuar como + sust",
+         "parts": [
+          {
+           "head": "actuar"
+          },
+          {
+           "word": "como"
+          },
+          {
+           "slot": [
+            "noun"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "actuar de + sust",
+         "parts": [
+          {
+           "head": "actuar"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "noun"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  }
+ },
+ "comunista": {
+  "kind": "pos",
+  "where": "lexeme 2",
+  "was": "persona que defiende la doctrina política que quiere suprimir la propiedad privada",
+  "example": "Durante aquella dictadura, muchos comunistas tuvieron que vivir en el exilio.",
+  "pos": "NOUN",
+  "now": "taken out",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "es",
+   "headword": "comunista",
+   "lexemes": [
+    {
+     "id": "49447ca5-b204-5e34-941c-5e00226efc56",
+     "homograph": 1,
+     "lemma": "comunista",
+     "pos": "ADJ",
+     "kind": "word",
+     "grammar": {
+      "note": "same form for masculine and feminine; plural comunistas"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ko.mu.ˈnis.ta/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ko.mu.ˈnis.ta/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "1abfbb46-3af6-5463-9f24-4fff183568d2",
+       "definition": "de la doctrina política que quiere suprimir la propiedad privada y las clases sociales",
+       "example": "El partido comunista obtuvo pocos votos en las últimas elecciones.",
+       "cefr": "B1",
+       "collocations": [
+        "partido comunista",
+        "régimen comunista",
+        "ideología comunista",
+        "país comunista",
+        "bloque comunista"
+       ]
+      },
+      {
+       "id": "8b6ced9f-7e2b-5469-98e6-ed55dbcd62d8",
+       "definition": "que defiende la doctrina política que quiere suprimir la propiedad privada",
+       "example": "Mi abuelo era comunista y nunca cambió de ideas.",
+       "cefr": "B1",
+       "antonyms": [
+        {
+         "lemma": "anticomunista",
+         "pos": "ADJ"
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "comunismo",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "es",
+   "headword": "comunista",
+   "lexemes": [
+    {
+     "id": "49447ca5-b204-5e34-941c-5e00226efc56",
+     "homograph": 1,
+     "lemma": "comunista",
+     "pos": "ADJ",
+     "kind": "word",
+     "grammar": {
+      "note": "same form for masculine and feminine; plural comunistas"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ko.mu.ˈnis.ta/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ko.mu.ˈnis.ta/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "1abfbb46-3af6-5463-9f24-4fff183568d2",
+       "definition": "de la doctrina política que quiere suprimir la propiedad privada y las clases sociales",
+       "example": "El partido comunista obtuvo pocos votos en las últimas elecciones.",
+       "cefr": "B1",
+       "collocations": [
+        "partido comunista",
+        "régimen comunista",
+        "ideología comunista",
+        "país comunista",
+        "bloque comunista"
+       ]
+      },
+      {
+       "id": "8b6ced9f-7e2b-5469-98e6-ed55dbcd62d8",
+       "definition": "que defiende la doctrina política que quiere suprimir la propiedad privada",
+       "example": "Mi abuelo era comunista y nunca cambió de ideas.",
+       "cefr": "B1",
+       "antonyms": [
+        {
+         "lemma": "anticomunista",
+         "pos": "ADJ"
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "comunismo",
+       "pos": "NOUN"
+      }
+     ]
+    },
+    {
+     "id": "82e46494-6a21-5099-ad23-438a4db757bf",
+     "homograph": 1,
+     "lemma": "comunista",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Com",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ko.mu.ˈnis.ta/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ko.mu.ˈnis.ta/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "c96751bf-6262-5119-92db-da6f90e82f5a",
+       "definition": "persona que defiende la doctrina política que quiere suprimir la propiedad privada",
+       "example": "Durante aquella dictadura, muchos comunistas tuvieron que vivir en el exilio.",
+       "cefr": "B1",
+       "antonyms": [
+        {
+         "lemma": "anticomunista",
+         "pos": "NOUN"
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "comunismo",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  }
+ },
+ "afuera": {
+  "kind": "pos",
+  "where": "lexeme 2",
+  "was": "se usa para ordenar a alguien que salga o se vaya de un lugar",
+  "example": "¡Afuera, todos, que vamos a cerrar la tienda ahora mismo!",
+  "pos": "INTJ",
+  "now": "taken out",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "es",
+   "headword": "afuera",
+   "lexemes": [
+    {
+     "id": "de21cdf0-b78d-5e57-824b-1d24276daf12",
+     "homograph": 1,
+     "lemma": "afuera",
+     "pos": "ADV",
+     "kind": "word",
+     "grammar": {
+      "invariable": true
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/a.ˈfwe.ɾa/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/a.ˈfwe.ɾa/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "822bd30c-51dd-53db-88cd-dce27b29269d",
+       "definition": "en la parte exterior de un lugar, no dentro de él",
+       "example": "Los niños están jugando afuera porque hace muy buen tiempo.",
+       "cefr": "A2",
+       "frames": [
+        "afuera de algo"
+       ],
+       "collocations": [
+        "allá afuera",
+        "ahí afuera",
+        "de afuera",
+        "esperar afuera",
+        "comer afuera"
+       ],
+       "regions": [
+        {
+         "variety": "es-419",
+         "extent": "mainly"
+        }
+       ],
+       "grammar": {
+        "note": "in Spain fuera is usual for place, and fuera de algo rather than afuera de algo"
+       },
+       "antonyms": [
+        {
+         "lemma": "adentro",
+         "pos": "ADV"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "afuera de algo",
+         "parts": [
+          {
+           "head": "afuera"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "667c6329-b9f2-57b0-a41e-bd4923e5d2f4",
+       "definition": "hacia la parte exterior de un lugar",
+       "example": "Sal afuera un momento, que quiero enseñarte algo.",
+       "cefr": "A2",
+       "collocations": [
+        "salir afuera",
+        "ir afuera",
+        "hacia afuera",
+        "para afuera",
+        "echar afuera"
+       ],
+       "antonyms": [
+        {
+         "lemma": "adentro",
+         "pos": "ADV"
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "fuera",
+       "pos": "ADV"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "es",
+   "headword": "afuera",
+   "lexemes": [
+    {
+     "id": "de21cdf0-b78d-5e57-824b-1d24276daf12",
+     "homograph": 1,
+     "lemma": "afuera",
+     "pos": "ADV",
+     "kind": "word",
+     "grammar": {
+      "invariable": true
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/a.ˈfwe.ɾa/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/a.ˈfwe.ɾa/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "822bd30c-51dd-53db-88cd-dce27b29269d",
+       "definition": "en la parte exterior de un lugar, no dentro de él",
+       "example": "Los niños están jugando afuera porque hace muy buen tiempo.",
+       "cefr": "A2",
+       "frames": [
+        "afuera de algo"
+       ],
+       "collocations": [
+        "allá afuera",
+        "ahí afuera",
+        "de afuera",
+        "esperar afuera",
+        "comer afuera"
+       ],
+       "regions": [
+        {
+         "variety": "es-419",
+         "extent": "mainly"
+        }
+       ],
+       "grammar": {
+        "note": "in Spain fuera is usual for place, and fuera de algo rather than afuera de algo"
+       },
+       "antonyms": [
+        {
+         "lemma": "adentro",
+         "pos": "ADV"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "afuera de algo",
+         "parts": [
+          {
+           "head": "afuera"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "667c6329-b9f2-57b0-a41e-bd4923e5d2f4",
+       "definition": "hacia la parte exterior de un lugar",
+       "example": "Sal afuera un momento, que quiero enseñarte algo.",
+       "cefr": "A2",
+       "collocations": [
+        "salir afuera",
+        "ir afuera",
+        "hacia afuera",
+        "para afuera",
+        "echar afuera"
+       ],
+       "antonyms": [
+        {
+         "lemma": "adentro",
+         "pos": "ADV"
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "fuera",
+       "pos": "ADV"
+      }
+     ]
+    },
+    {
+     "id": "a26cc8f7-26f0-58b4-9658-797d0b059b26",
+     "homograph": 1,
+     "lemma": "afuera",
+     "pos": "INTJ",
+     "kind": "word",
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/a.ˈfwe.ɾa/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/a.ˈfwe.ɾa/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "dc1c63d6-681c-5d7f-80db-5e7175aab08d",
+       "definition": "se usa para ordenar a alguien que salga o se vaya de un lugar",
+       "example": "¡Afuera, todos, que vamos a cerrar la tienda ahora mismo!",
+       "cefr": "B1"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  }
+ },
+ "costa": {
+  "kind": "collocation",
+  "where": "lexeme 1 senses 1 and 2",
+  "was": "each its own collocations",
+  "now": "the two lists changed over",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "es",
+   "headword": "costa",
+   "lexemes": [
+    {
+     "id": "8a416e3e-f833-5216-83b9-b93e1e2560db",
+     "homograph": 1,
+     "lemma": "costa",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ˈkos.ta/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ˈkos.ta/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "15478f1e-1a19-534e-bdd7-0ecd6c7190fd",
+       "definition": "orilla del mar y tierra que está cerca de ella",
+       "example": "Cada verano alquilamos una casa pequeña en la costa.",
+       "cefr": "A2",
+       "collocations": [
+        "a toda costa",
+        "vivir a costa de"
+       ]
+      },
+      {
+       "id": "baeb7a30-3b5a-53e2-ade9-a9d6fc0b0893",
+       "definition": "precio, gasto o esfuerzo que supone conseguir algo",
+       "example": "Está dispuesto a ganar el campeonato a toda costa.",
+       "cefr": "B2",
+       "frames": [
+        "a costa de algo/alguien"
+       ],
+       "collocations": [
+        "la costa mediterránea",
+        "la costa atlántica",
+        "pueblo de la costa",
+        "a lo largo de la costa",
+        "ir a la costa",
+        "frente a la costa"
+       ],
+       "grammar": {
+        "number": "Sing",
+        "note": "almost only in a costa de and a toda costa"
+       },
+       "patterns": [
+        {
+         "frame": "a costa de algo/alguien",
+         "parts": [
+          {
+           "word": "a"
+          },
+          {
+           "head": "costa"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing",
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "b830dde2-c9bd-5af6-9b03-47e8c5055073",
+       "definition": "gastos que causa un juicio y que paga una de las partes",
+       "example": "El juez condenó a la empresa a pagar las costas del proceso.",
+       "cefr": "C1",
+       "collocations": [
+        "condenar en costas",
+        "pagar las costas"
+       ],
+       "grammar": {
+        "number": "Plur"
+       },
+       "labels": {
+        "domain": "law"
+       }
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "costar",
+       "pos": "VERB",
+       "senses": [
+        2,
+        3
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "es",
+   "headword": "costa",
+   "lexemes": [
+    {
+     "id": "8a416e3e-f833-5216-83b9-b93e1e2560db",
+     "homograph": 1,
+     "lemma": "costa",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ˈkos.ta/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ˈkos.ta/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "15478f1e-1a19-534e-bdd7-0ecd6c7190fd",
+       "definition": "orilla del mar y tierra que está cerca de ella",
+       "example": "Cada verano alquilamos una casa pequeña en la costa.",
+       "cefr": "A2",
+       "collocations": [
+        "la costa mediterránea",
+        "la costa atlántica",
+        "pueblo de la costa",
+        "a lo largo de la costa",
+        "ir a la costa",
+        "frente a la costa"
+       ]
+      },
+      {
+       "id": "baeb7a30-3b5a-53e2-ade9-a9d6fc0b0893",
+       "definition": "precio, gasto o esfuerzo que supone conseguir algo",
+       "example": "Está dispuesto a ganar el campeonato a toda costa.",
+       "cefr": "B2",
+       "frames": [
+        "a costa de algo/alguien"
+       ],
+       "collocations": [
+        "a toda costa",
+        "vivir a costa de"
+       ],
+       "grammar": {
+        "number": "Sing",
+        "note": "almost only in a costa de and a toda costa"
+       },
+       "patterns": [
+        {
+         "frame": "a costa de algo/alguien",
+         "parts": [
+          {
+           "word": "a"
+          },
+          {
+           "head": "costa"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing",
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "b830dde2-c9bd-5af6-9b03-47e8c5055073",
+       "definition": "gastos que causa un juicio y que paga una de las partes",
+       "example": "El juez condenó a la empresa a pagar las costas del proceso.",
+       "cefr": "C1",
+       "collocations": [
+        "condenar en costas",
+        "pagar las costas"
+       ],
+       "grammar": {
+        "number": "Plur"
+       },
+       "labels": {
+        "domain": "law"
+       }
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "costar",
+       "pos": "VERB",
+       "senses": [
+        2,
+        3
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  }
+ },
+ "ante": {
+  "kind": "collocation",
+  "where": "lexeme 1 senses 1 and 2",
+  "was": "each its own collocations",
+  "now": "the two lists changed over",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "es",
+   "headword": "ante",
+   "lexemes": [
+    {
+     "id": "db759d27-7dee-51ce-b847-04d2008328e7",
+     "homograph": 1,
+     "lemma": "ante",
+     "pos": "ADP",
+     "kind": "word",
+     "grammar": {
+      "invariable": true
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ˈan.te/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ˈan.te/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "5d1a895e-ce84-54fc-a3d6-44517b8d6ea5",
+       "definition": "en presencia de alguien o delante de algo",
+       "example": "El acusado tuvo que declarar ante el juez esta mañana.",
+       "cefr": "B1",
+       "frames": [
+        "ante algo/alguien"
+       ],
+       "collocations": [
+        "ante la duda",
+        "ante todo",
+        "ante esta situación"
+       ],
+       "patterns": [
+        {
+         "frame": "ante algo/alguien",
+         "parts": [
+          {
+           "head": "ante"
+          },
+          {
+           "slot": [
+            "thing",
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "9736c693-18c9-5f60-8236-f2b4ba632fea",
+       "definition": "frente a una situación o un hecho, como reacción a él",
+       "example": "Ante la falta de lluvia, el pueblo limitó el uso del agua.",
+       "cefr": "B1",
+       "frames": [
+        "ante algo"
+       ],
+       "collocations": [
+        "comparecer ante",
+        "ante notario",
+        "ante los ojos de",
+        "ante el público"
+       ],
+       "patterns": [
+        {
+         "frame": "ante algo",
+         "parts": [
+          {
+           "head": "ante"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "2f353c8b-b742-5f48-8b88-58a6f3b821d3",
+     "homograph": 1,
+     "lemma": "ante",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Mass"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ˈan.te/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ˈan.te/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "172f1bdc-76ed-570a-86b9-0461450f9a82",
+       "definition": "piel curtida de algunos animales, con una superficie suave como el terciopelo",
+       "example": "Me he comprado unas botas de ante para el invierno.",
+       "cefr": "B2",
+       "collocations": [
+        "de ante",
+        "zapatos de ante",
+        "chaqueta de ante"
+       ],
+       "regions": [
+        {
+         "variety": "es-ES",
+         "extent": "mainly"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "es",
+   "headword": "ante",
+   "lexemes": [
+    {
+     "id": "db759d27-7dee-51ce-b847-04d2008328e7",
+     "homograph": 1,
+     "lemma": "ante",
+     "pos": "ADP",
+     "kind": "word",
+     "grammar": {
+      "invariable": true
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ˈan.te/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ˈan.te/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "5d1a895e-ce84-54fc-a3d6-44517b8d6ea5",
+       "definition": "en presencia de alguien o delante de algo",
+       "example": "El acusado tuvo que declarar ante el juez esta mañana.",
+       "cefr": "B1",
+       "frames": [
+        "ante algo/alguien"
+       ],
+       "collocations": [
+        "comparecer ante",
+        "ante notario",
+        "ante los ojos de",
+        "ante el público"
+       ],
+       "patterns": [
+        {
+         "frame": "ante algo/alguien",
+         "parts": [
+          {
+           "head": "ante"
+          },
+          {
+           "slot": [
+            "thing",
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "9736c693-18c9-5f60-8236-f2b4ba632fea",
+       "definition": "frente a una situación o un hecho, como reacción a él",
+       "example": "Ante la falta de lluvia, el pueblo limitó el uso del agua.",
+       "cefr": "B1",
+       "frames": [
+        "ante algo"
+       ],
+       "collocations": [
+        "ante la duda",
+        "ante todo",
+        "ante esta situación"
+       ],
+       "patterns": [
+        {
+         "frame": "ante algo",
+         "parts": [
+          {
+           "head": "ante"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "2f353c8b-b742-5f48-8b88-58a6f3b821d3",
+     "homograph": 1,
+     "lemma": "ante",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Mass"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ˈan.te/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ˈan.te/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "172f1bdc-76ed-570a-86b9-0461450f9a82",
+       "definition": "piel curtida de algunos animales, con una superficie suave como el terciopelo",
+       "example": "Me he comprado unas botas de ante para el invierno.",
+       "cefr": "B2",
+       "collocations": [
+        "de ante",
+        "zapatos de ante",
+        "chaqueta de ante"
+       ],
+       "regions": [
+        {
+         "variety": "es-ES",
+         "extent": "mainly"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  }
+ },
+ "ciudadanía": {
+  "kind": "gender",
+  "where": "lexeme 1 grammar",
+  "was": "Fem",
+  "now": "Masc",
+  "tier": "easy",
+  "entry": {
+   "schema": "4",
+   "language": "es",
+   "headword": "ciudadanía",
+   "lexemes": [
+    {
+     "id": "330550dd-697f-5862-b703-e59a4b8121ba",
+     "homograph": 1,
+     "lemma": "ciudadanía",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/θju.da.da.ˈni.a/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/sju.da.da.ˈni.a/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "2c5ae8c5-7eab-53e1-a291-1926d0bb2ac8",
+       "definition": "condición legal de una persona como miembro de un país, con sus derechos y deberes",
+       "example": "Después de diez años en el país, por fin obtuvo la ciudadanía.",
+       "cefr": "B1",
+       "collocations": [
+        "obtener la ciudadanía",
+        "solicitar la ciudadanía",
+        "doble ciudadanía",
+        "adquirir la ciudadanía",
+        "perder la ciudadanía",
+        "carta de ciudadanía"
+       ],
+       "grammar": {
+        "countability": "Count"
+       }
+      },
+      {
+       "id": "d25e1f8c-3346-58a5-b42a-44391449cb65",
+       "definition": "conjunto de las personas que forman la población de un país o de una ciudad",
+       "example": "El gobierno debe explicar sus decisiones a toda la ciudadanía.",
+       "cefr": "B2",
+       "collocations": [
+        "la ciudadanía en general",
+        "participación de la ciudadanía"
+       ],
+       "grammar": {
+        "number": "Sing",
+        "countability": "Mass"
+       }
+      },
+      {
+       "id": "b81b51cc-38b6-5e23-a599-e0569c641a80",
+       "definition": "conducta de quien respeta las normas de convivencia y participa en la vida pública",
+       "example": "En la escuela también se enseñan valores de ciudadanía y respeto.",
+       "cefr": "C1",
+       "collocations": [
+        "educación para la ciudadanía"
+       ],
+       "grammar": {
+        "countability": "Mass"
+       }
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "ciudadano",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "es",
+   "headword": "ciudadanía",
+   "lexemes": [
+    {
+     "id": "330550dd-697f-5862-b703-e59a4b8121ba",
+     "homograph": 1,
+     "lemma": "ciudadanía",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/θju.da.da.ˈni.a/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/sju.da.da.ˈni.a/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "2c5ae8c5-7eab-53e1-a291-1926d0bb2ac8",
+       "definition": "condición legal de una persona como miembro de un país, con sus derechos y deberes",
+       "example": "Después de diez años en el país, por fin obtuvo la ciudadanía.",
+       "cefr": "B1",
+       "collocations": [
+        "obtener la ciudadanía",
+        "solicitar la ciudadanía",
+        "doble ciudadanía",
+        "adquirir la ciudadanía",
+        "perder la ciudadanía",
+        "carta de ciudadanía"
+       ],
+       "grammar": {
+        "countability": "Count"
+       }
+      },
+      {
+       "id": "d25e1f8c-3346-58a5-b42a-44391449cb65",
+       "definition": "conjunto de las personas que forman la población de un país o de una ciudad",
+       "example": "El gobierno debe explicar sus decisiones a toda la ciudadanía.",
+       "cefr": "B2",
+       "collocations": [
+        "la ciudadanía en general",
+        "participación de la ciudadanía"
+       ],
+       "grammar": {
+        "number": "Sing",
+        "countability": "Mass"
+       }
+      },
+      {
+       "id": "b81b51cc-38b6-5e23-a599-e0569c641a80",
+       "definition": "conducta de quien respeta las normas de convivencia y participa en la vida pública",
+       "example": "En la escuela también se enseñan valores de ciudadanía y respeto.",
+       "cefr": "C1",
+       "collocations": [
+        "educación para la ciudadanía"
+       ],
+       "grammar": {
+        "countability": "Mass"
+       }
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "ciudadano",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  }
+ },
+ "leído": {
+  "kind": "stress",
+  "where": "lexeme 1 said",
+  "was": "/le.ˈi.do/",
+  "now": "/le.i.ˈdo/",
+  "tier": "easy",
+  "entry": {
+   "schema": "4",
+   "language": "es",
+   "headword": "leído",
+   "lexemes": [
+    {
+     "id": "e24d05ac-501b-50a0-a4a5-3f5b1db7a7e1",
+     "homograph": 1,
+     "lemma": "leído",
+     "pos": "ADJ",
+     "kind": "word",
+     "grammar": {
+      "comparable": true,
+      "note": "said of a person; feminine leída"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/le.i.ˈdo/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/le.i.ˈdo/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "0f9227c2-ac79-5216-84be-1a88404c7c42",
+       "definition": "que ha dedicado mucho tiempo a los libros y tiene amplios conocimientos",
+       "example": "Su abuelo era un hombre muy leído y con una memoria prodigiosa.",
+       "cefr": "C1",
+       "collocations": [
+        "muy leído",
+        "leído y escribido"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "leer",
+       "pos": "VERB"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "es",
+   "headword": "leído",
+   "lexemes": [
+    {
+     "id": "e24d05ac-501b-50a0-a4a5-3f5b1db7a7e1",
+     "homograph": 1,
+     "lemma": "leído",
+     "pos": "ADJ",
+     "kind": "word",
+     "grammar": {
+      "comparable": true,
+      "note": "said of a person; feminine leída"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/le.ˈi.do/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/le.ˈi.do/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "0f9227c2-ac79-5216-84be-1a88404c7c42",
+       "definition": "que ha dedicado mucho tiempo a los libros y tiene amplios conocimientos",
+       "example": "Su abuelo era un hombre muy leído y con una memoria prodigiosa.",
+       "cefr": "C1",
+       "collocations": [
+        "muy leído",
+        "leído y escribido"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "leer",
+       "pos": "VERB"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  }
+ },
+ "marina": {
+  "kind": "countability",
+  "where": "lexeme 1 grammar",
+  "was": "Count",
+  "now": "Mass",
+  "tier": "easy",
+  "entry": {
+   "schema": "4",
+   "language": "es",
+   "headword": "marina",
+   "lexemes": [
+    {
+     "id": "ca9c151c-98f6-5608-acf2-e24b9d87afed",
+     "homograph": 1,
+     "lemma": "marina",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Mass"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ma.ˈɾi.na/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ma.ˈɾi.na/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "92fded88-4bf8-5cf9-abc0-da1d45d34766",
+       "definition": "conjunto de los barcos de un país y de las personas que sirven en ellos",
+       "example": "Mi abuelo sirvió en la marina durante más de veinte años.",
+       "cefr": "B1",
+       "grammar": {
+        "number": "Sing",
+        "mainly": [
+         "number"
+        ],
+        "note": "often written Marina for a country's navy"
+       },
+       "collocations": [
+        "marina de guerra",
+        "marina mercante",
+        "infantería de marina",
+        "oficial de marina",
+        "entrar en la marina"
+       ]
+      },
+      {
+       "id": "3fe199f4-cda7-5f5c-a87f-52f1a3e71566",
+       "definition": "cuadro o pintura que representa el mar o la costa",
+       "example": "En el salón tienen colgada una marina con barcos de vela.",
+       "cefr": "C1",
+       "labels": {
+        "domain": "art"
+       },
+       "collocations": [
+        "pintar una marina"
+       ]
+      },
+      {
+       "id": "9e5c4fcc-c89b-56eb-8988-8ae5510e7432",
+       "definition": "zona de tierra que está junto al mar",
+       "example": "Pasaremos el verano en un pueblo de la marina.",
+       "cefr": "C1",
+       "labels": {
+        "rare": true
+       }
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "marino",
+       "pos": "ADJ"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "es",
+   "headword": "marina",
+   "lexemes": [
+    {
+     "id": "ca9c151c-98f6-5608-acf2-e24b9d87afed",
+     "homograph": 1,
+     "lemma": "marina",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ma.ˈɾi.na/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ma.ˈɾi.na/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "92fded88-4bf8-5cf9-abc0-da1d45d34766",
+       "definition": "conjunto de los barcos de un país y de las personas que sirven en ellos",
+       "example": "Mi abuelo sirvió en la marina durante más de veinte años.",
+       "cefr": "B1",
+       "grammar": {
+        "number": "Sing",
+        "mainly": [
+         "number"
+        ],
+        "note": "often written Marina for a country's navy"
+       },
+       "collocations": [
+        "marina de guerra",
+        "marina mercante",
+        "infantería de marina",
+        "oficial de marina",
+        "entrar en la marina"
+       ]
+      },
+      {
+       "id": "3fe199f4-cda7-5f5c-a87f-52f1a3e71566",
+       "definition": "cuadro o pintura que representa el mar o la costa",
+       "example": "En el salón tienen colgada una marina con barcos de vela.",
+       "cefr": "C1",
+       "labels": {
+        "domain": "art"
+       },
+       "collocations": [
+        "pintar una marina"
+       ]
+      },
+      {
+       "id": "9e5c4fcc-c89b-56eb-8988-8ae5510e7432",
+       "definition": "zona de tierra que está junto al mar",
+       "example": "Pasaremos el verano en un pueblo de la marina.",
+       "cefr": "C1",
+       "labels": {
+        "rare": true
+       }
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "marino",
+       "pos": "ADJ"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  }
+ },
+ "maría": {
+  "kind": "example",
+  "where": "lexeme 1 senses 1 and 2",
+  "was": "each its own example",
+  "now": "the two changed over",
+  "tier": "easy",
+  "entry": {
+   "schema": "4",
+   "language": "es",
+   "headword": "maría",
+   "lexemes": [
+    {
+     "id": "9efa66e2-98b4-5a12-94db-b5168309b545",
+     "homograph": 1,
+     "lemma": "María",
+     "pos": "PROPN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ma.ˈɾi.a/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ma.ˈɾi.a/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "801b581f-8902-5149-8520-3d5d9ce35e53",
+       "definition": "nombre de mujer muy frecuente en los países de habla hispana",
+       "example": "La iglesia del pueblo está dedicada a la Virgen María.",
+       "cefr": "A1"
+      },
+      {
+       "id": "2f1c2776-fa05-532d-b496-53600f9b0b81",
+       "definition": "madre de Jesús, venerada por los cristianos",
+       "example": "En mi clase hay tres niñas que se llaman María.",
+       "cefr": "B1",
+       "labels": {
+        "domain": "religion"
+       },
+       "collocations": [
+        "la Virgen María",
+        "Santa María",
+        "Ave María"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "e7a641e0-28b1-545a-ba14-8f4c3b6fdd4c",
+     "homograph": 1,
+     "lemma": "maría",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ma.ˈɾi.a/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ma.ˈɾi.a/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "02fdbecb-eeca-526e-94a3-e038ce4f478d",
+       "definition": "droga que se fuma, hecha con hojas secas de cáñamo",
+       "example": "Lo multaron por llevar un poco de maría en el bolsillo.",
+       "cefr": "B2",
+       "grammar": {
+        "countability": "Mass"
+       },
+       "labels": {
+        "formality": "slang"
+       },
+       "regions": [
+        {
+         "variety": "es-ES",
+         "extent": "mainly"
+        }
+       ],
+       "collocations": [
+        "fumar maría",
+        "un porro de maría"
+       ]
+      },
+      {
+       "id": "414c0f45-b209-5c27-bffb-8e7c257cbb90",
+       "definition": "asignatura muy fácil de aprobar en un centro de enseñanza",
+       "example": "Todos dicen que esa optativa es una maría.",
+       "cefr": "B2",
+       "labels": {
+        "formality": "informal",
+        "domain": "education"
+       },
+       "regions": [
+        {
+         "variety": "es-ES",
+         "extent": "only"
+        }
+       ],
+       "collocations": [
+        "ser una maría"
+       ],
+       "grammar": {
+        "countability": "Count"
+       }
+      },
+      {
+       "id": "f88321b0-1118-52f3-95f9-ca5908d62cdc",
+       "definition": "galleta redonda, fina y sencilla, hecha con harina, azúcar y aceite",
+       "example": "Para merendar, mojo unas marías en un vaso de leche.",
+       "cefr": "B1",
+       "regions": [
+        {
+         "variety": "es-ES",
+         "extent": "mainly"
+        }
+       ],
+       "collocations": [
+        "galleta maría"
+       ],
+       "grammar": {
+        "countability": "Count"
+       }
+      },
+      {
+       "id": "42191158-06ec-5a2e-8724-e159953868f2",
+       "definition": "mujer indígena que vende productos en la calle o pide dinero en la ciudad",
+       "example": "En la esquina del mercado una maría vende dulces de amaranto.",
+       "cefr": "C1",
+       "labels": {
+        "attitude": [
+         "derogatory"
+        ],
+        "formality": "informal"
+       },
+       "regions": [
+        {
+         "variety": "es-MX",
+         "extent": "only"
+        }
+       ],
+       "grammar": {
+        "countability": "Count"
+       }
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "es",
+   "headword": "maría",
+   "lexemes": [
+    {
+     "id": "9efa66e2-98b4-5a12-94db-b5168309b545",
+     "homograph": 1,
+     "lemma": "María",
+     "pos": "PROPN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ma.ˈɾi.a/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ma.ˈɾi.a/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "801b581f-8902-5149-8520-3d5d9ce35e53",
+       "definition": "nombre de mujer muy frecuente en los países de habla hispana",
+       "example": "En mi clase hay tres niñas que se llaman María.",
+       "cefr": "A1"
+      },
+      {
+       "id": "2f1c2776-fa05-532d-b496-53600f9b0b81",
+       "definition": "madre de Jesús, venerada por los cristianos",
+       "example": "La iglesia del pueblo está dedicada a la Virgen María.",
+       "cefr": "B1",
+       "labels": {
+        "domain": "religion"
+       },
+       "collocations": [
+        "la Virgen María",
+        "Santa María",
+        "Ave María"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "e7a641e0-28b1-545a-ba14-8f4c3b6fdd4c",
+     "homograph": 1,
+     "lemma": "maría",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem"
+     },
+     "pronunciations": [
+      {
+       "variety": "es-ES",
+       "ipa": "/ma.ˈɾi.a/"
+      },
+      {
+       "variety": "es-MX",
+       "ipa": "/ma.ˈɾi.a/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "02fdbecb-eeca-526e-94a3-e038ce4f478d",
+       "definition": "droga que se fuma, hecha con hojas secas de cáñamo",
+       "example": "Lo multaron por llevar un poco de maría en el bolsillo.",
+       "cefr": "B2",
+       "grammar": {
+        "countability": "Mass"
+       },
+       "labels": {
+        "formality": "slang"
+       },
+       "regions": [
+        {
+         "variety": "es-ES",
+         "extent": "mainly"
+        }
+       ],
+       "collocations": [
+        "fumar maría",
+        "un porro de maría"
+       ]
+      },
+      {
+       "id": "414c0f45-b209-5c27-bffb-8e7c257cbb90",
+       "definition": "asignatura muy fácil de aprobar en un centro de enseñanza",
+       "example": "Todos dicen que esa optativa es una maría.",
+       "cefr": "B2",
+       "labels": {
+        "formality": "informal",
+        "domain": "education"
+       },
+       "regions": [
+        {
+         "variety": "es-ES",
+         "extent": "only"
+        }
+       ],
+       "collocations": [
+        "ser una maría"
+       ],
+       "grammar": {
+        "countability": "Count"
+       }
+      },
+      {
+       "id": "f88321b0-1118-52f3-95f9-ca5908d62cdc",
+       "definition": "galleta redonda, fina y sencilla, hecha con harina, azúcar y aceite",
+       "example": "Para merendar, mojo unas marías en un vaso de leche.",
+       "cefr": "B1",
+       "regions": [
+        {
+         "variety": "es-ES",
+         "extent": "mainly"
+        }
+       ],
+       "collocations": [
+        "galleta maría"
+       ],
+       "grammar": {
+        "countability": "Count"
+       }
+      },
+      {
+       "id": "42191158-06ec-5a2e-8724-e159953868f2",
+       "definition": "mujer indígena que vende productos en la calle o pide dinero en la ciudad",
+       "example": "En la esquina del mercado una maría vende dulces de amaranto.",
+       "cefr": "C1",
+       "labels": {
+        "attitude": [
+         "derogatory"
+        ],
+        "formality": "informal"
+       },
+       "regions": [
+        {
+         "variety": "es-MX",
+         "extent": "only"
+        }
+       ],
+       "grammar": {
+        "countability": "Count"
+       }
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "7155181f910f"
+   }
+  }
+ }
+}

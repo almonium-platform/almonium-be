@@ -1,0 +1,12 @@
+```json
+{"id":11,"findings":[{"fault":"fact","where":"lexeme 1 forms","what":"The listed plural “fantasys” is incorrect.","misleads":true}]}
+{"id":12,"findings":[{"fault":"claim","where":"lexeme 1 sense 3 regions","what":"The insurance sense is chiefly American English.","misleads":true}]}
+{"id":13,"findings":[{"fault":"collocation","where":"lexeme 1 sense 1 collocations","what":"“Would rather prefer” is too uncommon to merit a place in this list.","misleads":false},{"fault":"wording","where":"lexeme 1 sense 2 definition","what":"The legal sense also covers formally bringing charges before a case reaches court.","misleads":true}]}
+{"id":14,"findings":[]}
+{"id":15,"findings":[]}
+{"id":16,"findings":[{"fault":"missing-core","where":"lexeme 1 senses","what":"The general verb sense of moving someone or something from one place to another is missing, as in transferring a patient or a file.","misleads":true},{"fault":"wording","where":"lexeme 2 sense 2 definition","what":"The definition leaves out the act of sending money, which is the use illustrated by “payment by bank transfer.”","misleads":true},{"fault":"wording","where":"lexeme 2 sense 4 definition","what":"An arranged passenger transfer can connect destinations other than an airport and a hotel.","misleads":true},{"fault":"missing-minor","where":"lexeme 2 senses","what":"The noun can also denote a player who has moved to another team.","misleads":true},{"fault":"missing-minor","where":"lexeme 2 senses","what":"The noun can also denote a ticket that lets a passenger continue a journey on another bus or train.","misleads":true}]}
+{"id":17,"findings":[{"fault":"missing-core","where":"lexeme 1 senses","what":"The common sense of a competition or series of contests that determines the champion is missing.","misleads":true}]}
+{"id":18,"findings":[{"fault":"claim","where":"lexeme 1 grammar","what":"The mass-only label excludes ordinary countable uses such as “a mode of transport” and “three operating modes.”","misleads":true}]}
+{"id":19,"findings":[{"fault":"fact","where":"lexeme 1 said","what":"Both transcriptions give the first syllable the long vowel of “seen,” which misrepresents its standard pronunciation.","misleads":true}]}
+{"id":20,"findings":[{"fault":"missing-core","where":"lexemes","what":"The verb is missing, including the common senses of applying paint to a surface and making a picture with paint.","misleads":true}]}
+```

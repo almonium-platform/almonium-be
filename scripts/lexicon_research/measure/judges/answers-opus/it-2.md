@@ -1,0 +1,12 @@
+```json
+{"id": 11, "findings": []}
+{"id": 12, "findings": [{"fault": "missing-minor", "where": "lexeme 1, senses", "what": "Lacks the sense 'the quality of being apt or well chosen' (felicità di un'espressione, di una scelta), which dictionaries such as Treccani and De Mauro list.", "misleads": false}]}
+{"id": 13, "findings": [{"fault": "claim", "where": "lexeme 1, grammar countability", "what": "'pausa' is an ordinary count noun (una pausa, due pause, fare una pausa), not Mass.", "misleads": true}]}
+{"id": 14, "findings": [{"fault": "claim", "where": "lexeme 1, grammar countability", "what": "'sanità' is uncountable in both senses (and the entry itself marks it singular only), so Count is wrong.", "misleads": true}]}
+{"id": 15, "findings": [{"fault": "fact", "where": "lexeme 1, grammar auxiliary", "what": "'assumere' takes avere in compound tenses (ha assunto dieci tecnici); only the pronominal 'assumersi' takes essere.", "misleads": true}]}
+{"id": 16, "findings": [{"fault": "fact", "where": "lexeme 1, said", "what": "The stress is on the penultimate syllable, /re.la.ti.va.ˈmen.te/ relativaménte, not on the final syllable.", "misleads": true}]}
+{"id": 17, "findings": [{"fault": "fact", "where": "lexeme 1, grammar auxiliary", "what": "'comprendere' takes avere in compound tenses (ho compreso), not essere.", "misleads": true}]}
+{"id": 18, "findings": [{"fault": "claim", "where": "lexeme 1 (NOUN), grammar countability", "what": "'rock' as a music genre is used as an uncountable noun (ascoltare rock, il rock italiano), not Count.", "misleads": true}]}
+{"id": 19, "findings": [{"fault": "fact", "where": "lexeme 1, said", "what": "Standard Italian has no open /ɛ/ in unstressed syllables, so the first vowel is /e/: /te.le.vi.ˈzjo.ne/.", "misleads": false}]}
+{"id": 20, "findings": [{"fault": "collocation", "where": "lexeme 1, sense 1 collocations", "what": "\"comandante di bordo; comandante della nave\" belong to the ship/aircraft sense 2, not to the military sense.", "misleads": true}, {"fault": "collocation", "where": "lexeme 1, sense 2 collocations", "what": "\"comandante in capo; comandante supremo; comandante dei vigili; comandante dei carabinieri; comandante della guarnigione\" belong to the military or armed-corps sense 1, not to the ship/aircraft sense.", "misleads": true}]}
+```

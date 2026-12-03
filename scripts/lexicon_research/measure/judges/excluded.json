@@ -1,0 +1,19 @@
+{
+ "en": {"express": "pos, arguable: no learner's dictionary grades the adjective, and the entry keeps the noun and adverb of the same meaning (Oxford, Cambridge, Longman)"},
+ "de": {"viel": "pos, invalid: DWDS has determiner and pronoun use as one entry"},
+ "fr": {"calvados": "mass, invalid: counted as a serving in the entry's own example (un petit calvados), Wiktionnaire and Usito",
+        "bienvenue": "pos, arguable: TLFi, Usito and Larousse put the greeting under the noun",
+        "réduit": "collocation, arguable: the two senses overlap and half the collocations fit either",
+        "composition": "rare, arguable: no dictionary marks the school sense dated (Larousse, TLFi)"},
+ "es": {"mates": "mass, arguable: a plural-only noun (DLE f. pl.), neither Mass nor Count",
+        "pase": "region, arguable: no dictionary records the sense or its region",
+        "comunista": "pos, invalid: DLE has adjective and noun as one (u. t. c. s.)",
+        "afuera": "pos, invalid: the interjection is a minor use of the adverb (DLE sense 3)"},
+ "it": {"cattivo": "pos, arguable: Treccani has the noun as the adjective used as a noun"},
+ "pt": {"verão": "plural, invalid: Priberam and Dicio give verãos beside verões",
+        "web": "mass, arguable: a singular-only name; Dicio gives webs",
+        "juventude": "mass, arguable: juventudes (partidárias) is ordinary, Dicio gives the plural",
+        "marcar": "region, arguable: no dictionary gives the dialling sense a region",
+        "qual": "pos, arguable: Dicio has determiner and pronoun as one class",
+        "fórum": "rare, arguable: Priberam and Dicio list the Roman square first"}
+}

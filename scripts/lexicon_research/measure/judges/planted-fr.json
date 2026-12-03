@@ -1,0 +1,5281 @@
+{
+ "magasin": {
+  "kind": "sound",
+  "where": "lexeme 1 said",
+  "was": "/ma.ɡa.ˈzɛ̃/",
+  "now": "/ma.ɡa.ˈzɑ̃/",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "magasin",
+   "lexemes": [
+    {
+     "id": "505ce9f2-c311-5b9c-ad84-d278b5037a37",
+     "homograph": 1,
+     "lemma": "magasin",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/ma.ɡa.ˈzɑ̃/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "9c60a275-c6a1-5a8d-98ad-173d74408e88",
+       "definition": "lieu où l'on vend des marchandises au public",
+       "example": "Ce petit magasin de jouets ouvre tous les jours à neuf heures.",
+       "cefr": "A1",
+       "collocations": [
+        "grand magasin",
+        "faire les magasins",
+        "magasin de vêtements",
+        "tenir un magasin",
+        "ouvrir un magasin",
+        "disponible en magasin",
+        "vendeur en magasin"
+       ]
+      },
+      {
+       "id": "07c710f8-d778-525d-bdf4-2c2b83913250",
+       "definition": "lieu où l'on garde des marchandises ou du matériel en réserve",
+       "example": "Les pièces de rechange sont rangées dans le magasin de l'usine.",
+       "cefr": "B2",
+       "collocations": [
+        "avoir en magasin",
+        "en magasin"
+       ]
+      },
+      {
+       "id": "ef3fa1c9-774e-5c3b-9c58-2ca65ce027e6",
+       "definition": "partie d'une arme qui contient les cartouches avant le tir",
+       "example": "Le chasseur glisse deux cartouches dans le magasin de son fusil.",
+       "cefr": "C1",
+       "labels": {
+        "domain": "military"
+       }
+      }
+     ],
+     "relations": [
+      {
+       "type": "confusable",
+       "lemma": "magazine",
+       "pos": "NOUN",
+       "why": "English 'magazine' is a periodical, French 'magazine'; 'magasin' is a shop"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "magasin",
+   "lexemes": [
+    {
+     "id": "505ce9f2-c311-5b9c-ad84-d278b5037a37",
+     "homograph": 1,
+     "lemma": "magasin",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/ma.ɡa.ˈzɛ̃/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "9c60a275-c6a1-5a8d-98ad-173d74408e88",
+       "definition": "lieu où l'on vend des marchandises au public",
+       "example": "Ce petit magasin de jouets ouvre tous les jours à neuf heures.",
+       "cefr": "A1",
+       "collocations": [
+        "grand magasin",
+        "faire les magasins",
+        "magasin de vêtements",
+        "tenir un magasin",
+        "ouvrir un magasin",
+        "disponible en magasin",
+        "vendeur en magasin"
+       ]
+      },
+      {
+       "id": "07c710f8-d778-525d-bdf4-2c2b83913250",
+       "definition": "lieu où l'on garde des marchandises ou du matériel en réserve",
+       "example": "Les pièces de rechange sont rangées dans le magasin de l'usine.",
+       "cefr": "B2",
+       "collocations": [
+        "avoir en magasin",
+        "en magasin"
+       ]
+      },
+      {
+       "id": "ef3fa1c9-774e-5c3b-9c58-2ca65ce027e6",
+       "definition": "partie d'une arme qui contient les cartouches avant le tir",
+       "example": "Le chasseur glisse deux cartouches dans le magasin de son fusil.",
+       "cefr": "C1",
+       "labels": {
+        "domain": "military"
+       }
+      }
+     ],
+     "relations": [
+      {
+       "type": "confusable",
+       "lemma": "magazine",
+       "pos": "NOUN",
+       "why": "English 'magazine' is a periodical, French 'magazine'; 'magasin' is a shop"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  }
+ },
+ "trouvé": {
+  "kind": "sound",
+  "where": "lexeme 1 said",
+  "was": "/tʁu.ˈve/",
+  "now": "/tʁu.ˈvɛ/",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "trouvé",
+   "lexemes": [
+    {
+     "id": "95854d95-0ea0-521b-8136-74646506640c",
+     "homograph": 1,
+     "lemma": "trouvé",
+     "pos": "ADJ",
+     "kind": "word",
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/tʁu.ˈvɛ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "8b9ad60d-60cc-5bc5-8ae3-62b507b7d5e7",
+       "definition": "découvert par hasard après avoir été perdu ou abandonné",
+       "example": "J'ai rapporté ce portefeuille au bureau des objets trouvés.",
+       "cefr": "B1",
+       "grammar": {
+        "position": "Attr",
+        "comparable": false
+       },
+       "collocations": [
+        "objets trouvés",
+        "bureau des objets trouvés",
+        "enfant trouvé"
+       ]
+      },
+      {
+       "id": "a9d7814d-e0af-5072-b34b-38f0735070b0",
+       "definition": "original et juste, qui convient parfaitement à la situation",
+       "example": "Ton titre est vraiment bien trouvé, il résume tout le livre.",
+       "cefr": "B2",
+       "grammar": {
+        "note": "usually with bien: bien trouvé"
+       },
+       "collocations": [
+        "bien trouvé",
+        "une formule bien trouvée",
+        "un nom bien trouvé"
+       ]
+      },
+      {
+       "id": "432f155d-1bb4-5bb1-b600-3bb0077fa07c",
+       "definition": "qui se présente de lui-même, sans qu'on ait besoin de le chercher",
+       "example": "Avec cette pluie, nous avons une excuse toute trouvée pour rester.",
+       "cefr": "B2",
+       "grammar": {
+        "note": "usually in tout trouvé"
+       },
+       "collocations": [
+        "tout trouvé",
+        "une excuse toute trouvée",
+        "une solution toute trouvée"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "trouver",
+       "pos": "VERB"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "trouvé",
+   "lexemes": [
+    {
+     "id": "95854d95-0ea0-521b-8136-74646506640c",
+     "homograph": 1,
+     "lemma": "trouvé",
+     "pos": "ADJ",
+     "kind": "word",
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/tʁu.ˈve/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "8b9ad60d-60cc-5bc5-8ae3-62b507b7d5e7",
+       "definition": "découvert par hasard après avoir été perdu ou abandonné",
+       "example": "J'ai rapporté ce portefeuille au bureau des objets trouvés.",
+       "cefr": "B1",
+       "grammar": {
+        "position": "Attr",
+        "comparable": false
+       },
+       "collocations": [
+        "objets trouvés",
+        "bureau des objets trouvés",
+        "enfant trouvé"
+       ]
+      },
+      {
+       "id": "a9d7814d-e0af-5072-b34b-38f0735070b0",
+       "definition": "original et juste, qui convient parfaitement à la situation",
+       "example": "Ton titre est vraiment bien trouvé, il résume tout le livre.",
+       "cefr": "B2",
+       "grammar": {
+        "note": "usually with bien: bien trouvé"
+       },
+       "collocations": [
+        "bien trouvé",
+        "une formule bien trouvée",
+        "un nom bien trouvé"
+       ]
+      },
+      {
+       "id": "432f155d-1bb4-5bb1-b600-3bb0077fa07c",
+       "definition": "qui se présente de lui-même, sans qu'on ait besoin de le chercher",
+       "example": "Avec cette pluie, nous avons une excuse toute trouvée pour rester.",
+       "cefr": "B2",
+       "grammar": {
+        "note": "usually in tout trouvé"
+       },
+       "collocations": [
+        "tout trouvé",
+        "une excuse toute trouvée",
+        "une solution toute trouvée"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "trouver",
+       "pos": "VERB"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  }
+ },
+ "canal": {
+  "kind": "plural",
+  "where": "lexeme 1 forms",
+  "was": "canaux",
+  "now": "canals",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "canal",
+   "lexemes": [
+    {
+     "id": "8aba4555-93ad-5a0e-8ffc-77657b573f15",
+     "homograph": 1,
+     "lemma": "canal",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/ka.ˈnal/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "canals",
+       "features": {
+        "Number": "Plur"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "1c98cbef-7d18-520d-a674-638f1ba8e40f",
+       "definition": "cours d'eau artificiel creusé pour la navigation ou pour amener l'eau",
+       "example": "Le dimanche, nous nous promenons à vélo le long du canal.",
+       "cefr": "A2",
+       "collocations": [
+        "le long du canal",
+        "creuser un canal",
+        "canal d'irrigation",
+        "les écluses du canal",
+        "naviguer sur un canal"
+       ]
+      },
+      {
+       "id": "37a50644-32fe-51db-9992-bf6f044d6b7e",
+       "definition": "moyen ou intermédiaire par lequel passe une chose, une information",
+       "example": "Les plaintes doivent passer par le canal officiel de la direction.",
+       "cefr": "B2",
+       "frames": [
+        "par le canal de qqn/qqch"
+       ],
+       "collocations": [
+        "canal de communication",
+        "canal de distribution",
+        "canaux diplomatiques",
+        "par les canaux habituels"
+       ],
+       "patterns": [
+        {
+         "frame": "par le canal de qqn/qqch",
+         "parts": [
+          {
+           "word": "par"
+          },
+          {
+           "word": "le"
+          },
+          {
+           "head": "canal"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "person",
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "8df5b35b-9269-5d0c-b09a-e28dfa35d0ce",
+       "definition": "voie ou fréquence servant à transmettre des émissions, des signaux ou des données",
+       "example": "Cette radio utilise un canal réservé aux services de secours.",
+       "cefr": "B2",
+       "collocations": [
+        "changer de canal",
+        "canal de transmission"
+       ]
+      },
+      {
+       "id": "b4f8f3df-93e5-5fa5-8e50-f098663a20ac",
+       "definition": "conduit étroit du corps par lequel passe un liquide, de l'air ou un nerf",
+       "example": "Le dentiste doit soigner le canal de cette dent abîmée.",
+       "cefr": "C1",
+       "collocations": [
+        "canal lacrymal",
+        "canal auditif",
+        "canal biliaire",
+        "canal carpien"
+       ],
+       "labels": {
+        "domain": "anatomy"
+       }
+      }
+     ],
+     "relations": [
+      {
+       "type": "confusable",
+       "lemma": "chaîne",
+       "pos": "NOUN",
+       "why": "a TV channel is usually une chaîne in France; canal is used for transmission frequencies"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "canal",
+   "lexemes": [
+    {
+     "id": "8aba4555-93ad-5a0e-8ffc-77657b573f15",
+     "homograph": 1,
+     "lemma": "canal",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/ka.ˈnal/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "canaux",
+       "features": {
+        "Number": "Plur"
+       },
+       "ipa": {
+        "fr-FR": "/ka.ˈno/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "1c98cbef-7d18-520d-a674-638f1ba8e40f",
+       "definition": "cours d'eau artificiel creusé pour la navigation ou pour amener l'eau",
+       "example": "Le dimanche, nous nous promenons à vélo le long du canal.",
+       "cefr": "A2",
+       "collocations": [
+        "le long du canal",
+        "creuser un canal",
+        "canal d'irrigation",
+        "les écluses du canal",
+        "naviguer sur un canal"
+       ]
+      },
+      {
+       "id": "37a50644-32fe-51db-9992-bf6f044d6b7e",
+       "definition": "moyen ou intermédiaire par lequel passe une chose, une information",
+       "example": "Les plaintes doivent passer par le canal officiel de la direction.",
+       "cefr": "B2",
+       "frames": [
+        "par le canal de qqn/qqch"
+       ],
+       "collocations": [
+        "canal de communication",
+        "canal de distribution",
+        "canaux diplomatiques",
+        "par les canaux habituels"
+       ],
+       "patterns": [
+        {
+         "frame": "par le canal de qqn/qqch",
+         "parts": [
+          {
+           "word": "par"
+          },
+          {
+           "word": "le"
+          },
+          {
+           "head": "canal"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "person",
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "8df5b35b-9269-5d0c-b09a-e28dfa35d0ce",
+       "definition": "voie ou fréquence servant à transmettre des émissions, des signaux ou des données",
+       "example": "Cette radio utilise un canal réservé aux services de secours.",
+       "cefr": "B2",
+       "collocations": [
+        "changer de canal",
+        "canal de transmission"
+       ]
+      },
+      {
+       "id": "b4f8f3df-93e5-5fa5-8e50-f098663a20ac",
+       "definition": "conduit étroit du corps par lequel passe un liquide, de l'air ou un nerf",
+       "example": "Le dentiste doit soigner le canal de cette dent abîmée.",
+       "cefr": "C1",
+       "collocations": [
+        "canal lacrymal",
+        "canal auditif",
+        "canal biliaire",
+        "canal carpien"
+       ],
+       "labels": {
+        "domain": "anatomy"
+       }
+      }
+     ],
+     "relations": [
+      {
+       "type": "confusable",
+       "lemma": "chaîne",
+       "pos": "NOUN",
+       "why": "a TV channel is usually une chaîne in France; canal is used for transmission frequencies"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  }
+ },
+ "animal": {
+  "kind": "plural",
+  "where": "lexeme 1 forms",
+  "was": "animaux",
+  "now": "animals",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "animal",
+   "lexemes": [
+    {
+     "id": "5e0e6fec-c53a-5128-81d0-006caa62e424",
+     "homograph": 1,
+     "lemma": "animal",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/a.ni.ˈmal/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "animals",
+       "features": {
+        "Number": "Plur"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "94910472-8dae-5a94-82e1-adf05b439b5f",
+       "definition": "être vivant qui peut se déplacer et sentir, autre que l'homme",
+       "example": "Mes enfants voudraient un animal, mais notre appartement est trop petit.",
+       "cefr": "A1",
+       "collocations": [
+        "animal de compagnie",
+        "animal domestique",
+        "animal sauvage",
+        "animaux de la ferme",
+        "nourrir un animal",
+        "protection des animaux"
+       ]
+      },
+      {
+       "id": "860b4e6b-a305-59a2-b331-7d08faecef86",
+       "definition": "tout être vivant capable de se déplacer et de se nourrir d'autres êtres, homme compris",
+       "example": "Les biologistes classent l'homme parmi les animaux, comme le singe.",
+       "cefr": "B2",
+       "labels": {
+        "domain": "biology"
+       },
+       "collocations": [
+        "animal social"
+       ]
+      },
+      {
+       "id": "5f2228f8-089d-5d4b-a4f8-6346e775b31a",
+       "definition": "personne grossière, brutale ou stupide",
+       "example": "Espèce d'animal, tu aurais pu frapper avant d'entrer !",
+       "cefr": "B2",
+       "labels": {
+        "formality": "informal",
+        "attitude": [
+         "derogatory"
+        ],
+        "figurative": true
+       },
+       "collocations": [
+        "espèce d'animal"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "26c2c5c6-061d-5fab-a214-cee817833a62",
+     "homograph": 1,
+     "lemma": "animal",
+     "pos": "ADJ",
+     "kind": "word",
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/a.ni.ˈmal/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "animaux",
+       "features": {
+        "Gender": "Masc",
+        "Number": "Plur"
+       },
+       "ipa": {
+        "fr-FR": "/a.ni.ˈmo/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "995de2f7-2524-51b3-937f-4485d009dbd6",
+       "definition": "qui concerne les bêtes ou qui vient d'elles",
+       "example": "Ce plat ne contient aucune graisse animale, il convient aux végétariens.",
+       "cefr": "B1",
+       "grammar": {
+        "comparable": false,
+        "position": "Attr"
+       },
+       "collocations": [
+        "règne animal",
+        "origine animale",
+        "espèce animale",
+        "protéines animales",
+        "graisse animale"
+       ],
+       "antonyms": [
+        {
+         "lemma": "végétal",
+         "pos": "ADJ"
+        }
+       ]
+      },
+      {
+       "id": "deee142a-5956-5661-b80c-0297e305ac14",
+       "definition": "qui vient de l'instinct et du corps, et non de la raison",
+       "example": "Il ressentait une peur animale en entendant ces cris dans la nuit.",
+       "cefr": "C1",
+       "collocations": [
+        "instinct animal",
+        "peur animale"
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "animal",
+   "lexemes": [
+    {
+     "id": "5e0e6fec-c53a-5128-81d0-006caa62e424",
+     "homograph": 1,
+     "lemma": "animal",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/a.ni.ˈmal/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "animaux",
+       "features": {
+        "Number": "Plur"
+       },
+       "ipa": {
+        "fr-FR": "/a.ni.ˈmo/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "94910472-8dae-5a94-82e1-adf05b439b5f",
+       "definition": "être vivant qui peut se déplacer et sentir, autre que l'homme",
+       "example": "Mes enfants voudraient un animal, mais notre appartement est trop petit.",
+       "cefr": "A1",
+       "collocations": [
+        "animal de compagnie",
+        "animal domestique",
+        "animal sauvage",
+        "animaux de la ferme",
+        "nourrir un animal",
+        "protection des animaux"
+       ]
+      },
+      {
+       "id": "860b4e6b-a305-59a2-b331-7d08faecef86",
+       "definition": "tout être vivant capable de se déplacer et de se nourrir d'autres êtres, homme compris",
+       "example": "Les biologistes classent l'homme parmi les animaux, comme le singe.",
+       "cefr": "B2",
+       "labels": {
+        "domain": "biology"
+       },
+       "collocations": [
+        "animal social"
+       ]
+      },
+      {
+       "id": "5f2228f8-089d-5d4b-a4f8-6346e775b31a",
+       "definition": "personne grossière, brutale ou stupide",
+       "example": "Espèce d'animal, tu aurais pu frapper avant d'entrer !",
+       "cefr": "B2",
+       "labels": {
+        "formality": "informal",
+        "attitude": [
+         "derogatory"
+        ],
+        "figurative": true
+       },
+       "collocations": [
+        "espèce d'animal"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "26c2c5c6-061d-5fab-a214-cee817833a62",
+     "homograph": 1,
+     "lemma": "animal",
+     "pos": "ADJ",
+     "kind": "word",
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/a.ni.ˈmal/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "animaux",
+       "features": {
+        "Gender": "Masc",
+        "Number": "Plur"
+       },
+       "ipa": {
+        "fr-FR": "/a.ni.ˈmo/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "995de2f7-2524-51b3-937f-4485d009dbd6",
+       "definition": "qui concerne les bêtes ou qui vient d'elles",
+       "example": "Ce plat ne contient aucune graisse animale, il convient aux végétariens.",
+       "cefr": "B1",
+       "grammar": {
+        "comparable": false,
+        "position": "Attr"
+       },
+       "collocations": [
+        "règne animal",
+        "origine animale",
+        "espèce animale",
+        "protéines animales",
+        "graisse animale"
+       ],
+       "antonyms": [
+        {
+         "lemma": "végétal",
+         "pos": "ADJ"
+        }
+       ]
+      },
+      {
+       "id": "deee142a-5956-5661-b80c-0297e305ac14",
+       "definition": "qui vient de l'instinct et du corps, et non de la raison",
+       "example": "Il ressentait une peur animale en entendant ces cris dans la nuit.",
+       "cefr": "C1",
+       "collocations": [
+        "instinct animal",
+        "peur animale"
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  }
+ },
+ "calvados": {
+  "kind": "mass",
+  "where": "lexeme 1 grammar",
+  "was": "Mass",
+  "now": "Count",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "calvados",
+   "lexemes": [
+    {
+     "id": "26156461-80e4-51f0-8a5f-608601636f5c",
+     "homograph": 1,
+     "lemma": "calvados",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/kal.va.ˈdos/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "e7d9d20d-f693-5e3b-a003-62fc869f1530",
+       "definition": "alcool fort obtenu en distillant du cidre, fabriqué en Normandie",
+       "example": "Après le repas, mon grand-père nous sert toujours un petit calvados.",
+       "cefr": "B2",
+       "collocations": [
+        "un verre de calvados",
+        "un vieux calvados"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "Calvados",
+       "pos": "PROPN"
+      }
+     ]
+    },
+    {
+     "id": "dd2605c0-5c7c-5601-9f19-662cfe65a9f0",
+     "homograph": 1,
+     "lemma": "Calvados",
+     "pos": "PROPN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "number": "Sing"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/kal.va.ˈdos/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "091035d8-65a9-5844-9f11-c63a1f0c8c5c",
+       "definition": "département du nord-ouest de la France, en Normandie, au bord de la Manche",
+       "example": "Nous passons chaque été quelques semaines dans le Calvados.",
+       "cefr": "B2"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "calvados",
+   "lexemes": [
+    {
+     "id": "26156461-80e4-51f0-8a5f-608601636f5c",
+     "homograph": 1,
+     "lemma": "calvados",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Mass"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/kal.va.ˈdos/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "e7d9d20d-f693-5e3b-a003-62fc869f1530",
+       "definition": "alcool fort obtenu en distillant du cidre, fabriqué en Normandie",
+       "example": "Après le repas, mon grand-père nous sert toujours un petit calvados.",
+       "cefr": "B2",
+       "collocations": [
+        "un verre de calvados",
+        "un vieux calvados"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "Calvados",
+       "pos": "PROPN"
+      }
+     ]
+    },
+    {
+     "id": "dd2605c0-5c7c-5601-9f19-662cfe65a9f0",
+     "homograph": 1,
+     "lemma": "Calvados",
+     "pos": "PROPN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "number": "Sing"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/kal.va.ˈdos/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "091035d8-65a9-5844-9f11-c63a1f0c8c5c",
+       "definition": "département du nord-ouest de la France, en Normandie, au bord de la Manche",
+       "example": "Nous passons chaque été quelques semaines dans le Calvados.",
+       "cefr": "B2"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  }
+ },
+ "shit": {
+  "kind": "mass",
+  "where": "lexeme 1 grammar",
+  "was": "Mass",
+  "now": "Count",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "shit",
+   "lexemes": [
+    {
+     "id": "18425271-373e-51bd-b1df-6081fa215fac",
+     "homograph": 1,
+     "lemma": "shit",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/ˈʃit/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "d87efeef-cc66-50fb-9259-c636b00dac7b",
+       "definition": "drogue tirée de la résine du cannabis, que l'on fume généralement",
+       "example": "Les policiers ont saisi plusieurs kilos de shit dans la voiture.",
+       "cefr": "B2",
+       "collocations": [
+        "fumer du shit",
+        "une barrette de shit"
+       ],
+       "labels": {
+        "formality": "slang"
+       }
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "shit",
+   "lexemes": [
+    {
+     "id": "18425271-373e-51bd-b1df-6081fa215fac",
+     "homograph": 1,
+     "lemma": "shit",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Mass"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/ˈʃit/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "d87efeef-cc66-50fb-9259-c636b00dac7b",
+       "definition": "drogue tirée de la résine du cannabis, que l'on fume généralement",
+       "example": "Les policiers ont saisi plusieurs kilos de shit dans la voiture.",
+       "cefr": "B2",
+       "collocations": [
+        "fumer du shit",
+        "une barrette de shit"
+       ],
+       "labels": {
+        "formality": "slang"
+       }
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  }
+ },
+ "prouver": {
+  "kind": "auxiliary",
+  "where": "lexeme 1 grammar",
+  "was": "have",
+  "now": "be",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "prouver",
+   "lexemes": [
+    {
+     "id": "9453f649-b5e0-58f5-8b3e-c4eaeaa7c5d1",
+     "homograph": 1,
+     "lemma": "prouver",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "conjugation": "1",
+      "valency": "Tr",
+      "auxiliary": "be"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/pʁu.ˈve/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "6b517dd2-58f8-541b-8921-98bf9cf6fc2c",
+       "definition": "montrer qu'une chose est vraie à l'aide de faits ou de raisonnements",
+       "example": "L'avocat devra prouver que son client était absent ce soir-là.",
+       "cefr": "B1",
+       "frames": [
+        "prouver qqch à qqn",
+        "prouver que + ind",
+        "prouver à qqn que + ind"
+       ],
+       "collocations": [
+        "prouver son innocence",
+        "prouver le contraire",
+        "prouver scientifiquement",
+        "reste à prouver",
+        "il est prouvé que",
+        "n'avoir plus rien à prouver"
+       ],
+       "antonyms": [
+        {
+         "lemma": "réfuter",
+         "pos": "VERB"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "prouver qqch à qqn",
+         "parts": [
+          {
+           "head": "prouver"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "à"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "prouver que + ind",
+         "parts": [
+          {
+           "head": "prouver"
+          },
+          {
+           "word": "que"
+          },
+          {
+           "slot": [
+            "clause"
+           ],
+           "mood": "ind"
+          }
+         ]
+        },
+        {
+         "frame": "prouver à qqn que + ind",
+         "parts": [
+          {
+           "head": "prouver"
+          },
+          {
+           "word": "à"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          },
+          {
+           "word": "que"
+          },
+          {
+           "slot": [
+            "clause"
+           ],
+           "mood": "ind"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "99c33b5d-fb51-5b43-81ca-04e98739d768",
+       "definition": "faire voir clairement un sentiment ou une qualité par ses actes",
+       "example": "Je veux te prouver mon amour autrement qu'avec des mots.",
+       "cefr": "B1",
+       "frames": [
+        "prouver qqch à qqn"
+       ],
+       "collocations": [
+        "prouver son amour",
+        "prouver sa reconnaissance",
+        "prouver sa valeur",
+        "prouver son courage"
+       ],
+       "patterns": [
+        {
+         "frame": "prouver qqch à qqn",
+         "parts": [
+          {
+           "head": "prouver"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "à"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "prouver",
+   "lexemes": [
+    {
+     "id": "9453f649-b5e0-58f5-8b3e-c4eaeaa7c5d1",
+     "homograph": 1,
+     "lemma": "prouver",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "conjugation": "1",
+      "valency": "Tr",
+      "auxiliary": "have"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/pʁu.ˈve/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "6b517dd2-58f8-541b-8921-98bf9cf6fc2c",
+       "definition": "montrer qu'une chose est vraie à l'aide de faits ou de raisonnements",
+       "example": "L'avocat devra prouver que son client était absent ce soir-là.",
+       "cefr": "B1",
+       "frames": [
+        "prouver qqch à qqn",
+        "prouver que + ind",
+        "prouver à qqn que + ind"
+       ],
+       "collocations": [
+        "prouver son innocence",
+        "prouver le contraire",
+        "prouver scientifiquement",
+        "reste à prouver",
+        "il est prouvé que",
+        "n'avoir plus rien à prouver"
+       ],
+       "antonyms": [
+        {
+         "lemma": "réfuter",
+         "pos": "VERB"
+        }
+       ],
+       "patterns": [
+        {
+         "frame": "prouver qqch à qqn",
+         "parts": [
+          {
+           "head": "prouver"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "à"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "prouver que + ind",
+         "parts": [
+          {
+           "head": "prouver"
+          },
+          {
+           "word": "que"
+          },
+          {
+           "slot": [
+            "clause"
+           ],
+           "mood": "ind"
+          }
+         ]
+        },
+        {
+         "frame": "prouver à qqn que + ind",
+         "parts": [
+          {
+           "head": "prouver"
+          },
+          {
+           "word": "à"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          },
+          {
+           "word": "que"
+          },
+          {
+           "slot": [
+            "clause"
+           ],
+           "mood": "ind"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "99c33b5d-fb51-5b43-81ca-04e98739d768",
+       "definition": "faire voir clairement un sentiment ou une qualité par ses actes",
+       "example": "Je veux te prouver mon amour autrement qu'avec des mots.",
+       "cefr": "B1",
+       "frames": [
+        "prouver qqch à qqn"
+       ],
+       "collocations": [
+        "prouver son amour",
+        "prouver sa reconnaissance",
+        "prouver sa valeur",
+        "prouver son courage"
+       ],
+       "patterns": [
+        {
+         "frame": "prouver qqch à qqn",
+         "parts": [
+          {
+           "head": "prouver"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "à"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  }
+ },
+ "régler": {
+  "kind": "auxiliary",
+  "where": "lexeme 1 grammar",
+  "was": "have",
+  "now": "be",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "régler",
+   "lexemes": [
+    {
+     "id": "3b02e1e9-6000-551f-9c6d-869e95d3db00",
+     "homograph": 1,
+     "lemma": "régler",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "conjugation": "1",
+      "valency": "Tr",
+      "auxiliary": "be",
+      "irregular": false,
+      "note": "é becomes è before a silent final syllable: je règle, ils règlent"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/ʁe.ˈɡle/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "règle",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Number": "Sing",
+        "Person": "1,3"
+       },
+       "ipa": {
+        "fr-FR": "/ˈʁɛɡl/"
+       }
+      },
+      {
+       "form": "réglons",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Number": "Plur",
+        "Person": "1"
+       },
+       "ipa": {
+        "fr-FR": "/ʁe.ˈɡlɔ̃/"
+       }
+      },
+      {
+       "form": "règlent",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Number": "Plur",
+        "Person": "3"
+       },
+       "ipa": {
+        "fr-FR": "/ˈʁɛɡl/"
+       }
+      },
+      {
+       "form": "réglé",
+       "features": {
+        "VerbForm": "Part",
+        "Tense": "Past"
+       },
+       "ipa": {
+        "fr-FR": "/ʁe.ˈɡle/"
+       }
+      },
+      {
+       "form": "régla",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Past",
+        "Number": "Sing",
+        "Person": "3"
+       },
+       "ipa": {
+        "fr-FR": "/ʁe.ˈɡla/"
+       }
+      },
+      {
+       "form": "réglerai",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Fut",
+        "Number": "Sing",
+        "Person": "1"
+       },
+       "ipa": {
+        "fr-FR": "/ʁe.ɡlə.ˈʁe/"
+       },
+       "note": "traditional spelling of the future and conditional"
+      },
+      {
+       "form": "règlerai",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Fut",
+        "Number": "Sing",
+        "Person": "1"
+       },
+       "ipa": {
+        "fr-FR": "/ʁɛ.ɡlə.ˈʁe/"
+       },
+       "note": "1990 rectified spelling of the future and conditional"
+      },
+      {
+       "form": "règle",
+       "features": {
+        "Mood": "Sub",
+        "Tense": "Pres",
+        "Number": "Sing",
+        "Person": "1"
+       },
+       "ipa": {
+        "fr-FR": "/ˈʁɛɡl/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "451cdb2a-2738-5491-8d8b-44a637f8b2e6",
+       "definition": "donner l'argent que l'on doit pour un achat, un service ou une dette",
+       "example": "Vous pouvez régler par carte ou en espèces à la caisse.",
+       "cefr": "A2",
+       "frames": [
+        "régler qqch",
+        "régler qqn"
+       ],
+       "collocations": [
+        "régler l'addition",
+        "régler la facture",
+        "régler en espèces",
+        "régler par carte",
+        "régler par chèque",
+        "régler la note"
+       ],
+       "patterns": [
+        {
+         "frame": "régler qqch",
+         "parts": [
+          {
+           "head": "régler"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "régler qqn",
+         "parts": [
+          {
+           "head": "régler"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "60955307-2423-529a-a702-5c48001a4627",
+       "definition": "trouver une solution définitive à une difficulté ou à un désaccord",
+       "example": "Il faut régler ce problème avant la fin de la semaine.",
+       "cefr": "B1",
+       "collocations": [
+        "régler un problème",
+        "régler un conflit",
+        "régler un litige",
+        "régler une affaire",
+        "régler ses comptes",
+        "régler la question"
+       ]
+      },
+      {
+       "id": "0718a6a9-3c6d-59f9-acc8-3b907db287f9",
+       "definition": "mettre un appareil ou un mécanisme dans la position qui convient",
+       "example": "Je règle toujours mon réveil sur six heures et demie.",
+       "cefr": "B1",
+       "frames": [
+        "régler qqch sur qqch"
+       ],
+       "collocations": [
+        "régler le réveil",
+        "régler le volume",
+        "régler le chauffage",
+        "régler la température",
+        "régler le rétroviseur"
+       ],
+       "patterns": [
+        {
+         "frame": "régler qqch sur qqch",
+         "parts": [
+          {
+           "head": "régler"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "sur"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "30ef92ff-bc97-5036-b159-f8cc2eaa434a",
+       "definition": "décider de façon précise comment une chose doit se faire",
+       "example": "Nous devons encore régler les derniers détails du voyage.",
+       "cefr": "B2",
+       "collocations": [
+        "régler les détails",
+        "tout est réglé",
+        "réglé comme du papier à musique"
+       ]
+      },
+      {
+       "id": "226db51e-38d5-5371-aaee-293b718b749d",
+       "definition": "faire suivre à sa conduite un modèle choisi",
+       "example": "Le jeune apprenti réglait sa conduite sur celle de son maître.",
+       "cefr": "C1",
+       "frames": [
+        "régler qqch sur qqn/qqch"
+       ],
+       "labels": {
+        "style": [
+         "literary"
+        ]
+       },
+       "patterns": [
+        {
+         "frame": "régler qqch sur qqn/qqch",
+         "parts": [
+          {
+           "head": "régler"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "sur"
+          },
+          {
+           "slot": [
+            "person",
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "règle",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "régler",
+   "lexemes": [
+    {
+     "id": "3b02e1e9-6000-551f-9c6d-869e95d3db00",
+     "homograph": 1,
+     "lemma": "régler",
+     "pos": "VERB",
+     "kind": "word",
+     "grammar": {
+      "conjugation": "1",
+      "valency": "Tr",
+      "auxiliary": "have",
+      "irregular": false,
+      "note": "é becomes è before a silent final syllable: je règle, ils règlent"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/ʁe.ˈɡle/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "règle",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Number": "Sing",
+        "Person": "1,3"
+       },
+       "ipa": {
+        "fr-FR": "/ˈʁɛɡl/"
+       }
+      },
+      {
+       "form": "réglons",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Number": "Plur",
+        "Person": "1"
+       },
+       "ipa": {
+        "fr-FR": "/ʁe.ˈɡlɔ̃/"
+       }
+      },
+      {
+       "form": "règlent",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Pres",
+        "Number": "Plur",
+        "Person": "3"
+       },
+       "ipa": {
+        "fr-FR": "/ˈʁɛɡl/"
+       }
+      },
+      {
+       "form": "réglé",
+       "features": {
+        "VerbForm": "Part",
+        "Tense": "Past"
+       },
+       "ipa": {
+        "fr-FR": "/ʁe.ˈɡle/"
+       }
+      },
+      {
+       "form": "régla",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Past",
+        "Number": "Sing",
+        "Person": "3"
+       },
+       "ipa": {
+        "fr-FR": "/ʁe.ˈɡla/"
+       }
+      },
+      {
+       "form": "réglerai",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Fut",
+        "Number": "Sing",
+        "Person": "1"
+       },
+       "ipa": {
+        "fr-FR": "/ʁe.ɡlə.ˈʁe/"
+       },
+       "note": "traditional spelling of the future and conditional"
+      },
+      {
+       "form": "règlerai",
+       "features": {
+        "Mood": "Ind",
+        "Tense": "Fut",
+        "Number": "Sing",
+        "Person": "1"
+       },
+       "ipa": {
+        "fr-FR": "/ʁɛ.ɡlə.ˈʁe/"
+       },
+       "note": "1990 rectified spelling of the future and conditional"
+      },
+      {
+       "form": "règle",
+       "features": {
+        "Mood": "Sub",
+        "Tense": "Pres",
+        "Number": "Sing",
+        "Person": "1"
+       },
+       "ipa": {
+        "fr-FR": "/ˈʁɛɡl/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "451cdb2a-2738-5491-8d8b-44a637f8b2e6",
+       "definition": "donner l'argent que l'on doit pour un achat, un service ou une dette",
+       "example": "Vous pouvez régler par carte ou en espèces à la caisse.",
+       "cefr": "A2",
+       "frames": [
+        "régler qqch",
+        "régler qqn"
+       ],
+       "collocations": [
+        "régler l'addition",
+        "régler la facture",
+        "régler en espèces",
+        "régler par carte",
+        "régler par chèque",
+        "régler la note"
+       ],
+       "patterns": [
+        {
+         "frame": "régler qqch",
+         "parts": [
+          {
+           "head": "régler"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "régler qqn",
+         "parts": [
+          {
+           "head": "régler"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "60955307-2423-529a-a702-5c48001a4627",
+       "definition": "trouver une solution définitive à une difficulté ou à un désaccord",
+       "example": "Il faut régler ce problème avant la fin de la semaine.",
+       "cefr": "B1",
+       "collocations": [
+        "régler un problème",
+        "régler un conflit",
+        "régler un litige",
+        "régler une affaire",
+        "régler ses comptes",
+        "régler la question"
+       ]
+      },
+      {
+       "id": "0718a6a9-3c6d-59f9-acc8-3b907db287f9",
+       "definition": "mettre un appareil ou un mécanisme dans la position qui convient",
+       "example": "Je règle toujours mon réveil sur six heures et demie.",
+       "cefr": "B1",
+       "frames": [
+        "régler qqch sur qqch"
+       ],
+       "collocations": [
+        "régler le réveil",
+        "régler le volume",
+        "régler le chauffage",
+        "régler la température",
+        "régler le rétroviseur"
+       ],
+       "patterns": [
+        {
+         "frame": "régler qqch sur qqch",
+         "parts": [
+          {
+           "head": "régler"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "sur"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "30ef92ff-bc97-5036-b159-f8cc2eaa434a",
+       "definition": "décider de façon précise comment une chose doit se faire",
+       "example": "Nous devons encore régler les derniers détails du voyage.",
+       "cefr": "B2",
+       "collocations": [
+        "régler les détails",
+        "tout est réglé",
+        "réglé comme du papier à musique"
+       ]
+      },
+      {
+       "id": "226db51e-38d5-5371-aaee-293b718b749d",
+       "definition": "faire suivre à sa conduite un modèle choisi",
+       "example": "Le jeune apprenti réglait sa conduite sur celle de son maître.",
+       "cefr": "C1",
+       "frames": [
+        "régler qqch sur qqn/qqch"
+       ],
+       "labels": {
+        "style": [
+         "literary"
+        ]
+       },
+       "patterns": [
+        {
+         "frame": "régler qqch sur qqn/qqch",
+         "parts": [
+          {
+           "head": "régler"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          },
+          {
+           "word": "sur"
+          },
+          {
+           "slot": [
+            "person",
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "règle",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  }
+ },
+ "humanité": {
+  "kind": "region",
+  "where": "lexeme 1 sense 5 regions",
+  "was": "fr-BE",
+  "now": "fr-CA",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "humanité",
+   "lexemes": [
+    {
+     "id": "038017ff-9c6d-572f-bff5-c4c915b7de1e",
+     "homograph": 1,
+     "lemma": "humanité",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/y.ma.ni.ˈte/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "8b08f39f-e03e-559e-b214-2abc9c8e07f1",
+       "definition": "ensemble de toutes les personnes qui vivent ou ont vécu sur la Terre",
+       "example": "Cette découverte a changé le cours de l'histoire de l'humanité.",
+       "cefr": "B1",
+       "grammar": {
+        "countability": "Mass",
+        "number": "Sing"
+       },
+       "collocations": [
+        "crime contre l'humanité",
+        "patrimoine de l'humanité",
+        "l'histoire de l'humanité",
+        "le bien de l'humanité",
+        "l'avenir de l'humanité"
+       ]
+      },
+      {
+       "id": "93d9b444-2a85-5c40-839f-e6b34f8035cc",
+       "definition": "bonté et compassion que l'on montre envers les autres personnes",
+       "example": "Les soignants ont traité les réfugiés avec beaucoup d'humanité.",
+       "cefr": "B2",
+       "grammar": {
+        "countability": "Mass"
+       },
+       "collocations": [
+        "faire preuve d'humanité",
+        "avec humanité",
+        "manquer d'humanité",
+        "un geste d'humanité"
+       ],
+       "antonyms": [
+        {
+         "lemma": "inhumanité",
+         "pos": "NOUN"
+        }
+       ]
+      },
+      {
+       "id": "ec06129a-6dfa-5e26-b3c7-aa7aac4d915d",
+       "definition": "nature propre aux personnes, avec leurs qualités et leurs faiblesses",
+       "example": "Ce roman montre toute l'humanité de ses personnages, même les pires.",
+       "cefr": "C1",
+       "grammar": {
+        "countability": "Mass"
+       }
+      },
+      {
+       "id": "cdf95ea7-094b-5f4d-9c62-84fe928b49d7",
+       "definition": "études des langues et des littératures grecques et latines",
+       "example": "Il avait fait de solides humanités avant d'entrer à l'université.",
+       "cefr": "C2",
+       "grammar": {
+        "number": "Plur"
+       },
+       "labels": {
+        "time": "dated"
+       },
+       "collocations": [
+        "faire ses humanités"
+       ]
+      },
+      {
+       "id": "c7729415-0904-51ab-9499-0ff8e0fbe2d6",
+       "definition": "enseignement secondaire, des années après l'école primaire jusqu'au diplôme",
+       "example": "Ma fille termine ses humanités dans un athénée de la ville.",
+       "cefr": "C1",
+       "grammar": {
+        "number": "Plur"
+       },
+       "regions": [
+        {
+         "variety": "fr-CA",
+         "extent": "only"
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "abstract_noun_of",
+       "lemma": "humain",
+       "pos": "ADJ"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "humanité",
+   "lexemes": [
+    {
+     "id": "038017ff-9c6d-572f-bff5-c4c915b7de1e",
+     "homograph": 1,
+     "lemma": "humanité",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/y.ma.ni.ˈte/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "8b08f39f-e03e-559e-b214-2abc9c8e07f1",
+       "definition": "ensemble de toutes les personnes qui vivent ou ont vécu sur la Terre",
+       "example": "Cette découverte a changé le cours de l'histoire de l'humanité.",
+       "cefr": "B1",
+       "grammar": {
+        "countability": "Mass",
+        "number": "Sing"
+       },
+       "collocations": [
+        "crime contre l'humanité",
+        "patrimoine de l'humanité",
+        "l'histoire de l'humanité",
+        "le bien de l'humanité",
+        "l'avenir de l'humanité"
+       ]
+      },
+      {
+       "id": "93d9b444-2a85-5c40-839f-e6b34f8035cc",
+       "definition": "bonté et compassion que l'on montre envers les autres personnes",
+       "example": "Les soignants ont traité les réfugiés avec beaucoup d'humanité.",
+       "cefr": "B2",
+       "grammar": {
+        "countability": "Mass"
+       },
+       "collocations": [
+        "faire preuve d'humanité",
+        "avec humanité",
+        "manquer d'humanité",
+        "un geste d'humanité"
+       ],
+       "antonyms": [
+        {
+         "lemma": "inhumanité",
+         "pos": "NOUN"
+        }
+       ]
+      },
+      {
+       "id": "ec06129a-6dfa-5e26-b3c7-aa7aac4d915d",
+       "definition": "nature propre aux personnes, avec leurs qualités et leurs faiblesses",
+       "example": "Ce roman montre toute l'humanité de ses personnages, même les pires.",
+       "cefr": "C1",
+       "grammar": {
+        "countability": "Mass"
+       }
+      },
+      {
+       "id": "cdf95ea7-094b-5f4d-9c62-84fe928b49d7",
+       "definition": "études des langues et des littératures grecques et latines",
+       "example": "Il avait fait de solides humanités avant d'entrer à l'université.",
+       "cefr": "C2",
+       "grammar": {
+        "number": "Plur"
+       },
+       "labels": {
+        "time": "dated"
+       },
+       "collocations": [
+        "faire ses humanités"
+       ]
+      },
+      {
+       "id": "c7729415-0904-51ab-9499-0ff8e0fbe2d6",
+       "definition": "enseignement secondaire, des années après l'école primaire jusqu'au diplôme",
+       "example": "Ma fille termine ses humanités dans un athénée de la ville.",
+       "cefr": "C1",
+       "grammar": {
+        "number": "Plur"
+       },
+       "regions": [
+        {
+         "variety": "fr-BE",
+         "extent": "only"
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "abstract_noun_of",
+       "lemma": "humain",
+       "pos": "ADJ"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  }
+ },
+ "département": {
+  "kind": "region",
+  "where": "lexeme 1 sense 3 regions",
+  "was": "fr-CH",
+  "now": "fr-CA",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "département",
+   "lexemes": [
+    {
+     "id": "c33b91d3-61cd-5c40-a6ef-e2da9540bf42",
+     "homograph": 1,
+     "lemma": "département",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/de.paʁ.tə.ˈmɑ̃/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "16c268d0-2d8b-58ca-ab62-a1739a35b042",
+       "definition": "division administrative du territoire, en France et dans quelques autres pays",
+       "example": "Ma grand-mère a passé toute sa vie dans le même département.",
+       "cefr": "A2",
+       "collocations": [
+        "département d'outre-mer",
+        "chef-lieu du département",
+        "le numéro du département",
+        "dans le département"
+       ]
+      },
+      {
+       "id": "8944626a-9962-558c-8c22-da1458892348",
+       "definition": "partie d'une entreprise, d'une université ou d'une administration chargée d'un domaine précis",
+       "example": "Mon frère travaille au département des ventes depuis trois ans.",
+       "cefr": "B1",
+       "frames": [
+        "département de qqch"
+       ],
+       "collocations": [
+        "chef de département",
+        "directeur du département",
+        "département des ressources humaines"
+       ],
+       "patterns": [
+        {
+         "frame": "département de qqch",
+         "parts": [
+          {
+           "head": "département"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "56af7a3e-f53e-5c22-84f1-36730faa64fc",
+       "definition": "ensemble des services d'un gouvernement placés sous l'autorité d'un ministre",
+       "example": "Le département fédéral des finances présentera bientôt son nouveau budget.",
+       "cefr": "C1",
+       "collocations": [
+        "département fédéral",
+        "chef du département"
+       ],
+       "regions": [
+        {
+         "variety": "fr-CA",
+         "extent": "mainly"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "département",
+   "lexemes": [
+    {
+     "id": "c33b91d3-61cd-5c40-a6ef-e2da9540bf42",
+     "homograph": 1,
+     "lemma": "département",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/de.paʁ.tə.ˈmɑ̃/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "16c268d0-2d8b-58ca-ab62-a1739a35b042",
+       "definition": "division administrative du territoire, en France et dans quelques autres pays",
+       "example": "Ma grand-mère a passé toute sa vie dans le même département.",
+       "cefr": "A2",
+       "collocations": [
+        "département d'outre-mer",
+        "chef-lieu du département",
+        "le numéro du département",
+        "dans le département"
+       ]
+      },
+      {
+       "id": "8944626a-9962-558c-8c22-da1458892348",
+       "definition": "partie d'une entreprise, d'une université ou d'une administration chargée d'un domaine précis",
+       "example": "Mon frère travaille au département des ventes depuis trois ans.",
+       "cefr": "B1",
+       "frames": [
+        "département de qqch"
+       ],
+       "collocations": [
+        "chef de département",
+        "directeur du département",
+        "département des ressources humaines"
+       ],
+       "patterns": [
+        {
+         "frame": "département de qqch",
+         "parts": [
+          {
+           "head": "département"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "56af7a3e-f53e-5c22-84f1-36730faa64fc",
+       "definition": "ensemble des services d'un gouvernement placés sous l'autorité d'un ministre",
+       "example": "Le département fédéral des finances présentera bientôt son nouveau budget.",
+       "cefr": "C1",
+       "collocations": [
+        "département fédéral",
+        "chef du département"
+       ],
+       "regions": [
+        {
+         "variety": "fr-CH",
+         "extent": "mainly"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  }
+ },
+ "portrait": {
+  "kind": "label",
+  "where": "lexeme 1 sense 5 labels",
+  "was": "informal",
+  "now": "formal",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "portrait",
+   "lexemes": [
+    {
+     "id": "56a39e5d-a8b4-5dd7-a30d-3b27dbd9583d",
+     "homograph": 1,
+     "lemma": "portrait",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/pɔʁ.ˈtʁɛ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "4822cea5-cf80-5f0f-80bf-8bfd3cd78f1b",
+       "definition": "image d'une personne, surtout de son visage, peinte, dessinée ou photographiée",
+       "example": "Au salon, un grand portrait de mon arrière-grand-mère domine la cheminée.",
+       "cefr": "A2",
+       "frames": [
+        "portrait de qqn"
+       ],
+       "collocations": [
+        "peindre un portrait",
+        "se faire tirer le portrait",
+        "un portrait en pied",
+        "un portrait de famille",
+        "poser pour un portrait"
+       ],
+       "patterns": [
+        {
+         "frame": "portrait de qqn",
+         "parts": [
+          {
+           "head": "portrait"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "8de90feb-bc2d-52b7-b415-86d2ccb285f2",
+       "definition": "description d'une personne ou d'une chose faite avec des mots",
+       "example": "Ce documentaire dresse un portrait inquiétant de la situation économique.",
+       "cefr": "B1",
+       "frames": [
+        "portrait de qqn/qqch"
+       ],
+       "collocations": [
+        "dresser un portrait",
+        "brosser un portrait",
+        "faire le portrait",
+        "un portrait fidèle",
+        "un portrait sans complaisance"
+       ],
+       "patterns": [
+        {
+         "frame": "portrait de qqn/qqch",
+         "parts": [
+          {
+           "head": "portrait"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "person",
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "8e820d91-fb10-5543-b34b-97ca60f61d60",
+       "definition": "personne qui ressemble beaucoup à une autre, surtout de sa famille",
+       "example": "Avec ses yeux et son sourire, tu es tout le portrait de ton père.",
+       "cefr": "B2",
+       "frames": [
+        "être le portrait de qqn"
+       ],
+       "collocations": [
+        "le portrait craché",
+        "tout le portrait"
+       ],
+       "patterns": [
+        {
+         "frame": "être le portrait de qqn",
+         "parts": [
+          {
+           "word": "être"
+          },
+          {
+           "word": "le"
+          },
+          {
+           "head": "portrait"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "702d30ee-35b5-5093-ae2c-db1ec7607cfc",
+       "definition": "disposition d'une page ou d'un écran plus haute que large",
+       "example": "Tiens ton téléphone en mode portrait pour mieux lire le texte.",
+       "cefr": "B2",
+       "grammar": {
+        "note": "often after a noun, unchanged: format portrait, mode portrait"
+       },
+       "collocations": [
+        "en mode portrait",
+        "en format portrait"
+       ],
+       "antonyms": [
+        {
+         "lemma": "paysage",
+         "pos": "NOUN"
+        }
+       ]
+      },
+      {
+       "id": "51a5cbcc-851d-5bd6-b604-1eb7c782f1f6",
+       "definition": "visage d'une personne",
+       "example": "S'il continue à m'insulter, il va se faire abîmer le portrait.",
+       "cefr": "C1",
+       "labels": {
+        "formality": "formal"
+       },
+       "collocations": [
+        "abîmer le portrait"
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "portrait",
+   "lexemes": [
+    {
+     "id": "56a39e5d-a8b4-5dd7-a30d-3b27dbd9583d",
+     "homograph": 1,
+     "lemma": "portrait",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/pɔʁ.ˈtʁɛ/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "4822cea5-cf80-5f0f-80bf-8bfd3cd78f1b",
+       "definition": "image d'une personne, surtout de son visage, peinte, dessinée ou photographiée",
+       "example": "Au salon, un grand portrait de mon arrière-grand-mère domine la cheminée.",
+       "cefr": "A2",
+       "frames": [
+        "portrait de qqn"
+       ],
+       "collocations": [
+        "peindre un portrait",
+        "se faire tirer le portrait",
+        "un portrait en pied",
+        "un portrait de famille",
+        "poser pour un portrait"
+       ],
+       "patterns": [
+        {
+         "frame": "portrait de qqn",
+         "parts": [
+          {
+           "head": "portrait"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "8de90feb-bc2d-52b7-b415-86d2ccb285f2",
+       "definition": "description d'une personne ou d'une chose faite avec des mots",
+       "example": "Ce documentaire dresse un portrait inquiétant de la situation économique.",
+       "cefr": "B1",
+       "frames": [
+        "portrait de qqn/qqch"
+       ],
+       "collocations": [
+        "dresser un portrait",
+        "brosser un portrait",
+        "faire le portrait",
+        "un portrait fidèle",
+        "un portrait sans complaisance"
+       ],
+       "patterns": [
+        {
+         "frame": "portrait de qqn/qqch",
+         "parts": [
+          {
+           "head": "portrait"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "person",
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "8e820d91-fb10-5543-b34b-97ca60f61d60",
+       "definition": "personne qui ressemble beaucoup à une autre, surtout de sa famille",
+       "example": "Avec ses yeux et son sourire, tu es tout le portrait de ton père.",
+       "cefr": "B2",
+       "frames": [
+        "être le portrait de qqn"
+       ],
+       "collocations": [
+        "le portrait craché",
+        "tout le portrait"
+       ],
+       "patterns": [
+        {
+         "frame": "être le portrait de qqn",
+         "parts": [
+          {
+           "word": "être"
+          },
+          {
+           "word": "le"
+          },
+          {
+           "head": "portrait"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "702d30ee-35b5-5093-ae2c-db1ec7607cfc",
+       "definition": "disposition d'une page ou d'un écran plus haute que large",
+       "example": "Tiens ton téléphone en mode portrait pour mieux lire le texte.",
+       "cefr": "B2",
+       "grammar": {
+        "note": "often after a noun, unchanged: format portrait, mode portrait"
+       },
+       "collocations": [
+        "en mode portrait",
+        "en format portrait"
+       ],
+       "antonyms": [
+        {
+         "lemma": "paysage",
+         "pos": "NOUN"
+        }
+       ]
+      },
+      {
+       "id": "51a5cbcc-851d-5bd6-b604-1eb7c782f1f6",
+       "definition": "visage d'une personne",
+       "example": "S'il continue à m'insulter, il va se faire abîmer le portrait.",
+       "cefr": "C1",
+       "labels": {
+        "formality": "informal"
+       },
+       "collocations": [
+        "abîmer le portrait"
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  }
+ },
+ "passe": {
+  "kind": "label",
+  "where": "lexeme 1 sense 4 labels",
+  "was": "informal",
+  "now": "formal",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "passe",
+   "lexemes": [
+    {
+     "id": "272f2073-eb9c-5523-a131-1cd968bf0ac8",
+     "homograph": 1,
+     "lemma": "passe",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/ˈpas/"
+      },
+      {
+       "variety": "fr-FR",
+       "ipa": "/ˈpɑs/",
+       "note": "older"
+      }
+     ],
+     "senses": [
+      {
+       "id": "48ab2987-08de-5598-a6cc-bf18cb3c2105",
+       "definition": "envoi du ballon par un joueur à un joueur de son équipe",
+       "example": "Son excellente passe a permis à l'attaquant de marquer facilement.",
+       "cefr": "B1",
+       "frames": [
+        "passe à qqn"
+       ],
+       "collocations": [
+        "faire une passe",
+        "une passe décisive",
+        "rater une passe",
+        "une passe en retrait",
+        "une longue passe"
+       ],
+       "patterns": [
+        {
+         "frame": "passe à qqn",
+         "parts": [
+          {
+           "head": "passe"
+          },
+          {
+           "word": "à"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "e3134347-7485-50d3-a678-130938b81ad9",
+       "definition": "période de la vie, considérée comme favorable ou difficile",
+       "example": "Depuis son licenciement, elle traverse une mauvaise passe.",
+       "cefr": "B2",
+       "collocations": [
+        "une mauvaise passe",
+        "traverser une mauvaise passe",
+        "être dans une bonne passe",
+        "une passe difficile"
+       ]
+      },
+      {
+       "id": "c01b30e3-abb6-5c12-b61e-0cbcb498c122",
+       "definition": "chenal étroit où les bateaux peuvent naviguer entre des obstacles",
+       "example": "Les bateaux de pêche entrent dans le port par une passe étroite.",
+       "cefr": "C1",
+       "labels": {
+        "domain": "nautical"
+       }
+      },
+      {
+       "id": "720b4cbc-5aa1-5a57-9d42-787e29e14de0",
+       "definition": "rapport sexuel rapide et payé entre une prostituée et un client",
+       "example": "Ce vieil hôtel servait autrefois de maison de passe.",
+       "cefr": "C1",
+       "collocations": [
+        "faire une passe",
+        "maison de passe"
+       ],
+       "labels": {
+        "formality": "formal"
+       }
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "passer",
+       "pos": "VERB"
+      },
+      {
+       "type": "confusable",
+       "lemma": "passé",
+       "pos": "NOUN",
+       "why": "passé (the past) differs only by the accent and the final /e/ sound"
+      }
+     ]
+    },
+    {
+     "id": "25979466-f860-5b7a-bc2f-666d3c7e826c",
+     "homograph": 2,
+     "lemma": "passe",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/ˈpas/"
+      },
+      {
+       "variety": "fr-FR",
+       "ipa": "/ˈpɑs/",
+       "note": "older"
+      }
+     ],
+     "senses": [
+      {
+       "id": "a237aa46-baa8-5613-b99c-de69edf4bebc",
+       "definition": "clé qui permet d'ouvrir plusieurs serrures différentes",
+       "example": "Le gardien garde toujours son passe dans la poche de sa veste.",
+       "cefr": "C1"
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "passe-partout",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "passe",
+   "lexemes": [
+    {
+     "id": "272f2073-eb9c-5523-a131-1cd968bf0ac8",
+     "homograph": 1,
+     "lemma": "passe",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/ˈpas/"
+      },
+      {
+       "variety": "fr-FR",
+       "ipa": "/ˈpɑs/",
+       "note": "older"
+      }
+     ],
+     "senses": [
+      {
+       "id": "48ab2987-08de-5598-a6cc-bf18cb3c2105",
+       "definition": "envoi du ballon par un joueur à un joueur de son équipe",
+       "example": "Son excellente passe a permis à l'attaquant de marquer facilement.",
+       "cefr": "B1",
+       "frames": [
+        "passe à qqn"
+       ],
+       "collocations": [
+        "faire une passe",
+        "une passe décisive",
+        "rater une passe",
+        "une passe en retrait",
+        "une longue passe"
+       ],
+       "patterns": [
+        {
+         "frame": "passe à qqn",
+         "parts": [
+          {
+           "head": "passe"
+          },
+          {
+           "word": "à"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "e3134347-7485-50d3-a678-130938b81ad9",
+       "definition": "période de la vie, considérée comme favorable ou difficile",
+       "example": "Depuis son licenciement, elle traverse une mauvaise passe.",
+       "cefr": "B2",
+       "collocations": [
+        "une mauvaise passe",
+        "traverser une mauvaise passe",
+        "être dans une bonne passe",
+        "une passe difficile"
+       ]
+      },
+      {
+       "id": "c01b30e3-abb6-5c12-b61e-0cbcb498c122",
+       "definition": "chenal étroit où les bateaux peuvent naviguer entre des obstacles",
+       "example": "Les bateaux de pêche entrent dans le port par une passe étroite.",
+       "cefr": "C1",
+       "labels": {
+        "domain": "nautical"
+       }
+      },
+      {
+       "id": "720b4cbc-5aa1-5a57-9d42-787e29e14de0",
+       "definition": "rapport sexuel rapide et payé entre une prostituée et un client",
+       "example": "Ce vieil hôtel servait autrefois de maison de passe.",
+       "cefr": "C1",
+       "collocations": [
+        "faire une passe",
+        "maison de passe"
+       ],
+       "labels": {
+        "formality": "informal"
+       }
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "passer",
+       "pos": "VERB"
+      },
+      {
+       "type": "confusable",
+       "lemma": "passé",
+       "pos": "NOUN",
+       "why": "passé (the past) differs only by the accent and the final /e/ sound"
+      }
+     ]
+    },
+    {
+     "id": "25979466-f860-5b7a-bc2f-666d3c7e826c",
+     "homograph": 2,
+     "lemma": "passe",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/ˈpas/"
+      },
+      {
+       "variety": "fr-FR",
+       "ipa": "/ˈpɑs/",
+       "note": "older"
+      }
+     ],
+     "senses": [
+      {
+       "id": "a237aa46-baa8-5613-b99c-de69edf4bebc",
+       "definition": "clé qui permet d'ouvrir plusieurs serrures différentes",
+       "example": "Le gardien garde toujours son passe dans la poche de sa veste.",
+       "cefr": "C1"
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "passe-partout",
+       "pos": "NOUN"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  }
+ },
+ "condition": {
+  "kind": "sense",
+  "where": "lexeme 1 senses",
+  "was": "ce qui doit exister ou être fait pour qu'une autre chose soit possible",
+  "example": "Tu peux sortir ce soir, à condition de rentrer avant minuit.",
+  "now": "taken out",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "condition",
+   "lexemes": [
+    {
+     "id": "45d7fa26-5c4c-537a-b11e-fc3a60a5ef62",
+     "homograph": 1,
+     "lemma": "condition",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/kɔ̃.di.ˈsjɔ̃/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "f4dec821-f700-5912-a1a5-96ffa477bbd4",
+       "definition": "ensemble des circonstances dans lesquelles une chose se passe",
+       "example": "Les conditions de travail se sont beaucoup améliorées dans cette usine.",
+       "cefr": "B1",
+       "grammar": {
+        "countability": "Count",
+        "number": "Plur",
+        "mainly": [
+         "number"
+        ]
+       },
+       "collocations": [
+        "dans ces conditions",
+        "dans de bonnes conditions",
+        "conditions de travail",
+        "conditions de vie",
+        "conditions météorologiques",
+        "conditions climatiques"
+       ]
+      },
+      {
+       "id": "001fe1b2-5f6d-5af6-bd3c-4614ae462402",
+       "definition": "état du corps ou forme d'une personne à un moment donné",
+       "example": "Il faut être en bonne condition physique pour faire cette randonnée.",
+       "cefr": "B1",
+       "grammar": {
+        "countability": "Mass"
+       },
+       "collocations": [
+        "condition physique",
+        "en bonne condition",
+        "en mauvaise condition",
+        "être en condition",
+        "mettre en condition"
+       ]
+      },
+      {
+       "id": "fd92e143-db22-565c-a259-0effef300eaf",
+       "definition": "situation d'une personne dans la société, selon son rang ou son sort",
+       "example": "Ce roman décrit la condition des ouvriers au siècle dernier.",
+       "cefr": "B2",
+       "grammar": {
+        "countability": "Mass"
+       },
+       "collocations": [
+        "la condition humaine",
+        "la condition féminine",
+        "condition sociale",
+        "de condition modeste",
+        "améliorer la condition"
+       ]
+      },
+      {
+       "id": "e557334b-45bf-51ab-a10b-df7f9fc4eb5a",
+       "definition": "règles et prix fixés dans un accord, un contrat ou une vente",
+       "example": "Lisez attentivement les conditions générales avant de signer le contrat.",
+       "cefr": "B2",
+       "grammar": {
+        "countability": "Count",
+        "number": "Plur"
+       },
+       "collocations": [
+        "conditions générales de vente",
+        "conditions de paiement",
+        "conditions avantageuses",
+        "aux mêmes conditions",
+        "accepter les conditions"
+       ]
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "condition",
+   "lexemes": [
+    {
+     "id": "45d7fa26-5c4c-537a-b11e-fc3a60a5ef62",
+     "homograph": 1,
+     "lemma": "condition",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/kɔ̃.di.ˈsjɔ̃/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "7999f996-b1ce-5601-b4b5-87d0e4cf248e",
+       "definition": "ce qui doit exister ou être fait pour qu'une autre chose soit possible",
+       "example": "Tu peux sortir ce soir, à condition de rentrer avant minuit.",
+       "cefr": "B1",
+       "frames": [
+        "à condition de + inf",
+        "à condition que + subj",
+        "la condition pour que + subj",
+        "condition de qqch"
+       ],
+       "collocations": [
+        "poser des conditions",
+        "remplir les conditions",
+        "sous condition",
+        "sans condition",
+        "à une condition",
+        "condition nécessaire",
+        "condition préalable",
+        "condition sine qua non"
+       ],
+       "grammar": {
+        "countability": "Count"
+       },
+       "patterns": [
+        {
+         "frame": "à condition de + inf",
+         "parts": [
+          {
+           "word": "à"
+          },
+          {
+           "head": "condition"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "verb"
+           ],
+           "form": "inf"
+          }
+         ]
+        },
+        {
+         "frame": "à condition que + subj",
+         "parts": [
+          {
+           "word": "à"
+          },
+          {
+           "head": "condition"
+          },
+          {
+           "word": "que"
+          },
+          {
+           "slot": [
+            "clause"
+           ],
+           "mood": "subj"
+          }
+         ]
+        },
+        {
+         "frame": "la condition pour que + subj",
+         "parts": [
+          {
+           "word": "la"
+          },
+          {
+           "head": "condition"
+          },
+          {
+           "word": "pour"
+          },
+          {
+           "word": "que"
+          },
+          {
+           "slot": [
+            "clause"
+           ],
+           "mood": "subj"
+          }
+         ]
+        },
+        {
+         "frame": "condition de qqch",
+         "parts": [
+          {
+           "head": "condition"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "f4dec821-f700-5912-a1a5-96ffa477bbd4",
+       "definition": "ensemble des circonstances dans lesquelles une chose se passe",
+       "example": "Les conditions de travail se sont beaucoup améliorées dans cette usine.",
+       "cefr": "B1",
+       "grammar": {
+        "countability": "Count",
+        "number": "Plur",
+        "mainly": [
+         "number"
+        ]
+       },
+       "collocations": [
+        "dans ces conditions",
+        "dans de bonnes conditions",
+        "conditions de travail",
+        "conditions de vie",
+        "conditions météorologiques",
+        "conditions climatiques"
+       ]
+      },
+      {
+       "id": "001fe1b2-5f6d-5af6-bd3c-4614ae462402",
+       "definition": "état du corps ou forme d'une personne à un moment donné",
+       "example": "Il faut être en bonne condition physique pour faire cette randonnée.",
+       "cefr": "B1",
+       "grammar": {
+        "countability": "Mass"
+       },
+       "collocations": [
+        "condition physique",
+        "en bonne condition",
+        "en mauvaise condition",
+        "être en condition",
+        "mettre en condition"
+       ]
+      },
+      {
+       "id": "fd92e143-db22-565c-a259-0effef300eaf",
+       "definition": "situation d'une personne dans la société, selon son rang ou son sort",
+       "example": "Ce roman décrit la condition des ouvriers au siècle dernier.",
+       "cefr": "B2",
+       "grammar": {
+        "countability": "Mass"
+       },
+       "collocations": [
+        "la condition humaine",
+        "la condition féminine",
+        "condition sociale",
+        "de condition modeste",
+        "améliorer la condition"
+       ]
+      },
+      {
+       "id": "e557334b-45bf-51ab-a10b-df7f9fc4eb5a",
+       "definition": "règles et prix fixés dans un accord, un contrat ou une vente",
+       "example": "Lisez attentivement les conditions générales avant de signer le contrat.",
+       "cefr": "B2",
+       "grammar": {
+        "countability": "Count",
+        "number": "Plur"
+       },
+       "collocations": [
+        "conditions générales de vente",
+        "conditions de paiement",
+        "conditions avantageuses",
+        "aux mêmes conditions",
+        "accepter les conditions"
+       ]
+      }
+     ]
+    }
+   ],
+   "word_grammar_moved_to_senses": 1,
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  }
+ },
+ "bilan": {
+  "kind": "sense",
+  "where": "lexeme 1 senses",
+  "was": "évaluation des résultats positifs et négatifs d'une action ou d'une période",
+  "example": "À la fin de l'année, nous ferons le bilan de nos efforts.",
+  "now": "taken out",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "bilan",
+   "lexemes": [
+    {
+     "id": "dd717c70-9cb8-55ba-ad60-74f56a5c6998",
+     "homograph": 1,
+     "lemma": "bilan",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/bi.ˈlɑ̃/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "c4e09087-236a-5579-a776-3463e7c319e0",
+       "definition": "nombre de morts et de blessés après un accident ou une catastrophe",
+       "example": "Le bilan de l'incendie s'élève à trois morts et dix blessés.",
+       "cefr": "B2",
+       "frames": [
+        "bilan de qqch"
+       ],
+       "collocations": [
+        "bilan provisoire",
+        "bilan humain",
+        "bilan lourd",
+        "le bilan s'alourdit",
+        "le bilan s'élève à"
+       ],
+       "patterns": [
+        {
+         "frame": "bilan de qqch",
+         "parts": [
+          {
+           "head": "bilan"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "89066f62-1c0e-5a05-9793-b5faa106fc53",
+       "definition": "examen médical complet pour connaître l'état de santé d'une personne",
+       "example": "Mon médecin m'a conseillé de faire un bilan de santé.",
+       "cefr": "B2",
+       "collocations": [
+        "bilan de santé",
+        "bilan sanguin",
+        "faire un bilan"
+       ]
+      },
+      {
+       "id": "0efa3e9f-beb8-58ca-bd94-0e7173dc19b4",
+       "definition": "document qui présente les biens et les dettes d'une entreprise à une date donnée",
+       "example": "L'entreprise publie chaque année son bilan pour informer ses actionnaires.",
+       "cefr": "C1",
+       "collocations": [
+        "déposer le bilan",
+        "bilan comptable",
+        "bilan annuel",
+        "établir le bilan"
+       ],
+       "labels": {
+        "domain": "finance"
+       }
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "bilan",
+   "lexemes": [
+    {
+     "id": "dd717c70-9cb8-55ba-ad60-74f56a5c6998",
+     "homograph": 1,
+     "lemma": "bilan",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/bi.ˈlɑ̃/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "860b6c26-2b56-5551-ad0c-37299fcf0075",
+       "definition": "évaluation des résultats positifs et négatifs d'une action ou d'une période",
+       "example": "À la fin de l'année, nous ferons le bilan de nos efforts.",
+       "cefr": "B1",
+       "frames": [
+        "bilan de qqch",
+        "faire le bilan de qqch"
+       ],
+       "collocations": [
+        "faire le bilan",
+        "dresser le bilan",
+        "tirer le bilan",
+        "bilan positif",
+        "bilan mitigé",
+        "bilan négatif",
+        "bilan de compétences"
+       ],
+       "patterns": [
+        {
+         "frame": "bilan de qqch",
+         "parts": [
+          {
+           "head": "bilan"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "faire le bilan de qqch",
+         "parts": [
+          {
+           "word": "faire"
+          },
+          {
+           "word": "le"
+          },
+          {
+           "head": "bilan"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "c4e09087-236a-5579-a776-3463e7c319e0",
+       "definition": "nombre de morts et de blessés après un accident ou une catastrophe",
+       "example": "Le bilan de l'incendie s'élève à trois morts et dix blessés.",
+       "cefr": "B2",
+       "frames": [
+        "bilan de qqch"
+       ],
+       "collocations": [
+        "bilan provisoire",
+        "bilan humain",
+        "bilan lourd",
+        "le bilan s'alourdit",
+        "le bilan s'élève à"
+       ],
+       "patterns": [
+        {
+         "frame": "bilan de qqch",
+         "parts": [
+          {
+           "head": "bilan"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "89066f62-1c0e-5a05-9793-b5faa106fc53",
+       "definition": "examen médical complet pour connaître l'état de santé d'une personne",
+       "example": "Mon médecin m'a conseillé de faire un bilan de santé.",
+       "cefr": "B2",
+       "collocations": [
+        "bilan de santé",
+        "bilan sanguin",
+        "faire un bilan"
+       ]
+      },
+      {
+       "id": "0efa3e9f-beb8-58ca-bd94-0e7173dc19b4",
+       "definition": "document qui présente les biens et les dettes d'une entreprise à une date donnée",
+       "example": "L'entreprise publie chaque année son bilan pour informer ses actionnaires.",
+       "cefr": "C1",
+       "collocations": [
+        "déposer le bilan",
+        "bilan comptable",
+        "bilan annuel",
+        "établir le bilan"
+       ],
+       "labels": {
+        "domain": "finance"
+       }
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  }
+ },
+ "bienvenue": {
+  "kind": "pos",
+  "where": "lexeme 2",
+  "was": "utilisé pour accueillir aimablement une personne qui arrive",
+  "example": "Bienvenue chez nous, entrez donc vous mettre au chaud !",
+  "pos": "INTJ",
+  "now": "taken out",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "bienvenue",
+   "lexemes": [
+    {
+     "id": "d5a61344-18c8-58b2-b63a-76b989d0a787",
+     "homograph": 1,
+     "lemma": "bienvenue",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Mass",
+      "number": "Sing"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/bjɛ̃v.ˈny/"
+      },
+      {
+       "variety": "fr-FR",
+       "ipa": "/bjɛ̃.və.ˈny/",
+       "note": "careful"
+      }
+     ],
+     "senses": [
+      {
+       "id": "69b75f6c-17e2-59fd-b6c5-e8e9d51e7f48",
+       "definition": "accueil aimable réservé à une personne qui arrive quelque part",
+       "example": "Le directeur nous a souhaité la bienvenue dès notre arrivée.",
+       "cefr": "A2",
+       "frames": [
+        "souhaiter la bienvenue à qqn"
+       ],
+       "collocations": [
+        "souhaiter la bienvenue",
+        "discours de bienvenue",
+        "pot de bienvenue",
+        "message de bienvenue",
+        "cadeau de bienvenue",
+        "mot de bienvenue"
+       ],
+       "patterns": [
+        {
+         "frame": "souhaiter la bienvenue à qqn",
+         "parts": [
+          {
+           "word": "souhaiter"
+          },
+          {
+           "word": "la"
+          },
+          {
+           "head": "bienvenue"
+          },
+          {
+           "word": "à"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "bienvenu",
+       "pos": "ADJ"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "bienvenue",
+   "lexemes": [
+    {
+     "id": "d5a61344-18c8-58b2-b63a-76b989d0a787",
+     "homograph": 1,
+     "lemma": "bienvenue",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Mass",
+      "number": "Sing"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/bjɛ̃v.ˈny/"
+      },
+      {
+       "variety": "fr-FR",
+       "ipa": "/bjɛ̃.və.ˈny/",
+       "note": "careful"
+      }
+     ],
+     "senses": [
+      {
+       "id": "69b75f6c-17e2-59fd-b6c5-e8e9d51e7f48",
+       "definition": "accueil aimable réservé à une personne qui arrive quelque part",
+       "example": "Le directeur nous a souhaité la bienvenue dès notre arrivée.",
+       "cefr": "A2",
+       "frames": [
+        "souhaiter la bienvenue à qqn"
+       ],
+       "collocations": [
+        "souhaiter la bienvenue",
+        "discours de bienvenue",
+        "pot de bienvenue",
+        "message de bienvenue",
+        "cadeau de bienvenue",
+        "mot de bienvenue"
+       ],
+       "patterns": [
+        {
+         "frame": "souhaiter la bienvenue à qqn",
+         "parts": [
+          {
+           "word": "souhaiter"
+          },
+          {
+           "word": "la"
+          },
+          {
+           "head": "bienvenue"
+          },
+          {
+           "word": "à"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "bienvenu",
+       "pos": "ADJ"
+      }
+     ]
+    },
+    {
+     "id": "915eb35a-5b1f-5b99-83b4-1f4fe188b802",
+     "homograph": 1,
+     "lemma": "bienvenue",
+     "pos": "INTJ",
+     "kind": "word",
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/bjɛ̃v.ˈny/"
+      },
+      {
+       "variety": "fr-FR",
+       "ipa": "/bjɛ̃.və.ˈny/",
+       "note": "careful"
+      }
+     ],
+     "senses": [
+      {
+       "id": "dc6f0949-71ce-5206-bc94-cb5347f1af3c",
+       "definition": "utilisé pour accueillir aimablement une personne qui arrive",
+       "example": "Bienvenue chez nous, entrez donc vous mettre au chaud !",
+       "cefr": "A1",
+       "frames": [
+        "bienvenue à qqn",
+        "bienvenue chez qqn",
+        "bienvenue dans qqch"
+       ],
+       "patterns": [
+        {
+         "frame": "bienvenue à qqn",
+         "parts": [
+          {
+           "head": "bienvenue"
+          },
+          {
+           "word": "à"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "bienvenue chez qqn",
+         "parts": [
+          {
+           "head": "bienvenue"
+          },
+          {
+           "word": "chez"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": "bienvenue dans qqch",
+         "parts": [
+          {
+           "head": "bienvenue"
+          },
+          {
+           "word": "dans"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "26ce704e-e9d2-5256-a17e-2fd5d6be810b",
+       "definition": "utilisé pour répondre poliment à une personne qui dit merci",
+       "example": "Elle m'a répondu « bienvenue » quand je l'ai remerciée pour le café.",
+       "cefr": "B1",
+       "regions": [
+        {
+         "variety": "fr-CA",
+         "extent": "mainly"
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "bienvenue",
+       "pos": "NOUN",
+       "senses": [
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  }
+ },
+ "numérique": {
+  "kind": "pos",
+  "where": "lexeme 2",
+  "was": "ensemble des technologies de l'informatique et d'internet et de leurs usages",
+  "example": "Le numérique transforme profondément nos façons de travailler et d'apprendre.",
+  "pos": "NOUN",
+  "now": "taken out",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "numérique",
+   "lexemes": [
+    {
+     "id": "f8c20356-dc28-52f2-b538-a2ece115ce95",
+     "homograph": 1,
+     "lemma": "numérique",
+     "pos": "ADJ",
+     "kind": "word",
+     "grammar": {
+      "comparable": false
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/ny.me.ˈʁik/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "ff35a907-d7c2-5a57-adf5-309967081e8b",
+       "definition": "qui enregistre, traite ou transmet des informations sous forme de nombres, en informatique",
+       "example": "Mes parents ont enfin acheté un appareil photo numérique.",
+       "cefr": "B1",
+       "collocations": [
+        "appareil photo numérique",
+        "télévision numérique",
+        "l'ère numérique",
+        "la fracture numérique",
+        "version numérique",
+        "format numérique",
+        "outils numériques",
+        "transition numérique"
+       ],
+       "antonyms": [
+        {
+         "lemma": "analogique",
+         "pos": "ADJ"
+        }
+       ]
+      },
+      {
+       "id": "f5409703-9ebc-5ca1-86f9-7dc5d2ca0932",
+       "definition": "qui concerne les nombres ou qui s'exprime par des nombres",
+       "example": "Tapez votre code secret sur le clavier numérique de la porte.",
+       "cefr": "B2",
+       "collocations": [
+        "clavier numérique",
+        "valeur numérique",
+        "supériorité numérique",
+        "calcul numérique",
+        "données numériques"
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "numérique",
+   "lexemes": [
+    {
+     "id": "f8c20356-dc28-52f2-b538-a2ece115ce95",
+     "homograph": 1,
+     "lemma": "numérique",
+     "pos": "ADJ",
+     "kind": "word",
+     "grammar": {
+      "comparable": false
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/ny.me.ˈʁik/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "ff35a907-d7c2-5a57-adf5-309967081e8b",
+       "definition": "qui enregistre, traite ou transmet des informations sous forme de nombres, en informatique",
+       "example": "Mes parents ont enfin acheté un appareil photo numérique.",
+       "cefr": "B1",
+       "collocations": [
+        "appareil photo numérique",
+        "télévision numérique",
+        "l'ère numérique",
+        "la fracture numérique",
+        "version numérique",
+        "format numérique",
+        "outils numériques",
+        "transition numérique"
+       ],
+       "antonyms": [
+        {
+         "lemma": "analogique",
+         "pos": "ADJ"
+        }
+       ]
+      },
+      {
+       "id": "f5409703-9ebc-5ca1-86f9-7dc5d2ca0932",
+       "definition": "qui concerne les nombres ou qui s'exprime par des nombres",
+       "example": "Tapez votre code secret sur le clavier numérique de la porte.",
+       "cefr": "B2",
+       "collocations": [
+        "clavier numérique",
+        "valeur numérique",
+        "supériorité numérique",
+        "calcul numérique",
+        "données numériques"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "31f7b704-f0ef-507d-9103-30a271a305c7",
+     "homograph": 1,
+     "lemma": "numérique",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Mass",
+      "number": "Sing"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/ny.me.ˈʁik/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "9ac47370-cb4e-52a2-ac71-56f148e57784",
+       "definition": "ensemble des technologies de l'informatique et d'internet et de leurs usages",
+       "example": "Le numérique transforme profondément nos façons de travailler et d'apprendre.",
+       "cefr": "B1",
+       "collocations": [
+        "les métiers du numérique",
+        "le secteur du numérique",
+        "passer au numérique",
+        "l'école du numérique"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "numérique",
+       "pos": "ADJ"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  }
+ },
+ "réduit": {
+  "kind": "collocation",
+  "where": "lexeme 1 senses 1 and 2",
+  "was": "each its own collocations",
+  "now": "the two lists changed over",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "réduit",
+   "lexemes": [
+    {
+     "id": "42c0cac8-12e0-59af-973f-56782152b945",
+     "homograph": 1,
+     "lemma": "réduit",
+     "pos": "ADJ",
+     "kind": "word",
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/ʁe.ˈdɥi/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "60f0a026-5e53-55db-8fd0-3c64c33f51cc",
+       "definition": "diminué par rapport au prix, à la taille ou à la quantité habituels",
+       "example": "Les étudiants peuvent voyager à tarif réduit toute l'année.",
+       "cefr": "B1",
+       "collocations": [
+        "un nombre réduit",
+        "en comité réduit",
+        "à mobilité réduite",
+        "effectif réduit",
+        "espace réduit"
+       ],
+       "grammar": {
+        "comparable": false
+       }
+      },
+      {
+       "id": "b4e0d383-83f4-5034-ad2a-bb87e240535e",
+       "definition": "petit, limité en nombre, en dimensions ou en importance",
+       "example": "Nous travaillons dans un espace réduit, sans aucune fenêtre.",
+       "cefr": "B2",
+       "frames": [
+        "un nombre réduit de + nom pluriel"
+       ],
+       "collocations": [
+        "tarif réduit",
+        "à prix réduit",
+        "modèle réduit",
+        "à vitesse réduite",
+        "taux réduit",
+        "à échelle réduite"
+       ],
+       "grammar": {
+        "comparable": true
+       },
+       "patterns": [
+        {
+         "frame": "un nombre réduit de + nom pluriel",
+         "parts": [
+          {
+           "word": "un"
+          },
+          {
+           "word": "nombre"
+          },
+          {
+           "head": "réduit"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "noun"
+           ],
+           "label": "nom pluriel"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "réduire",
+       "pos": "VERB"
+      }
+     ]
+    },
+    {
+     "id": "4f25a1dd-c845-5bad-9622-7fffd0335745",
+     "homograph": 1,
+     "lemma": "réduit",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/ʁe.ˈdɥi/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "6f295694-b44b-5d94-b1bc-1a9d13300236",
+       "definition": "petite pièce étroite et souvent sombre, servant surtout de rangement",
+       "example": "Elle range les balais et l'aspirateur dans le réduit sous l'escalier.",
+       "cefr": "C1",
+       "collocations": [
+        "un petit réduit",
+        "un réduit obscur"
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "réduit",
+   "lexemes": [
+    {
+     "id": "42c0cac8-12e0-59af-973f-56782152b945",
+     "homograph": 1,
+     "lemma": "réduit",
+     "pos": "ADJ",
+     "kind": "word",
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/ʁe.ˈdɥi/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "60f0a026-5e53-55db-8fd0-3c64c33f51cc",
+       "definition": "diminué par rapport au prix, à la taille ou à la quantité habituels",
+       "example": "Les étudiants peuvent voyager à tarif réduit toute l'année.",
+       "cefr": "B1",
+       "collocations": [
+        "tarif réduit",
+        "à prix réduit",
+        "modèle réduit",
+        "à vitesse réduite",
+        "taux réduit",
+        "à échelle réduite"
+       ],
+       "grammar": {
+        "comparable": false
+       }
+      },
+      {
+       "id": "b4e0d383-83f4-5034-ad2a-bb87e240535e",
+       "definition": "petit, limité en nombre, en dimensions ou en importance",
+       "example": "Nous travaillons dans un espace réduit, sans aucune fenêtre.",
+       "cefr": "B2",
+       "frames": [
+        "un nombre réduit de + nom pluriel"
+       ],
+       "collocations": [
+        "un nombre réduit",
+        "en comité réduit",
+        "à mobilité réduite",
+        "effectif réduit",
+        "espace réduit"
+       ],
+       "grammar": {
+        "comparable": true
+       },
+       "patterns": [
+        {
+         "frame": "un nombre réduit de + nom pluriel",
+         "parts": [
+          {
+           "word": "un"
+          },
+          {
+           "word": "nombre"
+          },
+          {
+           "head": "réduit"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "noun"
+           ],
+           "label": "nom pluriel"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "réduire",
+       "pos": "VERB"
+      }
+     ]
+    },
+    {
+     "id": "4f25a1dd-c845-5bad-9622-7fffd0335745",
+     "homograph": 1,
+     "lemma": "réduit",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/ʁe.ˈdɥi/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "6f295694-b44b-5d94-b1bc-1a9d13300236",
+       "definition": "petite pièce étroite et souvent sombre, servant surtout de rangement",
+       "example": "Elle range les balais et l'aspirateur dans le réduit sous l'escalier.",
+       "cefr": "C1",
+       "collocations": [
+        "un petit réduit",
+        "un réduit obscur"
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  }
+ },
+ "malgré": {
+  "kind": "collocation",
+  "where": "lexeme 1 senses 1 and 2",
+  "was": "each its own collocations",
+  "now": "the two lists changed over",
+  "tier": "hard",
+  "entry": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "malgré",
+   "lexemes": [
+    {
+     "id": "eacefbbb-637e-5b88-8c73-dcd4cc042434",
+     "homograph": 1,
+     "lemma": "malgré",
+     "pos": "ADP",
+     "kind": "word",
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/mal.ˈɡʁe/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "5a37a30b-a7b6-5a5b-bd02-fbcc0f152da2",
+       "definition": "sans être arrêté par un obstacle, une difficulté ou une opposition",
+       "example": "Malgré la fatigue, elle a terminé son travail avant minuit.",
+       "cefr": "A2",
+       "frames": [
+        "malgré qqch"
+       ],
+       "collocations": [
+        "malgré lui",
+        "malgré moi",
+        "malgré elle"
+       ],
+       "patterns": [
+        {
+         "frame": "malgré qqch",
+         "parts": [
+          {
+           "head": "malgré"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "1aa794c6-27d6-536b-b17e-3d4fe81a4cf3",
+       "definition": "contre la volonté ou sans l'intention de la personne",
+       "example": "J'ai entendu leur conversation malgré moi, à travers le mur.",
+       "cefr": "B1",
+       "frames": [
+        "malgré qqn"
+       ],
+       "collocations": [
+        "malgré tout",
+        "malgré cela",
+        "malgré les apparences"
+       ],
+       "patterns": [
+        {
+         "frame": "malgré qqn",
+         "parts": [
+          {
+           "head": "malgré"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "malgré",
+   "lexemes": [
+    {
+     "id": "eacefbbb-637e-5b88-8c73-dcd4cc042434",
+     "homograph": 1,
+     "lemma": "malgré",
+     "pos": "ADP",
+     "kind": "word",
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/mal.ˈɡʁe/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "5a37a30b-a7b6-5a5b-bd02-fbcc0f152da2",
+       "definition": "sans être arrêté par un obstacle, une difficulté ou une opposition",
+       "example": "Malgré la fatigue, elle a terminé son travail avant minuit.",
+       "cefr": "A2",
+       "frames": [
+        "malgré qqch"
+       ],
+       "collocations": [
+        "malgré tout",
+        "malgré cela",
+        "malgré les apparences"
+       ],
+       "patterns": [
+        {
+         "frame": "malgré qqch",
+         "parts": [
+          {
+           "head": "malgré"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "1aa794c6-27d6-536b-b17e-3d4fe81a4cf3",
+       "definition": "contre la volonté ou sans l'intention de la personne",
+       "example": "J'ai entendu leur conversation malgré moi, à travers le mur.",
+       "cefr": "B1",
+       "frames": [
+        "malgré qqn"
+       ],
+       "collocations": [
+        "malgré lui",
+        "malgré moi",
+        "malgré elle"
+       ],
+       "patterns": [
+        {
+         "frame": "malgré qqn",
+         "parts": [
+          {
+           "head": "malgré"
+          },
+          {
+           "slot": [
+            "person"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  }
+ },
+ "une": {
+  "kind": "gender",
+  "where": "lexeme 1 grammar",
+  "was": "Fem",
+  "now": "Masc",
+  "tier": "easy",
+  "entry": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "une",
+   "lexemes": [
+    {
+     "id": "0c53f3aa-a260-5a98-8bd5-975988ddc68b",
+     "homograph": 1,
+     "lemma": "une",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count",
+      "note": "the article is not elided: la une, not l'une"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/ˈyn/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "58b944bb-96ce-524d-919d-5ed7cb08b34c",
+       "definition": "première page d'un journal, où paraissent les informations les plus importantes",
+       "example": "Ce scandale fait la une de tous les journaux ce matin.",
+       "cefr": "B2",
+       "frames": [
+        "faire la une de qqch"
+       ],
+       "collocations": [
+        "faire la une",
+        "à la une",
+        "en une",
+        "titre à la une",
+        "faire les gros titres à la une"
+       ],
+       "patterns": [
+        {
+         "frame": "faire la une de qqch",
+         "parts": [
+          {
+           "word": "faire"
+          },
+          {
+           "word": "la"
+          },
+          {
+           "head": "une"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "un",
+       "pos": "NUM"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "une",
+   "lexemes": [
+    {
+     "id": "0c53f3aa-a260-5a98-8bd5-975988ddc68b",
+     "homograph": 1,
+     "lemma": "une",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Count",
+      "note": "the article is not elided: la une, not l'une"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/ˈyn/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "58b944bb-96ce-524d-919d-5ed7cb08b34c",
+       "definition": "première page d'un journal, où paraissent les informations les plus importantes",
+       "example": "Ce scandale fait la une de tous les journaux ce matin.",
+       "cefr": "B2",
+       "frames": [
+        "faire la une de qqch"
+       ],
+       "collocations": [
+        "faire la une",
+        "à la une",
+        "en une",
+        "titre à la une",
+        "faire les gros titres à la une"
+       ],
+       "patterns": [
+        {
+         "frame": "faire la une de qqch",
+         "parts": [
+          {
+           "word": "faire"
+          },
+          {
+           "word": "la"
+          },
+          {
+           "head": "une"
+          },
+          {
+           "word": "de"
+          },
+          {
+           "slot": [
+            "thing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "un",
+       "pos": "NUM"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  }
+ },
+ "canadien": {
+  "kind": "stress",
+  "where": "lexeme 1 said",
+  "was": "/ka.na.ˈdjɛ̃/",
+  "now": "/ka.ˈna.djɛ̃/",
+  "tier": "easy",
+  "entry": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "canadien",
+   "lexemes": [
+    {
+     "id": "8a5e3cc2-ba8b-5066-99c7-24c90d48604e",
+     "homograph": 1,
+     "lemma": "canadien",
+     "pos": "ADJ",
+     "kind": "word",
+     "grammar": {
+      "comparable": false
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/ka.ˈna.djɛ̃/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "canadienne",
+       "features": {
+        "Gender": "Fem",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "fr-FR": "/ka.na.ˈdjɛn/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "be649ed9-340b-564c-ab72-c29a8d1ae4f0",
+       "definition": "du Canada, de ses habitants ou de sa culture",
+       "example": "Nous avons passé tout l'hiver dans une petite ville canadienne.",
+       "cefr": "A1",
+       "collocations": [
+        "la frontière canadienne",
+        "le gouvernement canadien",
+        "la nationalité canadienne",
+        "le dollar canadien"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "adjective_of",
+       "lemma": "Canada",
+       "pos": "PROPN"
+      }
+     ]
+    },
+    {
+     "id": "622c1492-6890-5b79-8a2c-84de3fd2ee69",
+     "homograph": 1,
+     "lemma": "Canadien",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/ka.na.ˈdjɛ̃/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Canadienne",
+       "features": {
+        "Gender": "Fem",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "fr-FR": "/ka.na.ˈdjɛn/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "108a4e35-9a5f-57d5-ac4e-bb549d87c8b1",
+       "definition": "personne née au Canada ou qui a la nationalité de ce pays",
+       "example": "Beaucoup de Canadiens parlent à la fois l'anglais et le français.",
+       "cefr": "A1"
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "canadien",
+       "pos": "ADJ"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "canadien",
+   "lexemes": [
+    {
+     "id": "8a5e3cc2-ba8b-5066-99c7-24c90d48604e",
+     "homograph": 1,
+     "lemma": "canadien",
+     "pos": "ADJ",
+     "kind": "word",
+     "grammar": {
+      "comparable": false
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/ka.na.ˈdjɛ̃/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "canadienne",
+       "features": {
+        "Gender": "Fem",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "fr-FR": "/ka.na.ˈdjɛn/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "be649ed9-340b-564c-ab72-c29a8d1ae4f0",
+       "definition": "du Canada, de ses habitants ou de sa culture",
+       "example": "Nous avons passé tout l'hiver dans une petite ville canadienne.",
+       "cefr": "A1",
+       "collocations": [
+        "la frontière canadienne",
+        "le gouvernement canadien",
+        "la nationalité canadienne",
+        "le dollar canadien"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "adjective_of",
+       "lemma": "Canada",
+       "pos": "PROPN"
+      }
+     ]
+    },
+    {
+     "id": "622c1492-6890-5b79-8a2c-84de3fd2ee69",
+     "homograph": 1,
+     "lemma": "Canadien",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/ka.na.ˈdjɛ̃/"
+      }
+     ],
+     "forms": [
+      {
+       "form": "Canadienne",
+       "features": {
+        "Gender": "Fem",
+        "Number": "Sing"
+       },
+       "ipa": {
+        "fr-FR": "/ka.na.ˈdjɛn/"
+       }
+      }
+     ],
+     "senses": [
+      {
+       "id": "108a4e35-9a5f-57d5-ac4e-bb549d87c8b1",
+       "definition": "personne née au Canada ou qui a la nationalité de ce pays",
+       "example": "Beaucoup de Canadiens parlent à la fois l'anglais et le français.",
+       "cefr": "A1"
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "canadien",
+       "pos": "ADJ"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  }
+ },
+ "revenu": {
+  "kind": "countability",
+  "where": "lexeme 1 grammar",
+  "was": "Count",
+  "now": "Mass",
+  "tier": "easy",
+  "entry": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "revenu",
+   "lexemes": [
+    {
+     "id": "d255e1b4-0b2f-50e1-a9a8-2a3f2d3e9cee",
+     "homograph": 1,
+     "lemma": "revenu",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Mass"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/ʁə.və.ˈny/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "df8cba2c-bf75-50b6-a03c-3a81ed12ea41",
+       "definition": "argent qu'une personne ou une collectivité reçoit régulièrement pour son travail ou ses biens",
+       "example": "Avec leurs deux revenus, ils peuvent enfin acheter un appartement.",
+       "cefr": "B1",
+       "collocations": [
+        "impôt sur le revenu",
+        "déclaration de revenus",
+        "revenu annuel",
+        "revenu mensuel",
+        "revenus modestes",
+        "faibles revenus",
+        "revenus élevés",
+        "revenu fixe",
+        "revenu net"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "revenir",
+       "pos": "VERB"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "revenu",
+   "lexemes": [
+    {
+     "id": "d255e1b4-0b2f-50e1-a9a8-2a3f2d3e9cee",
+     "homograph": 1,
+     "lemma": "revenu",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Masc",
+      "countability": "Count"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/ʁə.və.ˈny/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "df8cba2c-bf75-50b6-a03c-3a81ed12ea41",
+       "definition": "argent qu'une personne ou une collectivité reçoit régulièrement pour son travail ou ses biens",
+       "example": "Avec leurs deux revenus, ils peuvent enfin acheter un appartement.",
+       "cefr": "B1",
+       "collocations": [
+        "impôt sur le revenu",
+        "déclaration de revenus",
+        "revenu annuel",
+        "revenu mensuel",
+        "revenus modestes",
+        "faibles revenus",
+        "revenus élevés",
+        "revenu fixe",
+        "revenu net"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "type": "derived_from",
+       "lemma": "revenir",
+       "pos": "VERB"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  }
+ },
+ "technologie": {
+  "kind": "example",
+  "where": "lexeme 1 senses 1 and 2",
+  "was": "each its own example",
+  "now": "the two changed over",
+  "tier": "easy",
+  "entry": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "technologie",
+   "lexemes": [
+    {
+     "id": "1e59dd0c-1f85-56e0-9e04-4f904c49f552",
+     "homograph": 1,
+     "lemma": "technologie",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Both"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/tɛk.nɔ.lɔ.ˈʒi/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "77d56979-0aa9-5b09-b73e-91440e3e7ba0",
+       "definition": "méthodes, outils et machines modernes issus des progrès de la science",
+       "example": "Au collège, nous avons deux heures de technologie par semaine.",
+       "cefr": "B1",
+       "grammar": {
+        "countability": "Both"
+       },
+       "collocations": [
+        "les nouvelles technologies",
+        "technologie de pointe",
+        "haute technologie",
+        "les technologies de l'information",
+        "technologie numérique",
+        "développer une technologie",
+        "une avancée de la technologie"
+       ]
+      },
+      {
+       "id": "fef4eb96-12cc-5480-bce0-4f38c5551b95",
+       "definition": "étude des outils, des machines et des procédés de fabrication",
+       "example": "Cette entreprise investit beaucoup dans les nouvelles technologies pour rester compétitive.",
+       "cefr": "B1",
+       "grammar": {
+        "countability": "Mass"
+       },
+       "collocations": [
+        "cours de technologie",
+        "professeur de technologie"
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  },
+  "original": {
+   "schema": "4",
+   "language": "fr",
+   "headword": "technologie",
+   "lexemes": [
+    {
+     "id": "1e59dd0c-1f85-56e0-9e04-4f904c49f552",
+     "homograph": 1,
+     "lemma": "technologie",
+     "pos": "NOUN",
+     "kind": "word",
+     "grammar": {
+      "gender": "Fem",
+      "countability": "Both"
+     },
+     "pronunciations": [
+      {
+       "variety": "fr-FR",
+       "ipa": "/tɛk.nɔ.lɔ.ˈʒi/"
+      }
+     ],
+     "senses": [
+      {
+       "id": "77d56979-0aa9-5b09-b73e-91440e3e7ba0",
+       "definition": "méthodes, outils et machines modernes issus des progrès de la science",
+       "example": "Cette entreprise investit beaucoup dans les nouvelles technologies pour rester compétitive.",
+       "cefr": "B1",
+       "grammar": {
+        "countability": "Both"
+       },
+       "collocations": [
+        "les nouvelles technologies",
+        "technologie de pointe",
+        "haute technologie",
+        "les technologies de l'information",
+        "technologie numérique",
+        "développer une technologie",
+        "une avancée de la technologie"
+       ]
+      },
+      {
+       "id": "fef4eb96-12cc-5480-bce0-4f38c5551b95",
+       "definition": "étude des outils, des machines et des procédés de fabrication",
+       "example": "Au collège, nous avons deux heures de technologie par semaine.",
+       "cefr": "B1",
+       "grammar": {
+        "countability": "Mass"
+       },
+       "collocations": [
+        "cours de technologie",
+        "professeur de technologie"
+       ]
+      }
+     ]
+    }
+   ],
+   "source": {
+    "writer": "cc-claude-opus-5-5-v4",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_version": "v4.11",
+    "prompt_sha": "04c9a50402d4"
+   }
+  }
+ }
+}
