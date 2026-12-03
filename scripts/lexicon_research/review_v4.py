@@ -44,6 +44,7 @@ import copy
 import hashlib
 import json
 import os
+import random
 import re
 import subprocess
 import tempfile
@@ -693,11 +694,17 @@ def one(loop, item, table):
     return got
 
 
-def written_items(lang, version, take):
-    """The entries of a prompt version as ingest would publish them without this loop, the most frequent words first."""
+def written_items(lang, version, take, model=None, draw=None):
+    """The entries of a prompt version as ingest would publish them without this loop, the most frequent words first.
+    model keeps one writer's entries; draw names a seed and takes the words in an order drawn from it and not by
+    frequency, of the words that have a frequency at all, so a trial sees the dictionary's ordinary words."""
     from wordfreq import zipf_frequency
-    rows = [(headword, raw, meta) for headword, (raw, meta) in ingest_v4.load_raw(lang).items() if not version or meta.get("prompt_version") == version]
+    rows = [(headword, raw, meta) for headword, (raw, meta) in ingest_v4.load_raw(lang).items()
+            if (not version or meta.get("prompt_version") == version) and (not model or meta.get("model") == model)]
     rows.sort(key=lambda row: (-zipf_frequency(row[0], lang), row[0]))
+    if draw:
+        rows = [row for row in rows if row[0].isalpha() and zipf_frequency(row[0], lang) > 0]
+        random.Random(f"{draw}-{lang}").shuffle(rows)
     items = []
     for headword, raw, meta in rows[:take or None]:
         clean = ingest_v4.clean_entry(lang, copy.deepcopy(raw), meta, review=False)
@@ -894,6 +901,8 @@ def main():
     ap.add_argument("--folder", default="review-loop", help="under out/. Only review-loop is applied by ingest; a trial names another, beginning review-")
     ap.add_argument("--take", type=int, default=0, help="entries a language, the most frequent first; with --sample, of each part")
     ap.add_argument("--version", default=PROMPT_VERSION, help="the prompt version whose entries are looped; empty for every version")
+    ap.add_argument("--model", default=None, help="only the entries this model wrote (claude-opus-5-5, gpt-6.1-sol, gemini-4-neon)")
+    ap.add_argument("--draw", default=None, help="a seed: take the entries in an order drawn from it, not the most frequent first")
     ap.add_argument("--sample", default=None, help="loop a measured sample (measure/<name>) and not the dictionary's entries")
     ap.add_argument("--answers", default=None, help="with --sample: the readings are the chat answers filed under measure/<name>/answers")
     ap.add_argument("--decoys", default=None, help="loop right entries with one false finding each, made from this sample's planted faults")
@@ -921,7 +930,7 @@ def main():
         return judge_test(loop, langs, a.judge_test, a.take, a.workers)
     got = Counter()
     for lang in langs:
-        items = decoy_items(a.decoys, lang, a.skip) if a.decoys else sample_items(a.sample, lang, a.take, a.answers) if a.sample else written_items(lang, a.version, a.take)
+        items = decoy_items(a.decoys, lang, a.skip) if a.decoys else sample_items(a.sample, lang, a.take, a.answers) if a.sample else written_items(lang, a.version, a.take, a.model, a.draw)
         read(loop, lang, items)
         table = witness.facts(lang)
         with ThreadPoolExecutor(a.workers) as pool:

@@ -426,3 +426,17 @@ def test_a_gateway_that_never_answers_is_an_error_and_not_a_wait_without_end(mon
     monkeypatch.setenv("ALMONIUM_GATEWAY_URL", "http://books.test/api/v1")
     with pytest.raises(OSError):
         review_v4.ask_running_gateway({"seat": "s", "input": "x"}, send=lambda m, p, b=None: {"id": "r1", "status": "queued"}, pause=lambda s: None)
+
+
+def test_a_trial_may_take_one_writers_entries_in_a_drawn_order(monkeypatch):
+    def entry(word):
+        return {"language": "en", "headword": word, "lexemes": [{"lemma": word, "pos": "NOUN", "senses": [{"definition": word}]}]}
+    written = {word: (entry(word), {"prompt_version": "v4.11", "model": model})
+               for word, model in (("the", "claude-opus-5-5"), ("house", "claude-opus-5-5"), ("lurch", "gpt-6.1-sol"), ("garden", "gpt-6.1-sol"), ("it's", "gpt-6.1-sol"))}
+    monkeypatch.setattr(ingest_v4, "load_raw", lambda lang: written)
+    monkeypatch.setattr(ingest_v4, "clean_entry", lambda lang, raw, meta, review=True: raw)
+    assert [i["headword"] for i in review_v4.written_items("en", "v4.11", 2)] == ["the", "it's"]  # the most frequent first, whoever wrote them
+    assert [i["headword"] for i in review_v4.written_items("en", "v4.11", 0, model="gpt-6.1-sol")] == ["it's", "garden", "lurch"]
+    drawn = [i["headword"] for i in review_v4.written_items("en", "v4.11", 0, model="gpt-6.1-sol", draw="seed")]
+    assert sorted(drawn) == ["garden", "lurch"]  # a contraction is not an ordinary word
+    assert drawn == [i["headword"] for i in review_v4.written_items("en", "v4.11", 0, model="gpt-6.1-sol", draw="seed")]
