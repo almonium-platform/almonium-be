@@ -1411,8 +1411,26 @@ rulings and the mending together under 10%.
 - Neon's entries: Sol reads, Neon answers, Opus rules.
 - In German a finding of fault "claim" goes to the third model even when the writer accepts it.
 - The reader is told the house rule on contractions and proper names, so it stops contesting it.
-- Not measured: whether a reading by a second model after Sol's two is worth its price on ordinary
-  words, and what a person would say of the findings the lookups left unclear (one in six).
+- Not measured: what a person would say of the findings the lookups left unclear (one in six).
+
+**A third reading on ordinary words.** The 442 ordinary words of Opus the trials above had read
+between them (`measure/judges-web/ordinary-opus-words.json`, `--words`) were read twice by Sol at
+medium effort and once by Neon:
+
+| | held | that no earlier reading held |
+|---|---|---|
+| Sol, first reading | 87 | 87 |
+| Sol, second reading | 81 | 34 |
+| Neon, after both | 36 | 17 |
+
+So 138 faults in 442 entries, 31 per 100; the overlap of the two Sol readings puts the whole at
+about 150. The second Sol reading adds two fifths to the first for the same price, about a cent an
+entry. Neon after both adds an eighth, costs about twice a Sol reading, and on these words its
+findings were the least often right (8 of 16 in the lookups, 4 wrong), so about half of the 17
+are real: two entries bettered in a hundred. On ordinary words a third reading by Neon is not worth
+its price; it is kept for Sol's own entries, which Sol cannot read. Whether the second Sol reading
+is taken on ordinary words is a choice of price: it puts right about six more entries in a hundred
+for a third again of the entry's cost.
 
 ## Witnesses
 
@@ -2584,94 +2602,141 @@ Wiktionary does not know, and a daily ceiling on what readers' lookups may spend
 
 ## One dictionary for both environments
 
-Decided and built on 3 December 2026 (the owner: "it's time to have only one copy of entries,
-books, linguistic indexes"). Until then staging and production each held the whole lexicon,
-2.1 GB with the index of spellings, and every entry, clip and spelling was published twice.
+Decided on 3 December 2026 (the owner: "it's time to have only one copy of entries, books,
+linguistic indexes"). Until then staging and production each held the whole lexicon, 2.1 GB with
+the index of spellings, and every entry, clip and spelling was published twice.
 
-**What is one and what stays two.** What we publish is the same for everyone: entries, the index
-of spellings, the index of audio clips. That is the `lexicon` schema, and it exists once. What
-people make stays apart: accounts, cards, progress, in production's schema `public` and in
-staging's schema `staging`, both in the one database `almonium`, each under its own role. Neither
-role can read the other's schema. Both hold the role that owns `lexicon` and so read it, write it
-and migrate it (infra, `ansible/vars/stacks/db/vars.yaml`: `postgres_schema_tenants`,
-`postgres_shared_schemas`). One database and not two because the lexicon's tables are named
-`lexicon.…` everywhere in the code and the backend already takes its own schema from `DB_SCHEMA`:
-nothing in the queries changed, and no second connection was needed.
+**The plan that was dropped the same day.** The first build put staging's tables into a schema of
+production's database, beside one `lexicon` schema both backends read, wrote and migrated. It was
+never released. Two environments in one database is less separation than the owner wants ("we
+will maintain clear env separation"), and the dictionary is also what the paid API is to sell, so
+it is to be asked as a service and not shared as tables. Each environment keeps a database of its
+own, as before.
 
-**Two changelogs.** `db.changelog-master.yaml` is an environment's own tables and is recorded in
-that environment's schema. `db.changelog-lexicon.yaml` is the dictionary and is recorded in
+**What it is now: production holds the dictionary, and everything asks one interface.**
+`Dictionary` (`learning/lexicon/door`) is every question the application has for the lexicon: an
+entry for a word, why a word has none, the languages that have it, suggestions while typing, the
+words of Higher or Lower, the readings and details of Spell the Sound, how many lemmas a language
+has, what a report is about and how the reported word stands now, the facts a comparison is
+written from, the versions of a sense. Nothing outside that package reads the lexicon's tables;
+`ArchitectureTest` refuses a class that goes round it. Two things can stand behind it, chosen by
+`app.lexicon.source` (`LEXICON_SOURCE`):
+
+- `local`, the default: `LocalDictionary`, the queries on this backend's own database. Production,
+  a laptop and the tests.
+- `remote`: `RemoteDictionary` asks the backend at `LEXICON_REMOTE_URL`. Staging, with
+  `https://api.almonium.com/v1`.
+
+A question travels as `POST /internal/lexicon/ask` with the body
+`{"ask": "lookup", "with": ["en", "walked"]}`, signed with the publisher secret the environments
+share, exactly as a publication is, and the answer comes back as JSON, `null` for nothing found.
+The question is a method of `Dictionary` by name and its arguments in order (`DictionaryWire`), so
+the two sides cannot disagree about one, and a method added to the interface travels without more
+code. `RemoteDictionaryTest` sends all of them through the real endpoint and fails when one is
+added and not sent.
+
+A backend that asks another:
+
+- answers 404 on `/internal/lexicon/entries`, `/pronunciations`, `/spellings` and `/ask`: nothing
+  can be published into it by mistake (`@HoldsTheDictionary` on those controllers,
+  `DictionarySourceTest`);
+- sends a request for a pronunciation clip on to the other backend with a 302, because an entry
+  names its clips by a path under the API base of whoever served it;
+- answers 502 on a dictionary read while the other backend does not answer;
+- does not start when `LEXICON_SOURCE=remote` and no URL is given.
+
+**What staging still has of its own.** What its members do: `entry_report`,
+`sense_comparison_request`, and the comparisons written for them (`lexicon.sense_comparison` in
+its own database, paid from its own allowance). Reports and comparisons name production's
+lexemes and senses by id and key. Its own copy of the entries, clips and spellings is read by
+nobody once it asks production, and can be emptied.
+
+**What it costs.** Measured on the laptop, 190 calls each on a connection kept open: the hop
+alone 1.3 ms median and 2.2 ms at the 95th percentile, a whole entry over the API 10.8 and
+18.8 ms. A Discover lookup is 272 ms, so the hop is not what a reader waits for. The other cost
+is to testing: staging shows the dictionary as production's released code serves it. A change to
+how the dictionary is read (a new field of an entry, a new rule of lookup) cannot be seen on
+staging before production has it. It is tried on a laptop and by the tests, or, when it has to be
+seen on staging, with staging set back to `local` for the trial and its own lexicon published
+into again. A question that is new in a release fails on staging with 502 for the minutes
+between staging's deployment and production's, or for as long as a release is held.
+
+**Two changelogs.** `db.changelog-master.yaml` is what belongs to the accounts and is recorded in
+the environment's schema. `db.changelog-lexicon.yaml` is the dictionary and is recorded in
 `lexicon.databasechangelog`; `LexiconMigration` runs it after the first, wherever Liquibase runs
-(the application and the database tests; it is an auto-configuration). Whichever backend starts
-first with a new change set applies it, the other finds it done, and Liquibase's lock in the same
-schema makes two that start together take turns. New dictionary change sets go in
+(the application and the database tests; it is an auto-configuration). They are apart because
+the dictionary's tables are on their way out of this application (below), and a changelog that
+mixed them with the accounts' could not be moved. New dictionary change sets go in
 `changes/lexicon/`. The older ones stay under `changes/patches/` with their paths, which is how a
 database that ran them knows them. A database that ran them from the master changelog (every one
 made before this) copies its record into the lexicon schema once, on its first start with this
 release (`20261203-lexicon-history`); `LexiconMigration` refuses a lexicon that has tables and no
-record, which is what a second environment would see if it started before the first had done
-that.
+record.
 
 One change set was in both worlds, `20261101-sense-identity` (the dictionary's sense keys and the
 card's `sense_key`). It was split in two, each half marked done where its column exists. That is
 the one exception to "a committed change set is never edited".
 
-**A dictionary change reaches production's data when staging deploys.** Staging is first, so
-production still runs the code of before for a few minutes, or for days when a release is held.
-So a dictionary change set only adds: a table, a column that is nullable or has a default, an
-index. What the older code reads is removed in a later release, once production runs the code
-that stopped reading it. `LexiconChangelogTest` refuses a drop, a rename, a changed type, a NOT
-NULL and a table without `schemaName: lexicon` in `changes/lexicon/`, unless the change set is
-named there with its reason; it also refuses a dictionary table in the master changelog. A
-change too large for that (a new shape of entry) is built as a second schema beside the first,
-filled, switched to and the old one dropped. An extension goes into infra's
-`postgres_database_extensions` before the release that needs it: the role that deploys first
-does not own the database.
+**A dictionary change set only adds**: a table, a column that is nullable or has a default, an
+index. The dictionary is read by more than the code that ships the change: the other slot for the
+length of a rollout today, and other backends once it is a service of its own. What older code
+reads is removed in a later release, once nothing reads it. `LexiconChangelogTest` refuses a
+drop, a rename, a changed type, a NOT NULL and a table without `schemaName: lexicon` in
+`changes/lexicon/`, unless the change set is named there with its reason; it also refuses a
+dictionary table in the master changelog. A change too large for that (a new shape of entry) is
+built as a second schema beside the first, filled, switched to and the old one dropped.
 
 **What a member does to the dictionary lives with the members.** A report on an entry and the
 asking for a comparison of two senses were rows of the lexicon schema with a foreign key to
-`user_core`. From a shared schema that key could name one environment's accounts only. Links
-between schemas of one database work; what cannot work is one column pointing at two tables. So
-the rows moved to where the accounts are (`20261203-reader-marks-with-accounts`, in the master
-changelog): `entry_report` is each environment's own table, its reporter a foreign key again, and
-`sense_comparison_request` records who asked for a comparison that had to be written, which is
-what the daily allowance counts. The comparison itself stays in the lexicon, the same for
-everyone. Both tables name the word, the sense or the comparison by id, key or hash without a
-constraint, as a card names its sense: the dictionary is rewritten by publishing, and staging's
-rows must not weigh on that. The lexicon keeps no account's id
-(`20261203-lexicon-forget-accounts`); its old `entry_report` table and
-`sense_comparison.requested_by` stay, unused, until a later release drops them. Staging's
-testers' reports no longer reach production's queue.
+`user_core`. A dictionary that answers more than one backend cannot hold that key: one column
+cannot point at two environments' accounts. So the rows moved to where the accounts are
+(`20261203-reader-marks-with-accounts`, in the master changelog): `entry_report` is each
+environment's own table, its reporter a foreign key again, and `sense_comparison_request`
+records who asked for a comparison that had to be written, which is what the daily allowance
+counts. Both tables name the word, the sense or the comparison by id, key or hash without a
+constraint, as a card names its sense: the dictionary is rewritten by publishing, and may be in
+another database. The lexicon keeps no account's id (`20261203-lexicon-forget-accounts`); its old
+`entry_report` table and `sense_comparison.requested_by` stay, unused, until a later release
+drops them. Staging's testers' reports stay in staging's queue; what the queue shows of each
+reported word (its definition now, how common it is, its current version) is asked of the
+dictionary (`Dictionary.standing`).
 
-**Publishing.** Entries, audio and spellings are sent to production's API only. Staging's API
-still answers `/internal/lexicon/**` and would write the same tables, with whatever code staging
-runs that day, so nothing addresses it.
-The Oracle host's publish program does it (infra, `ansible/files/lexicon/publish-entries`, every
-five minutes): entries whenever the data repository has new commits, and the index of spellings
-when the `wiktionary/<lang>.tsv` files on the host differ from what it last sent whole (its mark
-is `~/lexicon/data/spellings-state.json`, written only after a load that ended well, so a failed
-one is tried again on the next pass). Audio is still sent from the laptop.
+**Publishing.** Entries, audio and spellings go to production's API. The Oracle host's publish
+program does it (infra, `ansible/files/lexicon/publish-entries`, every five minutes): entries
+whenever the data repository has new commits, and the index of spellings when the
+`wiktionary/<lang>.tsv` files on the host differ from what it last sent whole (its mark is
+`~/lexicon/data/spellings-state.json`, written only after a load that ended well, so a failed
+one is tried again on the next pass). Audio is still sent from the laptop. Until staging asks
+production, the program publishes to staging as well; from then on staging refuses it with a 404
+and infra's branch `lexicon-prod-only` takes staging out of the program.
 
 **Books follow the same rule** and are written up in `docs/CI_CD_OVERVIEW.md` ("Runtime
 topology"): staging has no processor, reads production's, and orders nothing from it.
 
-**The order of the move on the server**, which matters once:
+**The order of the release**, which matters once:
 
-1. This release on both environments while they still have a database each. Each hands its
-   record over to its own lexicon schema.
-2. Entry publishing paused on the host.
-3. Infra's DB play: staging's role and schema in `almonium`, the owner role, the lexicon schema
-   handed to it. Production is not interrupted; it holds the owner role.
-4. Staging redeployed with `DB_NAME=almonium`, `DB_SCHEMA=staging`. It builds its own tables in
-   the new schema, empty (staging's accounts and cards are not carried over), and finds the
-   dictionary's record complete.
-5. Publishing resumed, to production only; the index of spellings loaded once
-   (`publish_spellings.py --backend https://api.almonium.com/v1`). Production's processor,
-   deployed with `ALMONIUM_API_MIRROR_URLS`, announces the library to staging's backend, whose
-   catalogue starts empty (`manage.py announce_library`, once).
-6. What staging had of its own removed, in two pushes of infra: the staging processor's stack
-   (branch `drop-staging-books`, taken away by the next books deployment), then the databases
-   `almonium_staging` and `almonium_books_staging` with the processor's roles and RabbitMQ vhost
-   (branch `drop-staging-databases`). Neither is dumped first.
+1. This backend release on both environments, both still `local`. Each hands the record of its
+   dictionary change sets over to its own lexicon schema. Production now answers
+   `/internal/lexicon/ask`.
+2. Only then infra sets staging to `LEXICON_SOURCE=remote` with
+   `LEXICON_REMOTE_URL=https://api.almonium.com/v1` (branch `staging-asks-prod-lexicon`), and
+   staging is redeployed. Set earlier, staging would ask a production that has no such endpoint
+   and every dictionary read there would fail.
+3. Publishing to staging is taken out of the host's program (infra, `lexicon-prod-only`).
+4. Books: production's processor, deployed with `ALMONIUM_API_MIRROR_URLS`, announces the library
+   to staging's backend (`manage.py announce_library`, once). Then what staging had of its own
+   for books is removed in two pushes of infra: the staging processor's stack (branch
+   `drop-staging-books`, taken away by the next books deployment), then the database
+   `almonium_books_staging` with the processor's roles and RabbitMQ vhost (branch
+   `drop-staging-databases`). Neither is dumped first.
+
+**Later: a service of its own.** When the paid API has customers whose traffic should not share
+a process with the application, what stands behind `Dictionary` moves to a repository and a
+deployment of its own (the same stack), with production's lexicon schema as its database, a
+front door for API clients (keys and quotas) and a back door for the backends, which is this
+same set of questions. Both backends then run `remote`, and the callers of `Dictionary` do not
+change. The types the interface speaks in still sit in the packages they came from
+(`play`, `infra/stats`, the report and comparison stores) and move with it then.
 
 ## Decisions
 
