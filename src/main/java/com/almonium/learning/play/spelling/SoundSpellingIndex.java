@@ -1,7 +1,7 @@
 package com.almonium.learning.play.spelling;
 
 import com.almonium.learning.lexicon.door.Dictionary;
-import com.almonium.learning.play.repository.SpellTheSoundStore.Reading;
+import com.almonium.learning.lexicon.door.Dictionary.Reading;
 import com.almonium.learning.play.spelling.SpellingAligner.Cell;
 import java.util.ArrayList;
 import java.util.Comparator;

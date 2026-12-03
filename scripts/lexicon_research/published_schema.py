@@ -1,20 +1,24 @@
 """The schema of an entry as it is published: what a writer returns (entry.schema.v4.json) and what ingest adds.
 
-The backend takes the clean entry ingest_v4.py derives, not the written one: it carries the ids of its lexemes and
-senses, the frames read into parts, the spellings it covers and what was dropped. The backend validates every
-publication against the file this module writes, src/main/resources/lexicon/entry.schema.json, so the two cannot
-drift: the file is derived from the writers' schema by code, and a test fails when it is stale.
+The dictionary service (the almonium-lexicon repository) takes the clean entry ingest_v4.py derives, not the written
+one: it carries the ids of its lexemes and senses, the frames read into parts, the spellings it covers and what was
+dropped. The service validates every publication against the file this module writes,
+src/main/resources/lexicon/entry.schema.json in its repository, so the two cannot drift: the file is derived from
+the writers' schema by code, and a test fails when it is stale.
 
-Usage: published_schema.py   (run from the backend repository root; rewrites the backend's two files: the schema it
-       validates a publication against, and the one it serves for download beside the Lexicon API page, see public())
+Usage: published_schema.py   (needs almonium-lexicon checked out beside this repository; rewrites the service's two
+       files: the schema it validates a publication against, and the one it serves for download beside the Lexicon
+       API page, see public())
 """
 import copy, json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 WRITTEN = HERE / "entry.schema.v4.json"
-PUBLISHED = HERE.parents[1] / "src" / "main" / "resources" / "lexicon" / "entry.schema.json"
-# what the backend serves at /public/lexicon/schema, for the Lexicon API page's download: see public()
+# the dictionary service's repository, checked out beside this one
+SERVICE = HERE.parents[2] / "almonium-lexicon"
+PUBLISHED = SERVICE / "src" / "main" / "resources" / "lexicon" / "entry.schema.json"
+# what the service serves at /public/lexicon/schema, for the Lexicon API page's download: see public()
 PUBLIC = PUBLISHED.with_name("entry.public.schema.json")
 
 UUID = {"type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"}
@@ -87,7 +91,7 @@ INTERNAL = ("source", "review", "dropped", "retired_lexemes")
 
 
 def public():
-    """The schema the backend serves for download beside the Lexicon API page: an entry's content, and nothing of how it was made.
+    """The schema the service serves for download beside the Lexicon API page: an entry's content, and nothing of how it was made.
 
     The published schema without the keys that are the pipeline's own (which writer, model and prompt; what ingest
     dropped or retired; its counts), so the file says what a reader of entries needs and no more.
@@ -112,6 +116,8 @@ def public_text():
 
 
 if __name__ == "__main__":
+    if not PUBLISHED.parent.is_dir():
+        raise SystemExit(f"{SERVICE} is not checked out: the schema is written into the dictionary service's repository")
     for path, written in ((PUBLISHED, text()), (PUBLIC, public_text())):
         path.write_text(written, encoding="utf-8")
         print(f"wrote {path}")

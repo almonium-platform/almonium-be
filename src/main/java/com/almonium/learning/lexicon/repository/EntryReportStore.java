@@ -1,15 +1,11 @@
 package com.almonium.learning.lexicon.repository;
 
-import com.almonium.learning.lexicon.door.Dictionary.Reported;
-import com.almonium.learning.lexicon.door.Dictionary.Standing;
 import com.almonium.learning.lexicon.dto.response.EntryReportGroup;
 import com.almonium.learning.lexicon.model.enums.EntryReportReason;
 import com.github.f4b6a3.uuid.UuidCreator;
-import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.time.Instant;
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
@@ -51,42 +47,6 @@ public class EntryReportStore {
             String book,
             int entryVersion,
             Instant createdAt) {}
-
-    public Optional<Target> senseTarget(String language, UUID senseKey) {
-        return jdbc
-                .query(
-                        """
-                        select l.id, l.headword, l.entry_version
-                        from lexicon.sense s join lexicon.lexeme l on l.id = s.lexeme_id
-                        where s.sense_key = :key and l.language = :language
-                        """,
-                        new MapSqlParameterSource("key", senseKey).addValue("language", language),
-                        (row, index) -> new Target(
-                                row.getObject("id", UUID.class),
-                                row.getString("headword"),
-                                row.getInt("entry_version")))
-                .stream()
-                .findFirst();
-    }
-
-    /** The most common lexeme written under, or lemmatised to, this headword. */
-    public Optional<Target> wordTarget(String language, String headword) {
-        return jdbc
-                .query(
-                        """
-                        select id, headword, entry_version from lexicon.lexeme
-                        where language = :language and (headword = :headword or lemma = :headword)
-                        order by zipf desc nulls last, homograph_no
-                        limit 1
-                        """,
-                        new MapSqlParameterSource("language", language).addValue("headword", headword),
-                        (row, index) -> new Target(
-                                row.getObject("id", UUID.class),
-                                row.getString("headword"),
-                                row.getInt("entry_version")))
-                .stream()
-                .findFirst();
-    }
 
     public UUID insert(NewReport report, Instant now) {
         UUID id = UuidCreator.getTimeOrderedEpoch();
@@ -145,29 +105,6 @@ public class EntryReportStore {
                         row.getTimestamp("first_at").toInstant(),
                         row.getTimestamp("last_at").toInstant(),
                         List.of()));
-    }
-
-    /** How a reported word or sense stands in the dictionary now. */
-    public Standing standing(Reported reported) {
-        return jdbc.queryForObject(
-                """
-                select (select s.definition from lexicon.sense s where s.sense_key = cast(:key as uuid)) as definition,
-                       (select max(l.zipf) from lexicon.lexeme l
-                         where l.language = :language and l.headword = :headword) as zipf,
-                       coalesce(
-                           (select l.entry_version from lexicon.sense s join lexicon.lexeme l on l.id = s.lexeme_id
-                             where s.sense_key = cast(:key as uuid)),
-                           (select max(l.entry_version) from lexicon.lexeme l
-                             where l.language = :language and l.headword = :headword),
-                           0) as current_version
-                """,
-                new MapSqlParameterSource("key", reported.senseKey())
-                        .addValue("language", reported.language())
-                        .addValue("headword", reported.headword()),
-                (row, index) -> new Standing(
-                        row.getString("definition"),
-                        row.getObject("zipf", BigDecimal.class),
-                        row.getInt("current_version")));
     }
 
     public List<OpenReport> openReports() {

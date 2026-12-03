@@ -1,4 +1,4 @@
-"""What the backend is sent: the writers' schema with what ingest adds. Run from the repository root:
+"""What the dictionary service is sent: the writers' schema with what ingest adds. Run from the repository root:
     scripts/.venv/bin/python -m pytest scripts/lexicon_research/tests -q
 """
 
@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import jsonschema
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import ingest_v4  # noqa: E402
@@ -17,7 +18,12 @@ VALID = jsonschema.Draft202012Validator(published_schema.published())
 META = {"writer": "cc-claude-opus-5-5-v4", "model": "claude-opus-5-5", "effort": "high", "prompt_version": prompting.PROMPT_VERSION}
 
 
-def test_the_backends_copy_is_the_one_derived_from_the_writers_schema():
+# The service's two files live in its repository, checked out beside this one; without it there is nothing to compare.
+beside = pytest.mark.skipif(not published_schema.PUBLISHED.exists(), reason="almonium-lexicon is not checked out beside this repository")
+
+
+@beside
+def test_the_services_copy_is_the_one_derived_from_the_writers_schema():
     # stale after a change to entry.schema.v4.json: run scripts/lexicon_research/published_schema.py
     assert published_schema.PUBLISHED.read_text(encoding="utf-8") == published_schema.text()
 
@@ -92,10 +98,14 @@ def test_the_schema_offered_for_download_says_nothing_of_how_an_entry_was_made()
     assert not {"source", "dropped", "retired_lexemes"} & set(public["properties"])
     assert "source" not in public["required"] and public["additionalProperties"] is False
     text = published_schema.public_text()
-    # stale after a change to the schema: run scripts/lexicon_research/published_schema.py
-    assert published_schema.PUBLIC.read_text(encoding="utf-8") == text
     for word in ("Wiktionary", "evidence", "writer", "prompt", "ingest", "scripts/"):
         assert word not in text, word
     # an entry as the pipeline keeps it still fits its own schema, and its content alone fits the public one
     entry = {"language": "es", "headword": "x", "schema": "4", "lexemes": []}
     jsonschema.Draft202012Validator(public).validate(entry)
+
+
+@beside
+def test_the_services_download_is_the_one_derived_from_the_writers_schema():
+    # stale after a change to the schema: run scripts/lexicon_research/published_schema.py
+    assert published_schema.PUBLIC.read_text(encoding="utf-8") == published_schema.public_text()

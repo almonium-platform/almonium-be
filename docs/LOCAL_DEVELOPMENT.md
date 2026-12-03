@@ -21,9 +21,10 @@ deployed staging and production topology and credentials:
 
 Production and staging are isolated by database credentials and RabbitMQ
 vhosts, but they share one server. Each has a database of its own. The
-dictionary is production's: staging's backend asks production's for it
-(`LEXICON_SOURCE=remote`; `docs/LEXICON.md`, "One dictionary for both
-environments"). A local backend holds its own dictionary, the default. Their
+dictionary is neither's: it is the `almonium-lexicon` service, one instance
+with its own database, which both backends ask (`LEXICON_URL`;
+`docs/LEXICON.md`, "One dictionary for both environments"). Locally the same
+service runs beside the backend, from `docker-compose.local.yaml`. Their
 migrations are applied by the reviewed deployment artifact. Connecting a local process to either deployed
 database should be an explicit incident/debugging decision, not the normal
 development workflow.
@@ -120,14 +121,19 @@ with "release version 25 not supported". Point `JAVA_HOME` at a JDK, for example
 `~/.jdks/corretto-25.0.4.1`, or install `openjdk-25-jdk-headless`.
 
 To run the backend as a container beside the two services instead, build the
-jar and start the `almonium-be` service; it reaches PostgreSQL, RabbitMQ and the
-book processor's API on this machine by the names Compose gives it, and listens
-on `LOCAL_PORT` with the debugger on `DEBUG_PORT`:
+jar and start the `almonium-be` service; it reaches PostgreSQL, RabbitMQ, the
+dictionary service and the book processor's API on this machine by the names
+Compose gives it, and listens on `LOCAL_PORT` with the debugger on
+`DEBUG_PORT`:
 
 ```bash
 ./mvnw -Dmaven.test.skip=true package
 docker compose -f docker-compose.local.yaml up -d --build almonium-be
 ```
+
+That also starts the dictionary service (`almonium-lexicon`), which Compose
+builds from `../almonium-lexicon`; its jar has to be packaged there first
+("Dictionary" under the environment variables below).
 
 The host does not use this file: Ansible renders its own Compose from the
 infra repository and names the containers after the environment and slot.
@@ -156,11 +162,10 @@ and broker state.
   immutable. Corrections go into a new patch. Context-only seed configuration
   can be extended deliberately when a new environment reuses the same data.
 - Pushes to `develop` deploy the `staging` profile; that deployment applies
-  reviewed migrations to staging's database: the master changelog, then the
-  dictionary's (`db.changelog-lexicon.yaml`) to its `lexicon` schema. A
-  dictionary change set may only add; `LexiconChangelogTest` checks it.
-- The dictionary's change sets live in `changes/lexicon/` and are included by
-  `db.changelog-lexicon.yaml`, never by the master changelog.
+  reviewed migrations to staging's database.
+- The dictionary's tables are not here. They are the `almonium-lexicon`
+  repository's, with a changelog of their own that only adds; no change set
+  in this repository names the `lexicon` schema.
 - Production applies the same committed migration chain through the manual
   `main` deployment.
 - Do not run uncommitted migrations against staging or production. A local
@@ -202,17 +207,34 @@ docker build -t almonium-be:local .
 | Paddle Billing | `PADDLE_ENVIRONMENT`, `PADDLE_CLIENT_TOKEN`, `PADDLE_API_KEY`, `PADDLE_WEBHOOK_SECRET`, `PADDLE_PRICE_PREMIUM_MONTHLY`, `PADDLE_PRICE_PREMIUM_ANNUAL`, `PADDLE_PRICE_FOUNDER_MONTHLY`, `PADDLE_PRICE_FOUNDER_ANNUAL` | Paddle API, Paddle.js, webhook verification, and environment-specific catalog price IDs. |
 | Email/dictionaries | `ZEPTO_API_KEY`, `RAPID_API_KEY`, `WORDNIK_KEY`, `YANDEX_KEY` | Email delivery and dictionary providers. |
 | OpenAI | `OPENAI_API_KEY`, `OPENAI_ADMIN_KEY`, `ALMO_MODEL` | Chat with Almo, and the organisation Admin key the ops spend page reads the bill with. |
-| Audio clips | `AUDIO_STORE`, `AUDIO_LOCAL_DIR`, `AUDIO_S3_ENDPOINT`, `AUDIO_S3_REGION`, `AUDIO_S3_BUCKET`, `AUDIO_S3_ACCESS_KEY_ID`, `AUDIO_S3_SECRET_ACCESS_KEY` | Where pronunciation clips are kept; see below. |
+| Dictionary | `LEXICON_URL`, `LEXICON_PUBLIC_URL` | The dictionary service's API base, and the same as a browser reaches it when that differs; see below. |
 
-Pronunciation clips are written once into an audio store selected by
-`AUDIO_STORE` (`app.audio.store`). Locally and in tests it is `filesystem`, the
-default, and clips land as files under `AUDIO_LOCAL_DIR` (default `./out/audio`,
-git-ignored), so nothing beyond the checkout is needed to publish and play a
-clip. The `staging` and `prod` profiles set it to `s3`, the Cloudflare R2 bucket
-the infra Compose template points at through the `AUDIO_S3_*` variables, which
-are only read in that mode; the backend refuses to start with `s3` and any of
-them missing. The S3 values are optional locally and stay commented out in
-`.env.template`.
+The dictionary (entries, pronunciation clips, the index of spellings) is the
+`almonium-lexicon` service. `docker-compose.local.yaml` builds and runs it
+from that repository checked out beside this one, on this machine's port 9996,
+with a database `almonium_lexicon_local` on the same local PostgreSQL (made by
+the `lexicon-database` step when missing). Package the service before the
+first `up` and after pulling it:
+
+```bash
+(cd ../almonium-lexicon && ./mvnw -Dmaven.test.skip=true package)
+docker compose -f docker-compose.local.yaml up -d --build almonium-lexicon
+```
+
+Inside Compose the backend reaches it as `http://almonium-lexicon:8080/v1` and
+sends browsers to `http://localhost:9996/v1` for clips; the Compose file sets
+both. A backend started outside Compose (an IDE) needs
+`LEXICON_URL=http://localhost:9996/v1` in `.env`, and does not start without
+it. The backend signs its questions with `ALMONIUM_BOOKS_PUBLISHER_SECRET`,
+which Compose hands the service as its `LEXICON_PUBLISHER_SECRET`.
+
+A new local dictionary is empty. Fill it with the publish scripts
+(`scripts/lexicon_research/publish_entries.py`, `publish_spellings.py`,
+`render_clips.py`), which default to the local service's address. Clips are
+the service's: files in its container's `lexicon-audio` volume by default, or
+the Cloudflare R2 bucket when `.env` sets `AUDIO_STORE=s3` and the
+`AUDIO_S3_*` values, which Compose passes to the service and the backend no
+longer reads.
 
 Google/Firebase clients are initialized eagerly, so
 `GOOGLE_SERVICE_ACCOUNT_KEY_BASE64` must contain a valid Base64-encoded service

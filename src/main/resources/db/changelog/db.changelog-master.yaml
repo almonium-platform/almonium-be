@@ -1,7 +1,6 @@
 databaseChangeLog:
-  # The tables of one environment: accounts, cards, books, progress. The dictionary (the lexicon schema) has a
-  # changelog of its own, db.changelog-lexicon.yaml, which runs after this one and is tracked in the lexicon schema,
-  # because two environments may read one dictionary and only the first to deploy should change it.
+  # The tables of one environment: accounts, cards, books, progress. The dictionary is not here: it is the
+  # almonium-lexicon service's, in a database of its own, and this backend asks it (learning/lexicon/door).
   # Creation
   - include:
       file: db/changelog/changes/creation/create-event_publication-table.yaml
@@ -215,6 +214,6 @@ databaseChangeLog:
   - include:
       file: db/changelog/changes/patches/20261128-import-has-cover.yaml
   - include:
-      file: db/changelog/changes/patches/20261203-lexicon-own-changelog.yaml
-  - include:
       file: db/changelog/changes/patches/20261203-reader-marks-with-accounts.yaml
+  - include:
+      file: db/changelog/changes/patches/20261203-sense-comparison-with-accounts.yaml

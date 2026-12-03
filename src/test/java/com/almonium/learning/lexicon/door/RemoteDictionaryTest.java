@@ -7,9 +7,10 @@ import static org.mockito.Mockito.mock;
 import com.almonium.analyzer.client.exception.ApiIntegrationException;
 import com.almonium.infra.stats.repository.LanguagePulseStore.LemmaCount;
 import com.almonium.learning.book.controller.internal.BooksSignature;
-import com.almonium.learning.lexicon.controller.internal.DictionaryAskController;
+import com.almonium.learning.lexicon.door.Dictionary.Reading;
 import com.almonium.learning.lexicon.door.Dictionary.Reported;
 import com.almonium.learning.lexicon.door.Dictionary.Standing;
+import com.almonium.learning.lexicon.door.Dictionary.WordDetail;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.Capabilities;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.ClipView;
@@ -28,8 +29,6 @@ import com.almonium.learning.lexicon.model.enums.LexiconMissKind;
 import com.almonium.learning.lexicon.repository.EntryReportStore.Target;
 import com.almonium.learning.lexicon.repository.SenseComparisonStore.SenseFacts;
 import com.almonium.learning.play.dto.response.HigherLowerWord;
-import com.almonium.learning.play.repository.SpellTheSoundStore.Reading;
-import com.almonium.learning.play.repository.SpellTheSoundStore.WordDetail;
 import java.lang.reflect.Method;
 import java.math.BigDecimal;
 import java.time.Clock;
@@ -51,8 +50,8 @@ import org.springframework.web.client.RestTemplate;
 import tools.jackson.databind.ObjectMapper;
 
 /**
- * A backend that asks another for the dictionary, wired to the real endpoint of a backend that holds one: every
- * question of {@link Dictionary} goes over the wire with its arguments and comes back with its answer intact.
+ * The backend asking the dictionary service, wired to a stand-in for its answering end: every question of
+ * {@link Dictionary} goes over the wire with its arguments and comes back with its answer intact.
  */
 class RemoteDictionaryTest {
     static final String SECRET = "test-publisher-secret";
@@ -204,20 +203,7 @@ class RemoteDictionaryTest {
     }
 
     @Test
-    void whatIsNotAQuestionOfTheDictionaryIsRefused() {
-        DictionaryAnswers answering = new DictionaryAnswers(held, new DictionaryWire(objectMapper));
-
-        assertThat(status(answering, "{\"ask\":\"hashCode\",\"with\":[]}")).isEqualTo(400);
-        assertThat(status(answering, "{\"ask\":\"lookup\",\"with\":[\"en\"]}")).isEqualTo(400);
-        assertThat(status(answering, "{\"ask\":\"suggest\",\"with\":[\"en\",\"ho\",null,null]}"))
-                .isEqualTo(400);
-        assertThat(status(answering, "[1]")).isEqualTo(400);
-        assertThat(status(answering, "not json")).isEqualTo(400);
-        assertThat(received).isEmpty();
-    }
-
-    @Test
-    void aBackendToldToAskMustBeToldWhom() {
+    void theBackendMustBeToldWhereTheDictionaryIs() {
         assertThatThrownBy(() -> new RemoteDictionary(
                         new RestTemplate(),
                         new BooksSignature(SECRET),
@@ -225,26 +211,16 @@ class RemoteDictionaryTest {
                         Clock.systemUTC(),
                         " "))
                 .isInstanceOf(IllegalStateException.class)
-                .hasMessageContaining("app.lexicon.remote-url");
-    }
-
-    private static int status(DictionaryAnswers answering, String body) {
-        try {
-            answering.to(body.getBytes(java.nio.charset.StandardCharsets.UTF_8));
-            return 200;
-        } catch (org.springframework.web.server.ResponseStatusException exception) {
-            return exception.getStatusCode().value();
-        }
+                .hasMessageContaining("app.lexicon.url");
     }
 
     private Dictionary remote(String secret) {
         DictionaryWire wire = new DictionaryWire(objectMapper);
-        DictionaryAskController controller =
-                new DictionaryAskController(new DictionaryAnswers(held, wire), new BooksSignature(SECRET));
+        DictionaryStandIn controller = new DictionaryStandIn(held, new BooksSignature(SECRET), objectMapper);
         RestTemplate restTemplate = new RestTemplate(new MockMvcClientHttpRequestFactory(
                 MockMvcBuilders.standaloneSetup(controller).build()));
         return new RemoteDictionary(
-                restTemplate, new BooksSignature(secret), wire, Clock.systemUTC(), "https://api.example.test/");
+                restTemplate, new BooksSignature(secret), wire, Clock.systemUTC(), "https://lexicon.example.test/");
     }
 
     private static LexiconEntryResponse entry() {

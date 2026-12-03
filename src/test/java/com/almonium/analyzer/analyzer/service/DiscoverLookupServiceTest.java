@@ -28,6 +28,9 @@ import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.GlossView
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.LexemeView;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.PronunciationView;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.SenseView;
+import com.almonium.learning.lexicon.dto.response.LexiconMiss;
+import com.almonium.learning.lexicon.dto.response.LexiconSuggestion;
+import com.almonium.learning.lexicon.model.enums.LexiconMissKind;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
@@ -123,6 +126,33 @@ class DiscoverLookupServiceTest {
         assertThat(result.frequency()).isNull();
         assertThat(result.senses()).isEmpty();
         assertThat(result.pronunciations()).isEmpty();
+    }
+
+    @Test
+    void saysWhatAWordWithoutAnEntryIsAsTheDictionaryExplainsIt() {
+        LexiconMiss misspelled = new LexiconMiss(
+                LexiconMissKind.SHORTENED_OR_MISSPELLED,
+                null,
+                List.of(new LexiconSuggestion("program", "NOUN", null, null, 4.9)));
+        when(dictionary.lookup("en", "progarm")).thenReturn(Optional.empty());
+        when(dictionary.explain("en", "progarm")).thenReturn(misspelled);
+
+        var result = service.lookup("progarm", null, Language.EN, Language.UK);
+
+        assertThat(result.senses()).isEmpty();
+        assertThat(result.miss()).isEqualTo(misspelled);
+        verify(lookupRecorder).record("progarm", Language.EN, Language.UK, AnsweredBy.NOTHING);
+    }
+
+    @Test
+    void keepsTheSheetWhenTheDictionaryDoesNotAnswer() {
+        when(dictionary.lookup("en", "progarm")).thenReturn(Optional.empty());
+        when(dictionary.explain("en", "progarm")).thenThrow(new IllegalStateException("the dictionary is away"));
+
+        var result = service.lookup("progarm", null, Language.EN, Language.UK);
+
+        assertThat(result.senses()).isEmpty();
+        assertThat(result.miss()).isNull();
     }
 
     @Test

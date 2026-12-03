@@ -50,48 +50,10 @@ public class SenseComparisonStore {
             int completionTokens,
             UUID requestedBy) {}
 
-    public Optional<SenseFacts> facts(UUID senseKey) {
-        MapSqlParameterSource key = new MapSqlParameterSource("key", senseKey);
-        List<String> examples = jdbc.queryForList("""
-                select e.text from lexicon.sense_example e join lexicon.sense s on s.id = e.sense_id
-                where s.sense_key = :key order by e.position limit 2
-                """, key, String.class);
-        return jdbc
-                .query(
-                        """
-                        select l.language, l.headword, l.pos, nullif(l.grammar::text, '{}') as word_grammar,
-                               s.definition, s.cefr, s.labels::text as labels, s.regions::text as regions,
-                               s.grammar::text as grammar, s.frames::text as frames,
-                               s.collocations::text as collocations, s.antonyms::text as antonyms,
-                               s.standard_alternative
-                        from lexicon.sense s join lexicon.lexeme l on l.id = s.lexeme_id
-                        where s.sense_key = :key
-                        """,
-                        key,
-                        (row, index) -> new SenseFacts(
-                                senseKey,
-                                row.getString("language"),
-                                row.getString("headword"),
-                                row.getString("pos"),
-                                row.getString("word_grammar"),
-                                row.getString("definition"),
-                                row.getString("cefr"),
-                                row.getString("labels"),
-                                row.getString("regions"),
-                                row.getString("grammar"),
-                                row.getString("frames"),
-                                row.getString("collocations"),
-                                row.getString("antonyms"),
-                                row.getString("standard_alternative"),
-                                examples))
-                .stream()
-                .findFirst();
-    }
-
     public Optional<String> summary(String contentHash) {
         return jdbc
                 .queryForList(
-                        "select summary from lexicon.sense_comparison where content_hash = :hash",
+                        "select summary from sense_comparison where content_hash = :hash",
                         new MapSqlParameterSource("hash", contentHash),
                         String.class)
                 .stream()
@@ -106,7 +68,7 @@ public class SenseComparisonStore {
     public void insert(NewComparison comparison, Instant now) {
         int written = jdbc.update(
                 """
-                insert into lexicon.sense_comparison (id, content_hash, first_sense_key, second_sense_key,
+                insert into sense_comparison (id, content_hash, first_sense_key, second_sense_key,
                     explanation_language, summary, model, prompt_tokens, completion_tokens, created_at)
                 values (:id, :hash, :first, :second, :language, :summary, :model, :promptTokens, :completionTokens,
                     :createdAt)
@@ -149,7 +111,7 @@ public class SenseComparisonStore {
                 """
                 select model, count(*) as comparisons, coalesce(sum(prompt_tokens), 0) as prompt_tokens,
                        coalesce(sum(completion_tokens), 0) as completion_tokens
-                from lexicon.sense_comparison
+                from sense_comparison
                 where created_at >= :since and created_at < :until
                 group by model order by model
                 """,

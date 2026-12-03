@@ -24,6 +24,10 @@ services:
       RABBITMQ_VHOST: /almonium_local
       # the book processor's own Compose publishes its API on this machine's port 8000
       ALMONIUM_BOOKS_PROCESSOR_URL: http://host.docker.internal:8000/api/v1
+      # the dictionary service below: asked by its name on this network, and named to the browser by the port it
+      # publishes on this machine (pronunciation clips are fetched from it directly)
+      LEXICON_URL: http://almonium-lexicon:8080/v1
+      LEXICON_PUBLIC_URL: http://localhost:${LEXICON_LOCAL_PORT:-9996}/v1
     extra_hosts:
       - host.docker.internal:host-gateway
     env_file:
@@ -32,6 +36,59 @@ services:
       postgres:
         condition: service_healthy
       rabbitmq:
+        condition: service_healthy
+      almonium-lexicon:
+        condition: service_started
+
+  # ────────────────────────────────────────────────── dictionary ──
+  # The dictionary service, built from the almonium-lexicon repository checked out beside this one (package it
+  # there first: ./mvnw -Dmaven.test.skip=true package). It has a database of its own on the same PostgreSQL.
+  almonium-lexicon:
+    restart: unless-stopped
+    container_name: almonium-lexicon
+    image: almonium-lexicon
+    build:
+      context: ../almonium-lexicon
+      dockerfile: Dockerfile
+    ports:
+      - ${LEXICON_LOCAL_PORT:-9996}:8080
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: almonium_lexicon_local
+      DB_USERNAME: almonium
+      DB_PASSWORD: almonium-local
+      # the secret the backend and the publishing scripts sign with
+      LEXICON_PUBLISHER_SECRET: ${ALMONIUM_BOOKS_PUBLISHER_SECRET}
+      # pronunciation clips: files in the container by default, the bucket when .env names one
+      AUDIO_STORE: ${AUDIO_STORE:-filesystem}
+      AUDIO_LOCAL_DIR: /app/out/audio
+      AUDIO_S3_ENDPOINT: ${AUDIO_S3_ENDPOINT:-}
+      AUDIO_S3_REGION: ${AUDIO_S3_REGION:-}
+      AUDIO_S3_BUCKET: ${AUDIO_S3_BUCKET:-}
+      AUDIO_S3_ACCESS_KEY_ID: ${AUDIO_S3_ACCESS_KEY_ID:-}
+      AUDIO_S3_SECRET_ACCESS_KEY: ${AUDIO_S3_SECRET_ACCESS_KEY:-}
+    volumes:
+      - lexicon-audio:/app/out/audio
+    depends_on:
+      lexicon-database:
+        condition: service_completed_successfully
+
+  # Creates the dictionary's database where the PostgreSQL volume was made before it existed; does nothing after.
+  lexicon-database:
+    image: postgres:16
+    container_name: almonium-lexicon-database
+    environment:
+      PGPASSWORD: almonium-local
+    command:
+      - sh
+      - -c
+      - >-
+        psql -h postgres -U almonium -d almonium_local -tAc
+        "select 1 from pg_database where datname = 'almonium_lexicon_local'" | grep -q 1
+        || createdb -h postgres -U almonium almonium_lexicon_local
+    depends_on:
+      postgres:
         condition: service_healthy
 
   postgres:
@@ -74,3 +131,4 @@ services:
 volumes:
   postgres-data:
   rabbitmq-data:
+  lexicon-audio:

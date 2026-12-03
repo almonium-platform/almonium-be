@@ -10,8 +10,6 @@ import com.almonium.learning.lexicon.dto.response.SenseHistoryResponse.SenseVers
 import com.almonium.learning.lexicon.repository.EntryReportStore.Target;
 import com.almonium.learning.lexicon.repository.SenseComparisonStore.SenseFacts;
 import com.almonium.learning.play.dto.response.HigherLowerWord;
-import com.almonium.learning.play.repository.SpellTheSoundStore.Reading;
-import com.almonium.learning.play.repository.SpellTheSoundStore.WordDetail;
 import java.lang.reflect.Method;
 import java.time.Clock;
 import java.util.List;
@@ -32,7 +30,6 @@ import org.springframework.web.client.RestTemplate;
  * one place only. An answer that does not come is a failed integration: the caller's request answers 502.
  */
 @Component
-@AsksForTheDictionary
 public class RemoteDictionary implements Dictionary {
     static final String PATH = "/internal/lexicon/ask";
 
@@ -47,10 +44,9 @@ public class RemoteDictionary implements Dictionary {
             BooksSignature signature,
             DictionaryWire wire,
             Clock clock,
-            @Value("${app.lexicon.remote-url}") String remoteUrl) {
+            @Value("${app.lexicon.url}") String remoteUrl) {
         if (remoteUrl == null || remoteUrl.isBlank()) {
-            throw new IllegalStateException(
-                    "app.lexicon.source is remote, so app.lexicon.remote-url must name the backend to ask");
+            throw new IllegalStateException("app.lexicon.url (LEXICON_URL) must name the dictionary service to ask");
         }
         this.restTemplate = restTemplate;
         this.signature = signature;

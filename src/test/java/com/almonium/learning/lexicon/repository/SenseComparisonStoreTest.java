@@ -5,7 +5,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.almonium.config.PostgresContainer;
 import com.almonium.learning.lexicon.dto.SenseComparisonSpendLine;
 import com.almonium.learning.lexicon.repository.SenseComparisonStore.NewComparison;
-import com.almonium.learning.lexicon.repository.SenseComparisonStore.SenseFacts;
 import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
@@ -18,7 +17,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.test.context.jdbc.Sql;
 
-/** The comparison ledger against the real schema: a sense's facts, one row per content, the ceiling's count. */
+/** The comparison ledger against the real schema: one row per content, and the ceiling's count. */
 @DataJpaTest
 @ImportTestcontainers(PostgresContainer.class)
 @Sql(scripts = "classpath:db/add-users.sql", executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD)
@@ -38,43 +37,6 @@ class SenseComparisonStoreTest {
     }
 
     @Test
-    void readsASenseWithItsWordAndItsFirstExamples() {
-        UUID lexeme = UUID.randomUUID();
-        jdbc.update("""
-                insert into lexicon.lexeme (id, language, headword, lemma, pos, homograph_no, kind, grammar,
-                    entry_version, status, created_at, updated_at)
-                values (?, 'en', 'big', 'big', 'ADJ', 1, 'word', '{"comparable": true}'::jsonb, 1, 'published',
-                    now(), now())
-                """, lexeme);
-        UUID sense = UUID.randomUUID();
-        UUID key = UUID.randomUUID();
-        jdbc.update("""
-                insert into lexicon.sense (id, lexeme_id, position, definition, cefr, sense_key, labels, collocations)
-                values (?, ?, 1, 'large in size', 'A1', ?, '{"formality": "informal"}'::jsonb, '["big deal"]'::jsonb)
-                """, sense, lexeme, key);
-        for (int position = 1; position <= 3; position++) {
-            jdbc.update(
-                    "insert into lexicon.sense_example (id, sense_id, position, text, origin) values (?, ?, ?, ?, 'ai')",
-                    UUID.randomUUID(),
-                    sense,
-                    position,
-                    "Example " + position);
-        }
-
-        SenseFacts facts = store.facts(key).orElseThrow();
-
-        assertThat(facts.headword()).isEqualTo("big");
-        assertThat(facts.partOfSpeech()).isEqualTo("ADJ");
-        assertThat(facts.wordGrammar()).contains("comparable");
-        assertThat(facts.definition()).isEqualTo("large in size");
-        assertThat(facts.labels()).contains("informal");
-        assertThat(facts.collocations()).contains("big deal");
-        assertThat(facts.frames()).isNull();
-        assertThat(facts.examples()).containsExactly("Example 1", "Example 2");
-        assertThat(store.facts(UUID.randomUUID())).isEmpty();
-    }
-
-    @Test
     void keepsOneRowPerContentAndCountsWhatAMemberBoughtInTheWindow() {
         store.insert(comparison("hash-1", "First.", JOHN, 300, 40), now.minusSeconds(3600));
         store.insert(comparison("hash-1", "Second, dropped.", JANE, 300, 40), now);
@@ -89,12 +51,9 @@ class SenseComparisonStoreTest {
     }
 
     @Test
-    void theDictionaryKeepsNoAccountAndWhoAskedGoesWithTheAccount() {
+    void aComparisonOutlivesTheAccountThatAskedForItAndWhoAskedGoesWithTheAccount() {
         store.insert(comparison("hash-1", "First.", JOHN, 300, 40), now);
 
-        assertThat(jdbc.queryForObject(
-                        "select count(*) from lexicon.sense_comparison where requested_by is not null", Integer.class))
-                .isZero();
         assertThat(store.boughtSince(JOHN, now.minusSeconds(60))).isEqualTo(1);
 
         jdbc.update("delete from user_core where id = ?", JOHN);

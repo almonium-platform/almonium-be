@@ -1,3 +1,0 @@
-# The dictionary's changelog is a second step of preparing the database (LexiconMigration).
-org.springframework.boot.sql.init.dependency.DatabaseInitializerDetector=\
-com.almonium.learning.lexicon.migration.LexiconMigrationDetector

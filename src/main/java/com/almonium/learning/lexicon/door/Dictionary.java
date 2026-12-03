@@ -8,8 +8,6 @@ import com.almonium.learning.lexicon.dto.response.SenseHistoryResponse.SenseVers
 import com.almonium.learning.lexicon.repository.EntryReportStore.Target;
 import com.almonium.learning.lexicon.repository.SenseComparisonStore.SenseFacts;
 import com.almonium.learning.play.dto.response.HigherLowerWord;
-import com.almonium.learning.play.repository.SpellTheSoundStore.Reading;
-import com.almonium.learning.play.repository.SpellTheSoundStore.WordDetail;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
@@ -60,6 +58,12 @@ public interface Dictionary {
     List<SenseVersion> senseVersions(UUID senseKey);
 
     /** A word, or one of its senses when {@code senseKey} is given, that members have reported. */
+    /** A lemma's first reading in a variety, as the aligner of Spell the sound reads it. */
+    record Reading(String lemma, String ipa, double zipf) {}
+
+    /** What a Spell the sound card shows about one word: its reading, a clip, its meaning, the spellings that count. */
+    record WordDetail(String lemma, String ipa, UUID clipId, String pos, String definition, List<String> spellings) {}
+
     record Reported(String language, String headword, UUID senseKey) {}
 
     /**

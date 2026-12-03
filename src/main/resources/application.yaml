@@ -88,22 +88,13 @@ app:
     live:
       daily-limit: 5
       max-at-once: 4
-  # Where the dictionary is. "local": in this backend's own database, which also takes what is published into it.
-  # "remote": asked of the backend at remote-url (its API base, as https://api.almonium.com/v1) over its signed
-  # internal surface; staging reads production's that way, and nothing is published here.
+  # The dictionary is the almonium-lexicon service's. url is its API base (https://lexicon.almonium.com/v1), asked
+  # over its signed internal surface with the publisher secret above. public-url is the same service as a reader's
+  # browser reaches it, for the clips it is redirected to; it differs only where the backend reaches the service
+  # by a name of its own network (local Compose).
   lexicon:
-    source: ${LEXICON_SOURCE:local}
-    remote-url: ${LEXICON_REMOTE_URL:}
-  # Pronunciation clips: files under local-dir by default, an S3-compatible bucket (Cloudflare R2) when deployed.
-  audio:
-    store: ${AUDIO_STORE:filesystem}
-    local-dir: ${AUDIO_LOCAL_DIR:./out/audio}
-    s3:
-      endpoint: ${AUDIO_S3_ENDPOINT:}
-      region: ${AUDIO_S3_REGION:}
-      bucket: ${AUDIO_S3_BUCKET:}
-      access-key-id: ${AUDIO_S3_ACCESS_KEY_ID:}
-      secret-access-key: ${AUDIO_S3_SECRET_ACCESS_KEY:}
+    url: ${LEXICON_URL}
+    public-url: ${LEXICON_PUBLIC_URL:${LEXICON_URL}}
   # Every notable book, imported from Wikidata (through QLever) and Project Gutenberg; metadata only.
   catalog:
     scheduled: true

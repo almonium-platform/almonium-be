@@ -36,6 +36,11 @@ repositories are available at:
   cookie/CSRF/CORS, Firebase-authentication, and user-flow changes as
   cross-client work: inspect and update the frontend when the requested change
   affects it, and verify the flow end to end.
+- `../almonium-lexicon`: the dictionary service (Java 25, Spring Boot, its own
+  PostgreSQL database). It holds entries, pronunciation clips and the index of
+  spellings, takes what the writers publish, and answers this backend's
+  questions. Read its `AGENTS.md` before changing it and commit there
+  separately.
 - `../almonium-infra`: the source of truth for deployed topology, Ansible,
   Compose templates, Traefik, PostgreSQL/PgBouncer, RabbitMQ, encrypted runtime
   configuration, and deployment playbooks. Read its `AGENTS.md` before making
@@ -94,14 +99,15 @@ executable source of truth when documentation differs.
 - Treat authorization as an invariant: loading an entity by ID is not enough;
   verify that the authenticated user owns or may access it.
 - Update Liquibase rather than editing an already-applied database change set.
-- The dictionary is production's, and staging's backend asks production's for
-  it. Code outside `learning/lexicon/door` never reads the lexicon's tables:
-  it asks `Dictionary`, and a new question is a new method there
-  (`ArchitectureTest` and `RemoteDictionaryTest` hold this).
-- The dictionary has its own changelog, `db.changelog-lexicon.yaml`, with new
-  change sets in `changes/lexicon/`. A change set there may only add; read
-  `docs/LEXICON.md`, "One dictionary for both environments", before writing
-  one. Nothing in the master changelog touches the `lexicon` schema.
+- The dictionary is not in this repository's database. It is the
+  `../almonium-lexicon` service's (same stack, its own database, one instance
+  for production and staging), and this backend asks it through `Dictionary`
+  (`learning/lexicon/door`). A new question is a new method there and in the
+  service's `ask/Dictionary.java`, with `dictionary-contract.txt` updated in
+  both repositories (`DictionaryContractTest`); release the service first, and
+  only add to what it answers. No query and no change set here names the
+  `lexicon` schema (`NoDictionaryTablesTest`). Read `docs/LEXICON.md`, "One
+  dictionary for both environments", before changing either side.
 - Treat changes to `.env` variables as cross-repository changes: propagate the
   corresponding configuration updates to the `almonium-infra` repository and
   keep the application and infrastructure definitions in sync.
@@ -121,8 +127,9 @@ executable source of truth when documentation differs.
 - Update the relevant document when an architectural convention or known
   baseline changes.
 - Treat changes to `scripts/lexicon_research/entry.schema.v4.json` as a
-  cross-client UI contract change: re-derive the backend schema copy
-  (`scripts/lexicon_research/published_schema.py`), update the feature
+  cross-client UI contract change: re-derive the dictionary service's schema
+  copy (`scripts/lexicon_research/published_schema.py` writes it into
+  `../almonium-lexicon`; commit it there), update the feature
   detectors and `EXPECTED` entries in `scripts/lexicon_research/tour.py`, and
   regenerate `docs/LEXICON_TOUR.md` as the UI contract of what real entries can
   show across the web and mobile clients (guarded by
@@ -136,6 +143,10 @@ executable source of truth when documentation differs.
   ./mvnw -Dmaven.test.skip=true package
   docker compose -f docker-compose.local.yaml up -d --build almonium-be
   ```
+
+  The dictionary service runs from the same Compose file. After a change in
+  `../almonium-lexicon`, package it there and restart it the same way
+  (`... up -d --build almonium-lexicon`).
 
   Changes that do not reach the running application (scripts, docs, tests)
   need no restart; say so in the handoff.

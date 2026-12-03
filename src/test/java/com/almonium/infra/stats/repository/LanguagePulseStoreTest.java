@@ -7,7 +7,6 @@ import com.almonium.analyzer.analyzer.repository.DiscoverLookupLog.AnsweredBy;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.config.PostgresContainer;
 import com.almonium.infra.stats.repository.LanguagePulseStore.LearnerCounts;
-import com.almonium.infra.stats.repository.LanguagePulseStore.LemmaCount;
 import com.almonium.infra.stats.repository.LanguagePulseStore.LookupCounts;
 import com.almonium.infra.stats.repository.LanguagePulseStore.MissRow;
 import java.sql.Timestamp;
@@ -23,7 +22,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.test.context.jdbc.Sql;
 
-/** The languages pulse's counts against the real schema: the lookup log as Discover writes it, learners, lexicon. */
+/** The languages pulse's counts against the real schema: the lookup log as Discover writes it, and learners. */
 @DataJpaTest
 @ImportTestcontainers(PostgresContainer.class)
 @Sql(scripts = "classpath:db/add-users.sql", executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD)
@@ -81,15 +80,6 @@ class LanguagePulseStoreTest {
         assertThat(store.learners(today, weekAgo)).containsExactly(new LearnerCounts("DE", 2, 1, 1));
     }
 
-    @Test
-    void countsLemmasPerLanguageOnceAcrossPartsOfSpeech() {
-        lexeme("fr", "clair", "ADJ");
-        lexeme("fr", "clair", "VERB");
-        lexeme("it", "casa", "NOUN");
-
-        assertThat(store.lemmas()).contains(new LemmaCount("FR", 1), new LemmaCount("IT", 1));
-    }
-
     void lookup(String word, Language language, AnsweredBy answeredBy, String requester, Instant at) {
         UUID member = requester.startsWith("m:") ? UUID.fromString(requester.substring(2)) : null;
         lookupLog.log(word, language, Language.EN, answeredBy, member, requester, at);
@@ -111,13 +101,5 @@ class LanguagePulseStoreTest {
                 user,
                 language,
                 active);
-    }
-
-    void lexeme(String language, String lemma, String pos) {
-        jdbc.update("""
-                insert into lexicon.lexeme (id, language, headword, lemma, pos, homograph_no, kind, grammar,
-                                            entry_version, status, created_at, updated_at)
-                values (?, ?, ?, ?, ?, 0, 'word', '{}'::jsonb, 1, 'provisional', now(), now())
-                """, UUID.randomUUID(), language, lemma, lemma, pos);
     }
 }

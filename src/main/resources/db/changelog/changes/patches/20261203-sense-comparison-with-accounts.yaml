@@ -1,0 +1,72 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261203-sense-comparison-with-accounts
+      author: claude
+      comment: >-
+        A comparison of two senses is written by this backend's model at a member's asking, so it is kept here, in the
+        environment's own tables, and not in the dictionary, which is a service of its own now and holds only what is
+        published into it. The table is the one the dictionary's schema had, without the account that asked: that is
+        sense_comparison_request. Comparisons written before this stay behind in the old lexicon schema and are not
+        carried over; a pair asked for again is written again.
+      changes:
+        - createTable:
+            tableName: sense_comparison
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: content_hash
+                  type: varchar(64)
+                  constraints:
+                    nullable: false
+                    unique: true
+                    uniqueConstraintName: uq_sense_comparison_content
+              - column:
+                  name: first_sense_key
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: second_sense_key
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: explanation_language
+                  type: varchar(8)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: summary
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: model
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: prompt_tokens
+                  type: int
+                  constraints:
+                    nullable: false
+              - column:
+                  name: completion_tokens
+                  type: int
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: sense_comparison
+            indexName: ix_sense_comparison_created
+            columns:
+              - column:
+                  name: created_at

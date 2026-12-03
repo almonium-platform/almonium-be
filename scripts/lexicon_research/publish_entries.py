@@ -17,7 +17,7 @@ since the backend took it is not even read (<backend>.files.json, the dates of t
 remembered and is sent again next time. Without the flag everything is sent, and what is accepted is remembered
 all the same. What a backend refused in the pass, with its reason, is left beside it in
 <backend>.refused.json: the words that are missing from that backend's dictionary until they are mended.
-Usage: publish_entries.py [--langs en,de] [--backend http://localhost:9998/v1] [--words lead,program]
+Usage: publish_entries.py [--langs en,de] [--backend http://localhost:9996/v1] [--words lead,program]
                           [--limit N] [--workers 4] [--batch 50] [--changed-only]
 (run from the backend repository root)
 """
@@ -150,7 +150,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--langs", default="en,de,fr,es,it,pt", help="comma-separated language folders under out/lexicon-s4")
     parser.add_argument("--words", default="", help="comma-separated headwords, to publish these only")
-    parser.add_argument("--backend", default="http://localhost:9998/v1")
+    parser.add_argument("--backend", default="http://localhost:9996/v1")
     parser.add_argument("--limit", type=int, default=0, help="stop after this many entries (0 = all)")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--batch", type=int, default=50)

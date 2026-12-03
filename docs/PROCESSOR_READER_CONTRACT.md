@@ -129,7 +129,18 @@ live text. A publication without `levelProvisional` is a judged level. See
 
 ## The lexicon (2026-10-18)
 
-The backend owns the dictionary, in the `lexicon` schema. Entries are
+Since 3 December 2026 the dictionary is the `almonium-lexicon` service's, in
+the `lexicon` schema of its own database `almonium_lexicon`. Everything this
+section says the backend takes or serves under `/internal/lexicon/...` and
+`/public/lexicon/...` is that service's, at the same paths under
+`https://lexicon.almonium.com/v1` (`http://localhost:9996/v1` on a laptop),
+with the same signature. The backend keeps `/public/lexicon/{language}/entries`
+and `/suggestions`, which it answers by asking the service, and redirects
+`/public/lexicon/clips/{id}` and `/public/lexicon/schema` there. The processor
+reads the schema directly with its read-only login, now on `almonium_lexicon`.
+`docs/LEXICON.md`, "One dictionary for both environments".
+
+The service owns the dictionary, in the `lexicon` schema. Entries are
 published to `PUT /internal/lexicon/entries`, signed like publications, with one
 `{writer, entry, meta, built_at, zipf}` body or an array of them (`zipf`, the
 headword's frequency from wordfreq, is optional). Since 2026-11-18 `entry` is

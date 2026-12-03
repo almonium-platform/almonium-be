@@ -65,14 +65,6 @@ public class LanguagePulseStore {
                         row.getLong("lexicon")));
     }
 
-    public List<LemmaCount> lemmas() {
-        return jdbc.query(
-                "select upper(language) as language, count(distinct lemma) as lemmas from lexicon.lexeme"
-                        + " group by upper(language)",
-                (row, index) -> new LemmaCount(row.getString("language"), row.getLong("lemmas")));
-    }
-
-    /** Per language, the {@code limit} words looked up most without a lexicon answer since {@code since}. */
     public List<MissRow> topMisses(Instant since, int limit) {
         return jdbc.query(
                 """

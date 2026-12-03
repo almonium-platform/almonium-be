@@ -3,7 +3,7 @@ databaseChangeLog:
       id: 20261101-sense-identity-card
       author: claude
       comment: >-
-        The card's half of 20261101-sense-identity (the dictionary's half is in the lexicon changelog): a card names
+        The card's half of 20261101-sense-identity (the dictionary's half went with the dictionary): a card names
         the sense it was saved from by the sense's key. The key is deliberately not a foreign key: a sense a rewrite
         drops still answers through the entry versions. A database that ran the original has the column and marks
         this one done.
