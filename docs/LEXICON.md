@@ -2737,7 +2737,8 @@ environment or a rebuilt host repeats it.
 Between steps 3 and 5 nothing was published: an entry sent to a backend after the rows were
 copied would have been left behind in the old schema.
 
-Still open after it: the index of spellings and the clips are to be published to the service;
+The host's first pass after it loaded the index of spellings whole (4,926,264 spellings in six
+languages). Still open: the clips are to be published to the service;
 the old `lexicon` schema is to be dropped from both backend databases; and the books steps:
 production's processor announces the library to staging's backend (`manage.py announce_library`,
 once), and what staging had of its own for books is removed in two pushes of infra
