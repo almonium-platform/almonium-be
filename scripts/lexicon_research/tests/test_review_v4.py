@@ -149,6 +149,15 @@ def test_a_planted_fault_counts_as_put_right_when_the_entry_is_what_it_was(out):
     review_v4.report("review-loop", ["de"])
 
 
+def test_the_report_counts_a_reading_shared_by_ten_entries_once(out, capsys):
+    folder = review_v4.OUT / "review-loop" / "de"
+    folder.mkdir(parents=True, exist_ok=True)
+    for n in range(10):
+        (folder / f"w{n}.aaa.read.bbb.json").write_text(json.dumps({"step": "read", "usage": {"cost_usd": 0.5, "shared_by": 10}}), encoding="utf-8")
+    review_v4.report("review-loop", ["de"])
+    assert "read $0.50" in capsys.readouterr().out
+
+
 def test_ingest_applies_an_outcome_to_the_written_text_it_was_made_for_and_to_no_other(out):
     raw = copy.deepcopy(ENTRY)
     clean = ingest_v4.clean_entry("de", copy.deepcopy(raw), {}, review=False)

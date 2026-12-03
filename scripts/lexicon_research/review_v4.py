@@ -859,7 +859,8 @@ def report(folder, langs):
         for path in sorted((OUT / folder / lang).glob("*.json")):
             record = json.loads(path.read_text(encoding="utf-8"))
             if not path.name.endswith(".outcome.json"):
-                cost[record.get("step")] += (record.get("usage") or {}).get("cost_usd") or 0
+                usage = record.get("usage") or {}
+                cost[record.get("step")] += (usage.get("cost_usd") or 0) / (usage.get("shared_by") or 1)
                 continue
             part = record.get("part") or "written"
             parts[part]["entries"] += 1
