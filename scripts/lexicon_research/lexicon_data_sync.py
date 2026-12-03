@@ -64,6 +64,11 @@ owner's machine by `lexicon_data_sync.py`; never edited by hand.
 """
 
 
+# what each machine keeps for itself: which files it has read already, by their time on this disk. Shared, one
+# machine's marks would make the other read everything again, and both writing them is a merge that cannot be made.
+OWN = ("ingest-state", "repair-state")
+
+
 def entry_dirs():
     """Every folder that holds the dictionary's entries. A review- folder a writer on another plan wrote for the
     dictionary (marked written-for-the-dictionary) is one: until 3 December 2026 it was left out, and the
@@ -71,7 +76,7 @@ def entry_dirs():
     names = set(v3_entries.writers())
     names |= {d.name for d in OUT.iterdir() if d.is_dir() and (d.name.endswith("-v4") or d.name.startswith("mend-") or d.name in ("carry", CLEAN, "repair")
                                                                or (d / SPOKEN_FOR).is_file())}
-    return sorted(names)
+    return sorted(names - set(OWN))
 
 
 def git(*args, check=True):
@@ -110,6 +115,7 @@ def main():
         "/*\n!/.gitignore\n!/README.md\n" + "".join(f"!/{name}/\n" for name in entry_dirs()) + f"/{CLEAN}/_published/\n"
     )
     (OUT / "README.md").write_text(README)
+    git("rm", "-r", "-q", "--cached", "--ignore-unmatch", *OWN, check=False)  # they were shared until 3 December 2026
     git("add", "-A")
     committed = bool(git("status", "--porcelain").stdout.strip())
     if committed:
