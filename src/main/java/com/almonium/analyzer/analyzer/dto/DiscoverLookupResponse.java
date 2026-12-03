@@ -1,6 +1,7 @@
 package com.almonium.analyzer.analyzer.dto;
 
 import com.almonium.analyzer.translator.model.enums.Language;
+import com.almonium.learning.lexicon.dto.response.LexiconMiss;
 import java.util.List;
 
 /**
@@ -9,6 +10,9 @@ import java.util.List;
  * senses belong to) are empty in the latter case. When a standalone lookup misses {@code requestedLanguage} and hits
  * another language the reader can open, {@code language} is the matched language and {@code requestedLanguage} names
  * the one originally asked for; {@code availableLanguages} lists other lexicon languages that also hold the word.
+ * {@code miss} is set when the lexicon has no entry for the word in the language asked for, and says what the word
+ * is as far as can be told: one not written yet, a name, a misspelling with the entries spelled nearly like it. The
+ * old provider's senses, when it has any, stand beside it.
  */
 public record DiscoverLookupResponse(
         String entry,
@@ -23,7 +27,8 @@ public record DiscoverLookupResponse(
         List<DiscoverLexemeResponse> lexemes,
         Language requestedLanguage,
         List<Language> availableLanguages,
-        boolean scriptMismatch) {
+        boolean scriptMismatch,
+        LexiconMiss miss) {
 
     public DiscoverLookupResponse(
             String entry,
@@ -49,7 +54,8 @@ public record DiscoverLookupResponse(
                 lexemes,
                 null,
                 List.of(),
-                false);
+                false,
+                null);
     }
 
     /** A sheet no lexicon entry stands behind. */
@@ -76,6 +82,7 @@ public record DiscoverLookupResponse(
                 List.of(),
                 null,
                 List.of(),
-                false);
+                false,
+                null);
     }
 }

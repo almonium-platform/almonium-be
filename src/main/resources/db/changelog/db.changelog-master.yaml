@@ -227,3 +227,5 @@ databaseChangeLog:
       file: db/changelog/changes/patches/20261128-higher-lower-best.yaml
   - include:
       file: db/changelog/changes/patches/20261128-import-has-cover.yaml
+  - include:
+      file: db/changelog/changes/patches/20261203-lexicon-spelling.yaml

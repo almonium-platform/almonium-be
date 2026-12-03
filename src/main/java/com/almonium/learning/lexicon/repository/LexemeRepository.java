@@ -98,6 +98,29 @@ public interface LexemeRepository extends JpaRepository<Lexeme, UUID> {
             @Param("language") String language, @Param("normalized") String normalized);
 
     /**
+     * The lexemes a reader's word names once accents, apostrophes and soft hyphens are set aside: cafe finds café,
+     * a headword, a lemma or a spelling another entry answers for.
+     */
+    @Query(nativeQuery = true, value = """
+            select l.* from lexicon.lexeme l
+            where l.language = :language
+              and (lexicon.fold(l.headword) = lexicon.fold(:text) or lexicon.fold(l.lemma) = lexicon.fold(:text)
+                   or l.headword in (select a.headword from lexicon.entry_alias a
+                                     where a.language = :language
+                                       and lexicon.fold(a.normalized_alias) = lexicon.fold(:text)))
+            order by l.lemma, l.pos, l.homograph_no
+            """)
+    List<Lexeme> findByLanguageAndFoldedWord(@Param("language") String language, @Param("text") String text);
+
+    /** The lexemes of the language under any of these lemmas or headwords, each given lowercased. */
+    @Query("""
+            select l from Lexeme l
+            where l.language = :language and (lower(l.headword) in :words or lower(l.lemma) in :words)
+            order by l.lemma, l.pos, l.homographNo
+            """)
+    List<Lexeme> findByLanguageAndWordIn(@Param("language") String language, @Param("words") Collection<String> words);
+
+    /**
      * The lexemes of the entries that answer for a spelling which is not a headword itself: colour finds color,
      * signed finds sign.
      */

@@ -63,6 +63,9 @@ of its exact text are in each entry's `.meta.json`. A prompt change never starts
   open, and every count in this document is that reader's. The review loop's reader seat for the
   Codex command line is to be given the same model and effort, and searches by default
   (`:search`, "The review loop").
+- A backend's table of spellings (what a word with no entry is: a form, a name, a misspelling)
+  is loaded by `publish_spellings.py` from the same index, once per backend and again only after
+  the index is rebuilt; see "When the dictionary has no entry".
 - Backend: `learning/lexicon`. It reads schema 4 as ingest publishes it and nothing older; see "The
   backend reads schema 4". Its copy of the schema is derived (`published_schema.py`), and is derived
   again whenever the writers' schema gains a key, as it did with `context` on 19 November.
@@ -548,9 +551,9 @@ Not done with it, in the order it will be felt:
 1. **A translation line on the sheet.** A learner who cannot read the definition yet sees no
    translation for a lexicon word. Either the provider's translation beside the entry or the gloss
    pass.
-2. **Regular forms.** Schema 4 lists only the forms a learner could not guess, so *walked* finds
-   nothing unless it was asked for as a headword. The lookup needs a lemmatiser's answer, or the
-   book processor's lemma with the tap.
+2. ~~Regular forms.~~ Done on 3 December 2026: schema 4 lists only the forms a learner could not
+   guess, and the lookup now asks Wiktionary's table of spellings for the rest, so *walked* opens
+   *walk* ("When the dictionary has no entry").
 3. **Shown by both clients since 18 November**, from the Discover sheet's response (each sense its
    labels, regions, grammar, frames, collocations and antonyms, and `lexemes` with the grammar,
    spellings, forms and relations of each word): the web sheet and the mobile lookup sheet. The
@@ -2348,6 +2351,89 @@ minutes, `--mend 20` a run and 100 calls a day at most): two would pay for the s
 `out/repair/_summary.json` counts the outcomes and lists the words that are not in the dictionary;
 `lexicon_status.py` carries it to the books dashboard's Entries section.
 
+## When the dictionary has no entry
+
+Built on 3 December 2026, the first of three steps. Before it a word without an entry got one
+answer, a translation from the provider or nothing, whatever the word was. Counted on the 60,000
+most frequent spellings of each language that the local dictionary did not answer: 18 to 39 in a
+hundred were forms of a word it already had (*walked*), 3 to 25 were names, 30 to 55 were words
+worth an entry, and 18 to 36 were spellings Wiktionary does not know (English words in the other
+languages' lists, pieces of web addresses). So most misses were not missing words, and none of
+them needs a model to be told apart.
+
+**The table.** `lexicon.spelling` holds Wiktionary's verdict on every spelling of the six
+languages, 4,926,264 rows, from the same index the writers' gate reads (`wiktionary/<lang>.tsv`).
+One row per spelling in lower case: the words it is a form of, how it is written as a word of its
+own (*Haus* for *haus*), and why a headword list would leave it out (`name`, `form`,
+`alternative`, `shortened`, `fragment`, `marginal`), empty for a word worth an entry. Nothing of
+it is shown to a reader; it only decides where a word leads. `publish_spellings.py` loads it
+through the signed `PUT /internal/lexicon/spellings`, 5,000 rows a call, 3 min 48 s for all six
+on the owner's machine; the last batch of a language removes what an older build held and this
+one does not. It takes 712 MB of a database (411 MB of rows, 301 MB of indexes). It is loaded
+again only when the index is rebuilt from a new Wiktionary dump.
+
+**The order a word is looked up in** (`LexiconLookupService.lookup`), each step only when the one
+before found nothing:
+
+1. the headword or lemma as typed, a form an entry lists, an alias;
+2. the same without accents, with a plain apostrophe and no soft hyphen (`lexicon.fold`, a function
+   of the database with indexes on it): *cafe* finds *café*, *uber* finds *über*, *don’t* finds
+   *don't*. This closes "the lookup normaliser" of the pending list;
+3. the table: a spelling that is a form of words we have opens their entries, so *walked* opens
+   *walk*, *gehst* opens *gehen* and *etait* opens *être*, though no entry lists those forms. This
+   closes "Regular forms" under "The backend reads schema 4".
+
+**What is said when nothing is found** (`LexiconLookupService.explain`, the `miss` of the Discover
+sheet's response, null whenever an entry was shown):
+
+| `kind` | When | The sheet says |
+|---|---|---|
+| `NOT_WRITTEN` | Wiktionary has it as a word; `word` is the word to write, the base word when a form was typed (*flâneries* gives *flânerie*) | "has no entry yet" |
+| `NAME` | a person, a place, a brand | "is a name" |
+| `SHORTENED_OR_MISSPELLED` | Wiktionary lists it as an abbreviation or a misspelling | says so, and offers the entries spelled nearly like it |
+| `FRAGMENT` | a letter, a sign, a prefix or suffix | says so |
+| `UNKNOWN` | Wiktionary has no such spelling | "no such word that we know of", and offers the entries spelled nearly like it |
+
+"Did you mean" offers up to three headwords of the language: one edit away for a word shorter
+than six letters, up to two from six, accents aside, two letters swapped counted as one edit
+(`EditDistance`), only those at the fewest edits, the most frequent first. *recieve* is offered
+*receive*, *definately* *definitely*. Nothing is offered for a word of three letters or fewer
+that Wiktionary does not know, or for text with a space in it. The provider's translation, where
+there is one, is still shown under the line that says what the word is.
+
+Both clients show it: the web sheet and the reader's word card, the mobile lookup sheet and the
+reader's status line.
+
+**Phrases** (the owner's question of 3 December). Wiktionary has them, and in English richly:
+141,580 spellings with a space that are words of their own (116,082 nouns, 14,400 verbs, 3,178
+phrases, 2,590 prepositional phrases, 1,060 proverbs), 15,952 in French, 15,417 in Spanish, 8,958
+in Italian, 7,285 in Portuguese and 3,534 in German, with their forms (*kicked the bucket*, *gave
+up*). So a phrase goes through the three steps above like a word: *gave up* opens *give up*, and
+*kicked the bucket* says that *kick the bucket* has no entry yet. What is missing is the entries:
+the dictionary holds two phrases in English and none in the other five languages, because every
+headword list is cut from single tokens of a frequency list (`tranche.py`, `w.isalpha()`), so a
+phrase is never asked for. Three things follow.
+
+1. **A list of phrases needs its own source.** The entries name it already: of the collocations
+   the writers gave, 3,578 in English, 2,062 in French, 1,928 in Spanish, 1,021 in Portuguese, 522
+   in Italian and 325 in German are headwords of Wiktionary's with a space in them (*sans doute*
+   is one). Those are phrases a learner's word leads to, and ingest can link each to the word
+   that named it. Not built.
+2. **Wiktionary is too generous with nouns** (*red car* is in it, and so is
+   every species and dish). For a phrase "Wiktionary has it" is a reason to ask the writer,
+   not to keep what comes back: the writer's rule for refusing a headword names abbreviations,
+   forms and misspellings and says nothing of a phrase whose meaning is only its words. It needs
+   that line before phrases are written in number.
+3. **What Wiktionary does not have is a phrase said another way**: *took it for granted* (a word
+   between, and a form), *run out of* (its entry is *run out*), *avoir besoin* (*avoir besoin
+   de*), *sich freuen auf* (kept under *freuen*). No table answers these; they are the cheap
+   model's work in step 3, whose question must ask for the dictionary form of a fixed expression
+   and tell it from two words that only stand together (*big or large*).
+
+**Not built yet.** Step 2: a word marked `NOT_WRITTEN` is written while the reader waits, with
+the provider's translation shown meanwhile. Step 3: a cheap model's verdict on spellings
+Wiktionary does not know, and a daily ceiling on what readers' lookups may spend.
+
 ## Decisions
 
 - Opus at high effort writes. Low effort lost a blind comparison to the old entries 9:17; Haiku
@@ -2552,7 +2638,8 @@ page does not settle.
 4. **The older words**: 39,902 to write again, after the third sample has shown that v4.10 holds.
 5. **Lists**: the healthy lists are to be run in place of the older queues. Fixed phrases are still
    the gap a learner feels (one entry in fifty lacks a phrase like *sans doute* at its word), with
-   ingest linking each phrase to the words in it; the book-word list needs an export from the book
+   ingest linking each phrase to the words in it; where a list of them comes from and what the
+   writer must be told first is under "When the dictionary has no entry", Phrases; the book-word list needs an export from the book
    processor, and will want `--names` for the places of a book. A list for Japanese needs a reading
    of its frequency list.
 6. **Japanese**: the next few hundred words under v4.9 and a second count, on words of every
@@ -2572,7 +2659,8 @@ page does not settle.
 9. ~~One owner of sense identity~~ Done with item 1: ingest owns it, the backend takes the id.
    Since 3 December 2026 `out/lexicon-s4/` is in the data repository, so the ids are on every
    machine that syncs.
-10. The lookup normaliser (apostrophes, soft hyphens).
+10. ~~The lookup normaliser (apostrophes, soft hyphens)~~ Done on 3 December 2026, accents with
+   them ("When the dictionary has no entry").
 11. ~~Entries that come back broken~~ Built on 3 December 2026: "Broken entries", below. Left of it:
    the server shows no count yet (its dashboard has no status file), and whether the amend should
    see Wiktionary's record for a missing pronunciation.

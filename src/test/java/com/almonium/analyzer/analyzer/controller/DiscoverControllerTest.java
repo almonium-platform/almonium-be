@@ -15,6 +15,9 @@ import com.almonium.analyzer.analyzer.dto.IpaSegmentResponse;
 import com.almonium.analyzer.analyzer.service.DiscoverLookupService;
 import com.almonium.analyzer.analyzer.service.FrequencyService;
 import com.almonium.analyzer.translator.model.enums.Language;
+import com.almonium.learning.lexicon.dto.response.LexiconMiss;
+import com.almonium.learning.lexicon.dto.response.LexiconSuggestion;
+import com.almonium.learning.lexicon.model.enums.LexiconMissKind;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -158,7 +161,8 @@ class DiscoverControllerTest {
                         List.of(),
                         Language.FR,
                         List.of(Language.DE),
-                        false));
+                        false,
+                        null));
 
         mvc.perform(get("/public/discover/lookup/FR/EN").param("entry", "word"))
                 .andExpect(status().isOk())
@@ -166,6 +170,38 @@ class DiscoverControllerTest {
                 .andExpect(jsonPath("$.translationLanguage").value("UK"))
                 .andExpect(jsonPath("$.requestedLanguage").value("FR"))
                 .andExpect(jsonPath("$.availableLanguages[0]").value("DE"))
-                .andExpect(jsonPath("$.scriptMismatch").value(false));
+                .andExpect(jsonPath("$.scriptMismatch").value(false))
+                .andExpect(jsonPath("$.miss").doesNotExist());
+    }
+
+    @Test
+    void saysWhatAWordWithNoEntryIsAndOffersTheEntriesSpelledNearlyLikeIt() throws Exception {
+        when(lookupService.lookup("recieve", null, Language.EN, Language.UK))
+                .thenReturn(new DiscoverLookupResponse(
+                        "recieve",
+                        null,
+                        Language.EN,
+                        Language.UK,
+                        null,
+                        null,
+                        List.of(),
+                        List.of(),
+                        List.of(),
+                        List.of(),
+                        null,
+                        List.of(),
+                        false,
+                        new LexiconMiss(
+                                LexiconMissKind.SHORTENED_OR_MISSPELLED,
+                                null,
+                                List.of(new LexiconSuggestion("receive", "VERB", null, null, 4.85)))));
+
+        mvc.perform(get("/public/discover/lookup/EN/UK").param("entry", "recieve"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.senses.length()").value(0))
+                .andExpect(jsonPath("$.miss.kind").value("SHORTENED_OR_MISSPELLED"))
+                .andExpect(jsonPath("$.miss.word").doesNotExist())
+                .andExpect(jsonPath("$.miss.suggestions[0].headword").value("receive"))
+                .andExpect(jsonPath("$.miss.suggestions[0].pos").value("VERB"));
     }
 }

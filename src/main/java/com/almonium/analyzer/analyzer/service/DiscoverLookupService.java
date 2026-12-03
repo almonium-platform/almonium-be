@@ -10,6 +10,7 @@ import com.almonium.analyzer.translator.dto.DefinitionDto;
 import com.almonium.analyzer.translator.dto.TranslationCardDto;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse;
+import com.almonium.learning.lexicon.dto.response.LexiconMiss;
 import com.almonium.learning.lexicon.service.LexiconLookupService;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -27,7 +28,8 @@ import org.springframework.stereotype.Service;
  * sheet and the old translation provider is not called; otherwise the provider answers as before. When a standalone
  * lookup (no sentence context) misses the requested language altogether, the lexicon is checked across other languages
  * so a reader who forgot which language profile was active still gets their entry or a clear explanation instead of a
- * dead end.
+ * dead end. A sheet the lexicon stands behind in no language says what the word is, as far as the index of spellings
+ * can tell: {@code miss}.
  */
 @Slf4j
 @Service
@@ -73,7 +75,12 @@ public class DiscoverLookupService {
                         frequency,
                         senses,
                         List.of(),
-                        List.of());
+                        List.of(),
+                        List.of(),
+                        null,
+                        List.of(),
+                        false,
+                        explainMiss(entry, language));
             }
         }
 
@@ -101,7 +108,18 @@ public class DiscoverLookupService {
                 List.of(),
                 null,
                 List.of(),
-                !scriptMatches);
+                !scriptMatches,
+                scriptMatches ? explainMiss(entry, language) : null);
+    }
+
+    /** What the word is when the lexicon has no entry for it; the sheet is never lost to a failure here. */
+    private LexiconMiss explainMiss(String entry, Language language) {
+        try {
+            return lexiconLookupService.explain(code(language), entry);
+        } catch (RuntimeException exception) {
+            log.warn("Discover miss not explained for {} in {}: {}", loggable(entry), language, exception.getMessage());
+            return null;
+        }
     }
 
     private Optional<DiscoverLookupResponse> resolveCrossLanguageMiss(
@@ -156,7 +174,8 @@ public class DiscoverLookupService {
                 List.of(),
                 null,
                 List.copyOf(orderedAvailable),
-                !scriptMatches));
+                !scriptMatches,
+                null));
     }
 
     private DiscoverLookupResponse lexiconResponse(
@@ -181,7 +200,8 @@ public class DiscoverLookupService {
                 lexiconMapper.toLexemes(found),
                 requestedLanguage,
                 availableLanguages,
-                false);
+                false,
+                null);
     }
 
     private static Language resolveTranslationLanguage(

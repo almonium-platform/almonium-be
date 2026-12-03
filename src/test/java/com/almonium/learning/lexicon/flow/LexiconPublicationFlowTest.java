@@ -39,6 +39,7 @@ import com.almonium.learning.lexicon.mapper.AudioClipMapper;
 import com.almonium.learning.lexicon.mapper.LexiconEntryMapper;
 import com.almonium.learning.lexicon.model.ClipObjectKey;
 import com.almonium.learning.lexicon.model.RegionScope;
+import com.almonium.learning.lexicon.repository.SpellingStore;
 import com.almonium.learning.lexicon.service.AudioClipService;
 import com.almonium.learning.lexicon.service.EntrySchema;
 import com.almonium.learning.lexicon.service.LexiconLookupService;
@@ -96,6 +97,7 @@ import tools.jackson.databind.node.ObjectNode;
     AudioClipMapper.class,
     EntrySchema.class,
     DiscoverLexiconMapper.class,
+    SpellingStore.class,
     LexiconPublicationFlowTest.Beans.class
 })
 @Transactional(propagation = Propagation.NOT_SUPPORTED)
