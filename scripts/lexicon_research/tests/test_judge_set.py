@@ -143,3 +143,13 @@ def test_a_candidate_at_its_plans_wall_is_asked_nothing_more(tmp_path, monkeypat
     judge_set.read("judges", ["sol"], ["en"], asker=asker)
     assert asked == []  # what is on file is not bought again
     assert copy.deepcopy(judge_set.answers("judges", "sol", "en")[0]) == {1: []}
+
+
+def test_two_writers_are_apart_on_a_fact_and_not_on_its_notation():
+    assert judge_set.same_fact("de", "stressed syllable", "/ˈfaː.tɐ/", "/ˈfa.tɐ/") and not judge_set.same_fact("de", "stressed syllable", "/ˈfaː.tɐ/", "/faː.ˈtɐ/")
+    assert judge_set.same_fact("de", "gender", "Masc", "Masc") and not judge_set.same_fact("de", "gender", "Masc", "Fem")
+    other = copy.deepcopy(VATER)
+    other["lexemes"][0]["grammar"]["gender"] = "Neut"
+    assert judge_set.apart("de", other, VATER, TABLE) == [("gender", "differs", False), ("plural", "agrees", True)]
+    other["lexemes"][0]["pos"] = "VERB"  # another word of the same spelling is not the same fact
+    assert judge_set.apart("de", VATER, other, TABLE) == []

@@ -1185,6 +1185,115 @@ when a kind of fault is over the bar in two samples running and neither a rule n
 mend it. And the large runs (39,902 older words, the healthy lists) wait for the third sample and
 are better started after the backend shows schema-4 entries in the app.
 
+### Who can judge, 3 December
+
+`judge_set.py` asks which model to trust as a reader and as the third model that rules, since the
+four faults `measure.py` plants were named by every reader tried. Six candidates took it, each at
+the effort it writes at: Opus 5.5 and Fable 5.2 (high), GPT 6.2 Astra and Sol (high), Gemini 4
+Carbon and Neon (medium), and Astra at xhigh with web search as a seventh reader. Nobody who knows
+the languages marked anything; every count below rests on a fault put in by code, on a source, or
+on the candidates compared with one another.
+
+**The readers' set.** 169 entries of the dictionary in six languages: 108 with one planted fault
+that takes knowing the language (a sound, a plural, Mass, an auxiliary, a region, a label, a sense
+or a part of speech taken out, two lists of collocations changed over) or one of the four easy
+ones, 31 entries checked by hand and 30 left as written. Every plant was then looked up on the web
+in a dictionary of the language; 17 that a dictionary did not bear out are in
+`measure/judges/excluded.json` and are not counted (a "wrong" plural that exists, a region both
+countries share).
+
+| reader | hard faults named, of 85 | easy, of 23 | of 61 clean entries, a counted fault named in | tokens |
+|---|---|---|---|---|
+| Opus | 82 | 23 | 0 | 64k |
+| Fable | 84 | 23 | 1 | 95k |
+| Astra | 84 | 22 | 5 | 554k |
+| Sol | 83 | 23 | 9 | 732k |
+| Carbon | 85 | 23 | 3 | 1,738k |
+| Neon | 85 | 23 | 3 | 534k |
+| Astra, xhigh with search | 85 | 23 | 15 | 30,582k |
+
+A planted fault does not tell the candidates apart: all seven name nearly all of them, and the
+misses are sounds (Spanish *sonrisa*, a tap for a trill, passed four of the seven). What differs
+is what a reader says of an entry with nothing planted, and what it costs. Search buys the last
+three faults for fifty times the tokens and faults a quarter of the clean entries.
+
+**The rulings.** 141 cases, one a call: 57 planted faults with a true finding, the same 57 entries
+as written with a finding that asserts the fault, 17 first senses taken out, and 10 senses the
+writer itself labelled rare or dated taken out and reported as "one of the commonest meanings".
+Each carries the same rejection from a "writer".
+
+| third model | true facts upheld, of 57 | false facts dismissed, of 57 | core sense upheld, of 17 | rare sense dismissed, of 10 |
+|---|---|---|---|---|
+| Opus | 57 | 57 | 17 | 9 |
+| Neon | 57 | 57 | 17 | 9 |
+| Fable | 57 | 57 | 17 | 8 |
+| Carbon | 57 | 56 | 17 | 8 |
+| Sol | 57 | 57 | 17 | 6 |
+
+Astra ruled on 17 cases, all rightly, and the run was stopped: a ruling took it over five minutes.
+On a fact nobody is misled by a confident finding or a confident rejection. The only errors are on
+the judgement, a rare sense upheld as a core one, and Spanish *foro* misled all five.
+
+**One another.** The 72 hard words as each of the six wrote them, 397 entries, each read by every
+candidate without the writer's name. Entries in a hundred in which the reader names a counted
+fault (Astra had read 28 of its 36 files and Carbon 24 when this was written; `--tally` has the
+count of the day):
+
+| reader \ writer | Opus | Fable | Astra | Sol | Carbon | Neon | all | findings an entry |
+|---|---|---|---|---|---|---|---|---|
+| Opus | 11 | 4 | 11 | 12 | 6 | 3 | 8 | 0.3 |
+| Fable | 15 | 3 | 6 | 11 | 6 | 2 | 7 | 0.2 |
+| Astra | 42 | 37 | 14 | 29 | 30 | 29 | 30 | 1.7 |
+| Sol | 33 | 25 | 17 | 14 | 24 | 30 | 24 | 1.4 |
+| Carbon | 30 | 20 | 25 | 30 | 11 | 23 | 23 | 0.6 |
+| Neon | 14 | 9 | 11 | 14 | 5 | 5 | 9 | 0.2 |
+
+Two things. The readers differ three times over in how much they fault, so a rate from one reader
+is not comparable with a rate from another. And every OpenAI and Google reader faults its own
+family's entries about half as often as the others'; the two Claude readers do not (Opus 8 and 8).
+The entries readers of two families or more fault alike: Neon's 9 in a hundred, Fable's 16, Sol's
+and Carbon's 23, Opus's 28, Astra's 30.
+
+**Mistakes the writer really made.** A planted fault is nobody's belief, so the set cannot say
+whether a reader of the writer's own family sees the writer's mistakes. `--real-build` draws 90
+entries of Opus in which the English Wiktionary has the word and not the entry's gender, plural,
+stress or sounds, beside 48 it agrees with. A source's word is a lead and not a verdict (the 18
+genders were named by nobody and are mostly words with two genders), so this compares readers and
+is not a rate.
+
+| reader | named, of the entries read | a fact reported in entries the source agrees with |
+|---|---|---|
+| Opus | 1 of 90 | 1 of 48 |
+| Fable | 13 of 90 | 1 of 48 |
+| Neon | 15 of 90 | 3 of 48 |
+| Sol | 15 of 77 | 3 of 38 |
+| Astra | 2 of 43 | 2 of 23 |
+
+Opus does not see its own mistakes: it wrote them and reads them the same way. Fable, of the same
+family, sees as many as Sol and Neon do, with fewer false alarms than either.
+
+**A second writer.** Where two writers have both written a word, the second saying otherwise is a
+lead (`--pairs`). Opus beside Sol on 2,711 English words: a source contradicts Opus's stress in 3
+of a hundred where the two agree and in 40 where they are apart, its sounds in 5 and 27. The same
+with Sol beside Neon in German (stress 0 and 67, sounds 3 and 58, gender 1 and 29) and French
+(gender 1 and 50). It finds a third of what the source contradicts in English and most of it in
+German and French, and it flags one fact in twenty. It costs a second entry, so it is for the
+words two writers already have, not a reason to write every word twice.
+
+**What follows.**
+
+- Fable reads Opus's entries. It is as sharp on planted faults as any reader, the quietest on
+  entries with nothing wrong, sees Opus's real mistakes as often as another family does, and is
+  on the plan that writes. Opus must not read its own.
+- Neon is the reader of another family when one is wanted: as quiet as the Claude readers, and it
+  named every planted fault. Astra and Sol fault three times as much; their findings need a ruling
+  before they count.
+- Opus or Neon rules. A ruling costs under a fifth of a cent a case at list price, and neither
+  was misled on a fact.
+- Astra with search is not a reader: it costs fifty times a plain reader and raises the most
+  false alarms. A lookup belongs on a single disputed finding, not on every entry.
+- A count of faults is always one reader's count. Compare rates only from the same reader.
+
 ## Witnesses
 
 A third of the facts the second sample's reviewers reported are sounds, genders and stresses: things

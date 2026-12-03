@@ -35,6 +35,10 @@ none ruled wrongly. So neither test says which model to seat. This one is made t
   judge_set.py --read opus,astra          those candidates read the readers' set (--name judges-cross: the third part)
   judge_set.py --rule opus,carbon         those candidates rule
   judge_set.py --tally                    everything on file, counted
+  judge_set.py --real-build               entries of Opus a source contradicts, beside ones it agrees with: mistakes
+                                          the writer really made, for --read ... --name judges-real
+  judge_set.py --pairs A,B --langs en     over the words two writers both wrote: is a source against the first more
+                                          often where the second says otherwise?
 
 Run from the backend repository's root. An answer is a file and is never bought twice; a plan's wall stops that
 candidate and the next run goes on from there.
@@ -42,6 +46,7 @@ candidate and the next run goes on from there.
 import argparse
 import copy
 import json
+import os
 import random
 import re
 import sys
@@ -73,7 +78,8 @@ SEATS = {"opus": "claude:claude-opus-5-5:high", "fable": "claude:claude-fable-5-
 FAMILY = {"opus": "Anthropic", "fable": "Anthropic", "astra": "OpenAI", "sol": "OpenAI", "carbon": "Google", "neon": "Google", "astra-search": "OpenAI"}
 WRITERS = {"opus": "review-hard-opus", "fable": "review-hard-fable", "astra": "review-hard-codex-astra62-high",
            "sol": "review-hard-codex-sol62-high", "carbon": "review-hard-agy-carbon-medium", "neon": "review-hard-agy-neon-medium"}
-AT_ONCE = {"claude": 2, "codex": 2, "agy": 2}  # calls of one plan side by side; Google's command line loses its login under more
+# calls of one plan side by side in one run; JUDGES_AT_ONCE="agy=4,codex=8" sets another number for a run
+AT_ONCE = {"claude": 4, "codex": 4, "agy": 6, **{k: int(v) for k, v in (pair.split("=") for pair in os.environ.get("JUDGES_AT_ONCE", "").split(",") if pair)}}
 COUNTED = ("fact", "claim", "missing-core")  # the faults the bar counts
 
 HARD_KINDS = ("sound", "plural", "mass", "auxiliary", "region", "label", "sense", "pos", "collocation")
@@ -402,6 +408,128 @@ def cross_build(langs, seed):
         print(f"{lang}: {len(items)} entries in {len(order)} files, by writer: " + ", ".join(f"{w} {sum(i['writer'] == w for i in items)}" for w in order))
 
 
+REAL = "judges-real"
+FACT_KIND = {"gender": "gender", "plural": "plural", "stressed syllable": "stress", "sounds": "sound"}
+
+
+def real_build(langs, seed, wrong=15, right=8, per_file=10, look=8000):
+    """Mistakes the writer really made, not planted ones: entries of the same writer in which a source has the word
+    and not the entry's gender, plural, stress or sounds, beside entries the sources agree with in everything. Whether a reader of the writer's own family sees these is what a planted fault cannot say: a
+    planted fault is nobody's belief. A source's word is a lead and not a verdict, so the count compares readers
+    with one another on the same entries; it is not a rate of anything."""
+    home = measure.MEASURE / REAL
+    (home / "review").mkdir(parents=True, exist_ok=True)
+    for lang in langs:
+        table = witness.facts(lang) or {}
+        words, clean = pool(lang, seed)
+        shown = {i["headword"] for i in json.loads((measure.MEASURE / NAME / f"sample-{lang}.json").read_text(encoding="utf-8"))} \
+            if (measure.MEASURE / NAME / f"sample-{lang}.json").exists() else set()
+        faulty, sound = [], []
+        for headword, zipf in words[:look]:
+            if headword in shown or (len(faulty) >= wrong and len(sound) >= right):
+                continue
+            found = witness.findings(lang, clean(headword), table)
+            differs = [f for f in found if f["verdict"] == "differs"]
+            if differs and len(faulty) < wrong:
+                faulty.append({"headword": headword, "zipf": zipf, "part": "real", "kinds": sorted({FACT_KIND[f["fact"]] for f in differs}),
+                               "witness": [f["detail"] for f in differs]})
+            elif not differs and len(found) >= 2 and len(sound) < right:
+                sound.append({"headword": headword, "zipf": zipf, "part": "plain"})
+        items = faulty + sound
+        random.Random(f"{seed}-{lang}-real").shuffle(items)
+        blocks = []
+        for number, item in enumerate(items, 1):
+            item["id"] = number
+            blocks.append(f"### {number}. {item['headword']}\n\n{measure.show(clean(item['headword']))}")
+        for old in (home / "review").glob(f"{lang}-*.md"):
+            old.unlink()
+        parts = [blocks[i:i + per_file] for i in range(0, len(blocks), per_file)]
+        for n, part in enumerate(parts, 1):
+            (home / "review" / f"{lang}-{n}.md").write_text(measure.REVIEW.format(name=LANG_NAME[lang], part=n, parts=len(parts), ours=measure.OURS.get(lang, ""),
+                                                                                  entries="\n\n".join(part)), encoding="utf-8")
+        (home / f"sample-{lang}.json").write_text(json.dumps(items, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"{lang}: {len(faulty)} entries the sources contradict ({', '.join(f'{k} {v}' for k, v in Counter(k for i in faulty for k in i['kinds']).items())}), "
+              f"{len(sound)} they agree with, in {len(parts)} files")
+
+
+def tally_real(langs):
+    readers = labels_on_file(REAL)
+    if not readers:
+        return
+    print("\nREAL MISTAKES: entries of Opus that a source contradicts. Named = the reader reports a fact at that place (gender, plural, stress, sounds).\n")
+    said = defaultdict(dict)
+    for label in readers:
+        got = Counter()
+        for lang in langs:
+            read, _ = answers(REAL, label, lang)
+            for item in json.loads((measure.MEASURE / REAL / f"sample-{lang}.json").read_text(encoding="utf-8")) if read else []:
+                if item["id"] not in read:
+                    continue
+                findings = read[item["id"]]
+                if item["part"] == "real":
+                    hit = any(named({"kind": kind}, findings) for kind in item["kinds"])
+                    got["real"] += 1
+                    got["named"] += hit
+                    said[lang, item["headword"]][label] = hit
+                    for kind in item["kinds"]:
+                        got[kind] += 1
+                        got[kind, "named"] += named({"kind": kind}, findings)
+                else:
+                    got["plain"] += 1
+                    got["plain", "fact"] += any(f["fault"] == "fact" for f in findings)
+        kinds = "  ".join(f"{kind} {got[kind, 'named']}/{got[kind]}" for kind in ("gender", "plural", "stress", "sound") if got[kind])
+        print(f"{label:13} named {got['named']:3} of {got['real']:3}   ({kinds})   a fact reported in {got['plain', 'fact']} of {got['plain']} entries the sources agree with")
+    full = [who for who in said.values() if len(who) == len(readers)]
+    if full and len(readers) > 1:
+        by = Counter(sum(who.values()) for who in full)
+        print(f"of the {len(full)} entries all have read: named by none {by[0]}, " + ", ".join(f"by {n} {by[n]}" for n in range(1, len(readers) + 1)))
+        for label in readers:
+            alone = sum(1 for who in full if not who[label] and any(v for k, v in who.items() if FAMILY[k] != FAMILY[label]))
+            print(f"  {label:13} passed {alone} that a reader of another family named")
+
+
+def same_fact(lang, fact, ours, theirs, variety=""):
+    """Whether two writers say the same of one fact: a transcription by its stress or by its sounds, as the witness
+    reads them, so two notations of one way of saying the word are not a disagreement."""
+    if fact == "stressed syllable":
+        a, b = witness.stress_place(ours), witness.stress_place(theirs)
+        return bool(a and b and witness.same_stress(a, b))
+    if fact == "sounds":
+        return not witness.differences(lang, witness.sounds(lang, ours, variety), set(witness.sounds(lang, theirs, variety)), variety)
+    return ours == theirs
+
+
+def apart(lang, first, second, table):
+    """One word as two writers wrote it: every fact of the first's entry a source states and the second's entry
+    states too, as (fact, the source's verdict on the first, whether the two writers say the same)."""
+    theirs, rows = witness.findings(lang, second, table), []
+    for f in witness.findings(lang, first, table):
+        lexeme = first["lexemes"][f["lexeme"]]
+        other = next((g for g in theirs if g["fact"] == f["fact"] and g.get("variety") == f.get("variety")
+                      and all(second["lexemes"][g["lexeme"]].get(k) == lexeme.get(k) for k in ("lemma", "pos"))), None)
+        if other:
+            rows.append((f["fact"], f["verdict"], same_fact(lang, f["fact"], f["was"], other["was"], f.get("variety") or "")))
+    return rows
+
+
+def pairs(lang, first, second):
+    """Does a second writer saying otherwise point at a fault? Over the words two writers (folders under out/) have
+    both written: how often a source contradicts the first where the two agree, and where they are apart."""
+    def written(folder):
+        return {f.stem: e for d in ingest_v4.dictionary_folders(lang, ingest_v4.OUT) if d.parent.name == folder for f in sorted(d.glob("*.json"))
+                if not f.name.endswith(".meta.json") and isinstance(e := json.loads(f.read_text(encoding="utf-8")), dict) and e.get("lexemes")}
+    one, two, table, n = written(first), written(second), witness.facts(lang) or {}, Counter()
+    for word in sorted(set(one) & set(two)):
+        n.update((fact, verdict == "differs", same) for fact, verdict, same in apart(lang, one[word], two[word], table))
+    print(f"\nTWO WRITERS, {lang}: {first} beside {second}, {len(set(one) & set(two))} words. A source contradicts the first writer:")
+    for fact in ("gender", "plural", "stressed syllable", "sounds"):
+        alike, other = n[fact, True, True] + n[fact, False, True], n[fact, True, False] + n[fact, False, False]
+        if alike and other:
+            print(f"  {fact:18} where the two agree {n[fact, True, True]:3} of {alike:4} ({100 * n[fact, True, True] / alike:.0f}%)   where they are apart "
+                  f"{n[fact, True, False]:3} of {other:3} ({100 * n[fact, True, False] / other:.0f}%)   "
+                  f"so the second writer points at {n[fact, True, False]} of the {n[fact, True, True] + n[fact, True, False]} contradicted")
+
+
 class Run:
     """Calls to several candidates at once, each plan held to its own number side by side; a candidate that meets
     its plan's wall is asked nothing more."""
@@ -444,6 +572,8 @@ def read(name, labels, langs, dry=False, asker=None):
         return print(f"{name}: {len(tasks)} files to read: " + ", ".join(f"{label} {sum(t[0] == label for t in tasks)}" for label in labels))
 
     def one(label, f):
+        if (home / f"answers-{label}" / f.name).exists():  # another run, of other languages first, got here before
+            return "have"
         answer, usage = run.ask(SEATS[label], f.read_text(encoding="utf-8"))
         found = measure.answers_of(answer)
         if not found:
@@ -622,21 +752,29 @@ if __name__ == "__main__":
     ap.add_argument("--build", action="store_true")
     ap.add_argument("--cross-build", action="store_true")
     ap.add_argument("--read", default="", help="the candidates that read, by name: " + ", ".join(SEATS))
-    ap.add_argument("--name", default=NAME, choices=(NAME, CROSS), help="with --read: which set")
+    ap.add_argument("--real-build", action="store_true", help="the set of the writer's real mistakes, from the sources")
+    ap.add_argument("--name", default=NAME, choices=(NAME, CROSS, REAL), help="with --read: which set")
     ap.add_argument("--rule", default="", help="the candidates that rule")
     ap.add_argument("--dry", action="store_true", help="say what would be asked and ask nothing")
     ap.add_argument("--tally", action="store_true")
+    ap.add_argument("--pairs", default="", help="two writers' folders under out/, with a comma: where they are apart, is a source against the first?")
     a = ap.parse_args()
     langs = a.langs.split(",")
     if a.build:
         build(langs, a.seed)
     if a.cross_build:
         cross_build(langs, a.seed)
+    if a.real_build:
+        real_build(langs, a.seed)
     if a.read:
         read(a.name, a.read.split(","), langs, a.dry)
     if a.rule:
         rule(a.rule.split(","), langs, a.dry)
+    if a.pairs:
+        for lang in langs:
+            pairs(lang, *a.pairs.split(","))
     if a.tally:
         tally_readers(langs)
         tally_rulings(langs)
         tally_cross(langs)
+        tally_real(langs)
