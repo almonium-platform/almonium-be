@@ -1,0 +1,135 @@
+[
+ {
+  "id": 1,
+  "headword": "questo",
+  "verdict": "right",
+  "source": "Treccani (questo, pronoun) gives person reference with no register label, incl. the neutral anaphoric 'ieri vedemmo Paolo e Antonio: questo ci venne subito incontro', and reserves a marked register only for 'questi' (literary/controlled style).",
+  "note": "'Informal outside introductions' is too broad: anaphoric questo for a person is neutral; only the deictic 'e questo chi e?' type is colloquial/disparaging."
+ },
+ {
+  "id": 2,
+  "headword": "dei",
+  "verdict": "right",
+  "source": "De Mauro lists the form twice, as 'prep.art.' and as 'art.part.' ('un po' di, una certa quantita di: ho comprato dei quaderni'); Treccani (di, Enciclopedia dell'Italiano 'articolo') says del/della/dei/degli/delle serve as partitive articles; en.wiktionary gives 'some' under dei.",
+  "note": "The partitive/plural-indefinite use is everyday A1-A2 Italian and the entry as shown has only the di+article reading (the project's own 'del' entry carries a separate partitive DET lexeme, this one does not)."
+ },
+ {
+  "id": 3,
+  "headword": "il",
+  "verdict": "right",
+  "source": "Treccani Enciclopedia dell'Italiano ('articolo') prescribes lo, and plural gli for the same cases, before semiconsonantal i (lo iato, gli iati).",
+  "note": "The entry lists semiconsonant i for lo but drops it from the gli rule, so the two rules are inconsistent; a small but real gap."
+ },
+ {
+  "id": 4,
+  "headword": "si",
+  "verdict": "unclear",
+  "source": "Treccani (si) says enclitic si with a finite verb survives today 'solo in alcune espressioni come affittasi, vendesi, e anche dicesi'.",
+  "note": "The reviewer's fact is true, but these are a few fossilised sign formulas; whether a learner's placement note must mention them is editorial (the entry's collocations give si vende / si affitta)."
+ },
+ {
+  "id": 5,
+  "headword": "il",
+  "verdict": "unclear",
+  "source": "Treccani Enciclopedia dell'Italiano: the norm wants lo before pn but 'il pneumatico' is in fact no longer censured; Crusca (as cited by Il Post/Motor1) accepts both, recommending lo/gli pneumatici in writing and formal use.",
+  "note": "The entry states the normative rule correctly; il/i pneumatici is a tolerated colloquial variant, so adding it is a matter of taste rather than an error."
+ },
+ {
+  "id": 6,
+  "headword": "fatto",
+  "verdict": "right",
+  "source": "De Mauro (fatto, agg.) gives the slang sense as 'che e sotto l'effetto di droghe' only; Treccani has no slang sense at all.",
+  "note": "No dictionary consulted supports 'molto alcol' alone as a meaning; the definition is wider than the attested sense."
+ },
+ {
+  "id": 7,
+  "headword": "la",
+  "verdict": "right",
+  "source": "Treccani (la, pron.) sense 2: in colloquial expressions used absolutely 'con riferimento generico a una situazione, a una realta, a un fatto' (finiscila!, come la mettiamo?, chi la fa l'aspetti).",
+  "note": "The referent-less la of farcela, cavarsela, prendersela, smetterla is very common and neither pronoun sense in the entry covers it."
+ },
+ {
+  "id": 8,
+  "headword": "del",
+  "verdict": "unclear",
+  "source": "Treccani Enciclopedia dell'Italiano and Crusca: lo/dello before pn is the norm, il/del pneumatico is widespread and tolerated, less suited to formal writing.",
+  "note": "Same point as the il/pn finding: the entry gives the norm; the variant is real but optional to record."
+ },
+ {
+  "id": 9,
+  "headword": "loro",
+  "verdict": "right",
+  "source": "Treccani (loro): 'Come compl. oggetto, solo in posizione di rilievo: ho chiamato loro non voi', listed beside the subject, prepositional and dative uses.",
+  "note": "The note enumerates subject, after preposition and indirect object and leaves out the stressed direct-object use that Treccani lists."
+ },
+ {
+  "id": 10,
+  "headword": "delle",
+  "verdict": "right",
+  "source": "De Mauro lists the form twice, as 'prep.art.' and as 'art.part.' ('un po' di, una certa quantita di: ho comprato dei quaderni'); Treccani (di, Enciclopedia dell'Italiano 'articolo') says del/della/dei/degli/delle serve as partitive articles; en.wiktionary gives 'some' under dei. (en.wiktionary delle: usage note 'can be used as the plural form of una').",
+  "note": "The partitive/plural-indefinite use is everyday A1-A2 Italian and the entry as shown has only the di+article reading (the project's own 'del' entry carries a separate partitive DET lexeme, this one does not)."
+ },
+ {
+  "id": 11,
+  "headword": "si",
+  "verdict": "right",
+  "source": "Treccani (si) has a separate point 1.b 'In verbi intr. pron.' (spero che si penta, il ferro si scalda), distinct from the reflexive and reciprocal uses.",
+  "note": "Sense 1 covers only reflexive/reciprocal action, and senses 2-3 are impersonal and passive, so the very common pronominal-verb si (pentirsi, accorgersi) is absent."
+ },
+ {
+  "id": 12,
+  "headword": "il",
+  "verdict": "right",
+  "source": "Treccani Enciclopedia dell'Italiano ('articolo'): l' is used before words beginning with semiconsonantal u, as l'uomo, l'uovo.",
+  "note": "Technically true and minor: the entry says 'before a vowel sound' while elsewhere treating semiconsonant i as a non-vowel, so /w/-initial uomo/uovo fall outside its own wording."
+ },
+ {
+  "id": 13,
+  "headword": "della",
+  "verdict": "right",
+  "source": "De Mauro lists the form twice, as 'prep.art.' and as 'art.part.' ('un po' di, una certa quantita di: ho comprato dei quaderni'); Treccani (di, Enciclopedia dell'Italiano 'articolo') says del/della/dei/degli/delle serve as partitive articles; en.wiktionary gives 'some' under dei.",
+  "note": "The partitive/plural-indefinite use is everyday A1-A2 Italian and the entry as shown has only the di+article reading (the project's own 'del' entry carries a separate partitive DET lexeme, this one does not)."
+ },
+ {
+  "id": 14,
+  "headword": "degli",
+  "verdict": "right",
+  "source": "De Mauro lists the form twice, as 'prep.art.' and as 'art.part.' ('un po' di, una certa quantita di: ho comprato dei quaderni'); Treccani (di, Enciclopedia dell'Italiano 'articolo') says del/della/dei/degli/delle serve as partitive articles; en.wiktionary gives 'some' under dei.",
+  "note": "The partitive/plural-indefinite use is everyday A1-A2 Italian and the entry as shown has only the di+article reading (the project's own 'del' entry carries a separate partitive DET lexeme, this one does not)."
+ },
+ {
+  "id": 15,
+  "headword": "dei",
+  "verdict": "right",
+  "source": "De Mauro lists the form twice, as 'prep.art.' and as 'art.part.' ('un po' di, una certa quantita di: ho comprato dei quaderni'); Treccani (di, Enciclopedia dell'Italiano 'articolo') says del/della/dei/degli/delle serve as partitive articles; en.wiktionary gives 'some' under dei.",
+  "note": "The partitive/plural-indefinite use is everyday A1-A2 Italian and the entry as shown has only the di+article reading (the project's own 'del' entry carries a separate partitive DET lexeme, this one does not)."
+ },
+ {
+  "id": 16,
+  "headword": "della",
+  "verdict": "right",
+  "source": "De Mauro lists the form twice, as 'prep.art.' and as 'art.part.' ('un po' di, una certa quantita di: ho comprato dei quaderni'); Treccani (di, Enciclopedia dell'Italiano 'articolo') says del/della/dei/degli/delle serve as partitive articles; en.wiktionary gives 'some' under dei.",
+  "note": "The partitive/plural-indefinite use is everyday A1-A2 Italian and the entry as shown has only the di+article reading (the project's own 'del' entry carries a separate partitive DET lexeme, this one does not)."
+ },
+ {
+  "id": 17,
+  "headword": "delle",
+  "verdict": "right",
+  "source": "De Mauro lists the form twice, as 'prep.art.' and as 'art.part.' ('un po' di, una certa quantita di: ho comprato dei quaderni'); Treccani (di, Enciclopedia dell'Italiano 'articolo') says del/della/dei/degli/delle serve as partitive articles; en.wiktionary gives 'some' under dei. (en.wiktionary delle: usage note 'can be used as the plural form of una').",
+  "note": "The partitive/plural-indefinite use is everyday A1-A2 Italian and the entry as shown has only the di+article reading (the project's own 'del' entry carries a separate partitive DET lexeme, this one does not)."
+ },
+ {
+  "id": 18,
+  "headword": "fatto",
+  "verdict": "unclear",
+  "source": "Treccani (fatto, part. pass. e agg.) sense 1 gives 'Fabbricato, costruito, prodotto, eseguito: f. a mano, f. a macchina; composto: f. di legno', whereas De Mauro's adjective entry sends the participial value to fare and lists only adulto/maturo, adatto, drogato.",
+  "note": "Dictionaries split on whether 'made' is an adjective sense or just the participle of fare, which is exactly the writer's objection; the use itself is very common and not in the entry."
+ },
+ {
+  "id": 19,
+  "headword": "o",
+  "verdict": "right",
+  "source": "Treccani: vocative 'o2 <ó>' with closed o, while 'oh <ò>' is headed with open o (closed only as a variant nuance).",
+  "note": "The entry's /ɔ/ for the vocative contradicts Treccani, and the 'pronounced the same as oh' relation fails with it."
+ }
+]

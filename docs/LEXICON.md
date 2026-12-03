@@ -1330,6 +1330,90 @@ writer rejects (49 rulings, where ruling on every finding one reader named alone
   false alarms. A lookup belongs on a single disputed finding, not on every entry.
 - A count of faults is always one reader's count. Compare rates only from the same reader.
 
+### Readers on every writer, checked on the web, 3 December
+
+The trials above read only Opus's commonest words and took the writer's agreement for proof. Eleven
+more runs of the loop (`review_v4.py --model --draw`, folders `out/review-trial-*`) read the same 283
+common words twice more, and about 170 ordinary words (drawn at random from the words that have a
+frequency) of each of the three writers that wrote 95% of the dictionary: Opus 71,735 entries,
+Sol 35,007, Neon 11,149. Each writer answered for its own entries; Neon ruled, and Opus ruled where
+Neon wrote. Then 313 of the findings were looked up in published dictionaries by agents that saw
+the finding, the writer's reply and the patch (`measure/judges-web/checked.json`).
+
+Faults that held (the writer agreed or the third model upheld), per 100 entries:
+
+| Entries | Fable reads | Opus reads | Sol reads | Neon reads |
+|---|---|---|---|---|
+| Opus, 283 commonest words | 6 | | 49 at high effort, 53 at medium | 12 |
+| Opus, ordinary words | 3 | | 20 | 9 |
+| Sol, ordinary words | 10 | 6 | | 7 |
+| Neon, ordinary words | 2 | 2 | 9 | |
+
+What the lookups said of the findings that held:
+
+| | right | unclear | wrong | of |
+|---|---|---|---|---|
+| Fable | 38 | 5 | 1 | 44 |
+| Sol, high | 123 | 30 | 8 | 161 |
+| Sol, medium | 86 | 22 | 4 | 112 |
+| Neon | 43 | 10 | 4 | 57 |
+| Opus (on Sol's and Neon's entries) | 8 | 5 | 0 | 13 |
+| Spanish | 45 | 4 | 2 | 51 |
+| French | 42 | 5 | 2 | 49 |
+| Italian | 32 | 8 | 0 | 40 |
+| Portuguese | 38 | 8 | 2 | 48 |
+| German | 32 | 8 | 7 | 47 |
+| English | 16 | 16 | 2 | 34 |
+
+- **Sol finds the most on every writer it can read, and three in four of its findings are right**,
+  one in twenty wrong. Fable is right more often (86%) and finds a seventh as much. The common
+  function words carry most of the faults: an ordinary Opus entry has a fifth of a held fault under
+  Sol, a common one half.
+- **One reading is not repeatable.** Sol's two readings of the same 283 words held 139 and 149
+  faults, 84 of them the same. A second reading by the same model adds about as much as a second
+  model would, at a quarter of Fable's price. Medium effort found as much as high, as accurately,
+  with half the output tokens.
+- **Neon as a third reader adds little after Sol**: 34 held, 13 that no other reading named. On
+  Opus's ordinary words its findings were the weakest of any reader (8 right, 4 wrong of 16).
+- **How many faults there are.** By the overlap of any two readings the 283 common words hold about
+  220 to 260 faults a writer would agree to; the four readings together named 216. Two readings by
+  Sol and one by another model nearly exhaust them.
+- **Agreement between readers does not mark the right findings.** A fault one reading named was
+  right in 66 of 81 lookups, one that two named in 43 of 65. The first 111 lookups had suggested
+  otherwise; the larger count does not bear it out.
+- **The third model earns its place.** Of 44 findings it dismissed, 22 were wrong, 13 unclear and
+  9 right; in German 10 of 13 it dismissed were wrong. It throws out one real fault in five and
+  costs a fifth of a cent a case.
+- **The patches are good.** Of 164 patches looked up, 141 were good, 9 partly, 9 unclear, 5 bad
+  (3%). Four of the five bad ones followed a wrong finding the writer agreed to (German *bomben*
+  made intransitive against Duden, Spanish *quilombo*); when the finding was right the patch was
+  good in 131 of 139. So what harms an entry is a wrong finding accepted, not the mending.
+- **By language** the design holds everywhere, with two exceptions that are rules, not designs.
+  German findings were wrong in 7 of 47 (15%, against 0 to 6% elsewhere), and of German findings
+  about a statement in the entry (fault "claim") in 4 of 16: these the writer should not settle
+  alone. English findings on the commonest words were unclear half the time because they contest
+  the house rule on contractions and names, not a fact; ordinary English words behaved as the
+  other languages did.
+
+Cost, with one Opus entry at 3 cents as 100%: a Sol reading at medium effort about 25 to 40%
+(estimated from tokens; the gateway's own figure for Codex is too low), an Opus reading 30%, a
+Neon reading about 60% at list price, a Fable reading 115 to 140%; the writer's answers, the
+rulings and the mending together under 10%.
+
+**What follows, in place of the list above where the two differ.**
+
+- Opus's entries: Sol reads at medium effort, twice on the few thousand commonest words and once
+  on the rest; Opus answers; Neon rules on what Opus rejects. About 35 to 50% on top of the entry,
+  75% where it is read twice. Fable as the reader costs four times as much and finds a seventh.
+- Sol's entries: Fable finds the most (10 per 100, 14 of 17 right) but costs more than the entry;
+  Neon finds nearly as much (7 per 100, 10 of 12 right). Opus's findings there were right only
+  half the time. Neon reads, Sol answers, Opus rules.
+- Neon's entries: Sol reads, Neon answers, Opus rules.
+- In German a finding of fault "claim" goes to the third model even when the writer accepts it.
+- The reader is told the house rule on contractions and proper names, so it stops contesting it.
+- Not measured: whether a reading by a second model after Sol's two is worth its price on ordinary
+  words, and what a person would say of the findings the lookups left unclear (one in six).
+
 ## Witnesses
 
 A third of the facts the second sample's reviewers reported are sounds, genders and stresses: things

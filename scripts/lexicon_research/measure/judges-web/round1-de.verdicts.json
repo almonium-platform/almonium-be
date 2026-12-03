@@ -1,0 +1,142 @@
+[
+ {
+  "id": 1,
+  "headword": "bis",
+  "verdict": "wrong",
+  "source": "DWDS labels conjunction bis = 'sobald, als, wenn' as 'österreichisch, umgangssprachlich'; Duden and de.wiktionary do not record the sense at all.",
+  "note": "No dictionary found gives a wider regional label, so 'mainly Austrian, informal' matches DWDS exactly."
+ },
+ {
+  "id": 2,
+  "headword": "was",
+  "verdict": "right",
+  "source": "DWDS (was II) lists 'das ist das Beste, was ihr tun könnt' under relative was; Duden gives 'das Einzige, zu was er taugt'.",
+  "note": "Nominalized neuter adjectives/superlatives take was, so 'after a neuter noun it is das' is too broad as worded."
+ },
+ {
+  "id": 3,
+  "headword": "über",
+  "verdict": "right",
+  "source": "DWDS files 'das Flugzeug kreist über der Stadt', 'der Adler schwebt über dem See' under über + Dativ (Lageverhältnis); accusative is for Richtung.",
+  "note": "The note 'accusative for a movement' is too broad: movement that stays above something takes the dative; the criterion is direction/goal, not motion."
+ },
+ {
+  "id": 4,
+  "headword": "so",
+  "verdict": "right",
+  "source": "DWDS so 4b 'umgangssprachlich <so ein>: solch (ein)' with 'so ein Kleid steht mir nicht', plus 3b 'so ein Unsinn!'.",
+  "note": "Very common everyday use; the entry has only 'so etwas' as a collocation under manner and no sense or example for so ein + noun."
+ },
+ {
+  "id": 5,
+  "headword": "ein",
+  "verdict": "right",
+  "source": "DWDS numeral ein shows 'dieser eine Fehler', 'das eine oder andere' and standalone 'einer von ihnen', 'eins/eines von beiden'.",
+  "note": "After a determiner the numeral declines weak like an adjective (dem einen Punkt), so 'declines like the article' is incomplete; real but minor."
+ },
+ {
+  "id": 6,
+  "headword": "sich",
+  "verdict": "unclear",
+  "source": "Duden labels reciprocal sich 'nur im Plural'; DWDS states no restriction and all its examples have plural subjects.",
+  "note": "'Das Paar hat sich kennengelernt' is plainly grammatical, but the entry's note repeats Duden's own wording, so it is a simplification the reference dictionary shares."
+ },
+ {
+  "id": 7,
+  "headword": "über",
+  "verdict": "right",
+  "source": "DWDS über III.1 'weist auf den Grund hin (wegen), in Verbindung mit Wörtern der Gemütsbewegung': sich freuen/ärgern/wundern über, lachen über - separate from III.2 Thema.",
+  "note": "Core A2 use (sich freuen über, sich ärgern über) and no sense in the entry covers it; sense 4 is limited to speaking, writing, reading."
+ },
+ {
+  "id": 8,
+  "headword": "zu",
+  "verdict": "right",
+  "source": "DWDS nach I.1.a: 'in Verbindung mit Ortsnamen, Ländernamen, die ohne Artikel gebraucht werden' (nach Berlin, nach Italien).",
+  "note": "The dictionary restricts nach to article-less names; the entry's 'towns and countries' would lead to *nach der Schweiz instead of in die Schweiz."
+ },
+ {
+  "id": 9,
+  "headword": "durch",
+  "verdict": "right",
+  "source": "DWDS durch I.1.b '(kreuz und quer) hindurch in seiner ganzen räumlichen Ausdehnung': 'durch die Straßen bummeln', 'reisen durch das Land', separate from I.1.a one side to the other.",
+  "note": "Common use (durch die Stadt, durch die Straßen) that the entry's only spatial definition 'von einer Seite auf die andere' does not cover."
+ },
+ {
+  "id": 10,
+  "headword": "wenn",
+  "verdict": "wrong",
+  "source": "Duden wenn 4 'leitet einen Wunschsatz ein', in Verbindung mit doch or nur; DWDS examples likewise only show doch and nur; neither names bloß.",
+  "note": "The note names the same two particles as Duden and does not say 'only'; bloß is merely a synonym of nur here."
+ },
+ {
+  "id": 11,
+  "headword": "sich",
+  "verdict": "wrong",
+  "source": "Duden puts 'sich freuen, schämen, wundern' ('fest zum Verb gehörend') under sense 1, the reflexive pronoun; DWDS likewise as a sub-point of sense 1, not a separate sense.",
+  "note": "Dictionaries do not make it a sense of its own, and the entry already lists sich freuen under sense 1."
+ },
+ {
+  "id": 12,
+  "headword": "um",
+  "verdict": "right",
+  "source": "DWDS um V.4 'drückt aus, dass etw., jmd. Thema oder Gegenstand von etw. ist': 'es geht, handelt sich um jmdn., etw.', distinct from the aim sense (bitten um, kämpfen um).",
+  "note": "'Es geht um' is very common and means 'is about'; the entry lists the frame under a definition (wish, worry, fight) that does not fit it."
+ },
+ {
+  "id": 13,
+  "headword": "und",
+  "verdict": "wrong",
+  "source": "Duden und 2.3 'leitet, oft elliptisch, eine Gegenfrage ein' ('Und warum?', 'Und die Kinder?') carries no style label; DWDS does not treat question-initial und separately.",
+  "note": "The reviewer's example is ordinary linking und (sense 1); the entry's sense 2 is the conversational prompt 'Und, wie war ...?', for which 'informal' is defensible."
+ },
+ {
+  "id": 14,
+  "headword": "unter",
+  "verdict": "wrong",
+  "source": "DWDS lists 'er ist unter zwanzig Jahre alt', 'ein Kind von unter vier Jahren' under the adverb 2unter ('in Verbindung mit Kardinalzahlen: weniger als'); Duden also has a separate adverb entry.",
+  "note": "The dictionaries treat this use as an adverb, exactly as the entry does (the case comes from the outer construction, not from unter)."
+ },
+ {
+  "id": 15,
+  "headword": "doch",
+  "verdict": "wrong",
+  "source": "DWDS: doch 'beantwortet eine negative Entscheidungsfrage im positiven Sinne'; only the combinations 'ja doch', 'gewiss doch' are recorded as reinforced affirmation.",
+  "note": "Bare doch as an answer to a positive question is not recorded; the entry's rule is the standard one and 'ja doch' is in the entry as a collocation."
+ },
+ {
+  "id": 16,
+  "headword": "Muss",
+  "verdict": "unclear",
+  "source": "Duden: 'Die Schreibung dieses Wortes wurde 1996 geändert'; DWDS 'Ungültige Schreibung Muß'; de.wiktionary lists Muß under 'Nicht mehr gültige Schreibweisen'.",
+  "note": "The reviewer's fact is true (Muß was the pre-1996 standard everywhere), but 'older books only' as a note on where a learner meets it today is loose wording rather than an error."
+ },
+ {
+  "id": 17,
+  "headword": "Muss",
+  "verdict": "right",
+  "source": "DWDS: 'wird nur im Singular verwendet'; de.wiktionary: 'kein Plural'; Duden gives 'das Muss; Genitiv: des Muss' and no plural.",
+  "note": "No dictionary gives a plural, so the plural form and countability Count are wrong."
+ },
+ {
+  "id": 18,
+  "headword": "er",
+  "verdict": "right",
+  "source": "Duden: 'der Er; Genitiv: des Er, Plural: die Er[s]'; DWDS: Genitiv Singular Er; de.wiktionary: des Er with des Ers only as a variant.",
+  "note": "The standard genitive is uninflected 'des Er'; the entry gives only 'Ers', which is at best a minority variant."
+ },
+ {
+  "id": 19,
+  "headword": "es",
+  "verdict": "right",
+  "source": "DWDS separates es announcing the subject (I.4 'es kommt der Postbote') from es referring to a following clause (I.3.b 'es ist herrlich, ... zu sitzen'); Ballweg-Schramm (IDS, Korrelat und Satzgliedstellung) says the correlate is only optional, not dropped, when the first position is filled.",
+  "note": "Only the first-position es must vanish; in the entry's own example type the es normally stays (Natürlich ist es schön, dass ...), so the note misleads."
+ },
+ {
+  "id": 20,
+  "headword": "um",
+  "verdict": "unclear",
+  "source": "Duden adverb um 1 'ungefähr, etwa' ('es hat so um die hundert Euro gekostet') has no style label; DWDS labels the same adverb sense 'umgangssprachlich'.",
+  "note": "The two main dictionaries disagree, so the reviewer's 'not marked colloquial in dictionaries' holds for Duden only."
+ }
+]

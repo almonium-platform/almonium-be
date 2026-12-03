@@ -1,0 +1,12 @@
+```json
+{"id":11,"findings":[{"fault":"wording","where":"lexeme 1 sense 1 definition","what":"The definition limits the sense to adverse events whose effects are felt, although people can also be betroffen by a neutral change such as a new regulation.","misleads":true}]}
+{"id":12,"findings":[{"fault":"wording","where":"lexeme 1 sense 2 definition","what":"The definition limits Haltung to standing, sitting or walking, although the sense also covers how a body part is held, as in die Haltung des Kopfes.","misleads":true}]}
+{"id":13,"findings":[{"fault":"wording","where":"lexeme 1 sense 1 definition","what":"The definition treats being held in the hand as part of the meaning, although Stock also denotes a loose stick such as one a dog fetches.","misleads":true},{"fault":"missing-minor","where":"lexeme 1 senses","what":"The sense of a tree stump or rooted plant base is missing.","misleads":true},{"fault":"missing-minor","where":"lexeme 1 senses","what":"The sense of a beehive, as in die Bienen kehren in den Stock zurück, is missing.","misleads":true},{"fault":"missing-minor","where":"lexeme 1 senses","what":"The sense of a basic stock or core group, as in ein fester Stock von Kunden, is missing.","misleads":true},{"fault":"fact","where":"lexeme 2 grammar note and plural form","what":"Stöcke is also an attested plural in the storey sense, which the note presents as having only Stock and the substitute Stockwerke.","misleads":true}]}
+{"id":14,"findings":[]}
+{"id":15,"findings":[{"fault":"collocation","where":"lexeme 1 sense 1 collocations","what":"“nicht gefallen” is the ordinary negation of the verb and has no special collocational status.","misleads":false},{"fault":"fact","where":"lexeme 3 grammar gender","what":"The noun in Gefallen an etwas finden is masculine.","misleads":true}]}
+{"id":16,"findings":[{"fault":"fact","where":"lexeme 1 grammar note","what":"Promi is masculine in standard dictionary usage even when it refers to a woman, so the feminine forms listed in the note are wrong.","misleads":true}]}
+{"id":17,"findings":[]}
+{"id":18,"findings":[{"fault":"claim","where":"lexeme 1 grammar note","what":"A following modifier can also license the article, as in das Österreich der Nachkriegszeit.","misleads":true}]}
+{"id":19,"findings":[]}
+{"id":20,"findings":[{"fault":"wording","where":"lexeme 1 sense 1 definition","what":"The definition limits feedback to work or performance, although it can also be a response to a proposal or to someone's behavior.","misleads":true}]}
+```

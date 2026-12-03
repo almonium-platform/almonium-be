@@ -1,0 +1,142 @@
+[
+ {
+  "id": 1,
+  "headword": "meu",
+  "verdict": "right",
+  "source": "Priberam lists 'meu' (nome masculino, Informal) as a form of address, 'estás a falar a sério, meu?', with no Brazil label and a European-syntax example.",
+  "note": "The vocative slang use is current in Portugal too, so 'pt-BR only' is too strong."
+ },
+ {
+  "id": 2,
+  "headword": "são",
+  "verdict": "right",
+  "source": "Correio Braziliense (Dad Squarisi) and O Povo usage columns give the consonant/vowel rule but list Santo Tomás (de Aquino) and Santo Tirso as established exceptions; none mentions São Isidoro.",
+  "note": "The note states the rule without 'usually', and Santo Tomás/Santo Tirso break it; the reviewer's São Isidoro example is not supported, but the claim stands."
+ },
+ {
+  "id": 3,
+  "headword": "você",
+  "verdict": "unclear",
+  "source": "English Wiktionary gives Portugal /vɔˈse/; Portuguese Wiktionary gives Portugal /vuˈse/; neither gives the entry's /vo.ˈse/.",
+  "note": "The entry's pt-PT [o] is wrong, but the reviewer's [u] as 'the standard' is backed by only one of two sources; the other gives open [ɔ]."
+ },
+ {
+  "id": 4,
+  "headword": "ser",
+  "verdict": "right",
+  "source": "Aulete has a separate sense 'Ter lugar, estar (em certo lugar), localizar-se: Onde será a sede do clube?'; Priberam has only a bare 'Estar, ficar'.",
+  "note": "Locating a fixed place with ser is everyday usage, and the entry's sense 6 covers only events while its relations note assigns location to estar."
+ },
+ {
+  "id": 5,
+  "headword": "o",
+  "verdict": "right",
+  "source": "English Wiktionary gives the article 'as' as Portugal /ɐʃ/ against Brazil /as/.",
+  "note": "European Portuguese has reduced /ɐ/ in the articles a/as, so /ˈa/ and /ˈaʃ/ under pt-PT give the wrong vowel."
+ },
+ {
+  "id": 6,
+  "headword": "se",
+  "verdict": "right",
+  "source": "Aulete lists a separate sense 'Us. como parte integrante de certos verbos (p.ex., arrepender-se, suicidar-se, queixar-se)'; Priberam does not single it out.",
+  "note": "Inherent se with pronominal verbs is very common and none of the entry's three senses (reflexive, reciprocal, indeterminate/passive) covers it."
+ },
+ {
+  "id": 7,
+  "headword": "à",
+  "verdict": "right",
+  "source": "Usage guides (Correio Braziliense 'Crase no à que', QuillBot grammar) describe 'à que' = a + a (aquela) with no following noun, e.g. 'preferiam aquela matéria à que eu preferia'.",
+  "note": "The grammar note and the frame 'à + subst fem' limit à to a following noun, although the definition itself mentions the pronoun."
+ },
+ {
+  "id": 8,
+  "headword": "um",
+  "verdict": "unclear",
+  "source": "Priberam defines the numeral as 'O primeiro dos números inteiros positivos'.",
+  "note": "Priberam's added 'positivos' shows the reviewer is technically correct, but 'first whole number' is ordinary dictionary shorthand, so it is a pedantic wording point."
+ },
+ {
+  "id": 9,
+  "headword": "no",
+  "verdict": "right",
+  "source": "Dicio ('do ou de o') states the standard norm does not contract a preposition with the article of the subject of an infinitive clause ('antes de o professor entrar'); the same rule applies to em + o.",
+  "note": "'Always written instead of em + o' is too absolute, since the cultivated norm keeps 'em o' before an infinitive's subject."
+ },
+ {
+  "id": 10,
+  "headword": "só",
+  "verdict": "right",
+  "source": "Priberam ('destacar um aspecto' / 'indicar uma restrição', both = apenas, somente) and Aulete ('somente, apenas, unicamente') give no separate temporal sense.",
+  "note": "Monolingual dictionaries treat 'só depois das dez' as the same restrictive meaning, though a learner's dictionary might defend the split as a teaching aid."
+ },
+ {
+  "id": 11,
+  "headword": "quem",
+  "verdict": "right",
+  "source": "Correio Braziliense and the TJPE language column treat 'fui eu quem fez/fiz' as normative; an UNESP (Alfa) article notes the 'always after a preposition' rule ignores this context.",
+  "note": "Cleft sentences such as 'Foi a Ana quem telefonou' have quem after a noun without a preposition, so the note is too broad."
+ },
+ {
+  "id": 12,
+  "headword": "ser",
+  "verdict": "unclear",
+  "source": "Priberam separates 'corresponder a determinada identificação ou qualificação' from 'apresentar como qualidade ou característica habitual', so ser is not only for lasting traits.",
+  "note": "The reviewer's point is true, but 'identity and lasting traits vs states' is the standard learner simplification, so this is editorial taste."
+ },
+ {
+  "id": 13,
+  "headword": "nos",
+  "verdict": "unclear",
+  "source": "English Wiktionary transcribes the pronoun nos as /nus/ (Brazil), /nuʃ/ (Portugal) with no stress mark.",
+  "note": "The clitic is indeed unstressed, but the entry already gives the unstressed form labelled 'usual in running speech', so only the citation-form convention is at issue."
+ },
+ {
+  "id": 14,
+  "headword": "pelo",
+  "verdict": "right",
+  "source": "Priberam: 'Grafia anterior ao Acordo Ortográfico de 1990: pêlo'.",
+  "note": "The Agreement only came into force around 2009-2016, so pêlo is found in recent texts and among writers who reject the reform, not only in older books."
+ },
+ {
+  "id": 15,
+  "headword": "nos",
+  "verdict": "unclear",
+  "source": "English Wiktionary transcribes the contraction nos as /nus/ (Brazil), /nuʃ/ (Portugal) with no stress mark.",
+  "note": "Same as the pronoun: the weak form is already shown and marked as usual, so the stressed citation form is a convention question."
+ },
+ {
+  "id": 16,
+  "headword": "já",
+  "verdict": "wrong",
+  "source": "Aulete gives it as numbered sense 5 ('Mais: ... ela já não queria vê-lo'); Priberam does not list 'já não' at all, neither as sense nor as phrase.",
+  "note": "Dictionaries do not uniformly treat 'já não' as a phrase; Aulete numbers it as a sense, so the entry's treatment is legitimate."
+ },
+ {
+  "id": 17,
+  "headword": "meu",
+  "verdict": "right",
+  "source": "Priberam lists 'meu' (nome masculino, Informal) as a form of address, 'estás a falar a sério, meu?', with no regional label.",
+  "note": "Same finding as item 1: the slang vocative is used in Portugal, so 'pt-BR only' is wrong."
+ },
+ {
+  "id": 18,
+  "headword": "por",
+  "verdict": "right",
+  "source": "English Wiktionary gives Portugal only /puɾ/ for the preposition por, while Brazil has /puʁ/ and /poʁ/.",
+  "note": "There is no European /ˈpoɾ/ for the preposition; that is the pronunciation of the verb pôr."
+ },
+ {
+  "id": 19,
+  "headword": "seu",
+  "verdict": "right",
+  "source": "Priberam gives 'os seus' as an ordinary sub-entry (the family, or friends and allies, of the person spoken of or addressed) with no literary or formal label.",
+  "note": "The use is plain standard Portuguese, parallel to 'os meus', which the same dictionary also leaves unlabelled."
+ },
+ {
+  "id": 20,
+  "headword": "você",
+  "verdict": "right",
+  "source": "English Wiktionary gives Portugal /vɔˈse/ (Northern /bɔˈse/) against Brazil /voˈse/; Portuguese Wiktionary differs with /vuˈse/, but neither has the entry's /o/.",
+  "note": "The pt-PT transcription with close /o/ is wrong, and open /ɔ/ is the better-attested standard value."
+ }
+]
