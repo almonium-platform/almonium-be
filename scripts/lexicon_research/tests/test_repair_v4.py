@@ -210,14 +210,22 @@ def test_ingest_keeps_out_an_entry_that_would_be_refused_even_before_the_repair_
     assert not (out / "lexicon-s4" / "en" / "mute.json").exists() and (out / "lexicon-s4" / "en" / "lamp.json").is_file()
 
 
-def test_the_varieties_and_areas_are_the_backends_own():
-    """The checker stands in for the backend's rules, so its two lists are read against the backend's code."""
+def test_the_varieties_and_areas_are_the_dictionary_services_own():
+    """The checker stands in for the publication check, so its two lists are read against the code that makes it.
+
+    That code is the dictionary service's (the almonium-lexicon repository, checked out beside this one); the test
+    is skipped where it is not there.
+    """
     import re
 
-    java = Path(__file__).resolve().parents[3] / "src" / "main" / "java" / "com" / "almonium"
-    catalogue = (java / "analyzer" / "translator" / "model" / "enums" / "LanguageVariety.java").read_text()
+    import pytest
+
+    java = Path(__file__).resolve().parents[4] / "almonium-lexicon" / "src" / "main" / "java" / "com" / "almonium" / "lexicon"
+    if not java.is_dir():
+        pytest.skip("almonium-lexicon is not checked out beside this repository")
+    catalogue = (java / "model" / "enums" / "LanguageVariety.java").read_text()
     assert set(re.findall(r'"([a-z]{2}-[A-Z]{2})"', catalogue)) == repair_v4.BACKEND_VARIETIES
-    schema = (java / "learning" / "lexicon" / "service" / "EntrySchema.java").read_text()
+    schema = (java / "service" / "EntrySchema.java").read_text()
     areas = re.search(r"UN_REGIONS = Set\.of\(([^)]*)\)", schema).group(1)
     assert set(re.findall(r'"(\d{3})"', areas)) == repair_v4.BACKEND_UN_REGIONS
 
