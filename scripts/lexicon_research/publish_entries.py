@@ -14,7 +14,8 @@ With --changed-only an entry the backend took before, unchanged since, is not se
 accepted is remembered by a hash of the entry, its writer and its meta in out/lexicon-s4/_published/<backend>.json,
 so a pass after a few hundred new words sends those and not the whole dictionary. A refused entry is not
 remembered and is sent again next time. Without the flag everything is sent, and what is accepted is remembered
-all the same.
+all the same. What a backend refused in the pass, with its reason, is left beside it in
+<backend>.refused.json: the words that are missing from that backend's dictionary until they are mended.
 Usage: publish_entries.py [--langs en,de] [--backend http://localhost:9998/v1] [--words lead,program]
                           [--limit N] [--workers 4] [--batch 50] [--changed-only]
 (run from the backend repository root)
@@ -147,7 +148,7 @@ def main():
     langs = [lang.strip() for lang in args.langs.split(",") if lang.strip()]
     words = {word.strip() for word in args.words.split(",") if word.strip()}
     accepted, rejected, failed_batches = 0, 0, 0
-    rejections, reasons = [], {}
+    rejections, reasons, refused = [], {}, {}
     lock = threading.Lock()
     started = time.time()
     taken = remembered(args.backend)
@@ -170,6 +171,7 @@ def main():
                     taken[key] = mark
                 else:
                     taken.pop(key, None)
+                    refused[key] = result.get("message", "")
                     rejected += 1
                     reason = result.get("message", "")
                     reasons[reason[:60]] = reasons.get(reason[:60], 0) + 1
@@ -184,6 +186,10 @@ def main():
             pool.submit(work, batch)
 
     remember(args.backend, taken)
+    if not words and not args.limit and args.langs == parser.get_default("langs"):  # a whole pass: all that is refused
+        remembered_path(args.backend).with_suffix(".refused.json").write_text(
+            json.dumps(refused, ensure_ascii=False, sort_keys=True, indent=1), encoding="utf-8"
+        )
     elapsed = time.time() - started
     if args.changed_only:
         print(f"{to_send.skipped} unchanged since this backend took them, not sent")

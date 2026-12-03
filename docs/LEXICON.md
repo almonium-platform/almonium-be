@@ -2401,11 +2401,30 @@ page does not settle.
    5,000 most frequent. Not built. The clients show neither list yet.
 8. **One set of checks**: `entry_checks.py` and `entry_repair.py` (schema 3) and `check_v4.py` and
    `ingest_v4.py` (schema 4) overlap.
-9. ~~One owner of sense identity~~ Done with item 1: ingest owns it, the backend takes the id. What
-   is left is that the ids are only on the machine that ingests (`out/lexicon-s4/` is not in the
-   data repository).
-10. The lookup normaliser (apostrophes, soft hyphens); 95 entries that fail the schema, every one
-   from the Codex writer.
+9. ~~One owner of sense identity~~ Done with item 1: ingest owns it, the backend takes the id.
+   Since 3 December 2026 `out/lexicon-s4/` is in the data repository, so the ids are on every
+   machine that syncs.
+10. The lookup normaliser (apostrophes, soft hyphens).
+11. **Entries that come back broken: found, not yet repaired by anything.** On 3 December 2026
+   both backends refused 46 of 109,360 clean entries, 42 from the Codex writer and 4 from Opus:
+   no pronunciation (7), a part of speech or a domain outside the list (7), a region written as
+   a UN area (`en-014`, 6), a grammar key in the wrong place (the rest). Four of the words have
+   a second writer's entry; 42 have none, so those words are missing from the dictionary. What
+   exists: `check_v4.py` names an entry that fails the schema when it is run by hand, and every
+   publish pass leaves the refused entries with the backend's reason in
+   `out/lexicon-s4/_published/<backend>.refused.json`. What does not: nothing marks such an entry
+   where a person looks, and nothing writes it again. To be decided as one question with repair
+   and enrichment in general (the second look, the review loop, the pass over finished entries):
+   which faults a rule mends for free, which are written again automatically (a list of the
+   refused words fed to a writer is the cheap version, some $1 for these 46), and where the
+   count shows.
+12. **One lexicon for both environments, once the shape holds still** (the owner's thought of
+   3 December 2026). Staging and production each load the same entries into their own database.
+   That costs nothing in paid data (the entries exist once, as files) and it is what lets a
+   publish go to staging first and skip production when staging cannot read it; the price is two
+   copies to keep filled and eleven migrations so far that run in each. When the entry shape and
+   the lexicon's tables have stopped changing, consider one store that both backends read, with
+   only the adapter differing by environment.
 
 ## Numbers
 
