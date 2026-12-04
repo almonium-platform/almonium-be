@@ -1,0 +1,13 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261204-drop-old-dictionary-schema
+      author: claude
+      comment: >-
+        The dictionary has been the almonium-lexicon service's, in its own database, since 3 December 2026, and
+        nothing here has read this database's old copy since. It was kept for one release, because the release
+        before the move still ran in the other slot. It is dropped whole, with the entry reports and sense
+        comparisons written before the move, which were not carried over. A database made after the move never
+        had the schema, hence IF EXISTS.
+      changes:
+        - sql:
+            sql: DROP SCHEMA IF EXISTS lexicon CASCADE

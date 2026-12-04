@@ -265,9 +265,10 @@ through a login that may only read (`almonium_books_lexicon_prod` on `almonium_l
 
 **What was left behind.** Every database made before this has a `lexicon` schema with the old
 copy of the dictionary, and its Liquibase history names the change sets that made it. Nothing
-reads it after this release. It is not dropped by this release, because the release before it is
-still running in the other slot while this one starts; a later release drops it with one change
-set. Reports and comparisons written before 3 December 2026 are in that schema and are not
+read it after that release. It was not dropped by it, because the release before it was
+still running in the other slot while it started; the change set
+`20261204-drop-old-dictionary-schema` dropped it on 4 December 2026 (some 1 GB in each of
+production's and staging's databases). Reports and comparisons written before 3 December 2026 are in that schema and are not
 carried over.
 
 **The release**, made on 3 December 2026 in this order. It is recorded because a second
@@ -295,7 +296,7 @@ copied would have been left behind in the old schema.
 
 The host's first pass after it loaded the index of spellings whole (4,926,264 spellings in six
 languages). Still open: the clips are to be published to the service;
-the old `lexicon` schema is to be dropped from both backend databases. The books steps were done on
+the old `lexicon` schema was dropped from both backend databases on 4 December 2026. The books steps were done on
 4 December 2026, the day the book processor became the studio (`studio.almonium.com`): staging's
 backend reads production's studio, which announced its library to it once (`manage.py
 announce_library`, 533 editions), and staging's studio is no longer deployed. What staging's studio
