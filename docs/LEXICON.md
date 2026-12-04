@@ -2742,10 +2742,12 @@ copied would have been left behind in the old schema.
 
 The host's first pass after it loaded the index of spellings whole (4,926,264 spellings in six
 languages). Still open: the clips are to be published to the service;
-the old `lexicon` schema is to be dropped from both backend databases; and the books steps:
-production's processor announces the library to staging's backend (`manage.py announce_library`,
-once), and what staging had of its own for books is removed in two pushes of infra
-(`drop-staging-books`, then `drop-staging-databases`), neither dumped first.
+the old `lexicon` schema is to be dropped from both backend databases. The books steps were done on
+4 December 2026, the day the book processor became the studio (`studio.almonium.com`): staging's
+backend reads production's studio, which announced its library to it once (`manage.py
+announce_library`, 533 editions), and staging's studio is no longer deployed. What staging's studio
+had stored (database `almonium_books_staging`, its roles and vhost, `/home/almonium/books/staging`)
+is left on the server for the owner to drop.
 
 ## Decisions
 
