@@ -1,5 +1,0 @@
-```json
-{"id":21,"findings":[{"fault":"missing-core","where":"lexemes 2 and 3, noun senses","what":"The ordinal noun for a person in seventh place is missing, as in « le septième de la course » or « la septième du classement ».","misleads":true},{"fault":"collocation","where":"lexeme 1 sense 1 collocations","what":"The list includes « le septième jour » but omits the common fixed expression « être au septième ciel ».","misleads":false}]}
-{"id":22,"findings":[{"fault":"wording","where":"lexeme 1 sense 1 definition","what":"Limiting the parties to states excludes treaties to which an international organization is a party.","misleads":true}]}
-{"id":23,"findings":[{"fault":"fact","where":"lexeme 1 pronunciation","what":"The middle vowel of « financer » is nasal /ɑ̃/, whereas the transcription gives oral /a/.","misleads":true},{"fault":"collocation","where":"lexeme 1 sense 1 collocations","what":"« Financer en partie » and « financer entièrement » are predictable combinations with general modifiers of degree.","misleads":false}]}
-```

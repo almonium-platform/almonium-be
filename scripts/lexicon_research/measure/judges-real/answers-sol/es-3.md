@@ -1,5 +1,0 @@
-```json
-{"id":21,"findings":[{"fault":"missing-minor","where":"lexeme 1 senses","what":"The entry lacks the plural sense of insulting or disparaging remarks, as in «decir horrores de alguien».","misleads":true}]}
-{"id":22,"findings":[{"fault":"fact","where":"lexeme 1 part of speech","what":"In the uses shown, «tuyo» is a possessive adjective.","misleads":true},{"fault":"claim","where":"lexeme 1 grammar note and relations","what":"The possessive also occurs predicatively with verbs such as «parecer».","misleads":true},{"fault":"wording","where":"lexeme 2 sense 1 definition","what":"The possessive can express relationships such as kinship, and the referent can be clear from the situation alone.","misleads":true},{"fault":"missing-core","where":"lexeme 2 senses","what":"The entry lacks the ordinary neuter use of «lo tuyo» for what belongs to or concerns the addressee.","misleads":true}]}
-{"id":23,"findings":[{"fault":"collocation","where":"lexeme 1 sense 3 collocations","what":"«Dale que dale» and «dale que te pego» are adverbial expressions of persistence that can be used without any annoyance.","misleads":true}]}
-```

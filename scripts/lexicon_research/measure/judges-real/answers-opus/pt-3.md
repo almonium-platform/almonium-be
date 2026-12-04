@@ -1,5 +1,0 @@
-```json
-{"id": 21, "findings": [{"fault": "fact", "where": "lexeme 1 said (pt-BR)", "what": "Brazilian Portuguese stresses the final syllable of the conjunction porque, [puɾˈke]/[poʁˈke], so /ˈpuɾ.ki/ gives the wrong stress and final vowel.", "misleads": true}, {"fault": "fact", "where": "lexeme 2 grammar note", "what": "In pt-BR the interrogative at the end of a sentence is written 'por quê' as two words, as in 'Você fez isso por quê?'; 'porquê' is the noun there, so 'porquê in both varieties' is false.", "misleads": true}]}
-{"id": 22, "findings": [{"fault": "claim", "where": "lexeme 1 spellings, actuação label", "what": "The pre-1990 spelling 'actuação' is not limited to older books; it still appears in current European Portuguese publications that have not adopted the 1990 Orthographic Agreement, such as the newspaper Público.", "misleads": false}]}
-{"id": 23, "findings": []}
-```

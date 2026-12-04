@@ -1,3 +1,0 @@
-```json
-{"id":31,"findings":[{"fault":"missing-core","where":"entry, missing noun lexeme","what":"The Diccionario del estudiante lists the feminine plural noun «las afueras» for the outskirts of a town or city.","misleads":true},{"fault":"missing-minor","where":"entry, missing interjection lexeme","what":"The Diccionario de la lengua española records «¡Afuera!» as a command for people to move aside, leave a place, or step down from a post.","misleads":true}]}
-```

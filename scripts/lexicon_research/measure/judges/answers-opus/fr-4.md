@@ -1,4 +1,0 @@
-```json
-{"id": 31, "findings": [{"fault": "missing-core", "where": "lexeme 1 senses", "what": "The entry lacks the commonest general sense 'évaluation des résultats, état de la situation à un moment donné' (faire le bilan de l'année, un bilan positif, tirer le bilan), which learners meet constantly in ordinary text.", "misleads": true}]}
-{"id": 32, "findings": [{"fault": "missing-core", "where": "lexeme 1 part of speech", "what": "The entry lacks the masculine noun 'le numérique' (digital technology and the digital sector, as in 'le numérique à l'école', 'les métiers du numérique'), which is very frequent in current French and is listed as a noun in French dictionaries.", "misleads": false}]}
-```

@@ -1,4 +1,0 @@
-```json
-{"id":31,"findings":[{"fault":"claim","where":"lexeme 1 grammar, countability","what":"Mut is ordinarily uncountable.","misleads":true},{"fault":"missing-core","where":"lexeme 1 senses","what":"The entry omits the common sense of confidence or hope in a difficult situation, as in den Mut nicht verlieren.","misleads":true}]}
-{"id":32,"findings":[{"fault":"fact","where":"lexeme 1 said","what":"The transcription puts the stress on the second syllable, but antworten is stressed on the first.","misleads":true},{"fault":"wording","where":"lexeme 1 sense 1 definition","what":"The definition excludes replies to remarks and other utterances that are neither questions nor requests.","misleads":true}]}
-```

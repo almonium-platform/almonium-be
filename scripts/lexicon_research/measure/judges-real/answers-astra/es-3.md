@@ -1,5 +1,0 @@
-```json
-{"id":21,"findings":[{"fault":"collocation","where":"lexeme 1 sense 1 collocations","what":"“Tener horror a” leaves the complement of «a» open, so it is incomplete as a collocation.","misleads":false}]}
-{"id":22,"findings":[{"fault":"fact","where":"lexeme 1 part of speech","what":"The stressed possessive «tuyo» functions as an adjective in both «un amigo tuyo» and «estas llaves son tuyas».","misleads":true},{"fault":"wording","where":"lexeme 2 sense 1 definition","what":"The definition requires prior mention and ownership, although «el tuyo» can express a relationship, as in «mi padre y el tuyo», and «lo tuyo» can refer to your belongings without prior mention.","misleads":true}]}
-{"id":23,"findings":[{"fault":"collocation","where":"lexeme 1 sense 3 collocations","what":"“Dale que dale” and “dale que te pego” describe persistent or repeated action, including in neutral narration where nobody is expressing annoyance.","misleads":true}]}
-```
