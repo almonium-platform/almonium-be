@@ -25,7 +25,7 @@ a failure of the entry.
   --dry prices the next step without asking; --steps read,reply stops after those; --faults names what is looped.
 
 The seats: --reader codex:gpt-6-astra:medium:search, --writer claude:claude-opus-5-5:high, --judge agy:gemini-4-carbon:medium.
-A plan's seat is asked through the book processor's AI gateway (its `plan-manage ask`), which holds it to the owner's
+A plan's seat is asked through the studio's AI gateway (its `plan-manage ask`), which holds it to the owner's
 monthly caps and paused accounts and records the call; LEXICON_DIRECT=1 calls the command lines from here instead.
 A seat is the command line of a plan (claude, codex or agy), a model, an effort and, with ":search" after them, leave to
 search the web. The reader that the samples were measured with had it (the ChatGPT app looked the words up in
@@ -73,7 +73,7 @@ CODEX = os.environ.get("CODEX_BIN") or next((str(p) for p in sorted(Path.home().
 # the call through OpenRouter until the owner took Google's plan; since 21 November it rules on that plan.
 AGY = os.environ.get("AGY_BIN") or str(Path.home() / ".local" / "bin" / "agy")
 SEATS = {"reader": "codex:gpt-6-astra:medium:search", "writer": "claude:claude-opus-5-5:high", "judge": "agy:gemini-4-carbon:medium"}
-# The book processor's way into every model (its ai/gateway.py), as a command: one JSON request on standard input, one
+# The studio's way into every model (its ai/gateway.py), as a command: one JSON request on standard input, one
 # JSON answer on the last line of standard output, exit 75 when a cap, a paused account or a plan's limit refused.
 GATEWAY = os.environ.get("ALMONIUM_GATEWAY") or str(Path(__file__).resolve().parents[3] / "almonium-studio" / "plan-manage")
 GATEWAY_PROVIDER = {"claude": "claude-code", "codex": "codex", "agy": "antigravity"}
@@ -179,15 +179,15 @@ GATEWAY_WAIT_S, GATEWAY_POLL_S = 2400, 2
 
 
 def ask_running_gateway(request, send=None, pause=time.sleep):
-    """The same request handed to the book processor's API (ALMONIUM_GATEWAY_URL, its /api/v1), where a plan worker that
+    """The same request handed to the studio's API (ALMONIUM_GATEWAY_URL, its /api/v1), where a plan worker that
     is already running answers it: POST internal/ai-requests/, then its address is read until it is no longer queued.
     Starting the command for every word took seventeen seconds before the model was asked (3 December 2026). The secret
-    is the processor's ALMONIUM_BOOKS_PUBLISHER_SECRET. OSError when the API cannot be reached or gives no answer in time."""
-    base, secret = os.environ["ALMONIUM_GATEWAY_URL"].rstrip("/"), os.environ.get("ALMONIUM_BOOKS_PUBLISHER_SECRET", "")
+    is the processor's ALMONIUM_STUDIO_PUBLISHER_SECRET. OSError when the API cannot be reached or gives no answer in time."""
+    base, secret = os.environ["ALMONIUM_GATEWAY_URL"].rstrip("/"), os.environ.get("ALMONIUM_STUDIO_PUBLISHER_SECRET", "")
 
     def http(method, path, body=None):
         asked = urllib.request.Request(f"{base}{path}", method=method, data=json.dumps(body, ensure_ascii=False).encode("utf-8") if body is not None else None,
-                                       headers={"X-Almonium-Books-Secret": secret, "Content-Type": "application/json"})
+                                       headers={"X-Almonium-Studio-Secret": secret, "Content-Type": "application/json"})
         try:
             with urllib.request.urlopen(asked, timeout=60) as answer:
                 return json.loads(answer.read().decode("utf-8"))
@@ -207,7 +207,7 @@ def ask_running_gateway(request, send=None, pause=time.sleep):
 
 
 def ask_gateway(seat, user, system=None, schema=None, purpose="lexicon_review", prompt_cache=False):
-    """One call through the book processor's gateway: (the answer, what it used). Wall when it holds the call.
+    """One call through the studio's gateway: (the answer, what it used). Wall when it holds the call.
     prompt_cache: the instructions are the same for many requests (a writer's rules), so the provider keeps them cached."""
     cli, model, effort, *more = seat.split(":")
     request = {"seat": f"{GATEWAY_PROVIDER[cli]}:{model}:{effort}" + (":search" if "search" in more else ""), "purpose": purpose, "caller": "lexicon_research",
@@ -230,13 +230,13 @@ def ask_gateway(seat, user, system=None, schema=None, purpose="lexicon_review", 
     return (parse(said["text"]) if schema else said["text"]), usage
 
 
-AGY_START_LOCK = Path(tempfile.gettempdir()) / "almonium-antigravity-start.lock"  # the book processor's provider holds the same file
+AGY_START_LOCK = Path(tempfile.gettempdir()) / "almonium-antigravity-start.lock"  # the studio's provider holds the same file
 # The command line keeps its login in the system keyring and in a file. The keyring locks when its daemon restarts
 # and answers late when it is busy, and either way the run is refused as signed out (20 November, 1 December 2026).
 # Given a session bus that cannot be reached, the command line skips the keyring at once and reads the file. The
 # file is its own, in a home of the writers' own: an agy that finds the keyring well again (the owner's terminal,
 # Orca) moves the login back there and deletes the shared file, which signed every writer out (2 December 2026).
-# The book processor's provider starts it in the same home.
+# The studio's provider starts it in the same home.
 AGY_HOME = Path.home() / ".local" / "share" / "almonium-agy"
 AGY_NO_KEYRING = {"DBUS_SESSION_BUS_ADDRESS": "unix:path=/nonexistent/almonium-no-keyring", "HOME": str(AGY_HOME)}
 # Without a login the CLI opens a browser tab to sign in and waits for a code pasted back, which nothing here can
@@ -280,7 +280,7 @@ def agy_run(cmd, start_seconds=5.0):
 
 def ask(seat, user, system=None, schema=None, strict=False, check=True):
     """One call to a seat: (the answer, what it used). The answer is the structured object where a schema is given,
-    else the text. A plan's seat goes through the book processor's gateway wherever it can be asked there; what
+    else the text. A plan's seat goes through the studio's gateway wherever it can be asked there; what
     follows is the command lines themselves and the two seats paid by the call. Wall when the allowance is used up."""
     cli, model, effort, *more = seat.split(":") + ["medium"] * (2 - min(2, seat.count(":")))
     search = "search" in more

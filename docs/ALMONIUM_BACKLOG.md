@@ -123,7 +123,7 @@ not wait for translations, alignment, summaries, quizzes, or lexical
 enrichment. Those arrive asynchronously as separately versioned artifacts or
 derived editions.
 
-The Python book processor owns book-wide tokenization, lemmatization,
+The Python studio owns book-wide tokenization, lemmatization,
 `wordfreq` lookup, source-text QA, difficulty estimation, and generation. This
 backend owns authorization, the reader-facing projection, public API, and SSR
 SEO pages. Integration is an explicit HTTP or messaging contract carrying

@@ -526,7 +526,7 @@ def sort_frames(lang, lexeme):
 
 
 # What stands in an open place, by the word that marks it: the kinds of thing, and for a language with cases the
-# cases it can be in. The book processor finds a frame in a sentence by these, so they are part of the clean entry.
+# cases it can be in. The studio finds a frame in a sentence by these, so they are part of the clean entry.
 _P, _T = ("person",), ("thing",)
 SLOTS = {
     "en": {"sb": (_P,), "sth": (_T,), "sb's": (("possessive",),), "one's": (("possessive",),), "your": (("possessive",),),

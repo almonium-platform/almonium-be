@@ -2,7 +2,7 @@ package com.almonium.learning.wanted.service;
 
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.learning.book.dto.response.ProcessorIngestStatus;
-import com.almonium.learning.book.service.BookProcessorClient;
+import com.almonium.learning.book.service.StudioClient;
 import com.almonium.learning.catalog.dto.response.TextSourceView;
 import com.almonium.learning.catalog.model.entity.CatalogWork;
 import com.almonium.learning.catalog.repository.CatalogWorkRepository;
@@ -27,7 +27,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Preparing a wanted work from a free text with one click in /ops: the book processor fetches the chosen source
+ * Preparing a wanted work from a free text with one click in /ops: the studio fetches the chosen source
  * (Gutenberg's EPUB, Wikisource's export) and ingests it, and its progress comes back here every few minutes for the
  * Wanted page's stages. A source under copyright where we make books cannot be chosen; an unknown one can, since
  * /ops is the human check, and the processor checks the rights again before it spends anything.
@@ -51,14 +51,14 @@ public class PreparationService {
     private final PreparationRepository preparationRepository;
     private final CatalogWorkRepository catalogWorkRepository;
     private final TextSources textSources;
-    private final BookProcessorClient bookProcessorClient;
+    private final StudioClient studioClient;
     private final Clock clock;
 
     public Preparation start(User operator, UUID catalogWorkId, Language language, UUID sourceId) {
         Preparation preparation = prepare(operator, REPORTER_PROCESSOR, catalogWorkId, language, sourceId);
         TextSourceView source = textSources.find(sourceId).orElseThrow();
         CatalogWork work = preparation.getCatalogWork();
-        ProcessorIngestStatus status = bookProcessorClient.startSourceIngest(
+        ProcessorIngestStatus status = studioClient.startSourceIngest(
                 preparation.getId(),
                 source.downloadUrl(),
                 source.kind().toLowerCase(Locale.ROOT),
@@ -85,7 +85,7 @@ public class PreparationService {
         preparation.setProcessorEditionId(null);
         preparation.setEditionSlug(null);
         CatalogWork work = preparation.getCatalogWork();
-        ProcessorIngestStatus status = bookProcessorClient.startSourceIngest(
+        ProcessorIngestStatus status = studioClient.startSourceIngest(
                 // a new id for every try: the processor keeps a failed edition under the old one
                 UUID.randomUUID(),
                 sourceText(source),
@@ -99,8 +99,8 @@ public class PreparationService {
         return preparation;
     }
 
-    private static BookProcessorClient.SourceText sourceText(TextSourceView source) {
-        return new BookProcessorClient.SourceText(
+    private static StudioClient.SourceText sourceText(TextSourceView source) {
+        return new StudioClient.SourceText(
                 source.downloadUrl(), source.kind().toLowerCase(Locale.ROOT), source.pageUrl());
     }
 
@@ -119,7 +119,7 @@ public class PreparationService {
                                 .isBefore(Instant.now(clock).minus(LIVE_FRESH)))
                 .ifPresent(preparation -> {
                     try {
-                        apply(preparation, bookProcessorClient.sourceIngestStatus(preparation.getProcessorEditionId()));
+                        apply(preparation, studioClient.sourceIngestStatus(preparation.getProcessorEditionId()));
                     } catch (RuntimeException exception) {
                         log.warn("Live preparation {} not refreshed: {}", preparation.getId(), exception.getMessage());
                     }
@@ -175,7 +175,7 @@ public class PreparationService {
             throw new ResourceConflictException("That text is under copyright where we make books.");
         }
         if (language(source.language()).isEmpty()) {
-            throw new ResourceConflictException("The book processor does not read " + source.language() + " yet.");
+            throw new ResourceConflictException("The studio does not read " + source.language() + " yet.");
         }
         Preparation preparation = preparationRepository
                 .findByCatalogWorkIdAndLanguage(catalogWorkId, language)
@@ -200,7 +200,7 @@ public class PreparationService {
         for (Preparation preparation : preparationRepository.findByReporterInAndProcessorEditionIdNotNullAndPhaseNotIn(
                 List.of(REPORTER_PROCESSOR, REPORTER_LIVE), FINISHED)) {
             try {
-                apply(preparation, bookProcessorClient.sourceIngestStatus(preparation.getProcessorEditionId()));
+                apply(preparation, studioClient.sourceIngestStatus(preparation.getProcessorEditionId()));
             } catch (RuntimeException exception) {
                 log.warn("Preparation {} not refreshed: {}", preparation.getId(), exception.getMessage());
             }

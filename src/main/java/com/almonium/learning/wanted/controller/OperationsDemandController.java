@@ -36,7 +36,7 @@ public class OperationsDemandController {
         return ResponseEntity.ok(demandService.demand(days));
     }
 
-    /** Start, optionally with a free text for the book processor to fetch: {@code {"sourceId": "…"}}. */
+    /** Start, optionally with a free text for the studio to fetch: {@code {"sourceId": "…"}}. */
     @PostMapping("/wanted/{catalogWorkId}/{language}/start")
     @RequireRecentLogin
     public ResponseEntity<Void> start(

@@ -58,7 +58,7 @@ public class TranslationJobService {
     private static final int FINISHED_WINDOW_DAYS = 30;
 
     BookService bookService;
-    BookProcessorClient processorClient;
+    StudioClient processorClient;
     EffectiveAccessService effectiveAccessService;
     TranslationJobRepository jobRepository;
     TranslationOrderRepository orderRepository;
@@ -205,7 +205,7 @@ public class TranslationJobService {
         } catch (ApiIntegrationException exception) {
             // The estimate stays on the ledger only for jobs that exist; a job the processor never took is not spend.
             job.setPhase(TranslationJobPhase.FAILED);
-            job.setError("The book processor did not accept the job");
+            job.setError("The studio did not accept the job");
             job.setFinishedAt(now);
             jobRepository.save(job);
             throw exception;
@@ -269,7 +269,7 @@ public class TranslationJobService {
             apply(job, processorClient.translationStatus(job.getProcessorEditionId()), Instant.now());
             jobRepository.save(job);
         } catch (ApiIntegrationException exception) {
-            warnings.add("The book processor could not be reached for %s → %s; showing what it last said"
+            warnings.add("The studio could not be reached for %s → %s; showing what it last said"
                     .formatted(job.getBook().getTitle(), job.getLanguage()));
         }
     }
@@ -304,8 +304,8 @@ public class TranslationJobService {
                     .estimateTranslation(book.getEditionSlug(), language, "quality", "batch")
                     .estimatedCostUsd();
         } catch (ApiIntegrationException exception) {
-            warnings.add("No estimate for %s → %s: the book processor could not be reached"
-                    .formatted(book.getTitle(), language));
+            warnings.add(
+                    "No estimate for %s → %s: the studio could not be reached".formatted(book.getTitle(), language));
             return null;
         }
     }

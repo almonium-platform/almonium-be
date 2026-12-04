@@ -14,8 +14,8 @@ list dollar uses up. Re-measure when a plan, a model or a prompt changes.
 | `~/.codex` | Pro $100 ("prolite") | Wednesday 11:47 Kyiv | books, after Codex-2 |
 | `~/.codex-2` | Pro $100 ("prolite") | Monday 16:24 Kyiv | books first |
 
-The book processor's dashboard sets which account of a plan is spent first (priority 1).
-Since 16 November 2026 translations follow it too (book processor `acc1c68`).
+The studio's dashboard sets which account of a plan is spent first (priority 1).
+Since 16 November 2026 translations follow it too (studio `acc1c68`).
 
 ## Claude: the five-hour window is the real limit
 
@@ -84,7 +84,7 @@ sessions on the other account.
 
 ## Books: how much Claude a week of Codex needs
 
-From the book processor's ledger for 16 November 2026, about 90% of a Codex week spent on
+From the studio's ledger for 16 November 2026, about 90% of a Codex week spent on
 translations into EN, FR, ES and DE (plus some level adaptations):
 
 | Model, role | Calls | List $ |
@@ -105,7 +105,7 @@ Fixed on 16 November 2026; listed so it is not reintroduced.
 - A job refused for a plan's limit recorded only its type (`AllowanceUsedUp`), so the
   production did not recognise it, started the step again and held the book after two
   tries; a refusal it did recognise held the book for a person anyway. Now a refusal makes
-  the book wait 30 minutes and try again, uncounted (book processor `d764501`, `48d6204`).
+  the book wait 30 minutes and try again, uncounted (studio `d764501`, `48d6204`).
 - With thirty books under way, a step whose job waited for a worker was held after three
   hours as "Nothing finished"; it now gets twelve.
 - Restarting a plan worker while productions run kills their jobs: never do it (RUNBOOK).
@@ -144,7 +144,7 @@ entries per $100 week it is under two weeks of one Claude account.
 
 ## Where to look
 
-- The book processor's Operations page, Entries tab: entries per language and writer,
+- The studio's Operations page, Entries tab: entries per language and writer,
   prompt and schema versions, faults, queues left and words to mend, refreshed every quarter
   of an hour by `almonium-lexicon-status.timer` (`scripts/lexicon_research/lexicon_status.py`).
 - `scripts/lexicon_research/check_v4.py` for the faults with examples.

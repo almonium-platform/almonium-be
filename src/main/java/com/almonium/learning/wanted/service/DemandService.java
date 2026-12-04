@@ -61,7 +61,7 @@ public class DemandService {
             CatalogStore catalogStore,
             PreparationService preparationService,
             Clock clock,
-            @Value("${app.books.editorial-url:${app.books.processor-url}}") String editorialUrl) {
+            @Value("${app.books.editorial-url:${app.books.studio-url}}") String editorialUrl) {
         this.wantRepository = wantRepository;
         this.catalogWorkRepository = catalogWorkRepository;
         this.catalogStore = catalogStore;

@@ -202,11 +202,11 @@ def test_main_loop_publishes_verified_retried_and_unverified_clips(out, monkeypa
 
     # every call is signed over "{timestamp}." + raw body under the token; the GET signs the empty body
     for _, _, headers, raw in http.puts:
-        expected = hmac.new(b"secret", f"{headers['X-Almonium-Books-Timestamp']}.".encode() + raw, hashlib.sha256).hexdigest()
-        assert headers["X-Almonium-Books-Signature"] == expected
+        expected = hmac.new(b"secret", f"{headers['X-Almonium-Studio-Timestamp']}.".encode() + raw, hashlib.sha256).hexdigest()
+        assert headers["X-Almonium-Studio-Signature"] == expected
     _, params, headers = http.gets[0]
     assert params == {"language": "fr", "without": "clip", "limit": 500, "offset": 0}
-    assert headers["X-Almonium-Books-Signature"] == hmac.new(b"secret", f"{headers['X-Almonium-Books-Timestamp']}.".encode(), hashlib.sha256).hexdigest()
+    assert headers["X-Almonium-Studio-Signature"] == hmac.new(b"secret", f"{headers['X-Almonium-Studio-Timestamp']}.".encode(), hashlib.sha256).hexdigest()
 
     # clips and meta are cached under the deterministic key, retry under -r2
     first = out / tts_recipe.object_key("fr-FR", FR_VOICE, "fenêtre")

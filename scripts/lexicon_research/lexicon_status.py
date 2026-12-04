@@ -1,4 +1,4 @@
-"""Where the dictionary stands, as one JSON file the book processor's Operations page shows.
+"""Where the dictionary stands, as one JSON file the studio's Operations page shows.
 
 For every language: v4 entries written and rejected, by writer (model and prompt), the faults
 check_v4.py finds, senses per lexeme, entries written in the last day, the words of the queue no
@@ -12,7 +12,7 @@ what changed. Nothing here calls a model.
 Output: out/status/status.json (out/status/cache.json holds the remembered checks).
 
 Usage: lexicon_status.py [--queue v4-new]   (run from the backend repository root; the host timer
-       runs it every quarter of an hour, see the book processor's RUNBOOK)
+       runs it every quarter of an hour, see the studio's RUNBOOK)
 """
 import argparse, json, re, statistics, sys, time
 from collections import Counter, defaultdict

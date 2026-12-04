@@ -51,7 +51,7 @@ class LibrarySuggestionServiceTest {
     BookRepository bookRepository;
 
     @Mock
-    BookProcessorClient processorClient;
+    StudioClient processorClient;
 
     @Mock
     EffectiveAccessService effectiveAccessService;

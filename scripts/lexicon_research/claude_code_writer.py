@@ -1,6 +1,6 @@
 """Write entries through the Claude Code CLI on the owner's subscription instead of the API.
 
-Each entry is one request to the book processor's AI gateway (review_v4.ask_gateway, its `manage.py ask`): the
+Each entry is one request to the studio's AI gateway (review_v4.ask_gateway, its `manage.py ask`): the
 writer names the model and the effort, and the gateway chooses the account, a plan signed in on this machine
 or an API key the owner added, by the switches, order and limits on its dashboard. So a provider switched off
 there stops the writers too, and a writer is tied to no account. The call itself is still one `claude -p`: a

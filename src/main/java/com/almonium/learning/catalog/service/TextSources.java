@@ -186,7 +186,7 @@ public class TextSources {
     }
 
     /**
-     * The file the book processor fetches: Gutenberg's EPUB 3 with images (the processor falls back to the plain
+     * The file the studio fetches: Gutenberg's EPUB 3 with images (the processor falls back to the plain
      * build), Standard Ebooks' EPUB with the parameter without which the site answers a page, Wolne Lektury's EPUB
      * from its media path, ELTeC's TEI, BEQ's and ELG's EPUB as referenced, and for Wikisource its export tool's
      * EPUB of the page and its subpages.

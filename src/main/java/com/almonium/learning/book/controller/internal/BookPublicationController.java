@@ -43,8 +43,8 @@ public class BookPublicationController {
 
     @PostMapping
     public ResponseEntity<BookPublicationResponse> publish(
-            @RequestHeader("X-Almonium-Books-Timestamp") long timestamp,
-            @RequestHeader("X-Almonium-Books-Signature") String signature,
+            @RequestHeader("X-Almonium-Studio-Timestamp") long timestamp,
+            @RequestHeader("X-Almonium-Studio-Signature") String signature,
             @RequestBody byte[] body) {
         verify(timestamp, signature, body);
         BookPublicationRequest request = parse(body, BookPublicationRequest.class, "publication");
@@ -60,8 +60,8 @@ public class BookPublicationController {
     /** May this work be prepared at all: free where editions are made and hosted (the processor asks first). */
     @PostMapping("/rights-check")
     public ResponseEntity<ProductionCheck> rightsCheck(
-            @RequestHeader("X-Almonium-Books-Timestamp") long timestamp,
-            @RequestHeader("X-Almonium-Books-Signature") String signature,
+            @RequestHeader("X-Almonium-Studio-Timestamp") long timestamp,
+            @RequestHeader("X-Almonium-Studio-Signature") String signature,
             @RequestBody byte[] body) {
         verify(timestamp, signature, body);
         BookRightsCheckRequest request = parse(body, BookRightsCheckRequest.class, "rights check");
@@ -71,8 +71,8 @@ public class BookPublicationController {
 
     @PostMapping("/withdrawals")
     public ResponseEntity<BookWithdrawalResponse> withdraw(
-            @RequestHeader("X-Almonium-Books-Timestamp") long timestamp,
-            @RequestHeader("X-Almonium-Books-Signature") String signature,
+            @RequestHeader("X-Almonium-Studio-Timestamp") long timestamp,
+            @RequestHeader("X-Almonium-Studio-Signature") String signature,
             @RequestBody byte[] body) {
         verify(timestamp, signature, body);
         BookWithdrawalRequest request = parse(body, BookWithdrawalRequest.class, "withdrawal");

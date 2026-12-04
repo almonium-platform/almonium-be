@@ -1,6 +1,6 @@
 package com.almonium.learning.wanted.controller;
 
-import com.almonium.learning.book.controller.internal.BooksSignature;
+import com.almonium.learning.book.controller.internal.StudioSignature;
 import com.almonium.learning.book.dto.response.ProcessorIngestStatus;
 import com.almonium.learning.wanted.dto.request.FactoryReservationRequest;
 import com.almonium.learning.wanted.dto.response.FactoryQueueRow;
@@ -33,14 +33,14 @@ import tools.jackson.databind.ObjectMapper;
 @RequiredArgsConstructor
 public class FactoryController {
     private final FactoryService factoryService;
-    private final BooksSignature signature;
+    private final StudioSignature signature;
     private final ObjectMapper objectMapper;
     private final Validator validator;
 
     @PostMapping("/queue")
     public ResponseEntity<List<FactoryQueueRow>> queue(
-            @RequestHeader("X-Almonium-Books-Timestamp") long timestamp,
-            @RequestHeader("X-Almonium-Books-Signature") String signed,
+            @RequestHeader("X-Almonium-Studio-Timestamp") long timestamp,
+            @RequestHeader("X-Almonium-Studio-Signature") String signed,
             @RequestBody byte[] body) {
         signature.verify(timestamp, signed, body);
         return ResponseEntity.ok(factoryService.queue());
@@ -48,8 +48,8 @@ public class FactoryController {
 
     @PostMapping("/preparations")
     public ResponseEntity<FactoryReservation> reserve(
-            @RequestHeader("X-Almonium-Books-Timestamp") long timestamp,
-            @RequestHeader("X-Almonium-Books-Signature") String signed,
+            @RequestHeader("X-Almonium-Studio-Timestamp") long timestamp,
+            @RequestHeader("X-Almonium-Studio-Signature") String signed,
             @RequestBody byte[] body) {
         signature.verify(timestamp, signed, body);
         FactoryReservationRequest request = parse(body);
@@ -59,8 +59,8 @@ public class FactoryController {
     @PostMapping("/preparations/{preparationId}/status")
     public ResponseEntity<Void> status(
             @PathVariable UUID preparationId,
-            @RequestHeader("X-Almonium-Books-Timestamp") long timestamp,
-            @RequestHeader("X-Almonium-Books-Signature") String signed,
+            @RequestHeader("X-Almonium-Studio-Timestamp") long timestamp,
+            @RequestHeader("X-Almonium-Studio-Signature") String signed,
             @RequestBody byte[] body) {
         signature.verify(timestamp, signed, body);
         JsonNode node;

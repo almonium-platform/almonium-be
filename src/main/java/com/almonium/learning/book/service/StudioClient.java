@@ -39,11 +39,11 @@ import tools.jackson.databind.JsonNode;
 
 @Service
 @RequiredArgsConstructor
-public class BookProcessorClient {
+public class StudioClient {
     private final RestTemplate restTemplate;
 
-    @Value("${app.books.processor-url}")
-    private String processorUrl;
+    @Value("${app.books.studio-url}")
+    private String studioUrl;
 
     @Value("${app.books.publisher-secret}")
     private String sharedSecret;
@@ -87,12 +87,9 @@ public class BookProcessorClient {
         headers.setContentType(MediaType.MULTIPART_FORM_DATA);
         try {
             restTemplate.exchange(
-                    processorUrl + "/internal/imports/",
-                    HttpMethod.POST,
-                    new HttpEntity<>(body, headers),
-                    JsonNode.class);
+                    studioUrl + "/internal/imports/", HttpMethod.POST, new HttpEntity<>(body, headers), JsonNode.class);
         } catch (RestClientException exception) {
-            throw new ApiIntegrationException("Book processor request failed", exception);
+            throw new ApiIntegrationException("studio request failed", exception);
         }
     }
 
@@ -112,7 +109,7 @@ public class BookProcessorClient {
         body.put("description", description == null ? "" : description);
         body.put("language", processorCode(language));
         body.put("publication_year", publicationYear);
-        String url = UriComponentsBuilder.fromUriString(processorUrl + "/internal/imports/{id}/metadata/")
+        String url = UriComponentsBuilder.fromUriString(studioUrl + "/internal/imports/{id}/metadata/")
                 .queryParam("owner_id", ownerId)
                 .buildAndExpand(importId)
                 .toUriString();
@@ -121,7 +118,7 @@ public class BookProcessorClient {
         try {
             restTemplate.exchange(url, HttpMethod.PUT, new HttpEntity<>(body, headers), JsonNode.class);
         } catch (RestClientException exception) {
-            throw new ApiIntegrationException("Book processor request failed", exception);
+            throw new ApiIntegrationException("studio request failed", exception);
         }
     }
 
@@ -131,7 +128,7 @@ public class BookProcessorClient {
     }
 
     public JsonNode[] privateBlocks(UUID importId, UUID ownerId) {
-        String url = UriComponentsBuilder.fromUriString(processorUrl + "/internal/imports/{id}/blocks/")
+        String url = UriComponentsBuilder.fromUriString(studioUrl + "/internal/imports/{id}/blocks/")
                 .queryParam("owner_id", ownerId)
                 .buildAndExpand(importId)
                 .toUriString();
@@ -142,7 +139,7 @@ public class BookProcessorClient {
 
     /** The processor's AI run ledger summed per purpose and model; the processor prices its own runs. */
     public List<BooksSpendLine> aiSpend(Instant since, Instant until) {
-        String url = UriComponentsBuilder.fromUriString(processorUrl + "/internal/ai-spend/")
+        String url = UriComponentsBuilder.fromUriString(studioUrl + "/internal/ai-spend/")
                 .queryParam("since", since.toString())
                 .queryParam("until", until.toString())
                 .toUriString();
@@ -152,10 +149,10 @@ public class BookProcessorClient {
                     .exchange(url, HttpMethod.GET, new HttpEntity<>(internalHeaders()), JsonNode.class)
                     .getBody();
         } catch (RestClientException exception) {
-            throw new ApiIntegrationException("Book processor request failed", exception);
+            throw new ApiIntegrationException("studio request failed", exception);
         }
         if (body == null) {
-            throw new ApiIntegrationException("Book processor answered the spend request with nothing");
+            throw new ApiIntegrationException("studio answered the spend request with nothing");
         }
         List<BooksSpendLine> lines = new ArrayList<>();
         body.path("lines")
@@ -173,7 +170,7 @@ public class BookProcessorClient {
 
     /** Forgets the processor's copy of a private import. A copy it no longer has is already as deleted as it gets. */
     public void deletePrivateImport(UUID importId, UUID ownerId) {
-        String url = UriComponentsBuilder.fromUriString(processorUrl + "/internal/imports/{id}/")
+        String url = UriComponentsBuilder.fromUriString(studioUrl + "/internal/imports/{id}/")
                 .queryParam("owner_id", ownerId)
                 .buildAndExpand(importId)
                 .toUriString();
@@ -182,13 +179,13 @@ public class BookProcessorClient {
         } catch (HttpClientErrorException.NotFound alreadyGone) {
             // nothing to do
         } catch (RestClientException exception) {
-            throw new ApiIntegrationException("Book processor request failed", exception);
+            throw new ApiIntegrationException("studio request failed", exception);
         }
     }
 
     /** The cover image the owner's upload carries; empty when the processor finds none in the file. */
     public Optional<StoredFile> privateImportCover(UUID importId, UUID ownerId) {
-        String url = UriComponentsBuilder.fromUriString(processorUrl + "/internal/imports/{id}/cover/")
+        String url = UriComponentsBuilder.fromUriString(studioUrl + "/internal/imports/{id}/cover/")
                 .queryParam("owner_id", ownerId)
                 .buildAndExpand(importId)
                 .toUriString();
@@ -202,13 +199,13 @@ public class BookProcessorClient {
         } catch (HttpClientErrorException.NotFound missing) {
             return Optional.empty();
         } catch (RestClientException exception) {
-            throw new ApiIntegrationException("Book processor request failed", exception);
+            throw new ApiIntegrationException("studio request failed", exception);
         }
     }
 
     /** The owner's upload, streamed through for a reviewer; the processor keeps the only copy. */
     public StoredFile downloadPrivateImportSource(UUID importId, UUID ownerId) {
-        String url = UriComponentsBuilder.fromUriString(processorUrl + "/internal/imports/{id}/source/")
+        String url = UriComponentsBuilder.fromUriString(studioUrl + "/internal/imports/{id}/source/")
                 .queryParam("owner_id", ownerId)
                 .buildAndExpand(importId)
                 .toUriString();
@@ -216,7 +213,7 @@ public class BookProcessorClient {
         try {
             response = restTemplate.exchange(url, HttpMethod.GET, new HttpEntity<>(internalHeaders()), byte[].class);
         } catch (RestClientException exception) {
-            throw new ApiIntegrationException("Book processor request failed", exception);
+            throw new ApiIntegrationException("studio request failed", exception);
         }
         String filename = response.getHeaders().getContentDisposition().getFilename();
         MediaType type = response.getHeaders().getContentType();
@@ -229,7 +226,7 @@ public class BookProcessorClient {
     /** What a translation would cost before it is approved; the processor prices its own models. */
     public ProcessorTranslationEstimate estimateTranslation(
             String editionSlug, Language language, String tier, String mode) {
-        String url = UriComponentsBuilder.fromUriString(processorUrl + "/internal/translations/estimate/")
+        String url = UriComponentsBuilder.fromUriString(studioUrl + "/internal/translations/estimate/")
                 .queryParam("edition_slug", editionSlug)
                 .queryParam("target_language", processorCode(language))
                 .queryParam("tier", tier)
@@ -262,22 +259,22 @@ public class BookProcessorClient {
         try {
             response = restTemplate
                     .exchange(
-                            processorUrl + "/internal/translations/",
+                            studioUrl + "/internal/translations/",
                             HttpMethod.POST,
                             new HttpEntity<>(body, headers),
                             JsonNode.class)
                     .getBody();
         } catch (RestClientException exception) {
-            throw new ApiIntegrationException("Book processor request failed", exception);
+            throw new ApiIntegrationException("studio request failed", exception);
         }
         if (response == null) {
-            throw new ApiIntegrationException("Book processor answered the translation request with nothing");
+            throw new ApiIntegrationException("studio answered the translation request with nothing");
         }
         return translationStatus(response);
     }
 
     public ProcessorTranslationStatus translationStatus(UUID editionId) {
-        return translationStatus(getJson(processorUrl + "/internal/translations/" + editionId + "/", "translation"));
+        return translationStatus(getJson(studioUrl + "/internal/translations/" + editionId + "/", "translation"));
     }
 
     /** Best effort on the processor's side too: a batch already running may not stop, but nothing new starts. */
@@ -288,16 +285,16 @@ public class BookProcessorClient {
         try {
             response = restTemplate
                     .exchange(
-                            processorUrl + "/internal/translations/" + editionId + "/cancel/",
+                            studioUrl + "/internal/translations/" + editionId + "/cancel/",
                             HttpMethod.POST,
                             new HttpEntity<>(internalHeaders()),
                             JsonNode.class)
                     .getBody();
         } catch (RestClientException exception) {
-            throw new ApiIntegrationException("Book processor request failed", exception);
+            throw new ApiIntegrationException("studio request failed", exception);
         }
         if (response == null) {
-            throw new ApiIntegrationException("Book processor answered the cancellation with nothing");
+            throw new ApiIntegrationException("studio answered the cancellation with nothing");
         }
         return translationStatus(response);
     }
@@ -328,16 +325,16 @@ public class BookProcessorClient {
         try {
             response = restTemplate
                     .exchange(
-                            processorUrl + "/internal/library-ingests/",
+                            studioUrl + "/internal/library-ingests/",
                             HttpMethod.POST,
                             new HttpEntity<>(body, headers),
                             JsonNode.class)
                     .getBody();
         } catch (RestClientException exception) {
-            throw new ApiIntegrationException("Book processor request failed", exception);
+            throw new ApiIntegrationException("studio request failed", exception);
         }
         if (response == null) {
-            throw new ApiIntegrationException("Book processor answered the ingest request with nothing");
+            throw new ApiIntegrationException("studio answered the ingest request with nothing");
         }
         return ingestStatus(response);
     }
@@ -416,26 +413,26 @@ public class BookProcessorClient {
         try {
             response = restTemplate
                     .exchange(
-                            processorUrl + "/internal/source-ingests/",
+                            studioUrl + "/internal/source-ingests/",
                             HttpMethod.POST,
                             new HttpEntity<>(body, headers),
                             JsonNode.class)
                     .getBody();
         } catch (RestClientException exception) {
-            throw new ApiIntegrationException("Book processor request failed", exception);
+            throw new ApiIntegrationException("studio request failed", exception);
         }
         if (response == null) {
-            throw new ApiIntegrationException("Book processor answered the source ingest request with nothing");
+            throw new ApiIntegrationException("studio answered the source ingest request with nothing");
         }
         return ingestStatus(response);
     }
 
     public ProcessorIngestStatus sourceIngestStatus(UUID editionId) {
-        return ingestStatus(getJson(processorUrl + "/internal/source-ingests/" + editionId + "/", "source ingest"));
+        return ingestStatus(getJson(studioUrl + "/internal/source-ingests/" + editionId + "/", "source ingest"));
     }
 
     public ProcessorIngestStatus libraryIngestStatus(UUID editionId) {
-        return ingestStatus(getJson(processorUrl + "/internal/library-ingests/" + editionId + "/", "ingest"));
+        return ingestStatus(getJson(studioUrl + "/internal/library-ingests/" + editionId + "/", "ingest"));
     }
 
     private void refuseWhereBooksAreOnlyRead() {
@@ -453,10 +450,10 @@ public class BookProcessorClient {
                     .exchange(url, HttpMethod.GET, new HttpEntity<>(internalHeaders()), JsonNode.class)
                     .getBody();
         } catch (RestClientException exception) {
-            throw new ApiIntegrationException("Book processor request failed", exception);
+            throw new ApiIntegrationException("studio request failed", exception);
         }
         if (body == null) {
-            throw new ApiIntegrationException("Book processor answered the " + what + " request with nothing");
+            throw new ApiIntegrationException("studio answered the " + what + " request with nothing");
         }
         return body;
     }
@@ -493,7 +490,7 @@ public class BookProcessorClient {
 
     private HttpHeaders internalHeaders() {
         HttpHeaders headers = new HttpHeaders();
-        headers.set("X-Almonium-Books-Secret", sharedSecret);
+        headers.set("X-Almonium-Studio-Secret", sharedSecret);
         return headers;
     }
 

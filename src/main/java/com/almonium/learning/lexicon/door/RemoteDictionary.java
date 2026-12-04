@@ -2,7 +2,7 @@ package com.almonium.learning.lexicon.door;
 
 import com.almonium.analyzer.client.exception.ApiIntegrationException;
 import com.almonium.infra.stats.repository.LanguagePulseStore.LemmaCount;
-import com.almonium.learning.book.controller.internal.BooksSignature;
+import com.almonium.learning.book.controller.internal.StudioSignature;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse;
 import com.almonium.learning.lexicon.dto.response.LexiconMiss;
 import com.almonium.learning.lexicon.dto.response.LexiconSuggestion;
@@ -34,14 +34,14 @@ public class RemoteDictionary implements Dictionary {
     static final String PATH = "/internal/lexicon/ask";
 
     private final RestTemplate restTemplate;
-    private final BooksSignature signature;
+    private final StudioSignature signature;
     private final DictionaryWire wire;
     private final Clock clock;
     private final String remoteUrl;
 
     public RemoteDictionary(
             RestTemplate restTemplate,
-            BooksSignature signature,
+            StudioSignature signature,
             DictionaryWire wire,
             Clock clock,
             @Value("${app.lexicon.url}") String remoteUrl) {
@@ -132,8 +132,8 @@ public class RemoteDictionary implements Dictionary {
         long timestamp = clock.instant().getEpochSecond();
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
-        headers.set("X-Almonium-Books-Timestamp", Long.toString(timestamp));
-        headers.set("X-Almonium-Books-Signature", signature.sign(timestamp, body));
+        headers.set("X-Almonium-Studio-Timestamp", Long.toString(timestamp));
+        headers.set("X-Almonium-Studio-Signature", signature.sign(timestamp, body));
         byte[] answer;
         try {
             answer = restTemplate

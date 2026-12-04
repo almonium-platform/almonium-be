@@ -44,9 +44,10 @@ repositories are available at:
 - `../almonium-studio`: the studio (Python, Django; `studio.almonium.com`), where
   content is made: it produces the books and their levels, answers the AI calls
   of the dictionary's entry writers and holds the dashboard that runs them.
-  Until 4 December 2026 it was `almonium-book-processor` at
-  `books.almonium.com`; its Python package and its names in infra still say
-  `books`. Read its `AGENTS.md` before changing it and commit there separately.
+  Until 4 December 2026 it was "the book processor" (`almonium-book-processor`,
+  `books.almonium.com`, settings `ALMONIUM_BOOKS_*`, headers
+  `X-Almonium-Books-*`); every one of those names was changed that day. Read
+  its `AGENTS.md` before changing it and commit there separately.
 - `../almonium-infra`: the source of truth for deployed topology, Ansible,
   Compose templates, Traefik, PostgreSQL/PgBouncer, RabbitMQ, encrypted runtime
   configuration, and deployment playbooks. Read its `AGENTS.md` before making

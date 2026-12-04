@@ -17,7 +17,7 @@ import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.web.client.RestTemplate;
 
-class BookProcessorClientTest {
+class StudioClientTest {
 
     @Test
     void sendsMultipartImportsWithContentLength() throws Exception {
@@ -41,10 +41,10 @@ class BookProcessorClientTest {
         try {
             RestTemplate restTemplate =
                     new com.almonium.config.RestTemplateConfig().restTemplate(new RestTemplateBuilder());
-            BookProcessorClient client = new BookProcessorClient(restTemplate);
+            StudioClient client = new StudioClient(restTemplate);
             ReflectionTestUtils.setField(
                     client,
-                    "processorUrl",
+                    "studioUrl",
                     "http://127.0.0.1:" + server.getAddress().getPort() + "/api/v1");
             ReflectionTestUtils.setField(client, "sharedSecret", "test-secret");
 
@@ -92,10 +92,10 @@ class BookProcessorClientTest {
         try {
             RestTemplate restTemplate =
                     new com.almonium.config.RestTemplateConfig().restTemplate(new RestTemplateBuilder());
-            BookProcessorClient client = new BookProcessorClient(restTemplate);
+            StudioClient client = new StudioClient(restTemplate);
             ReflectionTestUtils.setField(
                     client,
-                    "processorUrl",
+                    "studioUrl",
                     "http://127.0.0.1:" + server.getAddress().getPort() + "/api/v1");
             ReflectionTestUtils.setField(client, "sharedSecret", "test-secret");
 
@@ -118,8 +118,8 @@ class BookProcessorClientTest {
     @Test
     void wrapsProcessorHttpFailuresAsApiIntegrationException() {
         RestTemplate restTemplate = new RestTemplate();
-        BookProcessorClient client = new BookProcessorClient(restTemplate);
-        ReflectionTestUtils.setField(client, "processorUrl", "http://127.0.0.1:1/api/v1");
+        StudioClient client = new StudioClient(restTemplate);
+        ReflectionTestUtils.setField(client, "studioUrl", "http://127.0.0.1:1/api/v1");
         ReflectionTestUtils.setField(client, "sharedSecret", "test-secret");
 
         assertThatThrownBy(() -> client.createPrivateImport(
@@ -134,7 +134,7 @@ class BookProcessorClientTest {
                         Language.EN,
                         1999))
                 .isInstanceOf(ApiIntegrationException.class)
-                .hasMessage("Book processor request failed");
+                .hasMessage("studio request failed");
     }
 
     @Test
@@ -164,7 +164,7 @@ class BookProcessorClientTest {
         server.start();
 
         try {
-            BookProcessorClient client = client(server);
+            StudioClient client = client(server);
 
             var estimate = client.estimateTranslation("effi-briest-de-original", Language.UK, "quality", "batch");
             var status = client.startTranslation(
@@ -217,7 +217,7 @@ class BookProcessorClientTest {
         java.util.UUID ownerId = java.util.UUID.randomUUID();
 
         try {
-            BookProcessorClient client = client(server);
+            StudioClient client = client(server);
 
             var status = client.startLibraryIngest(
                     java.util.UUID.randomUUID(),
@@ -256,7 +256,7 @@ class BookProcessorClientTest {
         server.start();
 
         try {
-            BookProcessorClient client = client(server);
+            StudioClient client = client(server);
             ReflectionTestUtils.setField(client, "readOnly", true);
             java.util.UUID id = java.util.UUID.randomUUID();
             java.util.UUID owner = java.util.UUID.randomUUID();
@@ -299,14 +299,12 @@ class BookProcessorClientTest {
         }
     }
 
-    private static BookProcessorClient client(HttpServer server) {
+    private static StudioClient client(HttpServer server) {
         RestTemplate restTemplate =
                 new com.almonium.config.RestTemplateConfig().restTemplate(new RestTemplateBuilder());
-        BookProcessorClient client = new BookProcessorClient(restTemplate);
+        StudioClient client = new StudioClient(restTemplate);
         ReflectionTestUtils.setField(
-                client,
-                "processorUrl",
-                "http://127.0.0.1:" + server.getAddress().getPort() + "/api/v1");
+                client, "studioUrl", "http://127.0.0.1:" + server.getAddress().getPort() + "/api/v1");
         ReflectionTestUtils.setField(client, "sharedSecret", "test-secret");
         return client;
     }

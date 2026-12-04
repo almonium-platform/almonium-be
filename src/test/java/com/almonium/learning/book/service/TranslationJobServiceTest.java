@@ -46,7 +46,7 @@ class TranslationJobServiceTest {
     BookService bookService;
 
     @Mock
-    BookProcessorClient processorClient;
+    StudioClient processorClient;
 
     @Mock
     EffectiveAccessService effectiveAccessService;

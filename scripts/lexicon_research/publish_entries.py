@@ -1,4 +1,4 @@
-"""Publish the dictionary to the backend's lexicon, the way the book processor publishes editions.
+"""Publish the dictionary to the backend's lexicon, the way the studio publishes editions.
 
 What is published is the clean entry ingest_v4.py derives (out/lexicon-s4/<lang>/<headword>.json), not the entry a
 writer returned: it carries the ids of its lexemes and senses, which the backend keys a sense by, its frames read
@@ -8,7 +8,7 @@ headword's Zipf frequency from wordfreq, which the backend keeps on its lexemes 
 its tables, so this costs no network call (pip install -r requirements.txt). Entries are PUT in signed batches to
 /internal/lexicon/entries and the backend answers one result per entry; it refuses an entry that does not pass the
 published schema (published_schema.py) and names the fault. The signature is HMAC-SHA256 of "{timestamp}." and the
-body under ALMONIUM_BOOKS_PUBLISHER_SECRET, exported or from the backend's .env (see backend_env.py); it is never
+body under ALMONIUM_STUDIO_PUBLISHER_SECRET, exported or from the backend's .env (see backend_env.py); it is never
 printed.
 With --changed-only an entry the backend took before, unchanged since, is not sent again: what each backend
 accepted is remembered by a hash of the entry, its writer and its meta in out/lexicon-s4/_published/<backend>.json,
@@ -136,8 +136,8 @@ def send(backend, token, batch):
         data=body,
         headers={
             "Content-Type": "application/json",
-            "X-Almonium-Books-Timestamp": timestamp,
-            "X-Almonium-Books-Signature": signature,
+            "X-Almonium-Studio-Timestamp": timestamp,
+            "X-Almonium-Studio-Signature": signature,
         },
         timeout=TIMEOUT,
     )

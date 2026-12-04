@@ -25,7 +25,7 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 /**
- * A wanted work in a language being prepared from a free text: which source the book processor was asked to fetch,
+ * A wanted work in a language being prepared from a free text: which source the studio was asked to fetch,
  * the source edition it made, and its last reported progress, which the Wanted page shows as stages.
  */
 @Entity

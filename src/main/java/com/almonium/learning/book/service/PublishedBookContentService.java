@@ -21,16 +21,16 @@ import tools.jackson.databind.JsonNode;
 @RequiredArgsConstructor
 public class PublishedBookContentService {
     private final RestTemplate restTemplate;
-    private final BookProcessorClient processorClient;
+    private final StudioClient processorClient;
 
-    @Value("${app.books.processor-url}")
-    private String processorUrl;
+    @Value("${app.books.studio-url}")
+    private String studioUrl;
 
     public List<BookChapter> chaptersFor(Book book) {
         BookChapter[] chapters;
         try {
             chapters = restTemplate.getForObject(
-                    processorUrl + "/public/editions/{slug}/chapters/", BookChapter[].class, book.getEditionSlug());
+                    studioUrl + "/public/editions/{slug}/chapters/", BookChapter[].class, book.getEditionSlug());
         } catch (HttpClientErrorException.NotFound unavailable) {
             throw new EntityNotFoundException("Published edition chapters are unavailable");
         }
@@ -42,7 +42,7 @@ public class PublishedBookContentService {
     public Map<String, List<Integer>> chapterSequences() {
         Map<String, List<Integer>> sequences = restTemplate
                 .exchange(
-                        processorUrl + "/public/editions/chapter-sequences/",
+                        studioUrl + "/public/editions/chapter-sequences/",
                         HttpMethod.GET,
                         null,
                         new ParameterizedTypeReference<Map<String, List<Integer>>>() {})
@@ -56,7 +56,7 @@ public class PublishedBookContentService {
         ChapterVocabulary response;
         try {
             response = restTemplate.getForObject(
-                    processorUrl + "/public/editions/{slug}/chapters/{sequence}/vocabulary/",
+                    studioUrl + "/public/editions/{slug}/chapters/{sequence}/vocabulary/",
                     ChapterVocabulary.class,
                     book.getEditionSlug(),
                     chapterSequence);
@@ -71,7 +71,7 @@ public class PublishedBookContentService {
 
     public byte[] textFor(Book book) {
         JsonNode[] blocks = restTemplate.getForObject(
-                processorUrl + "/public/editions/{slug}/blocks/", JsonNode[].class, book.getEditionSlug());
+                studioUrl + "/public/editions/{slug}/blocks/", JsonNode[].class, book.getEditionSlug());
         if (blocks == null) {
             throw new IllegalStateException("Published edition has no content");
         }
@@ -119,7 +119,7 @@ public class PublishedBookContentService {
         JsonNode payload;
         try {
             payload = restTemplate.getForObject(
-                    processorUrl + "/public/editions/{slug}/parallel/{otherSlug}/",
+                    studioUrl + "/public/editions/{slug}/parallel/{otherSlug}/",
                     JsonNode.class,
                     primary.getEditionSlug(),
                     secondary.getEditionSlug());

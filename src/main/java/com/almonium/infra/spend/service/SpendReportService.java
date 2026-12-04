@@ -9,7 +9,7 @@ import com.almonium.infra.spend.dto.SpendReport;
 import com.almonium.infra.spend.dto.SpendReport.ActualLine;
 import com.almonium.infra.spend.dto.SpendReport.EstimatedLine;
 import com.almonium.learning.almo.repository.AlmoTurnRepository;
-import com.almonium.learning.book.service.BookProcessorClient;
+import com.almonium.learning.book.service.StudioClient;
 import com.almonium.learning.lexicon.repository.SenseComparisonStore;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -43,7 +43,7 @@ public class SpendReportService {
 
     AlmoTurnRepository turnRepository;
     SenseComparisonStore comparisonStore;
-    BookProcessorClient bookProcessor;
+    StudioClient bookProcessor;
     OpenAiCostsClient costsClient;
     OpenAiProperties properties;
     Map<LocalDate, FetchedCosts> costsByWindowStart = new ConcurrentHashMap<>();
@@ -145,8 +145,8 @@ public class SpendReportService {
                             line.estimatedCostUsd()))
                     .toList();
         } catch (ApiIntegrationException e) {
-            log.warn("The book processor's spend could not be read", e);
-            warnings.add("The book processor could not be reached, so book spend is missing");
+            log.warn("The studio's spend could not be read", e);
+            warnings.add("The studio could not be reached, so book spend is missing");
             return List.of();
         }
     }

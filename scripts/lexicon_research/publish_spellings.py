@@ -94,8 +94,8 @@ def send(backend, token, language, build, batch, last):
         data=body,
         headers={
             "Content-Type": "application/json",
-            "X-Almonium-Books-Timestamp": timestamp,
-            "X-Almonium-Books-Signature": signature,
+            "X-Almonium-Studio-Timestamp": timestamp,
+            "X-Almonium-Studio-Signature": signature,
         },
         timeout=TIMEOUT,
     )

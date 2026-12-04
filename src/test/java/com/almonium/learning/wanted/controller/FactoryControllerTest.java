@@ -9,7 +9,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.almonium.analyzer.translator.model.enums.Language;
-import com.almonium.learning.book.controller.internal.BooksSignature;
+import com.almonium.learning.book.controller.internal.StudioSignature;
 import com.almonium.learning.book.dto.response.ProcessorIngestStatus;
 import com.almonium.learning.wanted.dto.request.FactoryReservationRequest;
 import com.almonium.learning.wanted.dto.response.FactoryReservation;
@@ -43,7 +43,7 @@ class FactoryControllerTest {
     void setUp() {
         controller = new FactoryController(
                 factoryService,
-                new BooksSignature(SECRET),
+                new StudioSignature(SECRET),
                 new ObjectMapper(),
                 Validation.buildDefaultValidatorFactory().getValidator());
     }

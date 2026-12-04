@@ -50,7 +50,7 @@ Real, substantial, and not yet closing its own loop.
 
 Built: Spring/Java backend, Angular web, React Native mobile (in progress),
 Postgres (self-hosted), Paddle Billing, Stream Chat, Firebase, custom auth, a Chrome
-extension, a Python book processor run manually, parallel reader, cards with
+extension, a Python studio run manually, parallel reader, cards with
 device-local review, social graph, four game shells.
 
 Missing: the reader-to-card connection, backend-synced scheduling, a landing

@@ -21,7 +21,7 @@ import org.springframework.stereotype.Service;
 
 /**
  * May this work be prepared and published at all: free in Ukraine, where editions are made, and in Germany, where
- * they are hosted. The book processor asks before it spends anything on a book, and publication asks again. A work
+ * they are hosted. The studio asks before it spends anything on a book, and publication asks again. A work
  * the facts cannot settle passes: refusing every unknown would refuse most of Gutenberg. An /ops ALLOW for the
  * production countries (or everywhere) overrides a protected verdict.
  */

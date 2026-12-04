@@ -36,7 +36,7 @@ public class UserBookImportService {
 
     private final UserBookImportRepository repository;
     private final PlanValidationService planValidationService;
-    private final BookProcessorClient processorClient;
+    private final StudioClient processorClient;
     private final PublishedBookContentService contentService;
     private final NotificationService notificationService;
     private final LibrarySuggestionService librarySuggestionService;

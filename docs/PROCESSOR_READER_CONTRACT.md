@@ -154,9 +154,9 @@ replaces whatever stood for its headword; pronunciations are updated in place
 by variety, rank and form so audio clips keep pointing at them. A single entry
 is refused with **400** and the schema's message; a batch answers **200** with
 one result per entry. `scripts/lexicon_research/publish_entries.py` is the
-loader. It signs with the backend's own `ALMONIUM_BOOKS_PUBLISHER_SECRET`,
+loader. It signs with the backend's own `ALMONIUM_STUDIO_PUBLISHER_SECRET`,
 exported or read from `.env`. That is the vault's
-`almonium_shared.books.publisher_secret`, which the book processor receives
+`almonium_shared.books.publisher_secret`, which the studio receives
 under the same name.
 
 Clients read `GET /public/lexicon/{language}/entries?text=` without
@@ -172,8 +172,8 @@ The audio phase runs on the Python side: it asks the backend which
 pronunciations have no clip, synthesises and verifies each one, and hands the
 bytes back. The backend alone holds the bucket credentials and the rows;
 readers fetch clips through it. Both internal routes are signed exactly like
-`PUT /internal/lexicon/entries` (`X-Almonium-Books-Timestamp` and
-`X-Almonium-Books-Signature`); the GET signs an empty body.
+`PUT /internal/lexicon/entries` (`X-Almonium-Studio-Timestamp` and
+`X-Almonium-Studio-Signature`); the GET signs an empty body.
 
 - `GET /internal/lexicon/pronunciations?language=fr&without=clip&limit=500&offset=0`
   answers a JSON array of `{id, lexemeId, headword, lemma, pos, formId, form,

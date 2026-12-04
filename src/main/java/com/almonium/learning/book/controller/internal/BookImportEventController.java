@@ -31,8 +31,8 @@ public class BookImportEventController {
 
     @PostMapping
     public ResponseEntity<Void> event(
-            @RequestHeader("X-Almonium-Books-Timestamp") long timestamp,
-            @RequestHeader("X-Almonium-Books-Signature") String signature,
+            @RequestHeader("X-Almonium-Studio-Timestamp") long timestamp,
+            @RequestHeader("X-Almonium-Studio-Signature") String signature,
             @RequestBody byte[] body) {
         if (Math.abs(System.currentTimeMillis() / 1000 - timestamp) > MAX_SIGNATURE_AGE_SECONDS
                 || !MessageDigest.isEqual(

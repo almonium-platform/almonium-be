@@ -19,7 +19,7 @@ Usage (from the backend repository root):
         [--no-ingest-filter] [--no-gate]
 
 The ElevenLabs key is ELEVENLABS_API_KEY in .env (not required for --dry-run or --cached-only);
-requests to the backend are signed with ALMONIUM_BOOKS_PUBLISHER_SECRET, exported or from .env
+requests to the backend are signed with ALMONIUM_STUDIO_PUBLISHER_SECRET, exported or from .env
 (see backend_env.py). Neither is ever printed.
 """
 
@@ -82,8 +82,8 @@ class Backend:
         signature = hmac.new(self.token.encode(), f"{timestamp}.".encode() + body, hashlib.sha256).hexdigest()
         return {
             "Content-Type": "application/json",
-            "X-Almonium-Books-Timestamp": timestamp,
-            "X-Almonium-Books-Signature": signature,
+            "X-Almonium-Studio-Timestamp": timestamp,
+            "X-Almonium-Studio-Signature": signature,
         }
 
     def pending(self, lang, limit=0):

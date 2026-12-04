@@ -1,6 +1,6 @@
 package com.almonium.infra.messaging.consumer;
 
-import com.almonium.learning.book.service.BookProcessorClient;
+import com.almonium.learning.book.service.StudioClient;
 import com.almonium.user.core.events.UserDeletedEvent;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
@@ -17,7 +17,7 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 public class UserBookImportCleanupListener {
-    private final BookProcessorClient processorClient;
+    private final StudioClient processorClient;
 
     @RabbitListener(queues = "${rabbitmq.queue.user-deleted-book-imports.name}")
     public void handleUserDeleted(UserDeletedEvent event) {

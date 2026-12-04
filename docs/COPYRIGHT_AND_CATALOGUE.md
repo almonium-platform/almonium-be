@@ -163,7 +163,7 @@ The sitemap leaves out only works hidden everywhere.
 `ProductionGate` refuses a publication whose work is protected in Ukraine or
 Germany: the internal publication endpoint answers 409 with the reason
 ("Under copyright in UA and DE until the end of 2046 (by the catalogue's
-dates)."). The book processor can ask the same question before it spends
+dates)."). The studio can ask the same question before it spends
 anything: `POST /internal/books/publications/rights-check`, signed like
 publications, body `{workSlug, title, author, publicationYear}`, answer
 `{status, freeFrom, countries, catalogWorkId, catalogTitle, catalogAuthor,
@@ -270,7 +270,7 @@ slug). ELTeC, the Bibliothèque électronique du Québec and Ebooks libres et
 gratuits (`ELTEC`, `BEQ`, `ELG`) are kinds with addresses but no importer yet.
 
 A work's sources come best first: free before unknown before protected; then a
-file the book processor found suspect in shape sinks below the rest; then one
+file the studio found suspect in shape sinks below the rest; then one
 edition's text before a page that may only list editions, originals before
 translations, the libraries in the order the text's language prefers, and a
 file measured sound before one never measured. The order per language is
@@ -357,7 +357,7 @@ text: 13.5 s for 742 blocks, 22 s for 2,126, 26 s for 3,004, 46 s for 6,547,
 
 Books are made on the owner's host, where the Codex and Claude plan accounts
 are signed in; this deployment's processor cannot run the writers and judges.
-So the factory lives in the book processor on that host
+So the factory lives in the studio on that host
 (`catalog/factory.py`, a systemd timer every 15 minutes), and this backend
 offers it three signed calls under `/internal/books/factory`, signed exactly
 like a publication:

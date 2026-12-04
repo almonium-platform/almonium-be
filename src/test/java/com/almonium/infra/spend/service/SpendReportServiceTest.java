@@ -14,7 +14,7 @@ import com.almonium.infra.spend.dto.SpendReport;
 import com.almonium.learning.almo.dto.AlmoSpendLine;
 import com.almonium.learning.almo.repository.AlmoTurnRepository;
 import com.almonium.learning.book.dto.response.BooksSpendLine;
-import com.almonium.learning.book.service.BookProcessorClient;
+import com.almonium.learning.book.service.StudioClient;
 import com.almonium.learning.lexicon.dto.SenseComparisonSpendLine;
 import com.almonium.learning.lexicon.repository.SenseComparisonStore;
 import java.math.BigDecimal;
@@ -37,7 +37,7 @@ class SpendReportServiceTest {
     private SenseComparisonStore comparisonStore;
 
     @Mock
-    private BookProcessorClient bookProcessor;
+    private StudioClient bookProcessor;
 
     @Mock
     private OpenAiCostsClient costsClient;

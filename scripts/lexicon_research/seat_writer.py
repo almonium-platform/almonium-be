@@ -49,7 +49,7 @@ def write_one(a, lang, system, row):
         started = time.time()
         try:
             # what the provider let through against the schema is kept and marked: an entry that does not fit is a result
-            # a writer of the dictionary on a plan asks through the book processor's gateway (check=True is what sends it
+            # a writer of the dictionary on a plan asks through the studio's gateway (check=True is what sends it
             # there), which chooses the account and obeys the dashboard's switches; a trial asks the provider itself
             entry, usage = review_v4.ask(a.seat, user_prompt(lang, row), system, SCHEMA, strict=a.strict, check=bool(getattr(a, "for_dictionary", False)))
             break
@@ -116,7 +116,7 @@ def main():
     print(", ".join(f"{kind} {got.count(kind)}" for kind in sorted(set(got))) + f"; spent ${_spent[0]:.2f} of ${a.budget_usd:.2f}"
           + (f"; stopped at a wall ({_stop[0]})" if _stop else ""))
     if a.for_dictionary and "stopped" not in got and "wall" not in got:
-        print("done", flush=True)  # the end of the list: what the book processor's page reads as finished
+        print("done", flush=True)  # the end of the list: what the studio's page reads as finished
 
 
 if __name__ == "__main__":

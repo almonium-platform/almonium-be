@@ -44,7 +44,7 @@ of its exact text are in each entry's `.meta.json`. A prompt change never starts
   data repository holds, its own branch and every branch `claude/*`, then pushes; a word written
   on both sides keeps the machine's entry. A cloud session pushes a branch `claude/*`, which is
   safe whatever version of the sync a machine runs.
-- Writers are started and paused from the book processor's Operations page, Entries tab.
+- Writers are started and paused from the studio's Operations page, Entries tab.
 - `docs/LEXICON_TOUR.md`: the fewest real entries that between them show everything the shape can
   say (`tour.py` picks them), serving as the UI contract of what real entries can show across the
   web and mobile clients (`tour.py --fixture PATH` can also emit the matching published JSON
@@ -103,7 +103,7 @@ Today, for schema 4:
    (owner, 3 December 2026): Opus, Codex, Neon, Fable, Carbon, then mends, a refusal giving way to
    the next entry with senses. Until then no ingest read them: 7,727 entries
    (6,061 Italian by Carbon) were written and every other writer skipped their words.
-   Since 3 December 2026 the writer asks through the book processor's gateway (`plan-manage ask`,
+   Since 3 December 2026 the writer asks through the studio's gateway (`plan-manage ask`,
    `review_v4.ask_gateway` with `prompt_cache`), which chooses the account, a plan signed in on the
    machine or an API key, by the switches and limits on its dashboard; a provider switched off there
    stops the writers. `seat_writer.py --for-dictionary` does the same. `LEXICON_DIRECT=1` calls the
@@ -489,7 +489,7 @@ Portuguese 96.7%, Spanish 95.6%, Russian 93.9%, French 93.7%, Japanese 87.9%, Ge
 86%, where one frame in ten has the open place as a full word. All 137 frames written under v4.8
 read, and 90 of the 92 of the v4.9 trial. A frame that does not read has no `patterns` entry and
 is named by the audit ("frame a program cannot read", with why). Finding a frame in a sentence
-still needs what the book processor has, lemmas and a parse, because words move (*Ich warte seit
+still needs what the studio has, lemmas and a parse, because words move (*Ich warte seit
 einer Stunde auf dich*); the parts say what to look for.
 
 **Collocations are the word's common company, up to ten.** v4.8 allowed three and asked for the
@@ -1607,7 +1607,7 @@ $13. What it cannot do is what the witness cannot see: a fault in a field no sou
 
 ## The review loop
 
-The owner's design of 19 November 2026, after the book processor's: writing, a review by another
+The owner's design of 19 November 2026, after the studio's: writing, a review by another
 model, the writer's answer to the review, and a third model where the two do not agree.
 `review_v4.py` is that, for one entry at a time.
 
@@ -1752,10 +1752,10 @@ whole difference is cents. OpenRouter holds back the price of a model's longest 
 request in flight, and refused four at once with a dollar in the account; the seat now asks for
 at most 16,000 tokens. An empty account is a wall like a plan's: the run stops and loses nothing.
 
-**The seats go through the book processor's gateway** (21 November 2026). The loop used to call the
+**The seats go through the studio's gateway** (21 November 2026). The loop used to call the
 plans' command lines itself, so its calls passed no monthly cap, ignored an account the owner had
 paused on the dashboard and left nothing in the spending pages. `review_v4.ask` now hands a plan's
-seat (`claude:`, `codex:`, `agy:`) to the book processor's `plan-manage ask`, one JSON request in
+seat (`claude:`, `codex:`, `agy:`) to the studio's `plan-manage ask`, one JSON request in
 and one answer out, which routes it like any step there, checks the provider's cap, picks the open
 account and records the call. A hold there (a cap, a pause, a plan's limit) is a wall here: the
 run stops and loses nothing. The seat's name is unchanged, so no answer already bought is asked
@@ -1855,7 +1855,7 @@ context (*the*). Four small words have no key and are for a reader.
 
 **Google's plan, first readings** (20 November 2026, AI Ultra at $200 a month, the 20x tier). The
 plan is called through the Antigravity command line, `agy -p`, which is the seat
-`agy:<model>:<effort>` here and the provider `antigravity` in the book processor (its meter is on
+`agy:<model>:<effort>` here and the provider `antigravity` in the studio (its meter is on
 the dashboard with the other plans'). `agy models` lists Gemini 4 Carbon, Argon, Neon and
 Hydrogen at low, medium and high, and on a meter of their own Claude Opus 5.5 and Sonnet 5.5;
 `agy -p /usage` prints the week and the five-hour session left, and costs nothing.
@@ -2291,7 +2291,7 @@ rules, examples) and the checks count characters where a language has no spaces.
   the vowels the script leaves out; the dual, the jussive and the construct state among the form
   features. For Swahili and its relatives: `grammar.noun_class`. Forms may carry `Polite`.
 
-What the shape cannot do for such a language is find the word a reader tapped. The book processor
+What the shape cannot do for such a language is find the word a reader tapped. The studio
 has no Arabic, Hebrew, Hindi or Persian in its registry and no lemmatizer for them; Russian, Polish,
 Japanese, Korean and Chinese are there. The larger market is the other way round in any case: people
 who speak those languages and learn English need the interface and the short translations in their
@@ -2308,7 +2308,7 @@ writers share assume an alphabet written with spaces:
 2. The limits on a definition and an example count words. Without spaces they must count
    characters, in the prompt and in the audit.
 3. The gate asks Wiktionary whether a spelling is an inflected form. Chinese does not inflect;
-   Japanese and Korean do, but a reader taps a run of characters that the book processor, not the
+   Japanese and Korean do, but a reader taps a run of characters that the studio, not the
    gate, must first cut into words.
 
 And each has its own decisions: which script is the headword and which a spelling (simplified and
@@ -2648,7 +2648,7 @@ login to the dictionary's database, no table of it and no change set for it
 
 A question travels as `POST /internal/lexicon/ask` with the body
 `{"ask": "lookup", "with": ["en", "walked"]}`, signed with the publisher secret
-(`ALMONIUM_BOOKS_PUBLISHER_SECRET` here, `LEXICON_PUBLISHER_SECRET` in the service: one value),
+(`ALMONIUM_STUDIO_PUBLISHER_SECRET` here, `LEXICON_PUBLISHER_SECRET` in the service: one value),
 exactly as a publication is, and the answer comes back as JSON, `null` for nothing found. The
 question is a method of `Dictionary` by name and its arguments in order (`DictionaryWire`).
 
@@ -2664,7 +2664,7 @@ added and not sent.
 **A change to the dictionary only adds.** The service is released on its own, before the backends
 that need the change, and it serves both environments at once. So a new question, a new field of
 an answer, a new table or a nullable column are safe; a renamed or removed one is not, until no
-released backend reads it. The same holds for its database, which the book processor also reads
+released backend reads it. The same holds for its database, which the studio also reads
 directly. This is written into the service's `AGENTS.md`.
 
 **What this backend still does itself:**
@@ -2703,7 +2703,7 @@ spellings when the `wiktionary/<lang>.tsv` files on the host differ from what it
 Audio is still sent from the laptop. On a laptop the three publish scripts default to
 `http://localhost:9996/v1`, where local Compose puts the service.
 
-**The book processor** resolves lexemes and senses by reading the dictionary's database directly,
+**The studio** resolves lexemes and senses by reading the dictionary's database directly,
 through a login that may only read (`almonium_books_lexicon_prod` on `almonium_lexicon`):
 `docs/PROCESSOR_READER_CONTRACT.md`.
 
@@ -2730,7 +2730,7 @@ environment or a rebuilt host repeats it.
    database and compared the counts: 158,889 lexemes, 267,889 senses, 228,127 entry versions.
    Production had no pronunciation clips and no index of spellings, so the service began with
    none.
-4. Infra `ae530a1`: the book processor's reading login was granted the new database, and
+4. Infra `ae530a1`: the studio's reading login was granted the new database, and
    production's processor was redeployed with the image it already ran.
 5. The backend release (`9a667f95`), staging and then production. From there a backend holds no
    dictionary.

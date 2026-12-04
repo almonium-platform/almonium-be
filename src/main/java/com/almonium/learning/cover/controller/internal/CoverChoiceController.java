@@ -1,6 +1,6 @@
 package com.almonium.learning.cover.controller.internal;
 
-import com.almonium.learning.book.controller.internal.BooksSignature;
+import com.almonium.learning.book.controller.internal.StudioSignature;
 import com.almonium.learning.cover.dto.CoverCandidates;
 import com.almonium.learning.cover.dto.CoverDecision;
 import com.almonium.learning.cover.model.CoverStatus;
@@ -36,15 +36,15 @@ public class CoverChoiceController {
     private static final int MAX_QUERY_LENGTH = 80;
 
     private final CoverService coverService;
-    private final BooksSignature signature;
+    private final StudioSignature signature;
     private final ObjectMapper objectMapper;
     private final Validator validator;
 
     /** The works never looked at. The body is {@code {}}; it is there to be signed. */
     @PostMapping("/pending")
     public ResponseEntity<List<String>> pending(
-            @RequestHeader("X-Almonium-Books-Timestamp") long timestamp,
-            @RequestHeader("X-Almonium-Books-Signature") String signed,
+            @RequestHeader("X-Almonium-Studio-Timestamp") long timestamp,
+            @RequestHeader("X-Almonium-Studio-Signature") String signed,
             @RequestBody byte[] body) {
         signature.verify(timestamp, signed, body);
         return ResponseEntity.ok(coverService.pending());
@@ -53,8 +53,8 @@ public class CoverChoiceController {
     /** Every work on the shelf, decided or not: for a run that looks at all of them again. The body is {@code {}}. */
     @PostMapping("/works")
     public ResponseEntity<List<String>> works(
-            @RequestHeader("X-Almonium-Books-Timestamp") long timestamp,
-            @RequestHeader("X-Almonium-Books-Signature") String signed,
+            @RequestHeader("X-Almonium-Studio-Timestamp") long timestamp,
+            @RequestHeader("X-Almonium-Studio-Signature") String signed,
             @RequestBody byte[] body) {
         signature.verify(timestamp, signed, body);
         return ResponseEntity.ok(coverService.works());
@@ -63,8 +63,8 @@ public class CoverChoiceController {
     /** {@code {"workSlug": "…"}}: the work's title and author and its licence-cleared candidates. */
     @PostMapping("/candidates")
     public ResponseEntity<CoverCandidates> candidates(
-            @RequestHeader("X-Almonium-Books-Timestamp") long timestamp,
-            @RequestHeader("X-Almonium-Books-Signature") String signed,
+            @RequestHeader("X-Almonium-Studio-Timestamp") long timestamp,
+            @RequestHeader("X-Almonium-Studio-Signature") String signed,
             @RequestBody byte[] body) {
         signature.verify(timestamp, signed, body);
         String workSlug = read(body, JsonNode.class).path("workSlug").asString("");
@@ -80,8 +80,8 @@ public class CoverChoiceController {
      */
     @PostMapping("/fitting")
     public ResponseEntity<CoverCandidates> fitting(
-            @RequestHeader("X-Almonium-Books-Timestamp") long timestamp,
-            @RequestHeader("X-Almonium-Books-Signature") String signed,
+            @RequestHeader("X-Almonium-Studio-Timestamp") long timestamp,
+            @RequestHeader("X-Almonium-Studio-Signature") String signed,
             @RequestBody byte[] body) {
         signature.verify(timestamp, signed, body);
         JsonNode request = read(body, JsonNode.class);
@@ -101,8 +101,8 @@ public class CoverChoiceController {
 
     @PutMapping("/decisions")
     public ResponseEntity<Map<String, CoverStatus>> decide(
-            @RequestHeader("X-Almonium-Books-Timestamp") long timestamp,
-            @RequestHeader("X-Almonium-Books-Signature") String signed,
+            @RequestHeader("X-Almonium-Studio-Timestamp") long timestamp,
+            @RequestHeader("X-Almonium-Studio-Signature") String signed,
             @RequestBody byte[] body) {
         signature.verify(timestamp, signed, body);
         CoverDecision decision = read(body, CoverDecision.class);

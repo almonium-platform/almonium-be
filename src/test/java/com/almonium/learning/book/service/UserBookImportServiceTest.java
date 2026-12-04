@@ -43,7 +43,7 @@ class UserBookImportServiceTest {
     PlanValidationService planValidationService;
 
     @Mock
-    BookProcessorClient processorClient;
+    StudioClient processorClient;
 
     @Mock
     PublishedBookContentService contentService;

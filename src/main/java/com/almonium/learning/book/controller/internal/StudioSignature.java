@@ -10,16 +10,16 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.server.ResponseStatusException;
 
 /**
- * The signature the book processor puts on every call to the internal books surface: HMAC-SHA256 of
+ * The signature the studio puts on every call to the internal books surface: HMAC-SHA256 of
  * "{timestamp}." and the raw body under the publisher secret, no older than five minutes.
  */
 @Component
-public class BooksSignature {
+public class StudioSignature {
     static final long MAX_AGE_SECONDS = 300;
 
     private final String publisherSecret;
 
-    public BooksSignature(@Value("${app.books.publisher-secret}") String publisherSecret) {
+    public StudioSignature(@Value("${app.books.publisher-secret}") String publisherSecret) {
         this.publisherSecret = publisherSecret;
     }
 

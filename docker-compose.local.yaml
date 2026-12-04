@@ -22,8 +22,8 @@ services:
       RABBITMQ_USER: almonium
       RABBITMQ_PASS: almonium-local
       RABBITMQ_VHOST: /almonium_local
-      # the book processor's own Compose publishes its API on this machine's port 8000
-      ALMONIUM_BOOKS_PROCESSOR_URL: http://host.docker.internal:8000/api/v1
+      # the studio's own Compose publishes its API on this machine's port 8000
+      ALMONIUM_STUDIO_URL: http://host.docker.internal:8000/api/v1
       # the dictionary service below: asked by its name on this network, and named to the browser by the port it
       # publishes on this machine (pronunciation clips are fetched from it directly)
       LEXICON_URL: http://almonium-lexicon:8080/v1
@@ -59,7 +59,7 @@ services:
       DB_USERNAME: almonium
       DB_PASSWORD: almonium-local
       # the secret the backend and the publishing scripts sign with
-      LEXICON_PUBLISHER_SECRET: ${ALMONIUM_BOOKS_PUBLISHER_SECRET}
+      LEXICON_PUBLISHER_SECRET: ${ALMONIUM_STUDIO_PUBLISHER_SECRET}
       # pronunciation clips: files in the container by default, the bucket when .env names one
       AUDIO_STORE: ${AUDIO_STORE:-filesystem}
       AUDIO_LOCAL_DIR: /app/out/audio

@@ -24,7 +24,7 @@ import org.springframework.web.server.ResponseStatusException;
 import tools.jackson.databind.ObjectMapper;
 
 /**
- * The book processor tells the catalogue what shape a source file has, signed like its other internal calls, so a
+ * The studio tells the catalogue what shape a source file has, signed like its other internal calls, so a
  * work's sources can be ranked on it and a reader's default is a file that was checked.
  */
 @RestController
@@ -42,8 +42,8 @@ public class SourceShapeController {
 
     @PostMapping
     public ResponseEntity<Void> report(
-            @RequestHeader("X-Almonium-Books-Timestamp") long timestamp,
-            @RequestHeader("X-Almonium-Books-Signature") String signature,
+            @RequestHeader("X-Almonium-Studio-Timestamp") long timestamp,
+            @RequestHeader("X-Almonium-Studio-Signature") String signature,
             @RequestBody byte[] body) {
         if (Math.abs(System.currentTimeMillis() / 1000 - timestamp) > MAX_SIGNATURE_AGE_SECONDS
                 || !MessageDigest.isEqual(

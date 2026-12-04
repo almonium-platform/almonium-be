@@ -6,7 +6,7 @@ import static org.mockito.Mockito.mock;
 
 import com.almonium.analyzer.client.exception.ApiIntegrationException;
 import com.almonium.infra.stats.repository.LanguagePulseStore.LemmaCount;
-import com.almonium.learning.book.controller.internal.BooksSignature;
+import com.almonium.learning.book.controller.internal.StudioSignature;
 import com.almonium.learning.lexicon.door.Dictionary.Reading;
 import com.almonium.learning.lexicon.door.Dictionary.Reported;
 import com.almonium.learning.lexicon.door.Dictionary.Standing;
@@ -206,7 +206,7 @@ class RemoteDictionaryTest {
     void theBackendMustBeToldWhereTheDictionaryIs() {
         assertThatThrownBy(() -> new RemoteDictionary(
                         new RestTemplate(),
-                        new BooksSignature(SECRET),
+                        new StudioSignature(SECRET),
                         new DictionaryWire(objectMapper),
                         Clock.systemUTC(),
                         " "))
@@ -216,11 +216,11 @@ class RemoteDictionaryTest {
 
     private Dictionary remote(String secret) {
         DictionaryWire wire = new DictionaryWire(objectMapper);
-        DictionaryStandIn controller = new DictionaryStandIn(held, new BooksSignature(SECRET), objectMapper);
+        DictionaryStandIn controller = new DictionaryStandIn(held, new StudioSignature(SECRET), objectMapper);
         RestTemplate restTemplate = new RestTemplate(new MockMvcClientHttpRequestFactory(
                 MockMvcBuilders.standaloneSetup(controller).build()));
         return new RemoteDictionary(
-                restTemplate, new BooksSignature(secret), wire, Clock.systemUTC(), "https://lexicon.example.test/");
+                restTemplate, new StudioSignature(secret), wire, Clock.systemUTC(), "https://lexicon.example.test/");
     }
 
     private static LexiconEntryResponse entry() {

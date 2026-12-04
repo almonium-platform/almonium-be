@@ -13,7 +13,7 @@ import static org.mockito.Mockito.when;
 
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.learning.book.dto.response.ProcessorIngestStatus;
-import com.almonium.learning.book.service.BookProcessorClient;
+import com.almonium.learning.book.service.StudioClient;
 import com.almonium.learning.catalog.dto.response.TextSourceView;
 import com.almonium.learning.catalog.model.entity.CatalogWork;
 import com.almonium.learning.catalog.repository.CatalogWorkRepository;
@@ -36,7 +36,7 @@ class PreparationServiceTest {
     PreparationRepository preparations = mock(PreparationRepository.class);
     CatalogWorkRepository works = mock(CatalogWorkRepository.class);
     TextSources sources = mock(TextSources.class);
-    BookProcessorClient processor = mock(BookProcessorClient.class);
+    StudioClient processor = mock(StudioClient.class);
     PreparationService service = new PreparationService(
             preparations,
             works,
@@ -155,14 +155,7 @@ class PreparationServiceTest {
         User reader = new User();
         reader.setId(UUID.randomUUID());
         when(processor.startSourceIngest(
-                        any(),
-                        any(BookProcessorClient.SourceText.class),
-                        any(),
-                        any(),
-                        any(),
-                        any(),
-                        anyBoolean(),
-                        any()))
+                        any(), any(StudioClient.SourceText.class), any(), any(), any(), any(), anyBoolean(), any()))
                 .thenReturn(new ProcessorIngestStatus(
                         edition, "pending-1", "queued", "downloading", 0, "", null, null, List.of(), null));
 
@@ -173,8 +166,8 @@ class PreparationServiceTest {
         assertThat(preparation.getLanguage()).isEqualTo(Language.EN);
         assertThat(preparation.getCreatedAt()).isEqualTo(Instant.parse("2026-10-08T00:00:00Z"));
         assertThat(preparation.getEditionSlug()).isEqualTo("pending-1");
-        BookProcessorClient.SourceText text =
-                new BookProcessorClient.SourceText(standard.downloadUrl(), "gutenberg", standard.pageUrl());
+        StudioClient.SourceText text =
+                new StudioClient.SourceText(standard.downloadUrl(), "gutenberg", standard.pageUrl());
         verify(processor)
                 .startSourceIngest(
                         any(),

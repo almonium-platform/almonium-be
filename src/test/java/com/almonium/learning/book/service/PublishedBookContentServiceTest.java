@@ -116,7 +116,7 @@ class PublishedBookContentServiceTest {
     RestTemplate restTemplate;
 
     @Mock
-    BookProcessorClient processorClient;
+    StudioClient processorClient;
 
     PublishedBookContentService service;
     ObjectMapper objectMapper;
@@ -124,7 +124,7 @@ class PublishedBookContentServiceTest {
     @BeforeEach
     void setUp() {
         service = new PublishedBookContentService(restTemplate, processorClient);
-        ReflectionTestUtils.setField(service, "processorUrl", "https://books.example/api/v1");
+        ReflectionTestUtils.setField(service, "studioUrl", "https://books.example/api/v1");
         objectMapper = new ObjectMapper();
     }
 

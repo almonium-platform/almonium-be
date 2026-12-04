@@ -1,6 +1,6 @@
 package com.almonium.learning.lexicon.door;
 
-import com.almonium.learning.book.controller.internal.BooksSignature;
+import com.almonium.learning.book.controller.internal.StudioSignature;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Type;
@@ -25,10 +25,10 @@ import tools.jackson.databind.ObjectMapper;
 @RequestMapping("/internal/lexicon/ask")
 class DictionaryStandIn {
     private final Dictionary held;
-    private final BooksSignature signature;
+    private final StudioSignature signature;
     private final ObjectMapper objectMapper;
 
-    DictionaryStandIn(Dictionary held, BooksSignature signature, ObjectMapper objectMapper) {
+    DictionaryStandIn(Dictionary held, StudioSignature signature, ObjectMapper objectMapper) {
         this.held = held;
         this.signature = signature;
         this.objectMapper = objectMapper;
@@ -36,8 +36,8 @@ class DictionaryStandIn {
 
     @PostMapping
     ResponseEntity<byte[]> ask(
-            @RequestHeader("X-Almonium-Books-Timestamp") long timestamp,
-            @RequestHeader("X-Almonium-Books-Signature") String signed,
+            @RequestHeader("X-Almonium-Studio-Timestamp") long timestamp,
+            @RequestHeader("X-Almonium-Studio-Signature") String signed,
             @RequestBody byte[] body)
             throws IllegalAccessException, InvocationTargetException {
         signature.verify(timestamp, signed, body);

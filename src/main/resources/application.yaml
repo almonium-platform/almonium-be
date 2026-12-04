@@ -74,13 +74,13 @@ app:
       session-lifetime-seconds: 604800 # 7 days
       recent-login-seconds: 300 # 5 minutes
   books:
-    publisher-secret: ${ALMONIUM_BOOKS_PUBLISHER_SECRET}
-    processor-url: ${ALMONIUM_BOOKS_PROCESSOR_URL}
-    # True where processor-url is another environment's processor (staging reads production's): its books are read,
+    publisher-secret: ${ALMONIUM_STUDIO_PUBLISHER_SECRET}
+    studio-url: ${ALMONIUM_STUDIO_URL}
+    # True where studio-url is another environment's processor (staging reads production's): its books are read,
     # and an import, a wanted book or a translation asked for here is refused before the processor hears of it.
     read-only: ${ALMONIUM_BOOKS_READ_ONLY:false}
     # Where staff add an edition readers want; the /ops demand row links there with the work prefilled.
-    editorial-url: ${ALMONIUM_BOOKS_EDITORIAL_URL:${ALMONIUM_BOOKS_PROCESSOR_URL}}
+    editorial-url: ${ALMONIUM_BOOKS_EDITORIAL_URL:${ALMONIUM_STUDIO_URL}}
     # The month's ceiling on approved translation estimates; at the ceiling /ops stops approving and the queue keeps collecting.
     translation-budget-usd: ${ALMONIUM_BOOKS_TRANSLATION_BUDGET_USD:150}
     # A book fetched while its reader waits (POST /books/live): how many a reader may start in a day, and how many
@@ -215,7 +215,7 @@ external.api:
     yandex: ${YANDEX_KEY}
 
 # Cover art: period illustrations from Wikimedia Commons, filtered by a licence rule here and picked by a vision
-# model. The pick is made on the owner's plan by the book processor (./plan-manage choose_covers) through /internal/covers. Setting
+# model. The pick is made on the owner's plan by the studio (./plan-manage choose_covers) through /internal/covers. Setting
 # COVER_API_JUDGE=true makes this service ask OpenRouter itself each night instead, paid by the call.
 covers:
   api-judge: ${COVER_API_JUDGE:false}

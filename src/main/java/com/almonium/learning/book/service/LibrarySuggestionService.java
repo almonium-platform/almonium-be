@@ -64,7 +64,7 @@ public class LibrarySuggestionService {
     LibrarySuggestionRepository repository;
     UserBookImportRepository importRepository;
     BookRepository bookRepository;
-    BookProcessorClient processorClient;
+    StudioClient processorClient;
     EffectiveAccessService effectiveAccessService;
     BookEmailService bookEmailService;
     NotificationService notificationService;
@@ -324,7 +324,7 @@ public class LibrarySuggestionService {
             applyIngest(suggestion, processorClient.libraryIngestStatus(suggestion.getProcessorEditionId()));
             repository.save(suggestion);
         } catch (ApiIntegrationException exception) {
-            warnings.add("The book processor could not be reached for %s; showing what it last said"
+            warnings.add("The studio could not be reached for %s; showing what it last said"
                     .formatted(suggestion.getTitle()));
         }
     }

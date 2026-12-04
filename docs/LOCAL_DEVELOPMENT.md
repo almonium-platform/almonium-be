@@ -122,7 +122,7 @@ with "release version 25 not supported". Point `JAVA_HOME` at a JDK, for example
 
 To run the backend as a container beside the two services instead, build the
 jar and start the `almonium-be` service; it reaches PostgreSQL, RabbitMQ, the
-dictionary service and the book processor's API on this machine by the names
+dictionary service and the studio's API on this machine by the names
 Compose gives it, and listens on `LOCAL_PORT` with the debugger on
 `DEBUG_PORT`:
 
@@ -225,7 +225,7 @@ Inside Compose the backend reaches it as `http://almonium-lexicon:8080/v1` and
 sends browsers to `http://localhost:9996/v1` for clips; the Compose file sets
 both. A backend started outside Compose (an IDE) needs
 `LEXICON_URL=http://localhost:9996/v1` in `.env`, and does not start without
-it. The backend signs its questions with `ALMONIUM_BOOKS_PUBLISHER_SECRET`,
+it. The backend signs its questions with `ALMONIUM_STUDIO_PUBLISHER_SECRET`,
 which Compose hands the service as its `LEXICON_PUBLISHER_SECRET`.
 
 A new local dictionary is empty. Fill it with the publish scripts

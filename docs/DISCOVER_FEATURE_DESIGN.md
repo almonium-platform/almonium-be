@@ -67,7 +67,7 @@ Discover is one page with twelve features. Three are foundations everything else
 | 10 | Contextual sense pick | Given the source sentence, pre-select the likely sense | 2, 3 | Later |
 | 11 | Corrections and provenance | Version, generation date, model and prompt version, "suggest a correction" queue; corrections become gold data | 2 | Later |
 | 12 | Public word URLs and SSR | Server-rendered `/de/ausgabe` pages with backlinks to books; the SEO argument for the page | 2, 4 | Later |
-| 13 | From the chapter you are in | Above-level, not-yet-kept words from the current chapter; needs token-level book index | Books processor | Later |
+| 13 | From the chapter you are in | Above-level, not-yet-kept words from the current chapter; needs token-level book index | studio | Later |
 | 14 | Ranked autocomplete | Multilingual suggestions from the canonical entry index | 2 | Later |
 
 Two entitlement rules run through the table. Lookups, senses, frequency and family are free and public because the entry is written once. Audio and the 100-word Keep cap are the member lines; the Keep cap needs a backend invariant before the client can show a trustworthy count.
