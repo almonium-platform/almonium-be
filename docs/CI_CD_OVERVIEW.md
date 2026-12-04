@@ -115,10 +115,40 @@ image's `org.opencontainers.image.revision` label). Nobody merges into it.
 | `reusable-deploy.yaml` | Selects GitHub environment, checks out infra, prepares vault credentials, and runs Ansible |
 | `build-only.yaml` | Manually publishes an image without deployment |
 | `deploy-only.yaml` | Manually deploys a supplied image digest to staging or production |
+| `dependabot-triage.yaml` | Checks every Dependabot pull request: Maven verify, then a Claude Code review that may push a small fix to the pull request branch; labels it `deps:safe`, `deps:ai-fixed` or `deps:needs-work` and comments. Never merges |
 
 The reusable workflows avoid duplicating staging and production mechanics.
 `build-only` and `deploy-only` are useful for recovery, promotion, and testing
 the two halves independently.
+
+### Dependency updates
+
+Dependabot (`.github/dependabot.yml`) opens its pull requests against
+`develop`, never `main`. Minor and patch bumps arrive grouped, one pull request
+per ecosystem a week; each major bump gets its own.
+
+`dependabot-triage.yaml` handles each of them on a GitHub runner. Maven updates
+get `./mvnw -B verify`. Claude Code (pinned CLI version, `opus`) then reads the
+update context and the verify log, reviews the release notes against how the
+repository uses the dependency, and, when verify failed, tries a small fix. It
+runs with no GitHub credentials and no web tools, because release notes are
+third-party text. The workflow re-runs verify on its own and pushes Claude's
+edits to the pull request branch only when that passes, the ecosystem is Maven,
+and nothing under `.github/` or the existing Liquibase patches changed. GitHub
+Actions and Docker updates are reviewed but never edited: verify does not
+exercise them, and a base-image change alters the shipped runtime.
+
+The verdict is a label (`deps:safe`, `deps:ai-fixed`, `deps:needs-work`) and
+one comment that is updated on each run. Nothing merges automatically; merging
+to `develop` deploys staging and, by default, production. A pushed fix comes
+from `GITHUB_TOKEN`, so it does not start `Pull Request CI` again; the triage
+job's own verify is the check for that commit.
+
+The job needs the Dependabot secret `CLAUDE_CODE_OAUTH_TOKEN` (create it with
+`claude setup-token`, then `gh secret set CLAUDE_CODE_OAUTH_TOKEN --app
+dependabot`). Dependabot-triggered runs cannot read Actions secrets. Without
+the secret every pull request is labelled `deps:needs-work` with a note saying
+so.
 
 ## CI: source to immutable application artifact
 

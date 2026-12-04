@@ -1,20 +1,33 @@
 version: 2
 
+# Every update targets develop: main is the pointer the production pipeline
+# moves, and nobody merges into it. Minor and patch bumps arrive grouped, one
+# pull request per ecosystem a week; a major bump keeps a pull request of its
+# own. .github/workflows/dependabot-triage.yaml checks each pull request.
 updates:
   - package-ecosystem: maven
     directory: /
+    target-branch: develop
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      maven-minor-and-patch:
+        update-types: [minor, patch]
 
   - package-ecosystem: github-actions
     directory: /
+    target-branch: develop
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      actions-minor-and-patch:
+        update-types: [minor, patch]
 
   - package-ecosystem: docker
     directory: /
+    target-branch: develop
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
