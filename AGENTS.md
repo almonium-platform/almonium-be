@@ -97,6 +97,12 @@ executable source of truth when documentation differs.
   when the work is blocked or awaiting a material user decision. Do not amend
   an existing commit unless explicitly asked; report every new commit hash in
   the handoff.
+- Push when done. After a verified commit, push it to `develop` without asking
+  first: the owner wants finished work deployed, and a commit left local slows
+  everyone down. A push also carries any other unpushed commits on `develop`;
+  that is expected. If the remote moved, rebase onto it and push. Stop to ask
+  only when you know the push would ship something broken or half-done. Never
+  force-push a shared branch, and never merge into a `main` the pipeline owns.
 - Keep refactors separate from behavior changes and security fixes. Add or
   adjust tests for every behavior change.
 - Prefer small, domain-named components and composition. Do not introduce a
