@@ -15,6 +15,7 @@ import com.almonium.learning.lexicon.dto.response.LexiconMiss;
 import com.almonium.learning.lexicon.dto.response.Wanted;
 import com.almonium.learning.lexicon.model.enums.LexiconMissKind;
 import com.almonium.learning.lexicon.model.enums.WantedState;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -44,6 +45,7 @@ public class DiscoverLookupService {
     private final DiscoverLexiconMapper lexiconMapper;
     private final DiscoverLookupRecorder lookupRecorder;
     private final DiscoverMemberLanguages memberLanguages;
+    private final DiscoverEntryWait entryWait;
 
     public DiscoverLookupResponse lookup(
             String rawEntry, String rawContext, Language language, Language translationLanguage) {
@@ -120,15 +122,16 @@ public class DiscoverLookupService {
     }
 
     /**
-     * How the request for a word's entry stands, for a sheet that waits for it. Asking is what keeps a reader's
-     * place: the dictionary counts it, and answers written the moment the entry is published.
+     * How the request for a word's entry stands, for a sheet that waits for it. It asks for nothing new: the lookup
+     * did. While the word is in line or being written the answer is held for up to {@code waitSeconds} and given
+     * the moment the entry is published, so the sheet is told and does not ask on a timer.
      */
-    public Wanted wanted(String rawEntry, Language language) {
+    public Wanted wanted(String rawEntry, Language language, int waitSeconds) {
         String entry = normalizeRequired(rawEntry);
         if (!LanguageScripts.matches(language, entry)) {
             return new Wanted(null, WantedState.NOT_WANTED);
         }
-        return dictionary.want(code(language), entry);
+        return entryWait.standing(code(language), entry, Duration.ofSeconds(Math.max(0, waitSeconds)));
     }
 
     /** What the word is when the lexicon has no entry for it; the sheet is never lost to a failure here. */

@@ -34,6 +34,7 @@ import com.almonium.learning.lexicon.dto.response.Wanted;
 import com.almonium.learning.lexicon.model.enums.LexiconMissKind;
 import com.almonium.learning.lexicon.model.enums.WantedState;
 import java.math.BigDecimal;
+import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -62,6 +63,9 @@ class DiscoverLookupServiceTest {
     @Mock
     DiscoverMemberLanguages memberLanguages;
 
+    @Mock
+    DiscoverEntryWait entryWait;
+
     DiscoverLookupService service;
 
     @BeforeEach
@@ -72,7 +76,8 @@ class DiscoverLookupServiceTest {
                 dictionary,
                 new DiscoverLexiconMapper(),
                 lookupRecorder,
-                memberLanguages);
+                memberLanguages,
+                entryWait);
     }
 
     @Test
@@ -186,10 +191,13 @@ class DiscoverLookupServiceTest {
 
     @Test
     void tellsAWaitingSheetHowTheRequestStandsWithoutLookingTheWordUp() {
-        when(dictionary.want("fr", "flâneries")).thenReturn(new Wanted("flânerie", WantedState.WRITING));
+        when(entryWait.standing("fr", "flâneries", Duration.ofSeconds(20)))
+                .thenReturn(new Wanted("flânerie", WantedState.WRITING));
 
-        assertThat(service.wanted(" flâneries ", Language.FR)).isEqualTo(new Wanted("flânerie", WantedState.WRITING));
-        assertThat(service.wanted("слово", Language.FR)).isEqualTo(new Wanted(null, WantedState.NOT_WANTED));
+        assertThat(service.wanted(" flâneries ", Language.FR, 20))
+                .isEqualTo(new Wanted("flânerie", WantedState.WRITING));
+        assertThat(service.wanted("слово", Language.FR, 20)).isEqualTo(new Wanted(null, WantedState.NOT_WANTED));
+        verify(dictionary, never()).want(anyString(), anyString());
         verify(dictionary, never()).lookup(anyString(), anyString());
         verify(lookupRecorder, never()).record(anyString(), any(), any(), any());
     }

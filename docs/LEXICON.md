@@ -178,9 +178,17 @@ asks like a member's.
   was tried and cannot be written). `NOT_WANTED` is never on a lookup; it is the light endpoint's
   answer for a word the dictionary would not write.
 - `GET /public/discover/wanted/{language}?entry=` answers the same `{"word", "state"}` and nothing
-  else: no provider call and no record of a lookup. A waiting sheet asks it every six seconds for
-  at most five minutes and makes one full lookup when it says `WRITTEN`. The provider's
-  translation, where there is one, is shown meanwhile.
+  else: no provider call, no record of a lookup, and nothing asked for (the lookup asked). The
+  provider's translation, where there is one, is shown meanwhile.
+- **Nobody asks on a timer (5 December 2026).** With `&wait=20` that request is held while the
+  word is `QUEUED` or `WRITING` and answered the moment the entry is published or given up, or
+  after that many seconds (25 at most). `DiscoverEntryWait` holds it by asking the dictionary
+  `awaited(language, text, seconds)`, which the service holds in its turn, ten seconds a question
+  (this backend waits fifteen for any answer of the service's). A waiting sheet sends one such
+  request after another for at most five minutes and makes one full lookup when it says `WRITTEN`.
+  A held request keeps a thread, so 50 are held at once; past that, and whenever the service does
+  not hold the question, the request is answered as it stands, and the sheet waits two seconds
+  before the next (three after a failed one).
 - Both clients: the web Discover page and the mobile lookup sheet and reader's word sheet wait and
   show the entry by themselves; the web reader's word card only says the entry is being written.
 - The ceiling is the service's: 300 words handed to the writers in a day

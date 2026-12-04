@@ -211,11 +211,18 @@ class DiscoverControllerTest {
 
     @Test
     void saysHowTheRequestForAnEntryStands() throws Exception {
-        when(lookupService.wanted("flâneries", Language.FR)).thenReturn(new Wanted("flânerie", WantedState.WRITING));
+        when(lookupService.wanted("flâneries", Language.FR, 0)).thenReturn(new Wanted("flânerie", WantedState.WRITING));
+        when(lookupService.wanted("flâneries", Language.FR, 20))
+                .thenReturn(new Wanted("flâneries", WantedState.WRITTEN));
 
         mvc.perform(get("/public/discover/wanted/FR").param("entry", "flâneries"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.word").value("flânerie"))
                 .andExpect(jsonPath("$.state").value("WRITING"));
+        mvc.perform(get("/public/discover/wanted/FR")
+                        .param("entry", "flâneries")
+                        .param("wait", "20"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.state").value("WRITTEN"));
     }
 }
