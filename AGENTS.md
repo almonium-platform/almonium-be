@@ -8,8 +8,9 @@ known risks, `docs/AUTH_ARCHITECTURE_AUDIT.md` before authentication work, and
 copyright rules, or which books a reader's country may open. Read
 `docs/ACCESS_MATRIX.md` before changing what signed-out, Free, or Premium users
 may do, and update it with any gate or plan limit. Read `docs/LEXICON.md`
-before changing the dictionary: its shapes and prompts, the writers under
-`scripts/lexicon_research`, or the `learning/lexicon` package.
+before changing the `learning/lexicon` package. The dictionary's entries are
+not made here: the shapes, the prompts and the writers are the studio's
+(`../almonium-studio`, `lexicon/` and its `docs/LEXICON.md`).
 
 ## Product stage: pre-launch
 
@@ -42,8 +43,9 @@ repositories are available at:
   questions. Read its `AGENTS.md` before changing it and commit there
   separately.
 - `../almonium-studio`: the studio (Python, Django; `studio.almonium.com`), where
-  content is made: it produces the books and their levels, answers the AI calls
-  of the dictionary's entry writers and holds the dashboard that runs them.
+  content is made: it produces the books and their levels, and writes and
+  publishes the dictionary's entries (`lexicon/` there; this repository's
+  `scripts/lexicon_research` until 4 December 2026).
   Until 4 December 2026 it was "the book processor" (`almonium-book-processor`,
   `books.almonium.com`, settings `ALMONIUM_BOOKS_*`, headers
   `X-Almonium-Books-*`); every one of those names was changed that day. Read
@@ -139,14 +141,11 @@ executable source of truth when documentation differs.
   State the required local configuration change instead.
 - Update the relevant document when an architectural convention or known
   baseline changes.
-- Treat changes to `scripts/lexicon_research/entry.schema.v4.json` as a
-  cross-client UI contract change: re-derive the dictionary service's schema
-  copy (`scripts/lexicon_research/published_schema.py` writes it into
-  `../almonium-lexicon`; commit it there), update the feature
-  detectors and `EXPECTED` entries in `scripts/lexicon_research/tour.py`, and
-  regenerate `docs/LEXICON_TOUR.md` as the UI contract of what real entries can
-  show across the web and mobile clients (guarded by
-  `scripts/lexicon_research/tests/test_tour.py`).
+- What a dictionary entry can hold is the studio's
+  `lexicon/entry.schema.v4.json`; its `docs/LEXICON_TOUR.md` is the UI contract
+  of what real entries can show across the web and mobile clients. A change
+  there is made in the studio (its `AGENTS.md` has the steps), and reaches this
+  backend only through what the dictionary service answers.
 - The owner checks every change immediately in the local app, so a backend
   change is not done until the local backend runs it. After committing a
   change to `src/main`, rebuild and restart the local container, then confirm

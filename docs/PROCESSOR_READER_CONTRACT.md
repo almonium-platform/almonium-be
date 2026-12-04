@@ -144,16 +144,16 @@ The service owns the dictionary, in the `lexicon` schema. Entries are
 published to `PUT /internal/lexicon/entries`, signed like publications, with one
 `{writer, entry, meta, built_at, zipf}` body or an array of them (`zipf`, the
 headword's frequency from wordfreq, is optional). Since 2026-11-18 `entry` is
-the clean entry of schema version 4 that `scripts/lexicon_research/ingest_v4.py`
+the clean entry of schema version 4 that the studio's `lexicon/ingest_v4.py`
 derives from what a writer wrote, with the ids of its lexemes and senses; it is
 checked against `src/main/resources/lexicon/entry.schema.json`, which
-`scripts/lexicon_research/published_schema.py` derives from the writers'
+the studio's `lexicon/published_schema.py` derives from the writers'
 schema. Entries of the older schemas are refused. `meta` is the writer's
 `<headword>.meta.json`. Each entry is taken in its own transaction and
 replaces whatever stood for its headword; pronunciations are updated in place
 by variety, rank and form so audio clips keep pointing at them. A single entry
 is refused with **400** and the schema's message; a batch answers **200** with
-one result per entry. `scripts/lexicon_research/publish_entries.py` is the
+one result per entry. the studio's `lexicon/publish_entries.py` is the
 loader. It signs with the backend's own `ALMONIUM_STUDIO_PUBLISHER_SECRET`,
 exported or read from `.env`. That is the vault's
 `almonium_shared.books.publisher_secret`, which the studio receives

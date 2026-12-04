@@ -229,8 +229,8 @@ it. The backend signs its questions with `ALMONIUM_STUDIO_PUBLISHER_SECRET`,
 which Compose hands the service as its `LEXICON_PUBLISHER_SECRET`.
 
 A new local dictionary is empty. Fill it with the publish scripts
-(`scripts/lexicon_research/publish_entries.py`, `publish_spellings.py`,
-`render_clips.py`), which default to the local service's address. Clips are
+of the studio (`../almonium-studio`: `lexicon/publish_entries.py`,
+`publish_spellings.py`, `render_clips.py`), which default to the local service's address. Clips are
 the service's: files in its container's `lexicon-audio` volume by default, or
 the Cloudflare R2 bucket when `.env` sets `AUDIO_STORE=s3` and the
 `AUDIO_S3_*` values, which Compose passes to the service and the backend no

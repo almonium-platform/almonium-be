@@ -39,7 +39,7 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parents[2]
-ENTRIES = ROOT / "scripts/lexicon_research/out/cc-claude-opus-5-5"
+ENTRIES = ROOT.parent / "almonium-studio/lexicon/out/cc-claude-opus-5-5"  # the entries are the studio's since 4 December 2026
 
 ENGINE = "elevenlabs"
 MODEL = "eleven_v4"
