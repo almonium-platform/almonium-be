@@ -6,6 +6,7 @@ import com.almonium.analyzer.analyzer.dto.DiscoverLookupResponse;
 import com.almonium.analyzer.analyzer.service.DiscoverLookupService;
 import com.almonium.analyzer.analyzer.service.FrequencyService;
 import com.almonium.analyzer.translator.model.enums.Language;
+import com.almonium.learning.lexicon.dto.response.Wanted;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
@@ -38,5 +39,14 @@ public class DiscoverController {
             @RequestParam String entry,
             @RequestParam(required = false) String context) {
         return ResponseEntity.ok(discoverLookupService.lookup(entry, context, lang, translationLang));
+    }
+
+    /**
+     * How the request for a word's entry stands, for a sheet that waits for it: lighter than a lookup, which would
+     * call the translation provider and count as a reader's lookup each time.
+     */
+    @GetMapping("/wanted/{lang}")
+    public ResponseEntity<Wanted> wanted(@PathVariable Language lang, @RequestParam String entry) {
+        return ResponseEntity.ok(discoverLookupService.wanted(entry, lang));
     }
 }

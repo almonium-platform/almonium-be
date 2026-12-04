@@ -52,7 +52,7 @@ Staging reads production's library (`ALMONIUM_BOOKS_READ_ONLY`, `docs/CI_CD_OVER
 
 | Action | Signed out | Free | Premium | Notes |
 |---|---|---|---|---|
-| Look up a word, word frequency | ✅ | ✅ | ✅ | `/public/discover`. A signed-in member's active and fluent languages steer the result when the language asked for is missing. A miss falls through to an external provider for everyone, with no limit. |
+| Look up a word, word frequency | ✅ | ✅ | ✅ | `/public/discover`. A signed-in member's active and fluent languages steer the result when the language asked for is missing. A miss falls through to an external provider for everyone, with no limit. A word the dictionary would write and has not is asked for by the lookup itself, for everyone; the dictionary service has at most 300 such words written in a day (`WANTED_DAILY_ALLOWANCE`), with no limit per reader. |
 | Dictionary entries, suggestions, pronunciation clips | ✅ | ✅ | ✅ | `/public/lexicon` |
 | Translate, word audio (`/lang/...`) | ❌ | ✅ | ✅ | No plan check. **Gap:** the pricing page sells "audio in every variety" as Premium. |
 | Report a dictionary entry, compare entries | ❌ | ✅ | ✅ | |
@@ -136,6 +136,10 @@ current: delete an item when it is resolved.
    account syncs, because all state lives on the server.
 10. **Discover provider calls.** A lookup that misses the dictionary calls an
     external provider for anyone, signed out or not, with no limit.
+    Since 4 December 2026 it also asks for the missing entry to be written
+    (a paid model call), again for anyone; the only ceiling is the dictionary
+    service's 300 words a day, shared by everyone, so one visitor can use up
+    the day's allowance.
     `RATE_LIMIT_POLICY.md` is a proposal; most of it is not built.
 11. **No single limits table for yes/no features.** Numeric limits live in
     `plan_limit`, but on/off gates (Almo today, anything added for the gaps

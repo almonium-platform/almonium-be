@@ -161,9 +161,34 @@ phrase is never asked for. Three things follow.
    model's work in step 3, whose question must ask for the dictionary form of a fixed expression
    and tell it from two words that only stand together (*big or large*).
 
-**Not built yet.** Step 2: a word marked `NOT_WRITTEN` is written while the reader waits, with
-the provider's translation shown meanwhile. Step 3: a cheap model's verdict on spellings
-Wiktionary does not know, and a daily ceiling on what readers' lookups may spend.
+**Step 2, built on 4 December 2026: a word marked `NOT_WRITTEN` is written while the reader
+waits.** The lookup itself is the request; there is no button, and a signed-out reader's lookup
+asks like a member's.
+
+- `DiscoverLookupService` asks the dictionary `want(language, text)` whenever the miss is
+  `NOT_WRITTEN`, and puts the answer on the response as `wanted`: `{"word", "state"}`, null for
+  every other kind of miss and whenever the dictionary could not be asked (the sheet is never lost
+  to a failure there).
+- The dictionary service keeps the list (`lexicon.wanted_word`, one row a word), because it is one
+  for both environments. The studio's `answer_wanted.py` writes the entry with the dictionary's
+  own writer and publishes it at once; the publication closes the request. The studio's
+  `docs/LEXICON.md`, "Entries written on request", has that side.
+- `state` is `QUEUED` (in line), `WRITING` (a writer has it), `WRITTEN` (the entry is there: look
+  it up again), `LATER` (today's allowance is used; it will be written, not now), `FAILED` (it
+  was tried and cannot be written). `NOT_WANTED` is never on a lookup; it is the light endpoint's
+  answer for a word the dictionary would not write.
+- `GET /public/discover/wanted/{language}?entry=` answers the same `{"word", "state"}` and nothing
+  else: no provider call and no record of a lookup. A waiting sheet asks it every six seconds for
+  at most five minutes and makes one full lookup when it says `WRITTEN`. The provider's
+  translation, where there is one, is shown meanwhile.
+- Both clients: the web Discover page and the mobile lookup sheet and reader's word sheet wait and
+  show the entry by themselves; the web reader's word card only says the entry is being written.
+- The ceiling is the service's: 300 words handed to the writers in a day
+  (`WANTED_DAILY_ALLOWANCE`), whoever asks. Measured locally, a word was on the screen 23 s after
+  the lookup for $0.0088.
+
+**Not built yet.** Step 3: a cheap model's verdict on spellings Wiktionary does not know, and a
+rule for who may ask (a guest's lookups and a member's count the same today).
 
 ## One dictionary for both environments
 

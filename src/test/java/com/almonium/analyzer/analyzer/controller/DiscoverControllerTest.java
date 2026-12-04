@@ -17,7 +17,9 @@ import com.almonium.analyzer.analyzer.service.FrequencyService;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.learning.lexicon.dto.response.LexiconMiss;
 import com.almonium.learning.lexicon.dto.response.LexiconSuggestion;
+import com.almonium.learning.lexicon.dto.response.Wanted;
 import com.almonium.learning.lexicon.model.enums.LexiconMissKind;
+import com.almonium.learning.lexicon.model.enums.WantedState;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -162,6 +164,7 @@ class DiscoverControllerTest {
                         Language.FR,
                         List.of(Language.DE),
                         false,
+                        null,
                         null));
 
         mvc.perform(get("/public/discover/lookup/FR/EN").param("entry", "word"))
@@ -194,7 +197,8 @@ class DiscoverControllerTest {
                         new LexiconMiss(
                                 LexiconMissKind.SHORTENED_OR_MISSPELLED,
                                 null,
-                                List.of(new LexiconSuggestion("receive", "VERB", null, null, 4.85)))));
+                                List.of(new LexiconSuggestion("receive", "VERB", null, null, 4.85))),
+                        null));
 
         mvc.perform(get("/public/discover/lookup/EN/UK").param("entry", "recieve"))
                 .andExpect(status().isOk())
@@ -203,5 +207,15 @@ class DiscoverControllerTest {
                 .andExpect(jsonPath("$.miss.word").doesNotExist())
                 .andExpect(jsonPath("$.miss.suggestions[0].headword").value("receive"))
                 .andExpect(jsonPath("$.miss.suggestions[0].pos").value("VERB"));
+    }
+
+    @Test
+    void saysHowTheRequestForAnEntryStands() throws Exception {
+        when(lookupService.wanted("flâneries", Language.FR)).thenReturn(new Wanted("flânerie", WantedState.WRITING));
+
+        mvc.perform(get("/public/discover/wanted/FR").param("entry", "flâneries"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.word").value("flânerie"))
+                .andExpect(jsonPath("$.state").value("WRITING"));
     }
 }

@@ -7,6 +7,7 @@ import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse;
 import com.almonium.learning.lexicon.dto.response.LexiconMiss;
 import com.almonium.learning.lexicon.dto.response.LexiconSuggestion;
 import com.almonium.learning.lexicon.dto.response.SenseHistoryResponse.SenseVersion;
+import com.almonium.learning.lexicon.dto.response.Wanted;
 import com.almonium.learning.lexicon.repository.EntryReportStore.Target;
 import com.almonium.learning.lexicon.repository.SenseComparisonStore.SenseFacts;
 import com.almonium.learning.play.dto.response.HigherLowerWord;
@@ -63,6 +64,11 @@ public class RemoteDictionary implements Dictionary {
     @Override
     public LexiconMiss explain(String language, String text) {
         return ask("explain", language, text);
+    }
+
+    @Override
+    public Wanted want(String language, String text) {
+        return ask("want", language, text);
     }
 
     @Override

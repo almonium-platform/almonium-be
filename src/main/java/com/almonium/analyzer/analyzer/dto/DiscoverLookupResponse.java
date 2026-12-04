@@ -2,6 +2,7 @@ package com.almonium.analyzer.analyzer.dto;
 
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.learning.lexicon.dto.response.LexiconMiss;
+import com.almonium.learning.lexicon.dto.response.Wanted;
 import java.util.List;
 
 /**
@@ -12,7 +13,9 @@ import java.util.List;
  * the one originally asked for; {@code availableLanguages} lists other lexicon languages that also hold the word.
  * {@code miss} is set when the lexicon has no entry for the word in the language asked for, and says what the word
  * is as far as can be told: one not written yet, a name, a misspelling with the entries spelled nearly like it. The
- * old provider's senses, when it has any, stand beside it.
+ * old provider's senses, when it has any, stand beside it. {@code wanted} is set beside a miss of a word not written
+ * yet: the dictionary was asked to write its entry, and this is how that stands. A client that sees it waiting looks
+ * the word up again until the entry is there.
  */
 public record DiscoverLookupResponse(
         String entry,
@@ -28,7 +31,8 @@ public record DiscoverLookupResponse(
         Language requestedLanguage,
         List<Language> availableLanguages,
         boolean scriptMismatch,
-        LexiconMiss miss) {
+        LexiconMiss miss,
+        Wanted wanted) {
 
     public DiscoverLookupResponse(
             String entry,
@@ -55,6 +59,7 @@ public record DiscoverLookupResponse(
                 null,
                 List.of(),
                 false,
+                null,
                 null);
     }
 
@@ -83,6 +88,7 @@ public record DiscoverLookupResponse(
                 null,
                 List.of(),
                 false,
+                null,
                 null);
     }
 }

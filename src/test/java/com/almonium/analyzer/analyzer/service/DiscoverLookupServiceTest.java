@@ -30,7 +30,9 @@ import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.Pronuncia
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.SenseView;
 import com.almonium.learning.lexicon.dto.response.LexiconMiss;
 import com.almonium.learning.lexicon.dto.response.LexiconSuggestion;
+import com.almonium.learning.lexicon.dto.response.Wanted;
 import com.almonium.learning.lexicon.model.enums.LexiconMissKind;
+import com.almonium.learning.lexicon.model.enums.WantedState;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
@@ -142,6 +144,54 @@ class DiscoverLookupServiceTest {
         assertThat(result.senses()).isEmpty();
         assertThat(result.miss()).isEqualTo(misspelled);
         verify(lookupRecorder).record("progarm", Language.EN, Language.UK, AnsweredBy.NOTHING);
+    }
+
+    @Test
+    void asksForTheEntryOfAWordNotWrittenYetAndSaysHowThatStands() {
+        LexiconMiss unwritten = new LexiconMiss(LexiconMissKind.NOT_WRITTEN, "flânerie", List.of());
+        when(dictionary.lookup("fr", "flâneries")).thenReturn(Optional.empty());
+        when(dictionary.explain("fr", "flâneries")).thenReturn(unwritten);
+        when(dictionary.want("fr", "flâneries")).thenReturn(new Wanted("flânerie", WantedState.QUEUED));
+
+        var result = service.lookup("flâneries", null, Language.FR, Language.EN);
+
+        assertThat(result.miss()).isEqualTo(unwritten);
+        assertThat(result.wanted()).isEqualTo(new Wanted("flânerie", WantedState.QUEUED));
+    }
+
+    @Test
+    void asksForNoEntryOfANameOrAMisspelling() {
+        when(dictionary.lookup("en", "progarm")).thenReturn(Optional.empty());
+        when(dictionary.explain("en", "progarm"))
+                .thenReturn(new LexiconMiss(LexiconMissKind.SHORTENED_OR_MISSPELLED, null, List.of()));
+
+        var result = service.lookup("progarm", null, Language.EN, Language.UK);
+
+        assertThat(result.wanted()).isNull();
+        verify(dictionary, never()).want(anyString(), anyString());
+    }
+
+    @Test
+    void keepsTheMissWhenTheEntryCouldNotBeAskedFor() {
+        LexiconMiss unwritten = new LexiconMiss(LexiconMissKind.NOT_WRITTEN, "doomscroll", List.of());
+        when(dictionary.lookup("en", "doomscroll")).thenReturn(Optional.empty());
+        when(dictionary.explain("en", "doomscroll")).thenReturn(unwritten);
+        when(dictionary.want("en", "doomscroll")).thenThrow(new IllegalStateException("the dictionary is away"));
+
+        var result = service.lookup("doomscroll", null, Language.EN, Language.UK);
+
+        assertThat(result.miss()).isEqualTo(unwritten);
+        assertThat(result.wanted()).isNull();
+    }
+
+    @Test
+    void tellsAWaitingSheetHowTheRequestStandsWithoutLookingTheWordUp() {
+        when(dictionary.want("fr", "flâneries")).thenReturn(new Wanted("flânerie", WantedState.WRITING));
+
+        assertThat(service.wanted(" flâneries ", Language.FR)).isEqualTo(new Wanted("flânerie", WantedState.WRITING));
+        assertThat(service.wanted("слово", Language.FR)).isEqualTo(new Wanted(null, WantedState.NOT_WANTED));
+        verify(dictionary, never()).lookup(anyString(), anyString());
+        verify(lookupRecorder, never()).record(anyString(), any(), any(), any());
     }
 
     @Test

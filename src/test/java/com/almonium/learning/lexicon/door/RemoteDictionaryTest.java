@@ -25,7 +25,9 @@ import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.SenseView
 import com.almonium.learning.lexicon.dto.response.LexiconMiss;
 import com.almonium.learning.lexicon.dto.response.LexiconSuggestion;
 import com.almonium.learning.lexicon.dto.response.SenseHistoryResponse.SenseVersion;
+import com.almonium.learning.lexicon.dto.response.Wanted;
 import com.almonium.learning.lexicon.model.enums.LexiconMissKind;
+import com.almonium.learning.lexicon.model.enums.WantedState;
 import com.almonium.learning.lexicon.repository.EntryReportStore.Target;
 import com.almonium.learning.lexicon.repository.SenseComparisonStore.SenseFacts;
 import com.almonium.learning.play.dto.response.HigherLowerWord;
@@ -84,6 +86,12 @@ class RemoteDictionaryTest {
                                 LexiconMissKind.NOT_WRITTEN,
                                 "flânerie",
                                 List.of(new LexiconSuggestion("flâner", "VERB", null, "to stroll", 3.2)))));
+        cases.put(
+                "want",
+                new Case(
+                        d -> d.want("fr", "flâneries"),
+                        Arrays.asList("fr", "flâneries"),
+                        new Wanted("flânerie", WantedState.QUEUED)));
         cases.put(
                 "matchingLanguages",
                 new Case(d -> d.matchingLanguages("en", "Haus"), Arrays.asList("en", "Haus"), List.of("de")));

@@ -12,6 +12,9 @@ import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.learning.lexicon.door.Dictionary;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse;
 import com.almonium.learning.lexicon.dto.response.LexiconMiss;
+import com.almonium.learning.lexicon.dto.response.Wanted;
+import com.almonium.learning.lexicon.model.enums.LexiconMissKind;
+import com.almonium.learning.lexicon.model.enums.WantedState;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -66,6 +69,7 @@ public class DiscoverLookupService {
             senses = mapSenses(entry, translation);
             if (!senses.isEmpty()) {
                 lookupRecorder.record(entry, language, translationLanguage, AnsweredBy.PROVIDER);
+                LexiconMiss miss = explainMiss(entry, language);
                 return new DiscoverLookupResponse(
                         entry,
                         context,
@@ -80,7 +84,8 @@ public class DiscoverLookupService {
                         null,
                         List.of(),
                         false,
-                        explainMiss(entry, language));
+                        miss,
+                        want(entry, language, miss));
             }
         }
 
@@ -95,6 +100,7 @@ public class DiscoverLookupService {
         if (scriptMatches) {
             lookupRecorder.record(entry, language, translationLanguage, AnsweredBy.NOTHING);
         }
+        LexiconMiss miss = scriptMatches ? explainMiss(entry, language) : null;
         return new DiscoverLookupResponse(
                 entry,
                 context,
@@ -109,7 +115,20 @@ public class DiscoverLookupService {
                 null,
                 List.of(),
                 !scriptMatches,
-                scriptMatches ? explainMiss(entry, language) : null);
+                miss,
+                want(entry, language, miss));
+    }
+
+    /**
+     * How the request for a word's entry stands, for a sheet that waits for it. Asking is what keeps a reader's
+     * place: the dictionary counts it, and answers written the moment the entry is published.
+     */
+    public Wanted wanted(String rawEntry, Language language) {
+        String entry = normalizeRequired(rawEntry);
+        if (!LanguageScripts.matches(language, entry)) {
+            return new Wanted(null, WantedState.NOT_WANTED);
+        }
+        return dictionary.want(code(language), entry);
     }
 
     /** What the word is when the lexicon has no entry for it; the sheet is never lost to a failure here. */
@@ -118,6 +137,24 @@ public class DiscoverLookupService {
             return dictionary.explain(code(language), entry);
         } catch (RuntimeException exception) {
             log.warn("Discover miss not explained for {} in {}: {}", loggable(entry), language, exception.getMessage());
+            return null;
+        }
+    }
+
+    /**
+     * A word not written yet is asked for: the dictionary puts it on the list its writer works through, and says how
+     * that stands. Every reader's lookup asks, signed in or not; the dictionary hands its writer no more than a day's
+     * allowance. The sheet is never lost to a failure here.
+     */
+    private Wanted want(String entry, Language language, LexiconMiss miss) {
+        if (miss == null || miss.kind() != LexiconMissKind.NOT_WRITTEN) {
+            return null;
+        }
+        try {
+            Wanted wanted = dictionary.want(code(language), entry);
+            return wanted == null || wanted.state() == WantedState.NOT_WANTED ? null : wanted;
+        } catch (RuntimeException exception) {
+            log.warn("Discover entry not asked for {} in {}: {}", loggable(entry), language, exception.getMessage());
             return null;
         }
     }
@@ -175,6 +212,7 @@ public class DiscoverLookupService {
                 null,
                 List.copyOf(orderedAvailable),
                 !scriptMatches,
+                null,
                 null));
     }
 
@@ -201,6 +239,7 @@ public class DiscoverLookupService {
                 requestedLanguage,
                 availableLanguages,
                 false,
+                null,
                 null);
     }
 
