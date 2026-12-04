@@ -2492,7 +2492,10 @@ host). No writer has a check of its own that decides whether an entry is kept. E
 before that day were given it afterwards from the data repository's history: 195,632 `yoga`, 12
 `almonium`, and 3,895 `cloud` (written by cloud sessions on `claude/*` branches). A writer started
 before that day does not write it, so `lexicon_data_sync.py` names the machine on every record that
-is new where it runs. `lexicon_status.py` counts entries by machine for the Entries page.
+is new where it runs. `lexicon_status.py` counts entries by machine for the Entries page. Each
+machine that writes sums its own entries: a timer runs `lexicon_status.py` on the laptop (a user
+unit) and, since 4 December 2026, on the Oracle host (the infra repository's
+`almonium-lexicon-status.timer`), where production's books dashboard reads the file.
 
 The written file is never touched. The outcome is a record,
 `out/repair/<writer>/<lang>/<headword>.json`: what was wrong, what a rule did, each paid step with
