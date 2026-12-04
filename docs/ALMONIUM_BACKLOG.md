@@ -32,7 +32,7 @@ Two rules that kill most of your scope anxiety:
 | 0.4 | External-cost ledger | M | Table: user_id, feature, provider, model, prompt_version, input_tokens, output_tokens, computed_cost_usd, created_at. Daily rollup per user. Impossible to retrofit, trivial now. |
 | 0.5 | Terms + Privacy that are not placeholders | S | You process payments, chat, analytics, personal data. Current placeholders are a real liability. |
 | 0.6 | Align pricing page with what the backend enforces | S | Remove or implement every promised limit. Today the page promises five things the backend does not model. |
-| 0.7 | Purge leaked credentials from `almonium-book-processor` | S | Untracked backup/SQL files with live-looking tokens. Move out, rotate, add to `.gitignore`. |
+| 0.7 | Purge leaked credentials from `almonium-studio` | S | Untracked backup/SQL files with live-looking tokens. Move out, rotate, add to `.gitignore`. |
 | 0.8 | Verify Backblaze B2 restore path | S | Backups you have never restored are not backups. Do one full restore drill into a scratch DB. |
 
 ---
@@ -90,7 +90,7 @@ diagnose → re-encounter.
 
 | # | Task | Effort | Notes |
 |---|------|--------|-------|
-| 1.25 | Extract NLP into a Python FastAPI service | L | Kills the 500MB Stanford bundle in the JVM. spaCy for DE/EN lemmatization, POS, morphology; `simplemma` for broad-but-shallow coverage. Consolidates with `almonium-book-processor`. |
+| 1.25 | Extract NLP into a Python FastAPI service | L | Kills the 500MB Stanford bundle in the JVM. spaCy for DE/EN lemmatization, POS, morphology; `simplemma` for broad-but-shallow coverage. Consolidates with `almonium-studio`. |
 | 1.26 | Phrase-template matcher | L | AI builds the template once (slots + lemmatized skeleton). Runtime match is lemmatize + wildcard, fully deterministic. Handles "X has got nothing on Y" across tenses and substitutions. |
 
 ---

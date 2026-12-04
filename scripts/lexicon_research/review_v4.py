@@ -75,7 +75,7 @@ AGY = os.environ.get("AGY_BIN") or str(Path.home() / ".local" / "bin" / "agy")
 SEATS = {"reader": "codex:gpt-6-astra:medium:search", "writer": "claude:claude-opus-5-5:high", "judge": "agy:gemini-4-carbon:medium"}
 # The book processor's way into every model (its ai/gateway.py), as a command: one JSON request on standard input, one
 # JSON answer on the last line of standard output, exit 75 when a cap, a paused account or a plan's limit refused.
-GATEWAY = os.environ.get("ALMONIUM_GATEWAY") or str(Path(__file__).resolve().parents[3] / "almonium-book-processor" / "plan-manage")
+GATEWAY = os.environ.get("ALMONIUM_GATEWAY") or str(Path(__file__).resolve().parents[3] / "almonium-studio" / "plan-manage")
 GATEWAY_PROVIDER = {"claude": "claude-code", "codex": "codex", "agy": "antigravity"}
 # The faults the bar counts, and the two senses numbered as one. A reader finds a rarer sense missing or a wording
 # too narrow in half the entries it is shown, hand-checked ones included, so those are looped only when asked for.
