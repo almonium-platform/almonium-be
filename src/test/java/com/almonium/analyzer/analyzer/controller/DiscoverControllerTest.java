@@ -1,7 +1,9 @@
 package com.almonium.analyzer.analyzer.controller;
 
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -15,6 +17,8 @@ import com.almonium.analyzer.analyzer.dto.IpaSegmentResponse;
 import com.almonium.analyzer.analyzer.service.DiscoverLookupService;
 import com.almonium.analyzer.analyzer.service.FrequencyService;
 import com.almonium.analyzer.translator.model.enums.Language;
+import com.almonium.auth.common.service.CurrentMember;
+import com.almonium.learning.book.service.StudioClient;
 import com.almonium.learning.lexicon.dto.response.LexiconMiss;
 import com.almonium.learning.lexicon.dto.response.LexiconSuggestion;
 import com.almonium.learning.lexicon.dto.response.Wanted;
@@ -26,6 +30,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
@@ -37,12 +42,27 @@ class DiscoverControllerTest {
     @Mock
     DiscoverLookupService lookupService;
 
+    @Mock
+    StudioClient studio;
+
+    @Mock
+    CurrentMember member;
+
     MockMvc mvc;
 
     @BeforeEach
     void setUp() {
-        mvc = MockMvcBuilders.standaloneSetup(new DiscoverController(frequencyService, lookupService))
+        mvc = MockMvcBuilders.standaloneSetup(new DiscoverController(frequencyService, lookupService, studio, member))
                 .build();
+    }
+
+    @Test
+    void rejectsLongGuestPassageBeforeDispatch() throws Exception {
+        mvc.perform(post("/public/discover/resolve/FI")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"text\":\"" + "a".repeat(401) + "\"}"))
+                .andExpect(status().isBadRequest());
+        verifyNoInteractions(studio);
     }
 
     @Test

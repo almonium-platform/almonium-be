@@ -122,6 +122,24 @@ public class StudioClient {
         }
     }
 
+    /** Submit or poll the same passage. Studio returns 202 until sense resolution finishes. */
+    public ResponseEntity<JsonNode> resolvePassage(Language language, String text) {
+        HttpHeaders headers = internalHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        try {
+            var result = restTemplate.exchange(
+                    studioUrl + "/internal/resolve/",
+                    HttpMethod.POST,
+                    new HttpEntity<>(Map.of("language", processorCode(language), "text", text), headers),
+                    JsonNode.class);
+            return ResponseEntity.status(result.getStatusCode()).body(result.getBody());
+        } catch (HttpClientErrorException.BadRequest unsupported) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unsupported passage or resolver language");
+        } catch (RestClientException exception) {
+            throw new ApiIntegrationException("studio resolution unavailable", exception);
+        }
+    }
+
     /** The processor speaks lower-case ISO 639-1 codes. */
     static String processorCode(Language language) {
         return language.name().toLowerCase(java.util.Locale.ROOT);

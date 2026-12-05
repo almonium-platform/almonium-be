@@ -6,17 +6,24 @@ import com.almonium.analyzer.analyzer.dto.DiscoverLookupResponse;
 import com.almonium.analyzer.analyzer.service.DiscoverLookupService;
 import com.almonium.analyzer.analyzer.service.FrequencyService;
 import com.almonium.analyzer.translator.model.enums.Language;
+import com.almonium.auth.common.service.CurrentMember;
+import com.almonium.learning.book.service.StudioClient;
 import com.almonium.learning.lexicon.dto.response.Wanted;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
+import tools.jackson.databind.JsonNode;
 
 @Tag(name = "Learning")
 @RestController
@@ -26,6 +33,22 @@ import org.springframework.web.bind.annotation.RestController;
 public class DiscoverController {
     FrequencyService frequencyService;
     DiscoverLookupService discoverLookupService;
+
+    StudioClient studio;
+    CurrentMember member;
+
+    public record Passage(String text) {}
+
+    @PostMapping("/resolve/{lang}")
+    public ResponseEntity<JsonNode> resolve(@PathVariable Language lang, @RequestBody Passage passage) {
+        String text = passage.text();
+        int limit = member.id().isPresent() ? 2000 : 400;
+        if (text == null || text.isBlank() || text.length() > limit) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "Passage must contain 1 to " + limit + " characters");
+        }
+        return studio.resolvePassage(lang, text);
+    }
 
     @GetMapping("/freq/{lang}/")
     public ResponseEntity<Optional<Integer>> search(@PathVariable Language lang, @RequestParam String text) {
