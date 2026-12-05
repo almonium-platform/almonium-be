@@ -48,7 +48,13 @@ public class DiscoverController {
      */
     @GetMapping("/wanted/{lang}")
     public ResponseEntity<Wanted> wanted(
-            @PathVariable Language lang, @RequestParam String entry, @RequestParam(defaultValue = "0") int wait) {
-        return ResponseEntity.ok(discoverLookupService.wanted(entry, lang, wait));
+            @PathVariable Language lang,
+            @RequestParam String entry,
+            @RequestParam(defaultValue = "0") int wait,
+            @RequestParam(required = false) String after) {
+        return ResponseEntity.ok(
+                after == null
+                        ? discoverLookupService.wanted(entry, lang, wait)
+                        : discoverLookupService.wanted(entry, lang, wait, after));
     }
 }

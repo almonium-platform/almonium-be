@@ -127,11 +127,18 @@ public class DiscoverLookupService {
      * the moment the entry is published, so the sheet is told and does not ask on a timer.
      */
     public Wanted wanted(String rawEntry, Language language, int waitSeconds) {
+        return wanted(rawEntry, language, waitSeconds, null);
+    }
+
+    public Wanted wanted(String rawEntry, Language language, int waitSeconds, String phase) {
         String entry = normalizeRequired(rawEntry);
         if (!LanguageScripts.matches(language, entry)) {
             return new Wanted(null, WantedState.NOT_WANTED);
         }
-        return entryWait.standing(code(language), entry, Duration.ofSeconds(Math.max(0, waitSeconds)));
+        var duration = Duration.ofSeconds(Math.max(0, waitSeconds));
+        return phase == null
+                ? entryWait.standing(code(language), entry, duration)
+                : entryWait.standing(code(language), entry, duration, phase);
     }
 
     /** What the word is when the lexicon has no entry for it; the sheet is never lost to a failure here. */

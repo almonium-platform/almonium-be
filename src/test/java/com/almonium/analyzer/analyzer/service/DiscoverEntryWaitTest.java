@@ -30,6 +30,14 @@ class DiscoverEntryWaitTest {
     DiscoverEntryWait wait;
 
     @Test
+    void anObservedPhaseChangeReturnsImmediatelyForTheWaitingReader() {
+        var generating = new Wanted("flânerie", WantedState.WRITING, "GENERATING");
+        when(dictionary.awaited("fr", "flâneries", 0)).thenReturn(generating);
+        assertThat(wait.standing("fr", "flâneries", Duration.ofSeconds(20), "PREPARING"))
+                .isEqualTo(generating);
+    }
+
+    @Test
     void anEntryThatIsThereIsNotWaitedFor() {
         when(dictionary.awaited("fr", "flâneries", 0)).thenReturn(WRITTEN);
 

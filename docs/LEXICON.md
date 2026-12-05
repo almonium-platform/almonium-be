@@ -197,6 +197,8 @@ asks like a member's.
   switched off or at its limit. Measured locally before the live line, a word was on the screen
   23 s after the lookup for $0.0088.
 
+Live status also includes an optional `phase`. A reader sends the last phase (or the coarse state) as `after` on its held status request. A change since that observation returns immediately. The queue is durable in PostgreSQL. On claim the phase is PREPARING; a model call can report GENERATING, followed by CHECKING and PUBLISHING, and the entry's committed publication yields WRITTEN. A transient failure yields QUEUED with RETRYING and is retried with backoff. Explicit editorial refusals alone yield FAILED. Only subscribers to that language and canonical word are woken. Readers can see a later phase directly when a fast stage finished between observations.
+
 **Not built yet.** Step 3: a cheap model's verdict on spellings Wiktionary does not know, and a
 rule for who may ask (a guest's lookups and a member's count the same today).
 

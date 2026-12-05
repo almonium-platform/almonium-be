@@ -99,6 +99,12 @@ class RemoteDictionaryTest {
                         Arrays.asList("fr", "flâneries", 10),
                         new Wanted("flânerie", WantedState.WRITING)));
         cases.put(
+                "awaitedSince",
+                new Case(
+                        d -> d.awaitedSince("fr", "flâneries", 10, "PREPARING"),
+                        Arrays.asList("fr", "flâneries", 10, "PREPARING"),
+                        new Wanted("flânerie", WantedState.WRITING, "GENERATING")));
+        cases.put(
                 "matchingLanguages",
                 new Case(d -> d.matchingLanguages("en", "Haus"), Arrays.asList("en", "Haus"), List.of("de")));
         cases.put(

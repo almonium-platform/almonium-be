@@ -32,8 +32,15 @@ public class DiscoverEntryWait {
     private final Semaphore held = new Semaphore(HELD_AT_ONCE);
 
     public Wanted standing(String language, String entry, Duration atMost) {
+        return standing(language, entry, atMost, null);
+    }
+
+    public Wanted standing(String language, String entry, Duration atMost, String phase) {
         Wanted wanted = dictionary.awaited(language, entry, 0);
         Duration longest = atMost.compareTo(LONGEST) > 0 ? LONGEST : atMost;
+        if (phase != null
+                && wanted != null
+                && !phase.equals(wanted.phase() == null ? wanted.state().name() : wanted.phase())) return wanted;
         if (!unsettled(wanted) || longest.isZero() || longest.isNegative() || !held.tryAcquire()) {
             return wanted;
         }
@@ -46,8 +53,11 @@ public class DiscoverEntryWait {
                 }
                 long asked = System.nanoTime();
                 int seconds = (int) Math.clamp(Duration.ofNanos(left).toSeconds(), 1, ONE_QUESTION);
-                wanted = dictionary.awaited(language, entry, seconds);
-                if (System.nanoTime() - asked < NOT_HELD.toNanos()) {
+                var previous = wanted;
+                wanted = phase == null
+                        ? dictionary.awaited(language, entry, seconds)
+                        : dictionary.awaitedSince(language, entry, seconds, phase);
+                if (!previous.equals(wanted) || System.nanoTime() - asked < NOT_HELD.toNanos()) {
                     break;
                 }
             }

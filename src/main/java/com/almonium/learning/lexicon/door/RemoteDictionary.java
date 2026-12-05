@@ -77,6 +77,11 @@ public class RemoteDictionary implements Dictionary {
     }
 
     @Override
+    public Wanted awaitedSince(String language, String text, int seconds, String phase) {
+        return ask("awaitedSince", language, text, seconds, phase);
+    }
+
+    @Override
     public List<String> matchingLanguages(String excludedLanguage, String text) {
         return ask("matchingLanguages", excludedLanguage, text);
     }
