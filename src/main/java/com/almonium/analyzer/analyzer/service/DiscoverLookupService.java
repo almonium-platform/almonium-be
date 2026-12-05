@@ -49,6 +49,11 @@ public class DiscoverLookupService {
 
     public DiscoverLookupResponse lookup(
             String rawEntry, String rawContext, Language language, Language translationLanguage) {
+        return lookup(rawEntry, rawContext, language, translationLanguage, true);
+    }
+
+    public DiscoverLookupResponse lookup(
+            String rawEntry, String rawContext, Language language, Language translationLanguage, boolean requestEntry) {
         String entry = normalizeRequired(rawEntry);
         String context = normalizeOptional(rawContext);
         boolean scriptMatches = LanguageScripts.matches(language, entry);
@@ -87,7 +92,7 @@ public class DiscoverLookupService {
                         List.of(),
                         false,
                         miss,
-                        want(entry, language, miss));
+                        requestEntry ? want(entry, language, miss) : null);
             }
         }
 
@@ -118,7 +123,7 @@ public class DiscoverLookupService {
                 List.of(),
                 !scriptMatches,
                 miss,
-                want(entry, language, miss));
+                requestEntry ? want(entry, language, miss) : null);
     }
 
     /**

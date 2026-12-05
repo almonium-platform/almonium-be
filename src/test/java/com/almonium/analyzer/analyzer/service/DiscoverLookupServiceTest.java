@@ -165,6 +165,16 @@ class DiscoverLookupServiceTest {
     }
 
     @Test
+    void anIndexOnlySelectionReturnsTheMissWithoutRequestingAWriter() {
+        LexiconMiss miss = new LexiconMiss(LexiconMissKind.NOT_WRITTEN, "to the", List.of());
+        when(dictionary.explain("en", "to the")).thenReturn(miss);
+        var result = service.lookup("to the", null, Language.EN, Language.UK, false);
+        assertThat(result.miss()).isEqualTo(miss);
+        assertThat(result.wanted()).isNull();
+        verify(dictionary, never()).want(anyString(), anyString());
+    }
+
+    @Test
     void asksForNoEntryOfANameOrAMisspelling() {
         when(dictionary.lookup("en", "progarm")).thenReturn(Optional.empty());
         when(dictionary.explain("en", "progarm"))

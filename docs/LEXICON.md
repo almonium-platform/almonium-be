@@ -340,3 +340,13 @@ backend reads production's studio, which announced its library to it once (`mana
 announce_library`, 533 editions), and staging's studio is no longer deployed. What staging's studio
 had stored (database `almonium_books_staging`, its roles and vhost, `/home/almonium/books/staging`)
 is left on the server for the owner to drop.
+
+## Discover autocomplete
+
+The public suggestions endpoint accepts two- and three-letter language codes, including languages
+without a writing list. The dictionary combines published headwords, aliases and forms with the
+studio's offline prefix index. Each suggestion carries `availability`. A spelling with an entry
+the dictionary can serve is `SERVED_BY_LEXICON`. A spelling on a studio headword list that still
+needs a published entry is `APPROVED_UNWRITTEN`. Other indexed spellings are `INDEX_NOT_APPROVED`.
+The web client selects these last rows with `requestEntry=false` on Discover lookup. Normal
+translation and dictionary fallbacks still apply. Suggestion requests themselves only read the dictionary.
