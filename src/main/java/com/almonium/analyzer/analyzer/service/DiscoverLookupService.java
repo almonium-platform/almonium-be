@@ -287,7 +287,7 @@ public class DiscoverLookupService {
                 frequency,
                 senses,
                 FrenchSixPronunciation.mark(
-                        language, entry, context, senseId, senses, lexiconMapper.toPronunciations(found)),
+                        dictionary, language, entry, context, senseId, senses, lexiconMapper.toPronunciations(found)),
                 lexiconMapper.toHomophones(found),
                 lexiconMapper.toLexemes(found),
                 requestedLanguage,
