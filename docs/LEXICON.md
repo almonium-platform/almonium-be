@@ -174,7 +174,7 @@ asks like a member's.
   own writer and publishes it at once; the publication closes the request. The studio's
   `docs/LEXICON.md`, "Entries written on request", has that side.
 - `state` is `QUEUED` (in line), `WRITING` (a writer has it), `WRITTEN` (the entry is there: look
-  it up again), `LATER` (today's allowance is used; it will be written, not now), `FAILED` (it
+  it up again), `LATER` (no longer answered: it stood for the daily allowance, removed on 5 December 2026; the clients show its wording themselves when a wait outlasts five minutes), `FAILED` (it
   was tried and cannot be written). `NOT_WANTED` is never on a lookup; it is the light endpoint's
   answer for a word the dictionary would not write.
 - `GET /public/discover/wanted/{language}?entry=` answers the same `{"word", "state"}` and nothing
@@ -191,9 +191,11 @@ asks like a member's.
   before the next (three after a failed one).
 - Both clients: the web Discover page and the mobile lookup sheet and reader's word sheet wait and
   show the entry by themselves; the web reader's word card only says the entry is being written.
-- The ceiling is the service's: 300 words handed to the writers in a day
-  (`WANTED_DAILY_ALLOWANCE`), whoever asks. Measured locally, a word was on the screen 23 s after
-  the lookup for $0.0088.
+- There is no ceiling by the day. The service's allowance of 300 words was removed on 5 December
+  2026 at the owner's word; what bounds the pace is the writer's places (three at once on the
+  host, some 18 words a minute) and the studio's gateway, which holds a call when a plan is
+  switched off or at its limit. Measured locally before the live line, a word was on the screen
+  23 s after the lookup for $0.0088.
 
 **Not built yet.** Step 3: a cheap model's verdict on spellings Wiktionary does not know, and a
 rule for who may ask (a guest's lookups and a member's count the same today).
