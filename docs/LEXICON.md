@@ -411,7 +411,7 @@ The publisher currently looks up the destination by language, lemma, part of spe
 
 ### Preserve sense identity through editorial changes
 
-Cards, book occurrences and reports refer to a sense by UUID. Ingest currently matches definitions by exact wording and then word overlap. A rewrite from “a firm promise” to “an assurance that you will do something” can lose the ID despite preserving the meaning. Similar sibling definitions can inherit each other's IDs. Before bulk cleanup, let a targeted edit identify the sense it revises and flag uncertain matches, splits and merges for review before publishing.
+Cards, book occurrences and reports refer to a sense by UUID. Studio binds reviewed definition edits to the existing UUID and the wording the reviewer saw. Rebuilding the entry preserves that identity even after a complete rephrase. Whole-entry rewrites still use exact wording and then word overlap. Before a bulk rewrite, review uncertain matches, splits and merges explicitly.
 
 ### Pilot phrase and pattern recall in Review
 
