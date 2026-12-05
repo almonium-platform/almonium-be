@@ -124,7 +124,13 @@ public class PublishedBookContentService {
             String blockType = block.path("block_type").asString();
             String blockText = block.path("text").asString();
             if (!("heading".equals(blockType) && blockText.equals(chapterTitle))) {
-                appendBlock(html, blockType, blockText, block.path("notes"), block.path("sense_spans"));
+                appendBlock(
+                        html,
+                        blockType,
+                        blockText,
+                        block.path("notes"),
+                        block.path("sense_spans"),
+                        block.path("character_mentions"));
             }
         }
         if (chapter >= 0) html.append("</section>");
@@ -193,8 +199,9 @@ public class PublishedBookContentService {
                 .append("</h2>");
     }
 
-    private void appendBlock(StringBuilder html, String type, String text, JsonNode notes, JsonNode spans) {
-        String rendered = textWithNotes(text, notes, spans, 0, text.codePointCount(0, text.length()));
+    private void appendBlock(
+            StringBuilder html, String type, String text, JsonNode notes, JsonNode spans, JsonNode characters) {
+        String rendered = textWithNotes(text, notes, spans, characters, 0, text.codePointCount(0, text.length()));
         if ("heading".equals(type)) html.append("<h3>").append(rendered).append("</h3>");
         else if ("blockquote".equals(type))
             html.append("<blockquote>").append(rendered).append("</blockquote>");
@@ -236,10 +243,11 @@ public class PublishedBookContentService {
 
     private String sentenceText(JsonNode block, String side, String text, JsonNode notes) {
         JsonNode spans = block.path(side + "_sense_spans");
+        JsonNode characters = block.path(side + "_character_mentions");
         JsonNode sentences = block.path(side + "_sentences");
         JsonNode groups = block.path("sentence_alignment");
         if (!validSentenceMapping(block))
-            return textWithNotes(text, notes, spans, 0, text.codePointCount(0, text.length()));
+            return textWithNotes(text, notes, spans, characters, 0, text.codePointCount(0, text.length()));
         StringBuilder html = new StringBuilder();
         int cursor = 0;
         int length = text.codePointCount(0, text.length());
@@ -265,7 +273,7 @@ public class PublishedBookContentService {
                         .append(matched)
                         .append("\">");
             }
-            html.append(textWithNotes(text, notes, spans, start, end));
+            html.append(textWithNotes(text, notes, spans, characters, start, end));
             if (matched >= 0) html.append("</span>");
             cursor = end;
         }
@@ -300,8 +308,8 @@ public class PublishedBookContentService {
         return html.append(escapedText(codePointSlice(text, cursor, end))).toString();
     }
 
-    private String textWithNotes(String text, JsonNode notes, JsonNode spans, int start, int end) {
-        if (!notes.isArray() || notes.isEmpty()) return textWithSenses(text, spans, start, end);
+    private String textWithNotes(String text, JsonNode notes, JsonNode spans, JsonNode characters, int start, int end) {
+        if (!notes.isArray() || notes.isEmpty()) return textWithCharacters(text, spans, characters, start, end);
         StringBuilder html = new StringBuilder();
         int cursor = start;
         for (JsonNode note : notes) {
@@ -316,7 +324,7 @@ public class PublishedBookContentService {
                     || body.isBlank()
                     || body.length() > 500
                     || !codePointSlice(text, noteStart, noteEnd).equals(quote)) continue;
-            html.append(textWithSenses(text, spans, cursor, noteStart));
+            html.append(textWithCharacters(text, spans, characters, cursor, noteStart));
             html.append("<span class=\"almonium-gloss\" role=\"button\" tabindex=\"0\" data-gloss-note=\"")
                     .append(HtmlUtils.htmlEscape(body))
                     .append("\">")
@@ -324,8 +332,49 @@ public class PublishedBookContentService {
                     .append("</span>");
             cursor = noteEnd;
         }
-        html.append(textWithSenses(text, spans, cursor, end));
+        html.append(textWithCharacters(text, spans, characters, cursor, end));
         return html.toString();
+    }
+
+    private String textWithCharacters(String text, JsonNode spans, JsonNode characters, int start, int end) {
+        if (!characters.isArray() || characters.isEmpty()) return textWithSenses(text, spans, start, end);
+        StringBuilder html = new StringBuilder();
+        int cursor = start;
+        for (JsonNode mention : characters) {
+            if (!mention.path("start").isInt() || !mention.path("end").isInt()) continue;
+            int from = mention.path("start").asInt();
+            int to = mention.path("end").asInt();
+            String name = mention.path("name").asString("");
+            String body = mention.path("reminder").asString("");
+            if (from < cursor
+                    || to <= from
+                    || to > end
+                    || name.isBlank()
+                    || name.length() > 120
+                    || body.isBlank()
+                    || body.length() > 800
+                    || splitsSense(spans, from, to)) continue;
+            html.append(textWithSenses(text, spans, cursor, from))
+                    .append("<span class=\"almonium-character\" role=\"button\" tabindex=\"0\" data-character-name=\"")
+                    .append(HtmlUtils.htmlEscape(name))
+                    .append("\" data-character-reminder=\"")
+                    .append(HtmlUtils.htmlEscape(body))
+                    .append("\">")
+                    .append(textWithSenses(text, spans, from, to))
+                    .append("</span>");
+            cursor = to;
+        }
+        return html.append(textWithSenses(text, spans, cursor, end)).toString();
+    }
+
+    private boolean splitsSense(JsonNode spans, int start, int end) {
+        if (!spans.isArray()) return false;
+        for (JsonNode span : spans) {
+            int from = span.path("start").asInt(-1);
+            int to = span.path("end").asInt(-1);
+            if ((from < start && start < to) || (from < end && end < to)) return true;
+        }
+        return false;
     }
 
     /** Never render a clickable sentence whose opposite side cannot carry its counterpart. */

@@ -160,6 +160,49 @@ class PublishedBookContentServiceTest {
     }
 
     @Test
+    void rendersCharacterMentionsAtUnicodeOffsetsAndKeepsGlossesIndependent() throws Exception {
+        JsonNode[] blocks = objectMapper.readValue("""
+                [{"chapter":11,"block_type":"paragraph","text":"🙂 Viktor and Henry.",
+                  "character_mentions":[
+                    {"start":2,"end":8,"name":"Viktor","reminder":"His <friend> & companion."},
+                    {"start":13,"end":18,"name":"Henry","reminder":"Overlaps the gloss."},
+                    {"start":19,"end":400,"name":"Invalid","reminder":"Outside the text."}],
+                  "sense_spans":[{"start":2,"end":8,"senseId":"12345678-1234-1234-1234-123456789abc"}],
+                  "notes":[{"start":13,"end":18,"quote":"Henry","body":"A name."}]}]
+                """, JsonNode[].class);
+        when(restTemplate.getForObject(anyString(), eq(JsonNode[].class), any(Object[].class)))
+                .thenReturn(blocks);
+        String html = new String(service.textFor(new Book()), StandardCharsets.UTF_8);
+        assertThat(html)
+                .contains(
+                        "🙂 <span class=\"almonium-character\" role=\"button\" tabindex=\"0\"",
+                        "data-character-name=\"Viktor\"",
+                        "data-character-reminder=\"His &lt;friend&gt; &amp; companion.\"",
+                        "<span data-sense-id=\"12345678-1234-1234-1234-123456789abc\">Viktor</span></span>",
+                        "data-gloss-note=\"A name.\">Henry</span>")
+                .doesNotContain("Overlaps the gloss", "Outside the text");
+    }
+
+    @Test
+    void carriesTheCompanionCastInsideTheAlignedSentence() {
+        JsonNode payload = objectMapper.readTree("""
+                {"primary_language":"en","secondary_language":"uk","blocks":[{
+                "chapter":12,"sequence":1,"block_type":"paragraph",
+                "primary_text":"Victor went.","secondary_text":"Віктор ішов.",
+                "primary_sentences":[{"start":0,"end":12}],"secondary_sentences":[{"start":0,"end":12}],
+                "sentence_alignment":[{"primary":[0],"secondary":[0],"certain":true}],
+                "secondary_character_mentions":[{"start":0,"end":6,"name":"Віктор","reminder":"Друг Генрі."}]}]}
+                """);
+        when(restTemplate.getForObject(anyString(), eq(JsonNode.class), any(Object[].class)))
+                .thenReturn(payload);
+        assertThat(new String(service.parallelTextFor(new Book(), new Book()), StandardCharsets.UTF_8))
+                .contains(
+                        "data-alignment=\"12-1-0\"><span class=\"almonium-character\"",
+                        "data-character-name=\"Віктор\"",
+                        "data-character-reminder=\"Друг Генрі.\">Віктор</span>");
+    }
+
+    @Test
     void rendersOnlyValidEscapedGlossAnchors() throws Exception {
         JsonNode[] blocks = objectMapper.readValue("""
                 [{"chapter":1,"chapter_title":"One","block_type":"paragraph","text":"An eyry stood here.",

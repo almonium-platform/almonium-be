@@ -207,3 +207,11 @@ durationMs, status, url}]`, verified clips first, where `url` is the path
 `/public/lexicon/clips/{id}` for the client to prepend its API base to;
 `capabilities.ipaAudio` is true when any pronunciation of the lexeme has a
 verified clip.
+
+## Character mentions
+
+Studio resolves exact names and aliases from the approved cast for each edition.
+Only cards unlocked strictly before the displayed chapter can match. The API
+embeds escaped character details in the existing reader HTML, using the same
+Unicode offsets as dictionary spans. Both readers open the same reminder.
+Book access and country checks apply through the existing text endpoints.
