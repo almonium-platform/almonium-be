@@ -65,6 +65,8 @@ repositories are available at:
   Compose templates, Traefik, PostgreSQL/PgBouncer, RabbitMQ, encrypted runtime
   configuration, and deployment playbooks. Read its `AGENTS.md` before making
   changes there and commit coordinated changes separately in each repository.
+  The Grafana alert rules and dashboards live there too (`grafana/`); its
+  `AGENTS.md`, "Grafana alerts and dashboards", says how to change them.
 - `../almonium-mobile`: the Expo SDK 54 React Native client for iOS and
   Android. It consumes this API with Firebase ID-token bearer authentication,
   while the Angular browser client uses the Secure, HttpOnly session-cookie
