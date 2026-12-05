@@ -12,6 +12,9 @@ before changing the `learning/lexicon` package. The dictionary's entries are
 not made here: the shapes, the prompts and the writers are the studio's
 (`../almonium-studio`, `lexicon/` and its `docs/LEXICON.md`).
 
+Read `docs/CARDGAME.md` before changing the card game. It documents the
+client wire contract and the rules implemented by the engine.
+
 ## Answer first, then build
 
 When the owner's message asks a question, answer it before doing anything

@@ -221,3 +221,5 @@ databaseChangeLog:
       file: db/changelog/changes/patches/20261120-seed-lang-pair-translators.yaml
   - include:
       file: db/changelog/changes/patches/20261204-drop-old-dictionary-schema.yaml
+  - include:
+      file: db/changelog/changes/patches/20261202-cardgame.yaml
