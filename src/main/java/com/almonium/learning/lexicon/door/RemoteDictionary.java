@@ -72,6 +72,16 @@ public class RemoteDictionary implements Dictionary {
     }
 
     @Override
+    public Wanted requestEntry(String language, String text) {
+        return ask("requestEntry", language, text);
+    }
+
+    @Override
+    public boolean recognizes(String language, String text) {
+        return ask("recognizes", language, text);
+    }
+
+    @Override
     public Wanted awaited(String language, String text, int seconds) {
         return ask("awaited", language, text, seconds);
     }

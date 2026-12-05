@@ -13,7 +13,6 @@ import com.almonium.learning.lexicon.door.Dictionary;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse;
 import com.almonium.learning.lexicon.dto.response.LexiconMiss;
 import com.almonium.learning.lexicon.dto.response.Wanted;
-import com.almonium.learning.lexicon.model.enums.LexiconMissKind;
 import com.almonium.learning.lexicon.model.enums.WantedState;
 import java.time.Duration;
 import java.util.ArrayList;
@@ -62,6 +61,7 @@ public class DiscoverLookupService {
         TranslationCardDto translation = null;
         List<DiscoverSenseResponse> senses = List.of();
 
+        LexiconMiss miss = null;
         if (scriptMatches) {
             frequency = frequencyResponse(entry, language);
             Optional<LexiconEntryResponse> lexiconEntry = dictionary.lookup(code(language), entry);
@@ -72,11 +72,11 @@ public class DiscoverLookupService {
                         entry, context, language, translationLanguage, frequency, found, null, List.of());
             }
 
+            miss = explainMiss(entry, language);
             translation = lookupTranslation(entry, language, translationLanguage);
             senses = mapSenses(entry, translation);
             if (!senses.isEmpty()) {
                 lookupRecorder.record(entry, language, translationLanguage, AnsweredBy.PROVIDER);
-                LexiconMiss miss = explainMiss(entry, language);
                 return new DiscoverLookupResponse(
                         entry,
                         context,
@@ -96,7 +96,7 @@ public class DiscoverLookupService {
             }
         }
 
-        if (context == null) {
+        if (context == null && (miss == null || miss.generation() == null)) {
             Optional<DiscoverLookupResponse> redirected =
                     resolveCrossLanguageMiss(entry, language, translationLanguage, frequency, scriptMatches);
             if (redirected.isPresent()) {
@@ -107,7 +107,6 @@ public class DiscoverLookupService {
         if (scriptMatches) {
             lookupRecorder.record(entry, language, translationLanguage, AnsweredBy.NOTHING);
         }
-        LexiconMiss miss = scriptMatches ? explainMiss(entry, language) : null;
         return new DiscoverLookupResponse(
                 entry,
                 context,
@@ -156,13 +155,9 @@ public class DiscoverLookupService {
         }
     }
 
-    /**
-     * A word not written yet is asked for: the dictionary puts it on the list its writer works through, and says how
-     * that stands. Every reader's lookup asks, signed in or not; the dictionary hands its writer no more than a day's
-     * allowance. The sheet is never lost to a failure here.
-     */
+    /** Ordinary lookups request only the dictionary's exact approved headwords. */
     private Wanted want(String entry, Language language, LexiconMiss miss) {
-        if (miss == null || miss.kind() != LexiconMissKind.NOT_WRITTEN) {
+        if (miss == null || miss.generation() != LexiconMiss.Generation.APPROVED) {
             return null;
         }
         try {

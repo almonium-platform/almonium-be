@@ -153,7 +153,8 @@ class DiscoverLookupServiceTest {
 
     @Test
     void asksForTheEntryOfAWordNotWrittenYetAndSaysHowThatStands() {
-        LexiconMiss unwritten = new LexiconMiss(LexiconMissKind.NOT_WRITTEN, "flânerie", List.of());
+        LexiconMiss unwritten =
+                new LexiconMiss(LexiconMissKind.NOT_WRITTEN, "flânerie", List.of(), LexiconMiss.Generation.APPROVED);
         when(dictionary.lookup("fr", "flâneries")).thenReturn(Optional.empty());
         when(dictionary.explain("fr", "flâneries")).thenReturn(unwritten);
         when(dictionary.want("fr", "flâneries")).thenReturn(new Wanted("flânerie", WantedState.QUEUED));
@@ -175,6 +176,17 @@ class DiscoverLookupServiceTest {
     }
 
     @Test
+    void aTypedIndexOnlyWordOffersTheExplicitActionWithoutRequestingAWriter() {
+        var miss =
+                new LexiconMiss(LexiconMissKind.NOT_WRITTEN, "look upon", List.of(), LexiconMiss.Generation.ON_DEMAND);
+        when(dictionary.explain("en", "look upon")).thenReturn(miss);
+        var result = service.lookup("look upon", null, Language.EN, Language.UK);
+        assertThat(result.miss()).isEqualTo(miss);
+        assertThat(result.wanted()).isNull();
+        verify(dictionary, never()).want(anyString(), anyString());
+    }
+
+    @Test
     void asksForNoEntryOfANameOrAMisspelling() {
         when(dictionary.lookup("en", "progarm")).thenReturn(Optional.empty());
         when(dictionary.explain("en", "progarm"))
@@ -188,7 +200,8 @@ class DiscoverLookupServiceTest {
 
     @Test
     void keepsTheMissWhenTheEntryCouldNotBeAskedFor() {
-        LexiconMiss unwritten = new LexiconMiss(LexiconMissKind.NOT_WRITTEN, "doomscroll", List.of());
+        LexiconMiss unwritten =
+                new LexiconMiss(LexiconMissKind.NOT_WRITTEN, "doomscroll", List.of(), LexiconMiss.Generation.APPROVED);
         when(dictionary.lookup("en", "doomscroll")).thenReturn(Optional.empty());
         when(dictionary.explain("en", "doomscroll")).thenReturn(unwritten);
         when(dictionary.want("en", "doomscroll")).thenThrow(new IllegalStateException("the dictionary is away"));

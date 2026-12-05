@@ -33,6 +33,13 @@ public class LexiconOpenController {
 
     private final Dictionary dictionary;
 
+    @GetMapping("/{language}/recognized")
+    public boolean recognizes(
+            @PathVariable @Pattern(regexp = "^[a-z]{2,3}$") String language,
+            @RequestParam @NotBlank @Size(max = 200) String text) {
+        return dictionary.recognizes(language, text.strip().replaceAll("\\s+", " "));
+    }
+
     @GetMapping("/{language}/entries")
     public ResponseEntity<LexiconEntryResponse> entries(
             @PathVariable @Pattern(regexp = "^[a-z]{2}$") String language,

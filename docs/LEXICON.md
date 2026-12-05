@@ -355,5 +355,11 @@ without a writing list. The dictionary combines published headwords, aliases and
 studio's offline prefix index. Each suggestion carries `availability`. A spelling with an entry
 the dictionary can serve is `SERVED_BY_LEXICON`. A spelling on a studio headword list that still
 needs a published entry is `APPROVED_UNWRITTEN`. Other indexed spellings are `INDEX_NOT_APPROVED`.
-The web client selects these last rows with `requestEntry=false` on Discover lookup. Normal
-translation and dictionary fallbacks still apply. Suggestion requests themselves only read the dictionary.
+Typed and selected words share the same dictionary-side approval check. An approved spelling
+queues on lookup unless the caller explicitly requests a read-only lookup. Discover checks exact
+recognition before routing a longer expression to passage resolution. For an indexed spelling
+whose Wiktionary analysis supplies a writable headword in a writer language, a miss carries
+`generation=ON_DEMAND`. Premium and Unlimited members can explicitly POST that spelling to
+`/lexicon/{language}/requests`. The dictionary rechecks eligibility and uses the same queue and
+publication notifications. Names, fragments, unknown input and unsupported languages have no
+on-demand action. Normal translation and dictionary fallbacks still apply. Suggestion requests themselves only read the dictionary.
