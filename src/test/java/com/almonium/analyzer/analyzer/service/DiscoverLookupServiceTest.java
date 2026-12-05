@@ -284,15 +284,17 @@ class DiscoverLookupServiceTest {
                         new DiscoverPronunciationResponse(
                                 "en-GB",
                                 "/ˈbləʊk/",
+                                null,
                                 "/public/lexicon/clips/" + verifiedClip,
                                 "verified",
                                 null,
                                 List.of(1)),
-                        new DiscoverPronunciationResponse("en-GB", "/bləʊk/", null, null, null, List.of(2)),
-                        new DiscoverPronunciationResponse("en-US", "/ˈbloʊk/", null, null, null, List.of(1)),
+                        new DiscoverPronunciationResponse("en-GB", "/bləʊk/", null, null, null, null, List.of(2)),
+                        new DiscoverPronunciationResponse("en-US", "/ˈbloʊk/", null, null, null, null, List.of(1)),
                         new DiscoverPronunciationResponse(
                                 "en-US",
                                 "/ˈblɔʊk/",
+                                null,
                                 "/public/lexicon/clips/" + doubtfulClip,
                                 "unverified",
                                 null,
@@ -336,11 +338,13 @@ class DiscoverLookupServiceTest {
                         new DiscoverPronunciationResponse(
                                 "en-GB",
                                 "/ˈklɪə/",
+                                null,
                                 "/public/lexicon/clips/" + verifiedClip,
                                 "verified",
                                 null,
                                 List.of(1, 2, 3)),
-                        new DiscoverPronunciationResponse("en-US", "/ˈklɪɹ/", null, null, null, List.of(1, 2, 3)));
+                        new DiscoverPronunciationResponse(
+                                "en-US", "/ˈklɪɹ/", null, null, null, null, List.of(1, 2, 3)));
         assertThat(result.pronunciations().get(0).segments())
                 .containsExactly(
                         new IpaSegmentResponse("/ˈklɪ", false),
@@ -351,6 +355,32 @@ class DiscoverLookupServiceTest {
                         new IpaSegmentResponse("/ˈklɪ", false),
                         new IpaSegmentResponse("ɹ", true),
                         new IpaSegmentResponse("/", false));
+    }
+
+    @Test
+    void preservesDifferentConditionsOnTheSameTranscription() {
+        var contexts = List.of("before a vowel sound", "at the end of a phrase");
+        var readings = contexts.stream()
+                .map(context -> new PronunciationView(
+                        UUID.randomUUID(),
+                        null,
+                        "fr-FR",
+                        1,
+                        "/si/",
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        context,
+                        "provisional",
+                        List.of()))
+                .toList();
+        var numeral = lexeme("six", "NUM", readings, List.of(sense(1, "nombre", "A1", Map.of(), List.of())));
+        var entry = new LexiconEntryResponse("fr", "six", List.of(numeral));
+        assertThat(new DiscoverLexiconMapper().toPronunciations(entry))
+                .extracting(DiscoverPronunciationResponse::context)
+                .containsExactlyElementsOf(contexts);
     }
 
     @Test
@@ -572,7 +602,19 @@ class DiscoverLookupServiceTest {
     private static PronunciationView pronunciation(
             UUID formId, String variety, int rank, String ipa, List<ClipView> clips) {
         return new PronunciationView(
-                UUID.randomUUID(), formId, variety, rank, ipa, null, null, null, null, null, "provisional", clips);
+                UUID.randomUUID(),
+                formId,
+                variety,
+                rank,
+                ipa,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "provisional",
+                clips);
     }
 
     private static ClipView clip(UUID id, String status) {

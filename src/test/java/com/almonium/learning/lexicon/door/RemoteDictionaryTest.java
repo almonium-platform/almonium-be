@@ -257,6 +257,7 @@ class RemoteDictionaryTest {
                 null,
                 null,
                 null,
+                null,
                 "VERIFIED",
                 List.of(new ClipView(
                         UUID.randomUUID(),

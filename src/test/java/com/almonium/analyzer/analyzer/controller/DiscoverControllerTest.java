@@ -69,6 +69,7 @@ class DiscoverControllerTest {
                                 new DiscoverPronunciationResponse(
                                         "en-GB",
                                         "/ˈbləʊk/",
+                                        null,
                                         "/public/lexicon/clips/c1",
                                         "verified",
                                         List.of(
@@ -76,7 +77,8 @@ class DiscoverControllerTest {
                                                 new IpaSegmentResponse("əʊ", true),
                                                 new IpaSegmentResponse("k/", false)),
                                         List.of(1)),
-                                new DiscoverPronunciationResponse("en-US", "/ˈbloʊk/", null, null, null, List.of(1))),
+                                new DiscoverPronunciationResponse(
+                                        "en-US", "/ˈbloʊk/", null, null, null, null, List.of(1))),
                         List.of()));
 
         mvc.perform(get("/public/discover/lookup/EN/UK").param("entry", "bloke").param("context", "A nice bloke."))

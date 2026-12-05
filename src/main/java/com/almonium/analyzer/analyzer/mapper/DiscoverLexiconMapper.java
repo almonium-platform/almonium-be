@@ -186,7 +186,7 @@ public class DiscoverLexiconMapper {
                 .sorted(Comparator.comparing(Said::pronunciation, VARIETY_THEN_RANK))
                 .map(each -> toPronunciation(each.pronunciation(), each.senses()))
                 .forEach(pronunciation -> byVarietyAndIpa.merge(
-                        Arrays.asList(pronunciation.variety(), pronunciation.ipa()),
+                        Arrays.asList(pronunciation.variety(), pronunciation.ipa(), pronunciation.context()),
                         pronunciation,
                         DiscoverLexiconMapper::merged));
         List<DiscoverPronunciationResponse> pronunciations = List.copyOf(byVarietyAndIpa.values());
@@ -250,6 +250,7 @@ public class DiscoverLexiconMapper {
         return new DiscoverPronunciationResponse(
                 pronunciation.variety(),
                 pronunciation.phonemic(),
+                pronunciation.context(),
                 best == null ? null : best.url(),
                 best == null ? null : best.status(),
                 null,

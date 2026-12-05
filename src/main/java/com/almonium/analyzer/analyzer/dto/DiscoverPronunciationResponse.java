@@ -14,16 +14,17 @@ import java.util.List;
 public record DiscoverPronunciationResponse(
         String variety,
         String ipa,
+        String context,
         String clipUrl,
         String clipStatus,
         List<IpaSegmentResponse> segments,
         List<Integer> senses) {
 
     public DiscoverPronunciationResponse withSegments(List<IpaSegmentResponse> segments) {
-        return new DiscoverPronunciationResponse(variety, ipa, clipUrl, clipStatus, segments, senses);
+        return new DiscoverPronunciationResponse(variety, ipa, context, clipUrl, clipStatus, segments, senses);
     }
 
     public DiscoverPronunciationResponse withSenses(List<Integer> senses) {
-        return new DiscoverPronunciationResponse(variety, ipa, clipUrl, clipStatus, segments, senses);
+        return new DiscoverPronunciationResponse(variety, ipa, context, clipUrl, clipStatus, segments, senses);
     }
 }

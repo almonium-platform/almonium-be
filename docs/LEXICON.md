@@ -48,6 +48,7 @@ What the backend does with an entry (`LexiconPublicationService`):
   lexeme by variety, the parts of a multiword, a form's varieties and senses, a reading with its
   notation and the Japanese accent are all kept and all served by
   `GET /public/lexicon/{language}/entries`.
+- **Pronunciation context** travels with each reading through the dictionary and Discover to the web and mobile sheets. Readings with the same variety and IPA stay separate when their conditions differ. Republish entries carrying pronunciation context from the clean JSON to expose it on previously published words.
 - **A region** written as a bare variety (`en-GB`) is stored as only there.
 - **A spelling the entry answers for** goes to `lexicon.entry_alias`: the entry's `aliases` (a form
   or a spelling that was asked for as a headword and refused) and the other spellings of its
