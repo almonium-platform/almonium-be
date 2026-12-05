@@ -38,9 +38,7 @@ public class DiscoverEntryWait {
     public Wanted standing(String language, String entry, Duration atMost, String phase) {
         Wanted wanted = dictionary.awaited(language, entry, 0);
         Duration longest = atMost.compareTo(LONGEST) > 0 ? LONGEST : atMost;
-        if (phase != null
-                && wanted != null
-                && !phase.equals(wanted.phase() == null ? wanted.state().name() : wanted.phase())) return wanted;
+        if (phase != null && wanted != null && !wanted.matchesObservation(phase)) return wanted;
         if (!unsettled(wanted) || longest.isZero() || longest.isNegative() || !held.tryAcquire()) {
             return wanted;
         }

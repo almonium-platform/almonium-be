@@ -201,6 +201,12 @@ asks like a member's.
 
 Live status also includes an optional `phase`. A reader sends the last phase (or the coarse state) as `after` on its held status request. A change since that observation returns immediately. The queue is durable in PostgreSQL. On claim the phase is PREPARING; a model call can report GENERATING, followed by CHECKING and PUBLISHING, and the entry's committed publication yields WRITTEN. A transient failure yields QUEUED with RETRYING and is retried with backoff. Explicit editorial refusals alone yield FAILED. Only subscribers to that language and canonical word are woken. Readers can see a later phase directly when a fast stage finished between observations.
 
+When the Claude writer emits a complete sense, web and mobile can show its definition and example
+under “Draft preview” while the entry is being written. The wanted response carries the latest
+snapshot in `draft`. A waiting client that has seen it sends `phase/draft.revision` as `after`, so
+another sense can wake it during the same phase. Retries clear the old draft. Once publication
+commits, the usual lookup replaces the preview with the checked entry.
+
 **Not built yet.** Step 3: a cheap model's verdict on spellings Wiktionary does not know, and a
 rule for who may ask (a guest's lookups and a member's count the same today).
 
