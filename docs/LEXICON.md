@@ -363,3 +363,7 @@ whose Wiktionary analysis supplies a writable headword in a writer language, a m
 `/lexicon/{language}/requests`. The dictionary rechecks eligibility and uses the same queue and
 publication notifications. Names, fragments, unknown input and unsupported languages have no
 on-demand action. Normal translation and dictionary fallbacks still apply. Suggestion requests themselves only read the dictionary.
+
+## Book word lookups
+
+Published book text can carry a saved dictionary sense for a particular occurrence. Studio checks the chapter fingerprint before serving the ranges. The backend embeds each confirmed range in the reader HTML as a span with `data-sense-id`. Web and mobile pass that ID to Discover as `senseId`. Discover resolves its current headword and verifies the entry still contains the sense. Missing matches use the ordinary lookup for the tapped text.

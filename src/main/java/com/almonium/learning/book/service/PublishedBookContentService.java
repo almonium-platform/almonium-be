@@ -7,6 +7,7 @@ import jakarta.persistence.EntityNotFoundException;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
@@ -21,6 +22,9 @@ import tools.jackson.databind.JsonNode;
 @Service
 @RequiredArgsConstructor
 public class PublishedBookContentService {
+    private static final Pattern SENSE_ID =
+            Pattern.compile("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}");
+
     private final RestTemplate restTemplate;
     private final StudioClient processorClient;
 
@@ -114,12 +118,13 @@ public class PublishedBookContentService {
                                         && "heading"
                                                 .equals(block.path("block_type").asString())
                                 ? block.path("text").asString()
-                                : chapterTitle);
+                                : chapterTitle,
+                        blockTextMatchesTitle(block, chapterTitle) ? block.path("sense_spans") : null);
             }
             String blockType = block.path("block_type").asString();
             String blockText = block.path("text").asString();
             if (!("heading".equals(blockType) && blockText.equals(chapterTitle))) {
-                appendBlock(html, blockType, blockText, block.path("notes"));
+                appendBlock(html, blockType, blockText, block.path("notes"), block.path("sense_spans"));
             }
         }
         if (chapter >= 0) html.append("</section>");
@@ -150,7 +155,15 @@ public class PublishedBookContentService {
                 if (chapter >= 0) html.append("</section>");
                 chapter = currentChapter;
                 html.append("<section class=\"chapter\">");
-                appendChapterHeading(html, chapter, chapterTitle);
+                appendChapterHeading(
+                        html,
+                        chapter,
+                        chapterTitle,
+                        "heading".equals(block.path("block_type").asString())
+                                        && chapterTitle.equals(
+                                                block.path("primary_text").asString())
+                                ? block.path("primary_sense_spans")
+                                : null);
             }
             appendParallelBlock(
                     html,
@@ -166,17 +179,22 @@ public class PublishedBookContentService {
         return html.toString().getBytes(StandardCharsets.UTF_8);
     }
 
-    private void appendChapterHeading(StringBuilder html, int chapter, String title) {
+    private boolean blockTextMatchesTitle(JsonNode block, String title) {
+        return "heading".equals(block.path("block_type").asString())
+                && (title.isBlank() || title.equals(block.path("text").asString()));
+    }
+
+    private void appendChapterHeading(StringBuilder html, int chapter, String title, JsonNode spans) {
         String displayTitle = title.isBlank() ? "Chapter " + (chapter + 1) : title;
         html.append("<h2 class=\"chapter-title\" id=\"chapter-")
                 .append(chapter)
                 .append("\">")
-                .append(escapedText(displayTitle))
+                .append(textWithSenses(displayTitle, spans, 0, displayTitle.codePointCount(0, displayTitle.length())))
                 .append("</h2>");
     }
 
-    private void appendBlock(StringBuilder html, String type, String text, JsonNode notes) {
-        String rendered = textWithNotes(text, notes, 0, text.codePointCount(0, text.length()));
+    private void appendBlock(StringBuilder html, String type, String text, JsonNode notes, JsonNode spans) {
+        String rendered = textWithNotes(text, notes, spans, 0, text.codePointCount(0, text.length()));
         if ("heading".equals(type)) html.append("<h3>").append(rendered).append("</h3>");
         else if ("blockquote".equals(type))
             html.append("<blockquote>").append(rendered).append("</blockquote>");
@@ -217,9 +235,11 @@ public class PublishedBookContentService {
     }
 
     private String sentenceText(JsonNode block, String side, String text, JsonNode notes) {
+        JsonNode spans = block.path(side + "_sense_spans");
         JsonNode sentences = block.path(side + "_sentences");
         JsonNode groups = block.path("sentence_alignment");
-        if (!validSentenceMapping(block)) return textWithNotes(text, notes, 0, text.codePointCount(0, text.length()));
+        if (!validSentenceMapping(block))
+            return textWithNotes(text, notes, spans, 0, text.codePointCount(0, text.length()));
         StringBuilder html = new StringBuilder();
         int cursor = 0;
         int length = text.codePointCount(0, text.length());
@@ -245,7 +265,7 @@ public class PublishedBookContentService {
                         .append(matched)
                         .append("\">");
             }
-            html.append(textWithNotes(text, notes, start, end));
+            html.append(textWithNotes(text, notes, spans, start, end));
             if (matched >= 0) html.append("</span>");
             cursor = end;
         }
@@ -257,8 +277,31 @@ public class PublishedBookContentService {
         return text.substring(text.offsetByCodePoints(0, start), text.offsetByCodePoints(0, end));
     }
 
-    private String textWithNotes(String text, JsonNode notes, int start, int end) {
-        if (!notes.isArray() || notes.isEmpty()) return escapedText(codePointSlice(text, start, end));
+    private String textWithSenses(String text, JsonNode spans, int start, int end) {
+        if (spans == null || !spans.isArray() || spans.isEmpty()) return escapedText(codePointSlice(text, start, end));
+        StringBuilder html = new StringBuilder();
+        int cursor = start;
+        for (JsonNode span : spans) {
+            int from = span.path("start").asInt(-1);
+            int to = span.path("end").asInt(-1);
+            String key = span.path("senseId").asString("");
+            if (from < cursor
+                    || to <= from
+                    || to > end
+                    || !SENSE_ID.matcher(key).matches()) continue;
+            html.append(escapedText(codePointSlice(text, cursor, from)))
+                    .append("<span data-sense-id=\"")
+                    .append(HtmlUtils.htmlEscape(key))
+                    .append("\">")
+                    .append(escapedText(codePointSlice(text, from, to)))
+                    .append("</span>");
+            cursor = to;
+        }
+        return html.append(escapedText(codePointSlice(text, cursor, end))).toString();
+    }
+
+    private String textWithNotes(String text, JsonNode notes, JsonNode spans, int start, int end) {
+        if (!notes.isArray() || notes.isEmpty()) return textWithSenses(text, spans, start, end);
         StringBuilder html = new StringBuilder();
         int cursor = start;
         for (JsonNode note : notes) {
@@ -273,15 +316,15 @@ public class PublishedBookContentService {
                     || body.isBlank()
                     || body.length() > 500
                     || !codePointSlice(text, noteStart, noteEnd).equals(quote)) continue;
-            html.append(escapedText(codePointSlice(text, cursor, noteStart)));
+            html.append(textWithSenses(text, spans, cursor, noteStart));
             html.append("<span class=\"almonium-gloss\" role=\"button\" tabindex=\"0\" data-gloss-note=\"")
                     .append(HtmlUtils.htmlEscape(body))
                     .append("\">")
-                    .append(escapedText(quote))
+                    .append(textWithSenses(text, spans, noteStart, noteEnd))
                     .append("</span>");
             cursor = noteEnd;
         }
-        html.append(escapedText(codePointSlice(text, cursor, end)));
+        html.append(textWithSenses(text, spans, cursor, end));
         return html.toString();
     }
 

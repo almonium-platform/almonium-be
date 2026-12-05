@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -123,6 +124,38 @@ public class DiscoverLookupService {
                 !scriptMatches,
                 miss,
                 requestEntry ? want(entry, language, miss) : null);
+    }
+
+    /** A saved chapter match may belong to a phrase or to a lemma spelled differently from the tap. */
+    public DiscoverLookupResponse lookup(
+            String rawEntry,
+            String rawContext,
+            Language language,
+            Language translationLanguage,
+            boolean requestEntry,
+            UUID senseId) {
+        String surface = normalizeRequired(rawEntry);
+        var target = dictionary.senseTarget(code(language), senseId);
+        if (target.isPresent()) {
+            String headword = target.get().headword();
+            var entry = dictionary.lookup(code(language), headword);
+            if (entry.isPresent()
+                    && entry.get().lexemes().stream()
+                            .flatMap(word -> word.senses().stream())
+                            .anyMatch(sense -> senseId.equals(sense.key()))) {
+                lookupRecorder.record(headword, language, translationLanguage, AnsweredBy.LEXICON);
+                return lexiconResponse(
+                        headword,
+                        normalizeOptional(rawContext),
+                        language,
+                        translationLanguage,
+                        frequencyResponse(headword, language),
+                        entry.get(),
+                        null,
+                        List.of());
+            }
+        }
+        return lookup(surface, rawContext, language, translationLanguage, requestEntry);
     }
 
     /**

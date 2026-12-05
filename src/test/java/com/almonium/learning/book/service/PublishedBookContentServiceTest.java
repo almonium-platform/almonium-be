@@ -37,7 +37,7 @@ class PublishedBookContentServiceTest {
                 "ready",
                 "book-useful-words-in-chapter",
                 List.of(new ChapterVocabulary.Word(
-                        "lantern", "lanterns", "Two lanterns burned.", "c11.p1", 4, 12, "uncommon")),
+                        "lantern", "lanterns", "Two lanterns burned.", "c11.p1", 4, 12, "uncommon", null)),
                 new ChapterVocabulary.Provenance("hash", "lexical-v3", "en_core_web_sm", "3.8.0"));
         Book book = new Book();
         book.setEditionSlug("original");
@@ -145,6 +145,18 @@ class PublishedBookContentServiceTest {
                 .isEqualTo(
                         "<section class=\"chapter\"><h2 class=\"chapter-title\" id=\"chapter-1\">One &amp; &lt;Two&gt;</h2>"
                                 + "<p>Stored text.</p></section>");
+    }
+
+    @Test
+    void wrapsOnlyMappedOccurrencesUsingUnicodeCodePointOffsets() throws Exception {
+        JsonNode[] blocks = objectMapper.readValue("""
+                [{"chapter":1,"block_type":"paragraph","text":"🙂 bow & bow","sense_spans":[
+                {"start":8,"end":11,"senseId":"12345678-1234-1234-1234-123456789abc"}]}]
+                """, JsonNode[].class);
+        when(restTemplate.getForObject(anyString(), eq(JsonNode[].class), any(Object[].class)))
+                .thenReturn(blocks);
+        assertThat(new String(service.textFor(new Book()), StandardCharsets.UTF_8))
+                .contains("🙂 bow &amp; <span data-sense-id=\"12345678-1234-1234-1234-123456789abc\">bow</span>");
     }
 
     @Test

@@ -43,6 +43,6 @@ class RarestWordsSelectorTest {
     }
 
     private static ChapterVocabulary.Word word(String lemma, String surface, String band) {
-        return new ChapterVocabulary.Word(lemma, surface, "context", "c1.p1", 0, 1, band);
+        return new ChapterVocabulary.Word(lemma, surface, "context", "c1.p1", 0, 1, band, null);
     }
 }

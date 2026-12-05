@@ -61,7 +61,12 @@ public class DiscoverController {
             @PathVariable Language translationLang,
             @RequestParam String entry,
             @RequestParam(required = false) String context,
-            @RequestParam(defaultValue = "true") boolean requestEntry) {
+            @RequestParam(defaultValue = "true") boolean requestEntry,
+            @RequestParam(required = false) java.util.UUID senseId) {
+        if (senseId != null) {
+            return ResponseEntity.ok(
+                    discoverLookupService.lookup(entry, context, lang, translationLang, requestEntry, senseId));
+        }
         if (!requestEntry) {
             return ResponseEntity.ok(discoverLookupService.lookup(entry, context, lang, translationLang, false));
         }

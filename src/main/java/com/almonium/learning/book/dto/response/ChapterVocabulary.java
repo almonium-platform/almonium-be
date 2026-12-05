@@ -13,7 +13,14 @@ public record ChapterVocabulary(
         List<Word> words,
         Provenance provenance) {
     public record Word(
-            String lemma, String surface, String context, String blockId, int start, int end, String frequencyBand) {}
+            String lemma,
+            String surface,
+            String context,
+            String blockId,
+            int start,
+            int end,
+            String frequencyBand,
+            UUID senseId) {}
 
     public record Provenance(String inputHash, String processorVersion, String spacyModel, String spacyModelVersion) {}
 }

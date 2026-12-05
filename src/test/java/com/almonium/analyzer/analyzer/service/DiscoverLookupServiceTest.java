@@ -371,6 +371,24 @@ class DiscoverLookupServiceTest {
     }
 
     @Test
+    void resolvesTheSavedSenseOfASeparatedExpressionAndFallsBackForARetiredKey() {
+        var meaning = sense(1, "get out of bed", "A1", Map.of(), List.of());
+        var verb = lexeme("aufstehen", "VERB", List.of(), List.of(meaning));
+        var entry = new LexiconEntryResponse("de", "aufstehen", List.of(verb));
+        when(dictionary.senseTarget("de", meaning.key()))
+                .thenReturn(Optional.of(new com.almonium.learning.lexicon.repository.EntryReportStore.Target(
+                        verb.id(), "aufstehen", 1)));
+        when(dictionary.lookup("de", "aufstehen")).thenReturn(Optional.of(entry));
+        assertThat(service.lookup("auf", "steht früh auf", Language.DE, Language.EN, true, meaning.key())
+                        .entry())
+                .isEqualTo("aufstehen");
+        when(dictionary.lookup("de", "auf")).thenReturn(Optional.of(entry));
+        assertThat(service.lookup("auf", "steht früh auf", Language.DE, Language.EN, true, UUID.randomUUID())
+                        .entry())
+                .isEqualTo("auf");
+    }
+
+    @Test
     void preservesDifferentConditionsOnTheSameTranscription() {
         var contexts = List.of("before a vowel sound", "at the end of a phrase");
         var readings = contexts.stream()
