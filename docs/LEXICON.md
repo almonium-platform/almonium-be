@@ -399,7 +399,7 @@ Web and mobile already show each reading's free-text condition. Keep that explan
 
 For conditions that depend on neighboring words, pilot an optional named rule on a reading. Use one evaluator for both clients, with language-specific rules. Each rule can report *applies*, *does not apply*, or *unknown*. Highlight only when the available evidence selects one reading unambiguously. Entries with prose alone still display it.
 
-Start with French *six*. Test *six amis* (before a vowel sound), *six livres* (before a consonant), *page six* (the number said on its own), and *six héros* (the h aspiré blocks liaison). A rule needs the use of *six* and the next word's liaison behavior. Keep all readings available when the passage lacks that evidence.
+The first rule runs in Discover for French *six* (fr-FR). It marks one existing numeral reading with `matchesContext` for a single occurrence in a passage. A small list of counted nouns establishes both use and liaison class: *six amis* and *six heures* use /siz/, while *six livres* and *six héros* use /si/. A phrase ending such as *page six* uses /sis/. Bare searches, repeated occurrences, unclassified following words, conflicting saved senses and duplicate matching readings leave the alternatives unmarked. Both reader cards and both Discover screens render the same decision. The rule uses the existing IPA and numeral sense associations, so editing an explanation or republishing the dictionary is unnecessary.
 
 ### Use form evidence when a sense is unresolved
 

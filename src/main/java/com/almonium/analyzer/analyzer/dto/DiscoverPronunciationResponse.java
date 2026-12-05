@@ -18,13 +18,31 @@ public record DiscoverPronunciationResponse(
         String clipUrl,
         String clipStatus,
         List<IpaSegmentResponse> segments,
-        List<Integer> senses) {
+        List<Integer> senses,
+        boolean matchesContext) {
+
+    public DiscoverPronunciationResponse(
+            String variety,
+            String ipa,
+            String context,
+            String clipUrl,
+            String clipStatus,
+            List<IpaSegmentResponse> segments,
+            List<Integer> senses) {
+        this(variety, ipa, context, clipUrl, clipStatus, segments, senses, false);
+    }
+
+    public DiscoverPronunciationResponse matchedInContext() {
+        return new DiscoverPronunciationResponse(variety, ipa, context, clipUrl, clipStatus, segments, senses, true);
+    }
 
     public DiscoverPronunciationResponse withSegments(List<IpaSegmentResponse> segments) {
-        return new DiscoverPronunciationResponse(variety, ipa, context, clipUrl, clipStatus, segments, senses);
+        return new DiscoverPronunciationResponse(
+                variety, ipa, context, clipUrl, clipStatus, segments, senses, matchesContext);
     }
 
     public DiscoverPronunciationResponse withSenses(List<Integer> senses) {
-        return new DiscoverPronunciationResponse(variety, ipa, context, clipUrl, clipStatus, segments, senses);
+        return new DiscoverPronunciationResponse(
+                variety, ipa, context, clipUrl, clipStatus, segments, senses, matchesContext);
     }
 }

@@ -71,7 +71,7 @@ public class DiscoverLookupService {
                 frequency = frequencyResponse(entry, language);
                 lookupRecorder.record(entry, language, translationLanguage, AnsweredBy.LEXICON);
                 return lexiconResponse(
-                        entry, context, language, translationLanguage, frequency, found, null, List.of());
+                        entry, context, language, translationLanguage, frequency, found, null, List.of(), null);
             }
 
             miss = explainMiss(entry, language);
@@ -157,7 +157,8 @@ public class DiscoverLookupService {
                                 frequencyResponse(headword, language),
                                 entry.get(),
                                 null,
-                                List.of())
+                                List.of(),
+                                senseId)
                         .preferSense(senseId);
             }
         }
@@ -240,7 +241,8 @@ public class DiscoverLookupService {
                         frequencyResponse(entry, resolved),
                         found.get(),
                         requestedLanguage,
-                        others));
+                        others,
+                        null));
             }
         }
 
@@ -273,7 +275,9 @@ public class DiscoverLookupService {
             DiscoverFrequencyResponse frequency,
             LexiconEntryResponse found,
             Language requestedLanguage,
-            List<Language> availableLanguages) {
+            List<Language> availableLanguages,
+            UUID senseId) {
+        var senses = lexiconMapper.toSenses(found, code(translationLanguage));
         return new DiscoverLookupResponse(
                 entry,
                 context,
@@ -281,8 +285,9 @@ public class DiscoverLookupService {
                 translationLanguage,
                 DiscoverLexiconMapper.PROVIDER,
                 frequency,
-                lexiconMapper.toSenses(found, code(translationLanguage)),
-                lexiconMapper.toPronunciations(found),
+                senses,
+                FrenchSixPronunciation.mark(
+                        language, entry, context, senseId, senses, lexiconMapper.toPronunciations(found)),
                 lexiconMapper.toHomophones(found),
                 lexiconMapper.toLexemes(found),
                 requestedLanguage,
