@@ -278,6 +278,7 @@ class DiscoverLookupServiceTest {
         var result = service.lookup("bloke", "A nice bloke.", Language.EN, Language.UK);
 
         assertThat(result.provider()).isEqualTo("lexicon");
+        assertThat(result.lexemes()).extracting(word -> word.id()).containsExactly(noun.id(), verb.id());
         assertThat(result.frequency().score()).isEqualTo(40);
         assertThat(result.senses()).hasSize(2);
         assertThat(result.senses().get(0)).satisfies(sense -> {

@@ -14,6 +14,7 @@ import java.util.Map;
  */
 public record DiscoverLexemeResponse(
         int index,
+        java.util.UUID id,
         String lemma,
         String partOfSpeech,
         String kind,
@@ -37,5 +38,6 @@ public record DiscoverLexemeResponse(
             String note) {}
 
     /** {@code senses} ({@code DiscoverSenseResponse.index}) is empty when the relation holds for the whole word. */
-    public record Relation(String type, String lemma, String partOfSpeech, List<Integer> senses) {}
+    public record Relation(
+            String type, String lemma, String partOfSpeech, java.util.UUID targetLexemeId, List<Integer> senses) {}
 }

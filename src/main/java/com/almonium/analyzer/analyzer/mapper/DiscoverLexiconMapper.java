@@ -103,6 +103,7 @@ public class DiscoverLexiconMapper {
             int last = senseCount;
             lexemes.add(new DiscoverLexemeResponse(
                     lexemes.size() + 1,
+                    lexeme.id(),
                     lexeme.lemma(),
                     lexeme.pos(),
                     lexeme.kind(),
@@ -125,6 +126,7 @@ public class DiscoverLexiconMapper {
                                     relation.type(),
                                     relation.lemma(),
                                     relation.pos(),
+                                    relation.lexemeId(),
                                     orEmpty(relation.senses()).stream()
                                             .map(position -> first + position - 1)
                                             .filter(number -> number <= last)

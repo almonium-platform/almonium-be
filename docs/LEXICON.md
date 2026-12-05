@@ -407,7 +407,7 @@ A confirmed occurrence already opens its saved sense first. The original form-ba
 
 ### Resolve word relations before using them in exercises
 
-The publisher currently looks up the destination by language, lemma, part of speech and homograph number 1. Italian *pesca* has two nouns, fishing and peach, so a link to *pesca/NOUN* can land on the wrong entry. Link directly when the destination is unique or explicitly identified. For an ambiguous destination, show the spelling and let the learner choose a meaning. Keep unresolved links out of exercises that depend on a correct target. A separate small improvement is to surface the existing relation explanation (`why`) in Discover.
+Studio includes a target lexeme UUID and homograph number on a resolved relation. Lexicon resolves the destination against its current rows when it serves the entry. Discover passes the destination's ID to web and mobile, which open and highlight its group and keep every meaning accessible. A plain or stale link opens the normal word sheet. A separate improvement would be to show the relation explanation (`why`) in Discover.
 
 ### Preserve sense identity through editorial changes
 
