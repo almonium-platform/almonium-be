@@ -13,6 +13,7 @@ import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpMethod;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.util.HtmlUtils;
 import tools.jackson.databind.JsonNode;
@@ -40,14 +41,24 @@ public class PublishedBookContentService {
 
     /** Every published edition's chapter sequences by edition slug, in one processor call. */
     public Map<String, List<Integer>> chapterSequences() {
+        return fetchChapterSequences(studioUrl + "/public/editions/chapter-sequences/");
+    }
+
+    public List<Integer> chapterSequencesFor(String editionSlug) {
+        return fetchChapterSequences(studioUrl + "/public/editions/chapter-sequences/?edition={slug}", editionSlug)
+                .getOrDefault(editionSlug, List.of());
+    }
+
+    private Map<String, List<Integer>> fetchChapterSequences(String url, Object... variables) {
         Map<String, List<Integer>> sequences = restTemplate
                 .exchange(
-                        studioUrl + "/public/editions/chapter-sequences/",
+                        url,
                         HttpMethod.GET,
                         null,
-                        new ParameterizedTypeReference<Map<String, List<Integer>>>() {})
+                        new ParameterizedTypeReference<Map<String, List<Integer>>>() {},
+                        variables)
                 .getBody();
-        if (sequences == null) throw new IllegalStateException("Processor returned no chapter sequences");
+        if (sequences == null) throw new RestClientException("Studio returned no chapter sequences");
         return sequences;
     }
 

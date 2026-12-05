@@ -14,6 +14,8 @@ import org.springframework.data.jpa.repository.Query;
 public interface BookRepository extends JpaRepository<Book, UUID> {
     Optional<Book> findByEditionSlug(String editionSlug);
 
+    boolean existsByEditionSlug(String editionSlug);
+
     // Native, so it sees withdrawn rows too: publishing an edition again must
     // revive the book readers already have progress on, not duplicate it.
     @Query(value = "select * from book where edition_slug = :editionSlug", nativeQuery = true)
