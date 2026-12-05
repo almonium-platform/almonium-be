@@ -166,7 +166,7 @@ waits.** The lookup itself is the request; there is no button, and a signed-out 
 asks like a member's.
 
 - `DiscoverLookupService` asks the dictionary `want(language, text)` whenever the miss is
-  `NOT_WRITTEN`, and puts the answer on the response as `wanted`: `{"word", "state"}`, null for
+  `NOT_WRITTEN`, and puts the answer on the response as `wanted` with the canonical word, state and optional phase, null for
   every other kind of miss and whenever the dictionary could not be asked (the sheet is never lost
   to a failure there).
 - The dictionary service keeps the list (`lexicon.wanted_word`, one row a word), because it is one
@@ -177,20 +177,21 @@ asks like a member's.
   it up again), `LATER` (no longer answered: it stood for the daily allowance, removed on 5 December 2026; the clients show its wording themselves when a wait outlasts five minutes), `FAILED` (it
   was tried and cannot be written). `NOT_WANTED` is never on a lookup; it is the light endpoint's
   answer for a word the dictionary would not write.
-- `GET /public/discover/wanted/{language}?entry=` answers the same `{"word", "state"}` and nothing
-  else: no provider call, no record of a lookup, and nothing asked for (the lookup asked). The
+- `GET /public/discover/wanted/{language}?entry=` reads that status without calling the provider,
+  recording another lookup, or requesting another entry. The
   provider's translation, where there is one, is shown meanwhile.
 - **Nobody asks on a timer (5 December 2026).** With `&wait=20` that request is held while the
-  word is `QUEUED` or `WRITING` and answered the moment the entry is published or given up, or
+  word is `QUEUED` or `WRITING` and answered when its phase changes, publication commits, the writer refuses it, or
   after that many seconds (25 at most). `DiscoverEntryWait` holds it by asking the dictionary
-  `awaited(language, text, seconds)`, which the service holds in its turn, ten seconds a question
+  `awaitedSince(language, text, seconds, phase)` for a reader reporting its last phase,
+  or `awaited(language, text, seconds)` otherwise. The service holds each question for up to ten seconds
   (this backend waits fifteen for any answer of the service's). A waiting sheet sends one such
   request after another for at most five minutes and makes one full lookup when it says `WRITTEN`.
   A held request keeps a thread, so 50 are held at once; past that, and whenever the service does
   not hold the question, the request is answered as it stands, and the sheet waits two seconds
   before the next (three after a failed one).
-- Both clients: the web Discover page and the mobile lookup sheet and reader's word sheet wait and
-  show the entry by themselves; the web reader's word card only says the entry is being written.
+- Web Discover, the web reader card, mobile lookup and the mobile reader all follow the word
+  and fetch its complete entry once it is published.
 - There is no ceiling by the day. The service's allowance of 300 words was removed on 5 December
   2026 at the owner's word; what bounds the pace is the writer's places (three at once on the
   host, some 18 words a minute) and the studio's gateway, which holds a call when a plan is
