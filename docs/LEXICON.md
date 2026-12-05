@@ -166,10 +166,10 @@ phrase is never asked for. Three things follow.
 waits.** The lookup itself is the request; there is no button, and a signed-out reader's lookup
 asks like a member's.
 
-- `DiscoverLookupService` asks the dictionary `want(language, text)` whenever the miss is
-  `NOT_WRITTEN`, and puts the answer on the response as `wanted` with the canonical word, state and optional phase, null for
-  every other kind of miss and whenever the dictionary could not be asked (the sheet is never lost
-  to a failure there).
+- For an exact approved headword without an entry, `DiscoverLookupService` asks the dictionary
+  `want(language, text)` before fetching frequency or fallback translation. The writer can start
+  while the lookup gathers that information. The lookup returns the canonical word, state and
+  optional phase in `wanted`.
 - The dictionary service keeps the list (`lexicon.wanted_word`, one row a word), because it is one
   for both environments. The studio's `answer_wanted.py` writes the entry with the dictionary's
   own writer and publishes it at once; the publication closes the request. The studio's

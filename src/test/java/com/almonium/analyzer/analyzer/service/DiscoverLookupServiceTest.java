@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -152,7 +153,7 @@ class DiscoverLookupServiceTest {
     }
 
     @Test
-    void asksForTheEntryOfAWordNotWrittenYetAndSaysHowThatStands() {
+    void queuesAnApprovedEntryBeforeFetchingFrequencyAndTranslation() {
         LexiconMiss unwritten =
                 new LexiconMiss(LexiconMissKind.NOT_WRITTEN, "flânerie", List.of(), LexiconMiss.Generation.APPROVED);
         when(dictionary.lookup("fr", "flâneries")).thenReturn(Optional.empty());
@@ -163,6 +164,10 @@ class DiscoverLookupServiceTest {
 
         assertThat(result.miss()).isEqualTo(unwritten);
         assertThat(result.wanted()).isEqualTo(new Wanted("flânerie", WantedState.QUEUED));
+        var order = inOrder(dictionary, frequencyService, languageProcessor);
+        order.verify(dictionary).want("fr", "flâneries");
+        order.verify(frequencyService).getFrequency(Language.FR, "flâneries");
+        order.verify(languageProcessor).translate("flâneries", Language.FR, Language.EN);
     }
 
     @Test

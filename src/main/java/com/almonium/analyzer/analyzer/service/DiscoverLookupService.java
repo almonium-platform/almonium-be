@@ -63,17 +63,22 @@ public class DiscoverLookupService {
         List<DiscoverSenseResponse> senses = List.of();
 
         LexiconMiss miss = null;
+        Wanted wanted = null;
         if (scriptMatches) {
-            frequency = frequencyResponse(entry, language);
             Optional<LexiconEntryResponse> lexiconEntry = dictionary.lookup(code(language), entry);
             if (lexiconEntry.isPresent() && !lexiconEntry.get().lexemes().isEmpty()) {
                 LexiconEntryResponse found = lexiconEntry.get();
+                frequency = frequencyResponse(entry, language);
                 lookupRecorder.record(entry, language, translationLanguage, AnsweredBy.LEXICON);
                 return lexiconResponse(
                         entry, context, language, translationLanguage, frequency, found, null, List.of());
             }
 
             miss = explainMiss(entry, language);
+            if (requestEntry) {
+                wanted = want(entry, language, miss);
+            }
+            frequency = frequencyResponse(entry, language);
             translation = lookupTranslation(entry, language, translationLanguage);
             senses = mapSenses(entry, translation);
             if (!senses.isEmpty()) {
@@ -93,7 +98,7 @@ public class DiscoverLookupService {
                         List.of(),
                         false,
                         miss,
-                        requestEntry ? want(entry, language, miss) : null);
+                        wanted);
             }
         }
 
@@ -123,7 +128,7 @@ public class DiscoverLookupService {
                 List.of(),
                 !scriptMatches,
                 miss,
-                requestEntry ? want(entry, language, miss) : null);
+                wanted);
     }
 
     /** A saved chapter match may belong to a phrase or to a lemma spelled differently from the tap. */
