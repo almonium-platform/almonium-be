@@ -29,6 +29,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.context.ApplicationEventPublisher;
 
 @ExtendWith(MockitoExtension.class)
 class BookPublicationServiceTest {
@@ -52,6 +53,9 @@ class BookPublicationServiceTest {
 
     @Mock
     WorkRightsService workRightsService;
+
+    @Mock
+    ApplicationEventPublisher events;
 
     @InjectMocks
     BookPublicationService service;
@@ -132,6 +136,7 @@ class BookPublicationServiceTest {
         ArgumentCaptor<Book> captor = ArgumentCaptor.forClass(Book.class);
         verify(bookRepository).save(captor.capture());
         verify(workRightsService).recompute("frankenstein");
+        verify(events).publishEvent(new BookPublicationChanged());
         Book book = captor.getValue();
         assertThat(book.getSourceHash()).isEqualTo("a".repeat(64));
         assertThat(book.getPublicationYear()).isEqualTo(1818);
@@ -174,6 +179,7 @@ class BookPublicationServiceTest {
         assertThatThrownBy(() -> service.publish(request)).isInstanceOf(ProductionBlockedException.class);
         verify(bookRepository, never()).save(any(Book.class));
         verify(workRightsService, never()).recompute(any());
+        verify(events, never()).publishEvent(any(BookPublicationChanged.class));
     }
 
     @Test
@@ -263,6 +269,7 @@ class BookPublicationServiceTest {
         assertThat(response.withdrawn()).isTrue();
         assertThat(book.getWithdrawnAt()).isNotNull();
         verify(bookRepository).save(book);
+        verify(events).publishEvent(new BookPublicationChanged());
     }
 
     @Test

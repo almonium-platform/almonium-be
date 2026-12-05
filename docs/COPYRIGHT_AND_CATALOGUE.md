@@ -158,6 +158,14 @@ reader's country may not read. Opening one directly answers **451 Unavailable
 For Legal Reasons**. Catalogue search marks such a work `NOT_IN_YOUR_COUNTRY`.
 The sitemap leaves out only works hidden everywhere.
 
+After a publication, republication, or withdrawal commits, the serving
+backend slot refreshes its sitemap on the next request or scheduled tick.
+The Studio exposes chapters after the publication call returns. The backend
+retries missing chapters every five minutes and uses the last known chapter
+sequences during a Studio outage. Each slot also rebuilds hourly to pick up
+other changes. The public sitemap response requires HTTP caches to revalidate
+before serving it again.
+
 ## Publishing
 
 `ProductionGate` refuses a publication whose work is protected in Ukraine or

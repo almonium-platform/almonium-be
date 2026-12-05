@@ -14,17 +14,15 @@ class SitemapRefreshTaskTest {
     SitemapRefreshTask task = new SitemapRefreshTask(sitemap);
 
     @Test
-    void buildsOnTheFirstTickThenHourlyWhileTheSitemapListsItsChapters() {
-        when(sitemap.hasChapters()).thenReturn(true);
-
+    void buildsOnTheFirstTickThenHourlyWhileTheSitemapIsCurrentAndComplete() {
         for (int tick = 0; tick < 1 + SitemapRefreshTask.TICKS_PER_REBUILD; tick++) task.tick();
 
         verify(sitemap, times(2)).refresh();
     }
 
     @Test
-    void retriesEveryTickWhileTheSitemapHasNoChapters() {
-        when(sitemap.hasChapters()).thenReturn(false);
+    void retriesEveryTickWhileTheSitemapNeedsRefresh() {
+        when(sitemap.needsRefresh()).thenReturn(true);
 
         for (int tick = 0; tick < 3; tick++) task.tick();
 

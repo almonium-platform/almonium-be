@@ -7,10 +7,8 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 /**
- * Rebuilds the sitemap shortly after start and then every hour, so a crawler is served a built document and a newly
- * published book appears within the hour. A sitemap without the processor's chapters (the processor was down, or
- * still on a release without the bulk endpoint while both deploy) is retried every five minutes instead. Each
- * application slot keeps its own copy.
+ * Warms each application's sitemap shortly after startup and rebuilds it at least hourly. Every five-minute
+ * tick also checks for publication changes or chapters that Studio has yet to expose.
  */
 @Component
 @RequiredArgsConstructor
@@ -25,7 +23,7 @@ public class SitemapRefreshTask {
     @Scheduled(initialDelayString = "PT30S", fixedDelayString = "PT5M")
     public void tick() {
         ticksSinceRebuild++;
-        if (ticksSinceRebuild < TICKS_PER_REBUILD && sitemapService.hasChapters()) return;
+        if (ticksSinceRebuild < TICKS_PER_REBUILD && !sitemapService.needsRefresh()) return;
         sitemapService.refresh();
         ticksSinceRebuild = 0;
     }

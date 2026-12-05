@@ -13,6 +13,7 @@ import jakarta.persistence.EntityNotFoundException;
 import java.time.Instant;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,6 +28,7 @@ public class BookPublicationService {
     private final WantService wantService;
     private final ProductionGate productionGate;
     private final WorkRightsService workRightsService;
+    private final ApplicationEventPublisher events;
 
     public BookPublicationResponse publish(BookPublicationRequest request) {
         productionGate.requirePublishable(
@@ -72,6 +74,7 @@ public class BookPublicationService {
         }
         wantService.settlePublished(saved);
         workRightsService.recompute(saved.getWorkSlug());
+        events.publishEvent(new BookPublicationChanged());
         return new BookPublicationResponse(saved.getId());
     }
 
@@ -93,6 +96,7 @@ public class BookPublicationService {
         }
         book.setWithdrawnAt(Instant.now());
         bookRepository.save(book);
+        events.publishEvent(new BookPublicationChanged());
         return new BookWithdrawalResponse(true, book.getId());
     }
 }

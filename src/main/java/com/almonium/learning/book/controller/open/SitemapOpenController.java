@@ -2,7 +2,6 @@ package com.almonium.learning.book.controller.open;
 
 import com.almonium.learning.book.service.BookSitemapService;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import java.util.concurrent.TimeUnit;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -24,7 +23,7 @@ public class SitemapOpenController {
     public ResponseEntity<String> sitemap() {
         return ResponseEntity.ok()
                 .contentType(MediaType.APPLICATION_XML)
-                .cacheControl(CacheControl.maxAge(1, TimeUnit.HOURS).cachePublic())
+                .cacheControl(CacheControl.noCache().cachePublic())
                 .body(sitemapService.sitemap());
     }
 }

@@ -8,12 +8,12 @@ import com.almonium.learning.rights.service.WorkRightsService;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.atomic.AtomicReference;
-import lombok.AccessLevel;
+import java.util.concurrent.atomic.AtomicLong;
 import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.event.TransactionalEventListener;
+import org.springframework.web.client.RestClientException;
 import org.springframework.web.util.HtmlUtils;
 
 /**
@@ -21,76 +21,87 @@ import org.springframework.web.util.HtmlUtils;
  * of its chapters, on the app's own domain. Chapter URLs carry the processor's sequence, which need not run 1..n,
  * so the sequences of every published edition are asked of the processor in one call.
  *
- * <p>A crawler is served the last document built, never one built while it waits: {@link #refresh()} rebuilds it on
- * a schedule (SitemapRefreshTask), and only the first request after a start without one builds it inline. A
- * rebuild the processor cannot answer keeps the last good document; with none yet, books are listed without their
- * chapters and the task tries again within minutes. Withdrawn books never appear, since the entity hides them from every query.
+ * <p>The first request or scheduled tick after a publication rebuilds the document. Studio exposes the chapters
+ * after the publication call returns, so the scheduler retries if the chapter list is incomplete. A Studio
+ * outage reuses the known sequences with the current shelf.
  */
 @Slf4j
 @Service
 @RequiredArgsConstructor
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BookSitemapService {
     /** The app's public pages that stand on their own; everything behind sign-in is left out. */
-    static final List<String> STATIC_PATHS =
+    private static final List<String> STATIC_PATHS =
             List.of("/", "/read", "/discover", "/play", "/pricing", "/terms-of-use", "/privacy-policy");
 
-    BookRepository bookRepository;
-    PublishedBookContentService publishedBookContentService;
-    AppProperties appProperties;
-    WorkRightsService workRightsService;
+    private final BookRepository bookRepository;
+    private final PublishedBookContentService publishedBookContentService;
+    private final AppProperties appProperties;
+    private final WorkRightsService workRightsService;
+    private final AtomicLong publicationVersion = new AtomicLong();
+    private volatile Built latest;
 
-    /** The last document built with the processor's chapters, or one without them if none has been yet. */
-    AtomicReference<Built> latest = new AtomicReference<>();
+    @TransactionalEventListener
+    void publicationChanged(BookPublicationChanged event) {
+        publicationVersion.incrementAndGet();
+    }
 
     public String sitemap() {
-        Built built = latest.get();
-        return built != null ? built.xml() : refresh();
+        Built built = latest;
+        return isCurrent(built) ? built.xml() : refreshIfChanged();
     }
 
-    /** Whether the document served lists the processor's chapters; false before the first build too. */
-    public boolean hasChapters() {
-        Built built = latest.get();
-        return built != null && built.withChapters();
+    public boolean needsRefresh() {
+        Built built = latest;
+        return !isCurrent(built) || !built.complete();
     }
 
-    /** Rebuilds the document; returns what is served afterwards. */
-    public String refresh() {
-        Map<String, List<Integer>> sequences;
-        try {
-            sequences = publishedBookContentService.chapterSequences();
-        } catch (RuntimeException unavailable) {
-            Built previous = latest.get();
-            if (previous != null && previous.withChapters()) {
-                log.warn("Sitemap keeps its last build; processor chapters unavailable: {}", unavailable.getMessage());
-                return previous.xml();
-            }
-            log.warn("Sitemap lists books without chapters; processor unavailable: {}", unavailable.getMessage());
-            String xml = build(Map.of());
-            latest.set(new Built(xml, false));
-            return xml;
-        }
-        String xml = build(sequences);
-        latest.set(new Built(xml, true));
-        return xml;
+    private boolean isCurrent(Built built) {
+        return built != null && built.publicationVersion() == publicationVersion.get();
     }
 
-    private String build(Map<String, List<Integer>> sequences) {
-        StringBuilder xml = new StringBuilder("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n")
-                .append("<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n");
-        STATIC_PATHS.forEach(path -> appendUrl(xml, path));
-        bookRepository.findAll().stream()
-                // A work taken down everywhere is not advertised; one hidden in some countries still is.
+    private synchronized String refreshIfChanged() {
+        Built built = latest;
+        return isCurrent(built) ? built.xml() : refresh();
+    }
+
+    /** Serialize builds so an older snapshot cannot replace a newer one. */
+    public synchronized String refresh() {
+        long version = publicationVersion.get();
+        List<Book> books = bookRepository.findAll().stream()
                 .filter(book ->
                         !workRightsService.blockedCountries(book.getWorkSlug()).contains(WorkRightsBlock.EVERYWHERE))
                 .sorted(Comparator.comparing(Book::getEditionSlug))
-                .forEach(book -> {
-                    String bookPath = "/books/" + book.getEditionSlug();
-                    appendUrl(xml, bookPath);
-                    sequences.getOrDefault(book.getEditionSlug(), List.of()).stream()
-                            .sorted()
-                            .forEach(sequence -> appendUrl(xml, bookPath + "/" + sequence));
-                });
+                .toList();
+        try {
+            Map<String, List<Integer>> sequences = publishedBookContentService.chapterSequences();
+            boolean complete = books.stream().allMatch(book -> hasExpectedChapters(book, sequences));
+            latest = new Built(build(books, sequences), sequences, version, complete);
+            return latest.xml();
+        } catch (RestClientException | IllegalStateException unavailable) {
+            log.warn("Sitemap reuses known chapter sequences; Studio unavailable: {}", unavailable.getMessage());
+        }
+        Map<String, List<Integer>> sequences = latest == null ? Map.of() : latest.sequences();
+        latest = new Built(build(books, sequences), sequences, version, false);
+        return latest.xml();
+    }
+
+    private boolean hasExpectedChapters(Book book, Map<String, List<Integer>> sequences) {
+        Integer count = book.getChapterCount();
+        return count == null
+                || sequences.getOrDefault(book.getEditionSlug(), List.of()).size() == count;
+    }
+
+    private String build(List<Book> books, Map<String, List<Integer>> sequences) {
+        StringBuilder xml = new StringBuilder("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n")
+                .append("<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n");
+        STATIC_PATHS.forEach(path -> appendUrl(xml, path));
+        books.forEach(book -> {
+            String bookPath = "/books/" + book.getEditionSlug();
+            appendUrl(xml, bookPath);
+            sequences.getOrDefault(book.getEditionSlug(), List.of()).stream()
+                    .sorted()
+                    .forEach(sequence -> appendUrl(xml, bookPath + "/" + sequence));
+        });
         return xml.append("</urlset>\n").toString();
     }
 
@@ -99,5 +110,5 @@ public class BookSitemapService {
         xml.append("  <url><loc>").append(HtmlUtils.htmlEscape(location)).append("</loc></url>\n");
     }
 
-    private record Built(String xml, boolean withChapters) {}
+    private record Built(String xml, Map<String, List<Integer>> sequences, long publicationVersion, boolean complete) {}
 }

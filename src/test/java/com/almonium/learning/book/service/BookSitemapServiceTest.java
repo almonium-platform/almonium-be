@@ -78,16 +78,44 @@ class BookSitemapServiceTest {
     }
 
     @Test
-    void keepsTheLastGoodDocumentWhenTheProcessorFailsOnARefresh() {
-        when(bookRepository.findAll()).thenReturn(List.of(book("alice-en")));
+    void publicationRefreshesTheBookUrlAndRetriesUntilStudioExposesItsChapters() {
+        Book alice = book("alice-en");
+        Book newBook = book("new-book-de");
+        newBook.setChapterCount(2);
+        when(bookRepository.findAll()).thenReturn(List.of(alice), List.of(alice, newBook));
         when(content.chapterSequences())
-                .thenReturn(Map.of("alice-en", List.of(1)))
+                .thenReturn(Map.of("alice-en", List.of(1)), Map.of("alice-en", List.of(1)))
+                .thenReturn(Map.of("alice-en", List.of(1), "new-book-de", List.of(11, 12)));
+
+        assertThat(service.sitemap()).doesNotContain("/books/new-book-de");
+        assertThat(service.needsRefresh()).isFalse();
+
+        service.publicationChanged(new BookPublicationChanged());
+
+        assertThat(service.sitemap()).contains("/books/new-book-de<").doesNotContain("/books/new-book-de/");
+        assertThat(service.needsRefresh()).isTrue();
+
+        service.refresh();
+        assertThat(service.sitemap()).contains("/books/new-book-de/11<", "/books/new-book-de/12<");
+        assertThat(service.needsRefresh()).isFalse();
+    }
+
+    @Test
+    void retainsKnownChaptersAndReflectsShelfChangesWhenStudioIsUnavailable() {
+        Book alice = book("alice-en");
+        when(bookRepository.findAll())
+                .thenReturn(List.of(alice, book("withdrawn-en")), List.of(alice, book("new-book-de")));
+        when(content.chapterSequences())
+                .thenReturn(Map.of("alice-en", List.of(1), "withdrawn-en", List.of(1)))
                 .thenThrow(new ResourceAccessException("Read timed out"));
 
-        service.refresh();
-        service.refresh();
+        assertThat(service.sitemap()).contains("/books/withdrawn-en/1<");
+        service.publicationChanged(new BookPublicationChanged());
 
-        assertThat(service.sitemap()).contains("<loc>https://almonium.com/books/alice-en/1</loc>");
+        assertThat(service.sitemap())
+                .contains("/books/alice-en/1<", "/books/new-book-de<")
+                .doesNotContain("/books/withdrawn-en");
+        assertThat(service.needsRefresh()).isTrue();
     }
 
     @Test
