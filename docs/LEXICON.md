@@ -388,3 +388,35 @@ Do not route these stages to Luna under load or when a plan runs out. In the pai
 Luna skipped the pronouns and articles in the English passage. A reviewer asked only about
 uncertain decisions and gaps never saw those skips. Requalify any new model against ordinary
 word coverage, separated expressions and missing-entry and missing-sense cases.
+
+## Follow-ups from the schema 4 assessment
+
+These proposals reuse entries written with prompts v4.10 and v4.11. Neither learning feature requires regenerating the dictionary.
+
+### Highlight a pronunciation in a passage
+
+Web and mobile already show each reading's free-text condition. Keep that explanation for the learner. For automatic highlighting, first use the saved sense when it uniquely identifies a reading, as with English *bass* (fish or instrument). Some distinctions need other evidence. English *read* in “Yesterday I read it” needs the grammatical form because the present and past can share a sense.
+
+For conditions that depend on neighboring words, pilot an optional named rule on a reading. Use one evaluator for both clients, with language-specific rules. Each rule can report *applies*, *does not apply*, or *unknown*. Highlight only when the available evidence selects one reading unambiguously. Entries with prose alone still display it.
+
+Start with French *six*. Test *six amis* (before a vowel sound), *six livres* (before a consonant), *page six* (the number said on its own), and *six héros* (the h aspiré blocks liaison). A rule needs the use of *six* and the next word's liaison behavior. Keep all readings available when the passage lacks that evidence.
+
+### Use form evidence when a sense is unresolved
+
+A confirmed occurrence already opens its saved sense first. The original form-based suggestion also applies when contextual lookup leaves the sense unresolved. German *Wörter* points to individual words, while *Worte* can point to an utterance. Prefer a sense only if the matched dictionary form identifies one sense unambiguously. A confirmed occurrence takes precedence.
+
+### Resolve word relations before using them in exercises
+
+The publisher currently looks up the destination by language, lemma, part of speech and homograph number 1. Italian *pesca* has two nouns, fishing and peach, so a link to *pesca/NOUN* can land on the wrong entry. Link directly when the destination is unique or explicitly identified. For an ambiguous destination, show the spelling and let the learner choose a meaning. Keep unresolved links out of exercises that depend on a correct target. A separate small improvement is to surface the existing relation explanation (`why`) in Discover.
+
+### Preserve sense identity through editorial changes
+
+Cards, book occurrences and reports refer to a sense by UUID. Ingest currently matches definitions by exact wording and then word overlap. A rewrite from “a firm promise” to “an assurance that you will do something” can lose the ID despite preserving the meaning. Similar sibling definitions can inherit each other's IDs. Before bulk cleanup, let a targeted edit identify the sense it revises and flag uncertain matches, splits and merges for review before publishing.
+
+### Pilot phrase and pattern recall in Review
+
+A learner saves the **promise** sense of German *Wort*. That sense already has an example and the collocations *sein Wort geben* (give one's word) and *sein Wort halten* (keep one's word). A production review could show “Du kannst mir glauben, ich gebe dir mein ___” with the cue “give someone your word.” On reveal, show *Wort*, restore the sentence, and show both expressions. This practises producing the word in a phrase the learner can use.
+
+A **collocation** gives typical word partners. A **pattern** also describes which parts can change. For *prevent someone from doing something*, “The rain prevented us ___ leaving” practises the fixed word *from*. “The rain prevented us from ___ (leave)” practises the required form *leaving*. An unrestricted blank after *from* has many valid answers, so it would make a poor automatically graded prompt.
+
+Start with one optional prompt on an existing saved sense. Use its own attested example when the target occurs once, the blank is contiguous, and the cue supports a clear answer. Reveal the complete example and related phrases. Keep the usual review prompt where those checks fail. Add grammatical-slot exercises once the stored pattern and the example establish the expected form. Split expressions and prompts with several plausible answers can wait.
