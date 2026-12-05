@@ -63,6 +63,29 @@ public record DiscoverLookupResponse(
                 null);
     }
 
+    /** Keep sense indexes stable for examples and forms while opening on the contextual meaning. */
+    public DiscoverLookupResponse preferSense(java.util.UUID key) {
+        var ordered = senses.stream()
+                .sorted(java.util.Comparator.comparing(sense -> !key.equals(sense.key())))
+                .toList();
+        return new DiscoverLookupResponse(
+                entry,
+                sourceContext,
+                language,
+                translationLanguage,
+                provider,
+                frequency,
+                ordered,
+                pronunciations,
+                homophones,
+                lexemes,
+                requestedLanguage,
+                availableLanguages,
+                scriptMismatch,
+                miss,
+                wanted);
+    }
+
     /** A sheet no lexicon entry stands behind. */
     public DiscoverLookupResponse(
             String entry,

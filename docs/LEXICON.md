@@ -367,3 +367,24 @@ on-demand action. Normal translation and dictionary fallbacks still apply. Sugge
 ## Book word lookups
 
 Published book text can carry a saved dictionary sense for a particular occurrence. Studio checks the chapter fingerprint before serving the ranges. The backend embeds each confirmed range in the reader HTML as a span with `data-sense-id`. Web and mobile pass that ID to Discover as `senseId`. Discover resolves its current headword and verifies the entry still contains the sense. Missing matches use the ordinary lookup for the tapped text.
+
+## Opening a word in context
+
+Books, Discover and future word-opening features use the public Discover lookup. Supply the
+source language, the word or expression and its source context. When a book or breakdown
+already resolved the occurrence, forward its published sense UUID. For a completed breakdown
+unit without a sense ID send `contextResolved=true` and `requestEntry=false`. Studio owns
+enrichment for that occurrence. A bare lookup with no context goes directly to the dictionary.
+
+For a fresh contextual lookup, repeat the same request after HTTP 202 until the sheet arrives.
+Studio shares passage jobs by text, language and resolver version. The selected sense appears
+first with its original dictionary index. If identical surfaces have different senses, supply
+the occurrence's known UUID to distinguish them. A text-only ambiguous selection opens the
+ordinary sheet. Contextual translation uses the selected sense's target-language translations.
+
+**Model decision, 5 December 2026.** Sol is the minimum quality for lexical-unit discovery,
+sense selection and missing-sense review. Use Sol by default. Opus is an approved alternative.
+Do not route these stages to Luna under load or when a plan runs out. In the paired trial,
+Luna skipped the pronouns and articles in the English passage. A reviewer asked only about
+uncertain decisions and gaps never saw those skips. Requalify any new model against ordinary
+word coverage, separated expressions and missing-entry and missing-sense cases.

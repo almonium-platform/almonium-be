@@ -2,7 +2,7 @@ package com.almonium.analyzer.analyzer.controller.open;
 
 import static lombok.AccessLevel.PRIVATE;
 
-import com.almonium.analyzer.analyzer.dto.DiscoverLookupResponse;
+import com.almonium.analyzer.analyzer.service.ContextualUnit;
 import com.almonium.analyzer.analyzer.service.DiscoverLookupService;
 import com.almonium.analyzer.analyzer.service.FrequencyService;
 import com.almonium.analyzer.translator.model.enums.Language;
@@ -56,18 +56,47 @@ public class DiscoverController {
     }
 
     @GetMapping("/lookup/{lang}/{translationLang}")
-    public ResponseEntity<DiscoverLookupResponse> lookup(
+    public ResponseEntity<?> lookup(
             @PathVariable Language lang,
             @PathVariable Language translationLang,
             @RequestParam String entry,
             @RequestParam(required = false) String context,
             @RequestParam(defaultValue = "true") boolean requestEntry,
-            @RequestParam(required = false) java.util.UUID senseId) {
+            @RequestParam(required = false) java.util.UUID senseId,
+            @RequestParam(defaultValue = "false") boolean contextResolved) {
+        if (senseId == null
+                && !contextResolved
+                && context != null
+                && !context.isBlank()
+                && !context.strip().equalsIgnoreCase(entry.strip())) {
+            int limit = member.id().isPresent() ? 2000 : 400;
+            var excerpt = ContextualUnit.excerpt(context, entry, limit);
+            ResponseEntity<JsonNode> resolution;
+            try {
+                resolution = studio.resolvePassage(lang, excerpt);
+            } catch (ResponseStatusException unsupported) {
+                // The broader dictionary also supports languages outside Studio's book catalogue.
+                if (unsupported.getStatusCode() != HttpStatus.BAD_REQUEST) throw unsupported;
+                return ResponseEntity.ok(
+                        discoverLookupService.lookup(entry, context, lang, translationLang, requestEntry));
+            }
+            var body = resolution.getBody();
+            if (resolution.getStatusCode() == HttpStatus.ACCEPTED) {
+                return ResponseEntity.accepted().header("Retry-After", "2").body(body);
+            }
+            if (body == null || !"completed".equals(body.path("status").asString(""))) {
+                throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Context resolution failed");
+            }
+            var unit = ContextualUnit.find(body, entry.strip());
+            entry = unit.headword();
+            senseId = unit.senseId();
+            requestEntry = false;
+        }
         if (senseId != null) {
             return ResponseEntity.ok(
                     discoverLookupService.lookup(entry, context, lang, translationLang, requestEntry, senseId));
         }
-        if (!requestEntry) {
+        if (!requestEntry || contextResolved) {
             return ResponseEntity.ok(discoverLookupService.lookup(entry, context, lang, translationLang, false));
         }
         return ResponseEntity.ok(discoverLookupService.lookup(entry, context, lang, translationLang));

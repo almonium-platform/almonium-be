@@ -66,8 +66,41 @@ class DiscoverControllerTest {
     }
 
     @Test
+    void waitsForTheContextBeforeLookingUpAWord() throws Exception {
+        var pending = new tools.jackson.databind.ObjectMapper().readTree("{\"status\":\"pending\"}");
+        when(studio.resolvePassage(Language.EN, "They turned it down."))
+                .thenReturn(org.springframework.http.ResponseEntity.accepted().body(pending));
+        mvc.perform(get("/public/discover/lookup/EN/UK")
+                        .param("entry", "down")
+                        .param("context", "They turned it down."))
+                .andExpect(status().isAccepted())
+                .andExpect(jsonPath("$.status").value("pending"));
+        verifyNoInteractions(lookupService);
+    }
+
+    @Test
+    void opensThePhrasalVerbWhenTheReaderTapsItsParticle() throws Exception {
+        var id = java.util.UUID.randomUUID();
+        var body = new tools.jackson.databind.ObjectMapper().readTree("""
+                {"status":"completed","sentences":[{"text":"They turned it down.","units":[
+                {"headword":"turn down","parts":[[5,11],[15,19]],"senseId":"%s"}]}]}
+                """.formatted(id));
+        when(studio.resolvePassage(Language.EN, "They turned it down."))
+                .thenReturn(org.springframework.http.ResponseEntity.ok(body));
+        mvc.perform(get("/public/discover/lookup/EN/UK")
+                        .param("entry", "down")
+                        .param("context", "They turned it down."))
+                .andExpect(status().isOk());
+        org.mockito.Mockito.verify(lookupService)
+                .lookup("turn down", "They turned it down.", Language.EN, Language.UK, false, id);
+    }
+
+    @Test
     void rendersTheLexiconSheetWithPronunciationsDefinitionsAndExamples() throws Exception {
-        when(lookupService.lookup("bloke", "A nice bloke.", Language.EN, Language.UK))
+        when(studio.resolvePassage(Language.EN, "A nice bloke."))
+                .thenReturn(org.springframework.http.ResponseEntity.ok(new tools.jackson.databind.ObjectMapper()
+                        .readTree("{\"status\":\"completed\",\"sentences\":[]}")));
+        when(lookupService.lookup("bloke", "A nice bloke.", Language.EN, Language.UK, false))
                 .thenReturn(new DiscoverLookupResponse(
                         "bloke",
                         "A nice bloke.",

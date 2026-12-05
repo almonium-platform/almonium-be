@@ -52,7 +52,7 @@ Staging reads production's library (`ALMONIUM_BOOKS_READ_ONLY`, `docs/CI_CD_OVER
 
 | Action | Signed out | Free | Premium | Notes |
 |---|---|---|---|---|
-| Resolve a Discover passage | 400 characters | 2,000 characters | 2,000 characters | POST `/public/discover/resolve/{lang}`. Published sense matching covers the 35 Studio book languages. Contextual gaps enter the shared enrichment queue. |
+| Resolve a Discover passage | 400 characters | 2,000 characters | 2,000 characters | POST `/public/discover/resolve/{lang}`. Published sense matching covers the 35 Studio book languages. Contextual gaps enter the shared enrichment queue. Word lookups with fresh context use the same resolver and character allowance. Longer reader excerpts are windowed around the word. |
 | Look up a word, word frequency | ✅ | ✅ | ✅ | `/public/discover`. A signed-in member's active and fluent languages steer the result when the language asked for is missing. A miss falls through to an external provider for everyone, with no limit. Only an exact approved unwritten headword queues automatically on lookup, for everyone; there is no limit per reader or per day (the service's 300 a day was removed on 5 December 2026). |
 | Explicitly generate an eligible indexed entry | ❌ | ❌ | ✅ | Authenticated POST `/lexicon/{language}/requests`. Effective Premium includes Unlimited. The dictionary checks eligibility and deduplicates by canonical headword. |
 | Dictionary entries, suggestions, pronunciation clips | ✅ | ✅ | ✅ | `/public/lexicon` |

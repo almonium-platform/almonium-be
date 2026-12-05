@@ -145,14 +145,15 @@ public class DiscoverLookupService {
                             .anyMatch(sense -> senseId.equals(sense.key()))) {
                 lookupRecorder.record(headword, language, translationLanguage, AnsweredBy.LEXICON);
                 return lexiconResponse(
-                        headword,
-                        normalizeOptional(rawContext),
-                        language,
-                        translationLanguage,
-                        frequencyResponse(headword, language),
-                        entry.get(),
-                        null,
-                        List.of());
+                                headword,
+                                normalizeOptional(rawContext),
+                                language,
+                                translationLanguage,
+                                frequencyResponse(headword, language),
+                                entry.get(),
+                                null,
+                                List.of())
+                        .preferSense(senseId);
             }
         }
         return lookup(surface, rawContext, language, translationLanguage, requestEntry);
