@@ -54,8 +54,24 @@ public class DiscoverLookupService {
 
     public DiscoverLookupResponse lookup(
             String rawEntry, String rawContext, Language language, Language translationLanguage, boolean requestEntry) {
-        String entry = normalizeRequired(rawEntry);
-        String context = normalizeOptional(rawContext);
+        return lookup(
+                normalizeRequired(rawEntry),
+                normalizeOptional(rawContext),
+                language,
+                translationLanguage,
+                requestEntry,
+                null,
+                List.of());
+    }
+
+    private DiscoverLookupResponse lookup(
+            String entry,
+            String context,
+            Language language,
+            Language translationLanguage,
+            boolean requestEntry,
+            Language redirectedFrom,
+            List<Language> otherLanguages) {
         boolean scriptMatches = LanguageScripts.matches(language, entry);
 
         DiscoverFrequencyResponse frequency = null;
@@ -71,7 +87,15 @@ public class DiscoverLookupService {
                 frequency = frequencyResponse(entry, language);
                 lookupRecorder.record(entry, language, translationLanguage, AnsweredBy.LEXICON);
                 return lexiconResponse(
-                        entry, context, language, translationLanguage, frequency, found, null, List.of(), null);
+                        entry,
+                        context,
+                        language,
+                        translationLanguage,
+                        frequency,
+                        found,
+                        redirectedFrom,
+                        otherLanguages,
+                        null);
             }
 
             miss = explainMiss(entry, language);
@@ -94,17 +118,17 @@ public class DiscoverLookupService {
                         List.of(),
                         List.of(),
                         List.of(),
-                        null,
-                        List.of(),
+                        redirectedFrom,
+                        otherLanguages,
                         false,
                         miss,
                         wanted);
             }
         }
 
-        if (context == null && (miss == null || miss.generation() == null)) {
-            Optional<DiscoverLookupResponse> redirected =
-                    resolveCrossLanguageMiss(entry, language, translationLanguage, frequency, scriptMatches);
+        if (context == null && redirectedFrom == null && (miss == null || miss.generation() == null)) {
+            Optional<DiscoverLookupResponse> redirected = resolveCrossLanguageMiss(
+                    entry, language, translationLanguage, frequency, scriptMatches, requestEntry);
             if (redirected.isPresent()) {
                 return redirected.get();
             }
@@ -124,8 +148,8 @@ public class DiscoverLookupService {
                 List.of(),
                 List.of(),
                 List.of(),
-                null,
-                List.of(),
+                redirectedFrom,
+                otherLanguages,
                 !scriptMatches,
                 miss,
                 wanted);
@@ -214,7 +238,8 @@ public class DiscoverLookupService {
             Language requestedLanguage,
             Language requestedTranslationLanguage,
             DiscoverFrequencyResponse requestedFrequency,
-            boolean scriptMatches) {
+            boolean scriptMatches,
+            boolean requestEntry) {
         List<Language> matches = toLanguages(dictionary.matchingLanguages(code(requestedLanguage), entry));
         if (matches.isEmpty()) {
             return Optional.empty();
@@ -230,20 +255,8 @@ public class DiscoverLookupService {
             List<Language> others = List.copyOf(redirectCandidates.subList(1, redirectCandidates.size()));
             Language resolvedTranslation =
                     resolveTranslationLanguage(resolved, requestedTranslationLanguage, member.fluent());
-            Optional<LexiconEntryResponse> found = dictionary.lookup(code(resolved), entry);
-            if (found.isPresent() && !found.get().lexemes().isEmpty()) {
-                lookupRecorder.record(entry, resolved, resolvedTranslation, AnsweredBy.LEXICON);
-                return Optional.of(lexiconResponse(
-                        entry,
-                        null,
-                        resolved,
-                        resolvedTranslation,
-                        frequencyResponse(entry, resolved),
-                        found.get(),
-                        requestedLanguage,
-                        others,
-                        null));
-            }
+            return Optional.of(
+                    lookup(entry, null, resolved, resolvedTranslation, requestEntry, requestedLanguage, others));
         }
 
         List<Language> orderedAvailable = new ArrayList<>(matches);

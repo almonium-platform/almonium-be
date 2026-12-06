@@ -583,6 +583,23 @@ class DiscoverLookupServiceTest {
     }
 
     @Test
+    void redirectsAnIndexedPhraseToItsUnwrittenEnglishHeadword() {
+        var miss = new LexiconMiss(
+                LexiconMissKind.NOT_WRITTEN, "lose the plot", List.of(), LexiconMiss.Generation.ON_DEMAND);
+        when(dictionary.matchingLanguages("it", "lost the plot")).thenReturn(List.of("en"));
+        when(memberLanguages.current()).thenReturn(MemberLanguages.GUEST);
+        when(dictionary.explain("en", "lost the plot")).thenReturn(miss);
+
+        var result = service.lookup("lost the plot", null, Language.IT, Language.FR);
+
+        assertThat(result.language()).isEqualTo(Language.EN);
+        assertThat(result.requestedLanguage()).isEqualTo(Language.IT);
+        assertThat(result.entry()).isEqualTo("lost the plot");
+        assertThat(result.miss()).isEqualTo(miss);
+        verify(dictionary, never()).want(anyString(), anyString());
+    }
+
+    @Test
     void neverRedirectsContextualLookupWhenSentenceContextIsProvided() {
         when(dictionary.lookup("fr", "word")).thenReturn(Optional.empty());
 
