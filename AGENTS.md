@@ -88,6 +88,16 @@ executable source of truth when documentation differs.
   only against the disposable local database. Staging migrations run through
   the reviewed deployment artifact; do not point a local process at staging or
   production without an explicit incident or debugging decision.
+- For local reads of deployed content, use public read endpoints or a service
+  identity whose permissions enforce read-only access. Keep deployed database
+  logins and publisher keys out of the local Spring application, tests and
+  migration tools. A signed internal endpoint can change state even when its
+  name sounds like a lookup. An explicitly authorized database investigation
+  uses a separate read-only login or a disposable restored copy.
+- Test migrations locally on disposable data before pushing. Commit each
+  migration with its application change and let the deployment pipeline apply
+  that revision in staging and production. Never run a laptop checkout's
+  Liquibase against a deployed database after pushing.
 - CI builds a Java 25 `linux/arm64` image tagged by Git SHA, then invokes the
   infra repository's Ansible deployment. Pushes to `develop` deploy staging,
   and production follows with the same digest unless the repository variable
