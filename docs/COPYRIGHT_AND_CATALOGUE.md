@@ -177,6 +177,50 @@ publications, body `{workSlug, title, author, publicationYear}`, answer
 `{status, freeFrom, countries, catalogWorkId, catalogTitle, catalogAuthor,
 explanation}`. Unknown passes.
 
+## Edition language varieties (planned)
+
+Studio records the confirmed variety on each edition using an optional language
+tag from the [variety catalogue](VARIETY_AND_TTS.md). The label describes the
+text the learner reads, including any spelling choices made by a publisher,
+translator, or adapter. For example, the 1925 New York edition of *The Great
+Gatsby* uses *cream color*, while the Gutenberg text Studio imported uses
+*cream colour* in the same passage.
+[1925 edition](https://en.wikisource.org/wiki/Page%3AThe_Great_Gatsby_-_Fitzgerald_-_1925.djvu/64)
+· [Gutenberg text](https://www.gutenberg.org/files/64317/64317-h/64317-h.htm)
+
+- **Source-text QA.** Extend the existing offline scan to collect spelling and
+  vocabulary evidence from the edition's normalized text. Start with English
+  and Portuguese rules. Show examples linked to chapters so an editor can tell
+  whether the evidence comes from narration, dialogue, quotations, or a single
+  part of the book. Report a suggested variety, mixed usage, or insufficient
+  evidence. An editor confirms the label. Editions can publish with a blank
+  variety. The scan adds zero AI calls.
+- **New adaptations and translations.** Pass the intended variety into the
+  existing writing prompt when one has been chosen. If review feedback on
+  inconsistent usage is added, extend the existing review prompt and response
+  schema to return examples in the same call. Keep the intended variety and
+  the observed evidence available for editorial review.
+- **Catalogue backfill.** Scan existing normalized editions in place, confirm
+  the clearest English and Portuguese candidates, and publish the confirmed
+  metadata through the existing Studio publication flow. Keep edition slugs
+  and IDs stable. Leave mixed or uncertain editions blank. The backfill
+  requires zero AI calls and uses the existing text. The December 2026
+  inventory had 158 published English editions. The initial spelling screen
+  found 114 UK-leaning, 15 US-leaning, and 29 mixed or sparse editions. Those
+  counts describe spelling evidence and are provisional.
+- **Read.** Show confirmed labels and prefer the learner's variety when
+  several editions of the same work fit the current filters. Keep an edition
+  the learner has already started as the default when it still fits. Once
+  there is enough labelled content to make filtering useful, add an explicit
+  variety filter that shows options present on the shelf. Default to **All
+  varieties**, which includes editions without a label. Selecting a variety
+  shows editions confirmed for that variety.
+
+Carry the optional tag through Studio promotion and publication and the
+backend's edition responses. Make the contract additive so old and new
+deployments can exchange editions during rollout. The backfill is an editorial
+metadata update.
+
 ## Reports and takedowns
 
 - **Report button:** `POST /public/books/{editionSlug}/rights-reports`, open to

@@ -6,6 +6,10 @@ store it per target language. Changing it does not rewrite saved words or text.
 Discover, regional senses, spelling adaptation and examples are not implemented
 by this foundation.
 
+The planned [edition language varieties](COPYRIGHT_AND_CATALOGUE.md#edition-language-varieties-planned)
+feature uses this catalogue to match a learner's preference to a confirmed
+edition label on Read.
+
 ## Choosing voices
 
 Edit `src/main/resources/tts-voices.json`. It is a reviewed, non-secret catalogue
