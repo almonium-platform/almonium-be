@@ -395,6 +395,30 @@ class DiscoverLookupServiceTest {
     }
 
     @Test
+    void keepsPluralIpaOnThePluralForm() {
+        var formId = UUID.randomUUID();
+        var noun = org.mockito.Mockito.spy(lexeme(
+                "œuf",
+                "NOUN",
+                List.of(
+                        pronunciation(null, "fr-FR", 1, "/œf/", List.of()),
+                        pronunciation(formId, "fr-FR", 1, "/ø/", List.of())),
+                List.of()));
+        org.mockito.Mockito.doReturn(
+                        List.of(new FormView(formId, "œufs", Map.of("Number", "Plur"), null, null, null, null, null)))
+                .when(noun)
+                .forms();
+        var entry = new LexiconEntryResponse("fr", "œuf", List.of(noun));
+        assertThat(new DiscoverLexiconMapper()
+                        .toLexemes(entry)
+                        .getFirst()
+                        .forms()
+                        .getFirst()
+                        .ipa())
+                .containsExactlyEntriesOf(Map.of("fr-FR", "/ø/"));
+    }
+
+    @Test
     void preservesDifferentConditionsOnTheSameTranscription() {
         var contexts = List.of("before a vowel sound", "at the end of a phrase");
         var readings = contexts.stream()

@@ -34,6 +34,7 @@ public record DiscoverLexemeResponse(
             Map<String, Object> features,
             List<String> varieties,
             List<Integer> senses,
+            Map<String, String> ipa,
             String reading,
             String note) {}
 

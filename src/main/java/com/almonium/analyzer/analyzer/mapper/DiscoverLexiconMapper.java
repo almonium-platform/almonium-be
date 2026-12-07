@@ -118,6 +118,12 @@ public class DiscoverLexiconMapper {
                                             .map(numbers::get)
                                             .filter(Objects::nonNull)
                                             .toList(),
+                                    lexeme.pronunciations().stream()
+                                            .filter(p -> form.id() != null
+                                                    && form.id().equals(p.formId())
+                                                    && p.phonemic() != null)
+                                            .collect(java.util.stream.Collectors.toMap(
+                                                    PronunciationView::variety, PronunciationView::phonemic)),
                                     form.reading(),
                                     form.note()))
                             .toList(),
