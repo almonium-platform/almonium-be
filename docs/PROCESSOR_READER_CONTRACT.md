@@ -133,7 +133,7 @@ Since 3 December 2026 the dictionary is the `almonium-lexicon` service's, in
 the `lexicon` schema of its own database `almonium_lexicon`. Everything this
 section says the backend takes or serves under `/internal/lexicon/...` and
 `/public/lexicon/...` is that service's, at the same paths under
-`https://lexicon.almonium.com/v1` (`http://localhost:9996/v1` on a laptop),
+`https://lexicon.almonium.com/v1`,
 with the same signature. The backend keeps `/public/lexicon/{language}/entries`
 and `/suggestions`, which it answers by asking the service, and redirects
 `/public/lexicon/clips/{id}` and `/public/lexicon/schema` there. The processor

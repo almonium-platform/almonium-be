@@ -142,7 +142,7 @@ executable source of truth when documentation differs.
 - Update Liquibase rather than editing an already-applied database change set.
 - The dictionary is not in this repository's database. It is the
   `../almonium-lexicon` service's (same stack, its own database, one instance
-  for production and staging), and this backend asks it through `Dictionary`
+  for production, staging and the laptop), and this backend asks it through `Dictionary`
   (`learning/lexicon/door`). A new question is a new method there and in the
   service's `ask/Dictionary.java`, with `dictionary-contract.txt` updated in
   both repositories (`DictionaryContractTest`); release the service first, and
@@ -182,9 +182,10 @@ executable source of truth when documentation differs.
   docker compose -f docker-compose.local.yaml up -d --build almonium-be
   ```
 
-  The dictionary service runs from the same Compose file. After a change in
-  `../almonium-lexicon`, package it there and restart it the same way
-  (`... up -d --build almonium-lexicon`).
+  The local backend asks the live dictionary with a key that cannot publish;
+  this machine keeps no copy. A change in `../almonium-lexicon` is tried on a
+  scratch service started for it (`docs/LOCAL_DEVELOPMENT.md`, "The
+  dictionary") and released before the backend that needs it.
 
   Changes that do not reach the running application (scripts, docs, tests)
   need no restart; say so in the handoff.

@@ -23,8 +23,8 @@ Production and staging are isolated by database credentials and RabbitMQ
 vhosts, but they share one server. Each has a database of its own. The
 dictionary is neither's: it is the `almonium-lexicon` service, one instance
 with its own database, which both backends ask (`LEXICON_URL`;
-`docs/LEXICON.md`, "One dictionary for both environments"). Locally the same
-service runs beside the backend, from `docker-compose.local.yaml`. Their
+`docs/LEXICON.md`, "One dictionary for both environments"), and a local backend
+asks the same one. Their
 migrations are applied by the reviewed deployment artifact. Connecting a local process to either deployed
 database should be an explicit incident/debugging decision, not the normal
 development workflow.
@@ -121,8 +121,8 @@ with "release version 25 not supported". Point `JAVA_HOME` at a JDK, for example
 `~/.jdks/corretto-25.0.4.1`, or install `openjdk-25-jdk-headless`.
 
 To run the backend as a container beside the two services instead, build the
-jar and start the `almonium-be` service; it reaches PostgreSQL, RabbitMQ, the
-dictionary service and the studio's API on this machine by the names
+jar and start the `almonium-be` service; it reaches PostgreSQL, RabbitMQ
+and the studio's API on this machine by the names
 Compose gives it, and listens on `LOCAL_PORT` with the debugger on
 `DEBUG_PORT`:
 
@@ -131,9 +131,8 @@ Compose gives it, and listens on `LOCAL_PORT` with the debugger on
 docker compose -f docker-compose.local.yaml up -d --build almonium-be
 ```
 
-That also starts the dictionary service (`almonium-lexicon`), which Compose
-builds from `../almonium-lexicon`; its jar has to be packaged there first
-("Dictionary" under the environment variables below).
+The dictionary is the deployed one and is not started here ("The dictionary"
+below).
 
 The host does not use this file: Ansible renders its own Compose from the
 infra repository and names the containers after the environment and slot.
@@ -207,34 +206,7 @@ docker build -t almonium-be:local .
 | Paddle Billing | `PADDLE_ENVIRONMENT`, `PADDLE_CLIENT_TOKEN`, `PADDLE_API_KEY`, `PADDLE_WEBHOOK_SECRET`, `PADDLE_PRICE_PREMIUM_MONTHLY`, `PADDLE_PRICE_PREMIUM_ANNUAL`, `PADDLE_PRICE_FOUNDER_MONTHLY`, `PADDLE_PRICE_FOUNDER_ANNUAL` | Paddle API, Paddle.js, webhook verification, and environment-specific catalog price IDs. |
 | Email/dictionaries | `ZEPTO_API_KEY`, `RAPID_API_KEY`, `WORDNIK_KEY`, `YANDEX_KEY` | Email delivery and dictionary providers. |
 | OpenAI | `OPENAI_API_KEY`, `OPENAI_ADMIN_KEY`, `ALMO_MODEL` | Chat with Almo, and the organisation Admin key the ops spend page reads the bill with. |
-| Dictionary | `LEXICON_URL`, `LEXICON_PUBLIC_URL` | The dictionary service's API base, and the same as a browser reaches it when that differs; see below. |
-
-The dictionary (entries, pronunciation clips, the index of spellings) is the
-`almonium-lexicon` service. `docker-compose.local.yaml` builds and runs it
-from that repository checked out beside this one, on this machine's port 9996,
-with a database `almonium_lexicon_local` on the same local PostgreSQL (made by
-the `lexicon-database` step when missing). Package the service before the
-first `up` and after pulling it:
-
-```bash
-(cd ../almonium-lexicon && ./mvnw -Dmaven.test.skip=true package)
-docker compose -f docker-compose.local.yaml up -d --build almonium-lexicon
-```
-
-Inside Compose the backend reaches it as `http://almonium-lexicon:8080/v1` and
-sends browsers to `http://localhost:9996/v1` for clips; the Compose file sets
-both. A backend started outside Compose (an IDE) needs
-`LEXICON_URL=http://localhost:9996/v1` in `.env`, and does not start without
-it. The backend signs its questions with `ALMONIUM_STUDIO_PUBLISHER_SECRET`,
-which Compose hands the service as its `LEXICON_PUBLISHER_SECRET`.
-
-A new local dictionary is empty. Fill it with the publish scripts
-of the studio (`../almonium-studio`: `lexicon/publish_entries.py`,
-`publish_spellings.py`, `render_clips.py`), which default to the local service's address. Clips are
-the service's: files in its container's `lexicon-audio` volume by default, or
-the Cloudflare R2 bucket when `.env` sets `AUDIO_STORE=s3` and the
-`AUDIO_S3_*` values, which Compose passes to the service and the backend no
-longer reads.
+| Dictionary | `LEXICON_URL`, `LEXICON_SECRET`, `LEXICON_PUBLIC_URL` | The dictionary service's API base, what signs the questions to it (the publisher secret when unset), and the base as a browser reaches it when that differs; see "The dictionary". |
 
 Google/Firebase clients are initialized eagerly, so
 `GOOGLE_SERVICE_ACCOUNT_KEY_BASE64` must contain a valid Base64-encoded service
@@ -278,3 +250,44 @@ developer template unless current application configuration consumes them.
   ```sql
   CREATE CAST (varchar AS public.cefr_level) WITH INOUT AS IMPLICIT;
   ```
+
+## The dictionary
+
+There is one dictionary, `https://lexicon.almonium.com/v1`, and the local
+backend asks it as staging and production do. `.env` needs:
+
+```bash
+LEXICON_URL=https://lexicon.almonium.com/v1
+LEXICON_SECRET=<lexicon.asker_secret of the shared Almonium vault>
+```
+
+That secret reads, and requests an entry that is missing; it cannot publish,
+change or delete one. A missing word looked up locally is therefore a real
+request: the Oracle host writes it from the plan and it is live for everyone
+within seconds. Without a network the local Discover and word games answer 502.
+
+A second dictionary runs on this machine only while the `almonium-lexicon`
+service itself, or the program that writes entries, is being changed:
+
+```bash
+(cd ../almonium-lexicon && ./mvnw -Dmaven.test.skip=true package)
+docker compose -f docker-compose.local.yaml --profile lexicon up -d --build almonium-lexicon
+```
+
+It listens on port 9996, starts empty and keeps its database in memory. Put
+the few entries a test needs into it from `../almonium-studio`:
+
+```bash
+.venv/bin/python lexicon/publish_entries.py --backend http://localhost:9996/v1 --langs fr --words maison,aller
+```
+
+To try writing an entry on request, `lexicon/answer_wanted.py --backend
+http://localhost:9996/v1` with `LEXICON_OUT` set to an empty folder keeps what
+it writes out of the data repository, and so out of the live dictionary. Point
+the backend at the scratch service with the three commented lines in
+`.env.template`, and put the live values back afterwards. Stop it, which
+deletes everything in it, with:
+
+```bash
+docker compose -f docker-compose.local.yaml --profile lexicon rm -sfv almonium-lexicon lexicon-postgres
+```

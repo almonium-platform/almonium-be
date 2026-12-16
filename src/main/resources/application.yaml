@@ -89,11 +89,12 @@ app:
       daily-limit: 5
       max-at-once: 4
   # The dictionary is the almonium-lexicon service's. url is its API base (https://lexicon.almonium.com/v1), asked
-  # over its signed internal surface with the publisher secret above. public-url is the same service as a reader's
-  # browser reaches it, for the clips it is redirected to; it differs only where the backend reaches the service
-  # by a name of its own network (local Compose).
+  # over its signed internal surface. secret signs the questions: the publisher secret above when deployed, and on a
+  # developer's machine the service's asker secret, which cannot publish. public-url is the same service as a
+  # reader's browser reaches it, for the clips it is redirected to, where that differs.
   lexicon:
     url: ${LEXICON_URL}
+    secret: ${LEXICON_SECRET:${ALMONIUM_STUDIO_PUBLISHER_SECRET}}
     public-url: ${LEXICON_PUBLIC_URL:${LEXICON_URL}}
   # Every notable book, imported from Wikidata (through QLever) and Project Gutenberg; metadata only.
   catalog:

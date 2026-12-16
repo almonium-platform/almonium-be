@@ -238,11 +238,7 @@ class RemoteDictionaryTest {
     @Test
     void theBackendMustBeToldWhereTheDictionaryIs() {
         assertThatThrownBy(() -> new RemoteDictionary(
-                        new RestTemplate(),
-                        new StudioSignature(SECRET),
-                        new DictionaryWire(objectMapper),
-                        Clock.systemUTC(),
-                        " "))
+                        new RestTemplate(), new DictionaryWire(objectMapper), Clock.systemUTC(), " ", SECRET))
                 .isInstanceOf(IllegalStateException.class)
                 .hasMessageContaining("app.lexicon.url");
     }
@@ -252,8 +248,7 @@ class RemoteDictionaryTest {
         DictionaryStandIn controller = new DictionaryStandIn(held, new StudioSignature(SECRET), objectMapper);
         RestTemplate restTemplate = new RestTemplate(new MockMvcClientHttpRequestFactory(
                 MockMvcBuilders.standaloneSetup(controller).build()));
-        return new RemoteDictionary(
-                restTemplate, new StudioSignature(secret), wire, Clock.systemUTC(), "https://lexicon.example.test/");
+        return new RemoteDictionary(restTemplate, wire, Clock.systemUTC(), "https://lexicon.example.test/", secret);
     }
 
     private static LexiconEntryResponse entry() {

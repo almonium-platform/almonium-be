@@ -245,9 +245,11 @@ login to the dictionary's database, no table of it and no change set for it
 (`NoDictionaryTablesTest`).
 
 A question travels as `POST /internal/lexicon/ask` with the body
-`{"ask": "lookup", "with": ["en", "walked"]}`, signed with the publisher secret
-(`ALMONIUM_STUDIO_PUBLISHER_SECRET` here, `LEXICON_PUBLISHER_SECRET` in the service: one value),
-exactly as a publication is, and the answer comes back as JSON, `null` for nothing found. The
+`{"ask": "lookup", "with": ["en", "walked"]}`, signed with `LEXICON_SECRET` exactly as a
+publication is. The deployed backends leave it unset and sign with the publisher secret
+(`ALMONIUM_STUDIO_PUBLISHER_SECRET` here, `LEXICON_PUBLISHER_SECRET` in the service: one value);
+a laptop signs with the service's asker secret (`LEXICON_ASKER_SECRET` there), which asks and
+publishes nothing. The answer comes back as JSON, `null` for nothing found. The
 question is a method of `Dictionary` by name and its arguments in order (`DictionaryWire`).
 
 **The interface is kept twice**, here and in the service (`ask/Dictionary.java`), and the two
@@ -272,7 +274,7 @@ directly. This is written into the service's `AGENTS.md`.
 - sends a request for a pronunciation clip, or for the entry schema, on to the service with a 302
   (`LexiconRedirectController`), because an entry names its clips by a path under the API base
   and the web client links the schema there. `LEXICON_PUBLIC_URL` is the service's address as a
-  browser reaches it, where that differs from `LEXICON_URL` (local Compose);
+  browser reaches it, where that differs from `LEXICON_URL`;
 - does not start without `LEXICON_URL`.
 
 **What a member does to the dictionary lives with the members**, in each environment's own
@@ -290,16 +292,23 @@ dictionary instead of its own database: an entry over the public API 30 ms again
 Discover lookup 87 ms against 79 ms (medians); the largest answer, every reading of English for
 Spell the Sound, 2 MB in under a second. The other cost is to testing: there is one dictionary,
 so a change to it is in production the moment it is released. That is why it only adds, and why
-a change is tried on a laptop (the service runs there from `docker-compose.local.yaml`) and by
-both repositories' tests.
+a change is tried on a laptop (a scratch service, `docs/LOCAL_DEVELOPMENT.md`, "The
+dictionary") and by both repositories' tests.
+
+**A laptop has no copy either** (the owner, 16 December 2026). Until then local Compose ran a
+second dictionary that the publish scripts filled by hand. It fell behind: that day it held
+14,441 French headwords, half of them from October, while the live one held 31,149, and its
+numbers were taken for the live ones. A local backend now asks `lexicon.almonium.com`, with the
+asker secret. A word looked up there that has no entry is requested from the live dictionary like
+any reader's: the Oracle host writes it, and it is there for everyone.
 
 **Publishing.** Entries, audio and spellings go to the service
 (`https://lexicon.almonium.com/v1/internal/lexicon/...`, the paths and the signature they always
 had). The Oracle host's publish program does it (infra, `ansible/files/lexicon/publish-entries`,
 every five minutes): entries whenever the data repository has new commits, and the index of
 spellings when the `wiktionary/<lang>.tsv` files on the host differ from what it last sent whole.
-Audio is still sent from the laptop. On a laptop the three publish scripts default to
-`http://localhost:9996/v1`, where local Compose puts the service.
+Audio is still sent from the laptop. The publish scripts have no default address: each is
+told where it publishes (`--backend`).
 
 **The studio** resolves lexemes and senses by reading the dictionary's database directly,
 through a login that may only read (`almonium_books_lexicon_prod` on `almonium_lexicon`):

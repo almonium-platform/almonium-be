@@ -59,6 +59,7 @@ app:
     translation-budget-usd: 150
   lexicon:
     url: https://lexicon.example.test/v1
+    secret: test-lexicon-secret
     public-url: https://lexicon.example.test/v1
 
 rabbitmq:

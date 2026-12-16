@@ -27,9 +27,8 @@ import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
 
 /**
- * The dictionary of another backend, asked over its internal surface with the signature the two environments share.
- * Staging runs with this one and reads production's dictionary, so entries are published, voiced and corrected in
- * one place only. An answer that does not come is a failed integration: the caller's request answers 502.
+ * The dictionary service, asked over its signed internal surface. There is one, and production, staging and a
+ * developer's machine all ask it, so entries are published, voiced and corrected in one place only. An answer that does not come is a failed integration: the caller's request answers 502.
  */
 @Component
 public class RemoteDictionary implements Dictionary {
@@ -43,15 +42,15 @@ public class RemoteDictionary implements Dictionary {
 
     public RemoteDictionary(
             RestTemplate restTemplate,
-            StudioSignature signature,
             DictionaryWire wire,
             Clock clock,
-            @Value("${app.lexicon.url}") String remoteUrl) {
+            @Value("${app.lexicon.url}") String remoteUrl,
+            @Value("${app.lexicon.secret}") String secret) {
         if (remoteUrl == null || remoteUrl.isBlank()) {
             throw new IllegalStateException("app.lexicon.url (LEXICON_URL) must name the dictionary service to ask");
         }
         this.restTemplate = restTemplate;
-        this.signature = signature;
+        this.signature = new StudioSignature(secret);
         this.wire = wire;
         this.clock = clock;
         this.remoteUrl = remoteUrl.replaceAll("/+$", "");
