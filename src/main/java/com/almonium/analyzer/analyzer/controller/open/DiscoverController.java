@@ -53,7 +53,7 @@ public class DiscoverController {
 
     @PostMapping("/public/discover/resolve/{lang}")
     public ResponseEntity<JsonNode> cached(@PathVariable Language lang, @RequestBody Passage passage) {
-        return studio.cachedPassage(lang, passage.excerpt());
+        return studio.cachedPassage(lang, passage.excerpt(), passage.entry());
     }
 
     @PostMapping("/discover/resolve/{lang}")
@@ -62,7 +62,7 @@ public class DiscoverController {
         if (!access.isPremium(user)) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Premium membership required");
         }
-        return studio.resolvePassage(lang, passage.excerpt());
+        return studio.resolvePassage(lang, passage.excerpt(), passage.entry());
     }
 
     @GetMapping("/public/discover/freq/{lang}/")
@@ -87,7 +87,7 @@ public class DiscoverController {
             var excerpt = ContextualUnit.excerpt(context.strip(), entry, 2000);
             JsonNode body;
             try {
-                body = studio.cachedPassage(lang, excerpt).getBody();
+                body = studio.cachedPassage(lang, excerpt, entry).getBody();
             } catch (ApiIntegrationException | ResponseStatusException unavailable) {
                 // A cache outage or unsupported language must still allow a dictionary lookup.
                 body = null;

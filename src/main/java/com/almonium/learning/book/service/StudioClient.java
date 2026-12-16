@@ -123,23 +123,24 @@ public class StudioClient {
     }
 
     /** Submit or poll the same passage. Studio returns 202 until sense resolution finishes. */
-    public ResponseEntity<JsonNode> resolvePassage(Language language, String text) {
-        return passage(language, text, "/internal/resolve/");
+    public ResponseEntity<JsonNode> resolvePassage(Language language, String text, String entry) {
+        return passage(language, text, entry, "/internal/resolve/");
     }
 
-    public ResponseEntity<JsonNode> cachedPassage(Language language, String text) {
-        return passage(language, text, "/internal/resolve/cached/");
+    public ResponseEntity<JsonNode> cachedPassage(Language language, String text, String entry) {
+        return passage(language, text, entry, "/internal/resolve/cached/");
     }
 
-    private ResponseEntity<JsonNode> passage(Language language, String text, String path) {
+    private ResponseEntity<JsonNode> passage(Language language, String text, String entry, String path) {
         HttpHeaders headers = internalHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
+        var payload = new java.util.HashMap<String, String>();
+        payload.put("language", processorCode(language));
+        payload.put("text", text);
+        if (entry != null && !entry.isBlank()) payload.put("entry", entry.strip());
         try {
             var result = restTemplate.exchange(
-                    studioUrl + path,
-                    HttpMethod.POST,
-                    new HttpEntity<>(Map.of("language", processorCode(language), "text", text), headers),
-                    JsonNode.class);
+                    studioUrl + path, HttpMethod.POST, new HttpEntity<>(payload, headers), JsonNode.class);
             return ResponseEntity.status(result.getStatusCode()).body(result.getBody());
         } catch (HttpClientErrorException.BadRequest unsupported) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unsupported passage or resolver language");

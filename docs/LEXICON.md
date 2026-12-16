@@ -387,7 +387,10 @@ Published book text can carry a saved dictionary sense for a particular occurren
 Books and Discover open a dictionary sheet immediately, using a supplied sense UUID or
 a completed Studio passage where available. The public passage endpoint reads the cache.
 An explicit Premium action submits the source text to `POST /discover/resolve/{lang}`.
-The reader also supplies the selected entry to center long excerpts. Publication and edits
+For a word, both clients send the selected surface as `entry` alongside `text`. The backend
+centers long excerpts on that surface and forwards it to Studio for targeted resolution.
+Any component of a cached expression can reopen its sheet. Omitting `entry` requests the
+whole breakdown. A partial result cannot satisfy that request. Publication and edits
 leave whole-chapter processing to the manual Studio command.
 
 Studio shares passage jobs by text, language and resolver version. The selected sense appears
