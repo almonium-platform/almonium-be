@@ -124,11 +124,19 @@ public class StudioClient {
 
     /** Submit or poll the same passage. Studio returns 202 until sense resolution finishes. */
     public ResponseEntity<JsonNode> resolvePassage(Language language, String text) {
+        return passage(language, text, "/internal/resolve/");
+    }
+
+    public ResponseEntity<JsonNode> cachedPassage(Language language, String text) {
+        return passage(language, text, "/internal/resolve/cached/");
+    }
+
+    private ResponseEntity<JsonNode> passage(Language language, String text, String path) {
         HttpHeaders headers = internalHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
         try {
             var result = restTemplate.exchange(
-                    studioUrl + "/internal/resolve/",
+                    studioUrl + path,
                     HttpMethod.POST,
                     new HttpEntity<>(Map.of("language", processorCode(language), "text", text), headers),
                     JsonNode.class);

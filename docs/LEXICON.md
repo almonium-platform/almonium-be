@@ -384,13 +384,12 @@ Published book text can carry a saved dictionary sense for a particular occurren
 
 ## Opening a word in context
 
-Books, Discover and future word-opening features use the public Discover lookup. Supply the
-source language, the word or expression and its source context. When a book or breakdown
-already resolved the occurrence, forward its published sense UUID. For a completed breakdown
-unit without a sense ID send `contextResolved=true` and `requestEntry=false`. Studio owns
-enrichment for that occurrence. A bare lookup with no context goes directly to the dictionary.
+Books and Discover open a dictionary sheet immediately, using a supplied sense UUID or
+a completed Studio passage where available. The public passage endpoint reads the cache.
+An explicit Premium action submits the source text to `POST /discover/resolve/{lang}`.
+The reader also supplies the selected entry to center long excerpts. Publication and edits
+leave whole-chapter processing to the manual Studio command.
 
-For a fresh contextual lookup, repeat the same request after HTTP 202 until the sheet arrives.
 Studio shares passage jobs by text, language and resolver version. The selected sense appears
 first with its original dictionary index. If identical surfaces have different senses, supply
 the occurrence's known UUID to distinguish them. A text-only ambiguous selection opens the

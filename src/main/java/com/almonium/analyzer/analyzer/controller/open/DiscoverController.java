@@ -2,13 +2,17 @@ package com.almonium.analyzer.analyzer.controller.open;
 
 import static lombok.AccessLevel.PRIVATE;
 
+import com.almonium.analyzer.analyzer.dto.DiscoverLookupResponse;
 import com.almonium.analyzer.analyzer.service.ContextualUnit;
 import com.almonium.analyzer.analyzer.service.DiscoverLookupService;
 import com.almonium.analyzer.analyzer.service.FrequencyService;
+import com.almonium.analyzer.client.exception.ApiIntegrationException;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.auth.common.service.CurrentMember;
 import com.almonium.learning.book.service.StudioClient;
 import com.almonium.learning.lexicon.dto.response.Wanted;
+import com.almonium.subscription.service.EffectiveAccessService;
+import com.fasterxml.jackson.annotation.JsonUnwrapped;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
@@ -19,7 +23,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
@@ -27,7 +30,6 @@ import tools.jackson.databind.JsonNode;
 
 @Tag(name = "Learning")
 @RestController
-@RequestMapping("/public/discover")
 @RequiredArgsConstructor
 @FieldDefaults(level = PRIVATE, makeFinal = true)
 public class DiscoverController {
@@ -36,26 +38,39 @@ public class DiscoverController {
 
     StudioClient studio;
     CurrentMember member;
+    EffectiveAccessService access;
 
-    public record Passage(String text) {}
-
-    @PostMapping("/resolve/{lang}")
-    public ResponseEntity<JsonNode> resolve(@PathVariable Language lang, @RequestBody Passage passage) {
-        String text = passage.text();
-        int limit = member.id().isPresent() ? 2000 : 400;
-        if (text == null || text.isBlank() || text.length() > limit) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST, "Passage must contain 1 to " + limit + " characters");
+    public record Passage(String text, String entry) {
+        String excerpt() {
+            if (text == null || text.isBlank() || (text.length() > 2000 && (entry == null || entry.isBlank()))) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Supply up to 2000 characters");
+            }
+            return ContextualUnit.excerpt(text.strip(), entry, 2000);
         }
-        return studio.resolvePassage(lang, text);
     }
 
-    @GetMapping("/freq/{lang}/")
+    public record ContextSheet(@JsonUnwrapped DiscoverLookupResponse sheet, String resolutionStatus) {}
+
+    @PostMapping("/public/discover/resolve/{lang}")
+    public ResponseEntity<JsonNode> cached(@PathVariable Language lang, @RequestBody Passage passage) {
+        return studio.cachedPassage(lang, passage.excerpt());
+    }
+
+    @PostMapping("/discover/resolve/{lang}")
+    public ResponseEntity<JsonNode> resolve(@PathVariable Language lang, @RequestBody Passage passage) {
+        var user = member.find().orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
+        if (!access.isPremium(user)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Premium membership required");
+        }
+        return studio.resolvePassage(lang, passage.excerpt());
+    }
+
+    @GetMapping("/public/discover/freq/{lang}/")
     public ResponseEntity<Optional<Integer>> search(@PathVariable Language lang, @RequestParam String text) {
         return ResponseEntity.ok(frequencyService.getFrequency(lang, text));
     }
 
-    @GetMapping("/lookup/{lang}/{translationLang}")
+    @GetMapping("/public/discover/lookup/{lang}/{translationLang}")
     public ResponseEntity<?> lookup(
             @PathVariable Language lang,
             @PathVariable Language translationLang,
@@ -69,28 +84,27 @@ public class DiscoverController {
                 && context != null
                 && !context.isBlank()
                 && !context.strip().equalsIgnoreCase(entry.strip())) {
-            int limit = member.id().isPresent() ? 2000 : 400;
-            var excerpt = ContextualUnit.excerpt(context, entry, limit);
-            ResponseEntity<JsonNode> resolution;
+            var excerpt = ContextualUnit.excerpt(context.strip(), entry, 2000);
+            JsonNode body;
             try {
-                resolution = studio.resolvePassage(lang, excerpt);
-            } catch (ResponseStatusException unsupported) {
-                // The broader dictionary also supports languages outside Studio's book catalogue.
-                if (unsupported.getStatusCode() != HttpStatus.BAD_REQUEST) throw unsupported;
-                return ResponseEntity.ok(
-                        discoverLookupService.lookup(entry, context, lang, translationLang, requestEntry));
+                body = studio.cachedPassage(lang, excerpt).getBody();
+            } catch (ApiIntegrationException | ResponseStatusException unavailable) {
+                // A cache outage or unsupported language must still allow a dictionary lookup.
+                body = null;
             }
-            var body = resolution.getBody();
-            if (resolution.getStatusCode() == HttpStatus.ACCEPTED) {
-                return ResponseEntity.accepted().header("Retry-After", "2").body(body);
+            if (body != null && "completed".equals(body.path("status").asString(""))) {
+                var unit = ContextualUnit.find(body, entry.strip());
+                var sheet = unit.senseId() == null
+                        ? discoverLookupService.lookup(unit.headword(), context, lang, translationLang, false)
+                        : discoverLookupService.lookup(
+                                unit.headword(), context, lang, translationLang, false, unit.senseId());
+                boolean matched = unit.senseId() != null
+                        && sheet != null
+                        && !sheet.senses().isEmpty()
+                        && unit.senseId().equals(sheet.senses().getFirst().key());
+                return ResponseEntity.ok(new ContextSheet(sheet, matched ? "matched" : "unmatched"));
             }
-            if (body == null || !"completed".equals(body.path("status").asString(""))) {
-                throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Context resolution failed");
-            }
-            var unit = ContextualUnit.find(body, entry.strip());
-            entry = unit.headword();
-            senseId = unit.senseId();
-            requestEntry = false;
+            return ResponseEntity.ok(discoverLookupService.lookup(entry, context, lang, translationLang, false));
         }
         if (senseId != null) {
             return ResponseEntity.ok(
@@ -107,7 +121,7 @@ public class DiscoverController {
      * call the translation provider and count as a reader's lookup each time. With {@code wait} the request is held
      * while the entry is in line or being written and answered the moment that changes, or after that many seconds.
      */
-    @GetMapping("/wanted/{lang}")
+    @GetMapping("/public/discover/wanted/{lang}")
     public ResponseEntity<Wanted> wanted(
             @PathVariable Language lang,
             @RequestParam String entry,
