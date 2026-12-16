@@ -116,6 +116,76 @@ diagnose → re-encounter.
 | 2.15 | Fair-use limits expressed in user-visible units | M | Lookups, imports, story generations. Not tokens. |
 | 2.16 | Credit-gated custom book import | L | The only genuinely expensive per-user feature. Client-side EPUB parsing (epub.js), user rights attestation, private-only, no sharing, takedown process. |
 | 2.17 | Public dictionary and automatic sitemap updates | L | Give each published headword a permanent page. See [Public dictionary](#public-dictionary) for rollout and follow-ups. |
+| 2.18 | [Public book summaries](#public-book-summaries) | M | Start here. Let a student understand the plot and open the relevant chapter in one click. |
+| 2.19 | [Discover attribution](#discover-attribution) | S | Link to our own Lexicon from the entry footer. |
+| 2.20 | [On-demand originals](#on-demand-originals) | M | Show signed-out visitors which books we can fetch. |
+| 2.21 | [Grow the library](#grow-the-library) | L | Separate acquiring a text from paying for analysis and adaptations. |
+
+### Public book summaries
+
+**Pilot, 17 December 2026.** Three English originals have edited short summaries
+and 21 chapter recaps at `/summaries/{workSlug}`. The pilot uses reviewed copy
+in `src/main/resources/book-summaries.json` tied to each published source
+hash and chapter count. Studio's raw recaps can include front matter and
+processing notes. Review those before expanding, and move the edited copy into
+Studio's publishing flow for larger batches.
+
+- Give each work one canonical page per
+  summary language, independent of its reading levels. Link from the book to
+  the summary and from each recap to its exact chapter. Make the answer
+  readable without signing in, respect reading rights and withdrawals, and
+  label spoilers before the ending. Keep the book page spoiler-free.
+- Offer different reading times on one page. Start with a nutshell (60–100
+  words) and chapter recaps. Add a quick plot (400–600 words), then a detailed
+  version (1,200–2,000 words) where readers want it. Add characters, themes,
+  an ending explanation and links to available levels. Collect these pages at
+  `/summaries` and localize for the languages people search in.
+- Studio already stores plot recaps separately from spoiler-free descriptions.
+  Synthesize from those recaps once at publishing time, check key events and
+  names against the text, and review the chronology across section boundaries.
+  Require complete coverage and recheck after source changes. Keep generation
+  off the request path. Review rights before expanding beyond cleared works.
+- The December 2026 local sample had recaps across 3,317 body chapters of 117
+  originals. Use Search Console queries to choose the next 20–30 titles.
+  Track impressions, clicks and chapter opens from summaries before expanding
+  to the rest. Verify rendered content, canonicals and sitemap inclusion.
+
+### Discover attribution
+
+Use a quiet **Almonium Lexicon** link to `/lexicon-api` in Discover's entry
+footer and, where space permits, the reader lookup. Explain that we build the
+dictionary ourselves. Feature the brand on public dictionary pages and link
+the API from the site footer. Keep individual flashcards free of attribution.
+
+### On-demand originals
+
+Show the existing live-book option to signed-out visitors when the source,
+language, date and reader country allow it. Explain what signing up unlocks,
+return to the work after authentication and let the reader request the original.
+Show progress and a realistic wait, then open the book. Keep existing limits,
+shared preparation, fallback sources and the Wanted path. Never trigger a fetch
+on a page view or crawler visit. Index unavailable works selectively when the
+page already answers a question through a summary, source details or meaningful
+country-specific availability information. Omit bare signup pages.
+
+### Grow the library
+
+1. Separate fetching and publishing an unrated original from Studio's automatic
+   B2/B1 production for live books. Preserve rights, source quality and takedown
+   checks. Keep metadata and source discovery across the catalogue. Compute
+   chapters, sentences, word counts, reading time and frequency offline.
+2. Paginate the shelf, batch variant checks, split book and chapter sitemaps,
+   and check disk, backups and sync costs. The December local sample suggests
+   roughly 17 GB for 10,000 originals' content table including overhead, before
+   source files, AI history, derivatives and backups. Measure again at 1,000
+   originals before scaling toward 10,000 eligible titles.
+3. Prioritize using Search Console, catalogue searches, readers, progress,
+   requests, curriculum relevance and popularity. Try CEFR and chapter analysis
+   on the strongest 500–1,000 first. Add characters for popular titles. Spend
+   on adaptations, translations, alignment and fidelity checks as learner
+   demand warrants. Track paid calls, retries and plan capacity separately.
+   Historical priced runs for 117 originals averaged about $0.14 per current
+   analysis and $0.36 including previous attempts. Reprice before any batch.
 
 ### Public dictionary
 
