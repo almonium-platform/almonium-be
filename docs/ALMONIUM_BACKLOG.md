@@ -115,6 +115,34 @@ diagnose → re-encounter.
 | 2.14 | Localized (PPP) price overrides in Paddle | S | UA/CEE at 40–60% of EU/US. |
 | 2.15 | Fair-use limits expressed in user-visible units | M | Lookups, imports, story generations. Not tokens. |
 | 2.16 | Credit-gated custom book import | L | The only genuinely expensive per-user feature. Client-side EPUB parsing (epub.js), user rights attestation, private-only, no sharing, takedown process. |
+| 2.17 | Public dictionary and automatic sitemap updates | L | Give each published headword a permanent page. See [Public dictionary](#public-dictionary) for rollout and follow-ups. |
+
+### Public dictionary
+
+1. **Answer the lookup on arrival.** Serve one signed-out, server-rendered or
+   prerendered page per language and headword at `/dictionary/{language}/{headword}`.
+   Give it a canonical URL, descriptive title, description and readable headings.
+   Keep senses, examples, grammar, inflections and regional IPA with playable
+   audio together. Link related entries and language indexes. Offer saving the
+   word after the answer.
+2. **Keep the sitemap in sync with publication.** Have Lexicon advance a
+   per-language revision on publication, meaningful edits and withdrawal.
+   Expose revisions and paged lists of public headwords with modification times
+   through the read-only Dictionary contract. On startup and every five minutes,
+   check revisions and rebuild changed languages in batches. Keep the last good
+   sitemap on failure and retry. Verify that publishing adds a URL, editing
+   updates its `lastmod` and withdrawal removes it without a deploy.
+   Use a sitemap index with separate book and dictionary files, splitting large
+   languages as needed. Include only complete, published canonical pages.
+   Exclude API responses, pending entries, aliases and lookup parameters.
+3. **Expand what readers can find.** Add English glosses for meaning searches,
+   then localize for other learner languages. Have Studio explain selected
+   commonly confused pairs such as *doch* and *aber* with contrasting examples.
+   Link both entries to the comparison. Use confirmed sense occurrences to show
+   attributed literary examples with chapter links where reading rights allow.
+4. **Measure and expand.** Start with a sample of strong entries. Check rendered
+   pages and indexing in Search Console, then expand to all eligible entries.
+   Use actual queries, impressions and clicks to prioritize gaps in Studio.
 
 ### Book-derived artifact boundary
 
