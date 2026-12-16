@@ -1,0 +1,25 @@
+package com.almonium.learning.lexicon.controller;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
+import com.almonium.learning.lexicon.controller.open.LexiconOpenController;
+import com.almonium.learning.lexicon.door.Dictionary;
+import com.almonium.learning.lexicon.dto.response.EntryCount;
+import java.util.List;
+import org.junit.jupiter.api.Test;
+
+class LexiconCoverageTest {
+    @Test
+    void theCountsAreTheDictionarysAndMayBeCached() {
+        Dictionary dictionary = mock(Dictionary.class);
+        List<EntryCount> counts = List.of(new EntryCount("EN", 25760), new EntryCount("FR", 7075));
+        when(dictionary.entryCounts()).thenReturn(counts);
+
+        var answer = new LexiconOpenController(dictionary).coverage();
+
+        assertThat(answer.getBody()).isEqualTo(counts);
+        assertThat(answer.getHeaders().getCacheControl()).isEqualTo("max-age=3600, public");
+    }
+}

@@ -1,6 +1,7 @@
 package com.almonium.learning.lexicon.controller.open;
 
 import com.almonium.learning.lexicon.door.Dictionary;
+import com.almonium.learning.lexicon.dto.response.EntryCount;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse;
 import com.almonium.learning.lexicon.dto.response.LexiconSuggestion;
 import jakarta.validation.constraints.Max;
@@ -32,6 +33,14 @@ public class LexiconOpenController {
     private static final Duration FRESH_FOR = Duration.ofHours(1);
 
     private final Dictionary dictionary;
+
+    /** How many entries each language has, for the Lexicon API page: counted when asked, so nobody updates it. */
+    @GetMapping("/coverage")
+    public ResponseEntity<List<EntryCount>> coverage() {
+        return ResponseEntity.ok()
+                .cacheControl(CacheControl.maxAge(FRESH_FOR).cachePublic())
+                .body(dictionary.entryCounts());
+    }
 
     @GetMapping("/{language}/recognized")
     public boolean recognizes(

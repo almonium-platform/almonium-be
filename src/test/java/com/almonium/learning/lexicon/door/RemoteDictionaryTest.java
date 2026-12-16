@@ -11,6 +11,7 @@ import com.almonium.learning.lexicon.door.Dictionary.Reading;
 import com.almonium.learning.lexicon.door.Dictionary.Reported;
 import com.almonium.learning.lexicon.door.Dictionary.Standing;
 import com.almonium.learning.lexicon.door.Dictionary.WordDetail;
+import com.almonium.learning.lexicon.dto.response.EntryCount;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.Capabilities;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.ClipView;
@@ -146,6 +147,7 @@ class RemoteDictionaryTest {
                 "definition",
                 new Case(d -> d.definition("en", "bloke"), Arrays.asList("en", "bloke"), Optional.of("a man")));
         cases.put("lemmas", new Case(Dictionary::lemmas, List.of(), List.of(new LemmaCount("EN", 900))));
+        cases.put("entryCounts", new Case(Dictionary::entryCounts, List.of(), List.of(new EntryCount("EN", 800))));
         cases.put(
                 "senseTarget",
                 new Case(
