@@ -34,6 +34,7 @@ Legend: ✅ allowed · ❌ refused by the backend · 🔢 allowed up to a limit
 | Action | Signed out | Free | Premium | Notes |
 |---|---|---|---|---|
 | Browse the shelf, catalogue search, book pages, covers | ✅ | ✅ | ✅ | `/public/books`, `/public/catalog`, `/public/covers` |
+| Read a published plot summary and chapter recaps | ✅ | ✅ | ✅ | `GET /public/summaries` omits country-blocked books. `GET /public/summaries/{workSlug}` applies the same 451 gate as reading. Withdrawn or replaced sources return 404. |
 | Read a book's full text, chapters, chapter vocabulary and character reminders | ✅ | ✅ | ✅ | No plan check. Reading is subject only to the reader's country (from IP, answers 451); see [COPYRIGHT_AND_CATALOGUE.md](COPYRIGHT_AND_CATALOGUE.md) |
 | Parallel text and companion editions | ✅ | ✅ | ✅ | |
 | Level-adapted editions (B1/B2/C1) | ✅ | ✅ | ✅ | **Gap:** FREEMIUM says Free previews one chapter, and the pricing page sells "every book at your level" as Premium. Nothing gates it. |

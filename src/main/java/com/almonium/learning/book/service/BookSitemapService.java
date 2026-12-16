@@ -37,6 +37,7 @@ public class BookSitemapService {
     private final PublishedBookContentService publishedBookContentService;
     private final AppProperties appProperties;
     private final WorkRightsService workRightsService;
+    private final BookSummaries summaries;
     private final AtomicLong publicationVersion = new AtomicLong();
     private volatile Built latest;
 
@@ -95,9 +96,11 @@ public class BookSitemapService {
         StringBuilder xml = new StringBuilder("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n")
                 .append("<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n");
         STATIC_PATHS.forEach(path -> appendUrl(xml, path));
+        if (books.stream().anyMatch(summaries::hasSummary)) appendUrl(xml, "/summaries");
         books.forEach(book -> {
             String bookPath = "/books/" + book.getEditionSlug();
             appendUrl(xml, bookPath);
+            if (summaries.hasSummary(book)) appendUrl(xml, "/summaries/" + book.getWorkSlug());
             sequences.getOrDefault(book.getEditionSlug(), List.of()).stream()
                     .sorted()
                     .forEach(sequence -> appendUrl(xml, bookPath + "/" + sequence));

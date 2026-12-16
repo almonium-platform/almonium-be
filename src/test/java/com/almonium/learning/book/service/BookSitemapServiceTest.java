@@ -29,13 +29,16 @@ class BookSitemapServiceTest {
     @Mock
     PublishedBookContentService content;
 
+    @Mock
+    BookSummaries summaries;
+
     BookSitemapService service;
 
     @BeforeEach
     void setUp() {
         AppProperties properties = new AppProperties();
         properties.setWebDomain("https://almonium.com");
-        service = new BookSitemapService(bookRepository, content, properties, mock(WorkRightsService.class));
+        service = new BookSitemapService(bookRepository, content, properties, mock(WorkRightsService.class), summaries);
     }
 
     @Test
@@ -131,6 +134,16 @@ class BookSitemapServiceTest {
 
         service.refresh();
         assertThat(service.sitemap()).contains("<loc>https://almonium.com/books/new-book-de/3</loc>");
+    }
+
+    @Test
+    void includesOnlyReviewedSummariesAndRemovesThemOnWithdrawal() {
+        Book original = book("gatsby-en");
+        original.setWorkSlug("gatsby");
+        when(summaries.hasSummary(original)).thenReturn(true);
+        when(bookRepository.findAll()).thenReturn(List.of(original)).thenReturn(List.of());
+        assertThat(service.sitemap()).contains("/summaries</loc>", "/summaries/gatsby</loc>");
+        assertThat(service.refresh()).doesNotContain("/summaries");
     }
 
     private static Book book(String slug) {

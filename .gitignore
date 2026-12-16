@@ -15,6 +15,7 @@ scripts/__pycache__
 
 # Reviewed, non-secret voice routing shipped with the application.
 !src/main/resources/tts-voices.json
+!src/main/resources/book-summaries.json
 
 # The entry schema the lexicon validates against, and the two real entries its tests publish.
 !src/main/resources/lexicon/*.json

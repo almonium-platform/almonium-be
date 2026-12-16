@@ -14,6 +14,8 @@ import org.springframework.data.jpa.repository.Query;
 public interface BookRepository extends JpaRepository<Book, UUID> {
     Optional<Book> findByEditionSlug(String editionSlug);
 
+    List<Book> findByEditionSlugIn(List<String> editionSlugs);
+
     boolean existsByEditionSlug(String editionSlug);
 
     // Native, so it sees withdrawn rows too: publishing an edition again must

@@ -55,6 +55,7 @@ public class BookService {
 
     BookMapper bookMapper;
     ReadingRights readingRights;
+    BookSummaries summaries;
 
     public List<BookDto> getBooks() {
         return readingRights.readable(bookRepository.findAll(), Book::getWorkSlug).stream()
@@ -103,6 +104,7 @@ public class BookService {
         details.setId(book.getId());
         details.setEditionSlug(book.getEditionSlug());
         details.setWorkSlug(book.getWorkSlug());
+        details.setHasSummary(summaries.hasSummary(book));
         details.setTitle(book.getTitle());
         details.setAuthor(book.getAuthor());
         details.setDescription(book.getDescription());

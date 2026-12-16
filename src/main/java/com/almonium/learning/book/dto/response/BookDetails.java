@@ -19,6 +19,7 @@ public class BookDetails {
     UUID id;
     String editionSlug;
     String workSlug;
+    boolean hasSummary;
     String title;
     String author;
     String description;
