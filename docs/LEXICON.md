@@ -114,6 +114,20 @@ before found nothing:
 3. the table: a spelling that is a form of words we have opens their entries, so *walked* opens
    *walk*, *gehst* opens *gehen* and *etait* opens *être*, though no entry lists those forms. This
    closes "Regular forms" under "The backend reads schema 4".
+   Since 22 December 2026 it takes a second step where the first ends at another form: *opérée* is a
+   form of *opéré*, which is one of *opérer*, so it opens *opérer*. A word with a capital is not
+   stepped over, because the table files German *Spieler* under *spielen*;
+4. German only, the verb around a *zu* (22 December 2026): *einzusteigen* opens *einsteigen*, when
+   what is left without the *zu* is a verb we have;
+5. French and Italian only, the word behind an apostrophe (22 December 2026): *l'homme* opens
+   *homme*, *all'iniziativa* opens *iniziativa*. Where only a pronoun, an article or a form of "to
+   be" stands behind a fuller word, that word opens: *lorsqu'ils* opens *lorsque*, *com'è* opens
+   *come*. What may stand before the apostrophe is a closed list (`JoinedWords`). A joined spelling
+   with an entry of its own (*aujourd'hui*) is found in step 1, and one on the writers' list without
+   an entry stays a miss, so that it is written.
+
+When steps 4 and 5 lead to a word without an entry, the miss names that word (*amour* for
+*d'amour*), so it is the one a writer is asked for.
 
 **What is said when nothing is found** (`LexiconLookupService.explain`, the `miss` of the Discover
 sheet's response, null whenever an entry was shown):
