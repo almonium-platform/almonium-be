@@ -107,7 +107,15 @@ again only when the index is rebuilt from a new Wiktionary dump.
 **The order a word is looked up in** (`LexiconLookupService.lookup`), each step only when the one
 before found nothing:
 
-1. the headword or lemma as typed, a form an entry lists, an alias;
+1. the headword or lemma as typed, a form an entry lists, an alias. Since 23 December 2026 a
+   spelling that names no lexeme and is a form one entry lists also opens the words the table
+   files it under: *parti* opens *partire*, which lists the form for its stress, and *parte*,
+   whose plural no entry lists. The studio began that day to list the stem-stressed present of
+   every regular Italian verb (*àbito*, *àbitano*) and the French verb forms written like another
+   word (*ils couvent*), so a listed form is common where it was rare, and without this it would
+   have hidden the other word. A spelling that names a lexeme is still answered by the entries
+   alone: *loupe* opens the noun and not *louper*, because part of what the table files under a
+   headword is no inflection (*number* under *numb*);
 2. the same without accents, with a plain apostrophe and no soft hyphen (`lexicon.fold`, a function
    of the database with indexes on it): *cafe* finds *café*, *uber* finds *über*, *don’t* finds
    *don't*. This closes "the lookup normaliser" of the pending list;
