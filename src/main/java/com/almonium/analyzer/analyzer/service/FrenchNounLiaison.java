@@ -2,7 +2,6 @@ package com.almonium.analyzer.analyzer.service;
 
 import com.almonium.learning.lexicon.door.Dictionary;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.LexemeView;
-import java.util.regex.Pattern;
 
 /** Whether a counted plural noun permits liaison with its preceding determiner in fr-FR. */
 enum FrenchNounLiaison {
@@ -49,9 +48,13 @@ enum FrenchNounLiaison {
     }
 
     private static FrenchNounLiaison classify(LexemeView word, String surface) {
-        Object aspirated = word.grammar() == null ? null : word.grammar().get("h_aspire");
-        if (Boolean.TRUE.equals(aspirated)) return BLOCKED;
-        if (Boolean.FALSE.equals(aspirated)) return ALLOWED;
+        // The entry says how the word before treats a start its first sound does not decide (grammar "initial"):
+        // l'oiseau and le ouistiti share a sound, le onze begins with a vowel. It speaks for the lemma's own start.
+        Object stated = word.grammar() == null ? null : word.grammar().get("initial");
+        boolean sameStart = surface.regionMatches(true, 0, word.lemma(), 0, 1);
+        if (stated != null && sameStart) {
+            return "Vowel".equals(stated) ? ALLOWED : "Cons".equals(stated) ? BLOCKED : UNKNOWN;
+        }
         var form = word.matchedForm();
         var formId = form != null && surface.equals(form.form()) ? form.id() : null;
         var sounds = word.pronunciations().stream()
@@ -61,7 +64,7 @@ enum FrenchNounLiaison {
                 .filter(p -> formId != null && formId.equals(p.formId()))
                 .toList();
         if (variants.isEmpty()) {
-            if (!surface.startsWith(word.lemma().substring(0, 1))) return UNKNOWN;
+            if (!sameStart) return UNKNOWN;
             variants = sounds.stream()
                     .filter(p -> p.formId() == null
                             && (p.spelling() == null || p.spelling().equals(word.lemma())))
@@ -69,18 +72,8 @@ enum FrenchNounLiaison {
         }
         var onsets = variants.stream().map(p -> onset(p.phonemic())).distinct().toList();
         if (onsets.size() != 1 || onsets.getFirst() == Onset.UNKNOWN) return UNKNOWN;
-        if (surface.startsWith("h") || onsets.getFirst() == Onset.GLIDE) {
-            // Glides and unclassified initial h cannot be decided from IPA alone.
-            String lemma = Pattern.quote(word.lemma());
-            Pattern article = Pattern.compile("(?iuU)\\b(?:[ld](['’])|(le|la)\\s+)" + lemma + "\\b");
-            var evidence = word.senses().stream()
-                    .flatMap(s -> s.examples().stream())
-                    .flatMap(e -> article.matcher(e.text()).results())
-                    .map(m -> m.group(1) != null ? ALLOWED : BLOCKED)
-                    .distinct()
-                    .toList();
-            return evidence.size() == 1 ? evidence.getFirst() : UNKNOWN;
-        }
+        // An h and a glide decide nothing by themselves, and the entry has not said.
+        if (surface.regionMatches(true, 0, "h", 0, 1) || onsets.getFirst() == Onset.GLIDE) return UNKNOWN;
         return onsets.getFirst() == Onset.VOWEL ? ALLOWED : BLOCKED;
     }
 

@@ -53,14 +53,21 @@ class FrenchSixPronunciationTest {
         "oranges,orange,ɔ.ʁɑ̃ʒ,,/ˈsiz/",
         "abricots,abricot,a.bʁi.ko,,/ˈsiz/",
         "livres,livre,livʁ,,/ˈsi/",
-        "héros,héros,e.ʁo,true,/ˈsi/",
-        "heures,heure,œʁ,false,/ˈsiz/",
+        "héros,héros,e.ʁo,Cons,/ˈsi/",
+        "heures,heure,œʁ,Vowel,/ˈsiz/",
         "hublots,hublot,y.blo,,",
-        "yaourts,yaourt,ja.uʁ,,"
+        "yaourts,yaourt,ja.uʁ,,",
+        "yaourts,yaourt,ja.uʁ,Cons,/ˈsi/",
+        "ouistitis,ouistiti,wis.ti.ti,Cons,/ˈsi/",
+        "oies,oie,wa,Vowel,/ˈsiz/",
+        "uhlans,uhlan,y.lɑ̃,Cons,/ˈsi/",
+        "onzièmes,onzième,ɔ̃.zjɛm,Cons,/ˈsi/",
+        "hyènes,hyène,jɛn,Both,"
     })
-    void usesThePublishedNounsEvidence(String surface, String lemma, String ipa, Boolean aspire, String expected) {
+    void usesWhatTheNounsEntrySaysOfItsStart(
+            String surface, String lemma, String ipa, String initial, String expected) {
         var word = noun(lemma, ipa);
-        if (aspire != null) when(word.grammar()).thenReturn(Map.of("h_aspire", aspire));
+        if (initial != null) when(word.grammar()).thenReturn(Map.of("initial", initial));
         when(dictionary.lookup("fr", lemma))
                 .thenReturn(Optional.of(new LexiconEntryResponse("fr", lemma, List.of(word))));
         assertThat(selected("six " + surface)).isEqualTo(expected);
@@ -74,14 +81,34 @@ class FrenchSixPronunciationTest {
     }
 
     @Test
-    void anElidedArticleEstablishesLiaisonEvenWithAnUnclassifiedH() {
+    void anExampleIsNotReadWhereTheEntryHasNotSaid() {
         var word = noun("homme", "ɔm");
         var sense = mock(SenseView.class);
         when(sense.examples()).thenReturn(List.of(new ExampleView("L’homme arrive.", null, Map.of())));
         when(word.senses()).thenReturn(List.of(sense));
         when(dictionary.lookup("fr", "hommes"))
                 .thenReturn(Optional.of(new LexiconEntryResponse("fr", "hommes", List.of(word))));
-        assertThat(selected("six hommes")).isEqualTo("/ˈsiz/");
+        assertThat(selected("six hommes")).isNull();
+    }
+
+    @Test
+    void aFormThatBeginsUnlikeItsLemmaGoesByItsOwnSound() {
+        var word = noun("œil", "œj");
+        when(word.grammar()).thenReturn(Map.of("initial", "Vowel"));
+        var plural = mock(FormView.class);
+        var id = UUID.randomUUID();
+        when(plural.id()).thenReturn(id);
+        when(plural.form()).thenReturn("yeux");
+        when(plural.features()).thenReturn(Map.of("Number", "Plur"));
+        when(word.matchedForm()).thenReturn(plural);
+        var sound = mock(PronunciationView.class);
+        when(sound.variety()).thenReturn("fr-FR");
+        when(sound.phonemic()).thenReturn("/ˈjø/");
+        when(sound.formId()).thenReturn(id);
+        when(word.pronunciations()).thenReturn(List.of(sound));
+        when(dictionary.lookup("fr", "yeux"))
+                .thenReturn(Optional.of(new LexiconEntryResponse("fr", "yeux", List.of(word))));
+        assertThat(selected("six yeux")).isNull();
     }
 
     @Test
