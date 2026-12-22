@@ -19,4 +19,6 @@ public interface BookMiniProjection {
     String getSourceEditionSlug();
 
     String getEditionNote();
+
+    VocabularyProfile getVocabulary();
 }

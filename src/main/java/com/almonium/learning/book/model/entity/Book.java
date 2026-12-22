@@ -21,8 +21,10 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import org.hibernate.annotations.JdbcType;
+import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.annotations.SQLRestriction;
 import org.hibernate.dialect.type.PostgreSQLEnumJdbcType;
+import org.hibernate.type.SqlTypes;
 
 @Entity
 // A withdrawn book is invisible to every catalogue and reader query, including
@@ -55,6 +57,10 @@ public class Book {
     int publicationYear;
     String coverUrl;
     int wordCount;
+
+    /** Null until the processor has counted the words of this edition. */
+    @JdbcTypeCode(SqlTypes.JSON)
+    VocabularyProfile vocabulary;
 
     /** How many chapters the processor published; what the shelf's "chapter 3 of 24" counts against. Null before it was sent. */
     Integer chapterCount;

@@ -15,12 +15,15 @@ import com.almonium.learning.book.dto.request.BookPublicationRequest;
 import com.almonium.learning.book.dto.request.BookWithdrawalRequest;
 import com.almonium.learning.book.dto.response.BookWithdrawalResponse;
 import com.almonium.learning.book.model.entity.Book;
+import com.almonium.learning.book.model.entity.VocabularyProfile;
+import com.almonium.learning.book.model.entity.VocabularyProfile.Coverage;
 import com.almonium.learning.book.repository.BookRepository;
 import com.almonium.learning.rights.exception.ProductionBlockedException;
 import com.almonium.learning.rights.service.ProductionGate;
 import com.almonium.learning.rights.service.WorkRightsService;
 import com.almonium.learning.wanted.service.WantService;
 import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
@@ -100,7 +103,52 @@ class BookPublicationServiceTest {
                 null,
                 null,
                 null,
-                provisional);
+                provisional,
+                null);
+    }
+
+    @Test
+    void keepsTheWordCountsAndDropsThemWithTheTextTheyCounted() {
+        VocabularyProfile counted =
+                new VocabularyProfile(162000, 4800, 3600, 10.0, 3100, 6200, List.of(new Coverage(5000, 0.9724)));
+        Book book = new Book();
+        when(bookRepository.findAnyByEditionSlug("dracula-en-original")).thenReturn(Optional.of(book));
+        when(bookRepository.save(any(Book.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        service.publish(counted(counted));
+        assertThat(book.getVocabulary()).isEqualTo(counted);
+
+        // a changed text is published before its words are counted again
+        service.publish(counted(null));
+        assertThat(book.getVocabulary()).isNull();
+    }
+
+    private static BookPublicationRequest counted(VocabularyProfile vocabulary) {
+        return new BookPublicationRequest(
+                "dracula-en-original",
+                "b".repeat(64),
+                "dracula",
+                "Dracula",
+                "Bram Stoker",
+                null,
+                Language.EN,
+                Language.EN,
+                "original",
+                null,
+                null,
+                null,
+                1897,
+                null,
+                CEFR.C1,
+                160000,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                false,
+                vocabulary);
     }
 
     @Test

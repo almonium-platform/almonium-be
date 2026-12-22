@@ -223,3 +223,5 @@ databaseChangeLog:
       file: db/changelog/changes/patches/20261204-drop-old-dictionary-schema.yaml
   - include:
       file: db/changelog/changes/patches/20261202-cardgame.yaml
+  - include:
+      file: db/changelog/changes/patches/20261222-book-vocabulary.yaml

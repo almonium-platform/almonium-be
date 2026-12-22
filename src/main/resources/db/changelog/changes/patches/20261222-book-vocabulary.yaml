@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261222-book-vocabulary
+      author: claude
+      comment: >-
+        How large a vocabulary each edition's text asks for, as the processor counted it (VocabularyProfile). Null
+        until an edition is published with its counts, which the processor does for the whole library by itself.
+      changes:
+        - addColumn:
+            tableName: book
+            columns:
+              - column:
+                  name: vocabulary
+                  type: jsonb

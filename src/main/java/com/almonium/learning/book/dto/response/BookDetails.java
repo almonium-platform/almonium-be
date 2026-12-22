@@ -2,6 +2,7 @@ package com.almonium.learning.book.dto.response;
 
 import com.almonium.analyzer.analyzer.model.enums.CEFR;
 import com.almonium.analyzer.translator.model.enums.Language;
+import com.almonium.learning.book.model.entity.VocabularyProfile;
 import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
@@ -26,6 +27,9 @@ public class BookDetails {
     Integer publicationYear;
     String coverUrl;
     Integer wordCount;
+    /** How large a vocabulary the text asks for; null until the processor has counted it. */
+    VocabularyProfile vocabulary;
+
     Language language;
     CEFR cefrLevel;
     /** Nobody has judged the level yet: the text went to the shelf as it arrived, and {@code cefrLevel} is a stand-in. */

@@ -215,3 +215,25 @@ Only cards unlocked strictly before the displayed chapter can match. The API
 embeds escaped character details in the existing reader HTML, using the same
 Unicode offsets as dictionary spans. Both readers open the same reminder.
 Book access and country checks apply through the existing text endpoints.
+
+## Vocabulary of an edition (2026-12-22)
+
+Studio counts every headword of an edition with its frequency rank, in the lexical step and
+without a model call (`docs/RUNBOOK.md` there, "Word counts"). `POST /internal/books/publications`
+carries the summary as a nullable `vocabulary` (`VocabularyProfile`); the full list of headwords
+and counts stays in Studio. The backend stores it in `book.vocabulary` (jsonb) and returns it as
+`vocabulary` on book details (`GET /public/books/{slug}`, `GET /books/{id}`) and on every row of
+`languageVariants`. The shelves do not carry it.
+
+| Field | Meaning |
+|---|---|
+| `words`, `names` | words of the text, and how many of them are names |
+| `headwords` | different headwords, names left out |
+| `sentenceWords` | average words a sentence, nullable |
+| `wordsFor95`, `wordsFor98` | how many of the language's most frequent headwords cover 95% and 98% of the text; null when the frequency list ends first |
+| `coverage` | `[{words, share}]`: the share known at 14 vocabulary sizes from 500 to 30,000 |
+
+It is null until an edition is counted. A live book is published first and announced again with
+its counts, and a changed text loses its old counts until it is counted again. Compare editions
+only within one language: German builds far more words from parts than English does. The shares
+say nothing about grammar or sentence length, so clients call them vocabulary, not difficulty.

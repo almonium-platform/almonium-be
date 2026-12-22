@@ -60,4 +60,7 @@ public interface BookDetailsProjection {
     String getOriginalTitle();
 
     String getTranslator();
+
+    /** Read for one book only ({@code findBookDtoById}); the shelves do not carry it. */
+    VocabularyProfile getVocabulary();
 }

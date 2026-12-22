@@ -1,12 +1,16 @@
 package com.almonium.learning.book.repository;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.tuple;
 
 import com.almonium.analyzer.analyzer.model.enums.CEFR;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.config.PostgresContainer;
 import com.almonium.learning.book.model.entity.Book;
 import com.almonium.learning.book.model.entity.BookDetailsProjection;
+import com.almonium.learning.book.model.entity.VocabularyProfile;
+import com.almonium.learning.book.model.entity.VocabularyProfile.Coverage;
+import jakarta.persistence.EntityManager;
 import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
@@ -20,6 +24,9 @@ import org.springframework.boot.testcontainers.context.ImportTestcontainers;
 class BookEditionRepositoryTest {
     @Autowired
     BookRepository books;
+
+    @Autowired
+    EntityManager entityManager;
 
     @Test
     void discoversSiblingsAndSameLanguageLevelsButNotWithdrawnEditions() {
@@ -53,6 +60,23 @@ class BookEditionRepositoryTest {
         // The same title twice would only repeat itself; the original names nobody.
         assertThat(details(adaptation, learner).getOriginalTitle()).isNull();
         assertThat(details(original, learner).getOriginalTitle()).isNull();
+    }
+
+    @Test
+    void saysHowManyWordsEachEditionAsksFor() {
+        Book original = edition("novel-original", Language.EN, CEFR.C1, null);
+        Book adaptation = edition("novel-b1", Language.EN, CEFR.B1, original);
+        VocabularyProfile counted =
+                new VocabularyProfile(162162, 4825, 3585, 10.0, 3097, 6183, List.of(new Coverage(5000, 0.9724)));
+        adaptation.setVocabulary(counted);
+        books.saveAndFlush(adaptation);
+        entityManager.clear();
+
+        assertThat(details(adaptation, UUID.randomUUID()).getVocabulary()).isEqualTo(counted);
+        // An edition whose words nobody has counted is listed beside it, saying nothing.
+        assertThat(books.findAvailableLanguagesForBook(original.getId()))
+                .extracting("editionSlug", "vocabulary")
+                .containsExactlyInAnyOrder(tuple("novel-original", null), tuple("novel-b1", counted));
     }
 
     private BookDetailsProjection details(Book book, UUID learner) {

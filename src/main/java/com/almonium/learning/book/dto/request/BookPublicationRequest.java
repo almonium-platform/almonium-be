@@ -2,6 +2,7 @@ package com.almonium.learning.book.dto.request;
 
 import com.almonium.analyzer.analyzer.model.enums.CEFR;
 import com.almonium.analyzer.translator.model.enums.Language;
+import com.almonium.learning.book.model.entity.VocabularyProfile;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import java.util.List;
@@ -13,7 +14,8 @@ import java.util.UUID;
  * {@code editionNote}, editorial's one sentence about the edition for the book page. {@code adaptsTo} is the work's
  * adaptation floor as the processor found it, null until a level is reached; {@code reachedLevels} rides beside it in
  * the payload and is not stored yet. {@code levelProvisional} is true for a text that went to the shelf before its
- * level was judged ({@code cefrLevel} is then the processor's stand-in); absent means judged.
+ * level was judged ({@code cefrLevel} is then the processor's stand-in); absent means judged. {@code vocabulary} is
+ * absent until the processor has counted the edition's words, which for a live book is after its first publication.
  */
 public record BookPublicationRequest(
         @NotBlank String editionSlug,
@@ -38,7 +40,8 @@ public record BookPublicationRequest(
         Integer chapterCount,
         CEFR adaptsTo,
         List<CEFR> reachedLevels,
-        Boolean levelProvisional) {
+        Boolean levelProvisional,
+        VocabularyProfile vocabulary) {
 
     /** A publication with a judged level, as every processor sent it before a text could arrive unjudged. */
     public BookPublicationRequest(
@@ -87,6 +90,7 @@ public record BookPublicationRequest(
                 chapterCount,
                 adaptsTo,
                 reachedLevels,
+                null,
                 null);
     }
 }

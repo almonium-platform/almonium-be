@@ -9,6 +9,7 @@ import static org.mockito.Mockito.when;
 
 import com.almonium.learning.book.dto.request.BookPublicationRequest;
 import com.almonium.learning.book.dto.response.BookPublicationResponse;
+import com.almonium.learning.book.model.entity.VocabularyProfile;
 import com.almonium.learning.book.service.BookPublicationService;
 import com.almonium.learning.rights.dto.response.ProductionCheck;
 import com.almonium.learning.rights.exception.ProductionBlockedException;
@@ -24,6 +25,7 @@ import javax.crypto.spec.SecretKeySpec;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
@@ -172,6 +174,25 @@ class BookPublicationControllerTest {
                 .satisfies(thrown -> assertThat(((ResponseStatusException) thrown).getStatusCode())
                         .isEqualTo(HttpStatus.UNAUTHORIZED));
         verify(publicationService, never()).publish(any());
+    }
+
+    @Test
+    void readsTheWordCountsTheProcessorSends() {
+        when(publicationService.publish(any(BookPublicationRequest.class)))
+                .thenReturn(new BookPublicationResponse(UUID.randomUUID()));
+        byte[] body = publication("""
+                "cefrLevel": "B1",
+                "vocabulary": {"words": 162162, "names": 4825, "headwords": 3585, "sentenceWords": 10.0,
+                  "wordsFor95": 3097, "wordsFor98": null, "coverage": [{"words": 5000, "share": 0.9724}]}""");
+        long timestamp = now();
+
+        controller.publish(timestamp, sign(timestamp, body), body);
+
+        ArgumentCaptor<BookPublicationRequest> sent = ArgumentCaptor.forClass(BookPublicationRequest.class);
+        verify(publicationService).publish(sent.capture());
+        assertThat(sent.getValue().vocabulary())
+                .isEqualTo(new VocabularyProfile(
+                        162162, 4825, 3585, 10.0, 3097, null, List.of(new VocabularyProfile.Coverage(5000, 0.9724))));
     }
 
     private static byte[] publication(String cefrLevelField) {
