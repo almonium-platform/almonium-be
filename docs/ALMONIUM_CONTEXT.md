@@ -71,7 +71,9 @@ Ranked by defensibility, with honesty about what is not novel.
    names B and contrasts them. No competitor found doing this. Deterministic,
    cheap, shippable in a week.
 2. **Receptive vs productive intents.** "I understand it but cannot say it" as
-   a first-class state with its own exercises. Everyone else has one number.
+   a first-class state with its own exercises. The split itself is not unique
+   (Anki schedules reversed cards separately, Qrim stores a card per
+   direction); claim what Almonium does with it.
 3. **Level-adapted real books.** The same novel at B1, B2, C1. Beelinguapp
    grades short original content; nobody adapts real literature.
 4. **Multi-fluent-language triangulation.** Meaning shown across all languages

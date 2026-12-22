@@ -16,7 +16,7 @@ build cost.
 | **Confusion-aware wrong answer** ("that means B") | Nobody I could find | 5 | 4 | ~0 | Highest edge per hour of work in the whole product |
 | **Multi-fluent-language meaning triangulation** | Nobody | 5 | 3 general / 5 polyglot | ~0, cached | Real novelty, narrow audience, cheap to keep |
 | **AI level-adapted editions** (read *Frankenstein* at B1, step up to B2) | Beelinguapp grades original short content; nobody adapts real books | 4 | 5 | $1–5 per book per level | Possibly your single strongest content play |
-| **Receptive vs productive learning intents** | Anki schedules reversed cards separately; **Qrim** (open source, pre-release) stores separate receptive and productive cards. No released app in the set makes it a learning intent | 4 | 5 | ~0 | Deepest idea you have, hardest to put on a landing page |
+| **Receptive vs productive learning intents** | Anki schedules reversed cards separately; **Qrim** (open source, pre-release) stores separate receptive and productive cards. No released app in the set makes it a learning intent | 3 | 5 | ~0 | Deepest idea you have, hardest to put on a landing page |
 | **Paraphrase rotation** (anti shape-memorisation) | Nobody | 4 | 4 | ~0, precomputed | Cheap, demoable, fixes a pain every SRS user feels |
 | **Phrase-level coloured alignment** | Nobody at scale | 4 | 3 | moderate, per pair, one-time | Your best screenshot |
 | **Word encounter history** ("first seen in ch. 3, confused with X") | Nobody | 4 | 3 | ~0 | Emotional differentiator, nearly free |
