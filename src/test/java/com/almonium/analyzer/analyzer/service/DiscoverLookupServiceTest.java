@@ -478,6 +478,69 @@ class DiscoverLookupServiceTest {
     }
 
     @Test
+    void readsAFormThatHasOnlyItsStressedSpelling() {
+        var live = sense(1, "live", "A1", Map.of(), List.of());
+        var verb = org.mockito.Mockito.spy(lexeme(
+                "abitare",
+                "VERB",
+                List.of(pronunciation(null, "it-IT", 1, "/a.bi.ˈta.re/", List.of())),
+                List.of(live)));
+        org.mockito.Mockito.doReturn(List.of(new FormView(
+                        UUID.randomUUID(), "abitano", Map.of("Person", "3"), null, null, "àbitano", "stress", null)))
+                .when(verb)
+                .forms();
+        var match = new DiscoverLexiconMapper()
+                .matchForm(new LexiconEntryResponse("it", "abitano", List.of(verb)), "abitano", null);
+        assertThat(match.sense()).isEqualTo(live.key());
+        assertThat(match.readings()).hasSize(1);
+        var reading = match.readings().getFirst();
+        assertThat(reading.variety()).isEqualTo("it-IT");
+        assertThat(reading.ipa()).isNull();
+        assertThat(reading.form()).isEqualTo("abitano");
+        assertThat(reading.details().reading()).isEqualTo("àbitano");
+        assertThat(reading.details().notation()).isEqualTo("stress");
+        assertThat(reading.matchesContext()).isTrue();
+    }
+
+    @Test
+    void givesTheFormOfAnotherWordItsSoundWithoutSayingThePassageHoldsIt() {
+        var convent = sense(1, "convent", "B1", Map.of(), List.of());
+        var brood = sense(2, "brood", "B2", Map.of(), List.of());
+        var noun = lexeme(
+                "couvent", "NOUN", List.of(pronunciation(null, "fr-FR", 1, "/ku.ˈvɑ̃/", List.of())), List.of(convent));
+        var formId = UUID.randomUUID();
+        var verb = org.mockito.Mockito.spy(lexeme(
+                "couver",
+                "VERB",
+                List.of(
+                        pronunciation(null, "fr-FR", 1, "/ku.ˈve/", List.of()),
+                        pronunciation(formId, "fr-FR", 1, "/ˈkuv/", List.of())),
+                List.of(brood)));
+        org.mockito.Mockito.doReturn(
+                        List.of(new FormView(formId, "couvent", Map.of("Person", "3"), null, null, null, null, null)))
+                .when(verb)
+                .forms();
+        var entry = new LexiconEntryResponse("fr", "couvent", List.of(noun, verb));
+        var mapper = new DiscoverLexiconMapper();
+
+        var unknown = mapper.matchForm(entry, "couvent", null);
+        assertThat(unknown.sense()).isNull();
+        assertThat(unknown.readings()).hasSize(1);
+        assertThat(unknown.readings().getFirst().ipa()).isEqualTo("/ˈkuv/");
+        assertThat(unknown.readings().getFirst().form()).isEqualTo("couvent");
+        assertThat(unknown.readings().getFirst().senses()).containsExactly(2);
+        assertThat(unknown.readings().getFirst().matchesContext()).isFalse();
+
+        var theVerb = mapper.matchForm(entry, "couvent", brood.key());
+        assertThat(theVerb.sense()).isEqualTo(brood.key());
+        assertThat(theVerb.readings().getFirst().matchesContext()).isTrue();
+
+        var theNoun = mapper.matchForm(entry, "couvent", convent.key());
+        assertThat(theNoun.sense()).isNull();
+        assertThat(theNoun.readings()).isEmpty();
+    }
+
+    @Test
     void keepsWrittenReadingsWithoutIpaAndPitchZero() {
         var sounds = List.of(0, 1).stream()
                 .map(accent -> new PronunciationView(

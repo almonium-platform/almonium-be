@@ -9,6 +9,7 @@ import com.almonium.analyzer.analyzer.dto.IpaSegmentResponse;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.ClipView;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.ExampleView;
+import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.FormView;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.GlossView;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.HomophoneView;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.LexemeView;
@@ -193,18 +194,30 @@ public class DiscoverLexiconMapper {
 
     public record FormMatch(UUID sense, List<DiscoverPronunciationResponse> readings) {}
 
-    /** A spelling shared with a headword or another inflection needs independent evidence to disambiguate it. */
+    /**
+     * What the reader's word is as a form: how the form is said, and the sense it can only be. A form carries a
+     * transcription for each variety, or only its spelling with the stress marked (the Italian àbitano under abitare),
+     * which is then given as its reading.
+     *
+     * <p>A spelling shared with a headword or another inflection needs independent evidence to disambiguate it. Where
+     * the word also names a lexeme (couvent the convent, beside ils couvent of couver), the forms of the other lexemes
+     * are still given their sound, but not marked as the one the passage holds and with no sense chosen: the passage
+     * has not said which word it is. Once it has ({@code confirmed}), only that sense's lexeme is read.
+     */
     public FormMatch matchForm(LexiconEntryResponse entry, String surface, UUID confirmed) {
         var possible = new TreeSet<UUID>();
         var sounds = new LinkedHashMap<String, DiscoverPronunciationResponse>();
         var ambiguous = new TreeSet<String>();
+        boolean named = false;
         int offset = 0;
         for (var word : entry.lexemes()) {
             Map<UUID, Integer> numbers = new LinkedHashMap<>();
             for (var sense : word.senses()) numbers.put(sense.key(), ++offset);
             if (confirmed != null && !numbers.containsKey(confirmed)) continue;
-            if (word.lemma().equalsIgnoreCase(surface) || word.headword().equalsIgnoreCase(surface))
-                return new FormMatch(null, List.of());
+            if (word.lemma().equalsIgnoreCase(surface) || word.headword().equalsIgnoreCase(surface)) {
+                named = true;
+                continue;
+            }
             for (var form : word.forms()) {
                 if (!form.form().equalsIgnoreCase(surface)) continue;
                 var keys = orEmpty(form.senseKeys());
@@ -215,17 +228,57 @@ public class DiscoverLexiconMapper {
                 if (applicable.isEmpty()) continue;
                 possible.addAll(applicable);
                 var indexes = applicable.stream().map(numbers::get).toList();
-                for (var sound : word.pronunciations()) {
-                    if (form.id() == null || !form.id().equals(sound.formId()) || sound.phonemic() == null) continue;
-                    var reading = toPronunciation(sound, indexes).forForm(form.form());
-                    var previous = sounds.get(sound.variety());
-                    if (previous != null && !previous.ipa().equals(reading.ipa())) ambiguous.add(sound.variety());
-                    else sounds.merge(sound.variety(), reading, DiscoverLexiconMapper::merged);
+                for (var reading : readingsOf(word, form, indexes)) {
+                    var previous = sounds.get(reading.variety());
+                    if (previous != null && !sameSound(previous, reading)) ambiguous.add(reading.variety());
+                    else sounds.merge(reading.variety(), reading, DiscoverLexiconMapper::merged);
                 }
             }
         }
         sounds.keySet().removeAll(ambiguous);
+        if (named) {
+            return new FormMatch(
+                    null,
+                    sounds.values().stream()
+                            .map(DiscoverPronunciationResponse::notMarked)
+                            .toList());
+        }
         return new FormMatch(possible.size() == 1 ? possible.first() : null, List.copyOf(sounds.values()));
+    }
+
+    /**
+     * How a listed form is said: its transcription in each variety, or, where it has none, its stressed spelling in
+     * the one variety the lexeme is transcribed in.
+     */
+    private List<DiscoverPronunciationResponse> readingsOf(LexemeView word, FormView form, List<Integer> senses) {
+        var transcribed = word.pronunciations().stream()
+                .filter(sound -> form.id() != null && form.id().equals(sound.formId()) && sound.phonemic() != null)
+                .map(sound -> toPronunciation(sound, senses).forForm(form.form()))
+                .toList();
+        if (!transcribed.isEmpty() || form.reading() == null) return transcribed;
+        var varieties = headwordPronunciations(word)
+                .map(PronunciationView::variety)
+                .distinct()
+                .toList();
+        if (varieties.size() != 1) return List.of();
+        return List.of(new DiscoverPronunciationResponse(
+                varieties.getFirst(),
+                null,
+                null,
+                null,
+                null,
+                null,
+                senses,
+                true,
+                form.form(),
+                new DiscoverPronunciationResponse.Details(form.reading(), form.notation(), null, null, null)));
+    }
+
+    private static boolean sameSound(DiscoverPronunciationResponse first, DiscoverPronunciationResponse second) {
+        return Objects.equals(first.ipa(), second.ipa())
+                && Objects.equals(
+                        first.details() == null ? null : first.details().reading(),
+                        second.details() == null ? null : second.details().reading());
     }
 
     public List<DiscoverPronunciationResponse> toPronunciations(LexiconEntryResponse entry) {

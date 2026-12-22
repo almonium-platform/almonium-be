@@ -40,6 +40,12 @@ public record DiscoverPronunciationResponse(
                 variety, ipa, context, clipUrl, clipStatus, segments, senses, true, spelling, details);
     }
 
+    /** The same reading, not said to be the one the passage holds. */
+    public DiscoverPronunciationResponse notMarked() {
+        return new DiscoverPronunciationResponse(
+                variety, ipa, context, clipUrl, clipStatus, segments, senses, false, form, details);
+    }
+
     public DiscoverPronunciationResponse matchedInContext() {
         return new DiscoverPronunciationResponse(
                 variety, ipa, context, clipUrl, clipStatus, segments, senses, true, form, details);
