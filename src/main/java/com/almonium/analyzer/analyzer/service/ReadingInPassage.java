@@ -26,9 +26,17 @@ import java.util.stream.Stream;
  *   <li>{@code weak}: another word follows. I can swim has /kən/; Yes, I can. does not.
  * </ul>
  *
- * A reading that states nothing is never marked, and nothing is marked where the passage does not tell: the word
- * stands in it twice or inside a hyphenated word, the next word's start is not known, or the next word is not one
- * this word goes with ({@link #GOES_WITH}).
+ * A reading that states nothing is never marked, nor one with a note on who says it (casual, older, regional): that
+ * some say /i/ for il before a consonant does not make it the reading of the passage. And nothing is marked where
+ * the passage does not tell:
+ *
+ * <ul>
+ *   <li>the word stands in it twice or inside a hyphenated word, or the next word's start is not known;
+ *   <li>the next word is not one this word goes with ({@link #GOES_WITH}): six et demi, grand et fort;
+ *   <li>it does not tell which lexeme of the word it holds (can the verb, can the tin; petit the adjective, le
+ *       petit the child). It does when the reader chose a sense, when the word has one lexeme, when every lexeme
+ *       says it the same way, or when the next word can only be one this lexeme goes with (six amis, grand homme).
+ * </ul>
  */
 final class ReadingInPassage {
     private ReadingInPassage() {}
@@ -45,7 +53,7 @@ final class ReadingInPassage {
      */
     private static final Map<String, Set<String>> GOES_WITH = Map.of(
             "NUM", Set.of("NOUN", "PROPN", "ADJ", "NUM"),
-            "ADJ", Set.of("NOUN", "PROPN"),
+            "ADJ", Set.of("NOUN", "PROPN", "ADJ"),
             "PRON", Set.of("VERB", "AUX", "PRON"),
             "ADV", Set.of("ADJ", "ADV"));
 
@@ -61,8 +69,7 @@ final class ReadingInPassage {
 
     /**
      * The ids of the readings said where {@code surface} stands in {@code passage}. {@code senseId} is the sense
-     * the reader chose, when one is known: without it a weak form is marked only if every lexeme of the word has it,
-     * since the passage does not say which of them it holds (can the verb, can the tin).
+     * the reader chose, when one is known.
      */
     static Set<UUID> said(
             Dictionary dictionary, LexiconEntryResponse found, String surface, String passage, UUID senseId) {
@@ -95,47 +102,67 @@ final class ReadingInPassage {
         Set<UUID> said = new HashSet<>();
         for (LexemeView lexeme : meant) {
             for (PronunciationView reading : coded(lexeme).toList()) {
-                boolean weak = Boolean.TRUE.equals(reading.weak());
-                if (weak && after.then() != Then.WORD) continue;
-                if (reading.before() == null
-                        ? senseId != null || standing.stream().allMatch(other -> hasWeak(other, reading))
-                        : holds(reading, lexeme.pos(), after, following)) {
-                    said.add(reading.id());
-                }
+                boolean known = senseId != null
+                        || standing.stream().allMatch(other -> other == lexeme || saysItToo(other, reading));
+                if (holds(reading, lexeme.pos(), known, after, following)) said.add(reading.id());
             }
         }
         return said;
     }
 
-    private static boolean holds(PronunciationView reading, String pos, After after, WordStart.Following following) {
+    /** Whether what the reading says of itself is so in the passage. {@code known}: the lexeme is the one meant. */
+    private static boolean holds(
+            PronunciationView reading, String pos, boolean known, After after, WordStart.Following following) {
+        if (Boolean.TRUE.equals(reading.weak()) && after.then() != Then.WORD) return false;
+        if (reading.before() == null) return known;
         return switch (reading.before()) {
-            case "Pause" -> after.then() == Then.PAUSE;
+            case "Pause" -> known && after.then() == Then.PAUSE;
             case "Vowel", "Cons" -> {
-                Set<String> company = GOES_WITH.get(pos);
-                boolean together =
-                        company == null || following.partsOfSpeech().stream().anyMatch(company::contains);
                 WordStart wanted = "Vowel".equals(reading.before()) ? WordStart.VOWEL : WordStart.CONSONANT;
-                yield after.then() == Then.WORD && together && following.in(reading.variety()) == wanted;
+                yield after.then() == Then.WORD
+                        && following.in(reading.variety()) == wanted
+                        && goesWith(pos, known, following.partsOfSpeech());
             }
             default -> false;
         };
     }
 
-    /** The lexeme's own readings that say in code when they are the one said. */
+    /**
+     * Whether the next word is one a word of this part of speech changes before. Where the lexeme is not known the
+     * next word has to say it: it can only be a word this kind goes with (amis after six, not a after le petit).
+     */
+    private static boolean goesWith(String pos, boolean known, Set<String> next) {
+        Set<String> company = GOES_WITH.get(pos);
+        if (company == null) return known;
+        return known ? next.stream().anyMatch(company::contains) : !next.isEmpty() && company.containsAll(next);
+    }
+
+    /** Whether another lexeme of the word has the same reading in code, or says the word only that way. */
+    private static boolean saysItToo(LexemeView other, PronunciationView reading) {
+        List<PronunciationView> own = other.pronunciations() == null
+                ? List.of()
+                : other.pronunciations().stream()
+                        .filter(said -> said.formId() == null
+                                && said.phonemic() != null
+                                && Objects.equals(said.variety(), reading.variety()))
+                        .toList();
+        if (own.isEmpty()) return false;
+        return own.stream().allMatch(said -> said.phonemic().equals(reading.phonemic()))
+                || own.stream()
+                        .anyMatch(said -> said.phonemic().equals(reading.phonemic())
+                                && Objects.equals(said.before(), reading.before())
+                                && Objects.equals(said.weak(), reading.weak()));
+    }
+
+    /** The lexeme's own readings that say in code when they are the one said, and are not one some speakers use. */
     private static Stream<PronunciationView> coded(LexemeView lexeme) {
         return lexeme.pronunciations() == null
                 ? Stream.empty()
                 : lexeme.pronunciations().stream()
                         .filter(said -> said.formId() == null
                                 && said.id() != null
+                                && said.note() == null
                                 && (said.before() != null || Boolean.TRUE.equals(said.weak())));
-    }
-
-    private static boolean hasWeak(LexemeView lexeme, PronunciationView reading) {
-        return coded(lexeme)
-                .anyMatch(other -> Boolean.TRUE.equals(other.weak())
-                        && Objects.equals(other.variety(), reading.variety())
-                        && Objects.equals(other.phonemic(), reading.phonemic()));
     }
 
     /**

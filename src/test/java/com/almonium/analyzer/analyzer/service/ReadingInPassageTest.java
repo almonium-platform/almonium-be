@@ -212,6 +212,58 @@ class ReadingInPassageTest {
     }
 
     @Test
+    void thePassageHasToTellWhichLexemeItHolds() {
+        var adjective = lexeme(
+                "petit", "ADJ", said("fr-FR", "/pə.ˈti/", null, null), said("fr-FR", "/pə.ˈtit/", "Vowel", null));
+        var child = lexeme("petit", "NOUN", said("fr-FR", "/pə.ˈti/", null, null));
+        var petit = entry("fr", "petit", adjective, child);
+        follows("fr", "ami", word("ami", "NOUN", "a.mi"), word("ami", "ADJ", "a.mi"));
+        // a has a verb and the name of a letter: it does not say that petit is the adjective
+        follows("fr", "a", word("avoir", "VERB", "a"), word("a", "NOUN", "a"));
+        assertThat(marked(petit, "petit", "son petit ami", null)).isEqualTo("/pə.ˈtit/");
+        assertThat(marked(petit, "petit", "le petit a faim", null)).isEmpty();
+        assertThat(marked(
+                        petit,
+                        "petit",
+                        "le petit a faim",
+                        child.senses().getFirst().key()))
+                .isEmpty();
+
+        // a word that follows anything says nothing of its lexeme: a the article, a the letter
+        var article = lexeme("a", "DET", said("en-GB", "/ˈeɪ/", null, null), said("en-GB", "/ə/", "Cons", true));
+        var letter = lexeme("a", "NOUN", said("en-GB", "/ˈeɪ/", null, null));
+        var a = entry("en", "a", article, letter);
+        follows("en", "book", word("book", "NOUN", "en-GB", "ˈbʊk", "en-US", "ˈbʊk"));
+        assertThat(marked(a, "a", "She read a book.", null)).isEmpty();
+        assertThat(marked(
+                        a, "a", "She read a book.", article.senses().getFirst().key()))
+                .isEqualTo("/ə/");
+    }
+
+    @Test
+    void aReadingSomeSpeakersUseIsNotTheReadingOfThePassage() {
+        var casual = new PronunciationView(
+                UUID.randomUUID(),
+                null,
+                "fr-FR",
+                2,
+                "/ˈi/",
+                null,
+                null,
+                null,
+                null,
+                "casual",
+                null,
+                "Cons",
+                null,
+                "x",
+                List.of());
+        var il = entry("fr", "il", lexeme("il", "PRON", said("fr-FR", "/ˈil/", null, null), casual));
+        follows("fr", "mange", word("manger", "VERB", "mɑ̃.ʒe"));
+        assertThat(marked(il, "il", "il mange", null)).isEmpty();
+    }
+
+    @Test
     void aMissingNeighbourLeavesTheSheetAsItIs() {
         when(dictionary.lookup("fr", "objets")).thenThrow(new ApiIntegrationException("offline"));
         assertThat(marked(six, "six", "six objets", null)).isEmpty();
