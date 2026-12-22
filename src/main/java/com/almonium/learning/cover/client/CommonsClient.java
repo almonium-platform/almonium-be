@@ -1,5 +1,6 @@
 package com.almonium.learning.cover.client;
 
+import com.almonium.analyzer.client.exception.ApiIntegrationException;
 import com.almonium.config.properties.CoverProperties;
 import com.almonium.learning.cover.service.CoverSearch;
 import java.net.URI;
@@ -58,6 +59,10 @@ public class CommonsClient {
             "en", "de", "fr", "es", "it", "pt", "ru", "uk", "pl", "nl", "sv", "da", "no", "fi", "hu", "cs", "el");
 
     private static final int ARTICLES = 4;
+    /** Errors that say the thing asked for is not there, which is an answer; every other error is no answer. */
+    private static final Set<String> NOT_THERE =
+            Set.of("no-such-entity", "invalidcategory", "invalidtitle", "missingtitle");
+
     private static final Pattern LIFESPAN = Pattern.compile("\\b(1[4-9]\\d\\d)\\s*[–—-]\\s*(1[4-9]\\d\\d)\\b");
     private static final Pattern YEAR_OF = Pattern.compile("^\\+?(\\d{4})-");
     private static final Pattern NOT_A_PERSON = Pattern.compile(
@@ -505,7 +510,16 @@ public class CommonsClient {
         JsonNode body = restTemplate
                 .exchange(uri, HttpMethod.GET, new HttpEntity<>(headers()), JsonNode.class)
                 .getBody();
-        return body == null ? tools.jackson.databind.node.MissingNode.getInstance() : body;
+        if (body == null) {
+            return tools.jackson.databind.node.MissingNode.getInstance();
+        }
+        // Wikimedia reports its own trouble ("Search is currently too busy") with a 200: read as an empty result,
+        // it was recorded as "no picture exists" and the work was never looked at again
+        String error = body.path("error").path("code").asString("");
+        if (!error.isBlank() && !NOT_THERE.contains(error)) {
+            throw new ApiIntegrationException("Wikimedia could not answer: " + error);
+        }
+        return body;
     }
 
     private HttpHeaders headers() {
