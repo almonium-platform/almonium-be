@@ -221,4 +221,4 @@ external.api:
 covers:
   api-judge: ${COVER_API_JUDGE:false}
   api-key: ${OPENROUTER_API_KEY:}
-  model: ${COVER_MODEL:anthropic/claude-sonnet-5.5}
+  model: ${COVER_MODEL:anthropic/claude-sonnet-5.6}

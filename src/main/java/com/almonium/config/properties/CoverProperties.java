@@ -33,7 +33,7 @@ public class CoverProperties {
 
     /** A vision model by its OpenRouter id. */
     @NotBlank
-    String model = "anthropic/claude-sonnet-5.5";
+    String model = "anthropic/claude-sonnet-5.6";
 
     /**
      * A file is taken only when Commons marks its author as dead at least this long (PD-old-N) or the file as CC0.
