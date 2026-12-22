@@ -395,6 +395,65 @@ class DiscoverLookupServiceTest {
     }
 
     @Test
+    void prefersTheUniqueFormSenseAndItsOwnClipUnlessTheBookOverridesIt() {
+        var first = sense(1, "unit", "A1", Map.of(), List.of());
+        var second = sense(2, "speech", "A2", Map.of(), List.of());
+        var formId = UUID.randomUUID();
+        var noun = org.mockito.Mockito.spy(lexeme(
+                "Wort",
+                "NOUN",
+                List.of(
+                        pronunciation(null, "de-DE", 1, "/vɔʁt/", List.of()),
+                        pronunciation(
+                                formId,
+                                "de-DE",
+                                1,
+                                "/vɔʁtə/",
+                                List.of(new ClipView(
+                                        UUID.randomUUID(), "engine", "voice", null, "mp3", 1, "verified", "/plural")))),
+                List.of(first, second)));
+        var form = new FormView(formId, "Worte", Map.of(), null, List.of(second.key()), null, null, null);
+        org.mockito.Mockito.doReturn(List.of(form)).when(noun).forms();
+        var entry = new LexiconEntryResponse("de", "Wort", List.of(noun));
+        when(dictionary.lookup("de", "Worte")).thenReturn(Optional.of(entry));
+        when(dictionary.lookup("de", "Wort")).thenReturn(Optional.of(entry));
+        var nounId = noun.id();
+        when(dictionary.senseTarget("de", first.key()))
+                .thenReturn(Optional.of(
+                        new com.almonium.learning.lexicon.repository.EntryReportStore.Target(nounId, "Wort", 1)));
+        var sheet = service.lookup("Worte", null, Language.DE, Language.EN);
+        assertThat(sheet.senses().getFirst().key()).isEqualTo(second.key());
+        assertThat(sheet.pronunciations().getLast().form()).isEqualTo("Worte");
+        assertThat(sheet.pronunciations().getLast().clipUrl()).isEqualTo("/plural");
+        assertThat(service.lookupSurface("Wort", "Worte", "meine Worte", Language.DE, Language.EN, false)
+                        .pronunciations())
+                .isEqualTo(sheet.pronunciations());
+        var saved = service.lookup("Worte", "meine Worte", Language.DE, Language.EN, false, first.key());
+        assertThat(saved.senses().getFirst().key()).isEqualTo(first.key());
+        assertThat(saved.pronunciations()).hasSize(1);
+        var otherId = UUID.randomUUID();
+        var sounds = new java.util.ArrayList<>(noun.pronunciations());
+        sounds.add(pronunciation(otherId, "de-DE", 1, "/other/", List.of()));
+        org.mockito.Mockito.doReturn(sounds).when(noun).pronunciations();
+        org.mockito.Mockito.doReturn(List.of(
+                        form, new FormView(otherId, "Worte", Map.of(), null, List.of(first.key()), null, null, null)))
+                .when(noun)
+                .forms();
+        assertThat(service.lookup("Worte", null, Language.DE, Language.EN).pronunciations())
+                .hasSize(1);
+        assertThat(service.lookup("Worte", "meine Worte", Language.DE, Language.EN, false, first.key())
+                        .pronunciations()
+                        .getLast()
+                        .ipa())
+                .isEqualTo("/other/");
+        assertThat(service.lookup("Worte", null, Language.DE, Language.EN)
+                        .senses()
+                        .getFirst()
+                        .key())
+                .isEqualTo(first.key());
+    }
+
+    @Test
     void keepsPluralIpaOnThePluralForm() {
         var formId = UUID.randomUUID();
         var noun = org.mockito.Mockito.spy(lexeme(

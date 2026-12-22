@@ -54,6 +54,16 @@ public class DiscoverLookupService {
 
     public DiscoverLookupResponse lookup(
             String rawEntry, String rawContext, Language language, Language translationLanguage, boolean requestEntry) {
+        return lookupSurface(rawEntry, rawEntry, rawContext, language, translationLanguage, requestEntry);
+    }
+
+    public DiscoverLookupResponse lookupSurface(
+            String rawEntry,
+            String surface,
+            String rawContext,
+            Language language,
+            Language translationLanguage,
+            boolean requestEntry) {
         return lookup(
                 normalizeRequired(rawEntry),
                 normalizeOptional(rawContext),
@@ -61,7 +71,8 @@ public class DiscoverLookupService {
                 translationLanguage,
                 requestEntry,
                 null,
-                List.of());
+                List.of(),
+                normalizeRequired(surface));
     }
 
     private DiscoverLookupResponse lookup(
@@ -71,7 +82,8 @@ public class DiscoverLookupService {
             Language translationLanguage,
             boolean requestEntry,
             Language redirectedFrom,
-            List<Language> otherLanguages) {
+            List<Language> otherLanguages,
+            String surface) {
         boolean scriptMatches = LanguageScripts.matches(language, entry);
 
         DiscoverFrequencyResponse frequency = null;
@@ -95,7 +107,8 @@ public class DiscoverLookupService {
                         found,
                         redirectedFrom,
                         otherLanguages,
-                        null);
+                        null,
+                        surface);
             }
 
             miss = explainMiss(entry, language);
@@ -174,16 +187,16 @@ public class DiscoverLookupService {
                             .anyMatch(sense -> senseId.equals(sense.key()))) {
                 lookupRecorder.record(headword, language, translationLanguage, AnsweredBy.LEXICON);
                 return lexiconResponse(
-                                headword,
-                                normalizeOptional(rawContext),
-                                language,
-                                translationLanguage,
-                                frequencyResponse(headword, language),
-                                entry.get(),
-                                null,
-                                List.of(),
-                                senseId)
-                        .preferSense(senseId);
+                        headword,
+                        normalizeOptional(rawContext),
+                        language,
+                        translationLanguage,
+                        frequencyResponse(headword, language),
+                        entry.get(),
+                        null,
+                        List.of(),
+                        senseId,
+                        surface);
             }
         }
         return lookup(surface, rawContext, language, translationLanguage, requestEntry);
@@ -256,7 +269,7 @@ public class DiscoverLookupService {
             Language resolvedTranslation =
                     resolveTranslationLanguage(resolved, requestedTranslationLanguage, member.fluent());
             return Optional.of(
-                    lookup(entry, null, resolved, resolvedTranslation, requestEntry, requestedLanguage, others));
+                    lookup(entry, null, resolved, resolvedTranslation, requestEntry, requestedLanguage, others, entry));
         }
 
         List<Language> orderedAvailable = new ArrayList<>(matches);
@@ -289,9 +302,14 @@ public class DiscoverLookupService {
             LexiconEntryResponse found,
             Language requestedLanguage,
             List<Language> availableLanguages,
-            UUID senseId) {
+            UUID senseId,
+            String surface) {
         var senses = lexiconMapper.toSenses(found, code(translationLanguage));
-        return new DiscoverLookupResponse(
+        var match = lexiconMapper.matchForm(found, surface, senseId);
+        var readings = new ArrayList<>(FrenchSixPronunciation.mark(
+                dictionary, language, entry, context, senseId, senses, lexiconMapper.toPronunciations(found)));
+        readings.addAll(match.readings());
+        var sheet = new DiscoverLookupResponse(
                 entry,
                 context,
                 language,
@@ -299,8 +317,7 @@ public class DiscoverLookupService {
                 DiscoverLexiconMapper.PROVIDER,
                 frequency,
                 senses,
-                FrenchSixPronunciation.mark(
-                        dictionary, language, entry, context, senseId, senses, lexiconMapper.toPronunciations(found)),
+                List.copyOf(readings),
                 lexiconMapper.toHomophones(found),
                 lexiconMapper.toLexemes(found),
                 requestedLanguage,
@@ -308,6 +325,8 @@ public class DiscoverLookupService {
                 false,
                 null,
                 null);
+        UUID preferred = senseId != null ? senseId : match.sense();
+        return preferred == null ? sheet : sheet.preferSense(preferred);
     }
 
     private static Language resolveTranslationLanguage(

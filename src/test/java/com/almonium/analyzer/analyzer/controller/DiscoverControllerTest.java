@@ -150,7 +150,7 @@ class DiscoverControllerTest {
                         .param("context", "They turned it down."))
                 .andExpect(status().isOk());
         org.mockito.Mockito.verify(lookupService)
-                .lookup("turn down", "They turned it down.", Language.EN, Language.UK, false, id);
+                .lookup("down", "They turned it down.", Language.EN, Language.UK, false, id);
     }
 
     @Test
@@ -158,7 +158,7 @@ class DiscoverControllerTest {
         when(studio.cachedPassage(Language.EN, "A nice bloke.", "bloke"))
                 .thenReturn(org.springframework.http.ResponseEntity.ok(new tools.jackson.databind.ObjectMapper()
                         .readTree("{\"status\":\"completed\",\"sentences\":[]}")));
-        when(lookupService.lookup("bloke", "A nice bloke.", Language.EN, Language.UK, false))
+        when(lookupService.lookupSurface("bloke", "bloke", "A nice bloke.", Language.EN, Language.UK, false))
                 .thenReturn(new DiscoverLookupResponse(
                         "bloke",
                         "A nice bloke.",

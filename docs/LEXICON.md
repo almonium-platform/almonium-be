@@ -419,7 +419,9 @@ The first rule runs in Discover for French *six* (fr-FR). It marks one existing 
 
 ### Use form evidence when a sense is unresolved
 
-A confirmed occurrence already opens its saved sense first. The original form-based suggestion also applies when contextual lookup leaves the sense unresolved. German *Wörter* points to individual words, while *Worte* can point to an utterance. Prefer a sense only if the matched dictionary form identifies one sense unambiguously. A confirmed occurrence takes precedence.
+Discover keeps the spelling searched or tapped alongside the dictionary headword. An exact inflection match can bring a single associated sense to the front (*Wörter* for individual words, *Worte* for an utterance). A saved sense takes precedence. If several senses remain possible, the ordinary order stays intact.
+
+For each variety with a single matching IPA, Discover adds a pronunciation with the inflected spelling in `form`, its own clip if available and `matchesContext` set. Web and mobile can then highlight *œufs* /ø/ alongside the headword *œuf*. A spelling shared with the headword or conflicting pronunciations within a variety leave that reading unmarked. No entry regeneration is required.
 
 ### Resolve word relations before using them in exercises
 

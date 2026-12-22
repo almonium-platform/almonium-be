@@ -177,6 +177,43 @@ public class DiscoverLexiconMapper {
                 .toList();
     }
 
+    public record FormMatch(UUID sense, List<DiscoverPronunciationResponse> readings) {}
+
+    /** A spelling shared with a headword or another inflection needs independent evidence to disambiguate it. */
+    public FormMatch matchForm(LexiconEntryResponse entry, String surface, UUID confirmed) {
+        var possible = new TreeSet<UUID>();
+        var sounds = new LinkedHashMap<String, DiscoverPronunciationResponse>();
+        var ambiguous = new TreeSet<String>();
+        int offset = 0;
+        for (var word : entry.lexemes()) {
+            Map<UUID, Integer> numbers = new LinkedHashMap<>();
+            for (var sense : word.senses()) numbers.put(sense.key(), ++offset);
+            if (confirmed != null && !numbers.containsKey(confirmed)) continue;
+            if (word.lemma().equalsIgnoreCase(surface) || word.headword().equalsIgnoreCase(surface))
+                return new FormMatch(null, List.of());
+            for (var form : word.forms()) {
+                if (!form.form().equalsIgnoreCase(surface)) continue;
+                var keys = orEmpty(form.senseKeys());
+                if (confirmed != null && !keys.isEmpty() && !keys.contains(confirmed)) continue;
+                var applicable = numbers.keySet().stream()
+                        .filter(key -> keys.isEmpty() || keys.contains(key))
+                        .toList();
+                if (applicable.isEmpty()) continue;
+                possible.addAll(applicable);
+                var indexes = applicable.stream().map(numbers::get).toList();
+                for (var sound : word.pronunciations()) {
+                    if (form.id() == null || !form.id().equals(sound.formId()) || sound.phonemic() == null) continue;
+                    var reading = toPronunciation(sound, indexes).forForm(form.form());
+                    var previous = sounds.get(sound.variety());
+                    if (previous != null && !previous.ipa().equals(reading.ipa())) ambiguous.add(sound.variety());
+                    else sounds.merge(sound.variety(), reading, DiscoverLexiconMapper::merged);
+                }
+            }
+        }
+        sounds.keySet().removeAll(ambiguous);
+        return new FormMatch(possible.size() == 1 ? possible.first() : null, List.copyOf(sounds.values()));
+    }
+
     public List<DiscoverPronunciationResponse> toPronunciations(LexiconEntryResponse entry) {
         record Said(PronunciationView pronunciation, List<Integer> senses) {}
         List<Said> said = new ArrayList<>();

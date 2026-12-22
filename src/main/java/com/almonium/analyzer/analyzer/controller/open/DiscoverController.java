@@ -95,9 +95,9 @@ public class DiscoverController {
             if (body != null && "completed".equals(body.path("status").asString(""))) {
                 var unit = ContextualUnit.find(body, entry.strip());
                 var sheet = unit.senseId() == null
-                        ? discoverLookupService.lookup(unit.headword(), context, lang, translationLang, false)
-                        : discoverLookupService.lookup(
-                                unit.headword(), context, lang, translationLang, false, unit.senseId());
+                        ? discoverLookupService.lookupSurface(
+                                unit.headword(), entry, context, lang, translationLang, false)
+                        : discoverLookupService.lookup(entry, context, lang, translationLang, false, unit.senseId());
                 boolean matched = unit.senseId() != null
                         && sheet != null
                         && !sheet.senses().isEmpty()

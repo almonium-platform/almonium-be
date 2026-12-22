@@ -19,7 +19,8 @@ public record DiscoverPronunciationResponse(
         String clipStatus,
         List<IpaSegmentResponse> segments,
         List<Integer> senses,
-        boolean matchesContext) {
+        boolean matchesContext,
+        String form) {
 
     public DiscoverPronunciationResponse(
             String variety,
@@ -29,20 +30,26 @@ public record DiscoverPronunciationResponse(
             String clipStatus,
             List<IpaSegmentResponse> segments,
             List<Integer> senses) {
-        this(variety, ipa, context, clipUrl, clipStatus, segments, senses, false);
+        this(variety, ipa, context, clipUrl, clipStatus, segments, senses, false, null);
+    }
+
+    public DiscoverPronunciationResponse forForm(String spelling) {
+        return new DiscoverPronunciationResponse(
+                variety, ipa, context, clipUrl, clipStatus, segments, senses, true, spelling);
     }
 
     public DiscoverPronunciationResponse matchedInContext() {
-        return new DiscoverPronunciationResponse(variety, ipa, context, clipUrl, clipStatus, segments, senses, true);
+        return new DiscoverPronunciationResponse(
+                variety, ipa, context, clipUrl, clipStatus, segments, senses, true, form);
     }
 
     public DiscoverPronunciationResponse withSegments(List<IpaSegmentResponse> segments) {
         return new DiscoverPronunciationResponse(
-                variety, ipa, context, clipUrl, clipStatus, segments, senses, matchesContext);
+                variety, ipa, context, clipUrl, clipStatus, segments, senses, matchesContext, form);
     }
 
     public DiscoverPronunciationResponse withSenses(List<Integer> senses) {
         return new DiscoverPronunciationResponse(
-                variety, ipa, context, clipUrl, clipStatus, segments, senses, matchesContext);
+                variety, ipa, context, clipUrl, clipStatus, segments, senses, matchesContext, form);
     }
 }
