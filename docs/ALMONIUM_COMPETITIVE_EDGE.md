@@ -1,6 +1,7 @@
 # Almonium: competitive edge, feature by feature
 
-**Date:** 2026-09-05 (revised; first written 2026-07-28)
+**Date:** 2026-09-05 (revised; first written 2026-07-28; receptive/productive
+claim corrected 2026-12-22)
 **Competitor set:** Readlang, LingQ, **Langua**, Beelinguapp, Migaku,
 Clozemaster, Language Reactor, Anki, Lute, Doppeltext / farkastranslations
 **Scoring:** Uniqueness and Value are 1–5. Cost is marginal cost to serve, not
@@ -15,7 +16,7 @@ build cost.
 | **Confusion-aware wrong answer** ("that means B") | Nobody I could find | 5 | 4 | ~0 | Highest edge per hour of work in the whole product |
 | **Multi-fluent-language meaning triangulation** | Nobody | 5 | 3 general / 5 polyglot | ~0, cached | Real novelty, narrow audience, cheap to keep |
 | **AI level-adapted editions** (read *Frankenstein* at B1, step up to B2) | Beelinguapp grades original short content; nobody adapts real books | 4 | 5 | $1–5 per book per level | Possibly your single strongest content play |
-| **Receptive vs productive learning intents** | Anki users hack it manually; no app models it | 4 | 5 | ~0 | Deepest idea you have, hardest to put on a landing page |
+| **Receptive vs productive learning intents** | Anki schedules reversed cards separately; **Qrim** (open source, pre-release) stores separate receptive and productive cards. No released app in the set makes it a learning intent | 4 | 5 | ~0 | Deepest idea you have, hardest to put on a landing page |
 | **Paraphrase rotation** (anti shape-memorisation) | Nobody | 4 | 4 | ~0, precomputed | Cheap, demoable, fixes a pain every SRS user feels |
 | **Phrase-level coloured alignment** | Nobody at scale | 4 | 3 | moderate, per pair, one-time | Your best screenshot |
 | **Word encounter history** ("first seen in ch. 3, confused with X") | Nobody | 4 | 3 | ~0 | Emotional differentiator, nearly free |
@@ -134,8 +135,13 @@ Three claims survive contact with the competitor set:
    grades short original content. LingQ and Readlang give you whatever the text
    already is. Adapting a public-domain novel to B1, B2, and C1, then offering
    the ladder, costs a few dollars per book and nobody has bothered.
-3. **Nothing models "I understand it but cannot say it."** Every competitor
-   treats knowledge as one number.
+3. **No released product in this set makes "I understand it but cannot say it"
+   a state of the word.** The split itself is not unique: Anki schedules
+   reversed cards separately, and Qrim (github.com/levkz/qrim, open source, no
+   study screens as of 2026-12-22) stores separate receptive and productive
+   cards for each word. Claim what Almonium does with the split, such as
+   bringing a word that keeps failing back in the other direction. Do not
+   claim the split.
 
 Claims 1 and 3 are your intelligence layer. Claim 2 is your content layer, and
 it is the one an ordinary learner will understand in one sentence.
