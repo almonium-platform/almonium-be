@@ -123,8 +123,9 @@ before found nothing:
    *homme*, *all'iniziativa* opens *iniziativa*. Where only a pronoun, an article or a form of "to
    be" stands behind a fuller word, that word opens: *lorsqu'ils* opens *lorsque*, *com'è* opens
    *come*. What may stand before the apostrophe is a closed list (`JoinedWords`). A joined spelling
-   with an entry of its own (*aujourd'hui*) is found in step 1, and one on the writers' list without
-   an entry stays a miss, so that it is written.
+   with an entry of its own (*aujourd'hui*) is found in step 1. One without an entry stays a miss, so
+   that it is written, only when it is on the writers' list and Wiktionary has it as a word of its
+   own: the list was cut from corpus tokens and holds thousands like *dell'altezza*.
 
 When steps 4 and 5 lead to a word without an entry, the miss names that word (*amour* for
 *d'amour*), so it is the one a writer is asked for.
