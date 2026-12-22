@@ -444,3 +444,32 @@ A learner saves the **promise** sense of German *Wort*. That sense already has a
 A **collocation** gives typical word partners. A **pattern** also describes which parts can change. For *prevent someone from doing something*, “The rain prevented us ___ leaving” practises the fixed word *from*. “The rain prevented us from ___ (leave)” practises the required form *leaving*. An unrestricted blank after *from* has many valid answers, so it would make a poor automatically graded prompt.
 
 Start with one optional prompt on an existing saved sense. Use its own attested example when the target occurs once, the blank is contiguous, and the cue supports a clear answer. Reveal the complete example and related phrases. Keep the usual review prompt where those checks fail. Add grammatical-slot exercises once the stored pattern and the example establish the expected form. Split expressions and prompts with several plausible answers can wait.
+
+## Tour verification
+
+[Coverage by feature](LEXICON_TOUR_COVERAGE.md) records the last reviewed run. From the backend
+run `python3 scripts/lexicon-tour/run.py` with all four sibling repositories checked out,
+Studio's Python environment and private writer outputs in place, Java 25, Docker, both clients'
+npm dependencies and Playwright Chromium installed. Start the local English Angular app on
+`http://localhost:9999` first. This is an opt-in integration test because the corpus is private.
+
+The runner rebuilds only `target/lexicon-tour`. It reproduces Studio's documented tour from
+the selected raw entries and compares the generated Markdown with Studio's copy. It adds
+published English entries for the two redirect destinations and a strict plural-only example.
+Studio publishes to an isolated Lexicon on loopback with a disposable PostgreSQL database.
+The test calls the recognition and Discover controllers through MockMvc and the signed
+dictionary client. It stubs unrelated dependencies including member data, tracking, translation
+and frequency. It never requests entry generation.
+
+Playwright replays the responses in the web app. Vitest mounts the mobile lookup screen with
+React Test Renderer, the response parser and React Query, replacing the API and native host
+controls. Both select senses to reveal more text. These checks cover the English UI and the
+documented examples. Device layout, audio playback, authentication and deployment are outside
+their scope.
+
+When the Studio tour changes, review `scripts/lexicon-tour/checks.jsonl` alongside it. Each
+line pins API values by path and expected text inside a particular reading, word, sense or
+sheet. Indexes start at zero. A leading `!` forbids a snippet and `>` separates ordered snippets.
+Titles match exactly. Optional `Web` and `Mobile` checks supplement shared expectations.
+The runner fails on missing or reordered cases and mismatches. After a successful run copy
+`target/lexicon-tour/coverage.md` to `docs/LEXICON_TOUR_COVERAGE.md` if it changed.
