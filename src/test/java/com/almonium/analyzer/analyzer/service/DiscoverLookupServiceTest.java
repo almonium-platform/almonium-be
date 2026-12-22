@@ -541,6 +541,49 @@ class DiscoverLookupServiceTest {
     }
 
     @Test
+    void givesBothSoundsWhereTwoWordsSayOneSpellingDifferently() {
+        var lead = sense(1, "lead", "B2", Map.of(), List.of());
+        var happen = sense(2, "happen", "A2", Map.of(), List.of());
+        var first = org.mockito.Mockito.spy(lexeme(
+                "capitanare",
+                "VERB",
+                List.of(pronunciation(null, "it-IT", 1, "/ka.pi.ta.ˈna.re/", List.of())),
+                List.of(lead)));
+        org.mockito.Mockito.doReturn(List.of(
+                        new FormView(UUID.randomUUID(), "capitano", Map.of(), null, null, "capitàno", "stress", null)))
+                .when(first)
+                .forms();
+        var second = org.mockito.Mockito.spy(lexeme(
+                "capitare",
+                "VERB",
+                List.of(pronunciation(null, "it-IT", 1, "/ka.pi.ˈta.re/", List.of())),
+                List.of(happen)));
+        org.mockito.Mockito.doReturn(List.of(
+                        new FormView(UUID.randomUUID(), "capitano", Map.of(), null, null, "càpitano", "stress", null)))
+                .when(second)
+                .forms();
+        var entry = new LexiconEntryResponse("it", "capitano", List.of(first, second));
+        var mapper = new DiscoverLexiconMapper();
+
+        var unknown = mapper.matchForm(entry, "capitano", null);
+        assertThat(unknown.sense()).isNull();
+        assertThat(unknown.readings())
+                .extracting(
+                        reading -> reading.details().reading(),
+                        reading -> reading.senses(),
+                        reading -> reading.matchesContext())
+                .containsExactly(
+                        org.assertj.core.groups.Tuple.tuple("capitàno", List.of(1), false),
+                        org.assertj.core.groups.Tuple.tuple("càpitano", List.of(2), false));
+
+        var known = mapper.matchForm(entry, "capitano", happen.key());
+        assertThat(known.sense()).isEqualTo(happen.key());
+        assertThat(known.readings()).hasSize(1);
+        assertThat(known.readings().getFirst().details().reading()).isEqualTo("càpitano");
+        assertThat(known.readings().getFirst().matchesContext()).isTrue();
+    }
+
+    @Test
     void keepsWrittenReadingsWithoutIpaAndPitchZero() {
         var sounds = List.of(0, 1).stream()
                 .map(accent -> new PronunciationView(

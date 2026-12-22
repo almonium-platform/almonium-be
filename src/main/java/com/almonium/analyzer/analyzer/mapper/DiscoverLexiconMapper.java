@@ -202,12 +202,13 @@ public class DiscoverLexiconMapper {
      * <p>A spelling shared with a headword or another inflection needs independent evidence to disambiguate it. Where
      * the word also names a lexeme (couvent the convent, beside ils couvent of couver), the forms of the other lexemes
      * are still given their sound, but not marked as the one the passage holds and with no sense chosen: the passage
-     * has not said which word it is. Once it has ({@code confirmed}), only that sense's lexeme is read.
+     * has not said which word it is. Two lexemes that say the spelling differently (capitàno of capitanare, càpitano
+     * of capitare) are both given, unmarked, each with its senses; two sounds within one lexeme and variety give none.
+     * Once the passage has said the sense ({@code confirmed}), only that sense's lexeme is read.
      */
     public FormMatch matchForm(LexiconEntryResponse entry, String surface, UUID confirmed) {
         var possible = new TreeSet<UUID>();
-        var sounds = new LinkedHashMap<String, DiscoverPronunciationResponse>();
-        var ambiguous = new TreeSet<String>();
+        var said = new LinkedHashMap<String, List<DiscoverPronunciationResponse>>();
         boolean named = false;
         int offset = 0;
         for (var word : entry.lexemes()) {
@@ -218,6 +219,8 @@ public class DiscoverLexiconMapper {
                 named = true;
                 continue;
             }
+            var sounds = new LinkedHashMap<String, DiscoverPronunciationResponse>();
+            var ambiguous = new TreeSet<String>();
             for (var form : word.forms()) {
                 if (!form.form().equalsIgnoreCase(surface)) continue;
                 var keys = orEmpty(form.senseKeys());
@@ -234,16 +237,23 @@ public class DiscoverLexiconMapper {
                     else sounds.merge(reading.variety(), reading, DiscoverLexiconMapper::merged);
                 }
             }
+            sounds.keySet().removeAll(ambiguous);
+            sounds.forEach((variety, reading) -> {
+                var others = said.computeIfAbsent(variety, key -> new ArrayList<>());
+                for (int at = 0; at < others.size(); at++) {
+                    if (!sameSound(others.get(at), reading)) continue;
+                    others.set(at, merged(others.get(at), reading));
+                    return;
+                }
+                others.add(reading);
+            });
         }
-        sounds.keySet().removeAll(ambiguous);
-        if (named) {
-            return new FormMatch(
-                    null,
-                    sounds.values().stream()
-                            .map(DiscoverPronunciationResponse::notMarked)
-                            .toList());
-        }
-        return new FormMatch(possible.size() == 1 ? possible.first() : null, List.copyOf(sounds.values()));
+        boolean known = !named;
+        var readings = said.values().stream()
+                .flatMap(sounds ->
+                        sounds.stream().map(sound -> known && sounds.size() == 1 ? sound : sound.notMarked()))
+                .toList();
+        return new FormMatch(known && possible.size() == 1 ? possible.first() : null, readings);
     }
 
     /**

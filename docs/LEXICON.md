@@ -458,12 +458,13 @@ The codes are the studio's (`before` and `weak` on a pronunciation, prompt v4.14
 
 Discover keeps the spelling searched or tapped alongside the dictionary headword. An exact inflection match can bring a single associated sense to the front (*Wörter* for individual words, *Worte* for an utterance). A saved sense takes precedence. If several senses remain possible, the ordinary order stays intact.
 
-For each variety with a single matching IPA, Discover adds a pronunciation with the inflected spelling in `form`, its own clip if available and `matchesContext` set. Web and mobile can then highlight *œufs* /ø/ alongside the headword *œuf*. Conflicting pronunciations within a variety give none. No entry regeneration is required.
+For each variety with a single matching IPA, Discover adds a pronunciation with the inflected spelling in `form`, its own clip if available and `matchesContext` set. Web and mobile can then highlight *œufs* /ø/ alongside the headword *œuf*. Two different sounds for the spelling within one lexeme and variety give none. No entry regeneration is required.
 
 Since 23 December 2026 (`DiscoverLexiconMapper.matchForm`):
 
 - a form that has no transcription but a spelling with the stress marked is given as a pronunciation too, with `ipa` null and the stressed spelling in `details.reading`, in the one variety the lexeme is transcribed in. Every stem-stressed present the studio lists for a regular Italian verb is such a form: *abitano* in a passage shows *àbitano* beside /a.bi.ˈta.re/;
 - a spelling that is one lexeme's headword and a listed form of another (*couvent* the convent and *ils couvent* of *couver*; *abito* the suit and *àbito* of *abitare*) gives the form its sound as well, with the senses it belongs to, but without `matchesContext` and with no sense preferred: the passage has not said which word it is. Once the sense is known, only that sense's lexeme is read, and its form is marked as before.
+- two lexemes that say one spelling differently are both given, unmarked, each with its senses: *capitano* shows *capitàno* for *capitanare* and *càpitano* for *capitare*, and the one the sense belongs to is marked once the sense is known.
 
 ### Resolve word relations before using them in exercises
 
