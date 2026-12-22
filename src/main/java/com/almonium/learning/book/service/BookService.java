@@ -112,6 +112,7 @@ public class BookService {
         details.setCoverUrl(book.getCoverUrl());
         details.setWordCount(book.getWordCount());
         details.setVocabulary(book.getVocabulary());
+        details.setSpelling(book.getSpelling());
         details.setLanguage(book.getLanguage());
         details.setCefrLevel(book.getCefrLevel());
         details.setLevelProvisional(book.isLevelProvisional());

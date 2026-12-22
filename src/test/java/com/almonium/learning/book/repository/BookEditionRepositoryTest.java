@@ -10,6 +10,7 @@ import com.almonium.learning.book.model.entity.Book;
 import com.almonium.learning.book.model.entity.BookDetailsProjection;
 import com.almonium.learning.book.model.entity.VocabularyProfile;
 import com.almonium.learning.book.model.entity.VocabularyProfile.Coverage;
+import com.almonium.learning.book.model.enums.EditionSpelling;
 import jakarta.persistence.EntityManager;
 import java.time.Instant;
 import java.util.List;
@@ -77,6 +78,21 @@ class BookEditionRepositoryTest {
         assertThat(books.findAvailableLanguagesForBook(original.getId()))
                 .extracting("editionSlug", "vocabulary")
                 .containsExactlyInAnyOrder(tuple("novel-original", null), tuple("novel-b1", counted));
+    }
+
+    @Test
+    void saysWhichSpellingEachEditionUses() {
+        Book original = edition("novel-original", Language.EN, CEFR.C1, null);
+        Book adaptation = edition("novel-b1", Language.EN, CEFR.B1, original);
+        original.setSpelling(EditionSpelling.MIXED);
+        books.saveAndFlush(original);
+        entityManager.clear();
+
+        assertThat(details(original, UUID.randomUUID()).getSpelling()).isEqualTo(EditionSpelling.MIXED);
+        // An edition nobody has counted is listed beside it, saying nothing.
+        assertThat(books.findAvailableLanguagesForBook(adaptation.getId()))
+                .extracting("editionSlug", "spelling")
+                .containsExactlyInAnyOrder(tuple("novel-original", EditionSpelling.MIXED), tuple("novel-b1", null));
     }
 
     private BookDetailsProjection details(Book book, UUID learner) {

@@ -2,6 +2,7 @@ package com.almonium.learning.book.dto.response;
 
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.learning.book.model.entity.VocabularyProfile;
+import com.almonium.learning.book.model.enums.EditionSpelling;
 import java.util.UUID;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
@@ -24,6 +25,8 @@ public class BookLanguageVariant {
     String editionNote;
     /** Null until the edition's words are counted; compare only with editions in the same language. */
     VocabularyProfile vocabulary;
+    /** British, American or both, for an English text; null when it cannot be said. */
+    EditionSpelling spelling;
 
     public BookLanguageVariant(UUID id, String editionSlug, Language language) {
         this.id = id;

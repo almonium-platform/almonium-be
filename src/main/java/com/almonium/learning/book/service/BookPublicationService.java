@@ -45,6 +45,7 @@ public class BookPublicationService {
         book.setLanguage(request.language());
         book.setWordCount(request.wordCount());
         book.setVocabulary(request.vocabulary());
+        book.setSpelling(request.spelling());
         book.setChapterCount(request.chapterCount());
         book.setPublicationYear(request.publicationYear());
         book.setCoverUrl(request.coverUrl());

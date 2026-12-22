@@ -170,6 +170,7 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
                case when ob.id is not null and ob.title <> b.title then ob.title else null end as originalTitle,
                b.translator as translator,
                b.vocabulary as vocabulary,
+               b.spelling as spelling,
                (select bp.progressPercentage from LearnerBookProgress bp
                 where bp.book.id = b.id and bp.learner.id = :learnerId) as progressPercentage,
                (select bp.currentChapter from LearnerBookProgress bp
@@ -191,7 +192,7 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
                    b.editionType as editionType, cast(b.cefrLevel as string) as cefrLevel,
                    b.literaryRegister as literaryRegister,
                    source.editionSlug as sourceEditionSlug, b.editionNote as editionNote,
-                   b.vocabulary as vocabulary
+                   b.vocabulary as vocabulary, b.spelling as spelling
             from Book b
             left join b.originalBook source
             where b.workSlug = (select selected.workSlug from Book selected where selected.id = :bookId)

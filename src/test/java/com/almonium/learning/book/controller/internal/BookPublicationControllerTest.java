@@ -4,12 +4,14 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.almonium.learning.book.dto.request.BookPublicationRequest;
 import com.almonium.learning.book.dto.response.BookPublicationResponse;
 import com.almonium.learning.book.model.entity.VocabularyProfile;
+import com.almonium.learning.book.model.enums.EditionSpelling;
 import com.almonium.learning.book.service.BookPublicationService;
 import com.almonium.learning.rights.dto.response.ProductionCheck;
 import com.almonium.learning.rights.exception.ProductionBlockedException;
@@ -193,6 +195,30 @@ class BookPublicationControllerTest {
         assertThat(sent.getValue().vocabulary())
                 .isEqualTo(new VocabularyProfile(
                         162162, 4825, 3585, 10.0, 3097, null, List.of(new VocabularyProfile.Coverage(5000, 0.9724))));
+    }
+
+    @Test
+    void readsTheSpellingTheProcessorSends() {
+        assertThat(spellingRead("\"en-GB\"")).isEqualTo(EditionSpelling.BRITISH);
+        assertThat(spellingRead("\"en-US\"")).isEqualTo(EditionSpelling.AMERICAN);
+        assertThat(spellingRead("\"mixed\"")).isEqualTo(EditionSpelling.MIXED);
+        assertThat(spellingRead("null")).isNull();
+        // a label a newer processor invents is no reason to refuse the book
+        assertThat(spellingRead("\"en-AU\"")).isNull();
+    }
+
+    private EditionSpelling spellingRead(String sent) {
+        reset(publicationService);
+        when(publicationService.publish(any(BookPublicationRequest.class)))
+                .thenReturn(new BookPublicationResponse(UUID.randomUUID()));
+        byte[] body = publication("\"cefrLevel\": \"B1\", \"spelling\": " + sent);
+        long timestamp = now();
+
+        controller.publish(timestamp, sign(timestamp, body), body);
+
+        ArgumentCaptor<BookPublicationRequest> read = ArgumentCaptor.forClass(BookPublicationRequest.class);
+        verify(publicationService).publish(read.capture());
+        return read.getValue().spelling();
     }
 
     private static byte[] publication(String cefrLevelField) {

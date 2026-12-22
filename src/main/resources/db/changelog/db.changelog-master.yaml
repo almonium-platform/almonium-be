@@ -225,3 +225,5 @@ databaseChangeLog:
       file: db/changelog/changes/patches/20261202-cardgame.yaml
   - include:
       file: db/changelog/changes/patches/20261222-book-vocabulary.yaml
+  - include:
+      file: db/changelog/changes/patches/20261222-book-spelling.yaml

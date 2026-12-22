@@ -17,6 +17,7 @@ import com.almonium.learning.book.dto.response.BookWithdrawalResponse;
 import com.almonium.learning.book.model.entity.Book;
 import com.almonium.learning.book.model.entity.VocabularyProfile;
 import com.almonium.learning.book.model.entity.VocabularyProfile.Coverage;
+import com.almonium.learning.book.model.enums.EditionSpelling;
 import com.almonium.learning.book.repository.BookRepository;
 import com.almonium.learning.rights.exception.ProductionBlockedException;
 import com.almonium.learning.rights.service.ProductionGate;
@@ -104,6 +105,7 @@ class BookPublicationServiceTest {
                 null,
                 null,
                 provisional,
+                null,
                 null);
     }
 
@@ -123,7 +125,25 @@ class BookPublicationServiceTest {
         assertThat(book.getVocabulary()).isNull();
     }
 
+    @Test
+    void keepsTheSpellingAndDropsItWhenTheProcessorStopsSayingIt() {
+        Book book = new Book();
+        when(bookRepository.findAnyByEditionSlug("dracula-en-original")).thenReturn(Optional.of(book));
+        when(bookRepository.save(any(Book.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        service.publish(counted(null, EditionSpelling.MIXED));
+        assertThat(book.getSpelling()).isEqualTo(EditionSpelling.MIXED);
+
+        // a changed text is published before its spelling is counted again
+        service.publish(counted(null, null));
+        assertThat(book.getSpelling()).isNull();
+    }
+
     private static BookPublicationRequest counted(VocabularyProfile vocabulary) {
+        return counted(vocabulary, null);
+    }
+
+    private static BookPublicationRequest counted(VocabularyProfile vocabulary, EditionSpelling spelling) {
         return new BookPublicationRequest(
                 "dracula-en-original",
                 "b".repeat(64),
@@ -148,7 +168,8 @@ class BookPublicationServiceTest {
                 null,
                 null,
                 false,
-                vocabulary);
+                vocabulary,
+                spelling);
     }
 
     @Test

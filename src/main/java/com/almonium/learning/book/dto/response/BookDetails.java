@@ -3,6 +3,7 @@ package com.almonium.learning.book.dto.response;
 import com.almonium.analyzer.analyzer.model.enums.CEFR;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.learning.book.model.entity.VocabularyProfile;
+import com.almonium.learning.book.model.enums.EditionSpelling;
 import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
@@ -29,6 +30,9 @@ public class BookDetails {
     Integer wordCount;
     /** How large a vocabulary the text asks for; null until the processor has counted it. */
     VocabularyProfile vocabulary;
+
+    /** British, American or both, for an English text; null when it cannot be said. */
+    EditionSpelling spelling;
 
     Language language;
     CEFR cefrLevel;

@@ -237,3 +237,25 @@ It is null until an edition is counted. A live book is published first and annou
 its counts, and a changed text loses its old counts until it is counted again. Compare editions
 only within one language: German builds far more words from parts than English does. The shares
 say nothing about grammar or sentence length, so clients call them vocabulary, not difficulty.
+
+## Spelling of an English edition (2026-12-22)
+
+Studio counts, for every English edition, the words British and American English spell differently
+("colour" and "color"), from a fixed table and without a model call (`docs/RUNBOOK.md` there,
+"Spelling"). `POST /internal/books/publications` carries the answer as a nullable `spelling`
+(`EditionSpelling`). The backend stores it in `book.spelling` and returns it as `spelling` on book
+details (`GET /public/books/{slug}`, `GET /books/{id}`) and on every row of `languageVariants`.
+The shelves do not carry it.
+
+| Value | Meaning |
+|---|---|
+| `en-US` | American spelling |
+| `en-GB` | British spelling |
+| `mixed` | the text uses both; only a text taken in as it was printed can say this |
+| null | not English, too few telling words to say, or not counted yet |
+
+Texts taken in (originals and human translations) are labelled and never respelled, so `mixed` is
+a true description of some of them. Texts Studio writes (levels, machine translations) are held to
+one spelling: a level follows its original, and takes American where the original is mixed; a
+translation into English is American. A value this backend does not know is read as null, so a
+newer Studio never fails a publication over a label; clients do the same.

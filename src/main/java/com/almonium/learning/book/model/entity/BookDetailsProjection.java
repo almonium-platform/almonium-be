@@ -2,6 +2,7 @@ package com.almonium.learning.book.model.entity;
 
 import com.almonium.analyzer.analyzer.model.enums.CEFR;
 import com.almonium.analyzer.translator.model.enums.Language;
+import com.almonium.learning.book.model.enums.EditionSpelling;
 import java.util.UUID;
 
 public interface BookDetailsProjection {
@@ -63,4 +64,7 @@ public interface BookDetailsProjection {
 
     /** Read for one book only ({@code findBookDtoById}); the shelves do not carry it. */
     VocabularyProfile getVocabulary();
+
+    /** Read for one book only, like the vocabulary. */
+    EditionSpelling getSpelling();
 }

@@ -1,0 +1,15 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261222-book-spelling
+      author: claude
+      comment: >-
+        Which spelling an English edition uses (EditionSpelling: AMERICAN, BRITISH or MIXED), as the processor counted
+        it. Null for other languages and until an edition is published with its label, which the processor does for
+        the whole library by itself.
+      changes:
+        - addColumn:
+            tableName: book
+            columns:
+              - column:
+                  name: spelling
+                  type: varchar(16)

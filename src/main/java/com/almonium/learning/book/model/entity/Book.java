@@ -4,6 +4,7 @@ import static lombok.AccessLevel.PRIVATE;
 
 import com.almonium.analyzer.analyzer.model.enums.CEFR;
 import com.almonium.analyzer.translator.model.enums.Language;
+import com.almonium.learning.book.model.enums.EditionSpelling;
 import com.almonium.util.uuid.UuidV7;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -61,6 +62,10 @@ public class Book {
     /** Null until the processor has counted the words of this edition. */
     @JdbcTypeCode(SqlTypes.JSON)
     VocabularyProfile vocabulary;
+
+    /** Null for a text that is not English, has too few telling words, or has not been counted. */
+    @Enumerated(EnumType.STRING)
+    EditionSpelling spelling;
 
     /** How many chapters the processor published; what the shelf's "chapter 3 of 24" counts against. Null before it was sent. */
     Integer chapterCount;
