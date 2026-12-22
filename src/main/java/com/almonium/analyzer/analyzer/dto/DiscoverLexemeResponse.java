@@ -23,7 +23,9 @@ public record DiscoverLexemeResponse(
         List<Form> forms,
         List<Relation> relations,
         List<Map<String, Object>> components,
-        Boolean separable) {
+        Boolean separable,
+        List<Part> parts) {
+    public record Part(String text, String gloss, String role) {}
 
     /**
      * {@code features} are Universal Dependencies features (Number=Plur); {@code varieties} and {@code senses}
@@ -36,9 +38,15 @@ public record DiscoverLexemeResponse(
             List<Integer> senses,
             Map<String, String> ipa,
             String reading,
+            String notation,
             String note) {}
 
     /** {@code senses} ({@code DiscoverSenseResponse.index}) is empty when the relation holds for the whole word. */
     public record Relation(
-            String type, String lemma, String partOfSpeech, java.util.UUID targetLexemeId, List<Integer> senses) {}
+            String type,
+            String lemma,
+            String partOfSpeech,
+            java.util.UUID targetLexemeId,
+            String why,
+            List<Integer> senses) {}
 }

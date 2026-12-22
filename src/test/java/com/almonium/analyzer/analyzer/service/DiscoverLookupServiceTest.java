@@ -478,6 +478,47 @@ class DiscoverLookupServiceTest {
     }
 
     @Test
+    void keepsWrittenReadingsWithoutIpaAndPitchZero() {
+        var sounds = List.of(0, 1).stream()
+                .map(accent -> new PronunciationView(
+                        UUID.randomUUID(),
+                        null,
+                        "ja-JP",
+                        1,
+                        null,
+                        "はし",
+                        "kana",
+                        accent,
+                        "はし",
+                        "careful",
+                        null,
+                        "provisional",
+                        List.of()))
+                .toList();
+        var word = org.mockito.Mockito.spy(lexeme(
+                "はし",
+                "NOUN",
+                sounds,
+                List.of(sense(
+                        1, "example", "A1", Map.of("en", List.of(new GlossView("edge", false, "side"))), List.of()))));
+        org.mockito.Mockito.doReturn(List.of(new LexiconEntryResponse.RelationView(
+                        "confusable", "箸", "NOUN", null, "different pitch", null)))
+                .when(word)
+                .relations();
+        var entry = new LexiconEntryResponse("ja", "はし", List.of(word));
+        var mapper = new DiscoverLexiconMapper();
+        assertThat(mapper.toPronunciations(entry))
+                .extracting(r -> r.details().accent())
+                .containsExactly(0, 1);
+        assertThat(mapper.toPronunciations(entry).getFirst().details().reading())
+                .isEqualTo("はし");
+        assertThat(mapper.toLexemes(entry).getFirst().relations().getFirst().why())
+                .isEqualTo("different pitch");
+        assertThat(mapper.toSenses(entry, "en").getFirst().glosses().getFirst().collidesWith())
+                .isEqualTo("side");
+    }
+
+    @Test
     void preservesDifferentConditionsOnTheSameTranscription() {
         var contexts = List.of("before a vowel sound", "at the end of a phrase");
         var readings = contexts.stream()

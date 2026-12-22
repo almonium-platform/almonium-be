@@ -15,7 +15,6 @@ import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.LexemeVie
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.PronunciationView;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.SenseView;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -31,9 +30,9 @@ import org.springframework.stereotype.Component;
 /**
  * Flattens a lexicon entry onto the Discover sheet, which has one list of senses and one of pronunciations; each
  * sense names the word it belongs to, and the words come beside them with what holds for the whole word. Senses are numbered across lexemes in order; pronunciations are the headword-level ones that
- * have a transcription (the sheet has no place yet for a reading in kana or with stress marks), by variety then rank, each carrying its best clip (a verified one before an unverified one, which is the order the
+ * have a transcription or written reading, by variety then rank, each carrying its best clip (a verified one before an unverified one, which is the order the
  * lexicon already lists them in). A word with several lexemes (clear as adjective, verb and adverb) records the same
- * pronunciation on each, so one variety saying the same IPA is shown once, with the best clip any lexeme has, and
+ * pronunciation on each, so one variety saying the same reading is shown once, with the best clip any lexeme has, and
  * with the numbers of every sense said that way: live gives /laɪv/ the adjective's senses and /lɪv/ the verb's, bow
  * gives /boʊ/ only the weapon's, while niche's two readings both carry all of its senses. Each carries its
  * transcription cut where it parts from the others ({@link TranscriptionDiff}), computed per response: from every
@@ -61,13 +60,17 @@ public class DiscoverLexiconMapper {
                     .findFirst()
                     .orElse(null);
             for (SenseView sense : lexeme.senses()) {
+                var glosses = glosses(sense, translationLanguage);
                 senses.add(new DiscoverSenseResponse(
                         senses.size() + 1,
                         sense.key(),
                         lexeme.headword(),
                         lexeme.pos(),
                         transcription,
-                        glosses(sense, translationLanguage),
+                        glosses.stream()
+                                .map(DiscoverSenseResponse.Gloss::text)
+                                .distinct()
+                                .toList(),
                         sense.definition(),
                         sense.cefr(),
                         examples(sense, translationLanguage),
@@ -80,7 +83,13 @@ public class DiscoverLexiconMapper {
                         orEmpty(sense.antonyms()).stream()
                                 .map(antonym -> String.valueOf(antonym.get("lemma")))
                                 .toList(),
-                        sense.standardAlternative()));
+                        sense.standardAlternative(),
+                        orEmpty(sense.spellings()),
+                        orEmpty(sense.patterns()),
+                        orEmpty(sense.cues()).stream()
+                                .map(c -> new DiscoverSenseResponse.Cue(c.kind(), c.text(), c.difficulty()))
+                                .toList(),
+                        glosses));
             }
         }
         return senses;
@@ -125,6 +134,7 @@ public class DiscoverLexiconMapper {
                                             .collect(java.util.stream.Collectors.toMap(
                                                     PronunciationView::variety, PronunciationView::phonemic)),
                                     form.reading(),
+                                    form.notation(),
                                     form.note()))
                             .toList(),
                     lexeme.relations().stream()
@@ -133,13 +143,17 @@ public class DiscoverLexiconMapper {
                                     relation.lemma(),
                                     relation.pos(),
                                     relation.lexemeId(),
+                                    relation.evidence(),
                                     orEmpty(relation.senses()).stream()
                                             .map(position -> first + position - 1)
                                             .filter(number -> number <= last)
                                             .toList()))
                             .toList(),
                     orEmpty(lexeme.components()),
-                    lexeme.separable()));
+                    lexeme.separable(),
+                    orEmpty(lexeme.parts()).stream()
+                            .map(part -> new DiscoverLexemeResponse.Part(part.text(), part.gloss(), part.role()))
+                            .toList()));
         }
         return lexemes;
     }
@@ -226,12 +240,17 @@ public class DiscoverLexiconMapper {
             senseCount += senses.size();
             headwordPronunciations(lexeme).forEach(pronunciation -> said.add(new Said(pronunciation, senses)));
         }
-        Map<List<String>, DiscoverPronunciationResponse> byVarietyAndIpa = new LinkedHashMap<>();
+        record Reading(String variety, String ipa, String context, DiscoverPronunciationResponse.Details details) {}
+        Map<Reading, DiscoverPronunciationResponse> byVarietyAndIpa = new LinkedHashMap<>();
         said.stream()
                 .sorted(Comparator.comparing(Said::pronunciation, VARIETY_THEN_RANK))
                 .map(each -> toPronunciation(each.pronunciation(), each.senses()))
                 .forEach(pronunciation -> byVarietyAndIpa.merge(
-                        Arrays.asList(pronunciation.variety(), pronunciation.ipa(), pronunciation.context()),
+                        new Reading(
+                                pronunciation.variety(),
+                                pronunciation.ipa(),
+                                pronunciation.context(),
+                                pronunciation.details()),
                         pronunciation,
                         DiscoverLexiconMapper::merged));
         List<DiscoverPronunciationResponse> pronunciations = List.copyOf(byVarietyAndIpa.values());
@@ -286,7 +305,8 @@ public class DiscoverLexiconMapper {
 
     private Stream<PronunciationView> headwordPronunciations(LexemeView lexeme) {
         return lexeme.pronunciations().stream()
-                .filter(pronunciation -> pronunciation.formId() == null && pronunciation.phonemic() != null);
+                .filter(pronunciation -> pronunciation.formId() == null
+                        && (pronunciation.phonemic() != null || pronunciation.reading() != null));
     }
 
     private DiscoverPronunciationResponse toPronunciation(PronunciationView pronunciation, List<Integer> senses) {
@@ -299,14 +319,27 @@ public class DiscoverLexiconMapper {
                 best == null ? null : best.url(),
                 best == null ? null : best.status(),
                 null,
-                senses);
+                senses,
+                false,
+                null,
+                pronunciation.reading() == null
+                                && pronunciation.note() == null
+                                && pronunciation.spelling() == null
+                                && pronunciation.accent() == null
+                        ? null
+                        : new DiscoverPronunciationResponse.Details(
+                                pronunciation.reading(),
+                                pronunciation.notation(),
+                                pronunciation.accent(),
+                                pronunciation.spelling(),
+                                pronunciation.note()));
     }
 
-    private List<String> glosses(SenseView sense, String translationLanguage) {
+    private List<DiscoverSenseResponse.Gloss> glosses(SenseView sense, String translationLanguage) {
         return sense.glosses().getOrDefault(translationLanguage, List.of()).stream()
                 .sorted(EXACT_FIRST)
-                .map(GlossView::text)
-                .filter(text -> text != null && !text.isBlank())
+                .filter(g -> g.text() != null && !g.text().isBlank())
+                .map(g -> new DiscoverSenseResponse.Gloss(g.text(), g.exact(), g.collidesWith()))
                 .distinct()
                 .toList();
     }

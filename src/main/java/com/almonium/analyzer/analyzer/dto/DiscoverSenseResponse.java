@@ -33,7 +33,14 @@ public record DiscoverSenseResponse(
         List<String> frames,
         List<String> collocations,
         List<String> antonyms,
-        String standardAlternative) {
+        String standardAlternative,
+        List<String> spellings,
+        List<Map<String, Object>> patterns,
+        List<Cue> cues,
+        List<Gloss> glosses) {
+    public record Cue(String kind, String text, String difficulty) {}
+
+    public record Gloss(String text, Boolean exact, String collidesWith) {}
 
     /** A sense as a translation provider gives it: no lexicon behind it. */
     public DiscoverSenseResponse(
@@ -63,6 +70,10 @@ public record DiscoverSenseResponse(
                 List.of(),
                 List.of(),
                 List.of(),
-                null);
+                null,
+                List.of(),
+                List.of(),
+                List.of(),
+                List.of());
     }
 }

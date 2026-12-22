@@ -425,7 +425,13 @@ For each variety with a single matching IPA, Discover adds a pronunciation with 
 
 ### Resolve word relations before using them in exercises
 
-Studio includes a target lexeme UUID and homograph number on a resolved relation. Lexicon resolves the destination against its current rows when it serves the entry. Discover passes the destination's ID to web and mobile, which open and highlight its group and keep every meaning accessible. A plain or stale link opens the normal word sheet. A separate improvement would be to show the relation explanation (`why`) in Discover.
+Studio includes a target lexeme UUID and homograph number on a resolved relation. Lexicon resolves the destination against its current rows when it serves the entry. Discover passes the destination's ID to web and mobile, which open and highlight its group and keep every meaning accessible. A plain or stale link opens the normal word sheet. Discover also passes the stored relation evidence as `why`, displayed beside the target on both clients.
+
+### Additional information on the Discover sheet
+
+Written readings are valid without IPA. The pronunciation's optional `details` keeps the reading, notation, spelling, Tokyo pitch accent (including zero) and pronunciation qualifier together. Different details keep readings distinct even when the IPA matches. Word structure and separability, word parts, spelling scripts and sense-specific spellings appear where supplied. Both clients show homophones.
+
+The original usage frames stay visible alongside expansions from `patterns` showing open slots and constraints. Cues and gloss precision or ambiguity appear only when the corresponding passes have supplied them. Discover uses the requested translation language for glosses. These fields come from the existing dictionary response.
 
 ### Preserve sense identity through editorial changes
 

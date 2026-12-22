@@ -20,7 +20,9 @@ public record DiscoverPronunciationResponse(
         List<IpaSegmentResponse> segments,
         List<Integer> senses,
         boolean matchesContext,
-        String form) {
+        String form,
+        Details details) {
+    public record Details(String reading, String notation, Integer accent, String spelling, String note) {}
 
     public DiscoverPronunciationResponse(
             String variety,
@@ -30,26 +32,26 @@ public record DiscoverPronunciationResponse(
             String clipStatus,
             List<IpaSegmentResponse> segments,
             List<Integer> senses) {
-        this(variety, ipa, context, clipUrl, clipStatus, segments, senses, false, null);
+        this(variety, ipa, context, clipUrl, clipStatus, segments, senses, false, null, null);
     }
 
     public DiscoverPronunciationResponse forForm(String spelling) {
         return new DiscoverPronunciationResponse(
-                variety, ipa, context, clipUrl, clipStatus, segments, senses, true, spelling);
+                variety, ipa, context, clipUrl, clipStatus, segments, senses, true, spelling, details);
     }
 
     public DiscoverPronunciationResponse matchedInContext() {
         return new DiscoverPronunciationResponse(
-                variety, ipa, context, clipUrl, clipStatus, segments, senses, true, form);
+                variety, ipa, context, clipUrl, clipStatus, segments, senses, true, form, details);
     }
 
     public DiscoverPronunciationResponse withSegments(List<IpaSegmentResponse> segments) {
         return new DiscoverPronunciationResponse(
-                variety, ipa, context, clipUrl, clipStatus, segments, senses, matchesContext, form);
+                variety, ipa, context, clipUrl, clipStatus, segments, senses, matchesContext, form, details);
     }
 
     public DiscoverPronunciationResponse withSenses(List<Integer> senses) {
         return new DiscoverPronunciationResponse(
-                variety, ipa, context, clipUrl, clipStatus, segments, senses, matchesContext, form);
+                variety, ipa, context, clipUrl, clipStatus, segments, senses, matchesContext, form, details);
     }
 }
