@@ -306,8 +306,8 @@ public class DiscoverLookupService {
             String surface) {
         var senses = lexiconMapper.toSenses(found, code(translationLanguage));
         var match = lexiconMapper.matchForm(found, surface, senseId);
-        var readings = new ArrayList<>(FrenchSixPronunciation.mark(
-                dictionary, language, entry, context, senseId, senses, lexiconMapper.toPronunciations(found)));
+        var readings = new ArrayList<>(lexiconMapper.toPronunciations(
+                found, ReadingInPassage.said(dictionary, found, surface, context, senseId)));
         readings.addAll(match.readings());
         var sheet = new DiscoverLookupResponse(
                 entry,

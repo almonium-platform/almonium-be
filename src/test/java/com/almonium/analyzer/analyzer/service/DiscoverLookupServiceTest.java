@@ -492,6 +492,8 @@ class DiscoverLookupServiceTest {
                         "はし",
                         "careful",
                         null,
+                        null,
+                        null,
                         "provisional",
                         List.of()))
                 .toList();
@@ -534,6 +536,8 @@ class DiscoverLookupServiceTest {
                         null,
                         null,
                         context,
+                        null,
+                        null,
                         "provisional",
                         List.of()))
                 .toList();
@@ -785,6 +789,8 @@ class DiscoverLookupServiceTest {
                 variety,
                 rank,
                 ipa,
+                null,
+                null,
                 null,
                 null,
                 null,

@@ -229,6 +229,11 @@ public class DiscoverLexiconMapper {
     }
 
     public List<DiscoverPronunciationResponse> toPronunciations(LexiconEntryResponse entry) {
+        return toPronunciations(entry, Set.of());
+    }
+
+    /** {@code saidHere} are the readings the reader's passage calls for; each is marked as matching it. */
+    public List<DiscoverPronunciationResponse> toPronunciations(LexiconEntryResponse entry, Set<UUID> saidHere) {
         record Said(PronunciationView pronunciation, List<Integer> senses) {}
         List<Said> said = new ArrayList<>();
         int senseCount = 0;
@@ -244,7 +249,10 @@ public class DiscoverLexiconMapper {
         Map<Reading, DiscoverPronunciationResponse> byVarietyAndIpa = new LinkedHashMap<>();
         said.stream()
                 .sorted(Comparator.comparing(Said::pronunciation, VARIETY_THEN_RANK))
-                .map(each -> toPronunciation(each.pronunciation(), each.senses()))
+                .map(each -> {
+                    var reading = toPronunciation(each.pronunciation(), each.senses());
+                    return saidHere.contains(each.pronunciation().id()) ? reading.matchedInContext() : reading;
+                })
                 .forEach(pronunciation -> byVarietyAndIpa.merge(
                         new Reading(
                                 pronunciation.variety(),
@@ -290,7 +298,8 @@ public class DiscoverLexiconMapper {
                 .distinct()
                 .sorted()
                 .toList();
-        return clipped.withSenses(senses);
+        var both = clipped.withSenses(senses);
+        return first.matchesContext() || second.matchesContext() ? both.matchedInContext() : both;
     }
 
     private static DiscoverPronunciationResponse betterClip(
