@@ -98,7 +98,7 @@ public class DiscoverLookupService {
             if (lexiconEntry.isPresent() && !lexiconEntry.get().lexemes().isEmpty()) {
                 LexiconEntryResponse found = lexiconEntry.get();
                 frequency = frequencyResponse(entry, language);
-                lookupRecorder.record(entry, language, translationLanguage, AnsweredBy.LEXICON);
+                lookupRecorder.record(entry, language, translationLanguage, AnsweredBy.LEXICON, null);
                 return lexiconResponse(
                         entry,
                         context,
@@ -120,7 +120,7 @@ public class DiscoverLookupService {
             translation = lookupTranslation(entry, language, translationLanguage);
             senses = mapSenses(entry, translation);
             if (!senses.isEmpty()) {
-                lookupRecorder.record(entry, language, translationLanguage, AnsweredBy.PROVIDER);
+                lookupRecorder.record(entry, language, translationLanguage, AnsweredBy.PROVIDER, miss);
                 return new DiscoverLookupResponse(
                         entry,
                         context,
@@ -149,7 +149,7 @@ public class DiscoverLookupService {
         }
 
         if (scriptMatches) {
-            lookupRecorder.record(entry, language, translationLanguage, AnsweredBy.NOTHING);
+            lookupRecorder.record(entry, language, translationLanguage, AnsweredBy.NOTHING, miss);
         }
         return new DiscoverLookupResponse(
                 entry,
@@ -186,7 +186,7 @@ public class DiscoverLookupService {
                     && entry.get().lexemes().stream()
                             .flatMap(word -> word.senses().stream())
                             .anyMatch(sense -> senseId.equals(sense.key()))) {
-                lookupRecorder.record(headword, language, translationLanguage, AnsweredBy.LEXICON);
+                lookupRecorder.record(headword, language, translationLanguage, AnsweredBy.LEXICON, null);
                 return lexiconResponse(
                         headword,
                         normalizeOptional(rawContext),

@@ -1,10 +1,13 @@
 package com.almonium.analyzer.analyzer.repository;
 
 import com.almonium.analyzer.translator.model.enums.Language;
+import com.almonium.learning.lexicon.dto.response.LexiconMiss;
 import java.sql.Timestamp;
+import java.text.Normalizer;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.util.Locale;
-import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -32,20 +35,44 @@ public class DiscoverLookupLog {
             Language language,
             Language translationLanguage,
             AnsweredBy answeredBy,
-            UUID memberId,
+            LexiconMiss miss,
             String requester,
             Instant at) {
-        String query = entry.toLowerCase(Locale.ROOT);
+        String query = normalize(entry);
+        if (query.isBlank() || query.codePointCount(0, query.length()) > QUERY_LENGTH) {
+            return;
+        }
         jdbc.update(
-                "insert into discover_lookup"
-                        + " (language, translation_language, query, answered_by, member_id, requester, created_at)"
-                        + " values (?, ?, ?, ?, ?, ?, ?)",
+                """
+                insert into discover_lookup
+                    (language, translation_language, query, answered_by, miss_kind, generation, headword, requester, created_at)
+                values (?, ?, ?, ?, ?, ?, ?, encode(sha256(convert_to(?, 'UTF8')), 'hex'), ?)
+                """,
                 language.name(),
                 translationLanguage.name(),
-                query.length() > QUERY_LENGTH ? query.substring(0, QUERY_LENGTH) : query,
+                query,
                 answeredBy.name(),
-                memberId,
+                miss == null ? null : miss.kind().name(),
+                miss == null || miss.generation() == null
+                        ? null
+                        : miss.generation().name(),
+                miss == null || miss.word() == null ? null : normalize(miss.word()),
                 requester,
                 Timestamp.from(at));
+    }
+
+    private static String normalize(String word) {
+        return Normalizer.normalize(
+                word.replaceAll("(?U)\\s+", " ").strip().toLowerCase(Locale.ROOT), Normalizer.Form.NFC);
+    }
+
+    public void archiveBefore(LocalDate cutoff) {
+        jdbc.update("""
+                insert into discover_demand_archive
+                select * from discover_demand_recent where day < ?
+                """, cutoff);
+        jdbc.update(
+                "delete from discover_lookup where created_at < ?",
+                Timestamp.from(cutoff.atStartOfDay(ZoneOffset.UTC).toInstant()));
     }
 }

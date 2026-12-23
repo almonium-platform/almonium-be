@@ -1,0 +1,37 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261223-discover-demand
+      author: almonium
+      changes:
+        - sql:
+            sql: |
+              alter table discover_lookup
+                add column miss_kind varchar(32),
+                add column generation varchar(16),
+                add column headword text;
+
+              create view discover_demand_recent as
+              select (created_at at time zone 'UTC')::date as day, language, query,
+                     count(*) as lookups,
+                     count(distinct requester) as requesters,
+                     count(*) filter (where answered_by <> 'LEXICON') as misses,
+                     count(distinct requester) filter (where answered_by <> 'LEXICON') as miss_requesters,
+                     count(*) filter (where answered_by = 'LEXICON') as served,
+                     count(*) filter (where answered_by = 'PROVIDER') as provider_answers,
+                     count(*) filter (where generation = 'APPROVED') as approved_unwritten,
+                     count(*) filter (where miss_kind = 'NOT_WRITTEN' and generation is distinct from 'APPROVED') as index_only,
+                     count(*) filter (where generation = 'ON_DEMAND') as on_demand,
+                     count(*) filter (where miss_kind = 'UNKNOWN') as unknown,
+                     count(*) filter (where miss_kind = 'SHORTENED_OR_MISSPELLED') as shortened_or_misspelled,
+                     count(*) filter (where miss_kind = 'NAME') as names,
+                     count(*) filter (where miss_kind = 'FRAGMENT') as fragments,
+                     count(*) filter (where answered_by <> 'LEXICON' and miss_kind is null) as unexplained
+              from discover_lookup
+              group by 1, 2, 3;
+
+              create table discover_demand_archive as select * from discover_demand_recent with no data;
+              alter table discover_demand_archive add primary key (day, language, query);
+              create view discover_demand_daily as
+              select * from discover_demand_recent
+              union all
+              select * from discover_demand_archive;

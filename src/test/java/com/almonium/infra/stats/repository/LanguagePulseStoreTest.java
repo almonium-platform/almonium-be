@@ -9,9 +9,13 @@ import com.almonium.config.PostgresContainer;
 import com.almonium.infra.stats.repository.LanguagePulseStore.LearnerCounts;
 import com.almonium.infra.stats.repository.LanguagePulseStore.LookupCounts;
 import com.almonium.infra.stats.repository.LanguagePulseStore.MissRow;
+import com.almonium.learning.lexicon.dto.response.LexiconMiss;
+import com.almonium.learning.lexicon.model.enums.LexiconMissKind;
 import java.sql.Timestamp;
 import java.time.Duration;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -70,6 +74,50 @@ class LanguagePulseStoreTest {
     }
 
     @Test
+    void keepsDailyDemandWhenRawEventsExpireAndDeduplicatesAcrossOutcomes() {
+        var indexed =
+                new LexiconMiss(LexiconMissKind.NOT_WRITTEN, "look up", List.of(), LexiconMiss.Generation.ON_DEMAND);
+        var approved =
+                new LexiconMiss(LexiconMissKind.NOT_WRITTEN, "look up", List.of(), LexiconMiss.Generation.APPROVED);
+        var yesterday = today.minusSeconds(1);
+        lookupLog.log(" Look\u00a0 UP ", Language.EN, Language.DE, AnsweredBy.PROVIDER, indexed, "g:a", yesterday);
+        lookupLog.log("look up", Language.EN, Language.FR, AnsweredBy.NOTHING, approved, "g:a", yesterday);
+        lookup("look up", Language.EN, AnsweredBy.NOTHING, "g:b", yesterday);
+        lookup("look up", Language.EN, AnsweredBy.LEXICON, "g:c", yesterday);
+        lookup("look up", Language.EN, AnsweredBy.LEXICON, "g:a", today);
+        lookup("look up", Language.DE, AnsweredBy.NOTHING, "g:a", today);
+        lookup("a".repeat(101), Language.EN, AnsweredBy.NOTHING, "g:a", now);
+
+        assertThat(jdbc.queryForObject(
+                        "select count(*) from discover_lookup where member_id is not null or length(requester) <> 64",
+                        Long.class))
+                .isZero();
+        assertThat(jdbc.queryForObject(
+                        "select headword from discover_lookup where generation = 'APPROVED'", String.class))
+                .isEqualTo("look up");
+        var sql = "select * from discover_demand_daily order by day, language";
+        var daily = jdbc.queryForList(sql);
+        assertThat(daily).hasSize(3);
+        assertThat(daily.getFirst())
+                .containsEntry("query", "look up")
+                .containsEntry("lookups", 4L)
+                .containsEntry("requesters", 3L)
+                .containsEntry("miss_requesters", 2L)
+                .containsEntry("misses", 3L)
+                .containsEntry("served", 1L)
+                .containsEntry("provider_answers", 1L)
+                .containsEntry("index_only", 1L)
+                .containsEntry("on_demand", 1L)
+                .containsEntry("approved_unwritten", 1L)
+                .containsEntry("unexplained", 1L);
+        lookupLog.archiveBefore(LocalDate.parse("2026-10-26"));
+        lookupLog.archiveBefore(LocalDate.parse("2026-10-26"));
+        assertThat(jdbc.queryForList(sql)).isEqualTo(daily);
+        assertThat(jdbc.queryForObject("select count(*) from discover_lookup", Long.class))
+                .isEqualTo(2L);
+    }
+
+    @Test
     void countsActiveLearnersAndThoseSeenRecently() {
         profile(JOHN, now.minusSeconds(60));
         profile(JANE, now.minus(Duration.ofDays(10)));
@@ -81,8 +129,7 @@ class LanguagePulseStoreTest {
     }
 
     void lookup(String word, Language language, AnsweredBy answeredBy, String requester, Instant at) {
-        UUID member = requester.startsWith("m:") ? UUID.fromString(requester.substring(2)) : null;
-        lookupLog.log(word, language, Language.EN, answeredBy, member, requester, at);
+        lookupLog.log(word, language, Language.EN, answeredBy, null, requester, at);
     }
 
     void profile(UUID user, Instant lastSeen) {

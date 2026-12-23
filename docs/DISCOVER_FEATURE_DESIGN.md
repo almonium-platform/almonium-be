@@ -23,9 +23,39 @@ The public lookup resolves the entry through `LexiconLookupService` by headword,
 
 Before an entry is given up on, the lookup tries the word without its accents and with a plain apostrophe (*cafe* opens *café*), then asks `lexicon.spelling`, Wiktionary's verdict on every spelling of the language, whether it is a form of words the lexicon has (*walked* opens *walk*). When there is still no entry the response carries `miss`: `{kind, word, suggestions}`, with `kind` one of `NOT_WRITTEN` (a word, or a form of one, that has no entry yet; `word` is the word to write), `NAME`, `SHORTENED_OR_MISSPELLED`, `FRAGMENT` and `UNKNOWN`, and `suggestions` up to three entries spelled nearly like it, in the entries endpoint's suggestion shape. `miss` is null whenever an entry was shown, and when the word is in another script than the language's. The provider's senses are still returned beside it when the provider has any, and the web sheet shows them under a line saying the entry is not written yet. A text of the form "X or Y" that is `NOT_WRITTEN` (*more or less*) is shown as the expression it is and not as two words compared. A client that meets a `kind` it does not know treats it as `UNKNOWN`. The rules, the table and its loader are in `docs/LEXICON.md`, "When the dictionary has no entry"; the next two steps (the entry written while the reader waits, a cheap model for spellings Wiktionary does not know) are not built.
 
-### Every lookup is logged for the languages pulse (2026-10-26)
+### Discover lookup demand (2026-12-23)
 
-Each sheet the lookup builds writes one `discover_lookup` row: the word lowercased and cut to 100 characters, the language and translation language, `answered_by` (`LEXICON`, `PROVIDER` when the old provider found senses, `NOTHING` otherwise), the member id when signed in, and `requester`, which tells lookers apart without naming them exactly as `catalog_search` does (`SearchRequester`). A failed write is logged and dropped; the sheet never waits on it. `/ops/stats/languages?days=7` (1 to 90) reads it beside active learners per language, those seen today and in the window, and the dictionary's published entries (the count the Lexicon API page shows), with the ten words per language the lexicon most often lacked, ranked by distinct lookers (`LanguagePulseService.TOP_MISSES`). That table is what picks the next language to warm up, and its misses are the first words to write. Rows are not pruned yet.
+Each completed word sheet records one event for the resolved language and lookup word in
+`discover_lookup`. This includes reader taps and read-only sheet requests. A reload can count
+again. Autocomplete, status polls, unresolved language choices, script mismatches, background
+jobs without a web request and identifiable crawler agents are excluded. Normalize whitespace,
+lowercase and NFC, skipping inputs over 100 Unicode code points. No sentence context is logged.
+A logging failure leaves the sheet usable.
+
+`answered_by` distinguishes dictionary, provider and empty results. A provider answer still
+counts as a dictionary miss. Keep the dictionary's `miss_kind`, `generation` and proposed
+`headword` independently. A spelling suggestion does not confirm a correction. An unavailable
+explanation is separate from an explicit UNKNOWN. No extra dictionary calls, reviews or writes
+to generation lists are triggered.
+
+New rows store a digest of the SearchRequester key and leave member_id empty. Guest counts are
+approximate because the address key rotates with the process and networks can be shared.
+`/ops/stats/languages?days=7` ranks ten misses per language by distinct requesters across the
+whole window (1–90 days), then total submissions.
+
+`discover_demand_daily` groups by UTC day, language and normalized query. It includes live totals
+and archived days. Count each requester once per group, including a separate distinct count for
+misses. Summing daily requester counts gives requester-days. ON_DEMAND is a subset of index_only.
+At 00:35 UTC a transaction archives totals for days before the last 90 full days and deletes
+their events. Only the normalized queries and aggregate counts survive, without requester keys.
+
+```sql
+select day, language, query, misses, miss_requesters, approved_unwritten, index_only, unknown
+from discover_demand_daily
+where language = 'EN' and misses > 0
+order by day desc, miss_requesters desc, misses desc, query
+limit 50;
+```
 
 The frontend's implementation log lists eighteen gaps against the mockup. The ones that shape this design: no canonical lexical entry shared across visitors, no sense identity, no encounter history, no audio, no provider caching, no public indexable word URLs. Audio is the first one we take on because it is the only per-user scaling cost in the product and its cache design decides the storage shape everything else reuses.
 

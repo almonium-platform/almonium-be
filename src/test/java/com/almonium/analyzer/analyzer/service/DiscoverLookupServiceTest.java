@@ -106,7 +106,7 @@ class DiscoverLookupServiceTest {
         assertThat(result.entry()).isEqualTo("Ausgabe");
         assertThat(result.sourceContext()).isEqualTo("Die zweite Ausgabe erschien.");
         assertThat(result.provider()).isEqualTo("dictionary");
-        verify(lookupRecorder).record("Ausgabe", Language.DE, Language.EN, AnsweredBy.PROVIDER);
+        verify(lookupRecorder).record("Ausgabe", Language.DE, Language.EN, AnsweredBy.PROVIDER, null);
         assertThat(result.frequency().band()).isEqualTo("Common in books");
         assertThat(result.frequency().provenance()).contains("ngrams.dev", "ger corpus");
         assertThat(result.pronunciations()).isEmpty();
@@ -130,7 +130,7 @@ class DiscoverLookupServiceTest {
         var result = service.lookup("Ausgabe", null, Language.DE, Language.EN);
 
         assertThat(result.provider()).isNull();
-        verify(lookupRecorder).record("Ausgabe", Language.DE, Language.EN, AnsweredBy.NOTHING);
+        verify(lookupRecorder).record("Ausgabe", Language.DE, Language.EN, AnsweredBy.NOTHING, null);
         assertThat(result.frequency()).isNull();
         assertThat(result.senses()).isEmpty();
         assertThat(result.pronunciations()).isEmpty();
@@ -149,7 +149,7 @@ class DiscoverLookupServiceTest {
 
         assertThat(result.senses()).isEmpty();
         assertThat(result.miss()).isEqualTo(misspelled);
-        verify(lookupRecorder).record("progarm", Language.EN, Language.UK, AnsweredBy.NOTHING);
+        verify(lookupRecorder).record("progarm", Language.EN, Language.UK, AnsweredBy.NOTHING, misspelled);
     }
 
     @Test
@@ -164,6 +164,7 @@ class DiscoverLookupServiceTest {
 
         assertThat(result.miss()).isEqualTo(unwritten);
         assertThat(result.wanted()).isEqualTo(new Wanted("flânerie", WantedState.QUEUED));
+        verify(lookupRecorder).record("flâneries", Language.FR, Language.EN, AnsweredBy.NOTHING, unwritten);
         var order = inOrder(dictionary, frequencyService, languageProcessor);
         order.verify(dictionary).want("fr", "flâneries");
         order.verify(frequencyService).getFrequency(Language.FR, "flâneries");
@@ -227,7 +228,7 @@ class DiscoverLookupServiceTest {
         assertThat(service.wanted("слово", Language.FR, 20)).isEqualTo(new Wanted(null, WantedState.NOT_WANTED));
         verify(dictionary, never()).want(anyString(), anyString());
         verify(dictionary, never()).lookup(anyString(), anyString());
-        verify(lookupRecorder, never()).record(anyString(), any(), any(), any());
+        verify(lookupRecorder, never()).record(anyString(), any(), any(), any(), any());
     }
 
     @Test
@@ -319,7 +320,7 @@ class DiscoverLookupServiceTest {
                                 null,
                                 List.of(1)));
         verify(languageProcessor, never()).translate(anyString(), any(), any());
-        verify(lookupRecorder).record("bloke", Language.EN, Language.UK, AnsweredBy.LEXICON);
+        verify(lookupRecorder).record("bloke", Language.EN, Language.UK, AnsweredBy.LEXICON, null);
     }
 
     @Test
@@ -846,9 +847,9 @@ class DiscoverLookupServiceTest {
             assertThat(found.headword()).isEqualTo("word");
             assertThat(found.translations()).containsExactly("слово");
         });
-        verify(lookupRecorder).record("word", Language.EN, Language.UK, AnsweredBy.LEXICON);
+        verify(lookupRecorder).record("word", Language.EN, Language.UK, AnsweredBy.LEXICON, null);
         verify(lookupRecorder, never())
-                .record(anyString(), any(), any(), org.mockito.ArgumentMatchers.eq(AnsweredBy.NOTHING));
+                .record(anyString(), any(), any(), org.mockito.ArgumentMatchers.eq(AnsweredBy.NOTHING), any());
     }
 
     @Test
@@ -864,7 +865,7 @@ class DiscoverLookupServiceTest {
         assertThat(result.requestedLanguage()).isNull();
         assertThat(result.senses()).isEmpty();
         assertThat(result.availableLanguages()).containsExactly(Language.EN, Language.DE);
-        verify(lookupRecorder, never()).record(anyString(), any(), any(), any());
+        verify(lookupRecorder, never()).record(anyString(), any(), any(), any(), any());
     }
 
     @Test
@@ -882,7 +883,7 @@ class DiscoverLookupServiceTest {
         assertThat(result.requestedLanguage()).isEqualTo(Language.ES);
         assertThat(result.availableLanguages()).isEmpty();
         assertThat(result.senses()).hasSize(1);
-        verify(lookupRecorder).record("bloke", Language.EN, Language.UK, AnsweredBy.LEXICON);
+        verify(lookupRecorder).record("bloke", Language.EN, Language.UK, AnsweredBy.LEXICON, null);
     }
 
     @Test
@@ -912,7 +913,7 @@ class DiscoverLookupServiceTest {
         assertThat(result.requestedLanguage()).isNull();
         assertThat(result.senses()).isEmpty();
         verify(dictionary, never()).matchingLanguages(anyString(), anyString());
-        verify(lookupRecorder).record("word", Language.FR, Language.EN, AnsweredBy.NOTHING);
+        verify(lookupRecorder).record("word", Language.FR, Language.EN, AnsweredBy.NOTHING, null);
     }
 
     @Test
@@ -927,7 +928,7 @@ class DiscoverLookupServiceTest {
         verify(dictionary, never()).lookup(anyString(), anyString());
         verify(languageProcessor, never()).translate(anyString(), any(), any());
         verify(frequencyService, never()).getFrequency(any(), anyString());
-        verify(lookupRecorder, never()).record(anyString(), any(), any(), any());
+        verify(lookupRecorder, never()).record(anyString(), any(), any(), any(), any());
     }
 
     private static LexemeView lexeme(
