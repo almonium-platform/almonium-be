@@ -49,8 +49,6 @@ public interface BookDetailsProjection {
 
     Boolean getHasTranslation();
 
-    Boolean getHasParallelTranslation();
-
     Boolean getIsTranslation();
 
     Language getOriginalLanguage();

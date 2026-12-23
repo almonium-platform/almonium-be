@@ -35,12 +35,14 @@ public interface BookMapper {
     @Mapping(target = "otherTitles", ignore = true)
     BookDto toDto(Book book);
 
-    BookDto toDto(BookDetailsProjection book, List<String> otherTitles);
+    BookDto toDto(BookDetailsProjection book, List<String> otherTitles, boolean hasParallelTranslation);
 
+    @Mapping(target = "aligned", ignore = true)
     BookLanguageVariant toDto(BookMiniProjection projection);
 
     List<BookLanguageVariant> toMiniDto(List<BookMiniProjection> projection);
 
+    @Mapping(target = "hasParallelTranslation", ignore = true)
     @Mapping(target = "languageVariants", ignore = true)
     @Mapping(target = "favorite", ignore = true)
     BookDetails toDetailsDto(BookDetailsProjection book);

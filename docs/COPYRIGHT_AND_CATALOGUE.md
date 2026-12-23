@@ -179,8 +179,13 @@ adaptation has a source too, so the source link alone cannot classify it.
 favourites and reading progress in that response. It leaves stored progress
 alone. Parallel text requires another language of the same work, including
 sibling translations. The learner shelf checks the reader's fluent languages.
-The public shelf accepts any other language. Studio checks the selected
-pair's alignment when the text is opened.
+The public shelf accepts any other language. Studio lists published pairs with
+shared paragraph groups or explicit block alignments in
+`GET /public/editions/aligned-editions/`. Each backend slot caches that index
+for a minute and keeps the last successful result during an outage. Each
+language variant's `aligned` flag is relative to the edition being opened.
+Unaligned translations still count as published and can be read on their own.
+Studio checks the selected pair again when the reader opens parallel text.
 
 ## Publishing
 

@@ -25,7 +25,7 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
 
     List<Book> findByLanguage(Language language);
 
-    record ShelfEdition(String workSlug, String title, Language language) {}
+    record ShelfEdition(String workSlug, String editionSlug, String title, Language language) {}
 
     List<ShelfEdition> findDistinctByWorkSlugIn(Collection<String> workSlugs);
 
@@ -49,8 +49,6 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
     String EDITION_FLAGS = """
                case when exists (select 1 from Book t where t.workSlug = b.workSlug and t.language <> b.language)
                     then true else false end as hasTranslation,
-               case when exists (select 1 from Book t where t.workSlug = b.workSlug and t.language <> b.language
-                    and t.language in :fluentLanguages) then true else false end as hasParallelTranslation,
                case when b.editionType in ('machine_translation', 'human_translation') then true else false end as isTranslation
         """;
     String TRANSLATION_FILTER = """
@@ -85,7 +83,7 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
         order by bp.lastReadAt desc
     """)
     List<BookDetailsProjection> findBooksInProgressByLearner(
-            UUID learnerId, Language language, Collection<Language> fluentLanguages, boolean includeTranslations);
+            UUID learnerId, Language language, boolean includeTranslations);
 
     @Query("""
         select b.id as id,
@@ -122,8 +120,7 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
         )
         order by b.title asc
     """)
-    List<BookDetailsProjection> findAvailableBooks(
-            Language language, UUID learnerId, Collection<Language> fluentLanguages, boolean includeTranslations);
+    List<BookDetailsProjection> findAvailableBooks(Language language, UUID learnerId, boolean includeTranslations);
 
     @Query("""
         select b.id as id,
@@ -152,8 +149,7 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
         """ + TRANSLATION_FILTER + """
         order by b.title asc
     """)
-    List<BookDetailsProjection> findFavoriteBooks(
-            Language language, UUID learnerId, Collection<Language> fluentLanguages, boolean includeTranslations);
+    List<BookDetailsProjection> findFavoriteBooks(Language language, UUID learnerId, boolean includeTranslations);
 
     @Query("""
         select b.id as id,
@@ -188,7 +184,7 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
         left join b.originalBook ob
         where b.id = :bookId
     """)
-    Optional<BookDetailsProjection> findBookDtoById(UUID bookId, UUID learnerId, Collection<Language> fluentLanguages);
+    Optional<BookDetailsProjection> findBookDtoById(UUID bookId, UUID learnerId);
 
     @Query("""
             select b.id as id, b.editionSlug as editionSlug, b.language as language,

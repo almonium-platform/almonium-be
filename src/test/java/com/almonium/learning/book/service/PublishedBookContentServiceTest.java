@@ -12,22 +12,51 @@ import com.almonium.learning.book.dto.response.ChapterVocabulary;
 import com.almonium.learning.book.model.entity.Book;
 import jakarta.persistence.EntityNotFoundException;
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
 @ExtendWith(MockitoExtension.class)
 class PublishedBookContentServiceTest {
+    @Test
+    void cachesPublishedPairsAndKeepsTheLastSuccessfulReadingDuringAnOutage() {
+        var index = Map.of("es", Set.of("en"), "en", Set.of("es"));
+        when(restTemplate.exchange(
+                        "https://books.example/api/v1/public/editions/aligned-editions/",
+                        HttpMethod.GET,
+                        null,
+                        new ParameterizedTypeReference<Map<String, Set<String>>>() {}))
+                .thenThrow(new RestClientException("Unavailable"))
+                .thenReturn(ResponseEntity.ok(index))
+                .thenThrow(new RestClientException("Unavailable"))
+                .thenReturn(ResponseEntity.ok(Map.of()));
+        assertThat(service.alignedEditions()).isEmpty();
+        assertThat(service.alignedEditions()).isEmpty();
+        ReflectionTestUtils.setField(service, "refreshAt", Instant.MIN);
+        assertThat(service.alignedEditions()).isEqualTo(index);
+        ReflectionTestUtils.setField(service, "refreshAt", Instant.MIN);
+        assertThat(service.alignedEditions()).isEqualTo(index);
+        ReflectionTestUtils.setField(service, "refreshAt", Instant.MIN);
+        assertThat(service.alignedEditions()).isEmpty();
+    }
+
     @Test
     void readsTypedChapterVocabularyWithoutInventingMissingEntries() {
         var response = new ChapterVocabulary(

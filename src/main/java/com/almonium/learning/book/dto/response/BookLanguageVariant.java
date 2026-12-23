@@ -23,6 +23,8 @@ public class BookLanguageVariant {
     String cefrLevel;
     String sourceEditionSlug;
     String editionNote;
+    /** True when Studio can open this exact pair in parallel, relative to the requested edition. */
+    boolean aligned;
     /** Null until the edition's words are counted; compare only with editions in the same language. */
     VocabularyProfile vocabulary;
     /** British, American or both, for an English text; null when it cannot be said. */

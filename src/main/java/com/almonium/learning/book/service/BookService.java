@@ -72,8 +72,12 @@ public class BookService {
     private List<BookDto> publicShelf(List<Book> candidates) {
         List<Book> books = readingRights.readable(candidates, Book::getWorkSlug);
         var editions = shelfEditions(books.stream().map(Book::getWorkSlug));
+        var aligned = publishedBookContentService.alignedEditions();
         return books.stream()
-                .map(book -> toPublicBookDto(book, editions.getOrDefault(book.getWorkSlug(), List.of())))
+                .map(book -> toPublicBookDto(
+                        book,
+                        editions.getOrDefault(book.getWorkSlug(), List.of()),
+                        aligned.getOrDefault(book.getEditionSlug(), Set.of())))
                 .toList();
     }
 
@@ -94,7 +98,7 @@ public class BookService {
                 .toList();
     }
 
-    private BookDto toPublicBookDto(Book book, List<ShelfEdition> editions) {
+    private BookDto toPublicBookDto(Book book, List<ShelfEdition> editions, Set<String> aligned) {
         boolean hasVariant = editions.stream().anyMatch(edition -> edition.language() != book.getLanguage());
         return new BookDto(
                 book.getId(),
@@ -114,17 +118,24 @@ public class BookService {
                 null,
                 book.getChapterCount(),
                 hasVariant,
-                hasVariant,
+                editions.stream()
+                        .anyMatch(e -> e.language() != book.getLanguage() && aligned.contains(e.editionSlug())),
                 isTranslation(book),
                 book.getAdaptsTo(),
                 book.isLevelProvisional(),
                 otherTitles(editions, book.getTitle()));
     }
 
+    private List<BookLanguageVariant> variantsFor(Book primary) {
+        var aligned = publishedBookContentService.alignedEditions().getOrDefault(primary.getEditionSlug(), Set.of());
+        var variants = bookMapper.toMiniDto(bookRepository.findAvailableLanguagesForBook(primary.getId()));
+        variants.forEach(variant -> variant.setAligned(aligned.contains(variant.getEditionSlug())));
+        return variants;
+    }
+
     public BookDetails getPublicBook(String editionSlug) {
         Book book = getBookBySlug(editionSlug);
-        List<BookLanguageVariant> variants =
-                bookMapper.toMiniDto(bookRepository.findAvailableLanguagesForBook(book.getId()));
+        List<BookLanguageVariant> variants = variantsFor(book);
         BookDetails details = new BookDetails();
         details.setId(book.getId());
         details.setEditionSlug(book.getEditionSlug());
@@ -153,9 +164,9 @@ public class BookService {
         }
         details.setEditionType(book.getEditionType());
         details.setIsTranslation(isTranslation(book));
-        boolean parallel = variants.stream().anyMatch(edition -> edition.getLanguage() != book.getLanguage());
-        details.setHasTranslation(parallel);
-        details.setHasParallelTranslation(parallel);
+        details.setHasTranslation(variants.stream().anyMatch(e -> e.getLanguage() != book.getLanguage()));
+        details.setHasParallelTranslation(
+                variants.stream().anyMatch(e -> e.getLanguage() != book.getLanguage() && e.isAligned()));
         if (book.getOriginalBook() != null && !book.getOriginalBook().getTitle().equals(book.getTitle())) {
             details.setOriginalTitle(book.getOriginalBook().getTitle());
         }
@@ -183,11 +194,16 @@ public class BookService {
 
     public byte[] getPublicParallelBook(String editionSlug, Language language) {
         Book primary = getBookBySlug(editionSlug);
-        Book secondary = bookRepository.findAvailableLanguagesForBook(primary.getId()).stream()
-                .filter(variant -> variant.getLanguage().equals(language))
+        return parallelInLanguage(primary, language);
+    }
+
+    private byte[] parallelInLanguage(Book primary, Language language) {
+        Book secondary = variantsFor(primary).stream()
+                .filter(BookLanguageVariant::isAligned)
+                .filter(variant -> variant.getLanguage() == language)
                 .map(variant -> getBookById(variant.getId()))
                 .findFirst()
-                .orElseThrow(() -> new EntityNotFoundException("Book not found in this language"));
+                .orElseThrow(() -> new EntityNotFoundException("No aligned edition in this language"));
         if (primary.getId().equals(secondary.getId())) {
             throw new BadUserRequestActionException("This book is already in this language");
         }
@@ -244,27 +260,38 @@ public class BookService {
         Set<Language> fluentLanguages = userRepository.findFluentLangsById(user.getId());
 
         var started = readingRights.readable(
-                bookRepository.findBooksInProgressByLearner(learnerId, language, fluentLanguages, includeTranslations),
+                bookRepository.findBooksInProgressByLearner(learnerId, language, includeTranslations),
                 BookDetailsProjection::getWorkSlug);
         var available = readingRights.readable(
-                bookRepository.findAvailableBooks(language, learnerId, fluentLanguages, includeTranslations),
+                bookRepository.findAvailableBooks(language, learnerId, includeTranslations),
                 BookDetailsProjection::getWorkSlug);
         var favorites = readingRights.readable(
-                bookRepository.findFavoriteBooks(language, learnerId, fluentLanguages, includeTranslations),
+                bookRepository.findFavoriteBooks(language, learnerId, includeTranslations),
                 BookDetailsProjection::getWorkSlug);
         var editions = shelfEditions(
                 Stream.of(started, available, favorites).flatMap(List::stream).map(BookDetailsProjection::getWorkSlug));
+        var aligned = publishedBookContentService.alignedEditions();
         return new BookshelfViewDto(
-                convertToBookDtos(started, editions),
-                convertToBookDtos(available, editions),
-                convertToBookDtos(favorites, editions));
+                convertToBookDtos(started, editions, aligned, fluentLanguages),
+                convertToBookDtos(available, editions, aligned, fluentLanguages),
+                convertToBookDtos(favorites, editions, aligned, fluentLanguages));
     }
 
     private List<BookDto> convertToBookDtos(
-            List<BookDetailsProjection> books, Map<String, List<ShelfEdition>> editions) {
+            List<BookDetailsProjection> books,
+            Map<String, List<ShelfEdition>> editions,
+            Map<String, Set<String>> aligned,
+            Set<Language> fluentLanguages) {
         return books.stream()
-                .map(book -> bookMapper.toDto(
-                        book, otherTitles(editions.getOrDefault(book.getWorkSlug(), List.of()), book.getTitle())))
+                .map(book -> {
+                    var siblings = editions.getOrDefault(book.getWorkSlug(), List.of());
+                    var companions = aligned.getOrDefault(book.getEditionSlug(), Set.of());
+                    boolean parallel = siblings.stream()
+                            .anyMatch(e -> e.language() != book.getLanguage()
+                                    && fluentLanguages.contains(e.language())
+                                    && companions.contains(e.editionSlug()));
+                    return bookMapper.toDto(book, otherTitles(siblings, book.getTitle()), parallel);
+                })
                 .toList();
     }
 
@@ -327,10 +354,9 @@ public class BookService {
     }
 
     public BookMiniDetails getBookById(UUID userId, UUID bookId) {
-        Language language = getReadableBookById(bookId).getLanguage();
-
-        List<BookLanguageVariant> languageVariants =
-                bookMapper.toMiniDto(bookRepository.findAvailableLanguagesForBook(bookId));
+        Book primary = getReadableBookById(bookId);
+        Language language = primary.getLanguage();
+        List<BookLanguageVariant> languageVariants = variantsFor(primary);
 
         int progressPercentage = learnerBookProgressRepository
                 .findByUserIdAndBookId(userId, bookId)
@@ -345,19 +371,22 @@ public class BookService {
     }
 
     public BookDetails getBookById(User user, Language language, UUID bookId) {
-        getReadableBookById(bookId);
+        Book primary = getReadableBookById(bookId);
         UUID learnerId = learnerFinder.findLearner(user, language).getId();
         Set<Language> fluentLanguages = userRepository.findFluentLangsById(user.getId());
 
-        BookDetailsProjection projection = bookRepository
-                .findBookDtoById(bookId, learnerId, fluentLanguages)
-                .orElseThrow(EntityNotFoundException::new);
+        BookDetailsProjection projection =
+                bookRepository.findBookDtoById(bookId, learnerId).orElseThrow(EntityNotFoundException::new);
 
-        List<BookLanguageVariant> availableLanguages =
-                bookMapper.toMiniDto(bookRepository.findAvailableLanguagesForBook(bookId));
+        List<BookLanguageVariant> availableLanguages = variantsFor(primary);
         Optional<BookFavorite> favorite = bookFavoriteRepository.findByLearnerIdAndBookId(learnerId, bookId);
 
-        return bookMapper.toDetailsDto(projection, availableLanguages, favorite);
+        BookDetails details = bookMapper.toDetailsDto(projection, availableLanguages, favorite);
+        details.setHasParallelTranslation(availableLanguages.stream()
+                .anyMatch(e -> e.isAligned()
+                        && e.getLanguage() != primary.getLanguage()
+                        && fluentLanguages.contains(e.getLanguage())));
+        return details;
     }
 
     public byte[] getText(User user, UUID bookId) {
@@ -366,20 +395,6 @@ public class BookService {
     }
 
     public byte[] getParallelBook(User user, Language language, UUID bookId) {
-        List<BookLanguageVariant> availableLanguages =
-                bookMapper.toMiniDto(bookRepository.findAvailableLanguagesForBook(bookId));
-
-        BookLanguageVariant miniDetails = availableLanguages.stream()
-                .filter(book -> book.getLanguage().equals(language))
-                .findFirst()
-                .orElseThrow(() -> new EntityNotFoundException("Book not found in this language"));
-
-        UUID secondId = miniDetails.getId();
-
-        if (bookId.equals(secondId)) {
-            throw new BadUserRequestActionException("This book is already in this language");
-        }
-
-        return publishedBookContentService.parallelTextFor(getReadableBookById(bookId), getBookById(secondId));
+        return parallelInLanguage(getReadableBookById(bookId), language);
     }
 }

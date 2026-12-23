@@ -5,10 +5,13 @@ import com.almonium.learning.book.dto.response.ChapterVocabulary;
 import com.almonium.learning.book.model.entity.Book;
 import jakarta.persistence.EntityNotFoundException;
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Pattern;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpMethod;
@@ -19,6 +22,7 @@ import org.springframework.web.client.RestTemplate;
 import org.springframework.web.util.HtmlUtils;
 import tools.jackson.databind.JsonNode;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class PublishedBookContentService {
@@ -30,6 +34,30 @@ public class PublishedBookContentService {
 
     @Value("${app.books.studio-url}")
     private String studioUrl;
+
+    private Map<String, Set<String>> companions = Map.of();
+    private Instant refreshAt = Instant.MIN;
+
+    /** One small public index for the whole shelf. Never fetch book text to test a pair. */
+    public synchronized Map<String, Set<String>> alignedEditions() {
+        if (Instant.now().isBefore(refreshAt)) return companions;
+        try {
+            var response = restTemplate
+                    .exchange(
+                            studioUrl + "/public/editions/aligned-editions/",
+                            HttpMethod.GET,
+                            null,
+                            new ParameterizedTypeReference<Map<String, Set<String>>>() {})
+                    .getBody();
+            if (response == null) throw new RestClientException("Missing alignment index");
+            companions = response;
+            refreshAt = Instant.now().plusSeconds(60);
+        } catch (RestClientException unavailable) {
+            log.warn("Could not refresh Studio edition pairs: {}", unavailable.getMessage());
+            refreshAt = Instant.now().plusSeconds(10);
+        }
+        return companions;
+    }
 
     public List<BookChapter> chaptersFor(Book book) {
         BookChapter[] chapters;
