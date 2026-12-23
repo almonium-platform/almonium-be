@@ -457,6 +457,12 @@ Three things keep the rule from saying more than the passage tells.
 
 The codes are the studio's (`before` and `weak` on a pronunciation, prompt v4.14, its `docs/LEXICON.md`): ingest reads them from the clause the entries already had and adds the readings the commonest words lacked. Until 22 December 2026 this was a rule for the one word *six* with its three transcriptions written in the code (`FrenchSixPronunciation`), which also guessed /sis/ before *à* and an infinitive; that guess is gone. Both reader cards and both Discover screens render the same decision.
 
+Mobile Discover and the reader follow the selected sense by its stable `index`, even when
+a saved meaning appears first. A matching passage or inflected form takes priority among
+the readings for that sense. Otherwise, they highlight readings specific to that sense or
+its group. Readings shared by every sense stay neutral. Discover keeps the other sounds
+available, while the reader shows only those applicable to the selection.
+
 ### Use form evidence when a sense is unresolved
 
 Discover keeps the spelling searched or tapped alongside the dictionary headword. An exact inflection match can bring a single associated sense to the front (*Wörter* for individual words, *Worte* for an utterance). A saved sense takes precedence. If several senses remain possible, the ordinary order stays intact.
@@ -477,6 +483,10 @@ Studio includes a target lexeme UUID and homograph number on a resolved relation
 ### Additional information on the Discover sheet
 
 Written readings are valid without IPA. The pronunciation's optional `details` keeps the reading, notation, spelling, Tokyo pitch accent (including zero) and pronunciation qualifier together. Different details keep readings distinct even when the IPA matches. Word structure and separability, word parts, spelling scripts and sense-specific spellings appear where supplied. Both clients show homophones.
+
+The web and mobile form labels also explain animacy, definiteness, numeral type, possession,
+pronoun type and reflexivity. A `form_of` link uses the same labels. For Spanish *las*, the
+definite article links to *el* and the personal pronoun links to *él*.
 
 The original usage frames stay visible alongside expansions from `patterns` showing open slots and constraints. Cues and gloss precision or ambiguity appear only when the corresponding passes have supplied them. Discover uses the requested translation language for glosses. These fields come from the existing dictionary response.
 

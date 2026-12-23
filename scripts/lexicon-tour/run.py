@@ -34,6 +34,7 @@ def run(*args, cwd=BE, **env):
 # Real entries for field-level checks where the feature tour has no example.
 SUPPLEMENTS = {
     "en": [
+        "yourself",
         "spell",
         "look forward to",
         "good",
@@ -48,7 +49,8 @@ SUPPLEMENTS = {
         "push forward",
     ],
     "de": ["Fratz", "Rede und Antwort stehen"],
-    "es": ["pompis"],
+    "es": ["pompis", "tu", "decimotercero"],
+    "ru": ["три"],
     "ja": ["安心"],
 }
 

@@ -168,12 +168,16 @@ The tour marks *gosse* as plural only, but its grammar qualifies that as usually
 | 153 | good | better → comparative → best → superlative | Pass | Pass | Pass |
 | 154 | look forward to | often in the progressive | Pass | Pass | Pass |
 | 155 | spell | irregular → American: regular | Pass | Pass | Pass |
+| 156 | три | трёх → genitive / prepositional → трёх → accusative animate | Pass | Pass | Pass |
+| 157 | decimotercero | decimotercer → masculine singular ordinal | Pass | Pass | Pass |
+| 158 | tu | tus → 2nd person plural possessive | Pass | Pass | Pass |
+| 159 | yourself | yourselves → 2nd person plural reflexive pronoun | Pass | Pass | Pass |
 
 ## Writer schema fields
 
 Tested fields point to a lookup and API assertion paired with checks on both clients. Unsupported includes missing test examples as well as missing product support. Each reason identifies which applies.
 
-### Tested (128)
+### Tested (134)
 
 | Schema field | Evidence or reason |
 |---|---|
@@ -183,15 +187,21 @@ Tested fields point to a lookup and API assertion paired with checks on both cli
 | `entry.headword` | awful / senses.0.headword |
 | `entry.language` | awful / language |
 | `entry.lexemes` | awful / lexemes.0.relations.0.type |
+| `features.Animacy` | три / lexemes.0.forms.3.features.Animacy |
 | `features.Aspect` | look forward to / senses.0.grammar.used_in.0.Aspect |
 | `features.Case` | Kraft / lexemes.1.forms.0.features.Case |
+| `features.Definite` | las / lexemes.0.relations.0.features.Definite |
 | `features.Degree` | good / lexemes.0.forms.0.features.Degree |
 | `features.Gender` | las / lexemes.0.relations.0.features.Gender |
 | `features.Mood` | treiben / lexemes.0.forms.0.features.Mood |
+| `features.NumType` | decimotercero / lexemes.0.forms.0.features.NumType |
 | `features.Number` | Kraft / lexemes.1.forms.0.features.Number |
 | `features.Person` | las / lexemes.1.relations.0.features.Person |
 | `features.Polarity` | can't be bothered / lexemes.0.grammar.used_in.0.Polarity |
 | `features.Polite` | 行く / lexemes.0.forms.0.features.Polite |
+| `features.Poss` | tu / lexemes.0.forms.0.features.Poss |
+| `features.PronType` | las / lexemes.1.relations.0.features.PronType |
+| `features.Reflex` | yourself / lexemes.0.forms.0.features.Reflex |
 | `features.Tense` | treiben / lexemes.0.forms.0.features.Tense |
 | `features.VerbForm` | treiben / lexemes.0.forms.1.features.VerbForm |
 | `features.Voice` | base on / lexemes.0.grammar.used_in.0.Voice |
@@ -316,16 +326,10 @@ Tested fields point to a lookup and API assertion paired with checks on both cli
 | `pronunciation.weak` | The backend uses this flag for contextual selection. The standalone lookup shows the context text. |
 | `sense.from` | Studio removes evidence identifiers during ingestion. |
 
-### Unsupported (9)
+### Unsupported (3)
 
 | Schema field | Evidence or reason |
 |---|---|
-| `features.Animacy` | No dedicated Discover form label for this feature. |
-| `features.Definite` | No dedicated Discover form label for this feature. |
-| `features.NumType` | No dedicated Discover form label for this feature. |
-| `features.Poss` | No dedicated Discover form label for this feature. |
-| `features.PronType` | No dedicated Discover form label for this feature. |
-| `features.Reflex` | No dedicated Discover form label for this feature. |
 | `lexeme.grammar.noun_class` | Discover has no noun class label. |
 | `lexeme.grammar.root` | Discover has no root label for Arabic or Hebrew. |
 | `sense.antonyms.pos` | Discover returns antonym lemmas without parts of speech. |
