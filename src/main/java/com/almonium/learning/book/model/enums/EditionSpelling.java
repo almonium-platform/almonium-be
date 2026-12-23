@@ -5,15 +5,19 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.Arrays;
 
 /**
- * Which spelling an English edition's text uses, as the processor counted it from the words British and American
- * English spell differently ("colour" and "color"); no model is involved. {@code MIXED} is an answer and not a
- * failure: some texts we take in use both, a British printing of an American novel for one. A book with no spelling
- * is in another language, has too few such words to say, or has not been counted yet.
+ * Which spelling an edition's text uses, as the processor counted it from the words that are spelled differently;
+ * no model is involved. English is British or American ("colour" and "color"), and {@code MIXED} is an answer and
+ * not a failure there: some texts we take in use both, a British printing of an American novel for one. German is
+ * spelled as it is since the reform of 1996 or as it was from 1901 until then ("dass" and "daß"; the tags are BCP
+ * 47's), and is never {@code MIXED}. A book with no spelling is in another language, has too few such words to say,
+ * or has not been counted yet.
  */
 public enum EditionSpelling {
     AMERICAN("en-US"),
     BRITISH("en-GB"),
-    MIXED("mixed");
+    MIXED("mixed"),
+    GERMAN_1996("de-1996"),
+    GERMAN_1901("de-1901");
 
     private final String tag;
 

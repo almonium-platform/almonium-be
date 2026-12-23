@@ -63,7 +63,7 @@ public class Book {
     @JdbcTypeCode(SqlTypes.JSON)
     VocabularyProfile vocabulary;
 
-    /** Null for a text that is not English, has too few telling words, or has not been counted. */
+    /** Null for a text that is neither English nor German, has too few telling words, or has not been counted. */
     @Enumerated(EnumType.STRING)
     EditionSpelling spelling;
 

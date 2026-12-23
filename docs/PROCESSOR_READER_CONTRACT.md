@@ -251,8 +251,10 @@ The shelves do not carry it.
 |---|---|
 | `en-US` | American spelling |
 | `en-GB` | British spelling |
-| `mixed` | the text uses both; only a text taken in as it was printed can say this |
-| null | not English, too few telling words to say, or not counted yet |
+| `mixed` | the text uses both; only an English text taken in as it was printed can say this |
+| `de-1996` | German as it is spelled since the reform of 1996 ("dass") |
+| `de-1901` | German as it was spelled from 1901 until then ("daß") |
+| null | another language, too few telling words to say, or not counted yet |
 
 Texts taken in (originals and human translations) are labelled, so `mixed` is a true description
 of some of them. Texts Studio writes (levels, machine translations) are held to one spelling: a
@@ -272,3 +274,14 @@ it as `spellingUpdated` on book details. Clients say so in one line beside the s
 letter for letter what any printing had. The line says what was done and not whose the words
 are: nobody compared the printing's words with the author's. `spelling` is then `en-US` or
 `en-GB`, never `mixed`. Levels and translations never carry it: they are Studio's own writing.
+
+### German (2026-12-23)
+
+Studio counts German editions the same way, from the words the reform of 1996 respelled, and sends
+`de-1996` or `de-1901` (`EditionSpelling.GERMAN_1996`, `GERMAN_1901`; the column holds the enum's
+name, 16 characters at most). Every German text is in today's spelling: Studio puts an original
+printed before 1996 into it where it stands, spelling only, and such an original carries
+`spellingUpdated: true` with `spelling: de-1996`. Clients show no label for German, where there
+is nothing to choose between, and say the one line for an updated original ("Spelling updated to
+today's German. No words were changed."). `de-1901` is what an original says until it is updated;
+clients show nothing for it.

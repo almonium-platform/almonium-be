@@ -202,6 +202,8 @@ class BookPublicationControllerTest {
         assertThat(spellingRead("\"en-GB\"")).isEqualTo(EditionSpelling.BRITISH);
         assertThat(spellingRead("\"en-US\"")).isEqualTo(EditionSpelling.AMERICAN);
         assertThat(spellingRead("\"mixed\"")).isEqualTo(EditionSpelling.MIXED);
+        assertThat(spellingRead("\"de-1996\"")).isEqualTo(EditionSpelling.GERMAN_1996);
+        assertThat(spellingRead("\"de-1901\"")).isEqualTo(EditionSpelling.GERMAN_1901);
         assertThat(spellingRead("null")).isNull();
         // a label a newer processor invents is no reason to refuse the book
         assertThat(spellingRead("\"en-AU\"")).isNull();
