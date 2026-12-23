@@ -395,6 +395,20 @@ class DiscoverLookupServiceTest {
     }
 
     @Test
+    void keepsAntonymPartsOfSpeechInLinkOrder() {
+        var meaning = org.mockito.Mockito.spy(sense(1, "near the top", "A2", Map.of(), List.of()));
+        when(meaning.antonyms())
+                .thenReturn(List.of(Map.of("lemma", "low", "pos", "ADJ"), Map.of("lemma", "below", "pos", "ADV")));
+        var word = lexeme("high", "ADJ", List.of(), List.of(meaning));
+        var entry = new LexiconEntryResponse("en", "high", List.of(word));
+
+        var result = new DiscoverLexiconMapper().toSenses(entry, "de").getFirst();
+
+        assertThat(result.antonyms()).containsExactly("low", "below");
+        assertThat(result.antonymPartsOfSpeech()).containsExactly("ADJ", "ADV");
+    }
+
+    @Test
     void prefersTheUniqueFormSenseAndItsOwnClipUnlessTheBookOverridesIt() {
         var first = sense(1, "unit", "A1", Map.of(), List.of());
         var second = sense(2, "speech", "A2", Map.of(), List.of());

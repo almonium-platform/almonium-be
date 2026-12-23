@@ -13,7 +13,8 @@ import java.util.UUID;
  * is here, each axis by itself (formality, attitude, time, style, normativity, domain, figurative, rare,
  * politeness); {@code regions} where it is used when not everywhere; {@code grammar} what differs from the word's
  * own grammar in this sense. {@code frames} are how the word is built into a sentence (decide on sth),
- * {@code collocations} the words it is commonly said with, {@code antonyms} its opposites, and
+ * {@code collocations} the words it is commonly said with, {@code antonyms} its opposites,
+ * {@code antonymPartsOfSpeech} their parts of speech in the same order, and
  * {@code standardAlternative} the standard word for a nonstandard one.
  */
 public record DiscoverSenseResponse(
@@ -33,6 +34,7 @@ public record DiscoverSenseResponse(
         List<String> frames,
         List<String> collocations,
         List<String> antonyms,
+        List<String> antonymPartsOfSpeech,
         String standardAlternative,
         List<String> spellings,
         List<Map<String, Object>> patterns,
@@ -67,6 +69,7 @@ public record DiscoverSenseResponse(
                 Map.of(),
                 List.of(),
                 Map.of(),
+                List.of(),
                 List.of(),
                 List.of(),
                 List.of(),

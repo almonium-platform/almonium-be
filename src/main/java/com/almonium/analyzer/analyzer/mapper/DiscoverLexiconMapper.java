@@ -84,6 +84,9 @@ public class DiscoverLexiconMapper {
                         orEmpty(sense.antonyms()).stream()
                                 .map(antonym -> String.valueOf(antonym.get("lemma")))
                                 .toList(),
+                        orEmpty(sense.antonyms()).stream()
+                                .map(antonym -> Objects.toString(antonym.get("pos"), ""))
+                                .toList(),
                         sense.standardAlternative(),
                         orEmpty(sense.spellings()),
                         orEmpty(sense.patterns()),
