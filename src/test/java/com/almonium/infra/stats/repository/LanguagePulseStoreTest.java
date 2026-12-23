@@ -118,6 +118,20 @@ class LanguagePulseStoreTest {
     }
 
     @Test
+    void separatesAutocompleteOnlyWordsFromSpellingMisses() {
+        var indexed = new LexiconMiss(LexiconMissKind.UNKNOWN, null, List.of(), null, true);
+        var unknown = new LexiconMiss(LexiconMissKind.UNKNOWN, null, List.of());
+        lookupLog.log("tukduan", Language.BIK, Language.EN, AnsweredBy.NOTHING, indexed, "g:a", now);
+        lookupLog.log("tukduann", Language.BIK, Language.EN, AnsweredBy.NOTHING, unknown, "g:a", now);
+        var rows = jdbc.queryForList("select * from discover_demand_daily order by query");
+        assertThat(rows.getFirst())
+                .containsEntry("index_only", 1L)
+                .containsEntry("unknown", 0L)
+                .containsEntry("on_demand", 0L);
+        assertThat(rows.getLast()).containsEntry("index_only", 0L).containsEntry("unknown", 1L);
+    }
+
+    @Test
     void countsActiveLearnersAndThoseSeenRecently() {
         profile(JOHN, now.minusSeconds(60));
         profile(JANE, now.minus(Duration.ofDays(10)));

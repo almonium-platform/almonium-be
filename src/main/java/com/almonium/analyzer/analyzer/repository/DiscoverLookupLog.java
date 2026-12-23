@@ -45,8 +45,8 @@ public class DiscoverLookupLog {
         jdbc.update(
                 """
                 insert into discover_lookup
-                    (language, translation_language, query, answered_by, miss_kind, generation, headword, requester, created_at)
-                values (?, ?, ?, ?, ?, ?, ?, encode(sha256(convert_to(?, 'UTF8')), 'hex'), ?)
+                    (language, translation_language, query, answered_by, miss_kind, generation, headword, suggestion_indexed, requester, created_at)
+                values (?, ?, ?, ?, ?, ?, ?, ?, encode(sha256(convert_to(?, 'UTF8')), 'hex'), ?)
                 """,
                 language.name(),
                 translationLanguage.name(),
@@ -57,6 +57,7 @@ public class DiscoverLookupLog {
                         ? null
                         : miss.generation().name(),
                 miss == null || miss.word() == null ? null : normalize(miss.word()),
+                miss == null ? null : miss.suggestionIndexed(),
                 requester,
                 Timestamp.from(at));
     }

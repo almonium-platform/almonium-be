@@ -1,6 +1,7 @@
 package com.almonium.learning.lexicon.dto.response;
 
 import com.almonium.learning.lexicon.model.enums.LexiconMissKind;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
 
 /**
@@ -10,7 +11,17 @@ import java.util.List;
  * never applied.
  */
 public record LexiconMiss(
-        LexiconMissKind kind, String word, List<LexiconSuggestion> suggestions, Generation generation) {
+        LexiconMissKind kind,
+        String word,
+        List<LexiconSuggestion> suggestions,
+        Generation generation,
+
+        @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+        boolean suggestionIndexed) {
+    public LexiconMiss(LexiconMissKind kind, String word, List<LexiconSuggestion> suggestions, Generation generation) {
+        this(kind, word, suggestions, generation, generation != null);
+    }
+
     public enum Generation {
         APPROVED,
         ON_DEMAND

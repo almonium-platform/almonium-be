@@ -35,7 +35,10 @@ A logging failure leaves the sheet usable.
 `answered_by` distinguishes dictionary, provider and empty results. A provider answer still
 counts as a dictionary miss. Keep the dictionary's `miss_kind`, `generation` and proposed
 `headword` independently. A spelling suggestion does not confirm a correction. An unavailable
-explanation is separate from an explicit UNKNOWN. No extra dictionary calls, reviews or writes
+explanation is separate from an explicit UNKNOWN. The dictionary also reports whether the
+spelling appears in autocomplete. An indexed word with no spelling analysis counts as index_only
+and stays ineligible for on-demand writing. The daily index_only count includes unapproved
+lemma evidence and can overlap with names, fragments and shortened spellings. No extra dictionary calls, reviews or writes
 to generation lists are triggered.
 
 New rows store a digest of the SearchRequester key and leave member_id empty. Guest counts are
