@@ -113,7 +113,10 @@ before found nothing:
    whose plural no entry lists. The studio began that day to list the stem-stressed present of
    every regular Italian verb (*àbito*, *àbitano*) and the French verb forms written like another
    word (*ils couvent*), so a listed form is common where it was rare, and without this it would
-   have hidden the other word. A spelling that names a lexeme is still answered by the entries
+   have hidden the other word. A form that a pronoun, determiner, auxiliary or other closed-class
+   word lists is answered by the entries alone (since 23 December 2026, later the same day): such
+   an entry lists every form the word has, and the table files *ihm* under *ich*, *du* and *wir*
+   as well as *er* and *es*. A spelling that names a lexeme is still answered by the entries
    alone: *loupe* opens the noun and not *louper*, because part of what the table files under a
    headword is no inflection (*number* under *numb*);
 2. the same without accents, with a plain apostrophe and no soft hyphen (`lexicon.fold`, a function
