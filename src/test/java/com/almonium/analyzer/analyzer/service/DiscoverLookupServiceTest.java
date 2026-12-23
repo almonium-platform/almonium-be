@@ -478,6 +478,27 @@ class DiscoverLookupServiceTest {
     }
 
     @Test
+    void tellsWhichFormOfItsBaseWordAWordIs() {
+        var them = org.mockito.Mockito.spy(lexeme(
+                "them",
+                "PRON",
+                List.of(pronunciation(null, "en-GB", 1, "/ˈðɛm/", List.of())),
+                List.of(sense(1, "object", "A1", Map.of(), List.of()))));
+        org.mockito.Mockito.doReturn(List.of(new LexiconEntryResponse.RelationView(
+                        "form_of", "they", "PRON", null, null, null, Map.of("Case", "Acc", "Person", "3"))))
+                .when(them)
+                .relations();
+        var relation = new DiscoverLexiconMapper()
+                .toLexemes(new LexiconEntryResponse("en", "them", List.of(them)))
+                .getFirst()
+                .relations()
+                .getFirst();
+        assertThat(relation.type()).isEqualTo("form_of");
+        assertThat(relation.lemma()).isEqualTo("they");
+        assertThat(relation.features()).containsExactlyInAnyOrderEntriesOf(Map.of("Case", "Acc", "Person", "3"));
+    }
+
+    @Test
     void readsAFormThatHasOnlyItsStressedSpelling() {
         var live = sense(1, "live", "A1", Map.of(), List.of());
         var verb = org.mockito.Mockito.spy(lexeme(
@@ -610,7 +631,7 @@ class DiscoverLookupServiceTest {
                 List.of(sense(
                         1, "example", "A1", Map.of("en", List.of(new GlossView("edge", false, "side"))), List.of()))));
         org.mockito.Mockito.doReturn(List.of(new LexiconEntryResponse.RelationView(
-                        "confusable", "箸", "NOUN", null, "different pitch", null)))
+                        "confusable", "箸", "NOUN", null, "different pitch", null, null)))
                 .when(word)
                 .relations();
         var entry = new LexiconEntryResponse("ja", "はし", List.of(word));

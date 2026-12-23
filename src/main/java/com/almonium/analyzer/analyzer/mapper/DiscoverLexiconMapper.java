@@ -148,7 +148,8 @@ public class DiscoverLexiconMapper {
                                     orEmpty(relation.senses()).stream()
                                             .map(position -> first + position - 1)
                                             .filter(number -> number <= last)
-                                            .toList()))
+                                            .toList(),
+                                    relation.features()))
                             .toList(),
                     orEmpty(lexeme.components()),
                     lexeme.separable(),

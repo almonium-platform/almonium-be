@@ -41,12 +41,17 @@ public record DiscoverLexemeResponse(
             String notation,
             String note) {}
 
-    /** {@code senses} ({@code DiscoverSenseResponse.index}) is empty when the relation holds for the whole word. */
+    /**
+     * {@code senses} ({@code DiscoverSenseResponse.index}) is empty when the relation holds for the whole word.
+     * {@code features} stand only on a form_of relation: which form of the named word this word is, in the values a
+     * {@link Form} carries (them: form_of they, Case Acc, Number Plur, Person 3); null on every other.
+     */
     public record Relation(
             String type,
             String lemma,
             String partOfSpeech,
             java.util.UUID targetLexemeId,
             String why,
-            List<Integer> senses) {}
+            List<Integer> senses,
+            Map<String, Object> features) {}
 }

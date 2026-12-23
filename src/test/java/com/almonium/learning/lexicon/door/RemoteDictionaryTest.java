@@ -314,7 +314,7 @@ class RemoteDictionaryTest {
                 List.of(form),
                 List.of(pronunciation),
                 List.of(sense),
-                List.of(new RelationView("synonym", "stroll", "VERB", null, "writer", List.of(1))),
+                List.of(new RelationView("synonym", "stroll", "VERB", null, "writer", List.of(1), null)),
                 List.of(),
                 List.of(),
                 new Capabilities(true, true, true, true, false, true),
