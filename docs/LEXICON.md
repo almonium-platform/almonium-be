@@ -7,7 +7,34 @@ backend asks the service through `Dictionary` (`learning/lexicon/door`). Until 4
 writers' scripts were in this repository under `scripts/lexicon_research/`; git history has them,
 with the measurement samples and the old word lists that were not carried over.
 
-What follows is the part of the old page that concerns this side.
+## Public dictionary pages and sitemaps
+
+Spring renders `/public/dictionary`, `/public/dictionary/{language}` and
+`/public/dictionary/{language}/{headword}` as HTML. The web host exposes these
+without the API prefix. A headword request uses `Dictionary.publishedEntry`
+directly. It requires an exact spelling and case, a published version and
+senses. It never invokes Discover, queues work or calls a translation provider.
+A missing word returns 404 and a failed lookup returns 503. A language page
+can redirect a case-insensitive search to the exact spelling.
+
+`DictionaryRefreshTask` checks `sitemapRevisions` five seconds after startup
+and every five minutes while sitemap scheduling is enabled. Lexicon computes
+a revision per language from current headwords, lexeme IDs, versions and
+timestamps, so a withdrawal also changes it. For each changed language
+`DictionaryIndex` fetches `sitemapWords` in batches of up to 10,000 using the
+last headword as the cursor. Each URL uses the latest lexeme modification
+time across homographs. The index skips words that cannot safely occupy one
+path segment. Aliases, inflections without their own entries, pending requests
+and search queries have no sitemap rows.
+
+The language lists and XML are one in-memory snapshot. A failed refresh
+preserves the previous snapshot until the next successful check. On cold
+start, the root `/sitemap.xml` lists `/sitemap-books.xml` immediately. The
+directory and dictionary maps return 503 with Retry-After until ready.
+The index then also lists `/sitemap-dictionary.xml` for the directories and
+`/sitemap-dictionary-{language}-{part}.xml` for entries. Entry pages remain
+available independently of the index. See the web client's `docs/SEO.md` for
+routing and checks.
 
 ## The backend reads schema 4
 

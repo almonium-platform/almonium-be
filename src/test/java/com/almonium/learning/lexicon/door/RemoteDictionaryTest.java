@@ -148,6 +148,21 @@ class RemoteDictionaryTest {
         cases.put(
                 "definition",
                 new Case(d -> d.definition("en", "bloke"), Arrays.asList("en", "bloke"), Optional.of("a man")));
+        cases.put(
+                "publishedEntry",
+                new Case(d -> d.publishedEntry("en", "walk"), List.of("en", "walk"), Optional.of(entry())));
+        cases.put(
+                "sitemapRevisions",
+                new Case(
+                        Dictionary::sitemapRevisions,
+                        List.of(),
+                        List.of(new Dictionary.LanguageRevision("en", "1234"))));
+        cases.put(
+                "sitemapWords",
+                new Case(
+                        d -> d.sitemapWords("fr", "c", 10),
+                        List.of("fr", "c", 10),
+                        List.of(new Dictionary.PublishedWord("café", java.time.Instant.EPOCH))));
         cases.put("lemmas", new Case(Dictionary::lemmas, List.of(), List.of(new LemmaCount("EN", 900))));
         cases.put("entryCounts", new Case(Dictionary::entryCounts, List.of(), List.of(new EntryCount("EN", 800))));
         cases.put(

@@ -132,6 +132,21 @@ public class RemoteDictionary implements Dictionary {
     }
 
     @Override
+    public Optional<LexiconEntryResponse> publishedEntry(String language, String headword) {
+        return ask("publishedEntry", language, headword);
+    }
+
+    @Override
+    public List<LanguageRevision> sitemapRevisions() {
+        return ask("sitemapRevisions");
+    }
+
+    @Override
+    public List<PublishedWord> sitemapWords(String language, String after, int limit) {
+        return ask("sitemapWords", language, after, limit);
+    }
+
+    @Override
     public Optional<Target> senseTarget(String language, UUID senseKey) {
         return ask("senseTarget", language, senseKey);
     }

@@ -58,6 +58,7 @@ Staging reads production's library (`ALMONIUM_BOOKS_READ_ONLY`, `docs/CI_CD_OVER
 | Look up a word, word frequency | ✅ | ✅ | ✅ | `/public/discover`. A signed-in member's active and fluent languages steer the result when the language asked for is missing. A miss falls through to an external provider for everyone, with no limit. Only an exact approved unwritten headword queues automatically on lookup, for everyone; there is no limit per reader or per day (the service's 300 a day was removed on 5 December 2026). |
 | Book sentences that show a looked-up word | ✅ | ✅ | ✅ | GET `/public/discover/examples/{lang}?entry=`. Sentences from published books under the meaning each shows, at most three a meaning. Only books the reader's country may open, by the same check as the book's text; a private import never appears. |
 | Explicitly generate an eligible indexed entry | ❌ | ❌ | ✅ | Authenticated POST `/lexicon/{language}/requests`. Effective Premium includes Unlimited. The dictionary checks eligibility and deduplicates by canonical headword. |
+| Browse the public dictionary and read headword pages | ✅ | ✅ | ✅ | `/public/dictionary` and its language and entry pages. Exact published entries only. A miss initiates no work. |
 | Dictionary entries, suggestions, pronunciation clips, entry counts per language | ✅ | ✅ | ✅ | `/public/lexicon` |
 | Translate, word audio (`/lang/...`) | ❌ | ✅ | ✅ | No plan check. **Gap:** the pricing page sells "audio in every variety" as Premium. |
 | Report a dictionary entry, compare entries | ❌ | ✅ | ✅ | |
