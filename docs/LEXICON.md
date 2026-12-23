@@ -68,7 +68,7 @@ Not done with it, in the order it will be felt:
    guess, and the lookup now asks Wiktionary's table of spellings for the rest, so *walked* opens
    *walk* ("When the dictionary has no entry").
 3. **Shown by both clients since 18 November**, from the Discover sheet's response (each sense its
-   labels, regions, grammar, frames, collocations and antonyms, and `lexemes` with the grammar,
+   labels, regions, grammar, frames, collocations and antonyms with their parts of speech, and `lexemes` with the grammar,
    spellings, forms and relations of each word): the web sheet and the mobile lookup sheet. The
    reader's word card, on the web and in the app, shows the definition where there is no
    translation and keeps it as the card's meaning. Each client has an `entry-shape.ts` that turns
@@ -513,7 +513,8 @@ npm dependencies and Playwright Chromium installed. Start the local English Angu
 The runner rebuilds only `target/lexicon-tour`. It reproduces Studio's documented tour from
 the selected raw entries and compares the generated Markdown with Studio's copy. It adds
 the two redirect destinations, a strict plural-only example and supplemental lookups for
-fields absent from the feature tour. The signed dictionary lookup also checks the machine
+fields absent from the feature tour. Two hand-written entries in `grammar-examples.json` cover
+the Arabic root and Swahili noun class. The signed dictionary lookup also checks the machine
 codes for a following consonant and a weak form before Discover renders the context text.
 Studio publishes to an isolated Lexicon on loopback with a disposable PostgreSQL database.
 The test calls the recognition and Discover controllers through MockMvc and the signed

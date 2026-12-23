@@ -1,0 +1,71 @@
+[
+  {
+    "schema": "4",
+    "language": "ar",
+    "headword": "كتاب",
+    "source": {
+      "writer": "tour-fixture"
+    },
+    "lexemes": [
+      {
+        "id": "574b4be6-cbfc-4663-87d3-21befc096251",
+        "homograph": 1,
+        "lemma": "كتاب",
+        "pos": "NOUN",
+        "kind": "word",
+        "grammar": {
+          "root": "ك ت ب"
+        },
+        "pronunciations": [
+          {
+            "variety": "ar-EG",
+            "notation": "vocalized",
+            "reading": "كِتَاب"
+          }
+        ],
+        "senses": [
+          {
+            "id": "b1efb773-f069-4892-aaa0-6b6c1c011443",
+            "definition": "مجموعة من الصفحات المكتوبة",
+            "example": "قرأت كتابًا.",
+            "cefr": "A1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "schema": "4",
+    "language": "sw",
+    "headword": "kitabu",
+    "source": {
+      "writer": "tour-fixture"
+    },
+    "lexemes": [
+      {
+        "id": "849a4c34-a8ab-4bb8-93bb-51916195b918",
+        "homograph": 1,
+        "lemma": "kitabu",
+        "pos": "NOUN",
+        "kind": "word",
+        "grammar": {
+          "noun_class": "7/8"
+        },
+        "pronunciations": [
+          {
+            "variety": "sw-KE",
+            "ipa": "/kiˈta.bu/"
+          }
+        ],
+        "senses": [
+          {
+            "id": "4f5a65b4-2881-49fc-82e3-268a0829ce30",
+            "definition": "kurasa zilizounganishwa pamoja",
+            "example": "Ninasoma kitabu.",
+            "cefr": "A1"
+          }
+        ]
+      }
+    ]
+  }
+]

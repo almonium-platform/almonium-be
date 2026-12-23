@@ -2,7 +2,7 @@
 
 Run `python3 scripts/lexicon-tour/run.py` from the backend. See [setup and scope](LEXICON.md#tour-verification).
 
-Studio reproduced the tour from 39 entries in seven languages. The API column checks fields after publication to a scratch dictionary and lookup through MockMvc. Web checks Chromium. Mobile checks the React Native lookup screen with simulated native controls. Both replay the API responses in the English UI.
+Studio reproduced the tour from 39 entries in seven languages. The API column checks fields after publication to a scratch dictionary and lookup through MockMvc. Web checks Chromium. Mobile checks the React Native lookup screen with simulated native controls. Both replay the API responses in the English UI. The Arabic and Swahili supplemental lookups use hand-written test entries.
 
 The tour marks *gosse* as plural only, but its grammar qualifies that as usually plural. We check that qualifier on *gosse* and use an extra lookup, *scissors*, for the strict rule.
 
@@ -172,12 +172,14 @@ The tour marks *gosse* as plural only, but its grammar qualifies that as usually
 | 157 | decimotercero | decimotercer → masculine singular ordinal | Pass | Pass | Pass |
 | 158 | tu | tus → 2nd person plural possessive | Pass | Pass | Pass |
 | 159 | yourself | yourselves → 2nd person plural reflexive pronoun | Pass | Pass | Pass |
+| 160 | كتاب | a root | Pass | Pass | Pass |
+| 161 | kitabu | a noun class | Pass | Pass | Pass |
 
 ## Writer schema fields
 
 Tested fields point to a lookup and API assertion paired with checks on both clients. Unsupported includes missing test examples as well as missing product support. Each reason identifies which applies.
 
-### Tested (134)
+### Tested (137)
 
 | Schema field | Evidence or reason |
 |---|---|
@@ -248,12 +250,14 @@ Tested fields point to a lookup and API assertion paired with checks on both cli
 | `lexeme.grammar.irregular` | treiben / lexemes.0.grammar.irregular |
 | `lexeme.grammar.mainly` | gosse / lexemes.1.grammar.mainly |
 | `lexeme.grammar.note` | au-dessus de / lexemes.0.grammar.note |
+| `lexeme.grammar.noun_class` | kitabu / lexemes.0.grammar.noun_class |
 | `lexeme.grammar.number` | gosse / lexemes.1.grammar.number |
 | `lexeme.grammar.often` | base on / lexemes.0.grammar.often |
 | `lexeme.grammar.placement` | su / lexemes.0.grammar.placement |
 | `lexeme.grammar.plural_class` | Kraft / lexemes.1.grammar.plural_class |
 | `lexeme.grammar.position` | southwest / lexemes.0.grammar.position |
 | `lexeme.grammar.reflexive` | absent / lexemes.2.grammar.reflexive |
+| `lexeme.grammar.root` | كتاب / lexemes.0.grammar.root |
 | `lexeme.grammar.separable` | übergeben / lexemes.1.grammar.separable |
 | `lexeme.grammar.separable_prefix` | übergeben / lexemes.1.grammar.separable_prefix |
 | `lexeme.grammar.suru` | 安心 / lexemes.1.grammar.suru |
@@ -283,6 +287,7 @@ Tested fields point to a lookup and API assertion paired with checks on both cli
 | `relation.why` | au-dessus de / lexemes.0.relations.0.why |
 | `sense.antonyms` | awful / senses.0.antonyms |
 | `sense.antonyms.lemma` | awful / senses.0.antonyms.0 |
+| `sense.antonyms.pos` | awful / senses.0.antonymPartsOfSpeech.0 |
 | `sense.cefr` | awful / senses.0.cefr |
 | `sense.collocations` | awful / senses.0.collocations.0 |
 | `sense.definition` | awful / senses.0.definition |
@@ -326,10 +331,7 @@ Tested fields point to a lookup and API assertion paired with checks on both cli
 | `pronunciation.weak` | The backend uses this flag for contextual selection. The standalone lookup shows the context text. |
 | `sense.from` | Studio removes evidence identifiers during ingestion. |
 
-### Unsupported (3)
+### Unsupported (0)
 
 | Schema field | Evidence or reason |
 |---|---|
-| `lexeme.grammar.noun_class` | Discover has no noun class label. |
-| `lexeme.grammar.root` | Discover has no root label for Arabic or Hebrew. |
-| `sense.antonyms.pos` | Discover returns antonym lemmas without parts of speech. |

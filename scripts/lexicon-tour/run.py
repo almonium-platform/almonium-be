@@ -55,6 +55,10 @@ SUPPLEMENTS = {
 }
 
 
+# The local corpus has no entries for these two schema examples.
+EXAMPLES = json.loads(Path(__file__).with_name("grammar-examples.json").read_text())
+
+
 def tour():
     doc = (STUDIO / "docs/LEXICON_TOUR.md").read_text()
     rows = []
@@ -80,6 +84,8 @@ def tour():
     rows.append(dict(language="en", word="scissors", features=[strict]))
     for lang, words in SUPPLEMENTS.items():
         rows.extend(dict(language=lang, word=word, features=[]) for word in words)
+    for example in EXAMPLES:
+        rows.append(dict(language=example["language"], word=example["headword"], features=[]))
     return rows
 
 
@@ -120,7 +126,7 @@ def fixtures(rows):
     )
     entries = json.loads((WORK / "entries.json").read_text())
     clean = WORK / "publish/lexicon-s4"
-    for entry in entries:
+    for entry in entries + EXAMPLES:
         path = clean / entry["language"] / (entry["headword"] + ".json")
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(entry, ensure_ascii=False))
@@ -168,7 +174,7 @@ def wait_for(check, process=None):
     raise TimeoutError("Scratch dictionary took too long to start")
 
 
-def backend():
+def backend(rows):
     run("./mvnw", "-Dmaven.test.skip=true", "package", cwd=LEXICON)
     name = "tour-" + secrets.token_hex(6)
     port = free_port()
@@ -245,7 +251,7 @@ def backend():
                     "--backend",
                     f"http://127.0.0.1:{port}/v1",
                     "--langs",
-                    ",".join(LANGS.values()),
+                    ",".join(sorted({row["language"] for row in rows})),
                     cwd=STUDIO,
                     LEXICON_OUT=str(WORK / "publish"),
                     ALMONIUM_STUDIO_PUBLISHER_SECRET=secret,
@@ -315,7 +321,7 @@ def check(rows, cases, additional, policy):
         "",
         "Run `python3 scripts/lexicon-tour/run.py` from the backend. See [setup and scope](LEXICON.md#tour-verification).",
         "",
-        "Studio reproduced the tour from 39 entries in seven languages. The API column checks fields after publication to a scratch dictionary and lookup through MockMvc. Web checks Chromium. Mobile checks the React Native lookup screen with simulated native controls. Both replay the API responses in the English UI.",
+        "Studio reproduced the tour from 39 entries in seven languages. The API column checks fields after publication to a scratch dictionary and lookup through MockMvc. Web checks Chromium. Mobile checks the React Native lookup screen with simulated native controls. Both replay the API responses in the English UI. The Arabic and Swahili supplemental lookups use hand-written test entries.",
         "",
         "The tour marks *gosse* as plural only, but its grammar qualifies that as usually plural. We check that qualifier on *gosse* and use an extra lookup, *scissors*, for the strict rule.",
         "",
@@ -405,7 +411,7 @@ if __name__ == "__main__":
     if WORK.exists():
         shutil.rmtree(WORK)
     fixtures(rows)
-    backend()
+    backend(rows)
     run("node", "scripts/discover-tour.mjs", WORK, cwd=BE.parent / "almonium-fe")
     run(
         "npx",
