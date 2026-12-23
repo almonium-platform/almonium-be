@@ -254,6 +254,8 @@ The shelves do not carry it.
 | `mixed` | the text uses both; only an English text taken in as it was printed can say this |
 | `de-1996` | German as it is spelled since the reform of 1996 ("dass") |
 | `de-1901` | German as it was spelled from 1901 until then ("daß") |
+| `pt-BR` | Brazilian Portuguese ("está fazendo", "trem") |
+| `pt-PT` | European Portuguese ("está a fazer", "comboio") |
 | null | another language, too few telling words to say, or not counted yet |
 
 Texts taken in (originals and human translations) are labelled, so `mixed` is a true description
@@ -285,3 +287,15 @@ printed before 1996 into it where it stands, spelling only, and such an original
 is nothing to choose between, and say the one line for an updated original ("Spelling updated to
 today's German. No words were changed."). `de-1901` is what an original says until it is updated;
 clients show nothing for it.
+
+### Portuguese (2026-12-23)
+
+Brazil and Portugal differ in grammar and in words, not only in letters, so this label is the
+variety of the text and no table decides it. Studio sends `pt-BR` or `pt-PT`
+(`EditionSpelling.PORTUGUESE_BR`, `PORTUGUESE_PT`). An original says which Portuguese its author
+wrote (asked once a work; Machado de Assis `pt-BR`, Eça de Queirós `pt-PT`). A level or a
+translation Studio wrote is counted by how it says that something is going on ("está fazendo" in
+Brazil, "está a fazer" in Portugal) and says the one it clearly is; one that goes both ways sends
+null. What Studio writes in Portuguese is Brazilian, and a level follows its author. Clients show
+the label ("Brazilian Portuguese", "European Portuguese") where they show the English one.
+`spellingUpdated` is never sent with it: a Portuguese original is not respelled.
