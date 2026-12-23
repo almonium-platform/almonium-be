@@ -110,7 +110,7 @@ public class PublishedBookContentService {
             if (currentChapter != chapter) {
                 if (chapter >= 0) html.append("</section>");
                 chapter = currentChapter;
-                html.append("<section class=\"chapter\">");
+                appendSection(html, block.path("character_cast"));
                 appendChapterHeading(
                         html,
                         chapter,
@@ -160,7 +160,7 @@ public class PublishedBookContentService {
             if (currentChapter != chapter) {
                 if (chapter >= 0) html.append("</section>");
                 chapter = currentChapter;
-                html.append("<section class=\"chapter\">");
+                appendSection(html, block.path("character_cast"));
                 appendChapterHeading(
                         html,
                         chapter,
@@ -183,6 +183,16 @@ public class PublishedBookContentService {
         }
         if (chapter >= 0) html.append("</section>");
         return html.toString().getBytes(StandardCharsets.UTF_8);
+    }
+
+    private void appendSection(StringBuilder html, JsonNode cast) {
+        html.append("<section class=\"chapter\"");
+        if (cast.isArray() && !cast.isEmpty()) {
+            html.append(" data-character-cast=\"")
+                    .append(HtmlUtils.htmlEscape(cast.toString()))
+                    .append("\"");
+        }
+        html.append(">");
     }
 
     private boolean blockTextMatchesTitle(JsonNode block, String title) {

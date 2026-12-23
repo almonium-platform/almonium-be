@@ -163,6 +163,7 @@ class PublishedBookContentServiceTest {
     void rendersCharacterMentionsAtUnicodeOffsetsAndKeepsGlossesIndependent() throws Exception {
         JsonNode[] blocks = objectMapper.readValue("""
                 [{"chapter":11,"block_type":"paragraph","text":"🙂 Viktor and Henry.",
+                  "character_cast":[{"name":"Viktor & <friend>","mentioned":true}],
                   "character_mentions":[
                     {"start":2,"end":8,"name":"Viktor","reminder":"His <friend> & companion."},
                     {"start":13,"end":18,"name":"Henry","reminder":"Overlaps the gloss."},
@@ -175,6 +176,7 @@ class PublishedBookContentServiceTest {
         String html = new String(service.textFor(new Book()), StandardCharsets.UTF_8);
         assertThat(html)
                 .contains(
+                        "data-character-cast=\"[{&quot;name&quot;:&quot;Viktor &amp; &lt;friend&gt;&quot;",
                         "🙂 <span class=\"almonium-character\" role=\"button\" tabindex=\"0\"",
                         "data-character-name=\"Viktor\"",
                         "data-character-reminder=\"His &lt;friend&gt; &amp; companion.\"",
@@ -188,6 +190,7 @@ class PublishedBookContentServiceTest {
         JsonNode payload = objectMapper.readTree("""
                 {"primary_language":"en","secondary_language":"uk","blocks":[{
                 "chapter":12,"sequence":1,"block_type":"paragraph",
+                "character_cast":[{"name":"Віктор"}],
                 "primary_text":"Victor went.","secondary_text":"Віктор ішов.",
                 "primary_sentences":[{"start":0,"end":12}],"secondary_sentences":[{"start":0,"end":12}],
                 "sentence_alignment":[{"primary":[0],"secondary":[0],"certain":true}],
@@ -197,6 +200,7 @@ class PublishedBookContentServiceTest {
                 .thenReturn(payload);
         assertThat(new String(service.parallelTextFor(new Book(), new Book()), StandardCharsets.UTF_8))
                 .contains(
+                        "data-character-cast=\"[{&quot;name&quot;:&quot;Віктор&quot;}]\"",
                         "data-alignment=\"12-1-0\"><span class=\"almonium-character\"",
                         "data-character-name=\"Віктор\"",
                         "data-character-reminder=\"Друг Генрі.\">Віктор</span>");
