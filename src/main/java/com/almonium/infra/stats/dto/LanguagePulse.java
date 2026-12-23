@@ -13,7 +13,7 @@ public record LanguagePulse(Instant generatedAt, int days, Instant since, List<L
     /**
      * One language. {@code learners} hold it as an active language; {@code learnersSeen*} of them made an authenticated
      * request in the window, in whatever language. {@code searchers} are distinct lookers, signed in or not;
-     * {@code answeredByLexicon} of the {@code lookups} were served from the lexicon, which holds {@code lemmas}.
+     * {@code answeredByLexicon} of the {@code lookups} were served from the lexicon, which has {@code entries} published.
      */
     public record Line(
             String language,
@@ -24,7 +24,7 @@ public record LanguagePulse(Instant generatedAt, int days, Instant since, List<L
             long lookups,
             long searchers,
             long answeredByLexicon,
-            long lemmas,
+            long entries,
             List<Miss> topMisses) {}
 
     /** A word the lexicon could not answer, by how often and by how many people it was looked up. */

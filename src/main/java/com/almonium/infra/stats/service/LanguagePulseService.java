@@ -8,6 +8,7 @@ import com.almonium.infra.stats.repository.LanguagePulseStore.LearnerCounts;
 import com.almonium.infra.stats.repository.LanguagePulseStore.LookupCounts;
 import com.almonium.infra.stats.repository.LanguagePulseStore.MissRow;
 import com.almonium.learning.lexicon.door.Dictionary;
+import com.almonium.learning.lexicon.dto.response.EntryCount;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -46,9 +47,8 @@ public class LanguagePulseService {
 
         Map<String, LearnerCounts> learners = byLanguage(store.learners(today, since), LearnerCounts::language);
         Map<String, LookupCounts> lookups = byLanguage(store.lookups(today, since), LookupCounts::language);
-        Map<String, Long> lemmas = dictionary.lemmas().stream()
-                .collect(Collectors.toMap(
-                        LanguagePulseStore.LemmaCount::language, LanguagePulseStore.LemmaCount::lemmas));
+        Map<String, Long> entries =
+                dictionary.entryCounts().stream().collect(Collectors.toMap(EntryCount::language, EntryCount::entries));
         Map<String, List<Miss>> misses = store.topMisses(since, TOP_MISSES).stream()
                 .collect(Collectors.groupingBy(
                         MissRow::language,
@@ -57,14 +57,14 @@ public class LanguagePulseService {
 
         TreeSet<String> languages = new TreeSet<>(learners.keySet());
         languages.addAll(lookups.keySet());
-        languages.addAll(lemmas.keySet());
+        languages.addAll(entries.keySet());
 
         List<Line> lines = languages.stream()
                 .map(language -> line(
                         language,
                         learners.get(language),
                         lookups.get(language),
-                        lemmas.getOrDefault(language, 0L),
+                        entries.getOrDefault(language, 0L),
                         misses.getOrDefault(language, List.of())))
                 .sorted(Comparator.comparingLong(Line::lookups)
                         .thenComparingLong(Line::learners)
@@ -75,7 +75,7 @@ public class LanguagePulseService {
     }
 
     private static Line line(
-            String language, LearnerCounts learners, LookupCounts lookups, long lemmas, List<Miss> misses) {
+            String language, LearnerCounts learners, LookupCounts lookups, long entries, List<Miss> misses) {
         return new Line(
                 language,
                 learners == null ? 0 : learners.learners(),
@@ -85,7 +85,7 @@ public class LanguagePulseService {
                 lookups == null ? 0 : lookups.lookups(),
                 lookups == null ? 0 : lookups.searchers(),
                 lookups == null ? 0 : lookups.lexicon(),
-                lemmas,
+                entries,
                 misses);
     }
 

@@ -8,10 +8,10 @@ import com.almonium.infra.stats.dto.LanguagePulse.Line;
 import com.almonium.infra.stats.dto.LanguagePulse.Miss;
 import com.almonium.infra.stats.repository.LanguagePulseStore;
 import com.almonium.infra.stats.repository.LanguagePulseStore.LearnerCounts;
-import com.almonium.infra.stats.repository.LanguagePulseStore.LemmaCount;
 import com.almonium.infra.stats.repository.LanguagePulseStore.LookupCounts;
 import com.almonium.infra.stats.repository.LanguagePulseStore.MissRow;
 import com.almonium.learning.lexicon.door.Dictionary;
+import com.almonium.learning.lexicon.dto.response.EntryCount;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
@@ -38,7 +38,7 @@ class LanguagePulseServiceTest {
         when(store.learners(TODAY, WEEK_AGO))
                 .thenReturn(List.of(new LearnerCounts("EN", 5, 1, 3), new LearnerCounts("FR", 2, 0, 0)));
         when(store.lookups(TODAY, WEEK_AGO)).thenReturn(List.of(new LookupCounts("DE", 4, 30, 6, 12)));
-        when(dictionary.lemmas()).thenReturn(List.of(new LemmaCount("EN", 900), new LemmaCount("DE", 40)));
+        when(dictionary.entryCounts()).thenReturn(List.of(new EntryCount("EN", 900), new EntryCount("DE", 40)));
         when(store.topMisses(WEEK_AGO, LanguagePulseService.TOP_MISSES))
                 .thenReturn(List.of(new MissRow("DE", "kerl", 5, 3), new MissRow("DE", "brot", 2, 2)));
 
