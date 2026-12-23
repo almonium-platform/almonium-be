@@ -67,6 +67,12 @@ public class Book {
     @Enumerated(EnumType.STRING)
     EditionSpelling spelling;
 
+    /**
+     * The processor brought this original's spelling to today's, in the English its author wrote (a British printing
+     * of an American novel put back into American), and changed no word. Readers are told so beside the spelling.
+     */
+    boolean spellingUpdated;
+
     /** How many chapters the processor published; what the shelf's "chapter 3 of 24" counts against. Null before it was sent. */
     Integer chapterCount;
 

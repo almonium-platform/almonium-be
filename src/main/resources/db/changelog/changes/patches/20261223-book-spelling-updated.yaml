@@ -1,0 +1,18 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261223-book-spelling-updated
+      author: claude
+      comment: >-
+        An original whose spelling the processor brought to today's, in the English its author wrote, without changing
+        a word (a British printing of an American novel). False for every other book, and for these until the
+        processor publishes them again.
+      changes:
+        - addColumn:
+            tableName: book
+            columns:
+              - column:
+                  name: spelling_updated
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false

@@ -67,4 +67,7 @@ public interface BookDetailsProjection {
 
     /** Read for one book only, like the vocabulary. */
     EditionSpelling getSpelling();
+
+    /** Read for one book only, like the spelling it speaks of. */
+    Boolean getSpellingUpdated();
 }

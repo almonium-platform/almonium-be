@@ -113,6 +113,7 @@ public class BookService {
         details.setWordCount(book.getWordCount());
         details.setVocabulary(book.getVocabulary());
         details.setSpelling(book.getSpelling());
+        details.setSpellingUpdated(book.isSpellingUpdated());
         details.setLanguage(book.getLanguage());
         details.setCefrLevel(book.getCefrLevel());
         details.setLevelProvisional(book.isLevelProvisional());

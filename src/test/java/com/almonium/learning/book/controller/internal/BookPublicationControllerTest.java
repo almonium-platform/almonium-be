@@ -207,18 +207,30 @@ class BookPublicationControllerTest {
         assertThat(spellingRead("\"en-AU\"")).isNull();
     }
 
+    @Test
+    void readsThatTheSpellingWasUpdated() {
+        assertThat(read("\"cefrLevel\": \"B1\", \"spellingUpdated\": true").spellingUpdated())
+                .isTrue();
+        // every processor before 23 December 2026, and every book whose spelling is the printing's
+        assertThat(read("\"cefrLevel\": \"B1\"").spellingUpdated()).isNull();
+    }
+
     private EditionSpelling spellingRead(String sent) {
+        return read("\"cefrLevel\": \"B1\", \"spelling\": " + sent).spelling();
+    }
+
+    private BookPublicationRequest read(String fields) {
         reset(publicationService);
         when(publicationService.publish(any(BookPublicationRequest.class)))
                 .thenReturn(new BookPublicationResponse(UUID.randomUUID()));
-        byte[] body = publication("\"cefrLevel\": \"B1\", \"spelling\": " + sent);
+        byte[] body = publication(fields);
         long timestamp = now();
 
         controller.publish(timestamp, sign(timestamp, body), body);
 
         ArgumentCaptor<BookPublicationRequest> read = ArgumentCaptor.forClass(BookPublicationRequest.class);
         verify(publicationService).publish(read.capture());
-        return read.getValue().spelling();
+        return read.getValue();
     }
 
     private static byte[] publication(String cefrLevelField) {

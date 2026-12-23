@@ -106,6 +106,7 @@ class BookPublicationServiceTest {
                 null,
                 provisional,
                 null,
+                null,
                 null);
     }
 
@@ -139,11 +140,30 @@ class BookPublicationServiceTest {
         assertThat(book.getSpelling()).isNull();
     }
 
+    @Test
+    void saysTheSpellingWasUpdatedOnlyWhileTheProcessorSaysSo() {
+        Book book = new Book();
+        when(bookRepository.findAnyByEditionSlug("dracula-en-original")).thenReturn(Optional.of(book));
+        when(bookRepository.save(any(Book.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        service.publish(counted(null, EditionSpelling.AMERICAN, true));
+        assertThat(book.isSpellingUpdated()).isTrue();
+
+        // an older processor, or a text put back as it was printed, says nothing
+        service.publish(counted(null, EditionSpelling.BRITISH, null));
+        assertThat(book.isSpellingUpdated()).isFalse();
+    }
+
     private static BookPublicationRequest counted(VocabularyProfile vocabulary) {
         return counted(vocabulary, null);
     }
 
     private static BookPublicationRequest counted(VocabularyProfile vocabulary, EditionSpelling spelling) {
+        return counted(vocabulary, spelling, null);
+    }
+
+    private static BookPublicationRequest counted(
+            VocabularyProfile vocabulary, EditionSpelling spelling, Boolean spellingUpdated) {
         return new BookPublicationRequest(
                 "dracula-en-original",
                 "b".repeat(64),
@@ -169,7 +189,8 @@ class BookPublicationServiceTest {
                 null,
                 false,
                 vocabulary,
-                spelling);
+                spelling,
+                spellingUpdated);
     }
 
     @Test

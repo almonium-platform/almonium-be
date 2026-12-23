@@ -18,6 +18,8 @@ import java.util.UUID;
  * level was judged ({@code cefrLevel} is then the processor's stand-in); absent means judged. {@code vocabulary} is
  * absent until the processor has counted the edition's words, which for a live book is after its first publication.
  * {@code spelling} is absent for a text that is not English, or that has too few telling words to say.
+ * {@code spellingUpdated} is true for an original whose spelling the processor brought to today's, in the English
+ * its author wrote, without changing a word; absent means the text is spelled as it was taken in.
  */
 public record BookPublicationRequest(
         @NotBlank String editionSlug,
@@ -44,7 +46,8 @@ public record BookPublicationRequest(
         List<CEFR> reachedLevels,
         Boolean levelProvisional,
         VocabularyProfile vocabulary,
-        EditionSpelling spelling) {
+        EditionSpelling spelling,
+        Boolean spellingUpdated) {
 
     /** A publication with a judged level, as every processor sent it before a text could arrive unjudged. */
     public BookPublicationRequest(
@@ -93,6 +96,7 @@ public record BookPublicationRequest(
                 chapterCount,
                 adaptsTo,
                 reachedLevels,
+                null,
                 null,
                 null,
                 null);

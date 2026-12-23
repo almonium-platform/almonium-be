@@ -95,6 +95,18 @@ class BookEditionRepositoryTest {
                 .containsExactlyInAnyOrder(tuple("novel-original", EditionSpelling.MIXED), tuple("novel-b1", null));
     }
 
+    @Test
+    void saysWhichOriginalHadItsSpellingUpdated() {
+        Book original = edition("novel-original", Language.EN, CEFR.C1, null);
+        Book adaptation = edition("novel-b1", Language.EN, CEFR.B1, original);
+        original.setSpellingUpdated(true);
+        books.saveAndFlush(original);
+        entityManager.clear();
+
+        assertThat(details(original, UUID.randomUUID()).getSpellingUpdated()).isTrue();
+        assertThat(details(adaptation, UUID.randomUUID()).getSpellingUpdated()).isFalse();
+    }
+
     private BookDetailsProjection details(Book book, UUID learner) {
         return books.findBookDtoById(book.getId(), learner, List.of(Language.EN))
                 .orElseThrow();

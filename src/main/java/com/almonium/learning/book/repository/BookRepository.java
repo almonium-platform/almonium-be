@@ -171,6 +171,7 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
                b.translator as translator,
                b.vocabulary as vocabulary,
                b.spelling as spelling,
+               b.spellingUpdated as spellingUpdated,
                (select bp.progressPercentage from LearnerBookProgress bp
                 where bp.book.id = b.id and bp.learner.id = :learnerId) as progressPercentage,
                (select bp.currentChapter from LearnerBookProgress bp

@@ -34,6 +34,9 @@ public class BookDetails {
     /** British, American or both, for an English text; null when it cannot be said. */
     EditionSpelling spelling;
 
+    /** The spelling is not the printing's: it was brought to today's, in the author's English, and no word changed. */
+    boolean spellingUpdated;
+
     Language language;
     CEFR cefrLevel;
     /** Nobody has judged the level yet: the text went to the shelf as it arrived, and {@code cefrLevel} is a stand-in. */

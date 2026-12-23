@@ -254,8 +254,20 @@ The shelves do not carry it.
 | `mixed` | the text uses both; only a text taken in as it was printed can say this |
 | null | not English, too few telling words to say, or not counted yet |
 
-Texts taken in (originals and human translations) are labelled and never respelled, so `mixed` is
-a true description of some of them. Texts Studio writes (levels, machine translations) are held to
-one spelling: a level follows its original, and takes American where the original is mixed; a
-translation into English is American. A value this backend does not know is read as null, so a
-newer Studio never fails a publication over a label; clients do the same.
+Texts taken in (originals and human translations) are labelled, so `mixed` is a true description
+of some of them. Texts Studio writes (levels, machine translations) are held to one spelling: a
+level follows its original, and where the original spells both ways it takes the English its
+author wrote (American where nobody knows); a translation into English is American. A value this
+backend does not know is read as null, so a newer Studio never fails a publication over a label;
+clients do the same.
+
+### An original whose spelling was updated (2026-12-23)
+
+One kind of original is respelled: a printing from the other side of the ocean (a British printing
+of an American novel) that Studio put back into the English its author wrote, in today's spelling
+and without changing a word. The publication then carries `spellingUpdated: true`; it is absent for
+every other book. The backend stores it in `book.spelling_updated` (false by default) and returns
+it as `spellingUpdated` on book details. Clients say so in one line beside the spelling label
+("Spelling updated to today's American. The words are the author's."), because the text is no
+longer letter for letter what any printing had. `spelling` is then `en-US` or `en-GB`, never
+`mixed`. Levels and translations never carry it: they are Studio's own writing.

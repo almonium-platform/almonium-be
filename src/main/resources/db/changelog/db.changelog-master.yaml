@@ -227,3 +227,5 @@ databaseChangeLog:
       file: db/changelog/changes/patches/20261222-book-vocabulary.yaml
   - include:
       file: db/changelog/changes/patches/20261222-book-spelling.yaml
+  - include:
+      file: db/changelog/changes/patches/20261223-book-spelling-updated.yaml
