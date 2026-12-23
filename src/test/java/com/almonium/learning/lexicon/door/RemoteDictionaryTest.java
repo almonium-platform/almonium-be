@@ -86,7 +86,9 @@ class RemoteDictionaryTest {
                         new LexiconMiss(
                                 LexiconMissKind.NOT_WRITTEN,
                                 "flânerie",
-                                List.of(new LexiconSuggestion("flâner", "VERB", null, "to stroll", 3.2)))));
+                                List.of(new LexiconSuggestion("flâner", "VERB", null, "to stroll", 3.2)),
+                                null,
+                                true)));
         cases.put("recognizes", new Case(d -> d.recognizes("en", "look up"), List.of("en", "look up"), true));
         cases.put(
                 "requestEntry",

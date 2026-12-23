@@ -1,6 +1,7 @@
 package com.almonium.learning.lexicon.door;
 
 import com.almonium.learning.book.controller.internal.StudioSignature;
+import com.almonium.learning.lexicon.dto.response.LexiconMiss;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Type;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ObjectNode;
 
 /**
  * The dictionary service as a test stands in for it: the same address, the same signature, a question read by the
@@ -54,6 +56,11 @@ class DictionaryStandIn {
                     given.isNull() ? null : objectMapper.treeToValue(given, objectMapper.constructType(types[i]));
         }
         Object answer = question.invoke(held, arguments);
+        if (answer instanceof LexiconMiss miss) {
+            // The dictionary sends this field internally. Public sheet serialization omits it.
+            ObjectNode payload = objectMapper.valueToTree(miss);
+            answer = payload.put("suggestionIndexed", miss.suggestionIndexed());
+        }
         return ResponseEntity.ok()
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(objectMapper.writeValueAsBytes(
