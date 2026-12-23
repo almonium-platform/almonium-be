@@ -37,6 +37,14 @@ class DiscoverTourTest {
                 Clock.systemUTC(),
                 "http://127.0.0.1:" + System.getenv("TOUR_PORT") + "/v1",
                 System.getenv("TOUR_SECRET"));
+        // The resolver consumes these codes. The standalone sheet only displays the context text.
+        assertThat(dictionary.lookup("fr", "au-dessus de").orElseThrow().lexemes())
+                .flatExtracting(lexeme -> lexeme.pronunciations())
+                .anyMatch(sound -> "Cons".equals(sound.before()) && "before a consonant sound".equals(sound.context()));
+        assertThat(dictionary.lookup("es", "las").orElseThrow().lexemes())
+                .flatExtracting(lexeme -> lexeme.pronunciations())
+                .anyMatch(sound -> Boolean.TRUE.equals(sound.weak()) && "/las/".equals(sound.phonemic()));
+
         var frequency = mock(FrequencyService.class);
         var languages = mock(DiscoverMemberLanguages.class);
         when(languages.current()).thenReturn(DiscoverMemberLanguages.MemberLanguages.GUEST);
@@ -80,7 +88,7 @@ class DiscoverTourTest {
                 assertThat(sheet.path("provider").asString()).as(word).isEqualTo("lexicon");
                 var expected =
                         switch (word) {
-                            case "is" -> "be";
+                            case "years" -> "year";
                             case "all right" -> "alright";
                             default -> word;
                         };

@@ -502,7 +502,9 @@ npm dependencies and Playwright Chromium installed. Start the local English Angu
 
 The runner rebuilds only `target/lexicon-tour`. It reproduces Studio's documented tour from
 the selected raw entries and compares the generated Markdown with Studio's copy. It adds
-published English entries for the two redirect destinations and a strict plural-only example.
+the two redirect destinations, a strict plural-only example and supplemental lookups for
+fields absent from the feature tour. The signed dictionary lookup also checks the machine
+codes for a following consonant and a weak form before Discover renders the context text.
 Studio publishes to an isolated Lexicon on loopback with a disposable PostgreSQL database.
 The test calls the recognition and Discover controllers through MockMvc and the signed
 dictionary client. It stubs unrelated dependencies including member data, tracking, translation
@@ -514,7 +516,12 @@ controls. Both select senses to reveal more text. These checks cover the English
 documented examples. Device layout, audio playback, authentication and deployment are outside
 their scope.
 
-When the Studio tour changes, review `scripts/lexicon-tour/checks.jsonl` alongside it. Each
+Studio owns the assertions in `lexicon/tests/discover/`. Its ordinary test suite checks
+every declared property against `fields.json`, including nested grammar, region, antonym
+and morphological feature keys. Run `python3 lexicon/tour_contract.py` in Studio for this
+check alone. The backend runner consumes the validated contract through its `--json` output.
+
+When the Studio tour changes, review `checks.jsonl` and `additional.jsonl` alongside it. Each
 line pins API values by path and expected text inside a particular reading, word, sense or
 sheet. Indexes start at zero. A leading `!` forbids a snippet and `>` separates ordered snippets.
 Titles match exactly. Optional `Web` and `Mobile` checks supplement shared expectations.

@@ -10,6 +10,7 @@ import socket
 import subprocess
 import time
 
+
 BE = Path(__file__).resolve().parents[2]
 STUDIO = BE.parent / "almonium-studio"
 LEXICON = BE.parent / "almonium-lexicon"
@@ -30,6 +31,28 @@ def run(*args, cwd=BE, **env):
     subprocess.run(args, cwd=cwd, env={**os.environ, **env}, check=True)
 
 
+# Real entries for field-level checks where the feature tour has no example.
+SUPPLEMENTS = {
+    "en": [
+        "spell",
+        "look forward to",
+        "good",
+        "waste",
+        "unequal",
+        "Namib",
+        "crimefighting",
+        "can't be bothered",
+        "pragmatics",
+        "absent",
+        "enow",
+        "push forward",
+    ],
+    "de": ["Fratz", "Rede und Antwort stehen"],
+    "es": ["pompis"],
+    "ja": ["安心"],
+}
+
+
 def tour():
     doc = (STUDIO / "docs/LEXICON_TOUR.md").read_text()
     rows = []
@@ -45,7 +68,7 @@ def tour():
             )
         )
     keys = [key for row in rows for key in row["features"]]
-    if len(rows) != 33 or len(set(keys)) != len(keys) or len(keys) != 112:
+    if len(rows) != 39 or len(set(keys)) != len(keys) or len(keys) != 128:
         raise ValueError(
             "The Studio tour changed. Review the feature checks before updating the baseline."
         )
@@ -53,6 +76,8 @@ def tour():
     strict = "a noun used only in the plural"
     next(row for row in rows if row["word"] == "gosse")["features"].remove(strict)
     rows.append(dict(language="en", word="scissors", features=[strict]))
+    for lang, words in SUPPLEMENTS.items():
+        rows.extend(dict(language=lang, word=word, features=[]) for word in words)
     return rows
 
 
@@ -64,10 +89,8 @@ def fixtures(rows):
     (studio / "docs").mkdir(parents=True, exist_ok=True)
     (studio / "lexicon").symlink_to(STUDIO / "lexicon", target_is_directory=True)
     source = STUDIO / "lexicon/out"
-    for row in rows:
-        if row["word"] == "scissors":
-            continue
-        lang, word = row["language"], row["word"]
+
+    def link_writer_output(lang, word):
         for f in source.glob(f"*/{lang}/{word}.json"):
             folder = f.parent.parent
             marker = folder / "written-for-the-dictionary"
@@ -78,6 +101,13 @@ def fixtures(rows):
                 if path.exists() and not dest.exists():
                     dest.parent.mkdir(parents=True, exist_ok=True)
                     dest.symlink_to(path)
+
+    for row in rows:
+        if row["features"] and row["word"] != "scissors":
+            link_writer_output(row["language"], row["word"])
+    # Studio resolves two phrase links only if it also sees the phrase entries.
+    link_writer_output("en", "foot the bill")
+    link_writer_output("de", "in die Irre")
     run(
         PYTHON,
         "lexicon/tour.py",
@@ -92,10 +122,25 @@ def fixtures(rows):
         path = clean / entry["language"] / (entry["headword"] + ".json")
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(entry, ensure_ascii=False))
-    for word in ["be", "alright", "scissors"]:
-        shutil.copyfile(
-            source / "lexicon-s4/en" / (word + ".json"), clean / "en" / (word + ".json")
-        )
+    # Japanese is a trial language. Only the writer output is available.
+    for word in SUPPLEMENTS["ja"]:
+        link_writer_output("ja", word)
+    run(
+        PYTHON,
+        "lexicon/ingest_v4.py",
+        "--langs",
+        "ja",
+        cwd=studio,
+        LEXICON_OUT=str(raw),
+    )
+    extra = {**SUPPLEMENTS, "en": ["year", "alright", "scissors", *SUPPLEMENTS["en"]]}
+    for lang, words in extra.items():
+        corpus = raw if lang == "ja" else source
+        for word in words:
+            shutil.copyfile(
+                corpus / "lexicon-s4" / lang / (word + ".json"),
+                clean / lang / (word + ".json"),
+            )
     (WORK / "rows.json").write_text(json.dumps(rows, ensure_ascii=False))
     if (studio / "docs/LEXICON_TOUR.md").read_text() != (
         STUDIO / "docs/LEXICON_TOUR.md"
@@ -236,16 +281,29 @@ def matches(scope, expected, actual):
     return True
 
 
-def check(rows):
-    cases = [
-        json.loads(line)
-        for line in Path(__file__).with_name("checks.jsonl").read_text().splitlines()
-    ]
+def plan(rows):
+    contract = json.loads(
+        subprocess.check_output(
+            [PYTHON, "lexicon/tour_contract.py", "--json"], cwd=STUDIO
+        )
+    )
+    cases, additional, policy = (
+        contract["cases"],
+        contract["additional"],
+        contract["fields"],
+    )
     expected = [(row["word"], name) for row in rows for name in row["features"]]
     if [(c["word"], c["feature"]) for c in cases] != expected:
         raise ValueError(
             "Feature checks must match the Studio tour in order, once each."
         )
+    words = {row["word"] for row in rows}
+    if len(words) != len(rows) or any(case["word"] not in words for case in additional):
+        raise ValueError("Every assertion needs a unique lookup in the fixture.")
+    return cases, additional, policy
+
+
+def check(rows, cases, additional, policy):
     sheets, web, mobile = [
         json.loads((WORK / (name + ".json")).read_text())
         for name in ("sheets", "web", "mobile")
@@ -255,15 +313,15 @@ def check(rows):
         "",
         "Run `python3 scripts/lexicon-tour/run.py` from the backend. See [setup and scope](LEXICON.md#tour-verification).",
         "",
-        "Studio reproduced the tour from 33 entries in seven languages. The API column checks fields after publication to a scratch dictionary and lookup through MockMvc. Web checks Chromium. Mobile checks the React Native lookup screen with simulated native controls. Both replay the API responses in the English UI.",
+        "Studio reproduced the tour from 39 entries in seven languages. The API column checks fields after publication to a scratch dictionary and lookup through MockMvc. Web checks Chromium. Mobile checks the React Native lookup screen with simulated native controls. Both replay the API responses in the English UI.",
         "",
-        "The tour marks *gosse* as plural only, but its grammar qualifies that as usually plural. We check that qualifier on *gosse* and use a 34th lookup, *scissors*, for the strict rule.",
+        "The tour marks *gosse* as plural only, but its grammar qualifies that as usually plural. We check that qualifier on *gosse* and use an extra lookup, *scissors*, for the strict rule.",
         "",
         "| # | Lookup | Studio feature | API | Web | Mobile |",
         "|---:|---|---|---|---|---|",
     ]
     failures = []
-    index = 0
+    results = {}
     for row, result, browser, native in zip(rows, sheets, web, mobile, strict=True):
         word = row["word"]
         sheet = result["sheet"]
@@ -272,39 +330,76 @@ def check(rows):
             or sheet["language"].lower() != row["language"]
         ):
             raise ValueError(f"Wrong results for {word}")
-        for feature in row["features"]:
-            case = cases[index]
-            index += 1
-            if not case["api"] or not case["ui"]:
-                raise ValueError(f"Missing checks for {feature}")
-            verdicts = []
-            for name, obj in [("API", sheet), ("Web", browser), ("Mobile", native)]:
-                before = len(failures)
-                api = name == "API"
-                checks = case["api"].items() if api else case["ui"] + case.get(name, [])
-                for path, wanted in checks:
-                    try:
-                        actual = field(obj, path)
-                        passed = (
-                            actual == wanted if api else matches(path, wanted, actual)
-                        )
-                        if passed:
-                            continue
-                    except (KeyError, IndexError, TypeError):
-                        actual = "<missing>"
-                    failures.append(
-                        f"{index} {word} {name} {path}: expected {wanted!r}, got {str(actual)[:400]!r}"
-                    )
-                verdicts.append("Pass" if before == len(failures) else "FAIL")
-            report.append(f"| {index} | {word} | {feature} | {' | '.join(verdicts)} |")
-    (WORK / "coverage.md").write_text("\n".join(report) + "\n")
+        results[word] = {"API": sheet, "Web": browser, "Mobile": native}
+
+    for index, case in enumerate(cases + additional, 1):
+        word = case["word"]
+        verdicts = []
+        for name, obj in results[word].items():
+            before = len(failures)
+            api = name == "API"
+            checks = case["api"].items() if api else case["ui"] + case.get(name, [])
+            for path, wanted in checks:
+                try:
+                    actual = field(obj, path)
+                    passed = actual == wanted if api else matches(path, wanted, actual)
+                    if passed:
+                        continue
+                except (KeyError, IndexError, TypeError):
+                    actual = "<missing>"
+                failures.append(
+                    f"{index} {word} {name} {path}: expected {wanted!r}, got {str(actual)[:400]!r}"
+                )
+            verdicts.append("Pass" if before == len(failures) else "FAIL")
+        if index == len(cases) + 1:
+            report.extend(
+                [
+                    "",
+                    "## Additional field checks",
+                    "",
+                    "| # | Lookup | Expected text | API | Web | Mobile |",
+                    "|---:|---|---|---|---|---|",
+                ]
+            )
+        label = case.get("feature") or ", ".join(
+            text.replace(">", " → ")
+            for _, text in case["ui"]
+            if not text.startswith("!")
+        )
+        report.append(f"| {index} | {word} | {label} | {' | '.join(verdicts)} |")
+
+    report.extend(
+        [
+            "",
+            "## Writer schema fields",
+            "",
+            "Tested fields point to a lookup and API assertion paired with checks on both clients. Unsupported includes missing test examples as well as missing product support. Each reason identifies which applies.",
+            "",
+        ]
+    )
+    for status in ("tested", "internal", "unsupported"):
+        fields = policy[status]
+        report.extend(
+            [
+                f"### {status.title()} ({len(fields)})",
+                "",
+                "| Schema field | Evidence or reason |",
+                "|---|---|",
+            ]
+        )
+        report.extend(f"| `{path}` | {proof} |" for path, proof in fields.items())
+        report.append("")
+    (WORK / "coverage.md").write_text("\n".join(report))
     if failures:
         raise SystemExit("\n".join(failures))
-    print(f"{index} features passed on API, web and mobile.")
+    print(
+        f"{len(cases)} tour features and {len(additional)} additional checks passed on API, web and mobile."
+    )
 
 
 if __name__ == "__main__":
     rows = tour()
+    contract = plan(rows)
     if WORK.exists():
         shutil.rmtree(WORK)
     fixtures(rows)
@@ -318,4 +413,4 @@ if __name__ == "__main__":
         cwd=BE.parent / "almonium-mobile",
         TOUR_DIR=str(WORK),
     )
-    check(rows)
+    check(rows, *contract)

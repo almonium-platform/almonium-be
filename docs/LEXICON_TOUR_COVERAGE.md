@@ -2,9 +2,9 @@
 
 Run `python3 scripts/lexicon-tour/run.py` from the backend. See [setup and scope](LEXICON.md#tour-verification).
 
-Studio reproduced the tour from 33 entries in seven languages. The API column checks fields after publication to a scratch dictionary and lookup through MockMvc. Web checks Chromium. Mobile checks the React Native lookup screen with simulated native controls. Both replay the API responses in the English UI.
+Studio reproduced the tour from 39 entries in seven languages. The API column checks fields after publication to a scratch dictionary and lookup through MockMvc. Web checks Chromium. Mobile checks the React Native lookup screen with simulated native controls. Both replay the API responses in the English UI.
 
-The tour marks *gosse* as plural only, but its grammar qualifies that as usually plural. We check that qualifier on *gosse* and use a 34th lookup, *scissors*, for the strict rule.
+The tour marks *gosse* as plural only, but its grammar qualifies that as usually plural. We check that qualifier on *gosse* and use an extra lookup, *scissors*, for the strict rule.
 
 | # | Lookup | Studio feature | API | Web | Mobile |
 |---:|---|---|---|---|---|
@@ -34,89 +34,298 @@ The tour marks *gosse* as plural only, but its grammar qualifies that as usually
 | 24 | au-dessus de | a note on the word's grammar | Pass | Pass | Pass |
 | 25 | au-dessus de | a phrase with its parts | Pass | Pass | Pass |
 | 26 | au-dessus de | a pronunciation that belongs to one spelling | Pass | Pass | Pass |
-| 27 | au-dessus de | a pronunciation with when it is said | Pass | Pass | Pass |
-| 28 | au-dessus de | a second pronunciation, with a note on who says it | Pass | Pass | Pass |
-| 29 | au-dessus de | a word that never changes its form | Pass | Pass | Pass |
-| 30 | au-dessus de | an open place for a person or a thing | Pass | Pass | Pass |
-| 31 | au-dessus de | two spellings of one word, used everywhere | Pass | Pass | Pass |
-| 32 | Kraft | a German plural with an umlaut | Pass | Pass | Pass |
-| 33 | Kraft | a capital letter makes it another word | Pass | Pass | Pass |
-| 34 | Kraft | a pattern whose open place has a case | Pass | Pass | Pass |
-| 35 | Kraft | a sense marked formal | Pass | Pass | Pass |
-| 36 | Kraft | a sense marked official | Pass | Pass | Pass |
-| 37 | Kraft | a sense of a special field | Pass | Pass | Pass |
-| 38 | Kraft | a sense the word has only in the plural | Pass | Pass | Pass |
-| 39 | Kraft | an irregular form | Pass | Pass | Pass |
-| 40 | Kraft | countable in one sense, uncountable in another | Pass | Pass | Pass |
-| 41 | gosse | a grammar value that holds mainly, not always | Pass | Pass | Pass |
-| 42 | gosse | a noun of either gender | Pass | Pass | Pass |
-| 43 | gosse | a sense marked slang | Pass | Pass | Pass |
-| 44 | gosse | a sense marked vulgar | Pass | Pass | Pass |
-| 45 | gosse | a sense used mainly in one part of the language, a whole area | Pass | Pass | Pass |
-| 46 | gosse | a sense used only in one part of the language | Pass | Pass | Pass |
-| 47 | gosse | one spelling, two genders, two words | Pass | Pass | Pass |
-| 48 | Ross | a form that belongs to one sense | Pass | Pass | Pass |
-| 49 | Ross | a form used in one variety | Pass | Pass | Pass |
-| 50 | Ross | a form with a note on when it is used | Pass | Pass | Pass |
-| 51 | Ross | a sense marked elevated | Pass | Pass | Pass |
-| 52 | Ross | a spelling only older books use | Pass | Pass | Pass |
-| 53 | Ross | grammar that differs in one variety | Pass | Pass | Pass |
-| 54 | scalawag | a sense marked dated | Pass | Pass | Pass |
-| 55 | scalawag | a sense marked derogatory | Pass | Pass | Pass |
-| 56 | scalawag | a sense marked historical | Pass | Pass | Pass |
-| 57 | scalawag | a sense marked humorous | Pass | Pass | Pass |
-| 58 | scalawag | a spelling for each variety | Pass | Pass | Pass |
-| 59 | scalawag | a spelling that belongs to one sense | Pass | Pass | Pass |
-| 60 | übergeben | a rare sense | Pass | Pass | Pass |
-| 61 | übergeben | a reflexive sense of a verb | Pass | Pass | Pass |
-| 62 | übergeben | a separable verb | Pass | Pass | Pass |
-| 63 | übergeben | two words of one spelling, said differently | Pass | Pass | Pass |
-| 64 | circolare | a link to the word it comes from or is mixed up with: an adjective of a noun | Pass | Pass | Pass |
-| 65 | circolare | a pattern that opens a clause | Pass | Pass | Pass |
-| 66 | circolare | a verb with both auxiliaries | Pass | Pass | Pass |
-| 67 | circolare | the stress and the open or close vowel marked on the word | Pass | Pass | Pass |
-| 68 | amiguita | a link to the word it comes from or is mixed up with: a diminutive | Pass | Pass | Pass |
-| 69 | amiguita | a link to the word it comes from or is mixed up with: a feminine | Pass | Pass | Pass |
-| 70 | amiguita | a sense marked endearing | Pass | Pass | Pass |
-| 71 | amiguita | a sense marked euphemistic | Pass | Pass | Pass |
-| 72 | amiguita | a sense marked ironic | Pass | Pass | Pass |
-| 73 | vos | a sense marked familiar | Pass | Pass | Pass |
-| 74 | vos | a sense marked polite | Pass | Pass | Pass |
-| 75 | vos | a sense used only in one part of the language, a whole area | Pass | Pass | Pass |
-| 76 | вид | a form with its own stress | Pass | Pass | Pass |
-| 77 | вид | a partitive | Pass | Pass | Pass |
-| 78 | вид | a second locative | Pass | Pass | Pass |
-| 79 | вид | the stress marked on the word | Pass | Pass | Pass |
-| 80 | really | a link to the word it comes from or is mixed up with: an adverb of an adjective | Pass | Pass | Pass |
-| 81 | really | a sense marked disapproving | Pass | Pass | Pass |
-| 82 | you're | a contraction with the words it stands for | Pass | Pass | Pass |
-| 83 | you're | a weak form, without a stress mark | Pass | Pass | Pass |
-| 84 | corruption | a link to the word it comes from or is mixed up with: a verbal noun | Pass | Pass | Pass |
-| 85 | corruption | a link to the word it comes from or is mixed up with: an abstract noun | Pass | Pass | Pass |
-| 86 | Arschloch | a compound with its parts | Pass | Pass | Pass |
-| 87 | Arschloch | a sense marked offensive | Pass | Pass | Pass |
-| 88 | is | a headword that is an inflected form: the reader is sent to its word | Pass | Pass | Pass |
-| 89 | be to | a phrase other words can come between | Pass | Pass | Pass |
-| 90 | de | a headword that is no word (an abbreviation, a name): nothing invented | Pass | Pass | Pass |
-| 91 | player | a link to the word it comes from or is mixed up with: an agent noun | Pass | Pass | Pass |
-| 92 | all right | a headword that is another word's spelling: the reader is sent to that word | Pass | Pass | Pass |
-| 93 | mid | a sense marked poetic | Pass | Pass | Pass |
-| 94 | daddy | a link to the word it comes from or is mixed up with: an endearing form | Pass | Pass | Pass |
-| 95 | un | a word the one before neither elides nor links to | Pass | Pass | Pass |
-| 96 | homme | a word in h, y, w or ou that the one before elides and links to | Pass | Pass | Pass |
-| 97 | en termes de | a sense marked proscribed | Pass | Pass | Pass |
-| 98 | salón | a link to the word it comes from or is mixed up with: an augmentative | Pass | Pass | Pass |
-| 99 | guruji | a sense marked honorific | Pass | Pass | Pass |
-| 100 | брать | a link to the word it comes from or is mixed up with: an aspect partner | Pass | Pass | Pass |
-| 101 | глаз | a form used after numbers | Pass | Pass | Pass |
-| 102 | hyène | a word the one before may elide and link to, or not | Pass | Pass | Pass |
-| 103 | 行く | a Japanese word given as a reading in kana, not a transcription | Pass | Pass | Pass |
-| 104 | 行く | a use of the word as a suffix, a prefix or an auxiliary | Pass | Pass | Pass |
-| 105 | 行く | one word written in two scripts | Pass | Pass | Pass |
-| 106 | 行く | the class of a Japanese verb or adjective | Pass | Pass | Pass |
-| 107 | 行く | two readings of one Japanese word, one meaning | Pass | Pass | Pass |
-| 108 | 電話 | a noun that makes a verb with する | Pass | Pass | Pass |
-| 109 | 電話 | the counter a Japanese noun is counted with | Pass | Pass | Pass |
-| 110 | 電話 | the pitch accent of a Japanese word | Pass | Pass | Pass |
-| 111 | 参る | a sense marked humble | Pass | Pass | Pass |
-| 112 | scissors | a noun used only in the plural | Pass | Pass | Pass |
+| 27 | au-dessus de | a pronunciation that says in code what follows the word | Pass | Pass | Pass |
+| 28 | au-dessus de | a pronunciation with when it is said | Pass | Pass | Pass |
+| 29 | au-dessus de | a second pronunciation, with a note on who says it | Pass | Pass | Pass |
+| 30 | au-dessus de | a word that never changes its form | Pass | Pass | Pass |
+| 31 | au-dessus de | an open place for a person or a thing | Pass | Pass | Pass |
+| 32 | au-dessus de | two spellings of one word, used everywhere | Pass | Pass | Pass |
+| 33 | Kraft | a German plural with an umlaut | Pass | Pass | Pass |
+| 34 | Kraft | a capital letter makes it another word | Pass | Pass | Pass |
+| 35 | Kraft | a pattern whose open place has a case | Pass | Pass | Pass |
+| 36 | Kraft | a sense marked formal | Pass | Pass | Pass |
+| 37 | Kraft | a sense marked official | Pass | Pass | Pass |
+| 38 | Kraft | a sense of a special field | Pass | Pass | Pass |
+| 39 | Kraft | a sense the word has only in the plural | Pass | Pass | Pass |
+| 40 | Kraft | an irregular form | Pass | Pass | Pass |
+| 41 | Kraft | countable in one sense, uncountable in another | Pass | Pass | Pass |
+| 42 | gosse | a grammar value that holds mainly, not always | Pass | Pass | Pass |
+| 43 | gosse | a noun of either gender | Pass | Pass | Pass |
+| 44 | gosse | a sense marked slang | Pass | Pass | Pass |
+| 45 | gosse | a sense marked vulgar | Pass | Pass | Pass |
+| 46 | gosse | a sense used mainly in one part of the language, a whole area | Pass | Pass | Pass |
+| 47 | gosse | a sense used only in one part of the language | Pass | Pass | Pass |
+| 48 | gosse | one spelling, two genders, two words | Pass | Pass | Pass |
+| 49 | Ross | a form that belongs to one sense | Pass | Pass | Pass |
+| 50 | Ross | a form used in one variety | Pass | Pass | Pass |
+| 51 | Ross | a form with a note on when it is used | Pass | Pass | Pass |
+| 52 | Ross | a sense marked elevated | Pass | Pass | Pass |
+| 53 | Ross | a spelling only older books use | Pass | Pass | Pass |
+| 54 | Ross | grammar that differs in one variety | Pass | Pass | Pass |
+| 55 | las | a form of a pronoun, determiner or auxiliary that says which form it is | Pass | Pass | Pass |
+| 56 | las | a link to the word it comes from or is mixed up with: the word it is a form of | Pass | Pass | Pass |
+| 57 | las | a pattern that opens a clause | Pass | Pass | Pass |
+| 58 | las | a sense marked proscribed | Pass | Pass | Pass |
+| 59 | las | a weak form that says so in code | Pass | Pass | Pass |
+| 60 | las | a weak form, without a stress mark | Pass | Pass | Pass |
+| 61 | southwest | a compound with its parts | Pass | Pass | Pass |
+| 62 | southwest | a noun or a name that says how it stands with an article | Pass | Pass | Pass |
+| 63 | southwest | a spelling for each variety | Pass | Pass | Pass |
+| 64 | southwest | a spelling met often, beside another | Pass | Pass | Pass |
+| 65 | southwest | a spelling that belongs to one sense | Pass | Pass | Pass |
+| 66 | пожаловать | a form with its own stress | Pass | Pass | Pass |
+| 67 | пожаловать | a link to the word it comes from or is mixed up with: an aspect partner | Pass | Pass | Pass |
+| 68 | пожаловать | a sense marked dated | Pass | Pass | Pass |
+| 69 | пожаловать | a sense marked historical | Pass | Pass | Pass |
+| 70 | пожаловать | a sense marked ironic | Pass | Pass | Pass |
+| 71 | пожаловать | the stress marked on the word | Pass | Pass | Pass |
+| 72 | maialina | a link to the word it comes from or is mixed up with: a diminutive | Pass | Pass | Pass |
+| 73 | maialina | a link to the word it comes from or is mixed up with: a feminine | Pass | Pass | Pass |
+| 74 | maialina | a sense marked derogatory | Pass | Pass | Pass |
+| 75 | maialina | a sense marked endearing | Pass | Pass | Pass |
+| 76 | maialina | a sense marked humorous | Pass | Pass | Pass |
+| 77 | maialina | the stress and the open or close vowel marked on the word | Pass | Pass | Pass |
+| 78 | übergeben | a rare sense | Pass | Pass | Pass |
+| 79 | übergeben | a reflexive sense of a verb | Pass | Pass | Pass |
+| 80 | übergeben | a separable verb | Pass | Pass | Pass |
+| 81 | übergeben | two words of one spelling, said differently | Pass | Pass | Pass |
+| 82 | base on | a grammar value that holds often, not mostly | Pass | Pass | Pass |
+| 83 | base on | a phrase other words can come between | Pass | Pass | Pass |
+| 84 | base on | the form or the kind of sentence a word is met in | Pass | Pass | Pass |
+| 85 | treiben | a link to the word it comes from or is mixed up with: a verbal noun | Pass | Pass | Pass |
+| 86 | treiben | a sense marked disapproving | Pass | Pass | Pass |
+| 87 | treiben | a verb with both auxiliaries | Pass | Pass | Pass |
+| 88 | su | a sense marked polite | Pass | Pass | Pass |
+| 89 | su | a word with one form for both genders | Pass | Pass | Pass |
+| 90 | su | the side of its noun a modifier stands on | Pass | Pass | Pass |
+| 91 | romantic | a link to the word it comes from or is mixed up with: an adjective of a noun | Pass | Pass | Pass |
+| 92 | romantic | a spelling that is the usual one | Pass | Pass | Pass |
+| 93 | heureusement | a link to the word it comes from or is mixed up with: an adverb of an adjective | Pass | Pass | Pass |
+| 94 | heureusement | a word in h, y, w or ou that the one before elides and links to | Pass | Pass | Pass |
+| 95 | vos | a sense marked familiar | Pass | Pass | Pass |
+| 96 | vos | a sense used only in one part of the language, a whole area | Pass | Pass | Pass |
+| 97 | scomparire | a link to the verb a verb is conjugated like | Pass | Pass | Pass |
+| 98 | scomparire | a sense marked euphemistic | Pass | Pass | Pass |
+| 99 | don't | a contraction with the words it stands for | Pass | Pass | Pass |
+| 100 | years | a headword that is an inflected form: the reader is sent to its word | Pass | Pass | Pass |
+| 101 | fucking | a sense marked offensive | Pass | Pass | Pass |
+| 102 | media | the number of the verb a noun takes | Pass | Pass | Pass |
+| 103 | de | a headword that is no word (an abbreviation, a name): nothing invented | Pass | Pass | Pass |
+| 104 | security | a link to the word it comes from or is mixed up with: an abstract noun | Pass | Pass | Pass |
+| 105 | player | a link to the word it comes from or is mixed up with: an agent noun | Pass | Pass | Pass |
+| 106 | all right | a headword that is another word's spelling: the reader is sent to that word | Pass | Pass | Pass |
+| 107 | foot | a link to the phrase a word is mostly met in | Pass | Pass | Pass |
+| 108 | mid | a sense marked poetic | Pass | Pass | Pass |
+| 109 | daddy | a link to the word it comes from or is mixed up with: an endearing form | Pass | Pass | Pass |
+| 110 | irre | a link to the phrase a word is met in and nowhere else | Pass | Pass | Pass |
+| 111 | un | a word the one before neither elides nor links to | Pass | Pass | Pass |
+| 112 | henry | a word the one before may elide and link to, or not | Pass | Pass | Pass |
+| 113 | salón | a link to the word it comes from or is mixed up with: an augmentative | Pass | Pass | Pass |
+| 114 | home | an Italian word that takes lo or an unelided la against its first sound | Pass | Pass | Pass |
+| 115 | вид | a partitive | Pass | Pass | Pass |
+| 116 | вид | a second locative | Pass | Pass | Pass |
+| 117 | guruji | a sense marked honorific | Pass | Pass | Pass |
+| 118 | глаз | a form used after numbers | Pass | Pass | Pass |
+| 119 | 行く | a Japanese word given as a reading in kana, not a transcription | Pass | Pass | Pass |
+| 120 | 行く | a use of the word as a suffix, a prefix or an auxiliary | Pass | Pass | Pass |
+| 121 | 行く | one word written in two scripts | Pass | Pass | Pass |
+| 122 | 行く | the class of a Japanese verb or adjective | Pass | Pass | Pass |
+| 123 | 行く | two readings of one Japanese word, one meaning | Pass | Pass | Pass |
+| 124 | 電話 | a noun that makes a verb with する | Pass | Pass | Pass |
+| 125 | 電話 | the counter a Japanese noun is counted with | Pass | Pass | Pass |
+| 126 | 電話 | the pitch accent of a Japanese word | Pass | Pass | Pass |
+| 127 | 参る | a sense marked humble | Pass | Pass | Pass |
+| 128 | scissors | a noun used only in the plural | Pass | Pass | Pass |
+
+## Additional field checks
+
+| # | Lookup | Expected text | API | Web | Mobile |
+|---:|---|---|---|---|---|
+| 129 | awful | awful | Pass | Pass | Pass |
+| 130 | awful | very bad or unpleasant → A2 → The food at that hotel was absolutely awful. | Pass | Pass | Pass |
+| 131 | awful | from awe noun | Pass | Pass | Pass |
+| 132 | southwest | only before a noun → not comparable | Pass | Pass | Pass |
+| 133 | пожаловать | perfective | Pass | Pass | Pass |
+| 134 | treiben | transitive or intransitive → irregular | Pass | Pass | Pass |
+| 135 | treiben | with sein | Pass | Pass | Pass |
+| 136 | treiben | trieb → /ˈtʁiːp/ → 3rd person singular indicative past → getrieben → past participle | Pass | Pass | Pass |
+| 137 | вид | countable → inanimate → declension 2 | Pass | Pass | Pass |
+| 138 | 行く | 行きます → いきます → present polite | Pass | Pass | Pass |
+| 139 | waste | often with the indefinite article | Pass | Pass | Pass |
+| 140 | waste | usually in the passive | Pass | Pass | Pass |
+| 141 | unequal | not comparable | Pass | Pass | Pass |
+| 142 | Namib | usually with the definite article | Pass | Pass | Pass |
+| 143 | crimefighting | often before another noun | Pass | Pass | Pass |
+| 144 | can't be bothered | usually in negative sentences | Pass | Pass | Pass |
+| 145 | pragmatics | takes a singular verb | Pass | Pass | Pass |
+| 146 | absent | reflexive | Pass | Pass | Pass |
+| 147 | enow | often after the noun | Pass | Pass | Pass |
+| 148 | push forward | reflexive | Pass | Pass | Pass |
+| 149 | Fratz | Austria: → weak declension | Pass | Pass | Pass |
+| 150 | Rede und Antwort stehen | Austria: with sein | Pass | Pass | Pass |
+| 151 | pompis | Mexico: feminine → plural only | Pass | Pass | Pass |
+| 152 | 安心 | makes a verb with する | Pass | Pass | Pass |
+| 153 | good | better → comparative → best → superlative | Pass | Pass | Pass |
+| 154 | look forward to | often in the progressive | Pass | Pass | Pass |
+| 155 | spell | irregular → American: regular | Pass | Pass | Pass |
+
+## Writer schema fields
+
+Tested fields point to a lookup and API assertion paired with checks on both clients. Unsupported includes missing test examples as well as missing product support. Each reason identifies which applies.
+
+### Tested (128)
+
+| Schema field | Evidence or reason |
+|---|---|
+| `component.inflects` | au-dessus de / lexemes.0.components.0.inflects |
+| `component.lemma` | au-dessus de / lexemes.0.components.0.lemma |
+| `component.text` | au-dessus de / lexemes.0.components.0.text |
+| `entry.headword` | awful / senses.0.headword |
+| `entry.language` | awful / language |
+| `entry.lexemes` | awful / lexemes.0.relations.0.type |
+| `features.Aspect` | look forward to / senses.0.grammar.used_in.0.Aspect |
+| `features.Case` | Kraft / lexemes.1.forms.0.features.Case |
+| `features.Degree` | good / lexemes.0.forms.0.features.Degree |
+| `features.Gender` | las / lexemes.0.relations.0.features.Gender |
+| `features.Mood` | treiben / lexemes.0.forms.0.features.Mood |
+| `features.Number` | Kraft / lexemes.1.forms.0.features.Number |
+| `features.Person` | las / lexemes.1.relations.0.features.Person |
+| `features.Polarity` | can't be bothered / lexemes.0.grammar.used_in.0.Polarity |
+| `features.Polite` | 行く / lexemes.0.forms.0.features.Polite |
+| `features.Tense` | treiben / lexemes.0.forms.0.features.Tense |
+| `features.VerbForm` | treiben / lexemes.0.forms.1.features.VerbForm |
+| `features.Voice` | base on / lexemes.0.grammar.used_in.0.Voice |
+| `form.features` | Kraft / lexemes.1.forms.0.features |
+| `form.form` | Kraft / lexemes.1.forms.0.form |
+| `form.ipa` | treiben / lexemes.0.forms.0.ipa |
+| `form.notation` | 行く / lexemes.0.forms.0.notation |
+| `form.note` | Ross / lexemes.0.forms.2.note |
+| `form.reading` | пожаловать / lexemes.0.forms.0.reading |
+| `form.senses` | Ross / lexemes.0.forms.2.senses |
+| `form.varieties` | Ross / lexemes.0.forms.2.varieties |
+| `labels.attitude` | gosse / senses.1.labels.attitude |
+| `labels.domain` | Kraft / senses.6.labels.domain |
+| `labels.figurative` | au-dessus de / senses.2.labels.figurative |
+| `labels.formality` | awful / senses.2.labels.formality |
+| `labels.normativity` | awful / senses.4.labels.normativity |
+| `labels.politeness` | su / senses.1.labels.politeness |
+| `labels.rare` | übergeben / senses.3.labels.rare |
+| `labels.style` | awful / senses.3.labels.style |
+| `labels.time` | awful / senses.3.labels.time |
+| `lexeme.components` | au-dessus de / lexemes.0.components |
+| `lexeme.forms` | Kraft / lexemes.1.forms.0.form |
+| `lexeme.grammar` | au-dessus de / lexemes.0.grammar.note |
+| `lexeme.grammar.agreement` | media / lexemes.0.grammar.agreement |
+| `lexeme.grammar.animacy` | вид / lexemes.0.grammar.animacy |
+| `lexeme.grammar.article` | southwest / lexemes.2.grammar.article |
+| `lexeme.grammar.aspect` | пожаловать / lexemes.0.grammar.aspect |
+| `lexeme.grammar.auxiliary` | treiben / lexemes.0.grammar.auxiliary |
+| `lexeme.grammar.by_variety` | Ross / lexemes.0.grammar.by_variety |
+| `lexeme.grammar.by_variety.auxiliary` | Rede und Antwort stehen / lexemes.0.grammar.by_variety.de-AT.auxiliary |
+| `lexeme.grammar.by_variety.declension` | Fratz / lexemes.0.grammar.by_variety.de-AT.declension |
+| `lexeme.grammar.by_variety.gender` | pompis / lexemes.0.grammar.by_variety.es-MX.gender |
+| `lexeme.grammar.by_variety.irregular` | spell / lexemes.1.grammar.by_variety.en-US.irregular |
+| `lexeme.grammar.by_variety.number` | pompis / lexemes.0.grammar.by_variety.es-MX.number |
+| `lexeme.grammar.by_variety.plural_class` | Ross / lexemes.0.grammar.by_variety.de-AT.plural_class |
+| `lexeme.grammar.classifier` | 電話 / lexemes.0.grammar.classifier |
+| `lexeme.grammar.comparable` | southwest / lexemes.0.grammar.comparable |
+| `lexeme.grammar.conjugation` | 行く / lexemes.0.grammar.conjugation |
+| `lexeme.grammar.countability` | вид / lexemes.0.grammar.countability |
+| `lexeme.grammar.declension` | вид / lexemes.0.grammar.declension |
+| `lexeme.grammar.gender` | gosse / lexemes.0.grammar.gender |
+| `lexeme.grammar.initial` | heureusement / lexemes.0.grammar.initial |
+| `lexeme.grammar.invariable` | au-dessus de / lexemes.0.grammar.invariable |
+| `lexeme.grammar.irregular` | treiben / lexemes.0.grammar.irregular |
+| `lexeme.grammar.mainly` | gosse / lexemes.1.grammar.mainly |
+| `lexeme.grammar.note` | au-dessus de / lexemes.0.grammar.note |
+| `lexeme.grammar.number` | gosse / lexemes.1.grammar.number |
+| `lexeme.grammar.often` | base on / lexemes.0.grammar.often |
+| `lexeme.grammar.placement` | su / lexemes.0.grammar.placement |
+| `lexeme.grammar.plural_class` | Kraft / lexemes.1.grammar.plural_class |
+| `lexeme.grammar.position` | southwest / lexemes.0.grammar.position |
+| `lexeme.grammar.reflexive` | absent / lexemes.2.grammar.reflexive |
+| `lexeme.grammar.separable` | übergeben / lexemes.1.grammar.separable |
+| `lexeme.grammar.separable_prefix` | übergeben / lexemes.1.grammar.separable_prefix |
+| `lexeme.grammar.suru` | 安心 / lexemes.1.grammar.suru |
+| `lexeme.grammar.used_in` | base on / lexemes.0.grammar.used_in |
+| `lexeme.grammar.valency` | treiben / lexemes.0.grammar.valency |
+| `lexeme.kind` | don't / lexemes.0.kind |
+| `lexeme.lemma` | Kraft / lexemes.0.lemma |
+| `lexeme.pos` | awful / lexemes.0.partOfSpeech |
+| `lexeme.pronunciations` | awful / pronunciations.0.variety |
+| `lexeme.relations` | awful / lexemes.0.relations.0.type |
+| `lexeme.senses` | awful / senses.4.grammar.note |
+| `lexeme.separable` | base on / lexemes.0.separable |
+| `lexeme.spellings` | au-dessus de / lexemes.0.spellings |
+| `pronunciation.accent` | 電話 / pronunciations.0.details.accent |
+| `pronunciation.context` | au-dessus de / pronunciations.0.context |
+| `pronunciation.ipa` | awful / pronunciations.0.ipa |
+| `pronunciation.notation` | 行く / pronunciations.0.details.notation |
+| `pronunciation.note` | au-dessus de / pronunciations.1.details.note |
+| `pronunciation.reading` | пожаловать / pronunciations.0.details.reading |
+| `pronunciation.spelling` | au-dessus de / pronunciations.0.details.spelling |
+| `pronunciation.variety` | awful / pronunciations.0.variety |
+| `relation.features` | las / lexemes.0.relations.0.features |
+| `relation.lemma` | awful / lexemes.0.relations.0.lemma |
+| `relation.pos` | awful / lexemes.0.relations.0.partOfSpeech |
+| `relation.senses` | au-dessus de / lexemes.0.relations.1.senses |
+| `relation.type` | awful / lexemes.0.relations.0.type |
+| `relation.why` | au-dessus de / lexemes.0.relations.0.why |
+| `sense.antonyms` | awful / senses.0.antonyms |
+| `sense.antonyms.lemma` | awful / senses.0.antonyms.0 |
+| `sense.cefr` | awful / senses.0.cefr |
+| `sense.collocations` | awful / senses.0.collocations.0 |
+| `sense.definition` | awful / senses.0.definition |
+| `sense.example` | awful / senses.0.examples.0.text |
+| `sense.frames` | awful / senses.1.frames |
+| `sense.grammar` | awful / senses.4.grammar.note |
+| `sense.grammar.agreement` | pragmatics / senses.0.grammar.agreement |
+| `sense.grammar.article` | waste / senses.2.grammar.article |
+| `sense.grammar.auxiliary` | treiben / senses.2.grammar.auxiliary |
+| `sense.grammar.comparable` | unequal / senses.1.grammar.comparable |
+| `sense.grammar.countability` | Kraft / senses.3.grammar.countability |
+| `sense.grammar.mainly` | waste / senses.6.grammar.mainly |
+| `sense.grammar.note` | awful / senses.4.grammar.note |
+| `sense.grammar.number` | Kraft / senses.5.grammar.number |
+| `sense.grammar.often` | waste / senses.2.grammar.often |
+| `sense.grammar.placement` | enow / senses.0.grammar.placement |
+| `sense.grammar.position` | awful / senses.1.grammar.position |
+| `sense.grammar.reflexive` | push forward / senses.3.grammar.reflexive |
+| `sense.grammar.suru` | 電話 / senses.1.grammar.suru |
+| `sense.grammar.used_in` | waste / senses.6.grammar.used_in |
+| `sense.grammar.valency` | übergeben / senses.2.grammar.valency |
+| `sense.labels` | awful / senses.3.labels.time |
+| `sense.regions` | awful / senses.4.regions |
+| `sense.regions.extent` | awful / senses.4.regions.0.extent |
+| `sense.regions.variety` | awful / senses.4.regions.0.variety |
+| `sense.spellings` | southwest / senses.3.spellings |
+| `sense.standard_alternative` | awful / senses.4.standardAlternative |
+| `spelling.frequency` | southwest / lexemes.2.spellings.2.frequency |
+| `spelling.pre_reform` | Ross / lexemes.0.spellings.1.pre_reform |
+| `spelling.script` | 行く / lexemes.0.spellings.0.script |
+| `spelling.text` | au-dessus de / lexemes.0.spellings.0.text |
+| `spelling.varieties` | southwest / lexemes.2.spellings.0.varieties |
+
+### Internal (5)
+
+| Schema field | Evidence or reason |
+|---|---|
+| `entry.reject` | Studio uses the reason for redirects and misses. Discover checks the resulting lookup. |
+| `lexeme.grammar.h_aspire` | Studio converts the legacy French flag to initial before publication. |
+| `pronunciation.before` | The backend uses this condition to match a reading in context. Discover receives the resulting selection and the text in context. |
+| `pronunciation.weak` | The backend uses this flag for contextual selection. The standalone lookup shows the context text. |
+| `sense.from` | Studio removes evidence identifiers during ingestion. |
+
+### Unsupported (9)
+
+| Schema field | Evidence or reason |
+|---|---|
+| `features.Animacy` | No dedicated Discover form label for this feature. |
+| `features.Definite` | No dedicated Discover form label for this feature. |
+| `features.NumType` | No dedicated Discover form label for this feature. |
+| `features.Poss` | No dedicated Discover form label for this feature. |
+| `features.PronType` | No dedicated Discover form label for this feature. |
+| `features.Reflex` | No dedicated Discover form label for this feature. |
+| `lexeme.grammar.noun_class` | Discover has no noun class label. |
+| `lexeme.grammar.root` | Discover has no root label for Arabic or Hebrew. |
+| `sense.antonyms.pos` | Discover returns antonym lemmas without parts of speech. |
