@@ -499,6 +499,40 @@ class DiscoverLookupServiceTest {
     }
 
     @Test
+    void readsOnlyTheWordItselfWhereItHasAnEntryAndIsAlsoAFormOfAnother() {
+        var them = lexeme(
+                "them",
+                "PRON",
+                List.of(
+                        pronunciation(null, "en-GB", 1, "/ˈðem/", List.of()),
+                        pronunciation(null, "en-GB", 2, "/ðəm/", List.of())),
+                List.of(sense(1, "object", "A1", Map.of(), List.of())));
+        var formId = UUID.randomUUID();
+        var they = org.mockito.Mockito.spy(lexeme(
+                "they",
+                "PRON",
+                List.of(
+                        pronunciation(null, "en-GB", 1, "/ˈðeɪ/", List.of()),
+                        pronunciation(formId, "en-GB", 1, "/ˈðem/", List.of())),
+                List.of(sense(2, "subject", "A1", Map.of(), List.of()))));
+        org.mockito.Mockito.doReturn(
+                        List.of(new FormView(formId, "them", Map.of("Case", "Acc"), null, null, null, null, null)))
+                .when(they)
+                .forms();
+        var entry = new LexiconEntryResponse("en", "them", List.of(them, they));
+        when(dictionary.lookup("en", "them")).thenReturn(Optional.of(entry));
+
+        // the sound of they is not a way them is said, and the form row under they repeats what them says itself
+        assertThat(service.lookup("them", null, Language.EN, Language.DE).pronunciations())
+                .extracting(DiscoverPronunciationResponse::ipa)
+                .containsExactly("/ˈðem/", "/ðəm/");
+        // looked at as an entry, with no word tapped, every lexeme is read
+        assertThat(new DiscoverLexiconMapper().toPronunciations(entry))
+                .extracting(DiscoverPronunciationResponse::ipa)
+                .containsExactly("/ˈðem/", "/ˈðeɪ/", "/ðəm/");
+    }
+
+    @Test
     void readsAFormThatHasOnlyItsStressedSpelling() {
         var live = sense(1, "live", "A1", Map.of(), List.of());
         var verb = org.mockito.Mockito.spy(lexeme(

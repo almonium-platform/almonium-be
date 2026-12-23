@@ -20,6 +20,7 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -307,8 +308,15 @@ public class DiscoverLookupService {
         var senses = lexiconMapper.toSenses(found, code(translationLanguage));
         var match = lexiconMapper.matchForm(found, surface, senseId);
         var readings = new ArrayList<>(lexiconMapper.toPronunciations(
-                found, ReadingInPassage.said(dictionary, found, surface, context, senseId)));
-        readings.addAll(match.readings());
+                found, ReadingInPassage.said(dictionary, found, surface, context, senseId), surface));
+        for (var reading : match.readings()) {
+            // an unmarked form of another word said as the reader's word itself is (them under they) adds nothing
+            boolean told = !reading.matchesContext()
+                    && readings.stream()
+                            .anyMatch(own -> Objects.equals(own.variety(), reading.variety())
+                                    && DiscoverLexiconMapper.sameSound(own, reading));
+            if (!told) readings.add(reading);
+        }
         var sheet = new DiscoverLookupResponse(
                 entry,
                 context,

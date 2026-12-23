@@ -216,7 +216,7 @@ public class DiscoverLexiconMapper {
             Map<UUID, Integer> numbers = new LinkedHashMap<>();
             for (var sense : word.senses()) numbers.put(sense.key(), ++offset);
             if (confirmed != null && !numbers.containsKey(confirmed)) continue;
-            if (word.lemma().equalsIgnoreCase(surface) || word.headword().equalsIgnoreCase(surface)) {
+            if (names(word, surface)) {
                 named = true;
                 continue;
             }
@@ -285,7 +285,12 @@ public class DiscoverLexiconMapper {
                 new DiscoverPronunciationResponse.Details(form.reading(), form.notation(), null, null, null)));
     }
 
-    private static boolean sameSound(DiscoverPronunciationResponse first, DiscoverPronunciationResponse second) {
+    private static boolean names(LexemeView lexeme, String surface) {
+        return lexeme.lemma().equalsIgnoreCase(surface) || lexeme.headword().equalsIgnoreCase(surface);
+    }
+
+    /** Two readings of one variety that are written the same way: the same transcription and stressed spelling. */
+    public static boolean sameSound(DiscoverPronunciationResponse first, DiscoverPronunciationResponse second) {
         return Objects.equals(first.ipa(), second.ipa())
                 && Objects.equals(
                         first.details() == null ? null : first.details().reading(),
@@ -298,8 +303,20 @@ public class DiscoverLexiconMapper {
 
     /** {@code saidHere} are the readings the reader's passage calls for; each is marked as matching it. */
     public List<DiscoverPronunciationResponse> toPronunciations(LexiconEntryResponse entry, Set<UUID> saidHere) {
+        return toPronunciations(entry, saidHere, null);
+    }
+
+    /**
+     * How the reader's word is said. Where {@code surface} is the headword or lemma of some of the lexemes, only they
+     * are read: the other lexemes are there because they list the word as a form (they for them, couver for couvent),
+     * and the sound of their headword is not a way the reader's word is said. Their form's own sound comes from
+     * {@link #matchForm}.
+     */
+    public List<DiscoverPronunciationResponse> toPronunciations(
+            LexiconEntryResponse entry, Set<UUID> saidHere, String surface) {
         record Said(PronunciationView pronunciation, List<Integer> senses) {}
         List<Said> said = new ArrayList<>();
+        boolean named = surface != null && entry.lexemes().stream().anyMatch(lexeme -> names(lexeme, surface));
         int senseCount = 0;
         for (LexemeView lexeme : entry.lexemes()) {
             List<Integer> senses = IntStream.rangeClosed(
@@ -307,6 +324,7 @@ public class DiscoverLexiconMapper {
                     .boxed()
                     .toList();
             senseCount += senses.size();
+            if (named && !names(lexeme, surface)) continue;
             headwordPronunciations(lexeme).forEach(pronunciation -> said.add(new Said(pronunciation, senses)));
         }
         record Reading(String variety, String ipa, String context, DiscoverPronunciationResponse.Details details) {}
