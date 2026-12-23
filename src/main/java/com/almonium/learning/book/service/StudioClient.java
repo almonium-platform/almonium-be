@@ -198,14 +198,16 @@ public class StudioClient {
         try {
             body = hurried.exchange(url, HttpMethod.GET, null, JsonNode.class).getBody();
         } catch (HttpClientErrorException.NotFound notServed) {
-            log.debug("Studio has no book examples route or none for this {} word", language);
+            log.debug("Studio returned 404 for book examples");
             return List.of();
         } catch (RestClientException unavailable) {
-            log.warn("Studio gave no book examples for a {} word: {}", language, unavailable.getMessage());
+            log.warn(
+                    "Studio book examples unavailable: {}",
+                    unavailable.getClass().getSimpleName());
             return List.of();
         }
         if (body == null || !body.path("examples").isArray()) {
-            log.warn("Studio answered the book examples request for a {} word with no list", language);
+            log.warn("Studio returned a book examples response without a list");
             return List.of();
         }
         List<BookSentence> sentences = new ArrayList<>();
