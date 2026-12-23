@@ -19,6 +19,7 @@ import com.almonium.learning.book.model.entity.BookMiniProjection;
 import com.almonium.learning.book.model.entity.LearnerBookProgress;
 import com.almonium.learning.book.repository.BookFavoriteRepository;
 import com.almonium.learning.book.repository.BookRepository;
+import com.almonium.learning.book.repository.BookRepository.ShelfEdition;
 import com.almonium.learning.book.repository.LearnerBookProgressRepository;
 import com.almonium.learning.rights.service.ReadingRights;
 import com.almonium.learning.wanted.repository.PreparationRepository;
@@ -29,9 +30,12 @@ import com.almonium.user.core.repository.UserRepository;
 import jakarta.persistence.EntityNotFoundException;
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
@@ -58,20 +62,40 @@ public class BookService {
     BookSummaries summaries;
 
     public List<BookDto> getBooks() {
-        return readingRights.readable(bookRepository.findAll(), Book::getWorkSlug).stream()
-                .map(this::toPublicBookDto)
-                .toList();
+        return publicShelf(bookRepository.findAll());
     }
 
     public List<BookDto> getBooksInLanguage(Language language) {
-        return readingRights.readable(bookRepository.findByLanguage(language), Book::getWorkSlug).stream()
-                .map(this::toPublicBookDto)
+        return publicShelf(bookRepository.findByLanguage(language));
+    }
+
+    private List<BookDto> publicShelf(List<Book> candidates) {
+        List<Book> books = readingRights.readable(candidates, Book::getWorkSlug);
+        var editions = shelfEditions(books.stream().map(Book::getWorkSlug));
+        return books.stream()
+                .map(book -> toPublicBookDto(book, editions.getOrDefault(book.getWorkSlug(), List.of())))
                 .toList();
     }
 
-    private BookDto toPublicBookDto(Book book) {
-        boolean hasVariant =
-                bookRepository.findAvailableLanguagesForBook(book.getId()).size() > 1;
+    // Only look up titles for readable works. One small query serves every edition on the shelf.
+    private Map<String, List<ShelfEdition>> shelfEditions(Stream<String> workSlugs) {
+        var slugs = workSlugs.distinct().toList();
+        if (slugs.isEmpty()) return Map.of();
+        return bookRepository.findDistinctByWorkSlugIn(slugs).stream()
+                .collect(Collectors.groupingBy(ShelfEdition::workSlug));
+    }
+
+    private List<String> otherTitles(List<ShelfEdition> editions, String title) {
+        return editions.stream()
+                .map(ShelfEdition::title)
+                .filter(other -> !other.equals(title))
+                .distinct()
+                .sorted()
+                .toList();
+    }
+
+    private BookDto toPublicBookDto(Book book, List<ShelfEdition> editions) {
+        boolean hasVariant = editions.stream().anyMatch(edition -> edition.language() != book.getLanguage());
         return new BookDto(
                 book.getId(),
                 book.getEditionSlug(),
@@ -93,7 +117,8 @@ public class BookService {
                 hasVariant,
                 isTranslation(book),
                 book.getAdaptsTo(),
-                book.isLevelProvisional());
+                book.isLevelProvisional(),
+                otherTitles(editions, book.getTitle()));
     }
 
     public BookDetails getPublicBook(String editionSlug) {
@@ -128,8 +153,12 @@ public class BookService {
         }
         details.setEditionType(book.getEditionType());
         details.setIsTranslation(isTranslation(book));
-        details.setHasTranslation(variants.size() > 1);
-        details.setHasParallelTranslation(variants.size() > 1);
+        boolean parallel = variants.stream().anyMatch(edition -> edition.getLanguage() != book.getLanguage());
+        details.setHasTranslation(parallel);
+        details.setHasParallelTranslation(parallel);
+        if (book.getOriginalBook() != null && !book.getOriginalBook().getTitle().equals(book.getTitle())) {
+            details.setOriginalTitle(book.getOriginalBook().getTitle());
+        }
         details.setLanguageVariants(variants);
         details.setOriginalLanguage(book.getOriginalLanguage());
         details.setOriginalId(
@@ -210,27 +239,33 @@ public class BookService {
                 .orElseThrow(() -> new EntityNotFoundException("Book not found with id: " + bookId));
     }
 
-    public BookshelfViewDto getBooksInLanguage(User user, Language language, Boolean includeTranslations) {
+    public BookshelfViewDto getBooksInLanguage(User user, Language language, boolean includeTranslations) {
         UUID learnerId = learnerFinder.findLearner(user, language).getId();
         Set<Language> fluentLanguages = userRepository.findFluentLangsById(user.getId());
 
-        List<BookDetailsProjection> booksInProgress =
-                bookRepository.findBooksInProgressByLearner(learnerId, language, fluentLanguages);
-
-        List<BookDetailsProjection> availableBooks =
-                bookRepository.findAvailableBooks(language, learnerId, fluentLanguages, includeTranslations);
-
-        List<BookDetailsProjection> favoriteBooks =
-                bookRepository.findFavoriteBooks(language, learnerId, fluentLanguages, includeTranslations);
-
+        var started = readingRights.readable(
+                bookRepository.findBooksInProgressByLearner(learnerId, language, fluentLanguages, includeTranslations),
+                BookDetailsProjection::getWorkSlug);
+        var available = readingRights.readable(
+                bookRepository.findAvailableBooks(language, learnerId, fluentLanguages, includeTranslations),
+                BookDetailsProjection::getWorkSlug);
+        var favorites = readingRights.readable(
+                bookRepository.findFavoriteBooks(language, learnerId, fluentLanguages, includeTranslations),
+                BookDetailsProjection::getWorkSlug);
+        var editions = shelfEditions(
+                Stream.of(started, available, favorites).flatMap(List::stream).map(BookDetailsProjection::getWorkSlug));
         return new BookshelfViewDto(
-                convertToBookDtos(readingRights.readable(booksInProgress, BookDetailsProjection::getWorkSlug)),
-                convertToBookDtos(readingRights.readable(availableBooks, BookDetailsProjection::getWorkSlug)),
-                convertToBookDtos(readingRights.readable(favoriteBooks, BookDetailsProjection::getWorkSlug)));
+                convertToBookDtos(started, editions),
+                convertToBookDtos(available, editions),
+                convertToBookDtos(favorites, editions));
     }
 
-    private List<BookDto> convertToBookDtos(List<BookDetailsProjection> books) {
-        return bookMapper.toDto(books);
+    private List<BookDto> convertToBookDtos(
+            List<BookDetailsProjection> books, Map<String, List<ShelfEdition>> editions) {
+        return books.stream()
+                .map(book -> bookMapper.toDto(
+                        book, otherTitles(editions.getOrDefault(book.getWorkSlug(), List.of()), book.getTitle())))
+                .toList();
     }
 
     public boolean deleteBookProgress(User user, UUID bookId) {

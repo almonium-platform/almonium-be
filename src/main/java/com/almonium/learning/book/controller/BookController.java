@@ -72,7 +72,7 @@ public class BookController {
     public ResponseEntity<BookshelfViewDto> getMyBooks(
             @Auth User user,
             @PathVariable Language language,
-            @RequestParam(required = false) Boolean includeTranslations) {
+            @RequestParam(defaultValue = "true") boolean includeTranslations) {
         return ResponseEntity.ok(bookService.getBooksInLanguage(user, language, includeTranslations));
     }
 

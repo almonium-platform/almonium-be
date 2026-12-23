@@ -2,6 +2,7 @@ package com.almonium.learning.book.dto.response;
 
 import com.almonium.analyzer.analyzer.model.enums.CEFR;
 import com.almonium.analyzer.translator.model.enums.Language;
+import java.util.List;
 import java.util.UUID;
 
 public record BookDto(
@@ -25,4 +26,5 @@ public record BookDto(
         boolean hasParallelTranslation,
         boolean isTranslation,
         CEFR adaptsTo,
-        boolean levelProvisional) {}
+        boolean levelProvisional,
+        List<String> otherTitles) {}

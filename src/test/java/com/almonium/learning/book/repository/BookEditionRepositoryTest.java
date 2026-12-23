@@ -2,15 +2,24 @@ package com.almonium.learning.book.repository;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
+import static org.mockito.Mockito.*;
 
 import com.almonium.analyzer.analyzer.model.enums.CEFR;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.config.PostgresContainer;
+import com.almonium.learning.book.mapper.BookMapperImpl;
 import com.almonium.learning.book.model.entity.Book;
 import com.almonium.learning.book.model.entity.BookDetailsProjection;
+import com.almonium.learning.book.model.entity.BookFavorite;
+import com.almonium.learning.book.model.entity.LearnerBookProgress;
 import com.almonium.learning.book.model.entity.VocabularyProfile;
 import com.almonium.learning.book.model.entity.VocabularyProfile.Coverage;
 import com.almonium.learning.book.model.enums.EditionSpelling;
+import com.almonium.learning.book.service.BookService;
+import com.almonium.learning.rights.service.ReaderLocation;
+import com.almonium.learning.rights.service.ReadingRights;
+import com.almonium.learning.rights.service.WorkRightsService;
+import com.almonium.user.core.model.entity.Learner;
 import jakarta.persistence.EntityManager;
 import java.time.Instant;
 import java.util.List;
@@ -19,6 +28,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.testcontainers.context.ImportTestcontainers;
+import org.springframework.test.context.jdbc.Sql;
 
 @DataJpaTest
 @ImportTestcontainers(PostgresContainer.class)
@@ -28,6 +38,76 @@ class BookEditionRepositoryTest {
 
     @Autowired
     EntityManager entityManager;
+
+    @Test
+    @Sql("classpath:db/add-relationships.sql")
+    void searchesPublishedTitlesAndFiltersByEditionTypeAcrossTheShelf() {
+        var learnerId = UUID.fromString("01956ce3-1111-7000-8000-000000000001");
+        var learner = entityManager.getReference(Learner.class, learnerId);
+        var fluent = List.of(Language.EN);
+        Book original = edition("de", Language.DE, CEFR.C1, null);
+        original.setTitle("Der Prozess");
+        Book english = edition("en", Language.EN, CEFR.C1, original);
+        english.setTitle("The Trial");
+        english.setEditionType("machine_translation");
+        Book spanish = edition("es", Language.ES, CEFR.C1, original);
+        spanish.setTitle("El proceso");
+        spanish.setEditionType("machine_translation");
+        Book human = edition("human", Language.ES, CEFR.C1, null);
+        human.setEditionType("human_translation");
+        human.setTitle("El proceso");
+        Book adapted = edition("adapted", Language.ES, CEFR.B2, spanish);
+        adapted.setTitle("El proceso");
+        entityManager.flush();
+
+        var rows = books.findAvailableBooks(Language.ES, learnerId, fluent, true);
+        assertThat(rows)
+                .extracting("editionSlug", "isTranslation", "hasParallelTranslation")
+                .containsExactlyInAnyOrder(
+                        tuple("es", true, true), tuple("human", true, true), tuple("adapted", false, true));
+        assertThat(books.findAvailableBooks(Language.ES, learnerId, fluent, false))
+                .extracting("editionSlug")
+                .containsExactly("adapted");
+        assertThat(details(spanish, learnerId).getHasParallelTranslation()).isTrue();
+        var workRights = mock(WorkRightsService.class);
+        when(workRights.readable(eq("novel"), any())).thenReturn(true);
+        var rights = new ReadingRights(workRights, mock(ReaderLocation.class));
+        var service = new BookService(null, null, books, null, null, null, null, new BookMapperImpl(), rights, null);
+        assertThat(service.getBooksInLanguage(Language.ES)).hasSize(3).allSatisfy(book -> {
+            assertThat(book.otherTitles()).containsExactly("Der Prozess", "The Trial");
+            assertThat(book.hasParallelTranslation()).isTrue();
+        });
+
+        entityManager.persist(new BookFavorite(learner, human));
+        var progress = new LearnerBookProgress(learner, spanish, 20);
+        progress.setLastReadAt(Instant.now());
+        progress.setStartedAt(Instant.now());
+        entityManager.persist(progress);
+        entityManager.flush();
+        assertThat(books.findFavoriteBooks(Language.ES, learnerId, fluent, false))
+                .isEmpty();
+        assertThat(books.findBooksInProgressByLearner(learnerId, Language.ES, fluent, false))
+                .isEmpty();
+        assertThat(books.findFavoriteBooks(Language.ES, learnerId, fluent, true))
+                .hasSize(1);
+        assertThat(books.findBooksInProgressByLearner(learnerId, Language.ES, fluent, true))
+                .hasSize(1);
+        english.setWithdrawnAt(Instant.now());
+        entityManager.flush();
+        assertThat(details(spanish, learnerId).getHasParallelTranslation()).isFalse();
+        assertThat(service.getBooksInLanguage(Language.ES))
+                .allSatisfy(book -> assertThat(book.otherTitles()).containsExactly("Der Prozess"));
+    }
+
+    @Test
+    void aSecondLevelInTheSameLanguageIsNotParallelText() {
+        Book source = edition("en", Language.EN, CEFR.C1, null);
+        Book adapted = edition("b2", Language.EN, CEFR.B2, source);
+        var row = details(adapted, UUID.randomUUID());
+        assertThat(row.getHasParallelTranslation()).isFalse();
+        assertThat(row.getHasTranslation()).isFalse();
+        assertThat(row.getIsTranslation()).isFalse();
+    }
 
     @Test
     void discoversSiblingsAndSameLanguageLevelsButNotWithdrawnEditions() {

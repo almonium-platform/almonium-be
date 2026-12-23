@@ -32,9 +32,10 @@ public interface BookMapper {
     @Mapping(target = "isTranslation", ignore = true)
     @Mapping(target = "progressPercentage", ignore = true)
     @Mapping(target = "currentChapter", ignore = true)
+    @Mapping(target = "otherTitles", ignore = true)
     BookDto toDto(Book book);
 
-    BookDto toDto(BookDetailsProjection book);
+    BookDto toDto(BookDetailsProjection book, List<String> otherTitles);
 
     BookLanguageVariant toDto(BookMiniProjection projection);
 
@@ -52,8 +53,6 @@ public interface BookMapper {
         favorite.ifPresent(fav -> details.setFavorite(true));
         return details;
     }
-
-    List<BookDto> toDto(List<BookDetailsProjection> book);
 
     List<BookDto> toBookDtos(List<Book> entities);
 }

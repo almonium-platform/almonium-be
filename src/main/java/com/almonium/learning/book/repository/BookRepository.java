@@ -25,6 +25,10 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
 
     List<Book> findByLanguage(Language language);
 
+    record ShelfEdition(String workSlug, String title, Language language) {}
+
+    List<ShelfEdition> findDistinctByWorkSlugIn(Collection<String> workSlugs);
+
     /** Every edition of a work, whatever its language; the caller matches the author. */
     List<Book> findByWorkSlug(String workSlug);
 
@@ -39,6 +43,19 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
     // ones that would be left pointing at a book nobody can read.
     @Query("select count(t) from Book t where t.originalBook.id = :bookId")
     long countTranslationsOf(UUID bookId);
+
+    // Source links also connect adaptations. The type identifies a translation, and a fluent
+    // companion may be another translation of the same work in a different language.
+    String EDITION_FLAGS = """
+               case when exists (select 1 from Book t where t.workSlug = b.workSlug and t.language <> b.language)
+                    then true else false end as hasTranslation,
+               case when exists (select 1 from Book t where t.workSlug = b.workSlug and t.language <> b.language
+                    and t.language in :fluentLanguages) then true else false end as hasParallelTranslation,
+               case when b.editionType in ('machine_translation', 'human_translation') then true else false end as isTranslation
+        """;
+    String TRANSLATION_FILTER = """
+        and (:includeTranslations = true or b.editionType not in ('machine_translation', 'human_translation'))
+        """;
 
     @Query("""
         select b.id as id,
@@ -59,19 +76,16 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
                bp.progressPercentage as progressPercentage,
                bp.currentChapter as currentChapter,
                b.chapterCount as chapterCount,
-               case when exists (select 1 from Book t where t.originalBook.id = b.id and t.language = :language)
-                    or (b.originalBook is not null and b.language = :language) then true else false end as hasTranslation,
-               case when exists (select 1 from Book t where (t.originalBook.id = b.id or t.id = b.originalBook.id)
-                    and t.language in :fluentLanguages) then true else false end as hasParallelTranslation,
-               case when b.originalBook is not null then true else false end as isTranslation
+        """ + EDITION_FLAGS + """
         from Book b
         join LearnerBookProgress bp on b.id = bp.book.id
         where bp.learner.id = :learnerId
         and b.language = :language
+        """ + TRANSLATION_FILTER + """
         order by bp.lastReadAt desc
     """)
     List<BookDetailsProjection> findBooksInProgressByLearner(
-            UUID learnerId, Language language, Collection<Language> fluentLanguages);
+            UUID learnerId, Language language, Collection<Language> fluentLanguages, boolean includeTranslations);
 
     @Query("""
         select b.id as id,
@@ -92,14 +106,10 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
                null as progressPercentage,
                null as currentChapter,
                b.chapterCount as chapterCount,
-               case when exists (select 1 from Book t where t.originalBook.id = b.id and t.language = :language)
-                    or (b.originalBook is not null and b.language = :language) then true else false end as hasTranslation,
-               case when exists (select 1 from Book t where (t.originalBook.id = b.id or t.id = b.originalBook.id)
-                    and t.language in :fluentLanguages) then true else false end as hasParallelTranslation,
-               case when b.originalBook is not null then true else false end as isTranslation
+        """ + EDITION_FLAGS + """
         from Book b
         where b.language = :language
-        and ((:includeTranslations = true) or (b.originalBook is null))
+        """ + TRANSLATION_FILTER + """
         and not exists (
             select 1 from LearnerBookProgress lbp
             where lbp.book.id = b.id
@@ -134,16 +144,12 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
                null as progressPercentage,
                null as currentChapter,
                b.chapterCount as chapterCount,
-               case when exists (select 1 from Book t where t.originalBook.id = b.id and t.language = :language)
-                    or (b.originalBook is not null and b.language = :language) then true else false end as hasTranslation,
-               case when exists (select 1 from Book t where (t.originalBook.id = b.id or t.id = b.originalBook.id)
-                    and t.language in :fluentLanguages) then true else false end as hasParallelTranslation,
-               case when b.originalBook is not null then true else false end as isTranslation
+        """ + EDITION_FLAGS + """
         from Book b
         join BookFavorite bf on b.id = bf.book.id
         where bf.learner.id = :learnerId
         and b.language = :language
-        and ((:includeTranslations = true) or (b.originalBook is null))
+        """ + TRANSLATION_FILTER + """
         order by b.title asc
     """)
     List<BookDetailsProjection> findFavoriteBooks(
@@ -177,11 +183,7 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
                (select bp.currentChapter from LearnerBookProgress bp
                 where bp.book.id = b.id and bp.learner.id = :learnerId) as currentChapter,
                b.chapterCount as chapterCount,
-               case when exists (select 1 from Book t where t.originalBook.id = b.id)
-                    or b.originalBook is not null then true else false end as hasTranslation,
-               case when exists (select 1 from Book t where (t.originalBook.id = b.id or t.id = b.originalBook.id)
-                    and t.language in :fluentLanguages) then true else false end as hasParallelTranslation,
-               case when b.originalBook is not null then true else false end as isTranslation
+        """ + EDITION_FLAGS + """
         from Book b
         left join b.originalBook ob
         where b.id = :bookId

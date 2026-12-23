@@ -166,6 +166,22 @@ sequences during a Studio outage. Each slot also rebuilds hourly to pick up
 other changes. The public sitemap response requires HTTP caches to revalidate
 before serving it again.
 
+## Searching the shelf
+
+The public and learner shelves include `otherTitles` from published editions of
+each readable work. Searching any of these names keeps the reader in the
+selected language. Clients filter by `editionType` before grouping editions by
+work. Both machine and human translations appear under Translations. An
+adaptation has a source too, so the source link alone cannot classify it.
+
+`GET /books/language/{language}` includes translations by default. Setting
+`includeTranslations=false` removes both kinds from available books,
+favourites and reading progress in that response. It leaves stored progress
+alone. Parallel text requires another language of the same work, including
+sibling translations. The learner shelf checks the reader's fluent languages.
+The public shelf accepts any other language. Studio checks the selected
+pair's alignment when the text is opened.
+
 ## Publishing
 
 `ProductionGate` refuses a publication whose work is protected in Ukraine or
