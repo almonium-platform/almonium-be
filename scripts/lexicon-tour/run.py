@@ -47,9 +47,13 @@ SUPPLEMENTS = {
         "absent",
         "enow",
         "push forward",
+        "by the way",
+        "atypically",
+        "après",
     ],
-    "de": ["Fratz", "Rede und Antwort stehen"],
-    "es": ["pompis", "tu", "decimotercero"],
+    "de": ["Fratz", "Rede und Antwort stehen", "Tempo"],
+    "es": ["pompis", "tu", "decimotercero", "resfriado"],
+    "fr": ["siéger", "payer", "contralto"],
     "ru": ["три"],
     "ja": ["安心"],
 }
@@ -74,7 +78,7 @@ def tour():
             )
         )
     keys = [key for row in rows for key in row["features"]]
-    if len(rows) != 39 or len(set(keys)) != len(keys) or len(keys) != 128:
+    if len(rows) != 45 or len(set(keys)) != len(keys) or len(keys) != 138:
         raise ValueError(
             "The Studio tour changed. Review the feature checks before updating the baseline."
         )
@@ -95,6 +99,9 @@ def fixtures(rows):
     raw = WORK / "raw"
     studio = WORK / "studio"
     (studio / "docs").mkdir(parents=True, exist_ok=True)
+    # The tour keeps the words its document names, so the run starts from Studio's copy and must
+    # arrive at the same text from the raw entries.
+    shutil.copyfile(STUDIO / "docs/LEXICON_TOUR.md", studio / "docs/LEXICON_TOUR.md")
     (studio / "lexicon").symlink_to(STUDIO / "lexicon", target_is_directory=True)
     source = STUDIO / "lexicon/out"
 
@@ -321,7 +328,7 @@ def check(rows, cases, additional, policy):
         "",
         "Run `python3 scripts/lexicon-tour/run.py` from the backend. See [setup and scope](LEXICON.md#tour-verification).",
         "",
-        "Studio reproduced the tour from 39 entries in seven languages. The API column checks fields after publication to a scratch dictionary and lookup through MockMvc. Web checks Chromium. Mobile checks the React Native lookup screen with simulated native controls. Both replay the API responses in the English UI. The Arabic and Swahili supplemental lookups use hand-written test entries.",
+        "Studio reproduced the tour from 45 entries in seven languages. The API column checks fields after publication to a scratch dictionary and lookup through MockMvc. Web checks Chromium. Mobile checks the React Native lookup screen with simulated native controls. Both replay the API responses in the English UI. The Arabic and Swahili supplemental lookups use hand-written test entries.",
         "",
         "The tour marks *gosse* as plural only, but its grammar qualifies that as usually plural. We check that qualifier on *gosse* and use an extra lookup, *scissors*, for the strict rule.",
         "",

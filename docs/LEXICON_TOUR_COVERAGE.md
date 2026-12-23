@@ -2,7 +2,7 @@
 
 Run `python3 scripts/lexicon-tour/run.py` from the backend. See [setup and scope](LEXICON.md#tour-verification).
 
-Studio reproduced the tour from 39 entries in seven languages. The API column checks fields after publication to a scratch dictionary and lookup through MockMvc. Web checks Chromium. Mobile checks the React Native lookup screen with simulated native controls. Both replay the API responses in the English UI. The Arabic and Swahili supplemental lookups use hand-written test entries.
+Studio reproduced the tour from 45 entries in seven languages. The API column checks fields after publication to a scratch dictionary and lookup through MockMvc. Web checks Chromium. Mobile checks the React Native lookup screen with simulated native controls. Both replay the API responses in the English UI. The Arabic and Swahili supplemental lookups use hand-written test entries.
 
 The tour marks *gosse* as plural only, but its grammar qualifies that as usually plural. We check that qualifier on *gosse* and use an extra lookup, *scissors*, for the strict rule.
 
@@ -135,51 +135,69 @@ The tour marks *gosse* as plural only, but its grammar qualifies that as usually
 | 125 | 電話 | the counter a Japanese noun is counted with | Pass | Pass | Pass |
 | 126 | 電話 | the pitch accent of a Japanese word | Pass | Pass | Pass |
 | 127 | 参る | a sense marked humble | Pass | Pass | Pass |
-| 128 | scissors | a noun used only in the plural | Pass | Pass | Pass |
+| 128 | app | a grammar value that holds sometimes | Pass | Pass | Pass |
+| 129 | app | a word printed in italics | Pass | Pass | Pass |
+| 130 | app | a word still felt to be another language's | Pass | Pass | Pass |
+| 131 | unfortunately | a word set off by commas | Pass | Pass | Pass |
+| 132 | unfortunately | where in its sentence a word stands | Pass | Pass | Pass |
+| 133 | spam | a change of spelling its forms make | Pass | Pass | Pass |
+| 134 | spam | a trademark, or a word that began as one | Pass | Pass | Pass |
+| 135 | Event | a noun also used with a second gender | Pass | Pass | Pass |
+| 136 | rico | the verb "be" a Spanish or Portuguese adjective stands after | Pass | Pass | Pass |
+| 137 | escapar | a verb used with a reflexive pronoun in some of its uses | Pass | Pass | Pass |
+| 138 | scissors | a noun used only in the plural | Pass | Pass | Pass |
 
 ## Additional field checks
 
 | # | Lookup | Expected text | API | Web | Mobile |
 |---:|---|---|---|---|---|
-| 129 | awful | awful | Pass | Pass | Pass |
-| 130 | awful | very bad or unpleasant → A2 → The food at that hotel was absolutely awful. | Pass | Pass | Pass |
-| 131 | awful | from awe noun | Pass | Pass | Pass |
-| 132 | southwest | only before a noun → not comparable | Pass | Pass | Pass |
-| 133 | пожаловать | perfective | Pass | Pass | Pass |
-| 134 | treiben | transitive or intransitive → irregular | Pass | Pass | Pass |
-| 135 | treiben | with sein | Pass | Pass | Pass |
-| 136 | treiben | trieb → /ˈtʁiːp/ → 3rd person singular indicative past → getrieben → past participle | Pass | Pass | Pass |
-| 137 | вид | countable → inanimate → declension 2 | Pass | Pass | Pass |
-| 138 | 行く | 行きます → いきます → present polite | Pass | Pass | Pass |
-| 139 | waste | often with the indefinite article | Pass | Pass | Pass |
-| 140 | waste | usually in the passive | Pass | Pass | Pass |
-| 141 | unequal | not comparable | Pass | Pass | Pass |
-| 142 | Namib | usually with the definite article | Pass | Pass | Pass |
-| 143 | crimefighting | often before another noun | Pass | Pass | Pass |
-| 144 | can't be bothered | usually in negative sentences | Pass | Pass | Pass |
-| 145 | pragmatics | takes a singular verb | Pass | Pass | Pass |
-| 146 | absent | reflexive | Pass | Pass | Pass |
-| 147 | enow | often after the noun | Pass | Pass | Pass |
-| 148 | push forward | reflexive | Pass | Pass | Pass |
-| 149 | Fratz | Austria: → weak declension | Pass | Pass | Pass |
-| 150 | Rede und Antwort stehen | Austria: with sein | Pass | Pass | Pass |
-| 151 | pompis | Mexico: feminine → plural only | Pass | Pass | Pass |
-| 152 | 安心 | makes a verb with する | Pass | Pass | Pass |
-| 153 | good | better → comparative → best → superlative | Pass | Pass | Pass |
-| 154 | look forward to | often in the progressive | Pass | Pass | Pass |
-| 155 | spell | irregular → American: regular | Pass | Pass | Pass |
-| 156 | три | трёх → genitive / prepositional → трёх → accusative animate | Pass | Pass | Pass |
-| 157 | decimotercero | decimotercer → masculine singular ordinal | Pass | Pass | Pass |
-| 158 | tu | tus → 2nd person plural possessive | Pass | Pass | Pass |
-| 159 | yourself | yourselves → 2nd person plural reflexive pronoun | Pass | Pass | Pass |
-| 160 | كتاب | a root | Pass | Pass | Pass |
-| 161 | kitabu | a noun class | Pass | Pass | Pass |
+| 139 | awful | awful | Pass | Pass | Pass |
+| 140 | awful | very bad or unpleasant → A2 → The food at that hotel was absolutely awful. | Pass | Pass | Pass |
+| 141 | awful | from awe noun | Pass | Pass | Pass |
+| 142 | southwest | only before a noun → not comparable | Pass | Pass | Pass |
+| 143 | пожаловать | perfective | Pass | Pass | Pass |
+| 144 | treiben | transitive or intransitive → irregular | Pass | Pass | Pass |
+| 145 | treiben | with sein | Pass | Pass | Pass |
+| 146 | treiben | trieb → /ˈtʁiːp/ → 3rd person singular indicative past → getrieben → past participle | Pass | Pass | Pass |
+| 147 | вид | countable → inanimate → declension 2 | Pass | Pass | Pass |
+| 148 | 行く | 行きます → いきます → present polite | Pass | Pass | Pass |
+| 149 | waste | often with the indefinite article | Pass | Pass | Pass |
+| 150 | waste | usually in the passive | Pass | Pass | Pass |
+| 151 | unequal | not comparable | Pass | Pass | Pass |
+| 152 | Namib | usually with the definite article | Pass | Pass | Pass |
+| 153 | crimefighting | often before another noun | Pass | Pass | Pass |
+| 154 | can't be bothered | usually in negative sentences | Pass | Pass | Pass |
+| 155 | pragmatics | takes a singular verb | Pass | Pass | Pass |
+| 156 | absent | reflexive | Pass | Pass | Pass |
+| 157 | enow | often after the noun | Pass | Pass | Pass |
+| 158 | push forward | reflexive | Pass | Pass | Pass |
+| 159 | Fratz | Austria: → weak declension | Pass | Pass | Pass |
+| 160 | Rede und Antwort stehen | Austria: with sein | Pass | Pass | Pass |
+| 161 | pompis | Mexico: feminine → plural only | Pass | Pass | Pass |
+| 162 | 安心 | makes a verb with する | Pass | Pass | Pass |
+| 163 | good | better → comparative → best → superlative | Pass | Pass | Pass |
+| 164 | look forward to | often in the progressive | Pass | Pass | Pass |
+| 165 | spell | irregular → American: regular | Pass | Pass | Pass |
+| 166 | три | трёх → genitive / prepositional → трёх → accusative animate | Pass | Pass | Pass |
+| 167 | decimotercero | decimotercer → masculine singular ordinal | Pass | Pass | Pass |
+| 168 | tu | tus → 2nd person plural possessive | Pass | Pass | Pass |
+| 169 | yourself | yourselves → 2nd person plural reflexive pronoun | Pass | Pass | Pass |
+| 170 | كتاب | a root | Pass | Pass | Pass |
+| 171 | kitabu | a noun class | Pass | Pass | Pass |
+| 172 | siéger | é becomes è before a silent ending: je siège → g becomes ge before a or o: nous siégeons | Pass | Pass | Pass |
+| 173 | payer | y can become i before a silent ending: je paie, je paye, je paierai, je payerai | Pass | Pass | Pass |
+| 174 | by the way | usually at the start or the end of a sentence, set off by commas | Pass | Pass | Pass |
+| 175 | resfriado | usually with estar | Pass | Pass | Pass |
+| 176 | atypically | sometimes at the start of a sentence | Pass | Pass | Pass |
+| 177 | contralto | also feminine | Pass | Pass | Pass |
+| 178 | après | borrowed from French | Pass | Pass | Pass |
+| 179 | Tempo | originally a trademark | Pass | Pass | Pass |
 
 ## Writer schema fields
 
 Tested fields point to a lookup and API assertion paired with checks on both clients. Unsupported includes missing test examples as well as missing product support. Each reason identifies which applies.
 
-### Tested (137)
+### Tested (159)
 
 | Schema field | Evidence or reason |
 |---|---|
@@ -242,25 +260,34 @@ Tested fields point to a lookup and API assertion paired with checks on both cli
 | `lexeme.grammar.classifier` | 電話 / lexemes.0.grammar.classifier |
 | `lexeme.grammar.comparable` | southwest / lexemes.0.grammar.comparable |
 | `lexeme.grammar.conjugation` | 行く / lexemes.0.grammar.conjugation |
+| `lexeme.grammar.copula` | resfriado / lexemes.0.grammar.copula |
 | `lexeme.grammar.countability` | вид / lexemes.0.grammar.countability |
 | `lexeme.grammar.declension` | вид / lexemes.0.grammar.declension |
 | `lexeme.grammar.gender` | gosse / lexemes.0.grammar.gender |
+| `lexeme.grammar.gender_also` | Event / lexemes.0.grammar.gender_also |
 | `lexeme.grammar.initial` | heureusement / lexemes.0.grammar.initial |
 | `lexeme.grammar.invariable` | au-dessus de / lexemes.0.grammar.invariable |
 | `lexeme.grammar.irregular` | treiben / lexemes.0.grammar.irregular |
+| `lexeme.grammar.italics` | app / lexemes.0.grammar.italics |
+| `lexeme.grammar.loan` | app / lexemes.0.grammar.loan |
 | `lexeme.grammar.mainly` | gosse / lexemes.1.grammar.mainly |
 | `lexeme.grammar.note` | au-dessus de / lexemes.0.grammar.note |
 | `lexeme.grammar.noun_class` | kitabu / lexemes.0.grammar.noun_class |
 | `lexeme.grammar.number` | gosse / lexemes.1.grammar.number |
 | `lexeme.grammar.often` | base on / lexemes.0.grammar.often |
+| `lexeme.grammar.parenthetical` | by the way / lexemes.0.grammar.parenthetical |
 | `lexeme.grammar.placement` | su / lexemes.0.grammar.placement |
 | `lexeme.grammar.plural_class` | Kraft / lexemes.1.grammar.plural_class |
 | `lexeme.grammar.position` | southwest / lexemes.0.grammar.position |
 | `lexeme.grammar.reflexive` | absent / lexemes.2.grammar.reflexive |
+| `lexeme.grammar.respelling` | spam / lexemes.1.grammar.respelling |
 | `lexeme.grammar.root` | كتاب / lexemes.0.grammar.root |
+| `lexeme.grammar.sentence_place` | by the way / lexemes.0.grammar.sentence_place |
 | `lexeme.grammar.separable` | übergeben / lexemes.1.grammar.separable |
 | `lexeme.grammar.separable_prefix` | übergeben / lexemes.1.grammar.separable_prefix |
+| `lexeme.grammar.sometimes` | app / lexemes.0.grammar.sometimes |
 | `lexeme.grammar.suru` | 安心 / lexemes.1.grammar.suru |
+| `lexeme.grammar.trademark` | spam / lexemes.2.grammar.trademark |
 | `lexeme.grammar.used_in` | base on / lexemes.0.grammar.used_in |
 | `lexeme.grammar.valency` | treiben / lexemes.0.grammar.valency |
 | `lexeme.kind` | don't / lexemes.0.kind |
@@ -285,6 +312,12 @@ Tested fields point to a lookup and API assertion paired with checks on both cli
 | `relation.senses` | au-dessus de / lexemes.0.relations.1.senses |
 | `relation.type` | awful / lexemes.0.relations.0.type |
 | `relation.why` | au-dessus de / lexemes.0.relations.0.why |
+| `respelling.before` | siéger / lexemes.0.grammar.respelling.1.before |
+| `respelling.change` | spam / lexemes.1.grammar.respelling.0.change |
+| `respelling.examples` | spam / lexemes.1.grammar.respelling.0.examples |
+| `respelling.optional` | payer / lexemes.0.grammar.respelling.0.optional |
+| `respelling.to` | spam / lexemes.1.grammar.respelling.0.to |
+| `respelling.when` | siéger / lexemes.0.grammar.respelling.0.when |
 | `sense.antonyms` | awful / senses.0.antonyms |
 | `sense.antonyms.lemma` | awful / senses.0.antonyms.0 |
 | `sense.antonyms.pos` | awful / senses.0.antonymPartsOfSpeech.0 |
@@ -298,15 +331,22 @@ Tested fields point to a lookup and API assertion paired with checks on both cli
 | `sense.grammar.article` | waste / senses.2.grammar.article |
 | `sense.grammar.auxiliary` | treiben / senses.2.grammar.auxiliary |
 | `sense.grammar.comparable` | unequal / senses.1.grammar.comparable |
+| `sense.grammar.copula` | rico / senses.1.grammar.copula |
 | `sense.grammar.countability` | Kraft / senses.3.grammar.countability |
+| `sense.grammar.gender_also` | contralto / senses.1.grammar.gender_also |
+| `sense.grammar.loan` | après / senses.0.grammar.loan |
 | `sense.grammar.mainly` | waste / senses.6.grammar.mainly |
 | `sense.grammar.note` | awful / senses.4.grammar.note |
 | `sense.grammar.number` | Kraft / senses.5.grammar.number |
 | `sense.grammar.often` | waste / senses.2.grammar.often |
+| `sense.grammar.parenthetical` | unfortunately / senses.0.grammar.parenthetical |
 | `sense.grammar.placement` | enow / senses.0.grammar.placement |
 | `sense.grammar.position` | awful / senses.1.grammar.position |
 | `sense.grammar.reflexive` | push forward / senses.3.grammar.reflexive |
+| `sense.grammar.sentence_place` | unfortunately / senses.0.grammar.sentence_place |
+| `sense.grammar.sometimes` | atypically / senses.0.grammar.sometimes |
 | `sense.grammar.suru` | 電話 / senses.1.grammar.suru |
+| `sense.grammar.trademark` | Tempo / senses.2.grammar.trademark |
 | `sense.grammar.used_in` | waste / senses.6.grammar.used_in |
 | `sense.grammar.valency` | übergeben / senses.2.grammar.valency |
 | `sense.labels` | awful / senses.3.labels.time |
