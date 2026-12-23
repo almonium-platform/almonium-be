@@ -18,6 +18,8 @@ import com.almonium.analyzer.analyzer.service.DiscoverLookupService;
 import com.almonium.analyzer.analyzer.service.FrequencyService;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.auth.common.service.CurrentMember;
+import com.almonium.learning.book.dto.response.BookExamplesResponse;
+import com.almonium.learning.book.service.BookExampleService;
 import com.almonium.learning.book.service.StudioClient;
 import com.almonium.learning.lexicon.dto.response.LexiconMiss;
 import com.almonium.learning.lexicon.dto.response.LexiconSuggestion;
@@ -51,13 +53,51 @@ class DiscoverControllerTest {
     @Mock
     com.almonium.subscription.service.EffectiveAccessService access;
 
+    @Mock
+    BookExampleService bookExamples;
+
     MockMvc mvc;
 
     @BeforeEach
     void setUp() {
         mvc = MockMvcBuilders.standaloneSetup(
-                        new DiscoverController(frequencyService, lookupService, studio, member, access))
+                        new DiscoverController(frequencyService, lookupService, studio, member, access, bookExamples))
                 .build();
+    }
+
+    @Test
+    void anyoneReadsBookExamplesGroupedBySense() throws Exception {
+        var edition = new BookExamplesResponse.Edition(
+                "dubliners-en-original-b1",
+                "Dubliners",
+                "James Joyce",
+                com.almonium.analyzer.analyzer.model.enums.CEFR.B1,
+                "adaptation");
+        var example = new BookExamplesResponse.Example(
+                "We lay on the bank for some time without speaking.", 15, 19, 3, edition);
+        when(bookExamples.examplesFor(Language.EN, "bank"))
+                .thenReturn(new BookExamplesResponse(
+                        "bank",
+                        Language.EN,
+                        List.of(new BookExamplesResponse.Sense(
+                                "0b7c1f0e-5a4b-4c7d-8e9f-0a1b2c3d4e5f", List.of(example)))));
+
+        mvc.perform(get("/public/discover/examples/EN").param("entry", "bank"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.entry").value("bank"))
+                .andExpect(jsonPath("$.language").value("EN"))
+                .andExpect(jsonPath("$.senses[0].senseKey").value("0b7c1f0e-5a4b-4c7d-8e9f-0a1b2c3d4e5f"))
+                .andExpect(jsonPath("$.senses[0].examples[0].text")
+                        .value("We lay on the bank for some time without speaking."))
+                .andExpect(jsonPath("$.senses[0].examples[0].wordStart").value(15))
+                .andExpect(jsonPath("$.senses[0].examples[0].wordEnd").value(19))
+                .andExpect(jsonPath("$.senses[0].examples[0].chapterSequence").value(3))
+                .andExpect(jsonPath("$.senses[0].examples[0].book.editionSlug").value("dubliners-en-original-b1"))
+                .andExpect(jsonPath("$.senses[0].examples[0].book.title").value("Dubliners"))
+                .andExpect(jsonPath("$.senses[0].examples[0].book.author").value("James Joyce"))
+                .andExpect(jsonPath("$.senses[0].examples[0].book.cefrLevel").value("B1"))
+                .andExpect(jsonPath("$.senses[0].examples[0].book.editionType").value("adaptation"));
+        verifyNoInteractions(member, access, studio);
     }
 
     @Test

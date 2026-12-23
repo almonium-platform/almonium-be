@@ -8,6 +8,8 @@ import com.almonium.learning.book.dto.response.ProcessorTranslationEstimate;
 import com.almonium.learning.book.dto.response.ProcessorTranslationStatus;
 import com.almonium.learning.book.dto.response.StoredFile;
 import java.math.BigDecimal;
+import java.net.URI;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -17,7 +19,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
-import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.HttpEntity;
@@ -26,6 +28,7 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
@@ -37,10 +40,14 @@ import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.util.UriComponentsBuilder;
 import tools.jackson.databind.JsonNode;
 
+@Slf4j
 @Service
-@RequiredArgsConstructor
 public class StudioClient {
+    /** A reader's open dictionary sheet waits for the book examples, so Studio gets this long and no longer. */
+    private static final Duration EXAMPLES_TIMEOUT = Duration.ofSeconds(3);
+
     private final RestTemplate restTemplate;
+    private final RestTemplate hurried;
 
     @Value("${app.books.studio-url}")
     private String studioUrl;
@@ -55,6 +62,17 @@ public class StudioClient {
      */
     @Value("${app.books.read-only:false}")
     private boolean readOnly;
+
+    public StudioClient(RestTemplate restTemplate) {
+        this.restTemplate = restTemplate;
+        SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
+        factory.setConnectTimeout(EXAMPLES_TIMEOUT);
+        factory.setReadTimeout(EXAMPLES_TIMEOUT);
+        this.hurried = new RestTemplate(factory);
+        // The same JSON reading as every other Studio call.
+        var converters = restTemplate.getMessageConverters();
+        if (converters != null && !converters.isEmpty()) this.hurried.setMessageConverters(converters);
+    }
 
     public void createPrivateImport(
             UUID importId,
@@ -147,6 +165,74 @@ public class StudioClient {
         } catch (RestClientException exception) {
             throw new ApiIntegrationException("studio resolution unavailable", exception);
         }
+    }
+
+    /**
+     * One sentence of a published book that shows a word, as Studio picked it: the dictionary sense it shows, where
+     * it stands, the looked-up form's code-point offsets in {@code text} (end exclusive), whether a learner can
+     * follow it alone, and how good an example Studio's free rules think it is.
+     */
+    public record BookSentence(
+            String senseKey,
+            String editionSlug,
+            int chapterSequence,
+            String text,
+            int wordStart,
+            int wordEnd,
+            boolean clear,
+            double score) {}
+
+    /**
+     * The book sentences Studio keeps for a word, in its order. Discover shows them beside a sheet that is already
+     * open, so a Studio that is slow, down, answering nonsense or not yet serving this route is an empty list and
+     * never an error. A row that lacks a field or whose offsets fall outside its text is left out.
+     */
+    public List<BookSentence> bookSentences(Language language, String word) {
+        URI url = UriComponentsBuilder.fromUriString(studioUrl + "/public/examples/")
+                .queryParam("language", "{language}")
+                .queryParam("word", "{word}")
+                .encode()
+                .buildAndExpand(processorCode(language), word)
+                .toUri();
+        JsonNode body;
+        try {
+            body = hurried.exchange(url, HttpMethod.GET, null, JsonNode.class).getBody();
+        } catch (HttpClientErrorException.NotFound notServed) {
+            log.debug("Studio has no book examples route or none for this {} word", language);
+            return List.of();
+        } catch (RestClientException unavailable) {
+            log.warn("Studio gave no book examples for a {} word: {}", language, unavailable.getMessage());
+            return List.of();
+        }
+        if (body == null || !body.path("examples").isArray()) {
+            log.warn("Studio answered the book examples request for a {} word with no list", language);
+            return List.of();
+        }
+        List<BookSentence> sentences = new ArrayList<>();
+        for (JsonNode row : body.path("examples")) {
+            String senseKey = row.path("senseKey").asString("");
+            String editionSlug = row.path("editionSlug").asString("");
+            String text = row.path("text").asString("");
+            int chapter = row.path("chapterSequence").asInt(-1);
+            int start = row.path("wordStart").asInt(-1);
+            int end = row.path("wordEnd").asInt(-1);
+            if (senseKey.isBlank()
+                    || editionSlug.isBlank()
+                    || chapter < 0
+                    || start < 0
+                    || end <= start
+                    || end > text.codePointCount(0, text.length())) continue;
+            sentences.add(new BookSentence(
+                    senseKey,
+                    editionSlug,
+                    chapter,
+                    text,
+                    start,
+                    end,
+                    row.path("clear").asBoolean(false),
+                    row.path("score").asDouble(0)));
+        }
+        return sentences;
     }
 
     /** The processor speaks lower-case ISO 639-1 codes. */

@@ -62,7 +62,8 @@ class DiscoverTourTest {
                                 lookup,
                                 mock(StudioClient.class),
                                 mock(CurrentMember.class),
-                                mock(EffectiveAccessService.class)),
+                                mock(EffectiveAccessService.class),
+                                mock(com.almonium.learning.book.service.BookExampleService.class)),
                         new LexiconOpenController(dictionary))
                 .build();
         var rows = json.readTree(Files.readString(dir.resolve("rows.json")));

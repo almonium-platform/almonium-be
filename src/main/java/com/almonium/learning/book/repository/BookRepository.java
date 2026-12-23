@@ -1,5 +1,6 @@
 package com.almonium.learning.book.repository;
 
+import com.almonium.analyzer.analyzer.model.enums.CEFR;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.learning.book.model.entity.Book;
 import com.almonium.learning.book.model.entity.BookDetailsProjection;
@@ -28,6 +29,17 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
     record ShelfEdition(String workSlug, String editionSlug, String title, Language language) {}
 
     List<ShelfEdition> findDistinctByWorkSlugIn(Collection<String> workSlugs);
+
+    /** What Discover says about the book a sentence comes from, and the work the rights check needs. */
+    record ExampleEdition(
+            String editionSlug, String workSlug, String title, String author, CEFR cefrLevel, String editionType) {
+        public boolean translation() {
+            return "machine_translation".equals(editionType) || "human_translation".equals(editionType);
+        }
+    }
+
+    /** One query for every edition asked for; withdrawn and unknown slugs are simply absent. */
+    List<ExampleEdition> findExampleEditionsByEditionSlugIn(Collection<String> editionSlugs);
 
     /** Every edition of a work, whatever its language; the caller matches the author. */
     List<Book> findByWorkSlug(String workSlug);

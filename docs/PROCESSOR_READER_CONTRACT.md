@@ -299,3 +299,51 @@ Brazil, "está a fazer" in Portugal) and says the one it clearly is; one that go
 null. What Studio writes in Portuguese is Brazilian, and a level follows its author. Clients show
 the label ("Brazilian Portuguese", "European Portuguese") where they show the English one.
 `spellingUpdated` is never sent with it: a Portuguese original is not respelled.
+
+## Book sentences as dictionary examples (2026-12-24)
+
+Studio picks sentences from published books and tags each with the dictionary meaning it shows
+(`docs/BOOK_EXAMPLES.md` there). Studio keeps them. The backend stores none: it asks for a word
+when a reader looks it up, keeps the books this reader may open, and answers the clients.
+
+**What the backend asks Studio** (`StudioClient.bookSentences`, public, no secret):
+`GET /public/examples/?language=<lower-case ISO code>&word=<the entry as typed, trimmed>`
+
+```json
+{"language": "en", "word": "bank", "examples": [
+  {"senseKey": "<uuid>", "editionSlug": "dubliners-en-original-b1", "chapterSequence": 3,
+   "blockId": "b-000123", "text": "We lay on the bank for some time without speaking.",
+   "wordStart": 15, "wordEnd": 19, "clear": true, "score": 0.97}]}
+```
+
+`wordStart` and `wordEnd` are code-point offsets of the looked-up form in `text`, end exclusive.
+`clear` says a learner can follow the sentence alone; `score` is Studio's own, higher is better.
+The backend waits three seconds (`StudioClient.EXAMPLES_TIMEOUT`). A timeout, a 4xx, a 5xx or a
+body it cannot read counts as no examples; a 404 is logged at debug, since a Studio that has not
+released the route answers so. A row without a sense, an edition or offsets inside its text is
+left out. An entry longer than 100 characters (`BookExampleService.LONGEST_ENTRY`) is not asked.
+
+**What the clients get:** `GET /public/discover/examples/{lang}?entry=<word>`, no sign-in, always
+200.
+
+```json
+{"entry": "bank", "language": "EN", "senses": [
+  {"senseKey": "<uuid>", "examples": [
+    {"text": "We lay on the bank for some time without speaking.", "wordStart": 15, "wordEnd": 19,
+     "chapterSequence": 3,
+     "book": {"editionSlug": "dubliners-en-original-b1", "title": "Dubliners",
+              "author": "James Joyce", "cefrLevel": "B1", "editionType": "adaptation"}}]}]}
+```
+
+`senseKey` is the `key` of a sense on the lookup sheet (`/public/discover/lookup`, `senses[].key`).
+The rules, in `BookExampleService`:
+
+- An example stays only when its `editionSlug` is a published, not withdrawn book whose work the
+  reader's country may read (`ReadingRights`, the check `GET /public/books/{slug}/text` makes).
+  All the books are read in one query. Studio leaves private imports out; this is the second lock.
+- Title, author, level and edition type come from the backend's book, not from Studio.
+- Within a meaning: `clear` sentences first, then editions that are not translations (machine or
+  human), then the higher `score`. One sentence a work, three a meaning
+  (`EXAMPLES_PER_SENSE`).
+- Meanings come in the order Studio's rows first name them. A meaning left with no sentence is
+  absent, and no examples at all is `"senses": []`.

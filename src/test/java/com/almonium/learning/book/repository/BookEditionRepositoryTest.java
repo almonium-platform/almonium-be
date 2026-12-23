@@ -222,6 +222,29 @@ class BookEditionRepositoryTest {
         assertThat(details(adaptation, UUID.randomUUID()).getSpellingUpdated()).isFalse();
     }
 
+    @Test
+    void namesTheEditionsOfBookExamplesAndLeavesOutWithdrawnAndUnknownOnes() {
+        Book original = edition("novel-original", Language.EN, CEFR.C1, null);
+        edition("novel-b1", Language.EN, CEFR.B1, original);
+        Book german = edition("novel-de", Language.DE, CEFR.C1, original);
+        german.setEditionType("machine_translation");
+        Book withdrawn = edition("novel-uk", Language.UK, CEFR.C1, original);
+        withdrawn.setWithdrawnAt(Instant.now());
+        entityManager.flush();
+        entityManager.clear();
+
+        var editions = books.findExampleEditionsByEditionSlugIn(
+                Set.of("novel-b1", "novel-de", "novel-uk", "a-private-import", "novel-original"));
+
+        assertThat(editions)
+                .extracting("editionSlug", "workSlug", "title", "author", "cefrLevel", "editionType", "translation")
+                .containsExactlyInAnyOrder(
+                        tuple("novel-original", "novel", "Novel", "Author", CEFR.C1, "original", false),
+                        tuple("novel-b1", "novel", "Novel", "Author", CEFR.B1, "adaptation", false),
+                        tuple("novel-de", "novel", "Novel", "Author", CEFR.C1, "machine_translation", true));
+        assertThat(books.findExampleEditionsByEditionSlugIn(Set.of())).isEmpty();
+    }
+
     private BookDetailsProjection details(Book book, UUID learner) {
         return books.findBookDtoById(book.getId(), learner).orElseThrow();
     }

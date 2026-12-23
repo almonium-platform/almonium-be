@@ -9,6 +9,8 @@ import com.almonium.analyzer.analyzer.service.FrequencyService;
 import com.almonium.analyzer.client.exception.ApiIntegrationException;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.auth.common.service.CurrentMember;
+import com.almonium.learning.book.dto.response.BookExamplesResponse;
+import com.almonium.learning.book.service.BookExampleService;
 import com.almonium.learning.book.service.StudioClient;
 import com.almonium.learning.lexicon.dto.response.Wanted;
 import com.almonium.subscription.service.EffectiveAccessService;
@@ -39,6 +41,7 @@ public class DiscoverController {
     StudioClient studio;
     CurrentMember member;
     EffectiveAccessService access;
+    BookExampleService bookExamples;
 
     public record Passage(String text, String entry) {
         String excerpt() {
@@ -114,6 +117,15 @@ public class DiscoverController {
             return ResponseEntity.ok(discoverLookupService.lookup(entry, context, lang, translationLang, false));
         }
         return ResponseEntity.ok(discoverLookupService.lookup(entry, context, lang, translationLang));
+    }
+
+    /**
+     * Sentences from books this reader may open that show the word, under the sense each one shows. Asked beside an
+     * open sheet: a Studio that does not answer is an empty list, never an error.
+     */
+    @GetMapping("/public/discover/examples/{lang}")
+    public ResponseEntity<BookExamplesResponse> examples(@PathVariable Language lang, @RequestParam String entry) {
+        return ResponseEntity.ok(bookExamples.examplesFor(lang, entry));
     }
 
     /**

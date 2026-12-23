@@ -299,6 +299,133 @@ class StudioClientTest {
         }
     }
 
+    @Test
+    void readsBookSentencesFromThePublicRouteAndLeavesOutRowsItCannotUse() throws Exception {
+        AtomicReference<String> asked = new AtomicReference<>();
+        AtomicReference<HttpHeaders> requestHeaders = new AtomicReference<>();
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/api/v1/public/examples/", exchange -> {
+            asked.set(exchange.getRequestURI().getRawPath() + "?"
+                    + exchange.getRequestURI().getRawQuery());
+            HttpHeaders headers = new HttpHeaders();
+            headers.putAll(exchange.getRequestHeaders());
+            requestHeaders.set(headers);
+            respond(exchange, 200, """
+                {"language": "de", "word": "Maß & Ziel", "examples": [
+                  {"senseKey": "0b7c1f0e-5a4b-4c7d-8e9f-0a1b2c3d4e5f", "editionSlug": "effi-briest-de-original",
+                   "chapterSequence": 3, "blockId": "b-000123", "text": "Sie kannte weder Maß & Ziel 😀 noch Ruhe.",
+                   "wordStart": 17, "wordEnd": 27, "clear": true, "score": 0.97},
+                  {"senseKey": "0b7c1f0e-5a4b-4c7d-8e9f-0a1b2c3d4e5f", "editionSlug": "effi-briest-de-original",
+                   "chapterSequence": 4, "text": "😀 Ziel", "wordStart": 2, "wordEnd": 6},
+                  {"senseKey": "", "editionSlug": "no-sense", "chapterSequence": 1, "text": "Maß",
+                   "wordStart": 0, "wordEnd": 3, "clear": true, "score": 0.9},
+                  {"senseKey": "0b7c1f0e-5a4b-4c7d-8e9f-0a1b2c3d4e5f", "chapterSequence": 1, "text": "Maß",
+                   "wordStart": 0, "wordEnd": 3, "clear": true, "score": 0.9},
+                  {"senseKey": "0b7c1f0e-5a4b-4c7d-8e9f-0a1b2c3d4e5f", "editionSlug": "past-the-end",
+                   "chapterSequence": 1, "text": "😀 Maß", "wordStart": 2, "wordEnd": 6, "clear": true, "score": 0.9},
+                  {"senseKey": "0b7c1f0e-5a4b-4c7d-8e9f-0a1b2c3d4e5f", "editionSlug": "no-offsets",
+                   "chapterSequence": 1, "text": "Maß", "clear": true, "score": 0.9},
+                  "not a row"
+                ]}
+                """);
+        });
+        server.start();
+
+        try {
+            var sentences = client(server).bookSentences(Language.DE, "Maß & Ziel");
+
+            // Encoded once: a word with a space, an ampersand or an umlaut arrives as one parameter.
+            assertThat(asked.get()).isEqualTo("/api/v1/public/examples/?language=de&word=Ma%C3%9F%20%26%20Ziel");
+            // A public route: the publisher's secret is not sent.
+            assertThat(requestHeaders.get().getFirst("X-Almonium-Studio-Secret"))
+                    .isNull();
+            assertThat(sentences)
+                    .containsExactly(
+                            new StudioClient.BookSentence(
+                                    "0b7c1f0e-5a4b-4c7d-8e9f-0a1b2c3d4e5f",
+                                    "effi-briest-de-original",
+                                    3,
+                                    "Sie kannte weder Maß & Ziel 😀 noch Ruhe.",
+                                    17,
+                                    27,
+                                    true,
+                                    0.97),
+                            // Offsets count code points, so the emoji is one; a row silent on clear and score
+                            // is neither.
+                            new StudioClient.BookSentence(
+                                    "0b7c1f0e-5a4b-4c7d-8e9f-0a1b2c3d4e5f",
+                                    "effi-briest-de-original",
+                                    4,
+                                    "😀 Ziel",
+                                    2,
+                                    6,
+                                    false,
+                                    0));
+        } finally {
+            server.stop(0);
+        }
+    }
+
+    @Test
+    void aStudioThatDoesNotServeBookSentencesIsAnEmptyListNotAnError() throws Exception {
+        AtomicReference<Integer> status = new AtomicReference<>(404);
+        AtomicReference<String> answer = new AtomicReference<>("{\"detail\": \"Not found.\"}");
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/api/v1/public/examples/", exchange -> respond(exchange, status.get(), answer.get()));
+        server.start();
+
+        try {
+            StudioClient client = client(server);
+            // Until Studio releases the route it answers 404.
+            assertThat(client.bookSentences(Language.EN, "bank")).isEmpty();
+            status.set(400);
+            assertThat(client.bookSentences(Language.EN, "bank")).isEmpty();
+            status.set(503);
+            assertThat(client.bookSentences(Language.EN, "bank")).isEmpty();
+            status.set(200);
+            answer.set("{\"examples\": [");
+            assertThat(client.bookSentences(Language.EN, "bank")).isEmpty();
+            answer.set("{\"language\": \"en\", \"word\": \"bank\"}");
+            assertThat(client.bookSentences(Language.EN, "bank")).isEmpty();
+            answer.set("[]");
+            assertThat(client.bookSentences(Language.EN, "bank")).isEmpty();
+            answer.set("{\"examples\": []}");
+            assertThat(client.bookSentences(Language.EN, "bank")).isEmpty();
+        } finally {
+            server.stop(0);
+        }
+        // Nobody listening at all.
+        assertThat(client(server).bookSentences(Language.EN, "bank")).isEmpty();
+    }
+
+    @Test
+    void doesNotWaitLongForBookSentences() throws Exception {
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        java.util.concurrent.CountDownLatch released = new java.util.concurrent.CountDownLatch(1);
+        server.createContext("/api/v1/public/examples/", exchange -> {
+            try {
+                released.await(20, java.util.concurrent.TimeUnit.SECONDS);
+            } catch (InterruptedException interrupted) {
+                Thread.currentThread().interrupt();
+            }
+            respond(exchange, 200, "{\"examples\": []}");
+        });
+        server.setExecutor(java.util.concurrent.Executors.newSingleThreadExecutor());
+        server.start();
+
+        try {
+            StudioClient client = client(server);
+            long started = System.nanoTime();
+            assertThat(client.bookSentences(Language.EN, "bank")).isEmpty();
+            // Three seconds, where every other Studio call waits fifteen.
+            assertThat(java.time.Duration.ofNanos(System.nanoTime() - started))
+                    .isBetween(java.time.Duration.ofSeconds(2), java.time.Duration.ofSeconds(6));
+        } finally {
+            released.countDown();
+            server.stop(0);
+        }
+    }
+
     private static StudioClient client(HttpServer server) {
         RestTemplate restTemplate =
                 new com.almonium.config.RestTemplateConfig().restTemplate(new RestTemplateBuilder());
