@@ -97,9 +97,37 @@ diagnose → re-encounter.
 
 ## P2 — Acquisition and content
 
+### How the products work together
+
+Someone who finds Almonium through search should get a useful answer even
+if they never create an account. Build each product around what brought
+the visitor here. Offer a next step that follows from what they just learned.
+
+| Product | What brought me here | A useful next step |
+|---|---|---|
+| Dictionary | What does this word mean? | Hear it pronounced or read a passage that uses it in this sense. |
+| Summaries | What happened in this chapter? | Open the chapter and read the scene. |
+| Library | Where can I find this book? | Choose an edition I can read or request an eligible original. |
+| Reader | How can I read this in another language? | Try a simpler level, compare a translation or look up a word in context. |
+| Cards | How can I remember what I learned? | Review the word and revisit the sentence where I found it. |
+| Lexicon API | Can I use this dictionary in my own product? | Inspect a real response and check language coverage and pricing. |
+
+Reuse the same books, passages and dictionary entries across products.
+A student who finds a summary of *A Christmas Carol* can open the scene
+where Marley appears, look up *humbug* and save the word for review.
+Someone who starts with *humbug* can follow a dictionary example back to
+that same chapter. Keep the chapter and word sense intact in both directions.
+
+Use Search Console queries and internal searches to find unanswered questions.
+Track which summaries and examples lead to reading, which words readers save
+and which books they request. Use that evidence to prioritize Studio's next
+entries, summaries, adaptations and translations.
+
+### Acquisition and content tasks
+
 | # | Task | Effort | Notes |
 |---|------|--------|-------|
-| 2.1 | Server-rendered public parallel-text pages | L | An Angular SPA will not rank reliably. Static-generate or SSR these. One page per book, one per chapter. Full text, no login wall. This is your only acquisition channel that scales without you. Plan, trigger and the browser-only code to audit: `almonium-fe/docs/SEO.md` step 5. |
+| 2.1 | Server-rendered public parallel-text pages | L | An Angular SPA will not rank reliably. Static-generate or SSR these. One page per book, one per chapter. Full text, no login wall. Plan, trigger and the browser-only code to audit: `almonium-fe/docs/SEO.md` step 5. |
 | 2.2 | ~~Sitemap, canonical URLs, schema.org Book markup~~ | S | Done 2026-09-24: `/sitemap.xml` (books and chapters), robots.txt, staging noindex, canonical and Book/Chapter JSON-LD. Search Console setup and the follow-ups are in `almonium-fe/docs/SEO.md`. |
 | 2.3 | Auto-generated “50 useful words from *Book*” pages | M | The Python processor publishes a versioned artifact containing ranked lemmas, counts, chapter dispersion, `wordfreq` provenance, and source occurrences. The backend stores/serves the projection and owns the SSR SEO route; it must not independently tokenize the book or recalculate frequency. |
 | 2.4 | Shareable/forkable word packs with public preview | M | Recipient previews without an account, imports selected items. Acquisition loop that needs no social graph. |
