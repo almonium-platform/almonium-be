@@ -305,3 +305,14 @@ Tests: unit tests for key normalization and single-flight, a Testcontainers test
 - [ ] **Free-text audio at all in v1.** Headword and example audio bounds the cache; sentence-paste audio is the unbounded path. Ship without it, or ship it metered with eviction.
 - [ ] **Premium free-text allowance.** 50,000 characters a month is a placeholder; it maps to about 600 sentences.
 - [ ] **Order against canonical entries.** Text-keyed audio can ship before feature 2; id-keyed audio is cleaner. Text-keyed first means one migration later that reattaches clips to senses by normalized text.
+
+### Studio demand dashboard
+
+Studio staff can open Operations → Demand. Studio signs a read-only POST to
+`/internal/studio/discover-demand` on the primary product API using the existing Studio
+signature. The body specifies days (1, 7, 30 or 90 UTC calendar days including today),
+language (upper-case code or empty), outcome, repeated and page (one-based).
+The daily overview covers all languages so Studio can populate its picker. Only the ranking
+uses the outcome and repeated filters. Each row counts distinct miss requesters across the
+whole window and reports the latest observed outcome, including a subsequent dictionary
+answer. It makes no fresh lookups. The API returns 50 expressions per page and no requester keys.
