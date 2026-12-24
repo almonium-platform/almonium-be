@@ -12,11 +12,13 @@ import java.util.UUID;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -42,13 +44,19 @@ public class BookController {
 
     @GetMapping("/{bookId}/parallel/{language}")
     public ResponseEntity<byte[]> getParallelBook(
-            @Auth User user, @PathVariable Language language, @PathVariable UUID bookId) {
-        return ResponseEntity.ok(bookService.getParallelBook(user, language, bookId));
+            @Auth User user,
+            @PathVariable Language language,
+            @PathVariable UUID bookId,
+            @RequestHeader(value = HttpHeaders.ACCEPT_ENCODING, required = false) String encodings) {
+        return BookTextResponse.of(bookService.getParallelBook(user, language, bookId), encodings);
     }
 
     @GetMapping("/{bookId}/text")
-    public ResponseEntity<byte[]> getText(@Auth User user, @PathVariable UUID bookId) {
-        return ResponseEntity.ok(bookService.getText(user, bookId));
+    public ResponseEntity<byte[]> getText(
+            @Auth User user,
+            @PathVariable UUID bookId,
+            @RequestHeader(value = HttpHeaders.ACCEPT_ENCODING, required = false) String encodings) {
+        return BookTextResponse.of(bookService.getText(user, bookId), encodings);
     }
 
     @PostMapping("/{bookId}/language/{language}/favorite")

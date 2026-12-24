@@ -109,7 +109,7 @@ class PublishedBookContentServiceTest {
                     """.formatted(mapping));
             when(restTemplate.getForObject(anyString(), eq(JsonNode.class), any(Object[].class)))
                     .thenReturn(payload);
-            String html = new String(service.parallelTextFor(new Book(), new Book()), StandardCharsets.UTF_8);
+            String html = new String(service.parallelTextFor("edition", "companion"), StandardCharsets.UTF_8);
             assertThat(html).contains("Rain.", "Light.").doesNotContain("data-alignment");
         }
     }
@@ -126,7 +126,7 @@ class PublishedBookContentServiceTest {
                 """);
         when(restTemplate.getForObject(anyString(), eq(JsonNode.class), any(Object[].class)))
                 .thenReturn(payload);
-        assertThat(new String(service.parallelTextFor(new Book(), new Book()), StandardCharsets.UTF_8))
+        assertThat(new String(service.parallelTextFor("edition", "companion"), StandardCharsets.UTF_8))
                 .contains("Rain.", "Light.")
                 .doesNotContain("data-alignment");
     }
@@ -168,7 +168,7 @@ class PublishedBookContentServiceTest {
         Book book = new Book();
         book.setEditionSlug("stored-book-en");
 
-        String html = new String(service.textFor(book), StandardCharsets.UTF_8);
+        String html = new String(service.textFor(book.getEditionSlug()), StandardCharsets.UTF_8);
 
         assertThat(html)
                 .isEqualTo(
@@ -187,7 +187,7 @@ class PublishedBookContentServiceTest {
         Book book = new Book();
         book.setEditionSlug("stored-book-en");
 
-        String html = new String(service.textFor(book), StandardCharsets.UTF_8);
+        String html = new String(service.textFor(book.getEditionSlug()), StandardCharsets.UTF_8);
 
         assertThat(html)
                 .contains(
@@ -214,7 +214,7 @@ class PublishedBookContentServiceTest {
                 """, JsonNode[].class);
         when(restTemplate.getForObject(anyString(), eq(JsonNode[].class), any(Object[].class)))
                 .thenReturn(blocks);
-        assertThat(new String(service.textFor(new Book()), StandardCharsets.UTF_8))
+        assertThat(new String(service.textFor("edition"), StandardCharsets.UTF_8))
                 .contains("🙂 bow &amp; <span data-sense-id=\"12345678-1234-1234-1234-123456789abc\">bow</span>");
     }
 
@@ -232,7 +232,7 @@ class PublishedBookContentServiceTest {
                 """, JsonNode[].class);
         when(restTemplate.getForObject(anyString(), eq(JsonNode[].class), any(Object[].class)))
                 .thenReturn(blocks);
-        String html = new String(service.textFor(new Book()), StandardCharsets.UTF_8);
+        String html = new String(service.textFor("edition"), StandardCharsets.UTF_8);
         assertThat(html)
                 .contains(
                         "data-character-cast=\"[{&quot;name&quot;:&quot;Viktor &amp; &lt;friend&gt;&quot;",
@@ -257,7 +257,7 @@ class PublishedBookContentServiceTest {
                 """);
         when(restTemplate.getForObject(anyString(), eq(JsonNode.class), any(Object[].class)))
                 .thenReturn(payload);
-        assertThat(new String(service.parallelTextFor(new Book(), new Book()), StandardCharsets.UTF_8))
+        assertThat(new String(service.parallelTextFor("edition", "companion"), StandardCharsets.UTF_8))
                 .contains(
                         "data-character-cast=\"[{&quot;name&quot;:&quot;Віктор&quot;}]\"",
                         "data-alignment=\"12-1-0\"><span class=\"almonium-character\"",
@@ -274,7 +274,7 @@ class PublishedBookContentServiceTest {
                 """, JsonNode[].class);
         when(restTemplate.getForObject(anyString(), eq(JsonNode[].class), any(Object[].class)))
                 .thenReturn(blocks);
-        String html = new String(service.textFor(new Book()), StandardCharsets.UTF_8);
+        String html = new String(service.textFor("edition"), StandardCharsets.UTF_8);
         assertThat(html)
                 .contains("class=\"almonium-gloss\"", "data-gloss-note=\"An eagle&#39;s &lt;nest&gt; &amp; home.\"")
                 .contains(">eyry</span>")
@@ -295,7 +295,7 @@ class PublishedBookContentServiceTest {
                 """);
         when(restTemplate.getForObject(anyString(), eq(JsonNode.class), any(Object[].class)))
                 .thenReturn(payload);
-        String html = new String(service.parallelTextFor(new Book(), new Book()), StandardCharsets.UTF_8);
+        String html = new String(service.parallelTextFor("edition", "companion"), StandardCharsets.UTF_8);
         assertThat(html).contains("almonium-gloss", "An eagle&#39;s nest.", "data-alignment=\"1-1-0\"");
         assertThat(html.split("class=\"almonium-gloss\"", -1)).hasSize(2);
     }
@@ -316,7 +316,8 @@ class PublishedBookContentServiceTest {
         primary.setEditionSlug("adapted");
         Book secondary = new Book();
         secondary.setEditionSlug("original");
-        String html = new String(service.parallelTextFor(primary, secondary), StandardCharsets.UTF_8);
+        String html = new String(
+                service.parallelTextFor(primary.getEditionSlug(), secondary.getEditionSlug()), StandardCharsets.UTF_8);
         assertThat(html).contains("data-side=\"primary\"", "data-side=\"secondary\"", "😀 Rain.", "Light.");
         assertThat(html.split("data-alignment=\"11-2-0\"", -1)).hasSize(4);
     }
@@ -333,7 +334,7 @@ class PublishedBookContentServiceTest {
                 """);
         when(restTemplate.getForObject(anyString(), eq(JsonNode.class), any(Object[].class)))
                 .thenReturn(payload);
-        String html = new String(service.parallelTextFor(new Book(), new Book()), StandardCharsets.UTF_8);
+        String html = new String(service.parallelTextFor("edition", "companion"), StandardCharsets.UTF_8);
         assertThat(html.split("data-alignment=\"1-1-0\"", -1)).hasSize(3);
     }
 
@@ -349,7 +350,7 @@ class PublishedBookContentServiceTest {
                 """);
         when(restTemplate.getForObject(anyString(), eq(JsonNode.class), any(Object[].class)))
                 .thenReturn(payload);
-        String html = new String(service.parallelTextFor(new Book(), new Book()), StandardCharsets.UTF_8);
+        String html = new String(service.parallelTextFor("edition", "companion"), StandardCharsets.UTF_8);
         assertThat(html).contains("&lt;script&gt;", "Other.").doesNotContain("data-alignment", "<script>");
     }
 }

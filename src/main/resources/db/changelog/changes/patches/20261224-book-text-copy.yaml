@@ -1,0 +1,46 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261224-book-text-copy
+      author: claude
+      comment: >-
+        The backend's own copy of a book's page, so that a book opens when Studio is slow or away.
+        companion_slug is empty for a book on its own and names the second edition of a parallel
+        page. html is gzipped. checked_at is when Studio was last asked; nothing here is original,
+        so every row may be deleted at any time.
+      changes:
+        - createTable:
+            tableName: book_text_copy
+            columns:
+              - column:
+                  name: edition_slug
+                  type: text
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_book_text_copy
+              - column:
+                  name: companion_slug
+                  type: text
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_book_text_copy
+              - column:
+                  name: html
+                  type: bytea
+                  constraints:
+                    nullable: false
+              - column:
+                  name: etag
+                  type: varchar(64)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: checked_at
+                  type: timestamptz
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: book_text_copy
+            indexName: idx_book_text_copy_companion
+            columns:
+              - column:
+                  name: companion_slug

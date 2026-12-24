@@ -112,9 +112,9 @@ public class PublishedBookContentService {
         return response;
     }
 
-    public byte[] textFor(Book book) {
-        JsonNode[] blocks = restTemplate.getForObject(
-                studioUrl + "/public/editions/{slug}/blocks/", JsonNode[].class, book.getEditionSlug());
+    public byte[] textFor(String editionSlug) {
+        JsonNode[] blocks =
+                restTemplate.getForObject(studioUrl + "/public/editions/{slug}/blocks/", JsonNode[].class, editionSlug);
         if (blocks == null) {
             throw new IllegalStateException("Published edition has no content");
         }
@@ -165,14 +165,14 @@ public class PublishedBookContentService {
         return html.toString().getBytes(StandardCharsets.UTF_8);
     }
 
-    public byte[] parallelTextFor(Book primary, Book secondary) {
+    public byte[] parallelTextFor(String primarySlug, String secondarySlug) {
         JsonNode payload;
         try {
             payload = restTemplate.getForObject(
                     studioUrl + "/public/editions/{slug}/parallel/{otherSlug}/",
                     JsonNode.class,
-                    primary.getEditionSlug(),
-                    secondary.getEditionSlug());
+                    primarySlug,
+                    secondarySlug);
         } catch (HttpClientErrorException.NotFound unavailable) {
             throw new EntityNotFoundException("These editions do not have a published, compatible parallel text");
         }

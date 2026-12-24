@@ -9,6 +9,7 @@ import com.almonium.learning.book.dto.response.BookDetails;
 import com.almonium.learning.book.dto.response.BookDto;
 import com.almonium.learning.book.dto.response.BookLanguageVariant;
 import com.almonium.learning.book.dto.response.BookMiniDetails;
+import com.almonium.learning.book.dto.response.BookText;
 import com.almonium.learning.book.dto.response.BookshelfViewDto;
 import com.almonium.learning.book.dto.response.ChapterVocabulary;
 import com.almonium.learning.book.mapper.BookMapper;
@@ -50,6 +51,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class BookService {
     LearnerFinder learnerFinder;
     PublishedBookContentService publishedBookContentService;
+    BookTextCopies bookTextCopies;
 
     BookRepository bookRepository;
     UserRepository userRepository;
@@ -180,8 +182,8 @@ public class BookService {
         return details;
     }
 
-    public byte[] getPublicText(String editionSlug) {
-        return publishedBookContentService.textFor(getBookBySlug(editionSlug));
+    public BookText getPublicText(String editionSlug) {
+        return bookTextCopies.textFor(getBookBySlug(editionSlug).getEditionSlug());
     }
 
     public List<BookChapter> getPublicChapters(String editionSlug) {
@@ -192,12 +194,12 @@ public class BookService {
         return publishedBookContentService.vocabularyFor(getBookBySlug(editionSlug), sequence);
     }
 
-    public byte[] getPublicParallelBook(String editionSlug, Language language) {
+    public BookText getPublicParallelBook(String editionSlug, Language language) {
         Book primary = getBookBySlug(editionSlug);
         return parallelInLanguage(primary, language);
     }
 
-    private byte[] parallelInLanguage(Book primary, Language language) {
+    private BookText parallelInLanguage(Book primary, Language language) {
         Book secondary = variantsFor(primary).stream()
                 .filter(BookLanguageVariant::isAligned)
                 .filter(variant -> variant.getLanguage() == language)
@@ -207,17 +209,17 @@ public class BookService {
         if (primary.getId().equals(secondary.getId())) {
             throw new BadUserRequestActionException("This book is already in this language");
         }
-        return publishedBookContentService.parallelTextFor(primary, secondary);
+        return bookTextCopies.parallelTextFor(primary.getEditionSlug(), secondary.getEditionSlug());
     }
 
-    public byte[] getPublicParallelEdition(String editionSlug, String companionSlug) {
+    public BookText getPublicParallelEdition(String editionSlug, String companionSlug) {
         Book primary = getBookBySlug(editionSlug);
         Book secondary = getBookBySlug(companionSlug);
         if (primary.getId().equals(secondary.getId()) || !primary.getWorkSlug().equals(secondary.getWorkSlug())) {
             throw new BadUserRequestActionException("Choose a different edition of the same work");
         }
         // The processor remains authoritative for actual pair compatibility.
-        return publishedBookContentService.parallelTextFor(primary, secondary);
+        return bookTextCopies.parallelTextFor(primary.getEditionSlug(), secondary.getEditionSlug());
     }
 
     private boolean isTranslation(Book book) {
@@ -389,12 +391,12 @@ public class BookService {
         return details;
     }
 
-    public byte[] getText(User user, UUID bookId) {
+    public BookText getText(User user, UUID bookId) {
         Book book = getReadableBookById(bookId);
-        return publishedBookContentService.textFor(book);
+        return bookTextCopies.textFor(book.getEditionSlug());
     }
 
-    public byte[] getParallelBook(User user, Language language, UUID bookId) {
+    public BookText getParallelBook(User user, Language language, UUID bookId) {
         return parallelInLanguage(getReadableBookById(bookId), language);
     }
 }

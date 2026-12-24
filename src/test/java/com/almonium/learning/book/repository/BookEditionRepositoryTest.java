@@ -88,6 +88,7 @@ class BookEditionRepositoryTest {
         var service = new BookService(
                 finder,
                 content,
+                null,
                 books,
                 users,
                 null,

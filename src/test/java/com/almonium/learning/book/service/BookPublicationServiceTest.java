@@ -226,7 +226,7 @@ class BookPublicationServiceTest {
         ArgumentCaptor<Book> captor = ArgumentCaptor.forClass(Book.class);
         verify(bookRepository).save(captor.capture());
         verify(workRightsService).recompute("frankenstein");
-        verify(events).publishEvent(new BookPublicationChanged());
+        verify(events).publishEvent(new BookPublicationChanged(request.editionSlug(), false));
         Book book = captor.getValue();
         assertThat(book.getSourceHash()).isEqualTo("a".repeat(64));
         assertThat(book.getPublicationYear()).isEqualTo(1818);
@@ -359,7 +359,7 @@ class BookPublicationServiceTest {
         assertThat(response.withdrawn()).isTrue();
         assertThat(book.getWithdrawnAt()).isNotNull();
         verify(bookRepository).save(book);
-        verify(events).publishEvent(new BookPublicationChanged());
+        verify(events).publishEvent(new BookPublicationChanged("frankenstein-en", true));
     }
 
     @Test

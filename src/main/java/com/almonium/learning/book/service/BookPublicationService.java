@@ -77,7 +77,7 @@ public class BookPublicationService {
         }
         wantService.settlePublished(saved);
         workRightsService.recompute(saved.getWorkSlug());
-        events.publishEvent(new BookPublicationChanged());
+        events.publishEvent(new BookPublicationChanged(saved.getEditionSlug(), false));
         return new BookPublicationResponse(saved.getId());
     }
 
@@ -99,7 +99,7 @@ public class BookPublicationService {
         }
         book.setWithdrawnAt(Instant.now());
         bookRepository.save(book);
-        events.publishEvent(new BookPublicationChanged());
+        events.publishEvent(new BookPublicationChanged(book.getEditionSlug(), true));
         return new BookWithdrawalResponse(true, book.getId());
     }
 }

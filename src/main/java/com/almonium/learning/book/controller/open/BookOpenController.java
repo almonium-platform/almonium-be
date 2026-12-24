@@ -1,6 +1,7 @@
 package com.almonium.learning.book.controller.open;
 
 import com.almonium.analyzer.translator.model.enums.Language;
+import com.almonium.learning.book.controller.BookTextResponse;
 import com.almonium.learning.book.dto.response.BookChapter;
 import com.almonium.learning.book.dto.response.BookDetails;
 import com.almonium.learning.book.dto.response.BookDto;
@@ -11,9 +12,11 @@ import java.util.List;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -52,18 +55,25 @@ public class BookOpenController {
     }
 
     @GetMapping("/{editionSlug}/text")
-    public ResponseEntity<byte[]> getText(@PathVariable String editionSlug) {
-        return ResponseEntity.ok(bookService.getPublicText(editionSlug));
+    public ResponseEntity<byte[]> getText(
+            @PathVariable String editionSlug,
+            @RequestHeader(value = HttpHeaders.ACCEPT_ENCODING, required = false) String encodings) {
+        return BookTextResponse.of(bookService.getPublicText(editionSlug), encodings);
     }
 
     @GetMapping("/{editionSlug}/parallel/{language}")
-    public ResponseEntity<byte[]> getParallelText(@PathVariable String editionSlug, @PathVariable Language language) {
-        return ResponseEntity.ok(bookService.getPublicParallelBook(editionSlug, language));
+    public ResponseEntity<byte[]> getParallelText(
+            @PathVariable String editionSlug,
+            @PathVariable Language language,
+            @RequestHeader(value = HttpHeaders.ACCEPT_ENCODING, required = false) String encodings) {
+        return BookTextResponse.of(bookService.getPublicParallelBook(editionSlug, language), encodings);
     }
 
     @GetMapping("/{editionSlug}/parallel-edition/{companionSlug}")
     public ResponseEntity<byte[]> getParallelEdition(
-            @PathVariable String editionSlug, @PathVariable String companionSlug) {
-        return ResponseEntity.ok(bookService.getPublicParallelEdition(editionSlug, companionSlug));
+            @PathVariable String editionSlug,
+            @PathVariable String companionSlug,
+            @RequestHeader(value = HttpHeaders.ACCEPT_ENCODING, required = false) String encodings) {
+        return BookTextResponse.of(bookService.getPublicParallelEdition(editionSlug, companionSlug), encodings);
     }
 }

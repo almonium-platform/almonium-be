@@ -1,3 +1,3 @@
 package com.almonium.learning.book.service;
 
-record BookPublicationChanged() {}
+record BookPublicationChanged(String editionSlug, boolean withdrawn) {}

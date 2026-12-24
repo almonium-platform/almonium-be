@@ -166,6 +166,18 @@ sequences during a Studio outage. Each slot also rebuilds hourly to pick up
 other changes. The public sitemap response requires HTTP caches to revalidate
 before serving it again.
 
+**The backend keeps its own copy of every page a reader opens**
+(`book_text_copy`, 24 December 2026), so a book opens at once, and also when
+Studio is slow or away. The copy never decides who may read: withdrawal,
+country and pairing by work are checked first, from the backend's own tables.
+A publication refreshes the copies of that edition and of every parallel page it
+is on; a withdrawal deletes them. A page last checked more than five minutes ago
+is served as it stands and checked behind the reader, one book at a time. In
+production `BookTextCopyTask` also fills in books nobody has opened yet and checks
+each one daily. The browser may keep a page but must ask before using it
+(`ETag`, `no-cache`), so an unchanged book answers 304 without a body and a
+withdrawn one stops opening. The rows hold nothing original: delete them freely.
+
 ## Searching the shelf
 
 The public and learner shelves include `otherTitles` from published editions of

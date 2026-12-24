@@ -233,3 +233,5 @@ databaseChangeLog:
       file: db/changelog/changes/patches/20261223-discover-demand.yaml
   - include:
       file: db/changelog/changes/patches/20261223-discover-suggestion-evidence.yaml
+  - include:
+      file: db/changelog/changes/patches/20261224-book-text-copy.yaml

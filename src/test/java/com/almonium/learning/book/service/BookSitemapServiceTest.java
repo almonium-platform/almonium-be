@@ -93,7 +93,7 @@ class BookSitemapServiceTest {
         assertThat(service.sitemap()).doesNotContain("/books/new-book-de");
         assertThat(service.needsRefresh()).isFalse();
 
-        service.publicationChanged(new BookPublicationChanged());
+        service.publicationChanged(new BookPublicationChanged("frankenstein-en", false));
 
         assertThat(service.sitemap()).contains("/books/new-book-de<").doesNotContain("/books/new-book-de/");
         assertThat(service.needsRefresh()).isTrue();
@@ -113,7 +113,7 @@ class BookSitemapServiceTest {
                 .thenThrow(new ResourceAccessException("Read timed out"));
 
         assertThat(service.sitemap()).contains("/books/withdrawn-en/1<");
-        service.publicationChanged(new BookPublicationChanged());
+        service.publicationChanged(new BookPublicationChanged("frankenstein-en", false));
 
         assertThat(service.sitemap())
                 .contains("/books/alice-en/1<", "/books/new-book-de<")
