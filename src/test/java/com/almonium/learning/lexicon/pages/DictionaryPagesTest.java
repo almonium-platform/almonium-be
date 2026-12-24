@@ -4,8 +4,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.*;
 
+import com.almonium.analyzer.analyzer.model.enums.CEFR;
 import com.almonium.analyzer.client.exception.ApiIntegrationException;
 import com.almonium.config.properties.AppProperties;
+import com.almonium.learning.book.dto.response.BookExamplesResponse.Edition;
+import com.almonium.learning.book.dto.response.BookExamplesResponse.Example;
+import com.almonium.learning.book.dto.response.BookExamplesResponse.Sense;
+import com.almonium.learning.book.service.BookExampleService;
 import com.almonium.learning.lexicon.controller.open.DictionaryPageController;
 import com.almonium.learning.lexicon.door.Dictionary;
 import com.almonium.learning.lexicon.door.Dictionary.LanguageRevision;
@@ -20,6 +25,7 @@ import org.junit.jupiter.api.Test;
 import tools.jackson.databind.json.JsonMapper;
 
 class DictionaryPagesTest {
+    private final BookExampleService examples = mock(BookExampleService.class);
     private final Dictionary dictionary = mock(Dictionary.class);
     private final AppProperties app = new AppProperties();
     private final DictionaryIndex index = new DictionaryIndex(dictionary, app);
@@ -30,7 +36,7 @@ class DictionaryPagesTest {
     void setup() {
         app.setWebDomain("https://almonium.com");
         pages = new DictionaryPageController(
-                dictionary, index, new DictionaryPages(app, "https://lexicon.almonium.com/v1"));
+                dictionary, index, new DictionaryPages(app, "https://lexicon.almonium.com/v1"), examples);
     }
 
     @Test
@@ -126,6 +132,58 @@ class DictionaryPagesTest {
     }
 
     @Test
+    void placesEscapedLiteraryPassagesOnlyUnderTheirCurrentSenseAndLinksIntoTheReader() {
+        var entry = new JsonMapper().readValue("""
+            {"language":"en","text":"bank","lexemes":[{"homographNo":1,"lemma":"bank","pos":"NOUN","forms":[],
+             "pronunciations":[],"senses":[
+             {"position":1,"key":"12345678-1234-4321-8765-123456789abc","definition":"money"},
+             {"position":2,"key":"12345678-1234-4321-8765-123456789def","definition":"riverside"}],
+             "relations":[],"homophones":[]}]}
+            """, LexiconEntryResponse.class);
+        when(dictionary.publishedEntry("en", "bank")).thenReturn(Optional.of(entry));
+        var novel = new Edition("river-en-original", "A <River>", "A. Writer", CEFR.C1, "original");
+        var adapted = new Edition("book-en-b1", "Another book", "Not the adapter", CEFR.B1, "adaptation");
+        var translation = new Edition("tale-en", "Tale", "Not the translator", CEFR.B2, "human_translation");
+        when(examples.examplesForDictionary("en", "bank"))
+                .thenReturn(List.of(
+                        new Sense("obsolete", List.of(new Example("Stale quotation", 0, 5, 2, novel))),
+                        new Sense(
+                                "12345678-1234-4321-8765-123456789def",
+                                List.of(
+                                        new Example("𝒜 banks & <trees>.", 2, 7, 0, novel),
+                                        new Example("The bank.", 4, 8, 12, adapted),
+                                        new Example("Banks!", 0, 5, 3, translation)))));
+        var html = pages.entry("en", "bank").getBody();
+        assertThat(html)
+                .containsOnlyOnce("From books")
+                .containsSubsequence(
+                        "money",
+                        "riverside",
+                        "From books",
+                        "𝒜 </span><mark>banks</mark><span> &amp; &lt;trees&gt;.",
+                        "A &lt;River&gt;",
+                        "A. Writer",
+                        "/books/river-en-original/0?passage=%F0%9D%92%9C%20banks%20%26%20%3Ctrees%3E.",
+                        "Two more passages",
+                        "<mark>bank</mark>",
+                        "B1 adaptation",
+                        "/books/book-en-b1/12?passage=The%20bank.",
+                        "Translation",
+                        "/books/tale-en/3?passage=Banks%21")
+                .doesNotContain("Stale quotation", "Not the adapter", "Not the translator");
+        verify(examples).examplesForDictionary("en", "bank");
+    }
+
+    @Test
+    void passageQueryUsesTheReadersLimitInCodePoints() {
+        String text = "𝒜".repeat(300) + "extra";
+        var book = new Edition("river", "River", null, CEFR.C1, "original");
+        var passage = DictionaryPassage.from(new Example(text, 0, 1, 7, book));
+        assertThat(passage.word()).isEqualTo("𝒜");
+        assertThat(passage.link()).isEqualTo("/books/river/7?passage=" + "%F0%9D%92%9C".repeat(300));
+    }
+
+    @Test
     void rendersEscapedHtmlWithoutJavascriptOrLookupSideEffects() {
         var entry = new JsonMapper().readValue("""
             {"language":"en","text":"no","lexemes":[{"homographNo":1,"lemma":"no","pos":"INTJ","forms":[{"form":"noes"}],
@@ -135,6 +193,7 @@ class DictionaryPagesTest {
             """, LexiconEntryResponse.class);
         when(dictionary.publishedEntry("en", "no")).thenReturn(Optional.of(entry));
         assertThat(pages.entry("en", "no").getBody())
+                .doesNotContain("From books", "?passage=")
                 .contains(
                         "https://almonium.com/dictionary/en/no",
                         ">no</h1>",
@@ -149,5 +208,6 @@ class DictionaryPagesTest {
         verify(dictionary).publishedEntry("en", "no");
         verify(dictionary).publishedEntry("en", "noes");
         verifyNoMoreInteractions(dictionary);
+        verify(examples, never()).examplesForDictionary("en", "noes");
     }
 }

@@ -186,6 +186,38 @@ class BookExampleServiceTest {
         verify(studio, never()).bookSentences(any(), any());
     }
 
+    @Test
+    void publicDictionaryPrefersClearOriginalsAndOnlyUsesWorldwideEditions() {
+        studioAnswers(
+                "bank",
+                sentence(RIVER, "blocked", 1, true, 1.0),
+                sentence(RIVER, "level", 2, true, 0.95),
+                sentence(RIVER, "original", 3, true, 0.65),
+                sentence(RIVER, "other", 4, true, 0.7));
+        when(books.findWorldwideExampleEditions(anyCollection(), org.mockito.ArgumentMatchers.eq(Language.EN)))
+                .thenReturn(List.of(
+                        edition("level", "work-a", "adaptation"),
+                        edition("original", "work-a", "original"),
+                        edition("other", "work-b", "adaptation")));
+        var result = service.examplesForDictionary("en", "bank");
+        assertThat(result)
+                .singleElement()
+                .satisfies(sense -> assertThat(sense.examples())
+                        .extracting(example -> example.book().editionSlug())
+                        .containsExactly("original", "other"));
+        verifyNoInteractions(workRights);
+    }
+
+    @Test
+    void noBookLanguageOrUnavailableEditionChecksLeaveThePageWithoutQuotes() {
+        assertThat(service.examplesForDictionary("xyz", "bank")).isEmpty();
+        verifyNoInteractions(studio);
+        studioAnswers("bank", sentence(RIVER, "original", 3, true, 0.65));
+        when(books.findWorldwideExampleEditions(anyCollection(), any()))
+                .thenThrow(new org.springframework.dao.DataAccessResourceFailureException("offline"));
+        assertThat(service.examplesForDictionary("en", "bank")).isEmpty();
+    }
+
     private void studioAnswers(String word, BookSentence... sentences) {
         when(studio.bookSentences(any(), org.mockito.ArgumentMatchers.eq(word))).thenReturn(List.of(sentences));
     }

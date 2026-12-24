@@ -16,19 +16,23 @@ import java.util.Comparator;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
 
 /**
- * Book sentences that show a looked-up word, for Discover. Studio picks and keeps them; nothing is stored here.
+ * Book sentences that show a looked-up word, for Discover and the public dictionary. Studio picks and keeps them; nothing is stored here.
  * This keeps the ones from books this reader may open, puts the best first, and names each book from its own
  * record.
  */
+@Slf4j
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = PRIVATE, makeFinal = true)
@@ -41,17 +45,46 @@ public class BookExampleService {
     BookRepository books;
     ReadingRights rights;
 
-    // No transaction: the one query needs none, and a database connection must not wait on Studio.
+    private enum Audience {
+        READER,
+        PUBLIC_DICTIONARY
+    }
+
     public BookExamplesResponse examplesFor(Language language, String entry) {
         String word = entry == null ? "" : entry.strip();
-        if (word.isEmpty() || word.length() > LONGEST_ENTRY) {
-            return new BookExamplesResponse(word, language, List.of());
+        return new BookExamplesResponse(word, language, examples(language, word, Audience.READER));
+    }
+
+    /** A new Lexicon language may have no matching book language yet. The dictionary still stands alone. */
+    public List<Sense> examplesForDictionary(String code, String headword) {
+        Language language;
+        try {
+            language = Language.valueOf(code.toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException unknownLanguage) {
+            return List.of();
         }
+        try {
+            return examples(language, headword, Audience.PUBLIC_DICTIONARY);
+        } catch (DataAccessException unavailable) {
+            log.warn("Omitting dictionary passages because edition rights could not be checked", unavailable);
+            return List.of();
+        }
+    }
+
+    // No transaction: the one query needs none, and a database connection must not wait on Studio.
+    private List<Sense> examples(Language language, String word, Audience audience) {
+        if (word.isBlank() || word.length() > LONGEST_ENTRY) return List.of();
         List<BookSentence> sentences = studio.bookSentences(language, word);
-        if (sentences.isEmpty()) {
-            return new BookExamplesResponse(word, language, List.of());
-        }
-        Map<String, ExampleEdition> open = openEditions(sentences);
+        if (sentences.isEmpty()) return List.of();
+        Set<String> slugs = sentences.stream().map(BookSentence::editionSlug).collect(Collectors.toSet());
+        List<ExampleEdition> eligible =
+                switch (audience) {
+                    case READER ->
+                        rights.readable(books.findExampleEditionsByEditionSlugIn(slugs), ExampleEdition::workSlug);
+                    case PUBLIC_DICTIONARY -> books.findWorldwideExampleEditions(slugs, language);
+                };
+        var open = eligible.stream()
+                .collect(Collectors.toMap(ExampleEdition::editionSlug, Function.identity(), (first, same) -> first));
         Map<String, List<BookSentence>> bySense = new LinkedHashMap<>();
         for (BookSentence sentence : sentences) {
             if (open.containsKey(sentence.editionSlug())) {
@@ -59,25 +92,19 @@ public class BookExampleService {
                         .add(sentence);
             }
         }
-        List<Sense> senses = bySense.entrySet().stream()
-                .map(sense -> new Sense(sense.getKey(), best(sense.getValue(), open)))
+        return bySense.entrySet().stream()
+                .map(sense -> new Sense(sense.getKey(), best(sense.getValue(), open, audience)))
                 .toList();
-        return new BookExamplesResponse(word, language, senses);
-    }
-
-    /** The published editions among the sentences' books that the reader's country may read, by edition slug. */
-    private Map<String, ExampleEdition> openEditions(List<BookSentence> sentences) {
-        Set<String> slugs = sentences.stream().map(BookSentence::editionSlug).collect(Collectors.toSet());
-        return rights.readable(books.findExampleEditionsByEditionSlugIn(slugs), ExampleEdition::workSlug).stream()
-                .collect(Collectors.toMap(ExampleEdition::editionSlug, Function.identity(), (first, same) -> first));
     }
 
     /**
      * Sentences a learner can follow alone first, then editions that are not translations, then Studio's score; one
-     * sentence a work, three a sense.
+     * sentence a work, three a sense. On literary pages prefer the original wording among equally clear sentences.
      */
-    private List<Example> best(List<BookSentence> sentences, Map<String, ExampleEdition> open) {
+    private List<Example> best(List<BookSentence> sentences, Map<String, ExampleEdition> open, Audience audience) {
         Comparator<BookSentence> order = Comparator.comparing((BookSentence sentence) -> !sentence.clear())
+                .thenComparing(sentence -> audience == Audience.PUBLIC_DICTIONARY
+                        && !"original".equals(open.get(sentence.editionSlug()).editionType()))
                 .thenComparing(sentence -> open.get(sentence.editionSlug()).translation())
                 .thenComparing(Comparator.comparingDouble(BookSentence::score).reversed());
         Set<String> works = new HashSet<>();

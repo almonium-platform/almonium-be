@@ -67,6 +67,16 @@
     li::marker{font-weight:650;color:var(--wine)}
     .meaning,.example{font-size:1.2rem;line-height:1.55}
     .example{border-left:3px solid #dfc6d4;padding-left:1rem;margin:.55rem 0;color:#5c505c;font-size:1.1rem;font-style:italic}
+    .literature{margin:.95rem 0;padding:1rem 1.15rem;border-radius:.85rem;background:#f8f4f8;overflow-wrap:anywhere}
+    .literature h3{font:650 .83rem system-ui,sans-serif;color:#6c4166}
+    .literature figure{margin:.45rem 0 0}
+    .literature blockquote{margin:0;font:1.12rem/1.5 Georgia,serif}
+    .literature mark{background:#f5ddb1;color:inherit;border-radius:.18rem}
+    .literature figcaption{margin-top:.5rem;font-size:.88rem;color:#665965}
+    .literature cite{font-weight:600;font-style:normal}
+    .literature a{display:inline-block;font-size:.86rem;font-weight:600;margin-top:.3rem}
+    .literature details,.literature details figure+figure{margin-top:.8rem;padding-top:.7rem;border-top:1px solid var(--line)}
+    .literature summary{font-size:.86rem}
     .usage{margin-top:.6rem;color:#665965;font-size:.94rem}
     details,.senses{border-top:1px solid var(--line);margin-top:1.1rem;padding-top:1.1rem}
     summary{color:var(--wine);cursor:pointer;font-weight:600}
@@ -149,6 +159,26 @@
         <li th:each="sense : ${lexeme.senses}">
           <div class="meaning"><span th:text="${sense.definition}"></span><span class="level" th:if="${sense.cefr}" th:text="${sense.cefr}"></span></div>
           <p class="example" th:each="example : ${sense.examples}" th:text="${example.text}"></p>
+          <th:block th:with="quotes=${sense.key != null ? passages.get(sense.key.toString()) : null}">
+            <section class="literature" th:if="${!#lists.isEmpty(quotes)}">
+              <h3 lang="en">From books</h3>
+              <th:block th:with="quote=${quotes[0]}">
+                <figure th:fragment="quotation">
+                  <blockquote><span th:text="${quote.before}"></span><mark th:text="${quote.word}"></mark><span th:text="${quote.after}"></span></blockquote>
+                  <figcaption>
+                    <cite th:text="${quote.title}"></cite><span lang="en" th:if="${!#strings.isEmpty(quote.credit)}" th:text="${' · ' + quote.credit}"></span>
+                    <br><a lang="en" th:href="${quote.link}">Read in context →</a>
+                  </figcaption>
+                </figure>
+              </th:block>
+              <details th:if="${quotes.size() > 1}">
+                <summary lang="en" th:text="${quotes.size() == 2 ? 'One more passage' : 'Two more passages'}"></summary>
+                <th:block th:each="quote : ${quotes.subList(1, quotes.size())}">
+                  <th:block th:replace="~{::quotation}"></th:block>
+                </th:block>
+              </details>
+            </section>
+          </th:block>
           <p class="usage" th:if="${!#lists.isEmpty(sense.frames)}"><strong lang="en">Usage · </strong><span th:text="${#strings.listJoin(sense.frames, ' · ')}"></span></p>
           <p class="usage" th:if="${!#lists.isEmpty(sense.collocations)}"><strong lang="en">Common combinations · </strong><span th:text="${#strings.listJoin(sense.collocations, ' · ')}"></span></p>
         </li>

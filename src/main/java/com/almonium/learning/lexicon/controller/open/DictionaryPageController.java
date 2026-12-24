@@ -1,6 +1,7 @@
 package com.almonium.learning.lexicon.controller.open;
 
 import com.almonium.analyzer.client.exception.ApiIntegrationException;
+import com.almonium.learning.book.service.BookExampleService;
 import com.almonium.learning.lexicon.door.Dictionary;
 import com.almonium.learning.lexicon.pages.DictionaryIndex;
 import com.almonium.learning.lexicon.pages.DictionaryPages;
@@ -24,6 +25,7 @@ public class DictionaryPageController {
     private final Dictionary dictionary;
     private final DictionaryIndex index;
     private final DictionaryPages pages;
+    private final BookExampleService bookExamples;
 
     @GetMapping
     public ResponseEntity<String> directory() {
@@ -58,7 +60,8 @@ public class DictionaryPageController {
         if (!DictionaryIndex.addressable(word)) return missing();
         return dictionary
                 .publishedEntry(code, word)
-                .map(entry -> html(pages.entry(entry, index.languages().get(code))))
+                .map(entry -> html(pages.entry(
+                        entry, index.languages().get(code), bookExamples.examplesForDictionary(code, word))))
                 .orElseGet(this::missing);
     }
 

@@ -17,6 +17,22 @@ senses. It never invokes Discover, queues work or calls a translation provider.
 A missing word returns 404 and a failed lookup returns 503. A language page
 can redirect a case-insensitive search to the exact spelling.
 
+For a published headword, `BookExampleService.examplesForDictionary` reads
+Studio's saved passages once. Studio checks the sentence still occurs in
+the chapter. The page matches Studio's sense keys to current Lexicon keys.
+There is no matching by sense position and no model call. A missing match
+or an unavailable examples service leaves the definition intact.
+
+The web proxy does not forward the reader's location. Shared HTML therefore
+quotes only published editions in the entry language whose work has no
+country or global block. Discover can additionally show works open in the
+reader's own country. The public page shows one passage immediately and up
+to two more from different works in an expandable section. Among equally
+clear examples it prefers originals, which name the author. Adaptations
+and translations carry their own labels. The reader link preserves the
+edition slug and chapter sequence and passes the first 300 Unicode code
+points as `?passage=` so the reader can find and highlight the sentence.
+
 `DictionaryRefreshTask` checks `sitemapRevisions` five seconds after startup
 and every five minutes while sitemap scheduling is enabled. Lexicon computes
 a revision per language from current headwords, lexeme IDs, versions and

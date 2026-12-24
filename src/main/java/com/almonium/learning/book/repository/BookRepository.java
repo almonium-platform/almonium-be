@@ -41,6 +41,16 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
     /** One query for every edition asked for; withdrawn and unknown slugs are simply absent. */
     List<ExampleEdition> findExampleEditionsByEditionSlugIn(Collection<String> editionSlugs);
 
+    /** Shared HTML has no reader location. Only quote works with no country or worldwide block. */
+    @Query("""
+            select b.editionSlug, b.workSlug, b.title, b.author, b.cefrLevel, b.editionType
+            from Book b
+            where b.editionSlug in :slugs and b.language = :language and b.workSlug is not null
+              and b.editionType in ('original', 'adaptation', 'human_translation', 'machine_translation')
+              and not exists (select 1 from WorkRightsBlock block where block.workSlug = b.workSlug)
+            """)
+    List<ExampleEdition> findWorldwideExampleEditions(Collection<String> slugs, Language language);
+
     /** Every edition of a work, whatever its language; the caller matches the author. */
     List<Book> findByWorkSlug(String workSlug);
 

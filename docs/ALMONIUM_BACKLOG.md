@@ -230,9 +230,11 @@ country-specific availability information. Omit bare signup pages.
 3. **Expand what readers can find.** Add English glosses for meaning searches,
    then localize for other learner languages. Have Studio explain selected
    commonly confused pairs such as *doch* and *aber* with contrasting examples.
-   Link both entries to the comparison. Use confirmed sense occurrences to show
-   attributed literary examples with chapter links where reading rights allow.
-4. **Measure coverage.** Inspect a sample of rendered entries in each language
+   Link both entries to the comparison.
+4. **Literary examples.** Implemented 2026-12-24. Published dictionary pages
+   show attributed passages under the matching meaning for books available
+   worldwide. Each passage opens its sentence in the reader.
+5. **Measure coverage.** Inspect a sample of rendered entries in each language
    and check indexing by sitemap in Search Console.
    Use actual queries, impressions and clicks to prioritize gaps in Studio.
 

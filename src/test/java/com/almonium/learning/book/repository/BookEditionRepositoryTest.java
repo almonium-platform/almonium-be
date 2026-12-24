@@ -19,6 +19,8 @@ import com.almonium.learning.book.model.enums.EditionSpelling;
 import com.almonium.learning.book.service.BookService;
 import com.almonium.learning.book.service.BookSummaries;
 import com.almonium.learning.book.service.PublishedBookContentService;
+import com.almonium.learning.rights.model.entity.WorkRightsBlock;
+import com.almonium.learning.rights.model.enums.BlockSource;
 import com.almonium.learning.rights.service.ReaderLocation;
 import com.almonium.learning.rights.service.ReadingRights;
 import com.almonium.learning.rights.service.WorkRightsService;
@@ -243,6 +245,27 @@ class BookEditionRepositoryTest {
                         tuple("novel-b1", "novel", "Novel", "Author", CEFR.B1, "adaptation", false),
                         tuple("novel-de", "novel", "Novel", "Author", CEFR.C1, "machine_translation", true));
         assertThat(books.findExampleEditionsByEditionSlugIn(Set.of())).isEmpty();
+    }
+
+    @Test
+    void anonymousDictionaryRequiresTheLanguageAndNoBlockAnywhere() {
+        edition("novel-original", Language.EN, CEFR.C1, null);
+        edition("novel-de", Language.DE, CEFR.C1, null);
+        var restricted = edition("restricted", Language.EN, CEFR.B2, null);
+        restricted.setWorkSlug("restricted-work");
+        var removed = edition("removed", Language.EN, CEFR.B1, null);
+        removed.setWithdrawnAt(Instant.now());
+        entityManager.persist(new WorkRightsBlock("restricted-work", "CA", BlockSource.ENGINE));
+        entityManager.flush();
+        entityManager.clear();
+
+        var slugs = Set.of("novel-original", "novel-de", "restricted", "removed", "private-import");
+        assertThat(books.findWorldwideExampleEditions(slugs, Language.EN))
+                .containsExactly(new BookRepository.ExampleEdition(
+                        "novel-original", "novel", "Novel", "Author", CEFR.C1, "original"));
+        entityManager.persist(new WorkRightsBlock("novel", WorkRightsBlock.EVERYWHERE, BlockSource.OVERRIDE));
+        entityManager.flush();
+        assertThat(books.findWorldwideExampleEditions(slugs, Language.EN)).isEmpty();
     }
 
     private BookDetailsProjection details(Book book, UUID learner) {

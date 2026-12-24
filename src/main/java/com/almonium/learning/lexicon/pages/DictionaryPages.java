@@ -1,6 +1,7 @@
 package com.almonium.learning.lexicon.pages;
 
 import com.almonium.config.properties.AppProperties;
+import com.almonium.learning.book.dto.response.BookExamplesResponse;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.LexemeView;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.PronunciationView;
@@ -13,6 +14,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -132,7 +134,7 @@ public class DictionaryPages {
         return "/dictionary/" + code + (page == 1 ? "" : "?page=" + page);
     }
 
-    public String entry(LexiconEntryResponse entry, Language directory) {
+    public String entry(LexiconEntryResponse entry, Language directory, List<BookExamplesResponse.Sense> examples) {
         String code = entry.language();
         String word = entry.text();
         String name = language(code);
@@ -143,6 +145,14 @@ public class DictionaryPages {
         context.setVariable("code", code);
         context.setVariable("language", name);
         context.setVariable("word", word);
+        context.setVariable(
+                "passages",
+                examples.stream()
+                        .collect(Collectors.toMap(
+                                BookExamplesResponse.Sense::senseKey,
+                                sense -> sense.examples().stream()
+                                        .map(DictionaryPassage::from)
+                                        .toList())));
         context.setVariable(
                 "discover", "/discover/" + code + "?text=" + URLEncoder.encode(word, StandardCharsets.UTF_8));
         context.setVariable(
