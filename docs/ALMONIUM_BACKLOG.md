@@ -151,12 +151,12 @@ entries, summaries, adaptations and translations.
 
 ### Public book summaries
 
-**Pilot, 17 December 2026.** Three English originals have edited short summaries
-and 21 chapter recaps at `/summaries/{workSlug}`. The pilot uses reviewed copy
-in `src/main/resources/book-summaries.json` tied to each published source
-hash and chapter count. Studio's raw recaps can include front matter and
-processing notes. Review those before expanding, and move the edited copy into
-Studio's publishing flow for larger batches.
+**[Summary audit, 24 December 2026](BOOK_SUMMARY_AUDIT.md).** Of the three
+edited pilots, only *The Great Gatsby* is live. Restore the 12 chapter links
+and update the chapter counts for *A Christmas Carol* and *The Call of the
+Wild*. Then edit *Jekyll and Hyde* from its existing recaps. The
+[worksheet](BOOK_SUMMARY_AUDIT.csv) identifies 41 new candidates across
+five languages that can use existing material without paid generation.
 
 - Give each work one canonical page per
   summary language, independent of its reading levels. Link from the book to
@@ -173,8 +173,8 @@ Studio's publishing flow for larger batches.
   names against the text, and review the chronology across section boundaries.
   Require complete coverage and recheck after source changes. Keep generation
   off the request path. Review rights before expanding beyond cleared works.
-- The December 2026 local sample had recaps across 3,317 body chapters of 117
-  originals. Use Search Console queries to choose the next 20–30 titles.
+- Use Search Console queries to choose the next 20–30 titles from the audit.
+  Move reviewed copy into Studio’s publishing flow for larger batches.
   Track impressions, clicks and chapter opens from summaries before expanding
   to the rest. Verify rendered content, canonicals and sitemap inclusion.
 

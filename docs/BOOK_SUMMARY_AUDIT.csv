@@ -1,0 +1,119 @@
+action,language,title,work,edition,live_chapters,stale,local_chapters,body,body_recaps,local_hash_misses,aligned,aligned_sections,aligned_other_roles,shifted,english_flags,check_sequences
+live,en,The Great Gatsby,the-great-gatsby,the-great-gatsby-en-original,10,0,10,9,20,0,0,0,0,0,0,#0–9
+restore,en,A Christmas Carol,a-christmas-carol,a-christmas-carol-en-original,6,0,8,8,13,0,1,2,0,1,0,#0–3 #5
+restore,en,The Call of the Wild,the-call-of-the-wild,the-call-of-the-wild-en-original,7,0,8,7,11,0,7,11,0,7,2,
+edit,en,Strange Case of Dr Jekyll and Mr Hyde,strange-case-of-dr-jekyll-and-mr-hyde,strange-case-of-dr-jekyll-and-mr-hyde-en-original,10,0,11,11,13,0,10,12,0,10,0,
+edit,en,The Thirty-nine Steps,the-thirty-nine-steps,the-thirty-nine-steps-en-original,11,0,12,10,16,0,11,17,1,11,2,
+edit,en,The Adventures of Sherlock Holmes,the-adventures-of-sherlock-holmes,the-adventures-of-sherlock-holmes-en-original,12,0,13,12,35,0,12,35,0,12,4,
+edit,en,The Innocence of Father Brown,the-innocence-of-father-brown,the-innocence-of-father-brown-en-original,12,0,13,13,29,0,12,28,0,12,4,
+edit,en,The Memoirs of Sherlock Holmes,the-memoirs-of-sherlock-holmes,the-memoirs-of-sherlock-holmes-en-original,12,0,13,12,32,0,12,32,0,12,5,
+edit,en,The Sign of Four,the-sign-of-four,the-sign-of-four-en-original,12,0,13,12,16,0,12,16,0,12,1,
+edit,en,A Study in Scarlet,a-study-in-scarlet,a-study-in-scarlet-en-original,15,0,17,14,17,0,15,18,1,15,4,
+edit,en,Dubliners,dubliners,dubliners-en-original,15,0,16,16,27,0,15,26,0,15,2,
+edit,en,The Hound of the Baskervilles,the-hound-of-the-baskervilles,the-hound-of-the-baskervilles-en-original,16,0,18,15,23,0,16,24,1,16,2,
+edit,en,Peter Pan,peter-pan,peter-pan-en-original,17,0,18,17,21,0,17,21,0,17,2,
+edit,en,The Time Machine,the-time-machine,the-time-machine-en-original,20,0,21,17,18,0,20,21,3,20,0,
+edit,en,The Picture of Dorian Gray,the-picture-of-dorian-gray,the-picture-of-dorian-gray-en-original,21,0,22,20,30,0,21,31,1,21,1,
+edit,en,Three Men in a Boat,three-men-in-a-boat,three-men-in-a-boat-en-original,21,0,22,20,29,0,21,30,1,21,4,
+edit,en,Silas Marner,silas-marner,silas-marner-en-original,23,0,24,22,31,0,23,32,1,22,1,
+edit,en,The island of Doctor Moreau,the-island-of-doctor-moreau,the-island-of-doctor-moreau-en-original,25,0,26,23,25,0,25,27,2,25,2,
+edit,en,The Turn of the Screw,the-turn-of-the-screw,the-turn-of-the-screw-en-original,25,0,26,24,24,0,25,25,1,25,0,
+edit,en,The Secret Garden,the-secret-garden,the-secret-garden-en-original,27,0,28,27,36,0,27,36,0,27,2,
+edit,en,The Invisible Man,the-invisible-man,the-invisible-man-en-original,29,0,30,29,29,0,29,29,0,29,0,
+edit,en,Northanger Abbey,northanger-abbey,northanger-abbey-en-original,32,0,34,31,32,0,32,33,1,32,0,
+edit,en,Wuthering Heights,wuthering-heights,wuthering-heights-en-original,34,0,35,34,49,0,34,49,0,34,1,
+edit,en,Anne of Green Gables,anne-of-green-gables,anne-of-green-gables-en-original,38,0,39,37,42,0,38,43,1,38,1,
+edit,en,The Lady with the Dog and Other Stories,the-lady-with-the-dog-and-other-stories,the-lady-with-the-dog-and-other-stories-en-original,41,0,44,40,42,0,41,43,1,41,1,
+edit,en,Adventures of Huckleberry Finn,adventures-of-huckleberry-finn,adventures-of-huckleberry-finn-en-original,46,0,51,49,53,0,46,50,0,46,1,
+edit,en,Oliver Twist,oliver-twist,oliver-twist-en-original,53,0,54,53,74,0,53,74,0,53,2,
+edit,en,Emma,emma,emma-en-original,55,0,56,54,63,0,55,64,1,55,1,
+edit,en,Great Expectations,great-expectations,great-expectations-en-original,59,0,60,59,74,0,59,74,0,59,0,
+edit,es,Marianela,marianela,marianela-es-original,22,0,23,22,25,0,22,25,0,22,,
+edit,fi,Seitsemän veljestä,seitseman-veljesta,seitseman-veljesta-fi-original,14,0,15,15,43,0,14,42,0,14,,
+edit,fr,La Dame aux camélias,the-lady-of-the-camellias,the-lady-of-the-camellias-fr-original,27,0,28,27,32,0,27,32,0,27,,
+edit,fr,De la Terre à la Lune,from-the-earth-to-the-moon,from-the-earth-to-the-moon-fr-original,28,0,29,28,28,0,28,28,0,28,,
+edit,fr,Le Fantôme de l'Opéra,the-phantom-of-the-opera,the-phantom-of-the-opera-fr-original,31,0,32,30,46,0,31,47,1,31,,
+edit,fr,Michel Strogoff,michael-strogoff,michael-strogoff-fr-original,32,0,34,31,52,0,32,54,1,32,,
+edit,fr,Le Mystère de la chambre jaune,the-mystery-of-the-yellow-room,the-mystery-of-the-yellow-room-fr-original,32,0,34,32,40,0,32,40,0,32,,
+edit,fr,Le Tour du Monde en Quatre-Vingts Jours,verne-around-world,verne-around-world-fr-orig,36,0,36,36,37,0,36,37,0,0,,
+edit,fr,Voyage au centre de la Terre,voyage-au-centre-de-la-terre,voyage-au-centre-de-la-terre-fr-original,45,0,46,45,45,0,45,45,0,45,,
+edit,fr,Les Trois Mousquetaires,les-trois-mousquetaires,les-trois-mousquetaires-fr-original,69,0,70,68,107,0,69,108,1,69,,
+edit,pt,Quincas Borba,quincas-borba,quincas-borba-pt-original,200,0,201,199,199,0,200,200,1,200,,
+edit (difference reviewed),en,The Fall of the House of Usher,the-fall-of-the-house-of-usher,the-fall-of-the-house-of-usher-en-original,1,0,1,1,2,0,0,0,0,0,0,#0
+edit (difference reviewed),en,Heart of Darkness,heart-of-darkness,heart-of-darkness-en-original,3,0,4,3,10,0,2,7,0,2,0,#2
+edit (difference reviewed),en,The Legend of Sleepy Hollow,the-legend-of-sleepy-hollow,the-legend-of-sleepy-hollow-en-original,4,0,4,4,4,0,3,3,0,0,0,#0
+edit (difference reviewed),en,Alice's Adventures in Wonderland,alices-adventures-in-wonderland,alices-adventures-in-wonderland-en-original,13,0,14,12,12,0,12,12,1,12,0,#6
+compare,en,Ethan Frome,ethan-frome,ethan-frome-en-original,10,0,11,9,13,0,9,13,1,9,1,#4
+compare,en,Through the Looking-Glass,through-the-looking-glass,through-the-looking-glass-en-original,13,0,13,13,17,0,11,14,0,0,0,#0 #6
+compare,en,The Lost World,the-lost-world,the-lost-world-en-original,19,0,20,17,29,0,17,29,0,17,3,#0–1
+compare,en,Persuasion,persuasion,persuasion-en-original,24,0,26,24,30,0,23,28,0,23,0,#11
+compare,en,The Four Million,the-four-million,the-four-million-en-original,25,0,26,26,26,0,1,1,0,1,0,#0–19 #21–24
+compare,en,White Fang,white-fang,white-fang-en-original,25,0,26,25,28,0,1,1,0,1,0,#0–19 #21–24
+compare,en,The Wonderful Wizard of Oz,the-wonderful-wizard-of-oz,the-wonderful-wizard-of-oz-en-original,26,0,26,23,24,0,25,26,2,0,1,#0
+compare,en,Tales,tales,tales-en-original,27,0,28,23,35,0,26,38,4,26,7,#26
+compare,en,The War of the Worlds,the-war-of-the-worlds,the-war-of-the-worlds-en-original,28,0,28,27,31,0,27,31,0,0,0,#0
+compare,en,The Scarlet Letter,the-scarlet-letter,the-scarlet-letter-en-original,29,0,30,29,31,0,0,0,0,0,0,#0–28
+compare,en,Dracula,dracula,dracula-en-original,30,0,31,30,56,0,28,54,0,28,13,#0 #29
+compare,en,"Frankenstein; or, the Modern Prometheus",shelley-frankenstein,shelley-frankenstein-en-orig,30,0,30,28,30,0,27,29,2,0,0,#11 #16 #24
+compare,en,Kidnapped,kidnapped,kidnapped-en-original,31,0,33,30,31,0,1,1,1,1,0,#1–30
+compare,en,The Age of Innocence,the-age-of-innocence,the-age-of-innocence-en-original,34,0,38,35,44,0,0,0,0,0,0,#0–33
+compare,en,Gulliver's Travels,gullivers-travels,gullivers-travels-en-original,41,0,43,40,42,0,36,38,2,36,1,#3 #7 #23 #34 #39
+compare,en,Jane Eyre,jane-eyre,jane-eyre-en-original,41,0,41,38,72,0,40,74,2,0,4,#0
+compare,en,A Tale of Two Cities,a-tale-of-two-cities,a-tale-of-two-cities-en-original,45,0,46,45,62,0,32,43,0,32,3,#1 #5 #8 #12 #17 #19–20 #24 #27 #30 #36–37 #40
+compare,en,Little Women,little-women,little-women-en-original,48,0,49,48,79,0,47,78,0,47,5,#23
+compare,en,Black Beauty,black-beauty,black-beauty-en-original,50,0,50,48,48,0,49,49,1,0,0,#0
+compare,en,Sense and Sensibility,sense-and-sensibility,sense-and-sensibility-en-original,50,0,51,50,54,0,48,52,0,48,0,#21 #35
+compare,en,Pride and Prejudice,pride-and-prejudice,pride-and-prejudice-en-original,61,0,63,60,63,0,3,4,0,3,0,#0–45 #47–53 #55–57 #59–60
+compare,en,Bleak House,bleak-house,bleak-house-en-original,69,0,70,67,130,0,68,131,2,68,12,#68
+compare,da,Ved Vejen,ved-vejen,ved-vejen-da-original,7,0,8,7,18,0,2,5,0,2,,#0–4
+compare,de,Das Urteil,das-urteil,das-urteil-de-original,1,0,1,1,2,0,0,0,0,0,,#0
+compare,de,Ein Hungerkünstler,ein-hungerkunstler,ein-hungerkunstler-de-original,1,0,1,1,2,0,0,0,0,0,,#0
+compare,de,Bahnwärter Thiel,bahnwarter-thiel,bahnwarter-thiel-de-original,2,0,18,17,21,0,0,0,0,0,,#0–1
+compare,de,Die Verwandlung,die-verwandlung,die-verwandlung-de-original,3,0,4,3,6,0,0,0,0,0,,#0–2
+compare,de,In der Strafkolonie,in-der-strafkolonie,in-der-strafkolonie-de-original,4,0,5,4,4,0,0,0,0,0,,#0–3
+compare,de,Aus dem Leben eines Taugenichts,aus-dem-leben-eines-taugenichts,aus-dem-leben-eines-taugenichts-de-original,9,0,11,9,13,0,0,0,0,0,,#0–8
+compare,de,Der Tod in Venedig,der-tod-in-venedig,der-tod-in-venedig-de-original,9,0,9,9,9,0,0,0,0,0,,#0–8
+compare,de,Tonio Kröger,tonio-kroger,tonio-kroger-de-original,9,0,11,9,13,0,0,0,0,0,,#0–8
+compare,de,Immensee,immensee,immensee-de-original,10,0,11,8,8,0,0,0,0,0,,#0–9
+compare,de,Der Schimmelreiter,der-schimmelreiter,der-schimmelreiter-de-original,12,0,12,12,15,0,0,0,0,0,,#0–11
+compare,de,Peter Schlemihl,peter-schlemihl,peter-schlemihl-de-original,13,0,16,10,10,0,0,0,0,0,,#0–12
+compare,de,Heidis Lehr- und Wanderjahre,heidis-lehr-und-wanderjahre,heidis-lehr-und-wanderjahre-de-original,14,0,16,14,23,0,6,10,0,6,,#3 #5–9 #11–12
+compare,de,Ein Landarzt,ein-landarzt,ein-landarzt-de-original,15,0,16,15,15,0,0,0,0,0,,#0–14
+compare,de,Die Verwirrungen des Zöglings Törleß,die-verwirrungen-des-zoglings-torle,die-verwirrungen-des-zoglings-torle-de-original,16,0,17,16,25,0,0,0,0,0,,#0–15
+compare,de,Der Prozess,der-prozess,der-prozess-de-original,17,0,21,18,30,0,1,1,0,1,,#0–4 #6–16
+compare,de,"Professor Unrat, oder, Das Ende eines Tyrannen",professor-unrat-oder-das-ende-eines-tyrannen,professor-unrat-oder-das-ende-eines-tyrannen-de-original,17,0,19,17,30,0,0,0,0,0,,#0–16
+compare,de,Der Golem,the-golem,the-golem-de-original,19,0,22,20,36,0,0,0,0,0,,#0–18
+compare,de,Amok: Novellen einer Leidenschaft,amok-novellen-einer-leidenschaft,amok-novellen-einer-leidenschaft-de-original,20,0,21,19,24,0,0,0,0,0,,#0–19
+compare,de,Effi Briest,effi-briest,effi-briest-de-original,29,0,29,29,37,0,0,0,0,0,,#0–28
+compare,de,Der Untertan,der-untertan,der-untertan-de-original,52,0,54,53,53,0,0,0,0,0,,#0–51
+compare,de,Buddenbrooks,buddenbrooks,buddenbrooks-de-original,96,0,98,97,118,0,0,0,0,0,,#0–95
+compare,el,Παραμύθι χωρίς όνομα,book,book-el-original,20,0,21,21,33,0,7,12,0,0,,#0 #2 #5–7 #10–12 #14–16 #18–19
+compare,es,La barraca,la-barraca,la-barraca-es-original,12,0,14,10,18,0,11,20,2,11,,#11
+compare,es,Cuentos de amor de locura y de muerte,tales-of-love-madness-and-death,tales-of-love-madness-and-death-es-original,18,0,19,18,25,0,16,21,0,16,,#0 #8
+compare,es,Trafalgar,trafalgar,trafalgar-es-original,18,0,19,17,22,0,17,22,1,17,,#16
+compare,es,El sombrero de tres picos,the-three-cornered-hat,the-three-cornered-hat-es-original,38,0,40,38,38,0,36,36,0,36,,#0–1
+compare,fr,"Arsène Lupin, gentleman-cambrioleur",arsene-lupin-gentleman-cambrioleur,arsene-lupin-gentleman-cambrioleur-fr-original,10,0,13,9,23,0,9,23,0,9,,#0
+compare,fr,Boule de Suif,boule-de-suif,boule-de-suif-fr-original,15,0,17,17,21,0,12,14,0,12,,#0 #4 #14
+compare,fr,Contes du jour et de la nuit,contes-du-jour-et-de-la-nuit,contes-du-jour-et-de-la-nuit-fr-original,21,0,22,18,18,0,20,21,3,20,,#20
+compare,fr,Lettres de mon moulin,letters-from-my-windmill,letters-from-my-windmill-fr-original,30,0,30,29,29,0,26,26,1,0,,#0 #5–6 #29
+compare,fr,"Candide, ou l'optimisme",candide-ou-loptimisme,candide-ou-loptimisme-fr-original,31,0,33,30,31,0,9,9,1,9,,#1 #4–7 #10–13 #15–18 #20–27 #30
+compare,fr,Madame Bovary,madame-bovary,madame-bovary-fr-original,36,0,37,34,52,0,35,53,1,35,,#0
+compare,fr,Au Bonheur des Dames,the-ladies-paradise,the-ladies-paradise-fr-original,39,0,41,39,60,0,38,57,0,38,,#0
+compare,fr,Germinal,germinal,germinal-fr-original,40,0,40,39,76,0,39,76,0,0,,#0
+compare,fr,Le Grand Meaulnes,le-grand-meaulnes,le-grand-meaulnes-fr-original,46,0,47,45,45,0,45,45,0,0,,#0
+compare,fr,Vingt mille lieues sous les mers,vingt-mille-lieues-sous-les-mers,vingt-mille-lieues-sous-les-mers-fr-original,48,0,51,48,69,0,2,2,0,2,,#0–6 #8–46
+compare,fr,Le Rouge et le Noir,le-rouge-et-le-noir,le-rouge-et-le-noir-fr-original,70,0,71,69,85,0,69,85,1,69,,#10
+compare,hu,A Pál utcai fiúk,a-pal-utcai-fiuk,a-pal-utcai-fiuk-hu-original,10,0,11,10,25,0,1,1,0,1,,#0–7 #9
+compare,nl,Max Havelaar,max-havelaar,max-havelaar-nl-original,20,0,20,20,45,0,17,35,0,0,,#0 #4 #19
+compare,no,Jenny,jenny,jenny-no-original,33,0,35,33,46,0,32,44,0,32,,#0
+compare,pt,O Cortiço,o-cortico,o-cortico-pt-original,24,0,25,22,35,0,23,37,1,23,,#0
+compare,pt,Iracema,iracema,iracema-pt-original,37,0,38,34,35,0,36,37,2,36,,#0
+compare,pt,Os Maias,os-maias,os-maias-pt-original,51,0,52,50,107,0,35,83,0,35,,#0 #11–12 #14–18 #21 #23–24 #30–31 #42–43 #50
+compare,pt,Dom Casmurro,dom-casmurro,dom-casmurro-pt-original,148,0,149,148,148,0,146,146,0,146,,#143 #147
+stale,en,The Wind in the Willows,the-wind-in-the-willows,the-wind-in-the-willows-en-original,13,1,16,12,23,0,11,21,0,11,3,#0 #12
+stale,en,The Jungle Book,the-jungle-book,the-jungle-book-en-original,14,13,16,16,25,15,1,1,0,1,0,#0–12
+stale,en,The Adventures of Tom Sawyer,the-adventures-of-tom-sawyer,the-adventures-of-tom-sawyer-en-original,36,35,39,35,37,35,1,1,1,1,0,#1–35
+stale,en,Treasure Island,treasure-island,treasure-island-en-original,36,35,37,34,34,34,0,0,0,0,0,#0–35
+stale,it,Le avventure di Pinocchio,le-avventure-di-pinocchio,le-avventure-di-pinocchio-it-original,36,1,38,37,38,1,3,3,0,3,,#0–3 #5–13 #15–28 #30–35
+stale,sv,Hemsöborna,hemsoborna,hemsoborna-sv-original,7,7,9,6,6,6,0,0,0,0,,#0–6
+inspect in Studio,en,The Shadow-Line,the-shadow-line,the-shadow-line-en-original,10,0,,,,,,,,,,
