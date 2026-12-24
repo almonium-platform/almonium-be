@@ -29,7 +29,8 @@ public record DiscoverLexemeResponse(
 
     /**
      * {@code features} are Universal Dependencies features (Number=Plur); {@code varieties} and {@code senses}
-     * ({@code DiscoverSenseResponse.index}) are empty when the form belongs to all of them.
+     * ({@code DiscoverSenseResponse.index}) are empty when the form belongs to all of them. {@code frequency} is
+     * "mainly", "often" or "sometimes" for a form used beside another of the same features, null otherwise.
      */
     public record Form(
             String form,
@@ -39,7 +40,8 @@ public record DiscoverLexemeResponse(
             Map<String, String> ipa,
             String reading,
             String notation,
-            String note) {}
+            String note,
+            String frequency) {}
 
     /**
      * {@code senses} ({@code DiscoverSenseResponse.index}) is empty when the relation holds for the whole word.

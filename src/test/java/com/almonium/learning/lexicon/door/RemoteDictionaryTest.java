@@ -270,7 +270,15 @@ class RemoteDictionaryTest {
 
     private static LexiconEntryResponse entry() {
         FormView form = new FormView(
-                UUID.randomUUID(), "walked", Map.of("Tense", "Past"), List.of("en-GB"), List.of(KEY), null, null, null);
+                UUID.randomUUID(),
+                "walked",
+                Map.of("Tense", "Past"),
+                List.of("en-GB"),
+                List.of(KEY),
+                null,
+                null,
+                null,
+                "often");
         PronunciationView pronunciation = new PronunciationView(
                 UUID.randomUUID(),
                 null,

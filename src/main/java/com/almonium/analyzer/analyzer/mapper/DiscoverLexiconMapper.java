@@ -139,7 +139,8 @@ public class DiscoverLexiconMapper {
                                                     PronunciationView::variety, PronunciationView::phonemic)),
                                     form.reading(),
                                     form.notation(),
-                                    form.note()))
+                                    form.note(),
+                                    form.frequency()))
                             .toList(),
                     lexeme.relations().stream()
                             .map(relation -> new DiscoverLexemeResponse.Relation(

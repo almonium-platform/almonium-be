@@ -427,7 +427,7 @@ class DiscoverLookupServiceTest {
                                 List.of(new ClipView(
                                         UUID.randomUUID(), "engine", "voice", null, "mp3", 1, "verified", "/plural")))),
                 List.of(first, second)));
-        var form = new FormView(formId, "Worte", Map.of(), null, List.of(second.key()), null, null, null);
+        var form = new FormView(formId, "Worte", Map.of(), null, List.of(second.key()), null, null, null, null);
         org.mockito.Mockito.doReturn(List.of(form)).when(noun).forms();
         var entry = new LexiconEntryResponse("de", "Wort", List.of(noun));
         when(dictionary.lookup("de", "Worte")).thenReturn(Optional.of(entry));
@@ -451,7 +451,8 @@ class DiscoverLookupServiceTest {
         sounds.add(pronunciation(otherId, "de-DE", 1, "/other/", List.of()));
         org.mockito.Mockito.doReturn(sounds).when(noun).pronunciations();
         org.mockito.Mockito.doReturn(List.of(
-                        form, new FormView(otherId, "Worte", Map.of(), null, List.of(first.key()), null, null, null)))
+                        form,
+                        new FormView(otherId, "Worte", Map.of(), null, List.of(first.key()), null, null, null, null)))
                 .when(noun)
                 .forms();
         assertThat(service.lookup("Worte", null, Language.DE, Language.EN).pronunciations())
@@ -478,18 +479,16 @@ class DiscoverLookupServiceTest {
                         pronunciation(null, "fr-FR", 1, "/œf/", List.of()),
                         pronunciation(formId, "fr-FR", 1, "/ø/", List.of())),
                 List.of()));
-        org.mockito.Mockito.doReturn(
-                        List.of(new FormView(formId, "œufs", Map.of("Number", "Plur"), null, null, null, null, null)))
+        org.mockito.Mockito.doReturn(List.of(
+                        new FormView(formId, "œufs", Map.of("Number", "Plur"), null, null, null, null, null, "mainly")))
                 .when(noun)
                 .forms();
         var entry = new LexiconEntryResponse("fr", "œuf", List.of(noun));
-        assertThat(new DiscoverLexiconMapper()
-                        .toLexemes(entry)
-                        .getFirst()
-                        .forms()
-                        .getFirst()
-                        .ipa())
-                .containsExactlyEntriesOf(Map.of("fr-FR", "/ø/"));
+        var form =
+                new DiscoverLexiconMapper().toLexemes(entry).getFirst().forms().getFirst();
+        assertThat(form.ipa()).containsExactlyEntriesOf(Map.of("fr-FR", "/ø/"));
+        // How often the form is the one used is passed on as the dictionary says it.
+        assertThat(form.frequency()).isEqualTo("mainly");
     }
 
     @Test
@@ -530,8 +529,8 @@ class DiscoverLookupServiceTest {
                         pronunciation(null, "en-GB", 1, "/ˈðeɪ/", List.of()),
                         pronunciation(formId, "en-GB", 1, "/ˈðem/", List.of())),
                 List.of(sense(2, "subject", "A1", Map.of(), List.of()))));
-        org.mockito.Mockito.doReturn(
-                        List.of(new FormView(formId, "them", Map.of("Case", "Acc"), null, null, null, null, null)))
+        org.mockito.Mockito.doReturn(List.of(
+                        new FormView(formId, "them", Map.of("Case", "Acc"), null, null, null, null, null, null)))
                 .when(they)
                 .forms();
         var entry = new LexiconEntryResponse("en", "them", List.of(them, they));
@@ -556,7 +555,15 @@ class DiscoverLookupServiceTest {
                 List.of(pronunciation(null, "it-IT", 1, "/a.bi.ˈta.re/", List.of())),
                 List.of(live)));
         org.mockito.Mockito.doReturn(List.of(new FormView(
-                        UUID.randomUUID(), "abitano", Map.of("Person", "3"), null, null, "àbitano", "stress", null)))
+                        UUID.randomUUID(),
+                        "abitano",
+                        Map.of("Person", "3"),
+                        null,
+                        null,
+                        "àbitano",
+                        "stress",
+                        null,
+                        null)))
                 .when(verb)
                 .forms();
         var match = new DiscoverLexiconMapper()
@@ -586,8 +593,8 @@ class DiscoverLookupServiceTest {
                         pronunciation(null, "fr-FR", 1, "/ku.ˈve/", List.of()),
                         pronunciation(formId, "fr-FR", 1, "/ˈkuv/", List.of())),
                 List.of(brood)));
-        org.mockito.Mockito.doReturn(
-                        List.of(new FormView(formId, "couvent", Map.of("Person", "3"), null, null, null, null, null)))
+        org.mockito.Mockito.doReturn(List.of(
+                        new FormView(formId, "couvent", Map.of("Person", "3"), null, null, null, null, null, null)))
                 .when(verb)
                 .forms();
         var entry = new LexiconEntryResponse("fr", "couvent", List.of(noun, verb));
@@ -619,8 +626,8 @@ class DiscoverLookupServiceTest {
                 "VERB",
                 List.of(pronunciation(null, "it-IT", 1, "/ka.pi.ta.ˈna.re/", List.of())),
                 List.of(lead)));
-        org.mockito.Mockito.doReturn(List.of(
-                        new FormView(UUID.randomUUID(), "capitano", Map.of(), null, null, "capitàno", "stress", null)))
+        org.mockito.Mockito.doReturn(List.of(new FormView(
+                        UUID.randomUUID(), "capitano", Map.of(), null, null, "capitàno", "stress", null, null)))
                 .when(first)
                 .forms();
         var second = org.mockito.Mockito.spy(lexeme(
@@ -628,8 +635,8 @@ class DiscoverLookupServiceTest {
                 "VERB",
                 List.of(pronunciation(null, "it-IT", 1, "/ka.pi.ˈta.re/", List.of())),
                 List.of(happen)));
-        org.mockito.Mockito.doReturn(List.of(
-                        new FormView(UUID.randomUUID(), "capitano", Map.of(), null, null, "càpitano", "stress", null)))
+        org.mockito.Mockito.doReturn(List.of(new FormView(
+                        UUID.randomUUID(), "capitano", Map.of(), null, null, "càpitano", "stress", null, null)))
                 .when(second)
                 .forms();
         var entry = new LexiconEntryResponse("it", "capitano", List.of(first, second));
@@ -947,7 +954,7 @@ class DiscoverLookupServiceTest {
                 null,
                 "provisional",
                 null,
-                List.of(new FormView(UUID.randomUUID(), headword, Map.of(), null, null, null, null, null)),
+                List.of(new FormView(UUID.randomUUID(), headword, Map.of(), null, null, null, null, null, null)),
                 pronunciations,
                 senses,
                 List.of(),
