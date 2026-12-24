@@ -98,7 +98,7 @@
       <a th:each="item : ${directories}" th:href="${'/dictionary/' + item.code}">
         <b th:text="${item.name}"></b>
         <span th:lang="${item.code}" th:text="${item.nativeName}"></span>
-        <small th:text="${item.count + ' entries'}"></small>
+        <small th:text="${item.coverage}"></small>
       </a>
     </div>
   </section>

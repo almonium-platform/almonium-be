@@ -72,6 +72,40 @@ class DictionaryPagesTest {
     }
 
     @Test
+    void directoryTracksNewLanguagesAndMarksSmallDictionariesWithoutHidingPublishedEntries() {
+        var en = new LanguageRevision("en", "1");
+        var uk = new LanguageRevision("uk", "1");
+        when(dictionary.sitemapRevisions())
+                .thenReturn(List.of(en), List.of(en, uk), List.of(en, new LanguageRevision("uk", "2")), List.of(en));
+        when(dictionary.sitemapWords("en", "", DictionaryIndex.BATCH))
+                .thenReturn(List.of(new PublishedWord("hello", TIME)));
+        var words = IntStream.rangeClosed(1, 1000)
+                .mapToObj(n -> new PublishedWord("слово" + n, TIME))
+                .toList();
+        when(dictionary.sitemapWords("uk", "", DictionaryIndex.BATCH)).thenReturn(words.subList(0, 999), words);
+
+        index.refresh();
+        assertThat(pages.directory().getBody()).doesNotContain("Ukrainian");
+        index.refresh();
+        assertThat(pages.directory().getBody())
+                .containsSubsequence(
+                        "Ukrainian",
+                        "українська",
+                        "999 entries · Early coverage",
+                        "English",
+                        "1 entry · Early coverage");
+        assertThat(index.directorySitemap()).contains("/dictionary/uk</loc>");
+        assertThat(index.sitemapIndex()).contains("sitemap-dictionary-uk-1.xml");
+        index.refresh();
+        assertThat(pages.directory().getBody())
+                .contains("1,000 entries</small>")
+                .doesNotContain("999 entries");
+        index.refresh();
+        assertThat(pages.directory().getBody()).doesNotContain("Ukrainian");
+        assertThat(index.sitemapIndex()).doesNotContain("sitemap-dictionary-uk");
+    }
+
+    @Test
     void splitsByCursorAndKeepsHeadwordPathsSafe() {
         var batch = IntStream.rangeClosed(1, DictionaryIndex.BATCH)
                 .mapToObj(n -> new PublishedWord("word" + n, TIME))

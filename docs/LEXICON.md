@@ -27,6 +27,13 @@ time across homographs. The index skips words that cannot safely occupy one
 path segment. Aliases, inflections without their own entries, pending requests
 and search queries have no sitemap rows.
 
+The directory lists every language with at least one addressable published
+headword, largest dictionaries first. Below 1,000 headwords the card reads
+“Early coverage”. The same distinction appears on the Lexicon API page.
+The threshold affects presentation only. Each published entry can appear
+in a sitemap immediately on refresh. Studio output files and lists of
+potential headwords do not count towards public coverage.
+
 The language lists and XML are one in-memory snapshot. A failed refresh
 preserves the previous snapshot until the next successful check. On cold
 start, the root `/sitemap.xml` lists `/sitemap-books.xml` immediately. The

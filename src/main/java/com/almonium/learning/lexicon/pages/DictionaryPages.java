@@ -9,6 +9,7 @@ import com.almonium.learning.lexicon.pages.DictionaryIndex.Language;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.text.NumberFormat;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -23,6 +24,7 @@ import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 @Component
 public class DictionaryPages {
     public static final int PAGE_SIZE = 120;
+    private static final int EARLY_BELOW = 1_000;
     private final SpringTemplateEngine engine = new SpringTemplateEngine();
     private final String site;
     private final String clips;
@@ -39,7 +41,7 @@ public class DictionaryPages {
 
     public record Form(String text, String features) {}
 
-    public record Directory(String code, String name, String nativeName, String count) {}
+    public record Directory(String code, String name, String nativeName, String coverage) {}
 
     public record Reading(String variety, String ipa, String reading, String note, String clip) {}
 
@@ -71,17 +73,23 @@ public class DictionaryPages {
         context.setVariable(
                 "directories",
                 languages.values().stream()
-                        .map(lang -> {
-                            var locale = Locale.forLanguageTag(lang.code());
-                            return new Directory(
-                                    lang.code(),
-                                    language(lang.code()),
-                                    locale.getDisplayLanguage(locale),
-                                    NumberFormat.getIntegerInstance(Locale.ENGLISH)
-                                            .format(lang.words().size()));
-                        })
+                        .sorted(Comparator.comparingInt(
+                                        (Language lang) -> lang.words().size())
+                                .reversed()
+                                .thenComparing(Language::code))
+                        .map(this::directoryCard)
                         .toList());
         return render(context);
+    }
+
+    private Directory directoryCard(Language language) {
+        var locale = Locale.forLanguageTag(language.code());
+        int count = language.words().size();
+        String coverage = count == 1
+                ? "1 entry"
+                : NumberFormat.getIntegerInstance(Locale.ENGLISH).format(count) + " entries";
+        if (count < EARLY_BELOW) coverage += " · Early coverage";
+        return new Directory(language.code(), language(language.code()), locale.getDisplayLanguage(locale), coverage);
     }
 
     public String browse(Language language, int number) {
