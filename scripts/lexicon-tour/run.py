@@ -31,7 +31,9 @@ def run(*args, cwd=BE, **env):
     subprocess.run(args, cwd=cwd, env={**os.environ, **env}, check=True)
 
 
-# Real entries for field-level checks where the feature tour has no example.
+# Real entries for field-level checks where the feature tour has no example. Their clean
+# entries are derived here from the written files, as the tour's are, so a check reads what
+# the files hold now and does not wait for the server to derive and share its copy.
 SUPPLEMENTS = {
     "en": [
         "yourself",
@@ -50,13 +52,45 @@ SUPPLEMENTS = {
         "by the way",
         "atypically",
         "après",
+        # the fields of prompt v4.21, which the pass over the notes wrote
+        "tannie",
+        "wilayat",
+        "recollect",
+        "bad news travels fast",
     ],
-    "de": ["Fratz", "Rede und Antwort stehen", "Tempo"],
-    "es": ["pompis", "tu", "decimotercero", "resfriado"],
-    "fr": ["siéger", "payer", "contralto"],
+    "de": [
+        "Fratz",
+        "Rede und Antwort stehen",
+        "Tempo",
+        "übrighaben",
+        "Mademoiselle",
+        "gegenübersitzen",
+        "Zeit ist Geld",
+        "dreißigste",
+        "wegholen",
+        "jammervoll",
+        "kund",
+        "Vamp",
+    ],
+    "es": ["pompis", "tu", "decimotercero", "resfriado", "quincalla", "trece"],
+    "fr": [
+        "siéger",
+        "payer",
+        "contralto",
+        "donner lieu",
+        "du tout",
+        "caillera",
+        "si jamais",
+        "férir",
+    ],
+    "it": ["benché"],
     "ru": ["три"],
     "ja": ["安心"],
 }
+
+# Whether these three redirect or stand alone is a fact of the whole corpus, so their clean
+# entries are the corpus's own.
+FROM_CORPUS = ["year", "alright", "scissors"]
 
 
 # The local corpus has no entries for these two schema examples.
@@ -78,7 +112,7 @@ def tour():
             )
         )
     keys = [key for row in rows for key in row["features"]]
-    if len(rows) != 45 or len(set(keys)) != len(keys) or len(keys) != 138:
+    if len(rows) != 47 or len(set(keys)) != len(keys) or len(keys) != 140:
         raise ValueError(
             "The Studio tour changed. Review the feature checks before updating the baseline."
         )
@@ -137,25 +171,24 @@ def fixtures(rows):
         path = clean / entry["language"] / (entry["headword"] + ".json")
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(entry, ensure_ascii=False))
-    # Japanese is a trial language. Only the writer output is available.
-    for word in SUPPLEMENTS["ja"]:
-        link_writer_output("ja", word)
+    for lang, words in SUPPLEMENTS.items():
+        for word in words:
+            link_writer_output(lang, word)
     run(
         PYTHON,
         "lexicon/ingest_v4.py",
         "--langs",
-        "ja",
+        ",".join(SUPPLEMENTS),
         cwd=studio,
         LEXICON_OUT=str(raw),
     )
-    extra = {**SUPPLEMENTS, "en": ["year", "alright", "scissors", *SUPPLEMENTS["en"]]}
-    for lang, words in extra.items():
-        corpus = raw if lang == "ja" else source
-        for word in words:
-            shutil.copyfile(
-                corpus / "lexicon-s4" / lang / (word + ".json"),
-                clean / lang / (word + ".json"),
-            )
+    for corpus, words_by_language in ((raw, SUPPLEMENTS), (source, {"en": FROM_CORPUS})):
+        for lang, words in words_by_language.items():
+            for word in words:
+                shutil.copyfile(
+                    corpus / "lexicon-s4" / lang / (word + ".json"),
+                    clean / lang / (word + ".json"),
+                )
     (WORK / "rows.json").write_text(json.dumps(rows, ensure_ascii=False))
     if (studio / "docs/LEXICON_TOUR.md").read_text() != (
         STUDIO / "docs/LEXICON_TOUR.md"
@@ -328,7 +361,7 @@ def check(rows, cases, additional, policy):
         "",
         "Run `python3 scripts/lexicon-tour/run.py` from the backend. See [setup and scope](LEXICON.md#tour-verification).",
         "",
-        "Studio reproduced the tour from 45 entries in seven languages. The API column checks fields after publication to a scratch dictionary and lookup through MockMvc. Web checks Chromium. Mobile checks the React Native lookup screen with simulated native controls. Both replay the API responses in the English UI. The Arabic and Swahili supplemental lookups use hand-written test entries.",
+        "Studio reproduced the tour from 47 entries in seven languages. The API column checks fields after publication to a scratch dictionary and lookup through MockMvc. Web checks Chromium. Mobile checks the React Native lookup screen with simulated native controls. Both replay the API responses in the English UI. The Arabic and Swahili supplemental lookups use hand-written test entries.",
         "",
         "The tour marks *gosse* as plural only, but its grammar qualifies that as usually plural. We check that qualifier on *gosse* and use an extra lookup, *scissors*, for the strict rule.",
         "",

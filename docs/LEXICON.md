@@ -563,7 +563,10 @@ npm dependencies and Playwright Chromium installed. Start the local English Angu
 The runner rebuilds only `target/lexicon-tour`. It reproduces Studio's documented tour from
 the selected raw entries and compares the generated Markdown with Studio's copy. It adds
 the two redirect destinations, a strict plural-only example and supplemental lookups for
-fields absent from the feature tour. Two hand-written entries in `grammar-examples.json` cover
+fields absent from the feature tour. The supplemental entries are derived from the writers'
+files in the build directory, as the tour's are, so a check reads what the files hold now and
+does not wait for the server's derived copy; only the three whose redirect is a fact of the
+whole corpus are taken from it. Two hand-written entries in `grammar-examples.json` cover
 the Arabic root and Swahili noun class. The signed dictionary lookup also checks the machine
 codes for a following consonant and a weak form before Discover renders the context text.
 Studio publishes to an isolated Lexicon on loopback with a disposable PostgreSQL database.
