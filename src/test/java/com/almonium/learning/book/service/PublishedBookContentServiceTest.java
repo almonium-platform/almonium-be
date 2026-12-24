@@ -177,6 +177,36 @@ class PublishedBookContentServiceTest {
     }
 
     @Test
+    void marksAChapterThatComesBeforeTheStory() throws Exception {
+        JsonNode[] blocks = objectMapper.readValue("""
+                [{"chapter":0,"chapter_title":"Preface","front":true,"block_type":"paragraph","text":"To the reader."},
+                 {"chapter":1,"chapter_title":"I","block_type":"paragraph","text":"It began."}]
+                """, JsonNode[].class);
+        when(restTemplate.getForObject(anyString(), eq(JsonNode[].class), any(Object[].class)))
+                .thenReturn(blocks);
+        Book book = new Book();
+        book.setEditionSlug("stored-book-en");
+
+        String html = new String(service.textFor(book), StandardCharsets.UTF_8);
+
+        assertThat(html)
+                .contains(
+                        "<section class=\"chapter\" data-front=\"true\"><h2 class=\"chapter-title\" id=\"chapter-0\">")
+                .contains("<section class=\"chapter\"><h2 class=\"chapter-title\" id=\"chapter-1\">");
+    }
+
+    @Test
+    void readsTheVocabularyOfAChapterNumberedZero() {
+        var response = new ChapterVocabulary(
+                UUID.randomUUID(), 0, "en", "ready", "book-useful-words-in-chapter", List.of(), null);
+        when(restTemplate.getForObject(anyString(), eq(ChapterVocabulary.class), any(Object[].class)))
+                .thenReturn(response);
+        Book book = new Book();
+        book.setEditionSlug("numbered-from-zero");
+        assertThat(service.vocabularyFor(book, 0)).isEqualTo(response);
+    }
+
+    @Test
     void wrapsOnlyMappedOccurrencesUsingUnicodeCodePointOffsets() throws Exception {
         JsonNode[] blocks = objectMapper.readValue("""
                 [{"chapter":1,"block_type":"paragraph","text":"🙂 bow & bow","sense_spans":[

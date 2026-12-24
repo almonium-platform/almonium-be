@@ -95,7 +95,7 @@ public class PublishedBookContentService {
     }
 
     public ChapterVocabulary vocabularyFor(Book book, int chapterSequence) {
-        if (chapterSequence < 1) throw new EntityNotFoundException("Chapter not found");
+        if (chapterSequence < 0) throw new EntityNotFoundException("Chapter not found");
         ChapterVocabulary response;
         try {
             response = restTemplate.getForObject(
@@ -138,7 +138,7 @@ public class PublishedBookContentService {
             if (currentChapter != chapter) {
                 if (chapter >= 0) html.append("</section>");
                 chapter = currentChapter;
-                appendSection(html, block.path("character_cast"));
+                appendSection(html, block);
                 appendChapterHeading(
                         html,
                         chapter,
@@ -188,7 +188,7 @@ public class PublishedBookContentService {
             if (currentChapter != chapter) {
                 if (chapter >= 0) html.append("</section>");
                 chapter = currentChapter;
-                appendSection(html, block.path("character_cast"));
+                appendSection(html, block);
                 appendChapterHeading(
                         html,
                         chapter,
@@ -213,8 +213,11 @@ public class PublishedBookContentService {
         return html.toString().getBytes(StandardCharsets.UTF_8);
     }
 
-    private void appendSection(StringBuilder html, JsonNode cast) {
+    private void appendSection(StringBuilder html, JsonNode firstBlock) {
         html.append("<section class=\"chapter\"");
+        // A preface or title page: a reader new to the book starts behind it.
+        if (firstBlock.path("front").asBoolean(false)) html.append(" data-front=\"true\"");
+        JsonNode cast = firstBlock.path("character_cast");
         if (cast.isArray() && !cast.isEmpty()) {
             html.append(" data-character-cast=\"")
                     .append(HtmlUtils.htmlEscape(cast.toString()))
