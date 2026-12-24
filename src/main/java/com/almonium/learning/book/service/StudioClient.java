@@ -252,6 +252,32 @@ public class StudioClient {
         return response.getBody();
     }
 
+    List<BookSummaries.Copy> summaryIndex() {
+        BookSummaries.Copy[] rows = hurried.exchange(
+                        studioUrl + "/internal/book-summaries/",
+                        HttpMethod.GET,
+                        new HttpEntity<>(internalHeaders()),
+                        BookSummaries.Copy[].class)
+                .getBody();
+        return rows == null ? List.of() : List.of(rows);
+    }
+
+    Optional<BookSummaries.Copy> summary(String workSlug) {
+        try {
+            return Optional.ofNullable(hurried.exchange(
+                            studioUrl + "/internal/book-summaries/{slug}/",
+                            HttpMethod.GET,
+                            new HttpEntity<>(internalHeaders()),
+                            BookSummaries.Copy.class,
+                            workSlug)
+                    .getBody());
+        } catch (HttpClientErrorException.NotFound missing) {
+            return Optional.empty();
+        } catch (RestClientException failure) {
+            throw new ApiIntegrationException("Studio summary unavailable", failure);
+        }
+    }
+
     /** The processor's AI run ledger summed per purpose and model; the processor prices its own runs. */
     public List<BooksSpendLine> aiSpend(Instant since, Instant until) {
         String url = UriComponentsBuilder.fromUriString(studioUrl + "/internal/ai-spend/")

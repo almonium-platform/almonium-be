@@ -347,3 +347,26 @@ The rules, in `BookExampleService`:
   (`EXAMPLES_PER_SENSE`).
 - Meanings come in the order Studio's rows first name them. A meaning left with no sentence is
   absent, and no examples at all is `"senses": []`.
+
+## Book summaries
+
+Studio's 15-minute planner works through the published originals on the Claude
+plan. It reuses current plot recaps and reads missing sections from the original.
+A second pass must approve the article. A refusal withholds only the summary.
+The public chapter descriptions stay spoiler-free. Studio owns the paid calls,
+retry ledger and private evidence. See its `docs/CHAPTER_ANALYSIS.md`.
+
+The backend reads two internal Studio GET routes with its existing
+`X-Almonium-Studio-Secret` header. `internal/book-summaries/` lists work and
+edition slugs, source hash, chapter count and language. The backend caches
+this index for one minute. `internal/book-summaries/{workSlug}/` rechecks
+the current edition and returns one approved article or 404. The public API
+uses the same country checks as the book. A work slug, edition slug, hash
+or count mismatch prevents access. The sitemap picks up newly released
+summaries on its periodic rebuild, even if no book republication follows.
+
+`GET /public/summaries/{workSlug}` retains the book, nutshell and chapter
+links, including reader sequence zero. Studio guides add `language`, `quick`,
+`detailed`, `ending`, `characters` and `themes`. The last two contain label
+and explanation pairs. All copy is plain text. The three bundled pilot
+summaries have no extended sections and yield to the Studio guide once listed.

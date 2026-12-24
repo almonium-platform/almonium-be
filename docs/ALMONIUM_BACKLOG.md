@@ -151,32 +151,19 @@ entries, summaries, adaptations and translations.
 
 ### Public book summaries
 
-**[Summary audit, 24 December 2026](BOOK_SUMMARY_AUDIT.md).** Of the three
-edited pilots, only *The Great Gatsby* is live. Restore the 12 chapter links
-and update the chapter counts for *A Christmas Carol* and *The Call of the
-Wild*. Then edit *Jekyll and Hyde* from its existing recaps. The
-[worksheet](BOOK_SUMMARY_AUDIT.csv) identifies 41 new candidates across
-five languages that can use existing material without paid generation.
+**24 December 2026.** The [initial audit](BOOK_SUMMARY_AUDIT.md) and
+[worksheet](BOOK_SUMMARY_AUDIT.csv) record the library before the automated
+stage. The two renumbered pilots have updated chapter links. Studio now
+produces reviewed summaries on the Claude plan for published originals.
+The [reader contract](PROCESSOR_READER_CONTRACT.md#book-summaries) describes
+the publication checks and delivery to the web reader.
 
-- Give each work one canonical page per
-  summary language, independent of its reading levels. Link from the book to
-  the summary and from each recap to its exact chapter. Make the answer
-  readable without signing in, respect reading rights and withdrawals, and
-  label spoilers before the ending. Keep the book page spoiler-free.
-- Offer different reading times on one page. Start with a nutshell (60–100
-  words) and chapter recaps. Add a quick plot (400–600 words), then a detailed
-  version (1,200–2,000 words) where readers want it. Add characters, themes,
-  an ending explanation and links to available levels. Collect these pages at
-  `/summaries` and localize for the languages people search in.
-- Studio already stores plot recaps separately from spoiler-free descriptions.
-  Synthesize from those recaps once at publishing time, check key events and
-  names against the text, and review the chronology across section boundaries.
-  Require complete coverage and recheck after source changes. Keep generation
-  off the request path. Review rights before expanding beyond cleared works.
-- Use Search Console queries to choose the next 20–30 titles from the audit.
-  Move reviewed copy into Studio’s publishing flow for larger batches.
-  Track impressions, clicks and chapter opens from summaries before expanding
-  to the rest. Verify rendered content, canonicals and sitemap inclusion.
+- Measure impressions, clicks and chapter opens from the new pages. Use Search
+  Console to identify missing titles and decide which summaries to translate.
+- Track refused summaries in Studio. Check names, plot order and endings
+  against the original, particularly for collections and frame narratives.
+- Keep one canonical page per work and summary language independent of levels.
+  Link to available reading levels and surface the summary from related editions.
 
 ### Discover attribution
 

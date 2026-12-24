@@ -4,6 +4,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.almonium.learning.book.model.entity.Book;
@@ -24,16 +26,17 @@ class BookSummariesTest {
     private final WorkRightsService rights = mock(WorkRightsService.class);
     private final Book carol = new Book();
     private BookSummaries summaries;
+    private final StudioClient studio = mock(StudioClient.class);
 
     @BeforeEach
     void setUp() throws Exception {
         ReaderLocation location = mock(ReaderLocation.class);
         when(location.country()).thenReturn("DE");
-        summaries = new BookSummaries(new JsonMapper(), books, new ReadingRights(rights, location));
+        summaries = new BookSummaries(new JsonMapper(), books, new ReadingRights(rights, location), studio);
         carol.setEditionSlug("a-christmas-carol-en-original");
         carol.setWorkSlug("a-christmas-carol");
         carol.setSourceHash("8557960c8d5e62e23ebfeedacad8ad0a4ebf8d056c1ad37210b2a528c2a2d6cb");
-        carol.setChapterCount(8);
+        carol.setChapterCount(6);
         when(books.findByEditionSlug(carol.getEditionSlug())).thenReturn(Optional.of(carol));
         when(books.findByEditionSlugIn(anyList())).thenReturn(List.of(carol));
     }
@@ -46,7 +49,7 @@ class BookSummariesTest {
         assertThat(summary.nutshell()).contains("Scrooge");
         assertThat(summary.chapters())
                 .extracting(BookSummaries.Chapter::sequence)
-                .containsExactly(3, 4, 5, 6, 7);
+                .containsExactly(1, 2, 3, 4, 5);
     }
 
     @Test
@@ -61,9 +64,43 @@ class BookSummariesTest {
         assertThat(summaries.exists("unknown")).isFalse();
         carol.setChapterCount(7);
         assertThat(summaries.exists(carol.getWorkSlug())).isFalse();
-        carol.setChapterCount(8);
+        carol.setChapterCount(6);
         carol.setSourceHash("changed");
         assertThat(summaries.titles()).isEmpty();
         assertThatThrownBy(() -> summaries.read(carol.getWorkSlug())).isInstanceOf(EntityNotFoundException.class);
+    }
+
+    @Test
+    void readsApprovedGuidesOnlyAfterRightsAndRechecksTheEdition() {
+        String slug = "study";
+        carol.setWorkSlug(slug);
+        carol.setEditionSlug("study-original");
+        when(books.findByEditionSlug(carol.getEditionSlug())).thenReturn(Optional.of(carol));
+        var page = new BookSummaries.Copy(
+                slug,
+                carol.getEditionSlug(),
+                carol.getSourceHash(),
+                6,
+                "Short",
+                List.of(new BookSummaries.Chapter(0, "Arrival", "The journey starts.")),
+                "fr",
+                "Quick",
+                "Detailed",
+                "Ending",
+                List.of(new BookSummaries.Note("Name", "Visitor")),
+                List.of());
+        when(studio.summaryIndex()).thenReturn(List.of(page));
+        assertThat(summaries.exists(slug)).isTrue();
+        assertThatThrownBy(() -> summaries.read(slug)).isInstanceOf(UnavailableInCountryException.class);
+        verify(studio, never()).summary(slug);
+        when(rights.readable(slug, "DE")).thenReturn(true);
+        when(studio.summary(slug)).thenReturn(Optional.of(page));
+        assertThat(summaries.read(slug).quick()).isEqualTo("Quick");
+        assertThat(summaries.read(slug).chapters().getFirst().sequence()).isZero();
+        verify(studio).summaryIndex();
+        when(studio.summary(slug)).thenReturn(Optional.empty());
+        assertThatThrownBy(() -> summaries.read(slug)).isInstanceOf(EntityNotFoundException.class);
+        carol.setChapterCount(7);
+        assertThat(summaries.exists(slug)).isFalse();
     }
 }

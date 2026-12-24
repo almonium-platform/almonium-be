@@ -20,6 +20,49 @@ import org.springframework.web.client.RestTemplate;
 class StudioClientTest {
 
     @Test
+    void summaryIndexAndApprovedCopyUseTheInternalStudioContract() throws Exception {
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        String index = """
+                {"workSlug":"story","editionSlug":"story-en","sourceHash":"abc","chapterCount":1,"language":"en"}
+                """.strip();
+        String detail = """
+                {"workSlug":"story","editionSlug":"story-en","sourceHash":"abc","chapterCount":1,"language":"en",
+                 "nutshell":"Plot","quick":"Quick","detailed":"Detailed","ending":"Ending","themes":[],
+                 "characters":[{"label":"Someone","explanation":"Visitor"}],
+                 "chapters":[{"sequence":0,"heading":"Opening","recap":"Arrival"}]}
+                """;
+        server.createContext("/internal/book-summaries/", exchange -> {
+            boolean authorized =
+                    "test-secret".equals(exchange.getRequestHeaders().getFirst("X-Almonium-Studio-Secret"));
+            String path = exchange.getRequestURI().getPath();
+            String body = path.endsWith("/story/") ? detail : "[" + index + "]";
+            byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
+            exchange.getResponseHeaders().set("Content-Type", MediaType.APPLICATION_JSON_VALUE);
+            exchange.sendResponseHeaders(!authorized ? 403 : path.endsWith("/missing/") ? 404 : 200, bytes.length);
+            try (var out = exchange.getResponseBody()) {
+                out.write(bytes);
+            }
+        });
+        server.start();
+        try {
+            StudioClient client = new StudioClient(
+                    new com.almonium.config.RestTemplateConfig().restTemplate(new RestTemplateBuilder()));
+            ReflectionTestUtils.setField(
+                    client,
+                    "studioUrl",
+                    "http://127.0.0.1:" + server.getAddress().getPort());
+            ReflectionTestUtils.setField(client, "sharedSecret", "test-secret");
+            assertThat(client.summaryIndex().getFirst().editionSlug()).isEqualTo("story-en");
+            var page = client.summary("story").orElseThrow();
+            assertThat(page.characters().getFirst().label()).isEqualTo("Someone");
+            assertThat(page.chapters().getFirst().sequence()).isZero();
+            assertThat(client.summary("missing")).isEmpty();
+        } finally {
+            server.stop(0);
+        }
+    }
+
+    @Test
     void sendsMultipartImportsWithContentLength() throws Exception {
         AtomicReference<HttpHeaders> requestHeaders = new AtomicReference<>();
         AtomicReference<byte[]> requestBody = new AtomicReference<>();
