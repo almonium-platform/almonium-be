@@ -228,7 +228,8 @@ that Wiktionary does not know, or for text with a space in it. The provider's tr
 there is one, is still shown under the line that says what the word is.
 
 An abbreviation no list of headwords holds can be asked for (26 December 2026, service `1b25010`),
-in the six languages the writers take requests in. Wiktionary's index calls an abbreviation and a
+in the languages the writers take requests in (twelve since 26 December 2026, service `b16cbd1`:
+Russian, Ukrainian, Polish, Dutch, Swedish and Turkish beside the first six). Wiktionary's index calls an abbreviation and a
 misspelling by one name, so the dictionary goes by how the text is written:
 
 | The text | The miss | The entry is written under |
@@ -479,7 +480,8 @@ needs a published entry is `APPROVED_UNWRITTEN`. Other indexed spellings are `IN
 Typed and selected words share the same dictionary-side approval check. An approved spelling
 queues on lookup unless the caller explicitly requests a read-only lookup. Discover checks exact
 recognition before routing a longer expression to passage resolution. For an indexed spelling
-whose Wiktionary analysis supplies a writable headword in a writer language, a miss carries
+whose Wiktionary analysis supplies a writable headword in a writer language (the twelve the
+studio writes: de en es fr it pt nl pl ru sv tr uk), a miss carries
 `generation=ON_DEMAND`. Premium and Unlimited members can explicitly POST that spelling to
 `/lexicon/{language}/requests`. The dictionary rechecks eligibility and uses the same queue and
 publication notifications. A text written as an abbreviation is (points, a slash), and a few
