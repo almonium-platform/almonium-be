@@ -53,6 +53,11 @@ public class BookSummaries {
             }
         } catch (RestClientException unavailable) {
             log.warn("Studio summary index unavailable: {}", unavailable.getMessage());
+            // A Studio that does not answer has not withdrawn its guides: the last list read stands.
+            if (index != null) {
+                refreshAt = Instant.now().plusSeconds(60);
+                return index;
+            }
         }
         index = Map.copyOf(byWork);
         refreshAt = Instant.now().plusSeconds(60);

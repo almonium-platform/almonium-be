@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -16,10 +17,13 @@ import com.almonium.learning.rights.service.ReaderLocation;
 import com.almonium.learning.rights.service.ReadingRights;
 import com.almonium.learning.rights.service.WorkRightsService;
 import jakarta.persistence.EntityNotFoundException;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.test.util.ReflectionTestUtils;
+import org.springframework.web.client.ResourceAccessException;
 import tools.jackson.databind.json.JsonMapper;
 
 class BookSummariesTest {
@@ -109,6 +113,33 @@ class BookSummariesTest {
         assertThatThrownBy(() -> summaries.read(slug, null)).isInstanceOf(EntityNotFoundException.class);
         carol.setChapterCount(7);
         assertThat(summaries.exists(slug, null)).isFalse();
+    }
+
+    @Test
+    void aStudioThatDoesNotAnswerLeavesTheGuidesItListedLast() {
+        String slug = "study";
+        carol.setWorkSlug(slug);
+        carol.setEditionSlug("study-original");
+        when(books.findByEditionSlug(carol.getEditionSlug())).thenReturn(Optional.of(carol));
+        var page = new BookSummaries.Copy(
+                slug,
+                carol.getEditionSlug(),
+                carol.getSourceHash(),
+                6,
+                "Short",
+                List.of(),
+                "fr",
+                "Quick",
+                "Detailed",
+                "Ending",
+                List.of(),
+                List.of(),
+                null);
+        when(studio.summaryIndex()).thenReturn(List.of(page)).thenThrow(new ResourceAccessException("Read timed out"));
+        assertThat(summaries.exists(slug, null)).isTrue();
+        ReflectionTestUtils.setField(summaries, "refreshAt", Instant.MIN);
+        assertThat(summaries.exists(slug, null)).isTrue();
+        verify(studio, times(2)).summaryIndex();
     }
 
     @Test
