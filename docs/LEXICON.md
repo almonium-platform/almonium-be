@@ -187,7 +187,9 @@ before found nothing:
    abbreviation is written exactly so (*No.*, *Art.*, *в.*), the service answers with the word first
    and the abbreviation after it, since the page does not say whether the point ends the sentence;
    *no.* and *Hause.* it does not know, and the word opens alone. An abbreviation with a slash is
-   kept in a file named without one (*N/A* in `N%2FA.json`), which this backend never sees;
+   kept in a file named without one (*N/A* in `N%2FA.json`), which this backend never sees, and
+   since 26 December 2026 the slash is set aside with the points, so *tm* finds *t/m* and *na*
+   finds *N/A* where no entry is named by those letters themselves (service `aa85786`);
 3. the table: a spelling that is a form of words we have opens their entries, so *walked* opens
    *walk*, *gehst* opens *gehen* and *etait* opens *être*, though no entry lists those forms. This
    closes "Regular forms" under "The backend reads schema 4".
