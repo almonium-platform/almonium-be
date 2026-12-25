@@ -77,6 +77,19 @@ it, else "Chapter 7" in the book's own language ("Kapitel 7"), the seventh
 chapter of the story. Clients show `title` as it comes. Their own words for an
 empty one ("Chapter N" in the page heading and the web contents, "Untitled
 chapter" on mobile) are reached only by a later part.
+The chapters served need not be the rows the Studio stores (Studio `6d9f8e4`, 25
+December 2026). A book whose import found no chapter, though its text says
+"Erstes Kapitel" in a paragraph, is stored in pieces cut by size and served in
+the chapters those lines name: *Effi Briest* in 36 chapters, *Der Tod in
+Venedig* in 5, in every edition. Every route keeps to the served numbers: this
+list, `chapter` and `chapter_title` in the text and in side-by-side reading, a
+chapter's vocabulary, `characters?through=N`, the sitemap's chapter sequences,
+a guide's `chapterCount` and recap links, `chapterSequence` of a dictionary
+example, and the `chapterCount` of a publication. The backend needs no change
+and must not count or number chapters by itself. A served chapter's `id` is
+stable and is not a stored row's. Its level is that of the stored piece it
+mostly lies in; its descriptions are those of the stretches that mostly lie in
+it, so a chapter may have none.
 Only complete current chapter estimates and complete current descriptions appear.
 These are AI estimates, not editorial CEFR overrides or learner measurements.
 No private import data, recaps or staff evidence are exposed; GET never calls AI.
