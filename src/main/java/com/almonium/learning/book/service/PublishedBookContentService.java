@@ -158,7 +158,7 @@ public class PublishedBookContentService {
                 appendBlock(
                         html,
                         sceneBreak,
-                        blockType,
+                        "separator".equals(blockType) ? markOf(block) : blockType,
                         blockText,
                         block.path("notes"),
                         block.path("sense_spans"),
@@ -208,7 +208,9 @@ public class PublishedBookContentService {
             appendParallelBlock(
                     html,
                     sceneBreak,
-                    block.path("block_type").asString(),
+                    "separator".equals(block.path("block_type").asString())
+                            ? markOf(block)
+                            : block.path("block_type").asString(),
                     payload.path("primary_language").asString(),
                     payload.path("secondary_language").asString(),
                     block.path("primary_text").asString(),
@@ -257,11 +259,16 @@ public class PublishedBookContentService {
             JsonNode characters) {
         String rendered = textWithNotes(text, notes, spans, characters, 0, text.codePointCount(0, text.length()));
         if ("heading".equals(type)) html.append("<h3>").append(rendered).append("</h3>");
-        else if ("separator".equals(type)) sceneBreak.seen();
+        else if (SceneBreak.is(type)) sceneBreak.seen(type);
         else if ("blockquote".equals(type))
             sceneBreak.before(html).append("<blockquote>").append(rendered).append("</blockquote>");
         else if (!"image".equals(type))
             sceneBreak.before(html).append("<p>").append(rendered).append("</p>");
+    }
+
+    /** Studio's two marks: a scene break, and the dotted line an author sets for a silence ({@code mark: "dots"}). */
+    private static String markOf(JsonNode block) {
+        return "dots".equals(block.path("mark").asString()) ? SceneBreak.DOTS : SceneBreak.BREAK;
     }
 
     /**
@@ -269,23 +276,31 @@ public class PublishedBookContentService {
      * heading and beside a picture we do not show; there it separates nothing, and the reader would see a stray mark.
      */
     private static final class SceneBreak {
+        static final String BREAK = "separator";
+        static final String DOTS = "separator:dots";
+
         private boolean textBefore;
-        private boolean waiting;
+        private String waiting;
+
+        static boolean is(String type) {
+            return BREAK.equals(type) || DOTS.equals(type);
+        }
 
         /** A chapter or a heading starts: whatever break stood before it is not drawn. */
         void forget() {
             textBefore = false;
-            waiting = false;
+            waiting = null;
         }
 
-        void seen() {
-            waiting = textBefore;
+        void seen(String mark) {
+            // Two marks in a row are one: the first stands.
+            if (textBefore && waiting == null) waiting = mark;
         }
 
         /** Draws the waiting break, if any, in front of the passage about to be written. */
         StringBuilder before(StringBuilder html) {
-            if (waiting) html.append("<hr>");
-            waiting = false;
+            if (waiting != null) html.append(DOTS.equals(waiting) ? "<hr class=\"dots\">" : "<hr>");
+            waiting = null;
             textBefore = true;
             return html;
         }
@@ -319,7 +334,7 @@ public class PublishedBookContentService {
             if (!primaryText.equals(chapterTitle)) {
                 html.append("<h3>").append(segments).append("</h3>");
             }
-        } else if ("separator".equals(type)) sceneBreak.seen();
+        } else if (SceneBreak.is(type)) sceneBreak.seen(type);
         else if ("blockquote".equals(type))
             sceneBreak.before(html).append("<blockquote>").append(segments).append("</blockquote>");
         else if (!"image".equals(type))

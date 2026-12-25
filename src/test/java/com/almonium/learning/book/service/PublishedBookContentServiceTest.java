@@ -205,6 +205,41 @@ class PublishedBookContentServiceTest {
     }
 
     @Test
+    void drawsADottedLineWhereStudioMarksOne() throws Exception {
+        JsonNode[] blocks = objectMapper.readValue("""
+                [{"chapter":1,"chapter_title":"I","block_type":"paragraph","text":"Axel, est-ce toi?"},
+                 {"chapter":1,"chapter_title":"I","block_type":"separator","text":"","mark":"dots"},
+                 {"chapter":1,"chapter_title":"I","block_type":"paragraph","text":"Oui! oui!"},
+                 {"chapter":1,"chapter_title":"I","block_type":"separator","text":""},
+                 {"chapter":1,"chapter_title":"I","block_type":"paragraph","text":"Later."},
+                 {"chapter":1,"chapter_title":"I","block_type":"separator","text":"","mark":"dots"}]
+                """, JsonNode[].class);
+        when(restTemplate.getForObject(anyString(), eq(JsonNode[].class), any(Object[].class)))
+                .thenReturn(blocks);
+
+        String html = new String(service.textFor("stored-book-fr"), StandardCharsets.UTF_8);
+
+        assertThat(html)
+                .contains("<p>Axel, est-ce toi?</p><hr class=\"dots\"><p>Oui! oui!</p><hr><p>Later.</p></section>");
+    }
+
+    @Test
+    void drawsADottedLineBetweenTwoPairedPassages() {
+        JsonNode payload = objectMapper.readTree("""
+                {"primary_language":"fr","secondary_language":"en","blocks":[
+                 {"chapter":1,"chapter_title":"I","block_type":"paragraph","primary_text":"Axel!","secondary_text":"Axel!"},
+                 {"chapter":1,"chapter_title":"I","block_type":"separator","primary_text":"","secondary_text":"","mark":"dots"},
+                 {"chapter":1,"chapter_title":"I","block_type":"paragraph","primary_text":"Oui!","secondary_text":"Yes!"}]}
+                """);
+        when(restTemplate.getForObject(anyString(), eq(JsonNode.class), any(Object[].class)))
+                .thenReturn(payload);
+
+        String html = new String(service.parallelTextFor("book-fr", "book-en"), StandardCharsets.UTF_8);
+
+        assertThat(html).containsOnlyOnce("<hr class=\"dots\">").doesNotContain("<hr>");
+    }
+
+    @Test
     void drawsASceneBreakBetweenTwoPairedPassagesAndNotAtAChaptersEnd() {
         JsonNode payload = objectMapper.readTree("""
                 {"primary_language":"de","secondary_language":"fr","blocks":[
