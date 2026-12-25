@@ -5,6 +5,12 @@ server:
 spring:
   profiles:
     active: test
+  main:
+    # The test process ends without closing the application contexts it kept. Closing them cost 30 seconds
+    # on every run: the first to close stopped the PostgreSQL container they share, the next asked it for
+    # unfinished events (Spring Modulith does on the way out) and waited out Hikari's 30-second connection
+    # timeout, and Surefire then killed the process. Testcontainers removes the container by itself.
+    register-shutdown-hook: false
   rabbitmq:
     host: localhost
     port: 5672
