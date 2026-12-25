@@ -39,10 +39,10 @@ Legend: ✅ allowed · ❌ refused by the backend · 🔢 allowed up to a limit
 | Parallel text and companion editions | ✅ | ✅ | ✅ | |
 | Level-adapted editions (B1/B2/C1) | ✅ | ✅ | ✅ | **Gap:** FREEMIUM says Free previews one chapter, and the pricing page sells "every book at your level" as Premium. Nothing gates it. |
 | Open a catalogue work that is not on the shelf yet (`POST /books/live`) | ❌ | 🔢 | 🔢 | 5 per reader per day on every plan (`app.books.live.daily-limit`) |
-| Reading progress, certificates of completion | ❌ | ✅ | ✅ | Anyone can view a certificate at `/public/certificates/...` |
+| Reading progress, certificates of completion | ❌ | ✅ | ✅ | Anyone can view a certificate at `/public/certificates/...`. The place in a reader's own upload is kept too (`POST /book-imports/{id}/progress`); an upload earns no certificate. |
 | Request a book translation | ❌ | 🔢 | 🔢 | Premium requests are counted first in the ops queue |
 | Suggest a book for the library | ❌ | ✅ | ✅ | Premium suggestions are counted first in the ops queue |
-| Import a private book | ❌ | ❌ | 🔢 | Free's limit is 0. **Gap:** the pricing page says "2 a month"; the backend allows 10 on the shelf at a time, with no monthly reset. |
+| Import a private book | ❌ | ❌ | 🔢 | Its text, chapters and word lists are served to its owner alone. Free's limit is 0. **Gap:** the pricing page says "2 a month"; the backend allows 10 on the shelf at a time, with no monthly reset. |
 | Report a rights problem with a book | ✅ | ✅ | ✅ | A signed-out visitor must leave an email; 5 per address per hour |
 
 On staging the rows that make the processor work answer 409 for everyone: a private import, a

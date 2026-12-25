@@ -6,8 +6,10 @@ import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.infra.notification.service.NotificationService;
 import com.almonium.learning.book.dto.request.BookImportEventRequest;
 import com.almonium.learning.book.dto.request.BookImportMetadataRequest;
+import com.almonium.learning.book.dto.response.BookChapter;
 import com.almonium.learning.book.dto.response.BookImportDto;
 import com.almonium.learning.book.dto.response.BookImportQuotaDto;
+import com.almonium.learning.book.dto.response.ChapterVocabulary;
 import com.almonium.learning.book.dto.response.StoredFile;
 import com.almonium.learning.book.model.entity.UserBookImport;
 import com.almonium.learning.book.model.enums.BookImportMetadataStatus;
@@ -144,6 +146,8 @@ public class UserBookImportService {
         bookImport.setStatus(BookImportStatus.QUEUED);
         bookImport.setProgress(0);
         bookImport.setWordCount(0);
+        bookImport.setReadingPercentage(0);
+        bookImport.setVocabulary(null);
         bookImport.setError("");
         return toDto(repository.save(bookImport));
     }
@@ -193,11 +197,29 @@ public class UserBookImportService {
     }
 
     public byte[] text(User user, UUID id) {
-        UserBookImport bookImport = findOwned(user.getId(), id);
-        if (bookImport.getStatus() != BookImportStatus.READY) {
+        requireReady(user, id);
+        return contentService.privateTextFor(id, user.getId());
+    }
+
+    public List<BookChapter> chapters(User user, UUID id) {
+        requireReady(user, id);
+        return contentService.privateChaptersFor(id, user.getId());
+    }
+
+    public ChapterVocabulary chapterVocabulary(User user, UUID id, int sequence) {
+        requireReady(user, id);
+        return contentService.privateVocabularyFor(id, user.getId(), sequence);
+    }
+
+    @Transactional
+    public void saveReadingProgress(User user, UUID id, int percentage) {
+        if (repository.saveReadingPercentage(id, user.getId(), percentage) == 0) throw new EntityNotFoundException();
+    }
+
+    private void requireReady(User user, UUID id) {
+        if (findOwned(user.getId(), id).getStatus() != BookImportStatus.READY) {
             throw new IllegalStateException("Private book is not ready");
         }
-        return contentService.privateTextFor(id, user.getId());
     }
 
     public void applyEvent(BookImportEventRequest event) {
@@ -209,6 +231,7 @@ public class UserBookImportService {
         bookImport.setStatus(next);
         bookImport.setProgress(event.progress());
         bookImport.setWordCount(event.wordCount());
+        bookImport.setVocabulary(event.vocabulary());
         bookImport.setError(event.error() == null ? "" : event.error());
         applyDetectedMetadata(bookImport, event.metadata());
         if (event.metadata() != null && event.metadata().hasCover() != null) {
@@ -304,6 +327,8 @@ public class UserBookImportService {
                 bookImport.getCreatedAt(),
                 bookImport.getUpdatedAt(),
                 librarySuggestionService.forImport(bookImport.getId()),
-                bookImport.isHasCover());
+                bookImport.isHasCover(),
+                bookImport.getReadingPercentage(),
+                bookImport.getVocabulary());
     }
 }

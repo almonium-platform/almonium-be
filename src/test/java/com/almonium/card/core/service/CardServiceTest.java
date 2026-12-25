@@ -206,7 +206,12 @@ class CardServiceTest {
         // Arrange
         UUID uuid = UUID.randomUUID();
         LearningItem card = LearningItem.builder().publicId(uuid).build();
-        CardDto expectedDto = CardDto.builder().id(uuid).build();
+        CardDto expectedDto = CardDto.builder()
+                .id(uuid)
+                .sourceContext("A sentence of the owner's book.")
+                .sourceBookTitle("The owner's own upload")
+                .sourceChapter(3)
+                .build();
 
         when(learningItemRepository.getByPublicId(uuid)).thenReturn(Optional.of(card));
         when(cardMapper.cardEntityToDto(card)).thenReturn(expectedDto);
@@ -215,7 +220,10 @@ class CardServiceTest {
         CardDto result = cardService.getCardByPublicId(uuid.toString());
 
         // Assert
-        assertThat(result).isEqualTo(expectedDto);
+        assertThat(result.getId()).isEqualTo(uuid);
+        assertThat(result.getSourceContext()).isNull();
+        assertThat(result.getSourceBookTitle()).isNull();
+        assertThat(result.getSourceChapter()).isNull();
     }
 
     @DisplayName("Should return list of CardDto (for a given user+language) when getUsersCardsOfLang is called")

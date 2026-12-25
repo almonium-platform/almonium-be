@@ -67,6 +67,9 @@ public class CardService {
                 learningItemRepository.getByPublicId(UUID.fromString(hash)).orElseThrow();
         CardDto dto = cardMapper.cardEntityToDto(card);
         dto.setSourceContext(null);
+        // the book may be the owner's own upload, whose title is nobody else's to read
+        dto.setSourceBookTitle(null);
+        dto.setSourceChapter(null);
         dto.setLearningIntents(Set.of());
         return dto;
     }

@@ -18,12 +18,15 @@ import com.almonium.learning.book.dto.request.BookImportMetadataRequest;
 import com.almonium.learning.book.dto.response.BookImportDto;
 import com.almonium.learning.book.dto.response.BookImportQuotaDto;
 import com.almonium.learning.book.model.entity.UserBookImport;
+import com.almonium.learning.book.model.entity.VocabularyProfile;
 import com.almonium.learning.book.model.enums.BookImportMetadataStatus;
 import com.almonium.learning.book.model.enums.BookImportStatus;
 import com.almonium.learning.book.repository.UserBookImportRepository;
 import com.almonium.subscription.service.PlanValidationService;
 import com.almonium.user.core.exception.ResourceConflictException;
 import com.almonium.user.core.model.entity.User;
+import jakarta.persistence.EntityNotFoundException;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -36,6 +39,9 @@ import org.springframework.mock.web.MockMultipartFile;
 
 @ExtendWith(MockitoExtension.class)
 class UserBookImportServiceTest {
+    private static final VocabularyProfile COUNTED =
+            new VocabularyProfile(120, 4, 80, 12.5, 3100, null, List.of(new VocabularyProfile.Coverage(1000, 0.8)));
+
     @Mock
     UserBookImportRepository repository;
 
@@ -140,8 +146,45 @@ class UserBookImportServiceTest {
 
         assertThat(bookImport.getTitle()).isEqualTo("Pride and Prejudice");
         assertThat(bookImport.getStatus()).isEqualTo(BookImportStatus.READY);
+        assertThat(bookImport.getVocabulary()).isEqualTo(COUNTED);
+
+        // the words are counted after the book is ready, and the same event is sent again: one notification
+        service.applyEvent(event(bookImport, "ready", 100, metadata("Renamed by a later run", true, provenance)));
         verify(notificationService)
                 .notifyOfBookImport(bookImport.getUser(), bookImport.getId(), "Pride and Prejudice", true);
+    }
+
+    @Test
+    void readsChaptersAndWordsOnlyOfAReadyBookOfTheOwner() {
+        UserBookImport bookImport = pendingImport();
+        User owner = bookImport.getUser();
+        UUID id = bookImport.getId();
+        when(repository.findByIdAndUserId(id, owner.getId())).thenReturn(Optional.of(bookImport));
+        assertThatThrownBy(() -> service.chapters(owner, id)).isInstanceOf(IllegalStateException.class);
+        assertThatThrownBy(() -> service.chapterVocabulary(owner, id, 0)).isInstanceOf(IllegalStateException.class);
+
+        User stranger = new User();
+        stranger.setId(UUID.randomUUID());
+        assertThatThrownBy(() -> service.chapters(stranger, id)).isInstanceOf(EntityNotFoundException.class);
+
+        bookImport.setStatus(BookImportStatus.READY);
+        service.chapters(owner, id);
+        service.chapterVocabulary(owner, id, 0);
+        verify(contentService).privateChaptersFor(id, owner.getId());
+        verify(contentService).privateVocabularyFor(id, owner.getId(), 0);
+    }
+
+    @Test
+    void savesThePlaceOfTheOwnerAlone() {
+        User user = new User();
+        user.setId(UUID.randomUUID());
+        UUID id = UUID.randomUUID();
+        when(repository.saveReadingPercentage(id, user.getId(), 40)).thenReturn(1);
+        service.saveReadingProgress(user, id, 40);
+
+        UUID anothers = UUID.randomUUID();
+        assertThatThrownBy(() -> service.saveReadingProgress(user, anothers, 40))
+                .isInstanceOf(EntityNotFoundException.class);
     }
 
     @Test
@@ -215,6 +258,8 @@ class UserBookImportServiceTest {
         MockMultipartFile source =
                 new MockMultipartFile("file", "better-scan.epub", "application/epub+zip", new byte[] {4, 5, 6});
 
+        bookImport.setReadingPercentage(40);
+        bookImport.setVocabulary(COUNTED);
         BookImportDto result = service.replaceFile(bookImport.getUser(), bookImport.getId(), source);
 
         verify(processorClient)
@@ -234,6 +279,8 @@ class UserBookImportServiceTest {
         assertThat(result.id()).isEqualTo(bookImport.getId());
         assertThat(result.status()).isEqualTo(BookImportStatus.QUEUED);
         assertThat(result.wordCount()).isZero();
+        assertThat(result.readingPercentage()).isZero();
+        assertThat(result.vocabulary()).isNull();
         assertThat(result.metadataStatus()).isEqualTo(BookImportMetadataStatus.CONFIRMED);
     }
 
@@ -306,6 +353,7 @@ class UserBookImportServiceTest {
                 metadata.title(),
                 progress,
                 120,
+                "ready".equals(status) ? COUNTED : null,
                 null,
                 metadata);
     }

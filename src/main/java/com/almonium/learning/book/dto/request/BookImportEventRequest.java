@@ -1,5 +1,6 @@
 package com.almonium.learning.book.dto.request;
 
+import com.almonium.learning.book.model.entity.VocabularyProfile;
 import java.util.Map;
 import java.util.UUID;
 
@@ -10,6 +11,8 @@ public record BookImportEventRequest(
         String title,
         int progress,
         int wordCount,
+        /** Null until the words are counted, which the processor does after the book is ready to read. */
+        VocabularyProfile vocabulary,
         String error,
         Metadata metadata) {
 

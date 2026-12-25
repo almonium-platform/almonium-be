@@ -242,14 +242,15 @@ public class StudioClient {
         return language.name().toLowerCase(java.util.Locale.ROOT);
     }
 
-    public JsonNode[] privateBlocks(UUID importId, UUID ownerId) {
-        String url = UriComponentsBuilder.fromUriString(studioUrl + "/internal/imports/{id}/blocks/")
+    /** One resource of a reader's own upload; Studio checks the owner again. */
+    public <T> T privateImport(UUID importId, UUID ownerId, String resource, Class<T> shape) {
+        String url = UriComponentsBuilder.fromUriString(studioUrl + "/internal/imports/{id}/" + resource)
                 .queryParam("owner_id", ownerId)
                 .buildAndExpand(importId)
                 .toUriString();
-        ResponseEntity<JsonNode[]> response =
-                restTemplate.exchange(url, HttpMethod.GET, new HttpEntity<>(internalHeaders()), JsonNode[].class);
-        return response.getBody();
+        return restTemplate
+                .exchange(url, HttpMethod.GET, new HttpEntity<>(internalHeaders()), shape)
+                .getBody();
     }
 
     List<BookSummaries.Copy> summaryIndex() {

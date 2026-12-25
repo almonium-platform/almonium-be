@@ -9,6 +9,8 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
+import java.util.function.Supplier;
 import java.util.regex.Pattern;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -60,14 +62,23 @@ public class PublishedBookContentService {
     }
 
     public List<BookChapter> chaptersFor(Book book) {
+        return chaptersOf(() -> restTemplate.getForObject(
+                studioUrl + "/public/editions/{slug}/chapters/", BookChapter[].class, book.getEditionSlug()));
+    }
+
+    /** The chapters of a reader's own upload, in the shape a library book's have. */
+    public List<BookChapter> privateChaptersFor(UUID importId, UUID ownerId) {
+        return chaptersOf(() -> processorClient.privateImport(importId, ownerId, "chapters/", BookChapter[].class));
+    }
+
+    private static List<BookChapter> chaptersOf(Supplier<BookChapter[]> studio) {
         BookChapter[] chapters;
         try {
-            chapters = restTemplate.getForObject(
-                    studioUrl + "/public/editions/{slug}/chapters/", BookChapter[].class, book.getEditionSlug());
+            chapters = studio.get();
         } catch (HttpClientErrorException.NotFound unavailable) {
-            throw new EntityNotFoundException("Published edition chapters are unavailable");
+            throw new EntityNotFoundException("The chapters of this book are unavailable");
         }
-        if (chapters == null) throw new IllegalStateException("Published edition has no chapter response");
+        if (chapters == null) throw new IllegalStateException("Studio returned no chapters");
         return List.of(chapters);
     }
 
@@ -95,19 +106,33 @@ public class PublishedBookContentService {
     }
 
     public ChapterVocabulary vocabularyFor(Book book, int chapterSequence) {
+        return vocabularyOf(
+                chapterSequence,
+                () -> restTemplate.getForObject(
+                        studioUrl + "/public/editions/{slug}/chapters/{sequence}/vocabulary/",
+                        ChapterVocabulary.class,
+                        book.getEditionSlug(),
+                        chapterSequence));
+    }
+
+    /** The words of one chapter of a reader's own upload, in the shape a library book's have. */
+    public ChapterVocabulary privateVocabularyFor(UUID importId, UUID ownerId, int chapterSequence) {
+        return vocabularyOf(
+                chapterSequence,
+                () -> processorClient.privateImport(
+                        importId, ownerId, "chapters/" + chapterSequence + "/vocabulary/", ChapterVocabulary.class));
+    }
+
+    private static ChapterVocabulary vocabularyOf(int chapterSequence, Supplier<ChapterVocabulary> studio) {
         if (chapterSequence < 0) throw new EntityNotFoundException("Chapter not found");
         ChapterVocabulary response;
         try {
-            response = restTemplate.getForObject(
-                    studioUrl + "/public/editions/{slug}/chapters/{sequence}/vocabulary/",
-                    ChapterVocabulary.class,
-                    book.getEditionSlug(),
-                    chapterSequence);
+            response = studio.get();
         } catch (HttpClientErrorException.NotFound unavailable) {
-            throw new EntityNotFoundException("Published chapter vocabulary is unavailable");
+            throw new EntityNotFoundException("The words of this chapter are unavailable");
         }
         if (response == null || response.chapterSequence() != chapterSequence || response.words() == null) {
-            throw new IllegalStateException("Invalid published chapter vocabulary response");
+            throw new IllegalStateException("Invalid chapter vocabulary response");
         }
         return response;
     }
@@ -121,8 +146,8 @@ public class PublishedBookContentService {
         return renderBlocks(blocks);
     }
 
-    public byte[] privateTextFor(java.util.UUID importId, java.util.UUID ownerId) {
-        JsonNode[] blocks = processorClient.privateBlocks(importId, ownerId);
+    public byte[] privateTextFor(UUID importId, UUID ownerId) {
+        JsonNode[] blocks = processorClient.privateImport(importId, ownerId, "blocks/", JsonNode[].class);
         if (blocks == null) {
             throw new IllegalStateException("Private edition has no content");
         }

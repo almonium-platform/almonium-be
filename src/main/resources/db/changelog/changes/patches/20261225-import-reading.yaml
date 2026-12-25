@@ -1,0 +1,20 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261225-import-reading
+      author: claude
+      comment: >-
+        A reader's own upload keeps how far it has been read, as a library book does, and how large a vocabulary its
+        text asks for (VocabularyProfile), which the processor sends once it has counted the words.
+      changes:
+        - addColumn:
+            tableName: user_book_import
+            columns:
+              - column:
+                  name: reading_percentage
+                  type: int
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: vocabulary
+                  type: jsonb

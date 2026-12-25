@@ -73,6 +73,13 @@ public class UserBookImport {
     /** The upload carries a cover image of its own; the processor reads it from the file when asked. */
     boolean hasCover;
 
+    /** How far the owner has read, 0 to 100; a new file starts again at 0. */
+    int readingPercentage;
+
+    /** Null until the processor has counted the words of this text. */
+    @JdbcTypeCode(SqlTypes.JSON)
+    VocabularyProfile vocabulary;
+
     @Column(columnDefinition = "text")
     String error;
 

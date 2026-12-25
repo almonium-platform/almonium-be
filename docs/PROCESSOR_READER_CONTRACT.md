@@ -73,6 +73,15 @@ Only complete current chapter estimates and complete current descriptions appear
 These are AI estimates, not editorial CEFR overrides or learner measurements.
 No private import data, recaps or staff evidence are exposed; GET never calls AI.
 
+A reader's own upload is read the same way (25 December 2026), by its owner alone:
+`GET /book-imports/{id}/chapters` and `/book-imports/{id}/chapters/{sequence}/vocabulary`
+answer in these shapes, and Studio makes both kinds of book with one piece of code
+(`api/reading.py`), so what is added to one is in the other. An upload has no level
+estimates or descriptions, which are paid for per book.
+`POST /book-imports/{id}/progress?percentage=` keeps the owner's place, returned as
+`readingPercentage` (`progress` is the import's own). `vocabulary` on the upload is
+null until its words are counted; Studio sends the import event again then.
+
 Angular consumes this additive endpoint. Expo can use the same public metadata
 without changing its Firebase bearer boundary; its reader integration is pending.
 # Sentence mapping validation (2026-09-16)

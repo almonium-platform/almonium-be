@@ -3,8 +3,10 @@ package com.almonium.learning.book.controller;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.auth.common.annotation.Auth;
 import com.almonium.learning.book.dto.request.BookImportMetadataRequest;
+import com.almonium.learning.book.dto.response.BookChapter;
 import com.almonium.learning.book.dto.response.BookImportDto;
 import com.almonium.learning.book.dto.response.BookImportQuotaDto;
+import com.almonium.learning.book.dto.response.ChapterVocabulary;
 import com.almonium.learning.book.dto.response.LibrarySuggestionDto;
 import com.almonium.learning.book.service.LibrarySuggestionService;
 import com.almonium.learning.book.service.UserBookImportService;
@@ -114,5 +116,23 @@ public class BookImportController {
     @GetMapping("/{id}/text")
     public ResponseEntity<byte[]> text(@Auth User user, @PathVariable UUID id) {
         return ResponseEntity.ok(importService.text(user, id));
+    }
+
+    @GetMapping("/{id}/chapters")
+    public ResponseEntity<List<BookChapter>> chapters(@Auth User user, @PathVariable UUID id) {
+        return ResponseEntity.ok(importService.chapters(user, id));
+    }
+
+    @GetMapping("/{id}/chapters/{sequence}/vocabulary")
+    public ResponseEntity<ChapterVocabulary> chapterVocabulary(
+            @Auth User user, @PathVariable UUID id, @PathVariable int sequence) {
+        return ResponseEntity.ok(importService.chapterVocabulary(user, id, sequence));
+    }
+
+    @PostMapping("/{id}/progress")
+    public ResponseEntity<Void> saveReadingProgress(
+            @Auth User user, @PathVariable UUID id, @RequestParam @Min(0) @Max(100) int percentage) {
+        importService.saveReadingProgress(user, id, percentage);
+        return ResponseEntity.noContent().build();
     }
 }
