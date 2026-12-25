@@ -122,7 +122,9 @@ public class FactoryService {
         Preparation preparation = preparationService.reserve(work.getId(), language, text.id());
         return new ShelfReservation(
                 preparation.getId(),
-                work.getTitle(),
+                // the book is the original's text, so it goes by the title it was written under: "Cuore", not the
+                // English "Heart" the catalogue lists it by
+                work.getOriginalTitle() != null ? work.getOriginalTitle() : work.getTitle(),
                 work.getAuthorDisplay(),
                 work.getPublicationYear(),
                 text.language(),

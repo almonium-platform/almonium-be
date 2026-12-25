@@ -167,6 +167,12 @@ class FactoryServiceTest {
 
         assertThat(reservation.preparationId()).isEqualTo(reserved.getId());
         assertThat(reservation.title()).isEqualTo("Dracula");
+
+        // a work the catalogue lists by its English name is shelved under the one it was written under
+        dracula.setOriginalTitle("Drakula");
+        when(preparations.reserve(dracula.getId(), Language.EN, standard.id())).thenReturn(reserved);
+        assertThat(service.shelve(new ShelfReservationRequest(dracula.getId())).title())
+                .isEqualTo("Drakula");
         assertThat(reservation.language()).isEqualTo("en");
         assertThat(reservation.source().kind()).isEqualTo("gutenberg");
         assertThat(reservation.source().downloadUrl()).isEqualTo(standard.downloadUrl());

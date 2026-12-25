@@ -466,7 +466,8 @@ like a publication:
   work has no such text, no known year, is on the shelf in that language
   already, or is being prepared. The wants are not touched. The answer is
   `{preparationId, title, author, publicationYear, language, source,
-  fallbacks}`; the studio starts the ingest under the preparation id and
+  fallbacks}`, the title being the one the work was written under where the
+  catalogue knows it ("Cuore", not "Heart"); the studio starts the ingest under the preparation id and
   reports its progress like any factory book.
 - `POST /preparations/{id}/status`: the host pushes the same status body the
   backend otherwise polls from its processor, with the production's word on
