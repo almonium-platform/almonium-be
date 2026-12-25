@@ -3,12 +3,15 @@ package com.almonium.config;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.almonium.analyzer.client.exception.ApiIntegrationException;
+import com.almonium.learning.cover.client.WikimediaBusyException;
 import com.almonium.util.dto.ApiResponse;
+import java.time.Duration;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.dao.OptimisticLockingFailureException;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -28,6 +31,19 @@ class GlobalExceptionHandlerTest {
     @BeforeEach
     void setUp() {
         exceptionHandler = new GlobalExceptionHandler();
+    }
+
+    @DisplayName("Should tell the caller when to come back when Wikimedia has no room")
+    @Test
+    void givenWikimediaBusyException_whenHandleException_thenRespondWithTooManyRequestsAndRetryAfter() {
+        WikimediaBusyException ex =
+                new WikimediaBusyException("Other works are being searched on Wikimedia", Duration.ofSeconds(60));
+
+        ResponseEntity<ApiResponse> response = exceptionHandler.handleWikimediaBusyException(ex);
+
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.TOO_MANY_REQUESTS);
+        assertThat(response.getHeaders().getFirst(HttpHeaders.RETRY_AFTER)).isEqualTo("60");
+        assertThat(response.getBody().success()).isFalse();
     }
 
     @DisplayName("Should handle BadCredentialsException")

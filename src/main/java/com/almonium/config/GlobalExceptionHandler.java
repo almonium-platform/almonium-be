@@ -6,6 +6,7 @@ import com.almonium.auth.firebase.exception.FirebaseAuthenticationException;
 import com.almonium.auth.firebase.exception.FirebaseIdentityManagementException;
 import com.almonium.infra.email.exception.EmailConfigurationException;
 import com.almonium.infra.qr.exception.QRCodeGenerationException;
+import com.almonium.learning.cover.client.WikimediaBusyException;
 import com.almonium.learning.rights.exception.UnavailableInCountryException;
 import com.almonium.learning.wanted.service.LiveBookRefusal;
 import com.almonium.subscription.exception.InvalidPaddleWebhookException;
@@ -28,6 +29,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.MessageSourceResolvable;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.OptimisticLockingFailureException;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -223,6 +225,17 @@ public class GlobalExceptionHandler {
         log.warn("Email provider is unavailable", ex);
         return ResponseEntity.status(HttpStatus.BAD_GATEWAY)
                 .body(new ApiResponse(false, "Email delivery is temporarily unavailable"));
+    }
+
+    /** Not a failure: the caller is told when to come back, as Wikimedia told us. */
+    @ExceptionHandler(WikimediaBusyException.class)
+    public ResponseEntity<ApiResponse> handleWikimediaBusyException(WikimediaBusyException ex) {
+        log.info("Wikimedia has no room: {}", ex.getMessage());
+        return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
+                .header(
+                        HttpHeaders.RETRY_AFTER,
+                        String.valueOf(ex.getRetryAfter().toSeconds()))
+                .body(new ApiResponse(false, ex.getMessage()));
     }
 
     @ExceptionHandler(ApiIntegrationException.class)

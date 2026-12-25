@@ -62,6 +62,8 @@ public class CommonsClient {
     /** Errors that say the thing asked for is not there, which is an answer; every other error is no answer. */
     private static final Set<String> NOT_THERE =
             Set.of("no-such-entity", "invalidcategory", "invalidtitle", "missingtitle");
+    /** Errors that say "not now": the same request is good a little later ({@link WikimediaPace}). */
+    private static final Set<String> NOT_NOW = Set.of("cirrussearch-too-busy-error", "ratelimited", "maxlag");
 
     private static final Pattern LIFESPAN = Pattern.compile("\\b(1[4-9]\\d\\d)\\s*[–—-]\\s*(1[4-9]\\d\\d)\\b");
     private static final Pattern YEAR_OF = Pattern.compile("^\\+?(\\d{4})-");
@@ -73,6 +75,7 @@ public class CommonsClient {
 
     private final RestTemplate restTemplate;
     private final CoverProperties properties;
+    private final WikimediaPace pace;
     /** An artist is looked up once; the same few illustrators sign most of a shelf's plates. */
     private final Map<String, Optional<Integer>> deathYears = new ConcurrentHashMap<>();
 
@@ -507,6 +510,10 @@ public class CommonsClient {
             variables.put(parameters[index], parameters[index + 1]);
         }
         URI uri = builder.encode().buildAndExpand(variables).toUri();
+        return pace.ask(() -> answer(uri));
+    }
+
+    private JsonNode answer(URI uri) {
         JsonNode body = restTemplate
                 .exchange(uri, HttpMethod.GET, new HttpEntity<>(headers()), JsonNode.class)
                 .getBody();
@@ -516,6 +523,9 @@ public class CommonsClient {
         // Wikimedia reports its own trouble ("Search is currently too busy") with a 200: read as an empty result,
         // it was recorded as "no picture exists" and the work was never looked at again
         String error = body.path("error").path("code").asString("");
+        if (NOT_NOW.contains(error)) {
+            throw new WikimediaBusyException("Wikimedia could not answer: " + error, WikimediaPace.COME_BACK);
+        }
         if (!error.isBlank() && !NOT_THERE.contains(error)) {
             throw new ApiIntegrationException("Wikimedia could not answer: " + error);
         }

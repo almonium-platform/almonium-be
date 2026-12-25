@@ -1,6 +1,7 @@
 package com.almonium.learning.cover.controller.internal;
 
 import com.almonium.learning.book.controller.internal.StudioSignature;
+import com.almonium.learning.cover.client.WikimediaPace;
 import com.almonium.learning.cover.dto.CoverCandidates;
 import com.almonium.learning.cover.dto.CoverDecision;
 import com.almonium.learning.cover.model.CoverStatus;
@@ -37,6 +38,7 @@ public class CoverChoiceController {
 
     private final CoverService coverService;
     private final StudioSignature signature;
+    private final WikimediaPace pace;
     private final ObjectMapper objectMapper;
     private final Validator validator;
 
@@ -60,7 +62,10 @@ public class CoverChoiceController {
         return ResponseEntity.ok(coverService.works());
     }
 
-    /** {@code {"workSlug": "…"}}: the work's title and author and its licence-cleared candidates. */
+    /**
+     * {@code {"workSlug": "…"}}: the work's title and author and its licence-cleared candidates. 429 with Retry-After
+     * when Wikimedia has no room for another search ({@link WikimediaPace}); the work is asked for again later.
+     */
     @PostMapping("/candidates")
     public ResponseEntity<CoverCandidates> candidates(
             @RequestHeader("X-Almonium-Studio-Timestamp") long timestamp,
@@ -71,7 +76,7 @@ public class CoverChoiceController {
         if (workSlug.isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "workSlug is required");
         }
-        return ResponseEntity.ok(coverService.candidates(workSlug));
+        return ResponseEntity.ok(pace.walk(() -> coverService.candidates(workSlug)));
     }
 
     /**
@@ -96,7 +101,7 @@ public class CoverChoiceController {
         if (workSlug.isBlank() || queries.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "workSlug and queries are required");
         }
-        return ResponseEntity.ok(coverService.fitting(workSlug, queries));
+        return ResponseEntity.ok(pace.walk(() -> coverService.fitting(workSlug, queries)));
     }
 
     @PutMapping("/decisions")
