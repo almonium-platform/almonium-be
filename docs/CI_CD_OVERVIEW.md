@@ -154,17 +154,24 @@ so.
 ## CI: source to immutable application artifact
 
 The resolver and build jobs run on GitHub-hosted Ubuntu runners. Since 25 December
-2026 the reusable build is two jobs side by side, where one job did everything in
-a row and took six minutes of every release:
+2026 the reusable build is three jobs side by side, where one job did everything
+in a row and took six minutes of every release:
 
 - `test` runs the tests: `./mvnw -B verify -Dspotless.check.skip=true
   -Dspotbugs.skip=true`. It also refuses a change to an existing Liquibase patch.
-- `build` runs the rest of `verify` and makes the image: `./mvnw -B -DskipTests
-  verify` (the Spotless check, the compile, the JAR, SpotBugs), then the container
-  build, push and the base-image scan that gates the release.
+- `lint` runs the Spotless check and SpotBugs: `./mvnw -B -DskipTests verify`.
+  SpotBugs reads compiled classes, so this job compiles as well.
+- `build` makes the image: `./mvnw -B -Dmaven.test.skip=true
+  -Dspotless.check.skip=true package` (the compile and the JAR, nothing else),
+  then the container build, push and the base-image scan that gates the release.
 
-The deploy needs both, so an image whose tests failed is pushed under its commit
-and never deployed. The report of every HIGH and CRITICAL finding fails nothing
+Each job keeps its own copy of the Maven libraries (`actions/cache`, keys
+`maven-test-…`, `maven-lint-…`, `maven-image-…`). A copy shared by all three
+would be written by whichever job ended first, and none of them downloads
+everything.
+
+The deploy needs all three, so an image whose tests or checks failed is pushed
+under its commit and never deployed. The report of every HIGH and CRITICAL finding fails nothing
 and waits for nothing: `reusable-vulnerability-report.yaml` runs beside the
 production deploy. The steps, in the order one commit goes through them:
 
@@ -172,8 +179,8 @@ production deploy. The steps, in the order one commit goes through them:
    full 40-character commit SHA.
 2. Pass that SHA to the reusable build, check out exactly that revision, and
    verify that the resulting `HEAD` equals the requested SHA.
-3. Install Temurin JDK 25, enable the Maven dependency cache, and run the two
-   halves of `./mvnw -B verify` in the two jobs.
+3. Install Temurin JDK 25, restore each job's Maven libraries, and run the three
+   parts of `./mvnw -B verify` in the three jobs.
 4. Configure Docker Buildx and authenticate to GHCR with the workflow's
    short-lived `GITHUB_TOKEN`.
 5. Build for `linux/arm64`, use the GitHub Actions layer cache, and push

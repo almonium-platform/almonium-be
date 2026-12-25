@@ -12,11 +12,15 @@ on:
         description: 'The immutable digest of the pushed image.'
         value: ${{ jobs.build.outputs.image_digest }}
 
-# The tests and the image are made side by side since 25 December 2026. One job did both in a
-# row before, six minutes of every release: the tests are the long part (over two minutes of
-# the Maven run), and nothing the image needs waits for them. The deploy needs this whole
-# workflow, so an image whose tests failed is pushed under its commit and never deployed.
-# Between them the two jobs run everything `./mvnw -B verify` runs.
+# Three jobs side by side since 25 December 2026: the tests, the formatting check with
+# SpotBugs, and the image. One job did all of it in a row before, six minutes of every
+# release, and nothing the image needs waits for the other two. The deploy needs this whole
+# workflow, so an image whose tests or checks failed is pushed under its commit and never
+# deployed. Between them the three jobs run everything `./mvnw -B verify` runs.
+#
+# Each job keeps its own copy of the Maven libraries. One shared copy was written by
+# whichever job ended first, and no job downloads everything: the image job compiles no
+# tests, and the plugins fetch what they run with only when they run.
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -48,12 +52,19 @@ jobs:
               exit 1
             fi
           fi
-      - name: Set up JDK 25 and Maven
+      - name: Set up JDK 25
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: 'temurin'
           java-version: '25'
-          cache: 'maven'
+      - name: Restore this job's Maven libraries
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.m2/wrapper
+          key: maven-test-${{ runner.os }}-${{ hashFiles('pom.xml', '.mvn/wrapper/maven-wrapper.properties') }}
+          restore-keys: maven-test-${{ runner.os }}-
       - name: Pull Docker Hub images through Google's mirror
         # Docker Hub limits anonymous pulls by address, and the runners share theirs (16 December 2026: 429 on the
         # images the tests start). The daemon asks the mirror first and Docker Hub itself when it has none.
@@ -64,9 +75,44 @@ jobs:
             | jq '. + {"registry-mirrors": ["https://mirror.gcr.io"]}' > "$RUNNER_TEMP/daemon.json"
           sudo install -m 0644 "$RUNNER_TEMP/daemon.json" /etc/docker/daemon.json
           sudo systemctl restart docker
-      # the formatting check and SpotBugs are the image job's: here they would only be run twice
+      # the formatting check and SpotBugs are the lint job's: here they would only be run twice
       - name: Run the tests with Maven Wrapper
         run: ./mvnw -B verify -Dspotless.check.skip=true -Dspotbugs.skip=true
+
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ inputs.commit_sha }}
+          persist-credentials: false
+      - name: Verify checked-out commit
+        env:
+          EXPECTED_COMMIT_SHA: ${{ inputs.commit_sha }}
+        run: |
+          set -euo pipefail
+          actual_commit_sha="$(git rev-parse HEAD)"
+          test "$actual_commit_sha" = "$EXPECTED_COMMIT_SHA"
+      - name: Set up JDK 25
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+      - name: Restore this job's Maven libraries
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.m2/wrapper
+          key: maven-lint-${{ runner.os }}-${{ hashFiles('pom.xml', '.mvn/wrapper/maven-wrapper.properties') }}
+          restore-keys: maven-lint-${{ runner.os }}-
+      # SpotBugs reads compiled classes, so this job compiles too; the tests are the test job's
+      - name: Check formatting and run SpotBugs with Maven Wrapper
+        run: ./mvnw -B -DskipTests verify
 
   build:
     runs-on: ubuntu-latest
@@ -89,17 +135,23 @@ jobs:
           set -euo pipefail
           actual_commit_sha="$(git rev-parse HEAD)"
           test "$actual_commit_sha" = "$EXPECTED_COMMIT_SHA"
-      - name: Set up JDK 25 and Maven
+      - name: Set up JDK 25
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: 'temurin'
           java-version: '25'
-          cache: 'maven'
-      # The formatting check, the compile, the JAR and SpotBugs; the tests are the other job's.
-      # The tests are still compiled (-DskipTests, not -Dmaven.test.skip): this job ends first
-      # and so writes the Maven cache both jobs read, which must hold the tests' libraries too.
-      - name: Check formatting, build the JAR and run SpotBugs with Maven Wrapper
-        run: ./mvnw -B -DskipTests verify
+      - name: Restore this job's Maven libraries
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.m2/wrapper
+          key: maven-image-${{ runner.os }}-${{ hashFiles('pom.xml', '.mvn/wrapper/maven-wrapper.properties') }}
+          restore-keys: maven-image-${{ runner.os }}-
+      # Only what the image needs: the compile and the JAR. The tests are not compiled here,
+      # and SpotBugs, bound to `verify`, is not reached.
+      - name: Build the JAR with Maven Wrapper
+        run: ./mvnw -B -Dmaven.test.skip=true -Dspotless.check.skip=true package
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
         with:
