@@ -5,6 +5,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.almonium.learning.book.dto.response.BookChapter;
@@ -12,11 +14,15 @@ import com.almonium.learning.book.dto.response.ChapterVocabulary;
 import com.almonium.learning.book.model.entity.Book;
 import jakarta.persistence.EntityNotFoundException;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import org.awaitility.Awaitility;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -47,14 +53,42 @@ class PublishedBookContentServiceTest {
                 .thenReturn(ResponseEntity.ok(index))
                 .thenThrow(new RestClientException("Unavailable"))
                 .thenReturn(ResponseEntity.ok(Map.of()));
+        ReflectionTestUtils.setField(service, "refreshAt", Instant.MAX);
+        service.refreshAlignedEditions();
         assertThat(service.alignedEditions()).isEmpty();
-        assertThat(service.alignedEditions()).isEmpty();
-        ReflectionTestUtils.setField(service, "refreshAt", Instant.MIN);
+        service.refreshAlignedEditions();
         assertThat(service.alignedEditions()).isEqualTo(index);
-        ReflectionTestUtils.setField(service, "refreshAt", Instant.MIN);
+        service.refreshAlignedEditions();
         assertThat(service.alignedEditions()).isEqualTo(index);
-        ReflectionTestUtils.setField(service, "refreshAt", Instant.MIN);
+        service.refreshAlignedEditions();
         assertThat(service.alignedEditions()).isEmpty();
+    }
+
+    @Test
+    void answersWithTheIndexItHoldsWhileStudioIsStillBeingAsked() throws InterruptedException {
+        var asked = new CountDownLatch(1);
+        var release = new CountDownLatch(1);
+        when(restTemplate.exchange(
+                        "https://books.example/api/v1/public/editions/aligned-editions/",
+                        HttpMethod.GET,
+                        null,
+                        new ParameterizedTypeReference<Map<String, Set<String>>>() {}))
+                .thenAnswer(call -> {
+                    asked.countDown();
+                    release.await();
+                    return ResponseEntity.ok(Map.of("es", Set.of("en")));
+                });
+
+        assertThat(service.alignedEditions()).isEmpty();
+        assertThat(asked.await(5, TimeUnit.SECONDS)).isTrue();
+        assertThat(service.alignedEditions()).isEmpty();
+        release.countDown();
+
+        Awaitility.await()
+                .atMost(Duration.ofSeconds(5))
+                .untilAsserted(() -> assertThat(service.alignedEditions()).containsEntry("es", Set.of("en")));
+        verify(restTemplate, times(1))
+                .exchange(anyString(), eq(HttpMethod.GET), any(), any(ParameterizedTypeReference.class));
     }
 
     @Test

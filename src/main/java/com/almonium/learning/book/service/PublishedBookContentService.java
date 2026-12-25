@@ -3,6 +3,7 @@ package com.almonium.learning.book.service;
 import com.almonium.learning.book.dto.response.BookChapter;
 import com.almonium.learning.book.dto.response.ChapterVocabulary;
 import com.almonium.learning.book.model.entity.Book;
+import jakarta.annotation.PreDestroy;
 import jakarta.persistence.EntityNotFoundException;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
@@ -10,11 +11,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Supplier;
 import java.util.regex.Pattern;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpMethod;
 import org.springframework.stereotype.Service;
@@ -37,12 +43,39 @@ public class PublishedBookContentService {
     @Value("${app.books.studio-url}")
     private String studioUrl;
 
-    private Map<String, Set<String>> companions = Map.of();
-    private Instant refreshAt = Instant.MIN;
+    private volatile Map<String, Set<String>> companions = Map.of();
+    private volatile Instant refreshAt = Instant.MIN;
+    private final AtomicBoolean refreshing = new AtomicBoolean();
+    private final ExecutorService refreshes = Executors.newSingleThreadExecutor(
+            Thread.ofPlatform().daemon().name("aligned-editions").factory());
 
-    /** One small public index for the whole shelf. Never fetch book text to test a pair. */
-    public synchronized Map<String, Set<String>> alignedEditions() {
-        if (Instant.now().isBefore(refreshAt)) return companions;
+    /**
+     * One small public index for the whole shelf. Never fetch book text to test a pair.
+     *
+     * <p>Answers with the index it holds and never waits for Studio: a reading that is due is asked for on another
+     * thread. Asked inside the request, a Studio that took twenty seconds to answer held every reader's page for
+     * fifteen (25 December 2026).
+     */
+    public Map<String, Set<String>> alignedEditions() {
+        if (!Instant.now().isBefore(refreshAt) && refreshing.compareAndSet(false, true)) {
+            refreshes.execute(() -> {
+                try {
+                    refreshAlignedEditions();
+                } finally {
+                    refreshing.set(false);
+                }
+            });
+        }
+        return companions;
+    }
+
+    /** The first reading starts with the application, so the first reader finds the pairs. */
+    @EventListener(ApplicationReadyEvent.class)
+    void readAtStart() {
+        alignedEditions();
+    }
+
+    void refreshAlignedEditions() {
         try {
             var response = restTemplate
                     .exchange(
@@ -58,7 +91,11 @@ public class PublishedBookContentService {
             log.warn("Could not refresh Studio edition pairs: {}", unavailable.getMessage());
             refreshAt = Instant.now().plusSeconds(10);
         }
-        return companions;
+    }
+
+    @PreDestroy
+    void stop() {
+        refreshes.shutdownNow();
     }
 
     public List<BookChapter> chaptersFor(Book book) {
