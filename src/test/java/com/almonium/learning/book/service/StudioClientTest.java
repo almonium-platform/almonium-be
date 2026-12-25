@@ -35,7 +35,10 @@ class StudioClientTest {
             boolean authorized =
                     "test-secret".equals(exchange.getRequestHeaders().getFirst("X-Almonium-Studio-Secret"));
             String path = exchange.getRequestURI().getPath();
-            String body = path.endsWith("/story/") ? detail : "[" + index + "]";
+            boolean french = "language=fr".equals(exchange.getRequestURI().getQuery());
+            String body = !path.endsWith("/story/")
+                    ? "[" + index.replace("}", ",\"translations\":[" + index.replace("\"en\"", "\"fr\"") + "]}") + "]"
+                    : french ? detail.replace("\"en\"", "\"fr\"") : detail;
             byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
             exchange.getResponseHeaders().set("Content-Type", MediaType.APPLICATION_JSON_VALUE);
             exchange.sendResponseHeaders(!authorized ? 403 : path.endsWith("/missing/") ? 404 : 200, bytes.length);
@@ -53,10 +56,18 @@ class StudioClientTest {
                     "http://127.0.0.1:" + server.getAddress().getPort());
             ReflectionTestUtils.setField(client, "sharedSecret", "test-secret");
             assertThat(client.summaryIndex().getFirst().editionSlug()).isEqualTo("story-en");
-            var page = client.summary("story").orElseThrow();
+            assertThat(client.summaryIndex()
+                            .getFirst()
+                            .translations()
+                            .getFirst()
+                            .language())
+                    .isEqualTo("fr");
+            assertThat(client.summary("story", "fr").orElseThrow().language()).isEqualTo("fr");
+            var page = client.summary("story", null).orElseThrow();
+            assertThat(page.language()).isEqualTo("en");
             assertThat(page.characters().getFirst().label()).isEqualTo("Someone");
             assertThat(page.chapters().getFirst().sequence()).isZero();
-            assertThat(client.summary("missing")).isEmpty();
+            assertThat(client.summary("missing", null)).isEmpty();
         } finally {
             server.stop(0);
         }

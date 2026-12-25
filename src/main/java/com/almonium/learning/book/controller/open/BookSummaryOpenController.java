@@ -20,14 +20,16 @@ public class BookSummaryOpenController {
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(summaries.titles());
     }
 
-    @GetMapping("/public/summaries/{workSlug}")
-    public ResponseEntity<BookSummaries.Summary> read(@PathVariable String workSlug) {
-        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(summaries.read(workSlug));
+    @GetMapping({"/public/summaries/{workSlug}", "/public/summaries/{workSlug}/{language}"})
+    public ResponseEntity<BookSummaries.Summary> read(
+            @PathVariable String workSlug, @PathVariable(required = false) String language) {
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(summaries.read(workSlug, language));
     }
 
-    @GetMapping("/public/summary-pages/{workSlug}")
-    public ResponseEntity<Void> page(@PathVariable String workSlug) {
-        return ResponseEntity.status(summaries.exists(workSlug) ? HttpStatus.NO_CONTENT : HttpStatus.FORBIDDEN)
+    @GetMapping({"/public/summary-pages/{workSlug}", "/public/summary-pages/{workSlug}/{language}"})
+    public ResponseEntity<Void> page(@PathVariable String workSlug, @PathVariable(required = false) String language) {
+        return ResponseEntity.status(
+                        summaries.exists(workSlug, language) ? HttpStatus.NO_CONTENT : HttpStatus.FORBIDDEN)
                 .build();
     }
 }

@@ -45,7 +45,7 @@ class BookSummariesTest {
     void skipsFrontMatterAndUsesThePublishedSequences() {
         when(rights.readable(carol.getWorkSlug(), "DE")).thenReturn(true);
         assertThat(summaries.titles()).extracting(BookSummaries.Title::workSlug).containsExactly(carol.getWorkSlug());
-        var summary = summaries.read(carol.getWorkSlug());
+        var summary = summaries.read(carol.getWorkSlug(), null);
         assertThat(summary.nutshell()).contains("Scrooge");
         assertThat(summary.chapters())
                 .extracting(BookSummaries.Chapter::sequence)
@@ -55,19 +55,20 @@ class BookSummariesTest {
     @Test
     void countryRestrictionHidesTheListingAndBlocksTheContent() {
         assertThat(summaries.titles()).isEmpty();
-        assertThatThrownBy(() -> summaries.read(carol.getWorkSlug())).isInstanceOf(UnavailableInCountryException.class);
+        assertThatThrownBy(() -> summaries.read(carol.getWorkSlug(), null))
+                .isInstanceOf(UnavailableInCountryException.class);
     }
 
     @Test
     void withdrawnUnknownAndChangedEditionsHaveNoSummary() {
-        assertThat(summaries.exists("the-great-gatsby")).isFalse();
-        assertThat(summaries.exists("unknown")).isFalse();
+        assertThat(summaries.exists("the-great-gatsby", null)).isFalse();
+        assertThat(summaries.exists("unknown", null)).isFalse();
         carol.setChapterCount(7);
-        assertThat(summaries.exists(carol.getWorkSlug())).isFalse();
+        assertThat(summaries.exists(carol.getWorkSlug(), null)).isFalse();
         carol.setChapterCount(6);
         carol.setSourceHash("changed");
         assertThat(summaries.titles()).isEmpty();
-        assertThatThrownBy(() -> summaries.read(carol.getWorkSlug())).isInstanceOf(EntityNotFoundException.class);
+        assertThatThrownBy(() -> summaries.read(carol.getWorkSlug(), null)).isInstanceOf(EntityNotFoundException.class);
     }
 
     @Test
@@ -88,19 +89,88 @@ class BookSummariesTest {
                 "Detailed",
                 "Ending",
                 List.of(new BookSummaries.Note("Name", "Visitor")),
-                List.of());
+                List.of(),
+                null);
         when(studio.summaryIndex()).thenReturn(List.of(page));
-        assertThat(summaries.exists(slug)).isTrue();
-        assertThatThrownBy(() -> summaries.read(slug)).isInstanceOf(UnavailableInCountryException.class);
-        verify(studio, never()).summary(slug);
+        assertThat(summaries.exists(slug, null)).isTrue();
+        assertThatThrownBy(() -> summaries.read(slug, null)).isInstanceOf(UnavailableInCountryException.class);
+        verify(studio, never()).summary(slug, null);
         when(rights.readable(slug, "DE")).thenReturn(true);
-        when(studio.summary(slug)).thenReturn(Optional.of(page));
-        assertThat(summaries.read(slug).quick()).isEqualTo("Quick");
-        assertThat(summaries.read(slug).chapters().getFirst().sequence()).isZero();
+        when(studio.summary(slug, null)).thenReturn(Optional.of(page));
+        assertThat(summaries.read(slug, null).quick()).isEqualTo("Quick");
+        assertThat(summaries.read(slug, null).chapters().getFirst().sequence()).isZero();
         verify(studio).summaryIndex();
-        when(studio.summary(slug)).thenReturn(Optional.empty());
-        assertThatThrownBy(() -> summaries.read(slug)).isInstanceOf(EntityNotFoundException.class);
+        when(studio.summary(slug, null)).thenReturn(Optional.empty());
+        assertThatThrownBy(() -> summaries.read(slug, null)).isInstanceOf(EntityNotFoundException.class);
         carol.setChapterCount(7);
-        assertThat(summaries.exists(slug)).isFalse();
+        assertThat(summaries.exists(slug, null)).isFalse();
+    }
+
+    @Test
+    void aTranslationHasTheGuideInItsLanguageBesideTheOriginals() {
+        String slug = "study";
+        carol.setWorkSlug(slug);
+        carol.setEditionSlug("study-original");
+        Book french = new Book();
+        french.setWorkSlug(slug);
+        french.setEditionSlug("study-fr");
+        french.setTitle("Étude");
+        french.setSourceHash("fr-hash");
+        french.setChapterCount(6);
+        when(books.findByEditionSlug(carol.getEditionSlug())).thenReturn(Optional.of(carol));
+        when(books.findByEditionSlug(french.getEditionSlug())).thenReturn(Optional.of(french));
+        when(books.findByEditionSlugIn(anyList())).thenReturn(List.of(carol, french));
+        var rendering = copy(slug, french, "fr", "Bref", null);
+        var page = copy(slug, carol, "en", "Short", List.of(rendering));
+        when(studio.summaryIndex()).thenReturn(List.of(page));
+        when(rights.readable(slug, "DE")).thenReturn(true);
+        when(studio.summary(slug, null)).thenReturn(Optional.of(page));
+        when(studio.summary(slug, "fr")).thenReturn(Optional.of(rendering));
+
+        assertThat(summaries.titles().getFirst().translations()).containsExactly("fr");
+        assertThat(summaries.path(carol)).contains("/summaries/study");
+        assertThat(summaries.path(french)).contains("/summaries/study/fr");
+        var original = summaries.read(slug, null);
+        assertThat(original.book().translations()).containsExactly("fr");
+        assertThat(original.original()).isEqualTo("en");
+        var translated = summaries.read(slug, "FR");
+        assertThat(translated.nutshell()).isEqualTo("Bref");
+        assertThat(translated.book().editionSlug()).isEqualTo("study-fr");
+        assertThat(translated.book().title()).isEqualTo("Étude");
+        assertThat(translated.language()).isEqualTo("fr");
+        assertThat(translated.original()).isEqualTo("en");
+        assertThat(summaries.exists(slug, "fr")).isTrue();
+        assertThat(summaries.exists(slug, "de")).isFalse();
+        assertThatThrownBy(() -> summaries.read(slug, "de")).isInstanceOf(EntityNotFoundException.class);
+
+        // the translated edition changed since its guide was approved
+        french.setChapterCount(7);
+        assertThat(summaries.exists(slug, "fr")).isFalse();
+        assertThat(summaries.path(french)).isEmpty();
+        assertThat(summaries.read(slug, null).book().translations()).isEmpty();
+        french.setChapterCount(6);
+
+        // without the original's guide there is no translated one
+        carol.setSourceHash("changed");
+        assertThat(summaries.exists(slug, "fr")).isFalse();
+        assertThat(summaries.path(french)).isEmpty();
+    }
+
+    private static BookSummaries.Copy copy(
+            String slug, Book book, String language, String nutshell, List<BookSummaries.Copy> translations) {
+        return new BookSummaries.Copy(
+                slug,
+                book.getEditionSlug(),
+                book.getSourceHash(),
+                book.getChapterCount(),
+                nutshell,
+                List.of(new BookSummaries.Chapter(0, "Arrival", "The journey starts.")),
+                language,
+                "Quick",
+                "Detailed",
+                "Ending",
+                List.of(),
+                List.of(),
+                translations);
     }
 }

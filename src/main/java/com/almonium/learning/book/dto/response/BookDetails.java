@@ -22,6 +22,9 @@ public class BookDetails {
     String editionSlug;
     String workSlug;
     boolean hasSummary;
+    /** Where this edition's guide is read, in the edition's language; null without one. */
+    String summaryPath;
+
     String title;
     String author;
     String description;

@@ -262,14 +262,16 @@ public class StudioClient {
         return rows == null ? List.of() : List.of(rows);
     }
 
-    Optional<BookSummaries.Copy> summary(String workSlug) {
+    /** The original's guide, or with a language the guide of our translation into it. */
+    Optional<BookSummaries.Copy> summary(String workSlug, String language) {
         try {
+            var url = UriComponentsBuilder.fromUriString(studioUrl + "/internal/book-summaries/{slug}/");
+            if (language != null) url.queryParam("language", language);
             return Optional.ofNullable(hurried.exchange(
-                            studioUrl + "/internal/book-summaries/{slug}/",
+                            url.buildAndExpand(workSlug).toUri(),
                             HttpMethod.GET,
                             new HttpEntity<>(internalHeaders()),
-                            BookSummaries.Copy.class,
-                            workSlug)
+                            BookSummaries.Copy.class)
                     .getBody());
         } catch (HttpClientErrorException.NotFound missing) {
             return Optional.empty();

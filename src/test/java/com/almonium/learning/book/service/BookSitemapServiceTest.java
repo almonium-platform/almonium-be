@@ -12,6 +12,7 @@ import com.almonium.learning.book.repository.BookRepository;
 import com.almonium.learning.rights.service.WorkRightsService;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -140,9 +141,13 @@ class BookSitemapServiceTest {
     void includesOnlyReviewedSummariesAndRemovesThemOnWithdrawal() {
         Book original = book("gatsby-en");
         original.setWorkSlug("gatsby");
-        when(summaries.hasSummary(original)).thenReturn(true);
-        when(bookRepository.findAll()).thenReturn(List.of(original)).thenReturn(List.of());
-        assertThat(service.sitemap()).contains("/summaries</loc>", "/summaries/gatsby</loc>");
+        Book french = book("gatsby-fr");
+        french.setWorkSlug("gatsby");
+        when(summaries.path(original)).thenReturn(Optional.of("/summaries/gatsby"));
+        when(summaries.path(french)).thenReturn(Optional.of("/summaries/gatsby/fr"));
+        when(bookRepository.findAll()).thenReturn(List.of(original, french)).thenReturn(List.of());
+        assertThat(service.sitemap())
+                .contains("/summaries</loc>", "/summaries/gatsby</loc>", "/summaries/gatsby/fr</loc>");
         assertThat(service.refresh()).doesNotContain("/summaries");
     }
 
