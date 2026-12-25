@@ -39,3 +39,14 @@ jobs:
       environment_name: prod
       image_digest: ${{ needs.staging.outputs.deployed_image_digest }}
     secrets: inherit
+
+  # beside the production deploy; nothing waits for it and it fails nothing
+  vulnerability-report:
+    needs: staging
+    if: github.event_name == 'push'
+    permissions:
+      contents: read
+      packages: read
+    uses: ./.github/workflows/reusable-vulnerability-report.yaml
+    with:
+      image_digest: ${{ needs.staging.outputs.deployed_image_digest }}

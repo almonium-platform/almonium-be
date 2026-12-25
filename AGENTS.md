@@ -106,6 +106,14 @@ executable source of truth when documentation differs.
   the commit production runs; never merge into it. Do not treat
   SSH access as permission to bypass this path or perform an ad-hoc production
   deployment.
+- Report a release when it is live, not when its workflow run ends:
+  `scripts/wait-for-release` (the commit `HEAD` is at, or name one) returns
+  the moment production serves an image that holds the commit, read from the
+  API's `X-Almonium-Revision` header, and says when staging does on the way.
+  `--staging` returns at staging, `--settled` waits for the whole run. It
+  exits 1 when the release failed. The run goes on after production is live
+  (the previous slot is removed, `main` is moved, the vulnerability report is
+  written); none of that changes what is served.
 - Deployment uses two application slots on one Oracle Cloud ARM host. Keep
   Liquibase changes backward-compatible across old and new application
   versions; use additive/expand-contract migrations rather than assuming an

@@ -1,0 +1,130 @@
+#!/usr/bin/env bash
+# Wait until a commit is released, and say so the moment it is.
+#
+#   scripts/wait-for-release             the commit HEAD is at, until production serves it
+#   scripts/wait-for-release <commit>
+#   scripts/wait-for-release --staging   return as soon as staging serves it
+#   scripts/wait-for-release --settled   wait for the whole workflow run
+#
+# A push to develop deploys staging and then production with the same image. An environment
+# is live when its public route is on the new slot: the API answers with X-Almonium-Revision,
+# the commit its image was built from (almonium-infra, the backend's route). The run goes on
+# after production is live (the previous slot is removed, main is moved, the vulnerability
+# report is written), and none of that changes what is served.
+#
+# Exit: 0 live, 1 the release failed, 2 no release holds the commit, 3 gave up waiting.
+set -u
+
+STAGING="https://staging.api.almonium.com/v1/actuator/health"
+PRODUCTION="https://api.almonium.com/v1/actuator/health"
+WORKFLOW="staging-pipeline.yaml"
+GIVE_UP_AFTER=2400 # seconds
+
+until_where=production
+commit=HEAD
+for argument in "$@"; do
+  case "$argument" in
+    --staging) until_where=staging ;;
+    --settled) until_where=settled ;;
+    -h | --help)
+      sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'
+      exit 0
+      ;;
+    *) commit="$argument" ;;
+  esac
+done
+
+cd "$(dirname "$0")/.." || exit 3
+wanted=$(git rev-parse --verify --quiet "${commit}^{commit}") || {
+  echo "not a commit: $commit" >&2
+  exit 2
+}
+
+# does this revision hold the wanted commit: is it the commit, or a later one on the branch
+holds() {
+  local revision=$1
+  [[ "$revision" =~ ^[0-9a-f]{40}$ ]] || return 1
+  [[ "$revision" == "$wanted" ]] && return 0
+  git cat-file -e "${revision}^{commit}" 2>/dev/null || git fetch --quiet origin 2>/dev/null
+  git merge-base --is-ancestor "$wanted" "$revision" 2>/dev/null
+}
+
+live_revision() {
+  curl --silent --max-time 10 --output /dev/null --dump-header - "$1" | tr -d '\r' |
+    awk -F': ' 'tolower($1) == "x-almonium-revision" { print $2 }'
+}
+
+# the newest release runs: "<id> <status> <conclusion> <commit>" a line, newest first
+runs() {
+  gh run list --workflow "$WORKFLOW" --limit 8 \
+    --json databaseId,status,conclusion,headSha \
+    --jq '.[] | "\(.databaseId) \(.status) \(.conclusion // "-") \(.headSha)"' 2>/dev/null
+}
+
+started=$(date +%s)
+last_asked=0
+staging_live=false
+production_live=false
+echo "waiting for ${wanted:0:7}"
+
+while :; do
+  now=$(date +%s)
+  waited=$((now - started))
+
+  if ! $staging_live; then
+    revision=$(live_revision "$STAGING")
+    if holds "$revision"; then
+      echo "staging live after ${waited}s: it serves ${revision:0:7}"
+      [[ "$until_where" == staging ]] && exit 0
+      staging_live=true
+    fi
+  fi
+  if ! $production_live; then
+    revision=$(live_revision "$PRODUCTION")
+    if holds "$revision"; then
+      echo "production live after ${waited}s: it serves ${revision:0:7}"
+      [[ "$until_where" != settled ]] && exit 0
+      production_live=true
+    fi
+  fi
+
+  # GitHub is asked less often than the API: every 15 seconds
+  if ((now - last_asked >= 15)); then
+    last_asked=$now
+    listed=$(runs)
+    under_way=false
+    newest_with_commit=""
+    while read -r id status conclusion sha; do
+      [[ -n "$id" ]] || continue
+      [[ "$status" != "completed" ]] && under_way=true
+      if [[ -z "$newest_with_commit" ]] && holds "$sha"; then
+        newest_with_commit="$id $status $conclusion"
+      fi
+    done <<<"$listed"
+
+    if [[ -n "$newest_with_commit" ]]; then
+      read -r id status conclusion <<<"$newest_with_commit"
+      if [[ "$status" == "completed" ]]; then
+        if [[ "$conclusion" == "success" ]]; then
+          # also where a run ends that production did not follow (PROD_FOLLOWS_STAGING held)
+          $production_live || echo "production does not serve ${wanted:0:7}: held back, or not asked yet"
+          echo "settled after ${waited}s: run $id is done"
+          exit 0
+        fi
+        # a run a later push replaced is cancelled, and the later one holds the commit too:
+        # it was found first, being newer, so this one is the commit's last word
+        echo "the release did not go through ($conclusion): gh run view $id --log-failed" >&2
+        exit 1
+      fi
+    elif ! $under_way && ((waited >= 60)); then
+      echo "no release holds ${wanted:0:7}: is it pushed to develop?" >&2
+      exit 2
+    fi
+  fi
+
+  if ((waited >= GIVE_UP_AFTER)); then
+    echo "gave up after ${waited}s" >&2
+    exit 3
+  fi
+  sleep 5
+done

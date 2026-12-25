@@ -113,6 +113,7 @@ image's `org.opencontainers.image.revision` label). Nobody merges into it.
 | `reusable-build-and-deploy.yaml` | Resolves one commit SHA or accepts an existing digest, then composes the reusable build and deploy workflows |
 | `reusable-build.yaml` | Checks out the resolved SHA, verifies source, publishes the SHA-tagged container, and returns its digest |
 | `reusable-deploy.yaml` | Selects GitHub environment, checks out infra, prepares vault credentials, and runs Ansible |
+| `reusable-vulnerability-report.yaml` | Lists an image's HIGH and CRITICAL findings in its log; fails nothing and is called beside the deploys |
 | `build-only.yaml` | Manually publishes an image without deployment |
 | `deploy-only.yaml` | Manually deploys a supplied image digest to staging or production |
 | `dependabot-triage.yaml` | Checks every Dependabot pull request: Maven verify, then a Claude Code review that may push a small fix to the pull request branch; labels it `deps:safe`, `deps:ai-fixed` or `deps:needs-work` and comments. Never merges |
@@ -152,14 +153,27 @@ so.
 
 ## CI: source to immutable application artifact
 
-The resolver and build jobs run on GitHub-hosted Ubuntu runners:
+The resolver and build jobs run on GitHub-hosted Ubuntu runners. Since 25 December
+2026 the reusable build is two jobs side by side, where one job did everything in
+a row and took six minutes of every release:
+
+- `test` runs the tests: `./mvnw -B verify -Dspotless.check.skip=true
+  -Dspotbugs.skip=true`. It also refuses a change to an existing Liquibase patch.
+- `build` runs the rest of `verify` and makes the image: `./mvnw -B -DskipTests
+  verify` (the Spotless check, the compile, the JAR, SpotBugs), then the container
+  build, push and the base-image scan that gates the release.
+
+The deploy needs both, so an image whose tests failed is pushed under its commit
+and never deployed. The report of every HIGH and CRITICAL finding fails nothing
+and waits for nothing: `reusable-vulnerability-report.yaml` runs beside the
+production deploy. The steps, in the order one commit goes through them:
 
 1. Check out the requested source branch and resolve `git rev-parse HEAD` to one
    full 40-character commit SHA.
 2. Pass that SHA to the reusable build, check out exactly that revision, and
    verify that the resulting `HEAD` equals the requested SHA.
-3. Install Temurin JDK 25, enable the Maven dependency cache, and run
-   `./mvnw -B verify`.
+3. Install Temurin JDK 25, enable the Maven dependency cache, and run the two
+   halves of `./mvnw -B verify` in the two jobs.
 4. Configure Docker Buildx and authenticate to GHCR with the workflow's
    short-lived `GITHUB_TOKEN`.
 5. Build for `linux/arm64`, use the GitHub Actions layer cache, and push

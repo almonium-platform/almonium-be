@@ -40,3 +40,12 @@ jobs:
     uses: ./.github/workflows/reusable-build.yaml
     with:
       commit_sha: ${{ needs.resolve-commit.outputs.commit_sha }}
+
+  vulnerability-report:
+    needs: build
+    permissions:
+      contents: read
+      packages: read
+    uses: ./.github/workflows/reusable-vulnerability-report.yaml
+    with:
+      image_digest: ${{ needs.build.outputs.image_digest }}

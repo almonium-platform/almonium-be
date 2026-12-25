@@ -12,14 +12,17 @@ on:
         description: 'The immutable digest of the pushed image.'
         value: ${{ jobs.build.outputs.image_digest }}
 
+# The tests and the image are made side by side since 25 December 2026. One job did both in a
+# row before, six minutes of every release: the tests are the long part (over two minutes of
+# the Maven run), and nothing the image needs waits for them. The deploy needs this whole
+# workflow, so an image whose tests failed is pushed under its commit and never deployed.
+# Between them the two jobs run everything `./mvnw -B verify` runs.
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
-    outputs:
-      image_digest: ${{ steps.build_image.outputs.digest }}
+    timeout-minutes: 30
     permissions:
       contents: read
-      packages: write # This job needs `write` permission to GHCR
     steps:
       - name: Checkout code
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -61,8 +64,42 @@ jobs:
             | jq '. + {"registry-mirrors": ["https://mirror.gcr.io"]}' > "$RUNNER_TEMP/daemon.json"
           sudo install -m 0644 "$RUNNER_TEMP/daemon.json" /etc/docker/daemon.json
           sudo systemctl restart docker
-      - name: Verify and build JAR with Maven Wrapper
-        run: ./mvnw -B verify
+      # the formatting check and SpotBugs are the image job's: here they would only be run twice
+      - name: Run the tests with Maven Wrapper
+        run: ./mvnw -B verify -Dspotless.check.skip=true -Dspotbugs.skip=true
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      image_digest: ${{ steps.build_image.outputs.digest }}
+    permissions:
+      contents: read
+      packages: write # This job needs `write` permission to GHCR
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ inputs.commit_sha }}
+          persist-credentials: false
+      - name: Verify checked-out commit
+        env:
+          EXPECTED_COMMIT_SHA: ${{ inputs.commit_sha }}
+        run: |
+          set -euo pipefail
+          actual_commit_sha="$(git rev-parse HEAD)"
+          test "$actual_commit_sha" = "$EXPECTED_COMMIT_SHA"
+      - name: Set up JDK 25 and Maven
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+          cache: 'maven'
+      # The formatting check, the compile, the JAR and SpotBugs; the tests are the other job's.
+      # The tests are still compiled (-DskipTests, not -Dmaven.test.skip): this job ends first
+      # and so writes the Maven cache both jobs read, which must hold the tests' libraries too.
+      - name: Check formatting, build the JAR and run SpotBugs with Maven Wrapper
+        run: ./mvnw -B -DskipTests verify
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
         with:
@@ -102,17 +139,8 @@ jobs:
             echo "- Deploy reference: \`ghcr.io/almonium-platform/almonium-be@$IMAGE_DIGEST\`"
             echo "- Evidence: BuildKit SBOM and max-mode provenance attestations attached to the image index"
           } >> "$GITHUB_STEP_SUMMARY"
-      - name: Report application and container vulnerabilities
-        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
-        with:
-          image-ref: ghcr.io/almonium-platform/almonium-be@${{ steps.build_image.outputs.digest }}
-          trivy-config: .trivy.yaml
-          format: table
-          exit-code: '0'
-          ignore-unfixed: true
-          scanners: vuln
-          vuln-type: os,library
-          severity: CRITICAL,HIGH
+      # The report of every HIGH and CRITICAL finding fails nothing, so no release waits for
+      # it: reusable-vulnerability-report.yaml, called beside the deploy. This one is the gate.
       - name: Enforce container base-image vulnerability policy
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
