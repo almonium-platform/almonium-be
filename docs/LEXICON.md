@@ -182,7 +182,12 @@ before found nothing:
    that kind are matched this way, so *in dem* does not find *indem*. A form the abbreviation lists
    is found the same way: *гг* finds *гг.*, the plural of *г.*, and *pp* finds *pp.* Both readers
    ask first whether a wider abbreviation around a tapped word is known, the widest first (*и т. д.*
-   before *т. д.*, *z. B.*, *n°*), and open the first that is;
+   before *т. д.*, *z. B.*, *n°*, *c/o*), and open the first that is. The last they ask about is the
+   word with the point after it. For such a text, where the word alone names an entry and an
+   abbreviation is written exactly so (*No.*, *Art.*, *в.*), the service answers with the word first
+   and the abbreviation after it, since the page does not say whether the point ends the sentence;
+   *no.* and *Hause.* it does not know, and the word opens alone. An abbreviation with a slash is
+   kept in a file named without one (*N/A* in `N%2FA.json`), which this backend never sees;
 3. the table: a spelling that is a form of words we have opens their entries, so *walked* opens
    *walk*, *gehst* opens *gehen* and *etait* opens *être*, though no entry lists those forms. This
    closes "Regular forms" under "The backend reads schema 4".
