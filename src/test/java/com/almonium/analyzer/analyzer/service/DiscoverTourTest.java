@@ -40,7 +40,8 @@ class DiscoverTourTest {
         // The resolver consumes these codes. The standalone sheet only displays the context text.
         assertThat(dictionary.lookup("fr", "au-dessus de").orElseThrow().lexemes())
                 .flatExtracting(lexeme -> lexeme.pronunciations())
-                .anyMatch(sound -> "Cons".equals(sound.before()) && "before a consonant sound".equals(sound.context()));
+                .anyMatch(sound ->
+                        "Cons".equals(sound.before()) && "devant un son consonantique".equals(sound.context()));
         assertThat(dictionary.lookup("es", "las").orElseThrow().lexemes())
                 .flatExtracting(lexeme -> lexeme.pronunciations())
                 .anyMatch(sound -> Boolean.TRUE.equals(sound.weak()) && "/las/".equals(sound.phonemic()));

@@ -114,7 +114,7 @@ def tour():
             )
         )
     keys = [key for row in rows for key in row["features"]]
-    if len(rows) != 53 or len(set(keys)) != len(keys) or len(keys) != 146:
+    if len(rows) != 54 or len(set(keys)) != len(keys) or len(keys) != 147:
         raise ValueError(
             "The Studio tour changed. Review the feature checks before updating the baseline."
         )
@@ -364,7 +364,7 @@ def check(rows, cases, additional, policy):
         "",
         "Run `python3 scripts/lexicon-tour/run.py` from the backend. See [setup and scope](LEXICON.md#tour-verification).",
         "",
-        "Studio reproduced the tour from 53 entries in seven languages. The API column checks fields after publication to a scratch dictionary and lookup through MockMvc. Web checks Chromium. Mobile checks the React Native lookup screen with simulated native controls. Both replay the API responses in the English UI. The Arabic and Swahili supplemental lookups use hand-written test entries.",
+        "Studio reproduced the tour from 54 entries in seven languages. The API column checks fields after publication to a scratch dictionary and lookup through MockMvc. Web checks Chromium. Mobile checks the React Native lookup screen with simulated native controls. Both replay the API responses in the English UI. The Arabic and Swahili supplemental lookups use hand-written test entries.",
         "",
         "The tour marks *gosse* as plural only, but its grammar qualifies that as usually plural. We check that qualifier on *gosse* and use an extra lookup, *scissors*, for the strict rule.",
         "",

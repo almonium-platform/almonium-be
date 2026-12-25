@@ -2,7 +2,7 @@
 
 Run `python3 scripts/lexicon-tour/run.py` from the backend. See [setup and scope](LEXICON.md#tour-verification).
 
-Studio reproduced the tour from 53 entries in seven languages. The API column checks fields after publication to a scratch dictionary and lookup through MockMvc. Web checks Chromium. Mobile checks the React Native lookup screen with simulated native controls. Both replay the API responses in the English UI. The Arabic and Swahili supplemental lookups use hand-written test entries.
+Studio reproduced the tour from 54 entries in seven languages. The API column checks fields after publication to a scratch dictionary and lookup through MockMvc. Web checks Chromium. Mobile checks the React Native lookup screen with simulated native controls. Both replay the API responses in the English UI. The Arabic and Swahili supplemental lookups use hand-written test entries.
 
 The tour marks *gosse* as plural only, but its grammar qualifies that as usually plural. We check that qualifier on *gosse* and use an extra lookup, *scissors*, for the strict rule.
 
@@ -153,83 +153,84 @@ The tour marks *gosse* as plural only, but its grammar qualifies that as usually
 | 143 | bueno | a form a word takes only before its noun | Pass | Pass | Pass |
 | 144 | agua | a Spanish feminine noun that takes el and un | Pass | Pass | Pass |
 | 145 | e | an Italian word after which the next consonant is said double | Pass | Pass | Pass |
-| 146 | scissors | a noun used only in the plural | Pass | Pass | Pass |
+| 146 | USA | an abbreviation, with how it is read aloud | Pass | Pass | Pass |
+| 147 | scissors | a noun used only in the plural | Pass | Pass | Pass |
 
 ## Additional field checks
 
 | # | Lookup | Expected text | API | Web | Mobile |
 |---:|---|---|---|---|---|
-| 147 | awful | awful | Pass | Pass | Pass |
-| 148 | awful | very bad or unpleasant → A2 → The food at that hotel was absolutely awful. | Pass | Pass | Pass |
-| 149 | awful | from awe noun | Pass | Pass | Pass |
-| 150 | southwest | only before a noun → not comparable | Pass | Pass | Pass |
-| 151 | пожаловать | perfective | Pass | Pass | Pass |
-| 152 | treiben | transitive or intransitive → irregular | Pass | Pass | Pass |
-| 153 | treiben | with sein | Pass | Pass | Pass |
-| 154 | treiben | trieb → /ˈtʁiːp/ → 3rd person singular indicative past → getrieben → past participle | Pass | Pass | Pass |
-| 155 | вид | countable → inanimate → declension 2 | Pass | Pass | Pass |
-| 156 | 行く | 行きます → いきます → present polite | Pass | Pass | Pass |
-| 157 | waste | often with the indefinite article | Pass | Pass | Pass |
-| 158 | waste | usually in the passive | Pass | Pass | Pass |
-| 159 | unequal | not comparable | Pass | Pass | Pass |
-| 160 | Namib | usually with the definite article | Pass | Pass | Pass |
-| 161 | crimefighting | often before another noun | Pass | Pass | Pass |
-| 162 | can't be bothered | usually in negative sentences | Pass | Pass | Pass |
-| 163 | pragmatics | takes a singular verb | Pass | Pass | Pass |
-| 164 | absent | reflexive | Pass | Pass | Pass |
-| 165 | enow | often after the noun | Pass | Pass | Pass |
-| 166 | push forward | reflexive | Pass | Pass | Pass |
-| 167 | Fratz | Austria: → weak declension | Pass | Pass | Pass |
-| 168 | Rede und Antwort stehen | Austria: with sein | Pass | Pass | Pass |
-| 169 | pompis | Mexico: feminine → plural only | Pass | Pass | Pass |
-| 170 | 安心 | makes a verb with する | Pass | Pass | Pass |
-| 171 | good | better → comparative → best → superlative | Pass | Pass | Pass |
-| 172 | look forward to | often in the progressive | Pass | Pass | Pass |
-| 173 | spell | irregular → American: regular | Pass | Pass | Pass |
-| 174 | три | трёх → genitive / prepositional → трёх → accusative animate | Pass | Pass | Pass |
-| 175 | decimotercero | decimotercer → masculine singular ordinal | Pass | Pass | Pass |
-| 176 | tu | tus → 2nd person plural possessive | Pass | Pass | Pass |
-| 177 | yourself | yourselves → 2nd person plural reflexive pronoun | Pass | Pass | Pass |
-| 178 | كتاب | a root | Pass | Pass | Pass |
-| 179 | kitabu | a noun class | Pass | Pass | Pass |
-| 180 | siéger | é becomes è before a silent ending: je siège → g becomes ge before a or o: nous siégeons | Pass | Pass | Pass |
-| 181 | payer | y can become i before a silent ending: je paie, je paye, je paierai, je payerai | Pass | Pass | Pass |
-| 182 | by the way | usually at the start or the end of a sentence, set off by commas | Pass | Pass | Pass |
-| 183 | resfriado | usually with estar | Pass | Pass | Pass |
-| 184 | atypically | sometimes at the start of a sentence | Pass | Pass | Pass |
-| 185 | contralto | also feminine | Pass | Pass | Pass |
-| 186 | après | borrowed from French | Pass | Pass | Pass |
-| 187 | Tempo | originally a trademark | Pass | Pass | Pass |
-| 188 | donner lieu | usually before à, the subject is usually a thing or événement | Pass | Pass | Pass |
-| 189 | benché | followed by the subjunctive, sometimes before an adjective or a past participle | Pass | Pass | Pass |
-| 190 | übrighaben | not used in the passive, usually with etwas, viel, wenig or nichts, the subject is usually a person | Pass | Pass | Pass |
-| 191 | du tout | short for pas du tout, with a negative word or sans, used alone as a sentence | Pass | Pass | Pass |
-| 192 | wilayat | wilayats → plural, usually, usually said of districts of Oman | Pass | Pass | Pass |
-| 193 | Mademoiselle | usually used to address someone, often used as a title before a name, shortened to Mlle | Pass | Pass | Pass |
-| 194 | tannie | often used to address someone, often used as a title before a name | Pass | Pass | Pass |
-| 195 | gegenübersitzen | the pronoun means each other, takes a dative object, reflexive pronoun in the dative | Pass | Pass | Pass |
-| 196 | wegholen | the pronoun has no meaning of its own, reflexive pronoun in the dative | Pass | Pass | Pass |
-| 197 | Zeit ist Geld | proverb, used alone as a sentence | Pass | Pass | Pass |
-| 198 | bad news travels fast | proverb, usually used alone as a sentence | Pass | Pass | Pass |
-| 199 | dreißigste | ordinal number, sometimes used as a noun | Pass | Pass | Pass |
-| 200 | trece | cardinal number | Pass | Pass | Pass |
-| 201 | jammervoll | sometimes used as an adverb | Pass | Pass | Pass |
-| 202 | caillera | collective noun, same gender for a man or a woman | Pass | Pass | Pass |
-| 203 | quincalla | collective noun | Pass | Pass | Pass |
-| 204 | Vamp | same gender for a man or a woman | Pass | Pass | Pass |
-| 205 | si jamais | followed by the indicative | Pass | Pass | Pass |
-| 206 | kund | takes a genitive object | Pass | Pass | Pass |
-| 207 | férir | lacks some forms | Pass | Pass | Pass |
-| 208 | recollect | not usually used in the progressive | Pass | Pass | Pass |
-| 209 | адресовать | short form | Pass | Pass | Pass |
-| 210 | вона | without a preposition, after a preposition | Pass | Pass | Pass |
-| 211 | алкоголичка | animate, inanimate | Pass | Pass | Pass |
+| 148 | awful | awful | Pass | Pass | Pass |
+| 149 | awful | very bad or unpleasant → A2 → The food at that hotel was absolutely awful. | Pass | Pass | Pass |
+| 150 | awful | from awe noun | Pass | Pass | Pass |
+| 151 | southwest | only before a noun → not comparable | Pass | Pass | Pass |
+| 152 | пожаловать | perfective | Pass | Pass | Pass |
+| 153 | treiben | transitive or intransitive → irregular | Pass | Pass | Pass |
+| 154 | treiben | with sein | Pass | Pass | Pass |
+| 155 | treiben | trieb → /ˈtʁiːp/ → 3rd person singular indicative past → getrieben → past participle | Pass | Pass | Pass |
+| 156 | вид | countable → inanimate → declension 2 | Pass | Pass | Pass |
+| 157 | 行く | 行きます → いきます → present polite | Pass | Pass | Pass |
+| 158 | waste | often with the indefinite article | Pass | Pass | Pass |
+| 159 | waste | usually in the passive | Pass | Pass | Pass |
+| 160 | unequal | not comparable | Pass | Pass | Pass |
+| 161 | Namib | usually with the definite article | Pass | Pass | Pass |
+| 162 | crimefighting | often before another noun | Pass | Pass | Pass |
+| 163 | can't be bothered | usually in negative sentences | Pass | Pass | Pass |
+| 164 | pragmatics | takes a singular verb | Pass | Pass | Pass |
+| 165 | absent | reflexive | Pass | Pass | Pass |
+| 166 | enow | often after the noun | Pass | Pass | Pass |
+| 167 | push forward | reflexive | Pass | Pass | Pass |
+| 168 | Fratz | Austria: → weak declension | Pass | Pass | Pass |
+| 169 | Rede und Antwort stehen | Austria: with sein | Pass | Pass | Pass |
+| 170 | pompis | Mexico: feminine → plural only | Pass | Pass | Pass |
+| 171 | 安心 | makes a verb with する | Pass | Pass | Pass |
+| 172 | good | better → comparative → best → superlative | Pass | Pass | Pass |
+| 173 | look forward to | often in the progressive | Pass | Pass | Pass |
+| 174 | spell | irregular → American: regular | Pass | Pass | Pass |
+| 175 | три | трёх → genitive / prepositional → трёх → accusative animate | Pass | Pass | Pass |
+| 176 | decimotercero | decimotercer → masculine singular ordinal | Pass | Pass | Pass |
+| 177 | tu | tus → 2nd person plural possessive | Pass | Pass | Pass |
+| 178 | yourself | yourselves → 2nd person plural reflexive pronoun | Pass | Pass | Pass |
+| 179 | كتاب | a root | Pass | Pass | Pass |
+| 180 | kitabu | a noun class | Pass | Pass | Pass |
+| 181 | siéger | é becomes è before a silent ending: je siège → g becomes ge before a or o: nous siégeons | Pass | Pass | Pass |
+| 182 | payer | y can become i before a silent ending: je paie, je paye, je paierai, je payerai | Pass | Pass | Pass |
+| 183 | by the way | usually at the start or the end of a sentence, set off by commas | Pass | Pass | Pass |
+| 184 | resfriado | usually with estar | Pass | Pass | Pass |
+| 185 | atypically | sometimes at the start of a sentence | Pass | Pass | Pass |
+| 186 | contralto | also feminine | Pass | Pass | Pass |
+| 187 | après | borrowed from French | Pass | Pass | Pass |
+| 188 | Tempo | originally a trademark | Pass | Pass | Pass |
+| 189 | donner lieu | usually before à, the subject is usually a thing or événement | Pass | Pass | Pass |
+| 190 | benché | followed by the subjunctive, sometimes before an adjective or a past participle | Pass | Pass | Pass |
+| 191 | übrighaben | not used in the passive, usually with etwas, viel, wenig or nichts, the subject is usually a person | Pass | Pass | Pass |
+| 192 | du tout | short for pas du tout, with a negative word or sans, used alone as a sentence | Pass | Pass | Pass |
+| 193 | wilayat | wilayats → plural, usually, usually said of districts of Oman | Pass | Pass | Pass |
+| 194 | Mademoiselle | usually used to address someone, often used as a title before a name, shortened to Mlle | Pass | Pass | Pass |
+| 195 | tannie | often used to address someone, often used as a title before a name | Pass | Pass | Pass |
+| 196 | gegenübersitzen | the pronoun means each other, takes a dative object, reflexive pronoun in the dative | Pass | Pass | Pass |
+| 197 | wegholen | the pronoun has no meaning of its own, reflexive pronoun in the dative | Pass | Pass | Pass |
+| 198 | Zeit ist Geld | proverb, used alone as a sentence | Pass | Pass | Pass |
+| 199 | bad news travels fast | proverb, usually used alone as a sentence | Pass | Pass | Pass |
+| 200 | dreißigste | ordinal number, sometimes used as a noun | Pass | Pass | Pass |
+| 201 | trece | cardinal number | Pass | Pass | Pass |
+| 202 | jammervoll | sometimes used as an adverb | Pass | Pass | Pass |
+| 203 | caillera | collective noun, same gender for a man or a woman | Pass | Pass | Pass |
+| 204 | quincalla | collective noun | Pass | Pass | Pass |
+| 205 | Vamp | same gender for a man or a woman | Pass | Pass | Pass |
+| 206 | si jamais | followed by the indicative | Pass | Pass | Pass |
+| 207 | kund | takes a genitive object | Pass | Pass | Pass |
+| 208 | férir | lacks some forms | Pass | Pass | Pass |
+| 209 | recollect | not usually used in the progressive | Pass | Pass | Pass |
+| 210 | адресовать | short form | Pass | Pass | Pass |
+| 211 | вона | without a preposition, after a preposition | Pass | Pass | Pass |
+| 212 | алкоголичка | animate, inanimate | Pass | Pass | Pass |
 
 ## Writer schema fields
 
 Tested fields point to a lookup and API assertion paired with checks on both clients. Unsupported includes missing test examples as well as missing product support. Each reason identifies which applies.
 
-### Tested (214)
+### Tested (215)
 
 | Schema field | Evidence or reason |
 |---|---|
@@ -241,13 +242,13 @@ Tested fields point to a lookup and API assertion paired with checks on both cli
 | `entry.lexemes` | awful / lexemes.0.relations.0.type |
 | `features.Animacy` | три / lexemes.0.forms.3.features.Animacy |
 | `features.Aspect` | look forward to / senses.0.grammar.used_in.0.Aspect |
-| `features.Case` | Kraft / lexemes.1.forms.0.features.Case |
+| `features.Case` | Kraft / lexemes.0.forms.0.features.Case |
 | `features.Definite` | las / lexemes.0.relations.0.features.Definite |
 | `features.Degree` | good / lexemes.0.forms.0.features.Degree |
 | `features.Gender` | las / lexemes.0.relations.0.features.Gender |
 | `features.Mood` | treiben / lexemes.0.forms.0.features.Mood |
 | `features.NumType` | decimotercero / lexemes.0.forms.0.features.NumType |
-| `features.Number` | Kraft / lexemes.1.forms.0.features.Number |
+| `features.Number` | Kraft / lexemes.0.forms.0.features.Number |
 | `features.Person` | las / lexemes.1.relations.0.features.Person |
 | `features.Polarity` | can't be bothered / lexemes.0.grammar.used_in.0.Polarity |
 | `features.Polite` | 行く / lexemes.0.forms.0.features.Polite |
@@ -257,8 +258,8 @@ Tested fields point to a lookup and API assertion paired with checks on both cli
 | `features.Tense` | treiben / lexemes.0.forms.0.features.Tense |
 | `features.VerbForm` | treiben / lexemes.0.forms.1.features.VerbForm |
 | `features.Voice` | base on / lexemes.0.grammar.used_in.0.Voice |
-| `form.features` | Kraft / lexemes.1.forms.0.features |
-| `form.form` | Kraft / lexemes.1.forms.0.form |
+| `form.features` | Kraft / lexemes.0.forms.0.features |
+| `form.form` | Kraft / lexemes.0.forms.0.form |
 | `form.frequency` | wilayat / lexemes.0.forms.0.frequency |
 | `form.ipa` | treiben / lexemes.0.forms.0.ipa |
 | `form.notation` | 行く / lexemes.0.forms.0.notation |
@@ -267,7 +268,7 @@ Tested fields point to a lookup and API assertion paired with checks on both cli
 | `form.senses` | Ross / lexemes.0.forms.2.senses |
 | `form.varieties` | Ross / lexemes.0.forms.2.varieties |
 | `labels.attitude` | gosse / senses.1.labels.attitude |
-| `labels.domain` | Kraft / senses.6.labels.domain |
+| `labels.domain` | Kraft / senses.5.labels.domain |
 | `labels.figurative` | au-dessus de / senses.2.labels.figurative |
 | `labels.formality` | awful / senses.2.labels.formality |
 | `labels.normativity` | awful / senses.4.labels.normativity |
@@ -276,7 +277,7 @@ Tested fields point to a lookup and API assertion paired with checks on both cli
 | `labels.style` | awful / senses.3.labels.style |
 | `labels.time` | awful / senses.3.labels.time |
 | `lexeme.components` | au-dessus de / lexemes.0.components |
-| `lexeme.forms` | Kraft / lexemes.1.forms.0.form |
+| `lexeme.forms` | Kraft / lexemes.0.forms.0.form |
 | `lexeme.grammar` | au-dessus de / lexemes.0.grammar.note |
 | `lexeme.grammar.address` | Mademoiselle / lexemes.0.grammar.address |
 | `lexeme.grammar.agreement` | media / lexemes.0.grammar.agreement |
@@ -324,7 +325,7 @@ Tested fields point to a lookup and API assertion paired with checks on both cli
 | `lexeme.grammar.often` | base on / lexemes.0.grammar.often |
 | `lexeme.grammar.parenthetical` | by the way / lexemes.0.grammar.parenthetical |
 | `lexeme.grammar.placement` | su / lexemes.0.grammar.placement |
-| `lexeme.grammar.plural_class` | Kraft / lexemes.1.grammar.plural_class |
+| `lexeme.grammar.plural_class` | Kraft / lexemes.0.grammar.plural_class |
 | `lexeme.grammar.position` | southwest / lexemes.0.grammar.position |
 | `lexeme.grammar.proverb` | Zeit ist Geld / lexemes.0.grammar.proverb |
 | `lexeme.grammar.reflexive` | absent / lexemes.2.grammar.reflexive |
@@ -348,7 +349,7 @@ Tested fields point to a lookup and API assertion paired with checks on both cli
 | `lexeme.grammar.used_in` | base on / lexemes.0.grammar.used_in |
 | `lexeme.grammar.valency` | treiben / lexemes.0.grammar.valency |
 | `lexeme.kind` | don't / lexemes.0.kind |
-| `lexeme.lemma` | Kraft / lexemes.0.lemma |
+| `lexeme.lemma` | Kraft / lexemes.1.lemma |
 | `lexeme.pos` | awful / lexemes.0.partOfSpeech |
 | `lexeme.pronunciations` | awful / pronunciations.0.variety |
 | `lexeme.relations` | awful / lexemes.0.relations.0.type |
@@ -397,7 +398,7 @@ Tested fields point to a lookup and API assertion paired with checks on both cli
 | `sense.grammar.collective` | quincalla / senses.0.grammar.collective |
 | `sense.grammar.comparable` | unequal / senses.1.grammar.comparable |
 | `sense.grammar.copula` | rico / senses.1.grammar.copula |
-| `sense.grammar.countability` | Kraft / senses.3.grammar.countability |
+| `sense.grammar.countability` | Kraft / senses.2.grammar.countability |
 | `sense.grammar.gender_also` | contralto / senses.1.grammar.gender_also |
 | `sense.grammar.gender_fixed` | Vamp / senses.0.grammar.gender_fixed |
 | `sense.grammar.loan` | après / senses.0.grammar.loan |
@@ -406,7 +407,7 @@ Tested fields point to a lookup and API assertion paired with checks on both cli
 | `sense.grammar.not_used_in` | recollect / senses.0.grammar.not_used_in |
 | `sense.grammar.note` | has / senses.0.grammar.note |
 | `sense.grammar.num_type` | trece / senses.1.grammar.num_type |
-| `sense.grammar.number` | Kraft / senses.5.grammar.number |
+| `sense.grammar.number` | Kraft / senses.4.grammar.number |
 | `sense.grammar.object_case` | kund / senses.1.grammar.object_case |
 | `sense.grammar.often` | waste / senses.2.grammar.often |
 | `sense.grammar.parenthetical` | unfortunately / senses.0.grammar.parenthetical |
@@ -444,6 +445,7 @@ Tested fields point to a lookup and API assertion paired with checks on both cli
 | `features.Placement` | bueno / lexemes.0.forms.0.features.Placement |
 | `lexeme.grammar.next_start` | e / lexemes.0.grammar.next_start |
 | `spelling.reformed` | août / lexemes.0.spellings.1.reformed |
+| `lexeme.grammar.read` | USA / lexemes.0.grammar.read |
 | `features.Variant` | адресовать / lexemes.0.forms.6.features.Variant |
 | `features.PrepCase` | вона / lexemes.0.forms.0.features.PrepCase |
 | `sense.grammar.animacy` | алкоголичка / senses.0.grammar.animacy |

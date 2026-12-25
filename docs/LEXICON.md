@@ -157,7 +157,10 @@ again only when the index is rebuilt from a new Wiktionary dump.
 **The order a word is looked up in** (`LexiconLookupService.lookup`), each step only when the one
 before found nothing:
 
-1. the headword or lemma as typed, a form an entry lists, an alias. Since 23 December 2026 a
+1. the headword or lemma as typed, a form an entry lists, an alias. Capitals are set aside, so
+   *US* and *us*, *IT* and *it* are both found; the lexeme written as the reader wrote the word is
+   first, and for a word that only begins with a capital the one in small letters (25 December
+   2026). Since 23 December 2026 a
    spelling that names no lexeme and is a form one entry lists also opens the words the table
    files it under: *parti* opens *partire*, which lists the form for its stress, and *parte*,
    whose plural no entry lists. The studio began that day to list the stem-stressed present of
@@ -172,6 +175,13 @@ before found nothing:
 2. the same without accents, with a plain apostrophe and no soft hyphen (`lexicon.fold`, a function
    of the database with indexes on it): *cafe* finds *café*, *uber* finds *über*, *don’t* finds
    *don't*. This closes "the lookup normaliser" of the pending list;
+   Since 25 December 2026 an abbreviation is an entry (kind `abbreviation`, with how it is read
+   aloud), and one is also found by its letters alone, points and spaces set aside
+   (`lexicon.letters`): *usw* finds *usw.*, *z.B* and *zb* find *z. B.*, *EEUU* finds *EE. UU.* A
+   tap in a book sends a word without its last point, and nobody types the spaces. Only lexemes of
+   that kind are matched this way, so *in dem* does not find *indem*. Both readers ask first
+   whether the wider abbreviation around a tapped word is known (*z. B.*, *n°*) and open it when it
+   is;
 3. the table: a spelling that is a form of words we have opens their entries, so *walked* opens
    *walk*, *gehst* opens *gehen* and *etait* opens *être*, though no entry lists those forms. This
    closes "Regular forms" under "The backend reads schema 4".
