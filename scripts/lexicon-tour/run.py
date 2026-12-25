@@ -85,8 +85,23 @@ SUPPLEMENTS = {
     ],
     "it": ["benché"],
     # the keys of prompt v4.23: a short form, a pronoun's form after a preposition, a sense's animacy
-    "ru": ["три", "адресовать", "алкоголичка"],
-    "uk": ["вона"],
+    "ru": [
+        "три",
+        "адресовать",
+        "алкоголичка",
+        # the keys of 25 December 2026: a form's style, a second aspect, a verb also impersonal
+        "бульон",
+        "тестировать",
+        "моросить",
+        "пересохнуть",
+    ],
+    # a form the 2019 orthography introduced
+    "uk": ["вона", "відносність"],
+    # Dutch, a language the tour has no word of: the singular after a number, zijn when a
+    # direction is named, a rarely used diminutive, and the article a noun takes
+    "nl": ["hectare", "dollar", "fietsen", "macht", "huis", "matras"],
+    # Polish: a noun for men, which declines its own way
+    "pl": ["lekarz"],
     "ja": ["安心"],
 }
 

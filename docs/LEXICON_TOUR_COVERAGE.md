@@ -225,12 +225,24 @@ The tour marks *gosse* as plural only, but its grammar qualifies that as usually
 | 210 | адресовать | short form | Pass | Pass | Pass |
 | 211 | вона | without a preposition, after a preposition | Pass | Pass | Pass |
 | 212 | алкоголичка | animate, inanimate | Pass | Pass | Pass |
+| 213 | бульон | бульо́ну → colloquial partitive singular | Pass | Pass | Pass |
+| 214 | тестировать | imperfective → also perfective | Pass | Pass | Pass |
+| 215 | моросить | intransitive → often impersonal | Pass | Pass | Pass |
+| 216 | пересохнуть | also impersonal | Pass | Pass | Pass |
+| 217 | відносність | відно́сности → genitive singular since the spelling reform, sometimes | Pass | Pass | Pass |
+| 218 | hectare | singular after a number | Pass | Pass | Pass |
+| 219 | dollar | singular after a number | Pass | Pass | Pass |
+| 220 | fietsen | with hebben or zijn → zijn when a direction is named | Pass | Pass | Pass |
+| 221 | macht | machtje → diminutive, rarely used | Pass | Pass | Pass |
+| 222 | huis | het → countable | Pass | Pass | Pass |
+| 223 | matras | de → feminine → also het | Pass | Pass | Pass |
+| 224 | lekarz | masculine → personal | Pass | Pass | Pass |
 
 ## Writer schema fields
 
 Tested fields point to a lookup and API assertion paired with checks on both clients. Unsupported includes missing test examples as well as missing product support. Each reason identifies which applies.
 
-### Tested (215)
+### Tested (223)
 
 | Schema field | Evidence or reason |
 |---|---|
@@ -449,6 +461,14 @@ Tested fields point to a lookup and API assertion paired with checks on both cli
 | `features.Variant` | адресовать / lexemes.0.forms.6.features.Variant |
 | `features.PrepCase` | вона / lexemes.0.forms.0.features.PrepCase |
 | `sense.grammar.animacy` | алкоголичка / senses.0.grammar.animacy |
+| `features.Style` | бульон / lexemes.0.forms.1.features.Style |
+| `features.Reformed` | відносність / lexemes.0.forms.1.features.Reformed |
+| `lexeme.grammar.after_number` | hectare / lexemes.0.grammar.after_number |
+| `lexeme.grammar.aspect_also` | тестировать / lexemes.0.grammar.aspect_also |
+| `lexeme.grammar.be_with` | fietsen / lexemes.0.grammar.be_with |
+| `lexeme.grammar.valency_also` | моросить / lexemes.0.grammar.valency_also |
+| `sense.grammar.after_number` | dollar / senses.0.grammar.after_number |
+| `sense.grammar.valency_also` | пересохнуть / senses.0.grammar.valency_also |
 
 ### Internal (15)
 
