@@ -133,12 +133,27 @@ class PublishedBookContentServiceTest {
 
     @Test
     void readsTypedChaptersWithoutInferringAnEditorialLevel() {
-        var chapter = new BookChapter(UUID.randomUUID(), 10, "IV", "complete", "B2", List.of("A difficult choice."));
+        var chapter =
+                new BookChapter(UUID.randomUUID(), 10, "IV", "complete", "B2", List.of("A difficult choice."), null);
         when(restTemplate.getForObject(anyString(), eq(BookChapter[].class), any(Object[].class)))
                 .thenReturn(new BookChapter[] {chapter});
         Book book = new Book();
         book.setEditionSlug("adapted");
         assertThat(service.chaptersFor(book)).containsExactly(chapter);
+    }
+
+    @Test
+    void readsWhichPartOfAChapterCutBySizeARowIs() {
+        String row = """
+                {"id":"01989f47-4c2a-7a10-9e5b-751983624a25","sequence":2,"title":"","analysisStatus":"complete",
+                 "cefrEstimate":null,"descriptions":[]%s}
+                """;
+        assertThat(objectMapper
+                        .readValue(row.formatted(",\"part\":{\"first\":1,\"number\":2,\"count\":6}"), BookChapter.class)
+                        .part())
+                .isEqualTo(new BookChapter.Part(1, 2, 6));
+        assertThat(objectMapper.readValue(row.formatted(""), BookChapter.class).part())
+                .isNull();
     }
 
     @Mock

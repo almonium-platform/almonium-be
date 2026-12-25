@@ -136,7 +136,7 @@ class BookCertificateServiceTest {
     }
 
     private static BookChapter chapter(int sequence) {
-        return new BookChapter(UUID.randomUUID(), sequence, "Chapter " + sequence, "complete", "B1", List.of());
+        return new BookChapter(UUID.randomUUID(), sequence, "Chapter " + sequence, "complete", "B1", List.of(), null);
     }
 
     private static ChapterVocabulary vocabulary(int sequence, ChapterVocabulary.Word... words) {

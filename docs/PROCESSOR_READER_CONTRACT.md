@@ -61,6 +61,14 @@ fetches the processor's public, published-only chapter route. It returns an arra
 of `BookChapter`: `id` (UUID), `sequence` (the number used by HTML `chapter-N`
 anchors), `title`, `analysisStatus`, nullable `cefrEstimate`, and `descriptions`
 (ordered spoiler-free window descriptions, not a synthetic chapter summary).
+`part` (25 December 2026) is null for a whole chapter. A chapter over 60,000
+characters with no headings inside is cut by the Studio into parts of about
+20,000, each a row here with its own `sequence`; such a row has
+`part: {first, number, count}`, where `first` is the `sequence` of the part the
+chapter begins with. That row carries the title, or no row does when the text
+has none. The later parts have an empty `title`, and so do some whole chapters:
+only `part` tells them apart, so a client must not number an untitled row as a
+chapter of the book when `part` is set.
 Only complete current chapter estimates and complete current descriptions appear.
 These are AI estimates, not editorial CEFR overrides or learner measurements.
 No private import data, recaps or staff evidence are exposed; GET never calls AI.
