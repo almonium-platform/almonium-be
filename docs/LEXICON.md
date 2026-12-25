@@ -179,9 +179,10 @@ before found nothing:
    aloud), and one is also found by its letters alone, points and spaces set aside
    (`lexicon.letters`): *usw* finds *usw.*, *z.B* and *zb* find *z. B.*, *EEUU* finds *EE. UU.* A
    tap in a book sends a word without its last point, and nobody types the spaces. Only lexemes of
-   that kind are matched this way, so *in dem* does not find *indem*. Both readers ask first
-   whether the wider abbreviation around a tapped word is known (*z. B.*, *n°*) and open it when it
-   is;
+   that kind are matched this way, so *in dem* does not find *indem*. A form the abbreviation lists
+   is found the same way: *гг* finds *гг.*, the plural of *г.*, and *pp* finds *pp.* Both readers
+   ask first whether a wider abbreviation around a tapped word is known, the widest first (*и т. д.*
+   before *т. д.*, *z. B.*, *n°*), and open the first that is;
 3. the table: a spelling that is a form of words we have opens their entries, so *walked* opens
    *walk*, *gehst* opens *gehen* and *etait* opens *être*, though no entry lists those forms. This
    closes "Regular forms" under "The backend reads schema 4".
