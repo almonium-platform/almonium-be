@@ -83,6 +83,17 @@ public class WikidataCatalogSource {
 
     /** {@code literary}: a novel, play, poem, story or other literary work, not only a generic book. */
     public record Work(String id, int popularity, String languageCode, Integer year, boolean literary) {
+        /**
+         * Wikidata names a regional form for some works ("en-us" for Pollyanna, "de-at" for Bambi). The libraries
+         * name a text's language without one, so the work keeps the language alone; otherwise its own text reads
+         * as a translation.
+         */
+        public Work {
+            if (languageCode != null && languageCode.indexOf('-') > 0) {
+                languageCode = languageCode.substring(0, languageCode.indexOf('-'));
+            }
+        }
+
         public Work(String id, int popularity, String languageCode, Integer year) {
             this(id, popularity, languageCode, year, false);
         }

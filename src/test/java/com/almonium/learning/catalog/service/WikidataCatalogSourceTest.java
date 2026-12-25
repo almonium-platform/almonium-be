@@ -136,6 +136,17 @@ class WikidataCatalogSourceTest {
     }
 
     @Test
+    void aWorkInARegionalFormOfALanguageKeepsTheLanguageAlone() {
+        // The libraries call Pollyanna's text "en"; a work left as "en-us" would take it for a translation.
+        assertThat(new WikidataCatalogSource.Work("Q1", 0, "en-us", 1913).languageCode())
+                .isEqualTo("en");
+        assertThat(new WikidataCatalogSource.Work("Q2", 0, "de-at", 1923, true).languageCode())
+                .isEqualTo("de");
+        assertThat(new WikidataCatalogSource.Work("Q3", 0, null, null).languageCode())
+                .isNull();
+    }
+
+    @Test
     void aTimeoutAnsweredAsJsonIsAskedAgainNotReadAsRows() {
         timeouts.set(1);
 
