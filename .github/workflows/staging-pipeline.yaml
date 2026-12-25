@@ -2,8 +2,8 @@ name: Deploy to Staging
 
 # Every push to `develop` deploys staging, and production follows with the same image, so
 # nothing is built or tested twice. Production's new slot is started as soon as the image is
-# built, while staging is being deployed, and its traffic is switched once the staging
-# deploy has succeeded: its start-up no longer comes after staging's. If staging fails,
+# built, while staging is being deployed, and its traffic is switched once staging answers
+# over HTTPS from its new slot: its start-up no longer comes after staging's. If staging fails,
 # production's started slot is removed and its traffic is never touched. The cost is that the
 # new version runs against production's database, migrations included, before staging has
 # proved it (the owner's choice, 25 December 2026).
@@ -99,6 +99,7 @@ jobs:
       environment_name: prod
       image_digest: ${{ needs.build.outputs.image_digest }}
       after_job: staging / deploy
+      after_url: https://staging.api.almonium.com/v1/actuator/health
     secrets: inherit
 
   # beside the production deploy; nothing waits for it and it fails nothing

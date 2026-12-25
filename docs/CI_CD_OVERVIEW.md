@@ -99,7 +99,7 @@ deploy, while the infrastructure repository decides **how and where it runs**.
 | `prod-pipeline.yaml` | Manual dispatch only | `develop` / `prod` | Builds and deploys, or promotes/redeploys a supplied existing image digest |
 
 Production follows staging by default: the same digest, never rebuilt, its
-traffic switched only after the staging deploy succeeded. Since 25 December
+traffic switched only after staging answered from its new slot. Since 25 December
 2026 its new slot is started while staging is being deployed (see "Production
 beside staging" below), which brings production live about a minute sooner.
 The repository variable
@@ -285,15 +285,23 @@ On a push, the production deploy job starts when the image is built, at the
 same time as the staging deploy job, and not after it. Its playbook pulls the
 image, starts production's new slot and waits for it to be healthy. Then,
 instead of switching traffic, it runs a small script from the workflow
-(`reusable-deploy.yaml`, "Write the go-ahead check") that asks the Actions API
-how the `staging / deploy` job of the same run ended:
+(`reusable-deploy.yaml`, "Write the go-ahead check"), which decides:
 
-- staging succeeded: the playbook checks the waiting slot is still healthy and
-  goes on as usual (route, HTTPS check, remove the old slot, advance the color
-  file);
-- staging failed, was cancelled, or did not end in eight minutes: the playbook
-  removes the slot it started and fails. Production's traffic was never
-  touched.
+- staging answers over HTTPS from its new slot: go. Each deployment passes the
+  playbook an id (`<run id>-<attempt>`), and the route answers it in
+  `X-Almonium-Deploy-Id` from the moment traffic is on the new slot. The
+  script asks `https://staging.api.almonium.com/v1/actuator/health` every
+  second and goes ahead when it answers 200 with this run's id. The staging
+  job itself goes on for some 15 seconds more (it removes its old slot and
+  advances the color file), which production no longer waits for;
+- the `staging / deploy` job of the same run succeeded (asked of the Actions
+  API every three seconds): go, in case the address never said so;
+- that job failed, was cancelled, or nothing happened in eight minutes: the
+  playbook removes the slot it started and fails. Production's traffic was
+  never touched.
+
+On a go, the playbook checks the waiting slot is still healthy and goes on as
+usual (route, HTTPS check, remove the old slot, advance the color file).
 
 If the job itself is cancelled while it waits, its last step runs
 `playbook-tidy-almonium-be-slots.yaml`, which removes whichever production

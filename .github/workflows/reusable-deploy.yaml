@@ -16,6 +16,14 @@ on:
                 required: false
                 type: string
                 default: ''
+            after_url:
+                description: >-
+                    Where the deployment of after_job answers. With it, traffic is switched as
+                    soon as that address answers 200 with this run's X-Almonium-Deploy-Id,
+                    without waiting for the rest of that job.
+                required: false
+                type: string
+                default: ''
         outputs:
             deployed_image_digest:
                 description: 'The immutable image digest passed to Ansible.'
@@ -88,9 +96,13 @@ jobs:
                     fi
 
             # With after_job the playbook starts the new slot, then runs this script and switches
-            # traffic only if it exits 0: when that job of this run has succeeded. If the job
-            # ends any other way, or has not ended in eight minutes, the playbook removes the
-            # slot it started and fails. A job that has not been created yet is waited for.
+            # traffic only if it exits 0. That is when the other job's deployment answers at
+            # after_url with this run's deployment id, which the route gives from the moment its
+            # traffic is on the new slot; the job itself goes on for some 15 seconds more, removing
+            # its old slot. Without after_url, or if the address never says so, it is when the
+            # job has succeeded. If the job ends any other way, or nothing happens in eight
+            # minutes, the playbook removes the slot it started and fails. A job that has not
+            # been created yet is waited for.
             - name: Write the go-ahead check
               if: inputs.after_job != ''
               shell: bash
@@ -98,14 +110,29 @@ jobs:
                   cat > "$RUNNER_TEMP/go-ahead" <<'EOF'
                   #!/usr/bin/env bash
                   deadline=$((SECONDS + 480))
+                  round=0
+                  state=""
                   while (( SECONDS < deadline )); do
-                    state="$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/jobs?per_page=100" \
-                      --jq ".jobs[] | select(.name == \"$AFTER_JOB\") | \"\(.status) \(.conclusion)\"" 2>/dev/null | tail -n 1)"
-                    case "$state" in
-                      "completed success") echo "'$AFTER_JOB' succeeded"; exit 0 ;;
-                      completed*) echo "'$AFTER_JOB' ended as: $state" >&2; exit 1 ;;
-                    esac
-                    sleep 3
+                    if [[ -n "$AFTER_URL" ]]; then
+                      answer="$(curl --silent --max-time 5 --dump-header - --output /dev/null \
+                        --write-out 'status: %{http_code}\n' "$AFTER_URL" 2>/dev/null | tr -d '\r')"
+                      if grep -qx 'status: 200' <<<"$answer" \
+                        && grep -qix "x-almonium-deploy-id: $DEPLOY_ID" <<<"$answer"; then
+                        echo "$AFTER_URL answers with deployment $DEPLOY_ID"
+                        exit 0
+                      fi
+                    fi
+                    # the Actions API allows 1,000 requests an hour, so it is asked every third round
+                    if (( round % 3 == 0 )); then
+                      state="$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/jobs?per_page=100" \
+                        --jq ".jobs[] | select(.name == \"$AFTER_JOB\") | \"\(.status) \(.conclusion)\"" 2>/dev/null | tail -n 1)"
+                      case "$state" in
+                        "completed success") echo "'$AFTER_JOB' succeeded"; exit 0 ;;
+                        completed*) echo "'$AFTER_JOB' ended as: $state" >&2; exit 1 ;;
+                      esac
+                    fi
+                    round=$((round + 1))
+                    sleep 1
                   done
                   echo "'$AFTER_JOB' did not end in eight minutes (last seen: ${state:-not created})" >&2
                   exit 1
@@ -120,6 +147,8 @@ jobs:
                     GH_REPO: ${{ github.repository }}
                     RUN_ID: ${{ github.run_id }}
                     AFTER_JOB: ${{ inputs.after_job }}
+                    AFTER_URL: ${{ inputs.after_url }}
+                    DEPLOY_ID: ${{ github.run_id }}-${{ github.run_attempt }}
                 with:
                     playbook: playbook-deploy-almonium-be.yaml
                     directory: almonium-infra/ansible
@@ -135,6 +164,7 @@ jobs:
                         --extra-vars deploy_image_digest=${{ inputs.image_digest }}
                         --extra-vars deploy_gh_actor=${{ github.actor }}
                         --extra-vars deploy_gh_token=${{ secrets.GITHUB_TOKEN }}
+                        --extra-vars deploy_id=${{ github.run_id }}-${{ github.run_attempt }}
                         --extra-vars deploy_go_ahead_command=${{ inputs.after_job != '' && format('{0}/go-ahead', runner.temp) || '' }}
 
             # A deployment that started its slot early and was cancelled or failed must not leave
