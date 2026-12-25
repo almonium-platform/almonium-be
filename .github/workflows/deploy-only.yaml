@@ -17,6 +17,7 @@ on:
 permissions:
   contents: write # a prod deploy moves main to the commit production runs
   packages: read
+  actions: read # asked for by the deploy job; used only when a deploy waits for another job
 
 jobs:
   deploy:

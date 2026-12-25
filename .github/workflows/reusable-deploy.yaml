@@ -9,6 +9,13 @@ on:
             image_digest:
                 required: true
                 type: string
+            after_job:
+                description: >-
+                    Another job of the same run, as the Actions API names it. With it the new slot
+                    is started at once and traffic is switched only when that job has succeeded.
+                required: false
+                type: string
+                default: ''
         outputs:
             deployed_image_digest:
                 description: 'The immutable image digest passed to Ansible.'
@@ -32,7 +39,7 @@ on:
 jobs:
     deploy:
         runs-on: ubuntu-latest
-        timeout-minutes: 10
+        timeout-minutes: 15
         environment: ${{ inputs.environment_name }}
         concurrency:
             group: deploy-almonium-be-${{ inputs.environment_name }}
@@ -41,6 +48,7 @@ jobs:
             deployed_image_digest: ${{ inputs.image_digest }}
         permissions:
             packages: read
+            actions: read # the go-ahead check below reads how another job of this run ended
         steps:
             - name: Validate immutable image digest
               shell: bash
@@ -79,8 +87,39 @@ jobs:
                       echo "ALMONIUM_ENV_VAULT_ID=almonium_staging" >> "$GITHUB_ENV"
                     fi
 
+            # With after_job the playbook starts the new slot, then runs this script and switches
+            # traffic only if it exits 0: when that job of this run has succeeded. If the job
+            # ends any other way, or has not ended in eight minutes, the playbook removes the
+            # slot it started and fails. A job that has not been created yet is waited for.
+            - name: Write the go-ahead check
+              if: inputs.after_job != ''
+              shell: bash
+              run: |
+                  cat > "$RUNNER_TEMP/go-ahead" <<'EOF'
+                  #!/usr/bin/env bash
+                  deadline=$((SECONDS + 480))
+                  while (( SECONDS < deadline )); do
+                    state="$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/jobs?per_page=100" \
+                      --jq ".jobs[] | select(.name == \"$AFTER_JOB\") | \"\(.status) \(.conclusion)\"" 2>/dev/null | tail -n 1)"
+                    case "$state" in
+                      "completed success") echo "'$AFTER_JOB' succeeded"; exit 0 ;;
+                      completed*) echo "'$AFTER_JOB' ended as: $state" >&2; exit 1 ;;
+                    esac
+                    sleep 3
+                  done
+                  echo "'$AFTER_JOB' did not end in eight minutes (last seen: ${state:-not created})" >&2
+                  exit 1
+                  EOF
+                  chmod +x "$RUNNER_TEMP/go-ahead"
+
             -   name: Run Ansible Playbook
+                id: playbook
                 uses: dawidd6/action-ansible-playbook@93764e7048f4dd16117d134dadb4b36e8ee73227 # v4
+                env:
+                    GH_TOKEN: ${{ github.token }}
+                    GH_REPO: ${{ github.repository }}
+                    RUN_ID: ${{ github.run_id }}
+                    AFTER_JOB: ${{ inputs.after_job }}
                 with:
                     playbook: playbook-deploy-almonium-be.yaml
                     directory: almonium-infra/ansible
@@ -96,6 +135,23 @@ jobs:
                         --extra-vars deploy_image_digest=${{ inputs.image_digest }}
                         --extra-vars deploy_gh_actor=${{ github.actor }}
                         --extra-vars deploy_gh_token=${{ secrets.GITHUB_TOKEN }}
+                        --extra-vars deploy_go_ahead_command=${{ inputs.after_job != '' && format('{0}/go-ahead', runner.temp) || '' }}
+
+            # A deployment that started its slot early and was cancelled or failed must not leave
+            # that slot running beside the live one: it would take queue messages and run
+            # scheduled jobs. This removes whichever slot traffic is not routed to.
+            -   name: Remove a started slot that traffic was never switched to
+                if: ${{ always() && inputs.after_job != '' && steps.playbook.outcome != 'success' }}
+                uses: dawidd6/action-ansible-playbook@93764e7048f4dd16117d134dadb4b36e8ee73227 # v4
+                with:
+                    playbook: playbook-tidy-almonium-be-slots.yaml
+                    directory: almonium-infra/ansible
+                    key: ${{ secrets.CLOUD_KEY }}
+                    known_hosts: ${{ secrets.CLOUD_KNOWN_HOSTS }}
+                    options: |
+                        -i inventory/hosts.ini
+                        --limit almonium
+                        --extra-vars deploy_environment=${{ inputs.environment_name }}
 
             - name: Record deployed artifact
               shell: bash

@@ -97,11 +97,16 @@ executable source of truth when documentation differs.
 - Test migrations locally on disposable data before pushing. Commit each
   migration with its application change and let the deployment pipeline apply
   that revision in staging and production. Never run a laptop checkout's
-  Liquibase against a deployed database after pushing.
+  Liquibase against a deployed database after pushing. Staging no longer runs
+  a migration before production does: since 25 December 2026 production's new
+  slot starts, and migrates, while staging is still being deployed. The local
+  run on disposable data is the only rehearsal.
 - CI builds a Java 25 `linux/arm64` image tagged by Git SHA, then invokes the
   infra repository's Ansible deployment. Pushes to `develop` deploy staging,
   and production follows with the same digest unless the repository variable
-  `PROD_FOLLOWS_STAGING` holds it back; `prod-pipeline.yaml` is the manual
+  `PROD_FOLLOWS_STAGING` holds it back. Production's new slot is started
+  beside staging's deploy and takes traffic once staging is up
+  (`docs/CI_CD_OVERVIEW.md`, "Production beside staging"); `prod-pipeline.yaml` is the manual
   path for rollbacks and held releases. `main` is moved by the pipeline to
   the commit production runs; never merge into it. Do not treat
   SSH access as permission to bypass this path or perform an ad-hoc production

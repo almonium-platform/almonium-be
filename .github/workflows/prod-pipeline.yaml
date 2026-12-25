@@ -14,6 +14,7 @@ on:
 permissions:
   contents: write # the deploy moves main to the commit production runs
   packages: write
+  actions: read # asked for by the deploy job; used only when a deploy waits for another job
 
 jobs:
   run-pipeline:

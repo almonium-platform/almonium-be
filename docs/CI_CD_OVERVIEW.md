@@ -43,7 +43,9 @@ developer pushes develop                         operator dispatches prod
           +----------------------+-------------------------+
                                  |
                                  v
-                 reusable-build-and-deploy.yaml
+          the same steps (reusable-build-and-deploy.yaml for the
+          manual path; the staging pipeline calls them itself so
+          that production's deploy can start beside staging's)
                    resolve SHA / existing digest
                          |              |
                     build needed?       | redeploy
@@ -93,11 +95,14 @@ deploy, while the infrastructure repository decides **how and where it runs**.
 
 | Workflow | Trigger | Source/environment | Result |
 | --- | --- | --- | --- |
-| `staging-pipeline.yaml` | Push to `develop`, or manual dispatch | `develop` / `staging`, then `prod` | Builds an exact-SHA image unless an existing digest is supplied, deploys staging by digest, then deploys production with the same digest when the push came from `develop` and the repository variable `PROD_FOLLOWS_STAGING` is `true` |
+| `staging-pipeline.yaml` | Push to `develop`, or manual dispatch | `develop` / `staging`, then `prod` | Builds an exact-SHA image unless an existing digest is supplied, deploys staging by digest, and deploys production with the same digest when the push came from `develop` and the repository variable `PROD_FOLLOWS_STAGING` is `true`: production's new slot is started beside staging's deploy, and its traffic is switched once staging's deploy has succeeded |
 | `prod-pipeline.yaml` | Manual dispatch only | `develop` / `prod` | Builds and deploys, or promotes/redeploys a supplied existing image digest |
 
-Production follows staging by default: the same digest, deployed only after the
-staging slot reported healthy, never rebuilt. The repository variable
+Production follows staging by default: the same digest, never rebuilt, its
+traffic switched only after the staging deploy succeeded. Since 25 December
+2026 its new slot is started while staging is being deployed (see "Production
+beside staging" below), which brings production live about a minute sooner.
+The repository variable
 `PROD_FOLLOWS_STAGING` (Settings → Secrets and variables → Actions → Variables)
 is the hold switch; set it to anything but `true` and pushes stop at staging
 until it is set back or `Deploy to Production` is dispatched by hand. Manual
@@ -110,9 +115,9 @@ image's `org.opencontainers.image.revision` label). Nobody merges into it.
 
 | Workflow | Purpose |
 | --- | --- |
-| `reusable-build-and-deploy.yaml` | Resolves one commit SHA or accepts an existing digest, then composes the reusable build and deploy workflows |
+| `reusable-build-and-deploy.yaml` | Resolves one commit SHA or accepts an existing digest, then composes the reusable build and deploy workflows. The manual production pipeline uses it; the staging pipeline has the same steps of its own |
 | `reusable-build.yaml` | Checks out the resolved SHA, verifies source, publishes the SHA-tagged container, and returns its digest |
-| `reusable-deploy.yaml` | Selects GitHub environment, checks out infra, prepares vault credentials, and runs Ansible |
+| `reusable-deploy.yaml` | Selects GitHub environment, checks out infra, prepares vault credentials, and runs Ansible. With `after_job` it starts the new slot at once and switches traffic only when that job of the same run has succeeded |
 | `reusable-vulnerability-report.yaml` | Lists an image's HIGH and CRITICAL findings in its log; fails nothing and is called beside the deploys |
 | `build-only.yaml` | Manually publishes an image without deployment |
 | `deploy-only.yaml` | Manually deploys a supplied image digest to staging or production |
@@ -274,6 +279,41 @@ container and advance the color file.
 A later rollback is a manual redeployment of the previous known-good image
 digest; the route switch itself has an automatic failure rollback.
 
+### Production beside staging
+
+On a push, the production deploy job starts when the image is built, at the
+same time as the staging deploy job, and not after it. Its playbook pulls the
+image, starts production's new slot and waits for it to be healthy. Then,
+instead of switching traffic, it runs a small script from the workflow
+(`reusable-deploy.yaml`, "Write the go-ahead check") that asks the Actions API
+how the `staging / deploy` job of the same run ended:
+
+- staging succeeded: the playbook checks the waiting slot is still healthy and
+  goes on as usual (route, HTTPS check, remove the old slot, advance the color
+  file);
+- staging failed, was cancelled, or did not end in eight minutes: the playbook
+  removes the slot it started and fails. Production's traffic was never
+  touched.
+
+If the job itself is cancelled while it waits, its last step runs
+`playbook-tidy-almonium-be-slots.yaml`, which removes whichever production
+slot traffic is not routed to, so no second copy of the application is left
+running.
+
+What this costs, accepted by the owner on 25 December 2026:
+
+- the new version starts against production's database, **and runs its
+  Liquibase migrations there, before staging has proved it**. A migration that
+  fails stops production's new slot from becoming healthy, so traffic stays on
+  the old version, but the change sets that ran before the failure stay
+  applied;
+- for the length of staging's deploy (about a minute and a half) production
+  runs the old and the new version side by side, both taking queue messages
+  and running scheduled jobs. Before, the two overlapped for a few seconds.
+
+The manual paths (`prod-pipeline.yaml`, `deploy-only.yaml`) wait for nothing
+and deploy as before.
+
 ## Runtime topology
 
 ```text
@@ -391,7 +431,8 @@ the backend deploy transaction.
 ### Promote to production
 
 Nothing to do while `PROD_FOLLOWS_STAGING` is `true`: the staging run's `prod`
-job deploys the digest it just verified. While production is held back:
+job starts the same digest on production beside the staging deploy and switches
+to it when staging is up. While production is held back:
 
 1. Copy the exact digest of the image already tested in staging.
 2. Manually dispatch `Deploy to Production` with that digest; leave the input

@@ -1,9 +1,16 @@
 name: Deploy to Staging
 
-# Every push to `develop` deploys staging, and production follows with the same image once
-# staging is up, so nothing is built or tested twice. Set the repository variable
-# PROD_FOLLOWS_STAGING to anything but `true` to hold production back; pushes then stop at
-# staging until it is set again or `Deploy to Production` is dispatched by hand.
+# Every push to `develop` deploys staging, and production follows with the same image, so
+# nothing is built or tested twice. Production's new slot is started as soon as the image is
+# built, while staging is being deployed, and its traffic is switched once the staging
+# deploy has succeeded: its start-up no longer comes after staging's. If staging fails,
+# production's started slot is removed and its traffic is never touched. The cost is that the
+# new version runs against production's database, migrations included, before staging has
+# proved it (the owner's choice, 25 December 2026).
+#
+# Set the repository variable PROD_FOLLOWS_STAGING to anything but `true` to hold production
+# back; pushes then stop at staging until it is set again or `Deploy to Production` is
+# dispatched by hand.
 
 on:
   push:
@@ -18,35 +25,89 @@ on:
 permissions:
   contents: read
   packages: write
+  actions: read # the production deploy reads how the staging deploy of this run ended
 
 jobs:
+  resolve-image:
+    runs-on: ubuntu-latest
+    outputs:
+      commit_sha: ${{ steps.resolve.outputs.commit_sha }}
+      image_digest: ${{ steps.resolve.outputs.image_digest }}
+      build_needed: ${{ steps.resolve.outputs.build_needed }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        if: inputs.image_digest == ''
+        with:
+          ref: develop
+          persist-credentials: false
+
+      - id: resolve
+        env:
+          REQUESTED_IMAGE_DIGEST: ${{ inputs.image_digest }}
+        run: |
+          set -euo pipefail
+
+          if [[ -n "$REQUESTED_IMAGE_DIGEST" ]]; then
+            if [[ ! "$REQUESTED_IMAGE_DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]; then
+              echo "image_digest must have the form sha256:<64 lowercase hex characters>" >&2
+              exit 1
+            fi
+            echo "commit_sha=" >> "$GITHUB_OUTPUT"
+            echo "image_digest=$REQUESTED_IMAGE_DIGEST" >> "$GITHUB_OUTPUT"
+            echo "build_needed=false" >> "$GITHUB_OUTPUT"
+          else
+            commit_sha="$(git rev-parse HEAD)"
+            if [[ ! "$commit_sha" =~ ^[0-9a-f]{40}$ ]]; then
+              echo "Resolved commit is not a full git SHA: $commit_sha" >&2
+              exit 1
+            fi
+            echo "commit_sha=$commit_sha" >> "$GITHUB_OUTPUT"
+            echo "image_digest=" >> "$GITHUB_OUTPUT"
+            echo "build_needed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: resolve-image
+    if: needs.resolve-image.outputs.build_needed == 'true'
+    uses: ./.github/workflows/reusable-build.yaml
+    with:
+      commit_sha: ${{ needs.resolve-image.outputs.commit_sha }}
+
   staging:
-    uses: ./.github/workflows/reusable-build-and-deploy.yaml
+    needs: [resolve-image, build]
+    # A supplied digest skips the build, and a job whose `if` names no status function gets an
+    # implicit success() that treats a skipped dependency as a failure; !cancelled() keeps the
+    # explicit checks below in charge so a re-deploy by digest actually deploys.
+    if: ${{ !cancelled() && needs.resolve-image.result == 'success' && (needs.build.result == 'success' || needs.build.result == 'skipped') }}
+    uses: ./.github/workflows/reusable-deploy.yaml
     with:
       environment_name: staging
-      source_branch: develop
-      image_digest: ${{ inputs.image_digest }}
+      image_digest: ${{ needs.resolve-image.outputs.image_digest || needs.build.outputs.image_digest }}
     secrets: inherit
 
+  # Beside the staging deploy, not after it. `after_job` is the staging job above as the
+  # Actions API names it: the caller's job id, then the called workflow's.
   prod:
-    needs: staging
+    needs: [resolve-image, build]
     if: github.event_name == 'push' && vars.PROD_FOLLOWS_STAGING == 'true'
     permissions:
       contents: write # the deploy moves main to the commit production runs
       packages: read
+      actions: read
     uses: ./.github/workflows/reusable-deploy.yaml
     with:
       environment_name: prod
-      image_digest: ${{ needs.staging.outputs.deployed_image_digest }}
+      image_digest: ${{ needs.build.outputs.image_digest }}
+      after_job: staging / deploy
     secrets: inherit
 
   # beside the production deploy; nothing waits for it and it fails nothing
   vulnerability-report:
-    needs: staging
+    needs: [build, staging]
     if: github.event_name == 'push'
     permissions:
       contents: read
       packages: read
     uses: ./.github/workflows/reusable-vulnerability-report.yaml
     with:
-      image_digest: ${{ needs.staging.outputs.deployed_image_digest }}
+      image_digest: ${{ needs.build.outputs.image_digest }}
