@@ -225,6 +225,24 @@ than six letters, up to two from six, accents aside, two letters swapped counted
 that Wiktionary does not know, or for text with a space in it. The provider's translation, where
 there is one, is still shown under the line that says what the word is.
 
+An abbreviation no list of headwords holds can be asked for (26 December 2026, service `1b25010`),
+in the six languages the writers take requests in. Wiktionary's index calls an abbreviation and a
+misspelling by one name, so the dictionary goes by how the text is written:
+
+| The text | The miss | The entry is written under |
+|---|---|---|
+| with its points, or around a slash, and the index has it (*bzgl.*, *z. B.*) | `NOT_WRITTEN`, `ON_DEMAND` | the text as written |
+| with its points, or around a slash, and the index does not have it (*km/h*, *z. Hd.*) | `UNKNOWN`, `ON_DEMAND` | the text as written |
+| a few letters the index has with a point after them (a tap sends *approx* for *approx.*) | `NOT_WRITTEN`, `ON_DEMAND` | the spelling with the point |
+| up to six letters the index calls a shortening (*thx*, *attn*; a misspelling that short too) | `SHORTENED_OR_MISSPELLED`, `ON_DEMAND`, near spellings kept | the text as written |
+
+One word and a point, where the index does not have that and does have the word alone (*Hause.*),
+is a word before a full stop and is left as it was. The writer decides the rest: it refuses a
+misspelling, and for an abbreviation asked for without its point it says how it is
+written (*attn* is "written attn."), which the studio then writes and publishes; the reader's own
+spelling finds it by its letters. Both clients show such a miss as before, with the request button
+for a Premium or Unlimited member, and "we're writing the entry" once it is asked for.
+
 Both clients show it: the web sheet and the reader's word card, the mobile lookup sheet and the
 reader's status line.
 
@@ -462,8 +480,9 @@ recognition before routing a longer expression to passage resolution. For an ind
 whose Wiktionary analysis supplies a writable headword in a writer language, a miss carries
 `generation=ON_DEMAND`. Premium and Unlimited members can explicitly POST that spelling to
 `/lexicon/{language}/requests`. The dictionary rechecks eligibility and uses the same queue and
-publication notifications. Names, fragments, unknown input and unsupported languages have no
-on-demand action. Normal translation and dictionary fallbacks still apply. Suggestion requests themselves only read the dictionary.
+publication notifications. A text written as an abbreviation is (points, a slash), and a few
+letters Wiktionary calls a shortening, carry it too (see "What is said when nothing is found").
+Names, fragments, other unknown input and unsupported languages have no on-demand action. Normal translation and dictionary fallbacks still apply. Suggestion requests themselves only read the dictionary.
 
 On a standalone miss, Discover checks other languages for published entries, then exact indexed
 words and inflections. For example, an Italian search for *lost the plot* can open the English
