@@ -63,6 +63,7 @@ public class BookService {
     BookMapper bookMapper;
     ReadingRights readingRights;
     BookSummaries summaries;
+    BookPitches pitches;
 
     public List<BookDto> getBooks() {
         return publicShelf(bookRepository.findAll());
@@ -76,11 +77,13 @@ public class BookService {
         List<Book> books = readingRights.readable(candidates, Book::getWorkSlug);
         var editions = shelfEditions(books.stream().map(Book::getWorkSlug));
         var aligned = publishedBookContentService.alignedEditions();
+        var hooks = pitches.hooks(books.stream().map(Book::getWorkSlug).toList());
         return books.stream()
                 .map(book -> toPublicBookDto(
                         book,
                         editions.getOrDefault(book.getWorkSlug(), List.of()),
-                        aligned.getOrDefault(book.getEditionSlug(), Set.of())))
+                        aligned.getOrDefault(book.getEditionSlug(), Set.of()),
+                        hooks.get(book.getWorkSlug())))
                 .toList();
     }
 
@@ -101,7 +104,7 @@ public class BookService {
                 .toList();
     }
 
-    private BookDto toPublicBookDto(Book book, List<ShelfEdition> editions, Set<String> aligned) {
+    private BookDto toPublicBookDto(Book book, List<ShelfEdition> editions, Set<String> aligned, String hook) {
         boolean hasVariant = editions.stream().anyMatch(edition -> edition.language() != book.getLanguage());
         return new BookDto(
                 book.getId(),
@@ -127,7 +130,8 @@ public class BookService {
                 isTranslation(book),
                 book.getAdaptsTo(),
                 book.isLevelProvisional(),
-                otherTitles(editions, book.getTitle()));
+                otherTitles(editions, book.getTitle()),
+                hook);
     }
 
     private List<BookLanguageVariant> variantsFor(Book primary) {
@@ -150,6 +154,7 @@ public class BookService {
         details.setTitle(book.getTitle());
         details.setAuthor(book.getAuthor());
         details.setDescription(book.getDescription());
+        tell(details, book.getWorkSlug());
         details.setPublicationYear(book.getPublicationYear());
         details.setCoverUrl(book.getCoverUrl());
         details.setWordCount(book.getWordCount());
@@ -277,17 +282,27 @@ public class BookService {
         var editions = shelfEditions(
                 Stream.of(started, available, favorites).flatMap(List::stream).map(BookDetailsProjection::getWorkSlug));
         var aligned = publishedBookContentService.alignedEditions();
+        var hooks = pitches.hooks(editions.keySet());
         return new BookshelfViewDto(
-                convertToBookDtos(started, editions, aligned, fluentLanguages),
-                convertToBookDtos(available, editions, aligned, fluentLanguages),
-                convertToBookDtos(favorites, editions, aligned, fluentLanguages));
+                convertToBookDtos(started, editions, aligned, fluentLanguages, hooks),
+                convertToBookDtos(available, editions, aligned, fluentLanguages, hooks),
+                convertToBookDtos(favorites, editions, aligned, fluentLanguages, hooks));
+    }
+
+    /** The pitch of the book's work, where it has one: the page shows it in place of the description. */
+    private void tell(BookDetails details, String workSlug) {
+        pitches.of(workSlug).ifPresent(pitch -> {
+            details.setHook(pitch.getHook());
+            details.setWhyRead(pitch.getWhyRead());
+        });
     }
 
     private List<BookDto> convertToBookDtos(
             List<BookDetailsProjection> books,
             Map<String, List<ShelfEdition>> editions,
             Map<String, Set<String>> aligned,
-            Set<Language> fluentLanguages) {
+            Set<Language> fluentLanguages,
+            Map<String, String> hooks) {
         return books.stream()
                 .map(book -> {
                     var siblings = editions.getOrDefault(book.getWorkSlug(), List.of());
@@ -296,7 +311,8 @@ public class BookService {
                             .anyMatch(e -> e.language() != book.getLanguage()
                                     && fluentLanguages.contains(e.language())
                                     && companions.contains(e.editionSlug()));
-                    return bookMapper.toDto(book, otherTitles(siblings, book.getTitle()), parallel);
+                    return bookMapper.toDto(
+                            book, otherTitles(siblings, book.getTitle()), parallel, hooks.get(book.getWorkSlug()));
                 })
                 .toList();
     }
@@ -391,6 +407,7 @@ public class BookService {
         Optional<BookFavorite> favorite = bookFavoriteRepository.findByLearnerIdAndBookId(learnerId, bookId);
 
         BookDetails details = bookMapper.toDetailsDto(projection, availableLanguages, favorite);
+        tell(details, primary.getWorkSlug());
         details.setHasParallelTranslation(availableLanguages.stream()
                 .anyMatch(e -> e.isAligned()
                         && e.getLanguage() != primary.getLanguage()

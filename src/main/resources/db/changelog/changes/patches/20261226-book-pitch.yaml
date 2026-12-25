@@ -1,0 +1,41 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261226-book-pitch
+      author: claude
+      comment: >-
+        book_pitch is what a reader is told to make them want a book, one row for a work and an interface language:
+        a line for the shelf and a paragraph for the book's page. The Studio writes and checks it and sends it here;
+        a work without a row shows its description as before.
+      changes:
+        - createTable:
+            tableName: book_pitch
+            columns:
+              - column:
+                  name: work_slug
+                  type: varchar(180)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: language
+                  type: varchar(12)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: hook
+                  type: varchar(160)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: why_read
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamptz
+                  constraints:
+                    nullable: false
+        - addPrimaryKey:
+            tableName: book_pitch
+            columnNames: work_slug, language
+            constraintName: book_pitch_pkey

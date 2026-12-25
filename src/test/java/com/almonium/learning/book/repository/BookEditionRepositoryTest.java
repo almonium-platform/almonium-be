@@ -8,6 +8,7 @@ import com.almonium.analyzer.analyzer.model.enums.CEFR;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.card.core.service.LearnerFinder;
 import com.almonium.config.PostgresContainer;
+import com.almonium.learning.book.dto.request.BookPitchRequest;
 import com.almonium.learning.book.mapper.BookMapperImpl;
 import com.almonium.learning.book.model.entity.Book;
 import com.almonium.learning.book.model.entity.BookDetailsProjection;
@@ -18,6 +19,7 @@ import com.almonium.learning.book.model.entity.LearnerBookProgress;
 import com.almonium.learning.book.model.entity.VocabularyProfile;
 import com.almonium.learning.book.model.entity.VocabularyProfile.Coverage;
 import com.almonium.learning.book.model.enums.EditionSpelling;
+import com.almonium.learning.book.service.BookPitches;
 import com.almonium.learning.book.service.BookService;
 import com.almonium.learning.book.service.BookSummaries;
 import com.almonium.learning.book.service.PublishedBookContentService;
@@ -34,6 +36,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
@@ -45,6 +48,12 @@ import org.springframework.test.context.jdbc.Sql;
 class BookEditionRepositoryTest {
     @Autowired
     BookRepository books;
+
+    @Autowired
+    BookPitchRepository pitchRows;
+
+    @Autowired
+    BookFavoriteRepository favoriteRows;
 
     @Autowired
     EntityManager entityManager;
@@ -87,6 +96,7 @@ class BookEditionRepositoryTest {
         var user = learner.getUser();
         when(finder.findLearner(user, Language.ES)).thenReturn(learner);
         when(users.findFluentLangsById(user.getId())).thenReturn(Set.of(Language.EN));
+        var pitches = new BookPitches(pitchRows);
         var service = new BookService(
                 finder,
                 content,
@@ -94,12 +104,14 @@ class BookEditionRepositoryTest {
                 books,
                 users,
                 null,
-                null,
+                favoriteRows,
                 null,
                 new BookMapperImpl(),
                 rights,
-                mock(BookSummaries.class));
+                mock(BookSummaries.class),
+                pitches);
         assertThat(service.getBooksInLanguage(Language.ES)).hasSize(3).allSatisfy(book -> {
+            assertThat(book.hook()).isNull();
             assertThat(book.otherTitles()).containsExactly("Der Prozess", "The Trial");
             assertThat(book.hasTranslation()).isTrue();
             assertThat(book.hasParallelTranslation())
@@ -138,6 +150,29 @@ class BookEditionRepositoryTest {
         assertThat(shelf.available())
                 .singleElement()
                 .satisfies(book -> assertThat(book.hasParallelTranslation()).isFalse());
+        assertThat(service.getPublicBook("es").getWhyRead()).isNull();
+        // One pitch a work: every edition of it shows the same line and the same paragraph.
+        pitches.keep(new BookPitchRequest("novel", "EN", " A man is arrested and never told why. ", "Why it is read."));
+        pitches.keep(new BookPitchRequest("another-novel", "en", "Not this one.", "Nor this."));
+        entityManager.flush();
+        assertThat(service.getBooksInLanguage(Language.ES))
+                .hasSize(3)
+                .allSatisfy(book -> assertThat(book.hook()).isEqualTo("A man is arrested and never told why."));
+        var pitched = service.getBooksInLanguage(user, Language.ES, true);
+        assertThat(Stream.of(pitched.continueReading(), pitched.favorites(), pitched.available())
+                        .flatMap(List::stream))
+                .hasSize(3)
+                .allSatisfy(book -> assertThat(book.hook()).isEqualTo("A man is arrested and never told why."));
+        assertThat(service.getPublicBook("human"))
+                .extracting("hook", "whyRead")
+                .containsExactly("A man is arrested and never told why.", "Why it is read.");
+        assertThat(service.getBookById(user, Language.ES, spanish.getId()))
+                .extracting("hook", "whyRead")
+                .containsExactly("A man is arrested and never told why.", "Why it is read.");
+        // The newest pitch replaces the one kept.
+        pitches.keep(new BookPitchRequest("novel", "en", "A second line.", "A second paragraph."));
+        entityManager.flush();
+        assertThat(service.getPublicBook("es").getHook()).isEqualTo("A second line.");
         english.setWithdrawnAt(Instant.now());
         entityManager.flush();
         assertThat(service.getPublicBook("es").getHasParallelTranslation()).isFalse();

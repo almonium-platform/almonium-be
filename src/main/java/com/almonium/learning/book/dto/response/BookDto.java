@@ -29,4 +29,6 @@ public record BookDto(
         boolean isTranslation,
         CEFR adaptsTo,
         boolean levelProvisional,
-        List<String> otherTitles) {}
+        List<String> otherTitles,
+        /** One line that sells the book, in the interface language; null where the work has no pitch. */
+        String hook) {}

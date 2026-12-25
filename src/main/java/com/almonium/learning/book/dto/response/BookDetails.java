@@ -29,6 +29,15 @@ public class BookDetails {
     String title;
     String author;
     String description;
+    /** One line that sells the book, in the interface language; null where the work has no pitch. */
+    String hook;
+
+    /**
+     * What the book is about and why it is worth reading, in the interface language. Shown in place of the
+     * description, which is in the book's language; null where the work has no pitch.
+     */
+    String whyRead;
+
     Integer publicationYear;
     String coverUrl;
     Integer wordCount;

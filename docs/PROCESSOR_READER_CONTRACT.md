@@ -415,3 +415,26 @@ links, including reader sequence zero. Studio guides add `language`, `quick`,
 `detailed`, `ending`, `characters` and `themes`. The last two contain label
 and explanation pairs. All copy is plain text. The three bundled pilot
 summaries have no extended sections and yield to the Studio guide once listed.
+
+## Book pitches (2026-12-26)
+
+A pitch is what a reader is told to make them want a book they have never
+heard of: `hook`, one line for the book's card (80 characters at most), and
+`whyRead`, one paragraph for its page (two or three sentences) that says what
+the book is about and why it is worth reading. It belongs to the work, so
+every edition shows the same, and it is written in the interface's language
+(English, the only one), not the book's. The description stays what it was:
+neutral, in the book's language, and the only text a reader's own upload has.
+
+Studio writes a pitch from the catalogue's facts of the work, has a second
+model on another plan look up every claim about the world outside the story,
+and sends only one that passed: `PUT /internal/books/pitches`, signed like a
+publication, with `workSlug`, `language`, `hook` and `whyRead`. The backend
+keeps one row a work and language (`book_pitch`); a newer pitch replaces the
+one kept, and nothing removes one. Studio's `announce_library` sends them all
+again to a backend that was emptied. See Studio's `docs/BOOK_PITCHES.md`.
+
+Shelf rows (`BookDto`) carry `hook`; the book page's answer (`BookDetails`)
+carries `hook` and `whyRead`. Both are null for a work without a pitch. The
+clients show `whyRead` in place of `description` where there is one, and the
+hook on the card.

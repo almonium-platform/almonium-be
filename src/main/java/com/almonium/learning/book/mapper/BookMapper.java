@@ -34,9 +34,10 @@ public interface BookMapper {
     @Mapping(target = "currentChapter", ignore = true)
     @Mapping(target = "place", ignore = true)
     @Mapping(target = "otherTitles", ignore = true)
+    @Mapping(target = "hook", ignore = true)
     BookDto toDto(Book book);
 
-    BookDto toDto(BookDetailsProjection book, List<String> otherTitles, boolean hasParallelTranslation);
+    BookDto toDto(BookDetailsProjection book, List<String> otherTitles, boolean hasParallelTranslation, String hook);
 
     @Mapping(target = "aligned", ignore = true)
     BookLanguageVariant toDto(BookMiniProjection projection);
@@ -46,6 +47,8 @@ public interface BookMapper {
     @Mapping(target = "hasParallelTranslation", ignore = true)
     @Mapping(target = "languageVariants", ignore = true)
     @Mapping(target = "favorite", ignore = true)
+    @Mapping(target = "hook", ignore = true)
+    @Mapping(target = "whyRead", ignore = true)
     BookDetails toDetailsDto(BookDetailsProjection book);
 
     // New method that handles languages too
