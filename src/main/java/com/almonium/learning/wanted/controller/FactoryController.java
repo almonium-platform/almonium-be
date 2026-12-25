@@ -3,8 +3,10 @@ package com.almonium.learning.wanted.controller;
 import com.almonium.learning.book.controller.internal.StudioSignature;
 import com.almonium.learning.book.dto.response.ProcessorIngestStatus;
 import com.almonium.learning.wanted.dto.request.FactoryReservationRequest;
+import com.almonium.learning.wanted.dto.request.ShelfReservationRequest;
 import com.almonium.learning.wanted.dto.response.FactoryQueueRow;
 import com.almonium.learning.wanted.dto.response.FactoryReservation;
+import com.almonium.learning.wanted.dto.response.ShelfReservation;
 import com.almonium.learning.wanted.service.FactoryService;
 import jakarta.validation.Validator;
 import java.util.Comparator;
@@ -52,8 +54,17 @@ public class FactoryController {
             @RequestHeader("X-Almonium-Studio-Signature") String signed,
             @RequestBody byte[] body) {
         signature.verify(timestamp, signed, body);
-        FactoryReservationRequest request = parse(body);
+        FactoryReservationRequest request = parse(body, FactoryReservationRequest.class);
         return ResponseEntity.ok(factoryService.reserve(request));
+    }
+
+    @PostMapping("/shelf")
+    public ResponseEntity<ShelfReservation> shelve(
+            @RequestHeader("X-Almonium-Studio-Timestamp") long timestamp,
+            @RequestHeader("X-Almonium-Studio-Signature") String signed,
+            @RequestBody byte[] body) {
+        signature.verify(timestamp, signed, body);
+        return ResponseEntity.ok(factoryService.shelve(parse(body, ShelfReservationRequest.class)));
     }
 
     @PostMapping("/preparations/{preparationId}/status")
@@ -74,10 +85,10 @@ public class FactoryController {
     }
 
     /** The body is read raw for the signature, so validation runs here, as for a publication. */
-    private FactoryReservationRequest parse(byte[] body) {
-        FactoryReservationRequest request;
+    private <T> T parse(byte[] body, Class<T> type) {
+        T request;
         try {
-            request = objectMapper.readValue(body, FactoryReservationRequest.class);
+            request = objectMapper.readValue(body, type);
         } catch (Exception exception) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Malformed reservation request", exception);
         }

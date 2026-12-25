@@ -444,7 +444,7 @@ Books are made on the owner's host, where the Codex and Claude plan accounts
 are signed in; this deployment's processor cannot run the writers and judges.
 So the factory lives in the studio on that host
 (`catalog/factory.py`, a systemd timer every 15 minutes), and this backend
-offers it three signed calls under `/internal/books/factory`, signed exactly
+offers it four signed calls under `/internal/books/factory`, signed exactly
 like a publication:
 
 - `POST /queue` (empty body): the wanted works nobody is preparing, ranked as
@@ -457,6 +457,17 @@ like a publication:
   is preparing the row), but this deployment's processor is not asked: the host
   fetches the text itself. The wants move to IN_PROGRESS with nobody deciding;
   the answer is the preparation id, which the host uses as the ingest's id.
+- `POST /shelf {catalogWorkId}` (added 2026-12-25): the studio's claim on a
+  work it brings to the shelf in bulk, as the original text alone, with no
+  levels, translations or summaries and nobody waiting. The text is chosen as
+  for a reader who opens the work (`LiveBookService.originals`: the original's
+  best free text from a library the studio fetches, a ready file before
+  Wikisource's export, and up to three that stand by). Answered 409 when the
+  work has no such text, no known year, is on the shelf in that language
+  already, or is being prepared. The wants are not touched. The answer is
+  `{preparationId, title, author, publicationYear, language, source,
+  fallbacks}`; the studio starts the ingest under the preparation id and
+  reports its progress like any factory book.
 - `POST /preparations/{id}/status`: the host pushes the same status body the
   backend otherwise polls from its processor, with the production's word on
   top: `producing` while the levels and translations are made, `published`

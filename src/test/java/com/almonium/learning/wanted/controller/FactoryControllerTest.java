@@ -12,11 +12,14 @@ import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.learning.book.controller.internal.StudioSignature;
 import com.almonium.learning.book.dto.response.ProcessorIngestStatus;
 import com.almonium.learning.wanted.dto.request.FactoryReservationRequest;
+import com.almonium.learning.wanted.dto.request.ShelfReservationRequest;
 import com.almonium.learning.wanted.dto.response.FactoryReservation;
+import com.almonium.learning.wanted.dto.response.ShelfReservation;
 import com.almonium.learning.wanted.service.FactoryService;
 import jakarta.validation.Validation;
 import java.nio.charset.StandardCharsets;
 import java.util.HexFormat;
+import java.util.List;
 import java.util.UUID;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
@@ -62,6 +65,38 @@ class FactoryControllerTest {
         var response = controller.reserve(timestamp, sign(timestamp, body), body);
 
         assertThat(response.getBody()).isEqualTo(new FactoryReservation(preparation));
+    }
+
+    @Test
+    void reservesAWorkForTheShelfAndRefusesOneWithoutAWork() {
+        UUID work = UUID.randomUUID();
+        ShelfReservation reservation = new ShelfReservation(
+                UUID.randomUUID(),
+                "Dracula",
+                "Bram Stoker",
+                1897,
+                "en",
+                new ShelfReservation.Text(
+                        "gutenberg",
+                        "https://www.gutenberg.org/ebooks/345",
+                        "https://www.gutenberg.org/ebooks/345.epub3.images"),
+                List.of());
+        when(factoryService.shelve(new ShelfReservationRequest(work))).thenReturn(reservation);
+        byte[] body = ("{\"catalogWorkId\":\"" + work + "\"}").getBytes(StandardCharsets.UTF_8);
+        long timestamp = now();
+
+        assertThat(controller.shelve(timestamp, sign(timestamp, body), body).getBody())
+                .isEqualTo(reservation);
+
+        byte[] empty = "{}".getBytes(StandardCharsets.UTF_8);
+        assertThatThrownBy(() -> controller.shelve(timestamp, sign(timestamp, empty), empty))
+                .isInstanceOfSatisfying(
+                        ResponseStatusException.class,
+                        exception -> assertThat(exception.getReason()).contains("catalogWorkId"));
+        assertThatThrownBy(() -> controller.shelve(timestamp, "00", body))
+                .isInstanceOfSatisfying(
+                        ResponseStatusException.class,
+                        exception -> assertThat(exception.getStatusCode()).isEqualTo(HttpStatus.UNAUTHORIZED));
     }
 
     @Test

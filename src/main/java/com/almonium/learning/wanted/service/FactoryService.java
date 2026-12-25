@@ -2,20 +2,24 @@ package com.almonium.learning.wanted.service;
 
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.learning.book.dto.response.ProcessorIngestStatus;
+import com.almonium.learning.book.repository.BookRepository;
 import com.almonium.learning.catalog.dto.response.TextSourceView;
 import com.almonium.learning.catalog.model.entity.CatalogWork;
 import com.almonium.learning.catalog.repository.CatalogWorkRepository;
 import com.almonium.learning.catalog.service.TextSources;
 import com.almonium.learning.rights.model.RightsStatus;
 import com.almonium.learning.wanted.dto.request.FactoryReservationRequest;
+import com.almonium.learning.wanted.dto.request.ShelfReservationRequest;
 import com.almonium.learning.wanted.dto.response.FactoryQueueRow;
 import com.almonium.learning.wanted.dto.response.FactoryReservation;
+import com.almonium.learning.wanted.dto.response.ShelfReservation;
 import com.almonium.learning.wanted.model.entity.Preparation;
 import com.almonium.learning.wanted.model.entity.Want;
 import com.almonium.learning.wanted.model.enums.WantStatus;
 import com.almonium.learning.wanted.repository.WantRepository;
 import com.almonium.learning.wanted.repository.WantRepository.WantGroup;
 import com.almonium.user.core.exception.ResourceConflictException;
+import jakarta.persistence.EntityNotFoundException;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.Comparator;
@@ -48,6 +52,7 @@ public class FactoryService {
     private final WantRepository wantRepository;
     private final CatalogWorkRepository catalogWorkRepository;
     private final TextSources textSources;
+    private final BookRepository bookRepository;
     private final PreparationService preparationService;
     private final Clock clock;
 
@@ -89,6 +94,45 @@ public class FactoryService {
         });
         wantRepository.saveAll(wants);
         return new FactoryReservation(preparation.getId());
+    }
+
+    /**
+     * The studio's claim on a work it brings to the shelf in bulk: the original text alone, nobody waiting. The
+     * text is chosen as for a reader who opens the work (the original's best free text and the ones that stand by),
+     * the checks are a reservation's, and the wants are left as they are: publication settles them.
+     */
+    public ShelfReservation shelve(ShelfReservationRequest request) {
+        CatalogWork work = catalogWorkRepository
+                .findById(request.catalogWorkId())
+                .orElseThrow(() -> new EntityNotFoundException("Work not found"));
+        if (work.getPublicationYear() == null) {
+            throw new ResourceConflictException("Its year of publication is not known, so it could not be published.");
+        }
+        List<TextSourceView> texts = LiveBookService.originals(textSources.forWork(work.getId()));
+        if (texts.isEmpty()) {
+            throw new ResourceConflictException("No free text of the original that the studio can fetch.");
+        }
+        TextSourceView text = texts.getFirst();
+        Language language = PreparationService.language(text.language()).orElseThrow();
+        if (work.getWorkSlug() != null
+                && bookRepository.findByWorkSlug(work.getWorkSlug()).stream()
+                        .anyMatch(book -> book.getLanguage() == language)) {
+            throw new ResourceConflictException("This one is on the shelf already.");
+        }
+        Preparation preparation = preparationService.reserve(work.getId(), language, text.id());
+        return new ShelfReservation(
+                preparation.getId(),
+                work.getTitle(),
+                work.getAuthorDisplay(),
+                work.getPublicationYear(),
+                text.language(),
+                shelfText(text),
+                texts.stream().skip(1).map(FactoryService::shelfText).toList());
+    }
+
+    private static ShelfReservation.Text shelfText(TextSourceView source) {
+        return new ShelfReservation.Text(
+                source.kind().toLowerCase(Locale.ROOT), source.pageUrl(), source.downloadUrl());
     }
 
     public void report(UUID preparationId, ProcessorIngestStatus status) {

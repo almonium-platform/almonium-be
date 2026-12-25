@@ -141,26 +141,41 @@ public class LiveBookService {
      * has ready as a file before Wikisource's, whose export is built on request and takes a minute for a long book.
      */
     private List<TextSourceView> texts(CatalogWork work, String chosenDownloadUrl) {
-        List<TextSourceView> fetchable = textSources.forWork(work.getId()).stream()
-                .filter(view -> view.status() == RightsStatus.FREE)
-                .filter(view -> FETCHED.contains(view.kind()))
-                .filter(view -> PreparationService.language(view.language()).isPresent())
-                .toList();
         if (chosenDownloadUrl != null) {
-            return List.of(fetchable.stream()
+            return List.of(fetchable(textSources.forWork(work.getId())).stream()
                     .filter(view -> view.downloadUrl().equals(chosenDownloadUrl))
                     .findFirst()
                     .orElseThrow(() -> new ResourceConflictException("That text can’t be opened right away.")));
         }
-        List<TextSourceView> originals = fetchable.stream()
-                .filter(view -> !view.translation())
-                .sorted(Comparator.comparing((TextSourceView view) -> WIKISOURCE.equals(view.kind())))
-                .toList();
+        List<TextSourceView> originals = originals(textSources.forWork(work.getId()));
         if (originals.isEmpty()) {
             throw work.getProductionStatus() == RightsStatus.PROTECTED
                     ? new LiveBookRefusal(Code.UNDER_COPYRIGHT, "This one is under copyright, so we can’t offer it.")
                     : new LiveBookRefusal(
                             Code.NO_FREE_TEXT, "We have no free text of this one to open right away. Want it instead.");
+        }
+        return originals;
+    }
+
+    private static List<TextSourceView> fetchable(List<TextSourceView> sources) {
+        return sources.stream()
+                .filter(view -> view.status() == RightsStatus.FREE)
+                .filter(view -> FETCHED.contains(view.kind()))
+                .filter(view -> PreparationService.language(view.language()).isPresent())
+                .toList();
+    }
+
+    /**
+     * The original's free texts the processor fetches, best first and all in the best one's language: the one to
+     * fetch, then up to {@link #FALLBACKS} that stand by for it. Empty when the work has none.
+     */
+    static List<TextSourceView> originals(List<TextSourceView> sources) {
+        List<TextSourceView> originals = fetchable(sources).stream()
+                .filter(view -> !view.translation())
+                .sorted(Comparator.comparing((TextSourceView view) -> WIKISOURCE.equals(view.kind())))
+                .toList();
+        if (originals.isEmpty()) {
+            return List.of();
         }
         String language = originals.getFirst().language();
         return originals.stream()

@@ -4,15 +4,20 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.almonium.analyzer.translator.model.enums.Language;
+import com.almonium.learning.book.model.entity.Book;
+import com.almonium.learning.book.repository.BookRepository;
 import com.almonium.learning.catalog.dto.response.TextSourceView;
 import com.almonium.learning.catalog.model.entity.CatalogWork;
 import com.almonium.learning.catalog.repository.CatalogWorkRepository;
 import com.almonium.learning.catalog.service.TextSources;
 import com.almonium.learning.rights.model.RightsStatus;
 import com.almonium.learning.wanted.dto.request.FactoryReservationRequest;
+import com.almonium.learning.wanted.dto.request.ShelfReservationRequest;
 import com.almonium.learning.wanted.dto.response.FactoryQueueRow;
 import com.almonium.learning.wanted.model.entity.Preparation;
 import com.almonium.learning.wanted.model.entity.Want;
@@ -24,6 +29,7 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -32,9 +38,15 @@ class FactoryServiceTest {
     WantRepository wants = mock(WantRepository.class);
     CatalogWorkRepository works = mock(CatalogWorkRepository.class);
     TextSources sources = mock(TextSources.class);
+    BookRepository books = mock(BookRepository.class);
     PreparationService preparations = mock(PreparationService.class);
     FactoryService service = new FactoryService(
-            wants, works, sources, preparations, Clock.fixed(Instant.parse("2026-10-11T00:00:00Z"), ZoneOffset.UTC));
+            wants,
+            works,
+            sources,
+            books,
+            preparations,
+            Clock.fixed(Instant.parse("2026-10-11T00:00:00Z"), ZoneOffset.UTC));
 
     CatalogWork dracula = work("Dracula", "en");
     CatalogWork faust = work("Faust", "de");
@@ -136,6 +148,78 @@ class FactoryServiceTest {
 
         assertThatThrownBy(() -> service.reserve(new FactoryReservationRequest(dracula.getId(), Language.UK, sourceId)))
                 .isInstanceOf(ResourceConflictException.class);
+    }
+
+    @Test
+    void aShelfReservationNamesTheOriginalsBestFreeTextAndTheOnesThatStandBy() {
+        when(works.findById(dracula.getId())).thenReturn(Optional.of(dracula));
+        TextSourceView german = translation(source("de", RightsStatus.FREE, "https://www.gutenberg.org/ebooks/9"));
+        TextSourceView standard =
+                source("en", RightsStatus.FREE, "https://standardebooks.org/ebooks/bram-stoker/dracula");
+        TextSourceView protectedText = source("en", RightsStatus.PROTECTED, "https://www.gutenberg.org/ebooks/7");
+        TextSourceView gutenberg = source("en", RightsStatus.FREE, "https://www.gutenberg.org/ebooks/345");
+        when(sources.forWork(dracula.getId())).thenReturn(List.of(german, standard, protectedText, gutenberg));
+        Preparation reserved = new Preparation();
+        reserved.setId(UUID.randomUUID());
+        when(preparations.reserve(dracula.getId(), Language.EN, standard.id())).thenReturn(reserved);
+
+        var reservation = service.shelve(new ShelfReservationRequest(dracula.getId()));
+
+        assertThat(reservation.preparationId()).isEqualTo(reserved.getId());
+        assertThat(reservation.title()).isEqualTo("Dracula");
+        assertThat(reservation.language()).isEqualTo("en");
+        assertThat(reservation.source().kind()).isEqualTo("gutenberg");
+        assertThat(reservation.source().downloadUrl()).isEqualTo(standard.downloadUrl());
+        assertThat(reservation.fallbacks())
+                .extracting(fallback -> fallback.downloadUrl())
+                .containsExactly(gutenberg.downloadUrl());
+        // nobody was waiting: the wants are left for publication to settle
+        verify(wants, never()).saveAll(any());
+    }
+
+    @Test
+    void nothingIsReservedForTheShelfWithoutAFreeOriginalAYearOrWhenItIsThereAlready() {
+        when(works.findById(dracula.getId())).thenReturn(Optional.of(dracula));
+        when(works.findById(faust.getId())).thenReturn(Optional.of(faust));
+        when(sources.forWork(dracula.getId()))
+                .thenReturn(List.of(
+                        translation(source("de", RightsStatus.FREE, "https://www.gutenberg.org/ebooks/9")),
+                        source("en", RightsStatus.PROTECTED, "https://www.gutenberg.org/ebooks/7")));
+        assertThatThrownBy(() -> service.shelve(new ShelfReservationRequest(dracula.getId())))
+                .isInstanceOf(ResourceConflictException.class)
+                .hasMessageContaining("No free text");
+
+        when(sources.forWork(faust.getId()))
+                .thenReturn(List.of(source("de", RightsStatus.FREE, "https://www.gutenberg.org/ebooks/2229")));
+        faust.setWorkSlug("faust");
+        Book shelved = new Book();
+        shelved.setLanguage(Language.DE);
+        when(books.findByWorkSlug("faust")).thenReturn(List.of(shelved));
+        assertThatThrownBy(() -> service.shelve(new ShelfReservationRequest(faust.getId())))
+                .isInstanceOf(ResourceConflictException.class)
+                .hasMessageContaining("on the shelf already");
+
+        faust.setPublicationYear(null);
+        assertThatThrownBy(() -> service.shelve(new ShelfReservationRequest(faust.getId())))
+                .isInstanceOf(ResourceConflictException.class)
+                .hasMessageContaining("year of publication");
+        verify(preparations, never()).reserve(any(), any(), any());
+    }
+
+    static TextSourceView translation(TextSourceView source) {
+        return new TextSourceView(
+                source.id(),
+                source.kind(),
+                source.language(),
+                source.label(),
+                true,
+                source.translators(),
+                source.edition(),
+                source.pageUrl(),
+                source.downloadUrl(),
+                source.status(),
+                source.freeFrom(),
+                source.shape());
     }
 
     static CatalogWork work(String title, String language) {
