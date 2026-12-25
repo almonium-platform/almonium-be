@@ -65,10 +65,18 @@ anchors), `title`, `analysisStatus`, nullable `cefrEstimate`, and `descriptions`
 characters with no headings inside is cut by the Studio into parts of about
 20,000, each a row here with its own `sequence`; such a row has
 `part: {first, number, count}`, where `first` is the `sequence` of the part the
-chapter begins with. That row carries the title, or no row does when the text
-has none. The later parts have an empty `title`, and so do some whole chapters:
-only `part` tells them apart, so a client must not number an untitled row as a
-chapter of the book when `part` is set.
+chapter begins with. That row carries the title. The later parts have an empty
+`title`, so a client must not number an untitled row as a chapter of the book
+when `part` is set.
+No other row has an empty `title` (Studio `38a3020`, 25 December 2026): a
+chapter the Studio holds without a title is served under a name it gives as it
+answers, in the list and as `chapter_title` in the text alike. That is the name
+the file has where the import missed it, else the book's title for the pages
+before the story and for a book that is one text, "Notes" for the pages after
+it, else "Chapter 7" in the book's own language ("Kapitel 7"), the seventh
+chapter of the story. Clients show `title` as it comes. Their own words for an
+empty one ("Chapter N" in the page heading and the web contents, "Untitled
+chapter" on mobile) are reached only by a later part.
 Only complete current chapter estimates and complete current descriptions appear.
 These are AI estimates, not editorial CEFR overrides or learner measurements.
 No private import data, recaps or staff evidence are exposed; GET never calls AI.
