@@ -177,6 +177,54 @@ class PublishedBookContentServiceTest {
     }
 
     @Test
+    void drawsASceneBreakOnlyBetweenTwoPassagesOfText() throws Exception {
+        JsonNode[] blocks = objectMapper.readValue("""
+                [{"chapter":1,"chapter_title":"I","block_type":"separator","text":""},
+                 {"chapter":1,"chapter_title":"I","block_type":"paragraph","text":"Morning."},
+                 {"chapter":1,"chapter_title":"I","block_type":"separator","text":""},
+                 {"chapter":1,"chapter_title":"I","block_type":"image","text":""},
+                 {"chapter":1,"chapter_title":"I","block_type":"separator","text":""},
+                 {"chapter":1,"chapter_title":"I","block_type":"paragraph","text":"Evening."},
+                 {"chapter":1,"chapter_title":"I","block_type":"separator","text":""},
+                 {"chapter":1,"chapter_title":"I","block_type":"heading","text":"Part two"},
+                 {"chapter":1,"chapter_title":"I","block_type":"separator","text":""},
+                 {"chapter":1,"chapter_title":"I","block_type":"blockquote","text":"A letter."},
+                 {"chapter":1,"chapter_title":"I","block_type":"separator","text":""},
+                 {"chapter":2,"chapter_title":"II","block_type":"paragraph","text":"Next day."}]
+                """, JsonNode[].class);
+        when(restTemplate.getForObject(anyString(), eq(JsonNode[].class), any(Object[].class)))
+                .thenReturn(blocks);
+
+        String html = new String(service.textFor("stored-book-en"), StandardCharsets.UTF_8);
+
+        assertThat(html)
+                .isEqualTo("<section class=\"chapter\"><h2 class=\"chapter-title\" id=\"chapter-1\">I</h2>"
+                        + "<p>Morning.</p><hr><p>Evening.</p><h3>Part two</h3><blockquote>A letter.</blockquote></section>"
+                        + "<section class=\"chapter\"><h2 class=\"chapter-title\" id=\"chapter-2\">II</h2>"
+                        + "<p>Next day.</p></section>");
+    }
+
+    @Test
+    void drawsASceneBreakBetweenTwoPairedPassagesAndNotAtAChaptersEnd() {
+        JsonNode payload = objectMapper.readTree("""
+                {"primary_language":"de","secondary_language":"fr","blocks":[
+                 {"chapter":1,"chapter_title":"I","block_type":"paragraph","primary_text":"Morgen.","secondary_text":"Matin."},
+                 {"chapter":1,"chapter_title":"I","block_type":"separator","primary_text":"","secondary_text":""},
+                 {"chapter":1,"chapter_title":"I","block_type":"paragraph","primary_text":"Abend.","secondary_text":"Soir."},
+                 {"chapter":1,"chapter_title":"I","block_type":"separator","primary_text":"","secondary_text":""}]}
+                """);
+        when(restTemplate.getForObject(anyString(), eq(JsonNode.class), any(Object[].class)))
+                .thenReturn(payload);
+
+        String html = new String(service.parallelTextFor("book-de", "book-fr"), StandardCharsets.UTF_8);
+
+        assertThat(html)
+                .containsOnlyOnce("<hr>")
+                .contains("Matin.</span></span></p><hr><p>")
+                .endsWith("</p></section>");
+    }
+
+    @Test
     void marksAChapterThatComesBeforeTheStory() throws Exception {
         JsonNode[] blocks = objectMapper.readValue("""
                 [{"chapter":0,"chapter_title":"Preface","front":true,"block_type":"paragraph","text":"To the reader."},

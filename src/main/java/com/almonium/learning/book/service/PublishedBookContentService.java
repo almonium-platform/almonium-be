@@ -131,6 +131,7 @@ public class PublishedBookContentService {
 
     private byte[] renderBlocks(JsonNode[] blocks) {
         StringBuilder html = new StringBuilder();
+        SceneBreak sceneBreak = new SceneBreak();
         int chapter = -1;
         for (JsonNode block : blocks) {
             int currentChapter = block.path("chapter").asInt(0);
@@ -138,6 +139,7 @@ public class PublishedBookContentService {
             if (currentChapter != chapter) {
                 if (chapter >= 0) html.append("</section>");
                 chapter = currentChapter;
+                sceneBreak.forget();
                 appendSection(html, block);
                 appendChapterHeading(
                         html,
@@ -151,9 +153,11 @@ public class PublishedBookContentService {
             }
             String blockType = block.path("block_type").asString();
             String blockText = block.path("text").asString();
+            if ("heading".equals(blockType)) sceneBreak.forget();
             if (!("heading".equals(blockType) && blockText.equals(chapterTitle))) {
                 appendBlock(
                         html,
+                        sceneBreak,
                         blockType,
                         blockText,
                         block.path("notes"),
@@ -181,6 +185,7 @@ public class PublishedBookContentService {
         }
 
         StringBuilder html = new StringBuilder();
+        SceneBreak sceneBreak = new SceneBreak();
         int chapter = -1;
         for (JsonNode block : payload.path("blocks")) {
             int currentChapter = block.path("chapter").asInt(0);
@@ -188,6 +193,7 @@ public class PublishedBookContentService {
             if (currentChapter != chapter) {
                 if (chapter >= 0) html.append("</section>");
                 chapter = currentChapter;
+                sceneBreak.forget();
                 appendSection(html, block);
                 appendChapterHeading(
                         html,
@@ -201,6 +207,7 @@ public class PublishedBookContentService {
             }
             appendParallelBlock(
                     html,
+                    sceneBreak,
                     block.path("block_type").asString(),
                     payload.path("primary_language").asString(),
                     payload.path("secondary_language").asString(),
@@ -241,13 +248,47 @@ public class PublishedBookContentService {
     }
 
     private void appendBlock(
-            StringBuilder html, String type, String text, JsonNode notes, JsonNode spans, JsonNode characters) {
+            StringBuilder html,
+            SceneBreak sceneBreak,
+            String type,
+            String text,
+            JsonNode notes,
+            JsonNode spans,
+            JsonNode characters) {
         String rendered = textWithNotes(text, notes, spans, characters, 0, text.codePointCount(0, text.length()));
         if ("heading".equals(type)) html.append("<h3>").append(rendered).append("</h3>");
+        else if ("separator".equals(type)) sceneBreak.seen();
         else if ("blockquote".equals(type))
-            html.append("<blockquote>").append(rendered).append("</blockquote>");
-        else if ("separator".equals(type)) html.append("<hr>");
-        else if (!"image".equals(type)) html.append("<p>").append(rendered).append("</p>");
+            sceneBreak.before(html).append("<blockquote>").append(rendered).append("</blockquote>");
+        else if (!"image".equals(type))
+            sceneBreak.before(html).append("<p>").append(rendered).append("</p>");
+    }
+
+    /**
+     * A scene break is drawn only between two passages of text. Sources also put a rule at a chapter's end, under a
+     * heading and beside a picture we do not show; there it separates nothing, and the reader would see a stray mark.
+     */
+    private static final class SceneBreak {
+        private boolean textBefore;
+        private boolean waiting;
+
+        /** A chapter or a heading starts: whatever break stood before it is not drawn. */
+        void forget() {
+            textBefore = false;
+            waiting = false;
+        }
+
+        void seen() {
+            waiting = textBefore;
+        }
+
+        /** Draws the waiting break, if any, in front of the passage about to be written. */
+        StringBuilder before(StringBuilder html) {
+            if (waiting) html.append("<hr>");
+            waiting = false;
+            textBefore = true;
+            return html;
+        }
     }
 
     private String escapedText(String text) {
@@ -256,6 +297,7 @@ public class PublishedBookContentService {
 
     private void appendParallelBlock(
             StringBuilder html,
+            SceneBreak sceneBreak,
             String type,
             String primaryLanguage,
             String secondaryLanguage,
@@ -273,13 +315,15 @@ public class PublishedBookContentService {
                 + sentenceText(block, "secondary", secondaryText, block.path("secondary_notes"))
                 + "</span></span>";
         if ("heading".equals(type)) {
+            sceneBreak.forget();
             if (!primaryText.equals(chapterTitle)) {
                 html.append("<h3>").append(segments).append("</h3>");
             }
-        } else if ("blockquote".equals(type))
-            html.append("<blockquote>").append(segments).append("</blockquote>");
-        else if ("separator".equals(type)) html.append("<hr>");
-        else if (!"image".equals(type)) html.append("<p>").append(segments).append("</p>");
+        } else if ("separator".equals(type)) sceneBreak.seen();
+        else if ("blockquote".equals(type))
+            sceneBreak.before(html).append("<blockquote>").append(segments).append("</blockquote>");
+        else if (!"image".equals(type))
+            sceneBreak.before(html).append("<p>").append(segments).append("</p>");
     }
 
     private String sentenceText(JsonNode block, String side, String text, JsonNode notes) {
