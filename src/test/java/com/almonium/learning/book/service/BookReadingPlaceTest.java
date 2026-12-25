@@ -11,6 +11,7 @@ import static org.mockito.Mockito.when;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.card.core.service.LearnerFinder;
 import com.almonium.learning.book.model.entity.Book;
+import com.almonium.learning.book.model.entity.BookOutline;
 import com.almonium.learning.book.model.entity.LearnerBookProgress;
 import com.almonium.learning.book.repository.BookRepository;
 import com.almonium.learning.book.repository.LearnerBookProgressRepository;
@@ -18,6 +19,7 @@ import com.almonium.learning.rights.service.ReadingRights;
 import com.almonium.user.core.exception.BadUserRequestActionException;
 import com.almonium.user.core.model.entity.Learner;
 import com.almonium.user.core.model.entity.User;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
@@ -96,9 +98,26 @@ class BookReadingPlaceTest {
 
         assertThatThrownBy(() -> service.saveBookProgress(user, book.getId(), 14, 30))
                 .isInstanceOf(BadUserRequestActionException.class);
-        assertThatThrownBy(() -> service.saveBookProgress(user, book.getId(), 14, 0))
+        assertThatThrownBy(() -> service.saveBookProgress(user, book.getId(), 14, -1))
                 .isInstanceOf(BadUserRequestActionException.class);
         verify(progressRepository, never()).save(any());
+    }
+
+    /** Two chapters in four pieces: the third piece is there, though the book has no third chapter. */
+    @Test
+    void aPlaceIsAPieceAndNotAChapterOfTheAuthors() {
+        book.setChapterCount(2);
+        book.setOutline(new BookOutline(List.of(List.of(0), List.of(1, 2, 3))));
+        LearnerBookProgress progress = new LearnerBookProgress(new Learner(), book, 12);
+        when(progressRepository.findByUserIdAndBookId(user.getId(), book.getId()))
+                .thenReturn(Optional.of(progress));
+
+        service.saveBookProgress(user, book.getId(), 14, 3);
+        assertThat(progress.getCurrentChapter()).isEqualTo(3);
+        service.saveBookProgress(user, book.getId(), 14, 0);
+        assertThat(progress.getCurrentChapter()).isZero();
+        assertThatThrownBy(() -> service.saveBookProgress(user, book.getId(), 14, 4))
+                .isInstanceOf(BadUserRequestActionException.class);
     }
 
     @Test

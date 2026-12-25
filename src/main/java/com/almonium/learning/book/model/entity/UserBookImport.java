@@ -80,6 +80,10 @@ public class UserBookImport {
     @JdbcTypeCode(SqlTypes.JSON)
     VocabularyProfile vocabulary;
 
+    /** Which pieces make up each of the author's chapters; null until the processor has read the file. */
+    @JdbcTypeCode(SqlTypes.JSON)
+    BookOutline outline;
+
     @Column(columnDefinition = "text")
     String error;
 

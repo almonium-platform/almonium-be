@@ -44,7 +44,10 @@ public class CardCreationDto {
     /** The library edition the word was met in, sent by the reader and by nothing else. */
     UUID sourceBookId;
 
-    /** The book's title and the chapter the word was met in; the reader's own upload has these and no edition id. */
+    /** The reader's own upload the word was met in, when it was not a library book. */
+    UUID sourceImportId;
+
+    /** The book's title and the piece the word was met in, by the number the text gives it. */
     @jakarta.validation.constraints.Size(max = 500)
     String sourceBookTitle;
 

@@ -9,6 +9,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.almonium.learning.book.model.entity.Book;
+import com.almonium.learning.book.model.entity.BookOutline;
 import com.almonium.learning.book.repository.BookRepository;
 import com.almonium.learning.rights.exception.UnavailableInCountryException;
 import com.almonium.learning.rights.service.ReaderLocation;
@@ -66,6 +67,10 @@ class BookSummariesTest {
         carol.setChapterCount(7);
         assertThat(summaries.exists(carol.getWorkSlug(), null)).isFalse();
         carol.setChapterCount(6);
+        // the guide's count is of pieces, whatever number of chapters they make up
+        carol.setChapterCount(5);
+        carol.setOutline(new BookOutline(List.of(List.of(0), List.of(1), List.of(2, 3), List.of(4), List.of(5))));
+        assertThat(summaries.exists(carol.getWorkSlug(), null)).isTrue();
         carol.setSourceHash("changed");
         assertThat(summaries.titles()).isEmpty();
         assertThatThrownBy(() -> summaries.read(carol.getWorkSlug(), null)).isInstanceOf(EntityNotFoundException.class);

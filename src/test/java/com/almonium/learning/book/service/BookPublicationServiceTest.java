@@ -15,6 +15,7 @@ import com.almonium.learning.book.dto.request.BookPublicationRequest;
 import com.almonium.learning.book.dto.request.BookWithdrawalRequest;
 import com.almonium.learning.book.dto.response.BookWithdrawalResponse;
 import com.almonium.learning.book.model.entity.Book;
+import com.almonium.learning.book.model.entity.BookOutline;
 import com.almonium.learning.book.model.entity.VocabularyProfile;
 import com.almonium.learning.book.model.entity.VocabularyProfile.Coverage;
 import com.almonium.learning.book.model.enums.EditionSpelling;
@@ -37,6 +38,8 @@ import org.springframework.context.ApplicationEventPublisher;
 
 @ExtendWith(MockitoExtension.class)
 class BookPublicationServiceTest {
+    private static final BookOutline OUTLINE = new BookOutline(List.of(List.of(0), List.of(1, 2)));
+
     @Mock
     BookRepository bookRepository;
 
@@ -107,6 +110,7 @@ class BookPublicationServiceTest {
                 provisional,
                 null,
                 null,
+                null,
                 null);
     }
 
@@ -120,6 +124,7 @@ class BookPublicationServiceTest {
 
         service.publish(counted(counted));
         assertThat(book.getVocabulary()).isEqualTo(counted);
+        assertThat(book.getOutline()).isEqualTo(OUTLINE);
 
         // a changed text is published before its words are counted again
         service.publish(counted(null));
@@ -190,7 +195,8 @@ class BookPublicationServiceTest {
                 false,
                 vocabulary,
                 spelling,
-                spellingUpdated);
+                spellingUpdated,
+                OUTLINE);
     }
 
     @Test

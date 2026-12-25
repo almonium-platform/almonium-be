@@ -1,0 +1,27 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261225-book-outline
+      author: claude
+      comment: >-
+        A book keeps which pieces make up each of the author's chapters (BookOutline), sent by the processor, so a
+        reading place and a saved word can name the chapter a reader knows. A saved word keeps the place it was given
+        when it was saved (ChapterPlace).
+      changes:
+        - addColumn:
+            tableName: book
+            columns:
+              - column:
+                  name: outline
+                  type: jsonb
+        - addColumn:
+            tableName: user_book_import
+            columns:
+              - column:
+                  name: outline
+                  type: jsonb
+        - addColumn:
+            tableName: card
+            columns:
+              - column:
+                  name: source_place
+                  type: jsonb

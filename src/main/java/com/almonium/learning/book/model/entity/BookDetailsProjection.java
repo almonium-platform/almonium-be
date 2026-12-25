@@ -41,11 +41,17 @@ public interface BookDetailsProjection {
 
     Integer getProgressPercentage();
 
-    /** The reader's place beside the percentage, as the processor numbers chapters; null until a reader sends it. */
+    /** The piece the reader is in, by the processor's number; null until a reader sends it. */
     Integer getCurrentChapter();
 
-    /** How many chapters the processor published; null for an edition published before it said. */
+    /** How many chapters the author wrote; null for an edition published before it said. */
     Integer getChapterCount();
+
+    BookOutline getOutline();
+
+    default ChapterPlace getPlace() {
+        return BookOutline.place(getOutline(), getCurrentChapter());
+    }
 
     Boolean getHasTranslation();
 

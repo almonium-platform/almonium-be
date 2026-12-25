@@ -48,6 +48,7 @@ public class BookPublicationService {
         book.setSpelling(request.spelling());
         book.setSpellingUpdated(Boolean.TRUE.equals(request.spellingUpdated()));
         book.setChapterCount(request.chapterCount());
+        book.setOutline(request.outline());
         book.setPublicationYear(request.publicationYear());
         book.setCoverUrl(request.coverUrl());
         book.setCefrLevel(request.cefrLevel());

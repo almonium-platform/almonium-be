@@ -232,6 +232,7 @@ public class UserBookImportService {
         bookImport.setProgress(event.progress());
         bookImport.setWordCount(event.wordCount());
         bookImport.setVocabulary(event.vocabulary());
+        bookImport.setOutline(event.outline());
         bookImport.setError(event.error() == null ? "" : event.error());
         applyDetectedMetadata(bookImport, event.metadata());
         if (event.metadata() != null && event.metadata().hasCover() != null) {

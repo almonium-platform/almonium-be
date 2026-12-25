@@ -2,6 +2,7 @@ package com.almonium.learning.book.dto.response;
 
 import com.almonium.analyzer.analyzer.model.enums.CEFR;
 import com.almonium.analyzer.translator.model.enums.Language;
+import com.almonium.learning.book.model.entity.ChapterPlace;
 import com.almonium.learning.book.model.entity.VocabularyProfile;
 import com.almonium.learning.book.model.enums.EditionSpelling;
 import java.time.Instant;
@@ -58,8 +59,11 @@ public class BookDetails {
     String editionType;
     String literaryRegister;
     Integer progressPercentage;
+    /** The piece the reader is in, for a link; {@code place} is what they are told. */
     Integer currentChapter;
+
     Integer chapterCount;
+    ChapterPlace place;
     Boolean hasTranslation;
     Boolean hasParallelTranslation;
     Boolean isTranslation;

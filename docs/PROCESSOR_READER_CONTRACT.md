@@ -77,13 +77,26 @@ it, else "Chapter 7" in the book's own language ("Kapitel 7"), the seventh
 chapter of the story. Clients show `title` as it comes. Their own words for an
 empty one ("Chapter N" in the page heading and the web contents, "Untitled
 chapter" on mobile) are reached only by a later part.
+Which pieces make up a chapter is recorded where the file is cut (Studio
+`Chapter.continues`) and sent with the publication and the import event, so no
+client works it out (25 December 2026): `chapterCount` counts the author's
+chapters, and `outline.chapters` lists each chapter as the `sequence`s of its
+pieces, `[[0], [1, 2, 3], [4]]`. The backend keeps it (`BookOutline`) and says a
+place as `{chapter, part, parts}` (`ChapterPlace`; `part` and `parts` are null
+for a whole chapter): `place` on a shelf book and on book details,
+`sourcePlace` on a saved word. `currentChapter`, `sourceChapter` and
+`POST /books/{id}/progress?chapter=` stay the piece's number, which most books
+count from 0; it is for links and is not shown. A saved word's place is worked
+out once, when it is saved, from `sourceBookId` or, for the reader's own upload,
+`sourceImportId`. A guide's `chapterCount` is of pieces, because its recaps link
+to them.
 The chapters served are the rows the Studio stores. For some hours on 25
 December 2026 they were not (Studio `6d9f8e4`): *Effi Briest* and *Der Tod in
 Venedig*, imported in pieces cut by size, were cut into their chapters as they
 were served. The same day both were stored in those chapters, 36 and 5 in every
 edition, under the ids they had been served with, and the serving cut was
 removed (Studio `f085a8d`, `4aef6ea`). The backend needed no change either
-time; it does not count or number chapters by itself.
+time.
 Only complete current chapter estimates and complete current descriptions appear.
 These are AI estimates, not editorial CEFR overrides or learner measurements.
 No private import data, recaps or staff evidence are exposed; GET never calls AI.

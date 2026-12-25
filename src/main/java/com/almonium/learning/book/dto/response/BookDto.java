@@ -2,6 +2,7 @@ package com.almonium.learning.book.dto.response;
 
 import com.almonium.analyzer.analyzer.model.enums.CEFR;
 import com.almonium.analyzer.translator.model.enums.Language;
+import com.almonium.learning.book.model.entity.ChapterPlace;
 import java.util.List;
 import java.util.UUID;
 
@@ -22,6 +23,7 @@ public record BookDto(
         Integer progressPercentage,
         Integer currentChapter,
         Integer chapterCount,
+        ChapterPlace place,
         boolean hasTranslation,
         boolean hasParallelTranslation,
         boolean isTranslation,

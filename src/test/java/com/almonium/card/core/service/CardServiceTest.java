@@ -30,6 +30,8 @@ import com.almonium.card.core.repository.ExampleRepository;
 import com.almonium.card.core.repository.LearningItemRepository;
 import com.almonium.card.core.repository.TagRepository;
 import com.almonium.card.core.repository.TranslationRepository;
+import com.almonium.learning.book.model.entity.ChapterPlace;
+import com.almonium.learning.book.service.WordSources;
 import com.almonium.user.core.model.entity.Learner;
 import com.almonium.user.core.model.entity.User;
 import com.almonium.user.core.repository.LearnerRepository;
@@ -82,6 +84,9 @@ class CardServiceTest {
 
     @Mock
     CardMapper cardMapper;
+
+    @Mock
+    WordSources wordSources;
     /**
      * NEW: The service now depends on a LearnerFinder to get Learner from (User, Language).
      */
@@ -159,8 +164,15 @@ class CardServiceTest {
                 CardDto.builder().id(UUID.randomUUID()).entry("bonjour").build();
         when(cardMapper.cardEntityToDto(mappedCard)).thenReturn(createdDto);
 
+        UUID bookId = UUID.randomUUID();
+        dto.setSourceBookId(bookId);
+        dto.setSourceChapter(3);
+        ChapterPlace place = new ChapterPlace(2, 3, 6);
+        when(wordSources.place(user.getId(), bookId, null, 3)).thenReturn(place);
+
         CardDto result = cardService.createCard(user, dto);
 
+        assertThat(mappedCard.getSourcePlace()).isEqualTo(place);
         assertThat(translation.getCard()).isSameAs(mappedCard);
         assertThat(example.getCard()).isSameAs(mappedCard);
         assertThat(mappedCard.getOwner()).isSameAs(learner);
@@ -211,6 +223,7 @@ class CardServiceTest {
                 .sourceContext("A sentence of the owner's book.")
                 .sourceBookTitle("The owner's own upload")
                 .sourceChapter(3)
+                .sourcePlace(new ChapterPlace(2, 3, 6))
                 .build();
 
         when(learningItemRepository.getByPublicId(uuid)).thenReturn(Optional.of(card));
@@ -224,6 +237,7 @@ class CardServiceTest {
         assertThat(result.getSourceContext()).isNull();
         assertThat(result.getSourceBookTitle()).isNull();
         assertThat(result.getSourceChapter()).isNull();
+        assertThat(result.getSourcePlace()).isNull();
     }
 
     @DisplayName("Should return list of CardDto (for a given user+language) when getUsersCardsOfLang is called")

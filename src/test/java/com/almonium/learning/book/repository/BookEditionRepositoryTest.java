@@ -12,6 +12,8 @@ import com.almonium.learning.book.mapper.BookMapperImpl;
 import com.almonium.learning.book.model.entity.Book;
 import com.almonium.learning.book.model.entity.BookDetailsProjection;
 import com.almonium.learning.book.model.entity.BookFavorite;
+import com.almonium.learning.book.model.entity.BookOutline;
+import com.almonium.learning.book.model.entity.ChapterPlace;
 import com.almonium.learning.book.model.entity.LearnerBookProgress;
 import com.almonium.learning.book.model.entity.VocabularyProfile;
 import com.almonium.learning.book.model.entity.VocabularyProfile.Coverage;
@@ -110,7 +112,10 @@ class BookEditionRepositoryTest {
                 .containsExactly("en");
         assertThat(service.getPublicBook("human").getHasParallelTranslation()).isFalse();
         entityManager.persist(new BookFavorite(learner, human));
+        spanish.setChapterCount(2);
+        spanish.setOutline(new BookOutline(List.of(List.of(0), List.of(1, 2, 3))));
         var progress = new LearnerBookProgress(learner, spanish, 20);
+        progress.setCurrentChapter(2);
         progress.setLastReadAt(Instant.now());
         progress.setStartedAt(Instant.now());
         entityManager.persist(progress);
@@ -122,9 +127,11 @@ class BookEditionRepositoryTest {
         assertThat(books.findBooksInProgressByLearner(learnerId, Language.ES, true))
                 .hasSize(1);
         var shelf = service.getBooksInLanguage(user, Language.ES, true);
-        assertThat(shelf.continueReading())
-                .singleElement()
-                .satisfies(book -> assertThat(book.hasParallelTranslation()).isTrue());
+        assertThat(shelf.continueReading()).singleElement().satisfies(book -> {
+            assertThat(book.hasParallelTranslation()).isTrue();
+            assertThat(book.place()).isEqualTo(new ChapterPlace(2, 2, 3));
+        });
+        assertThat(details(spanish, learnerId).getPlace()).isEqualTo(new ChapterPlace(2, 2, 3));
         assertThat(shelf.favorites())
                 .singleElement()
                 .satisfies(book -> assertThat(book.hasParallelTranslation()).isFalse());

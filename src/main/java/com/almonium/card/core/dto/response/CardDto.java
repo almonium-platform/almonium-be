@@ -7,6 +7,7 @@ import com.almonium.card.core.dto.TagDto;
 import com.almonium.card.core.dto.TranslationDto;
 import com.almonium.card.core.model.enums.LearningIntent;
 import com.almonium.card.core.model.enums.LearningItemType;
+import com.almonium.learning.book.model.entity.ChapterPlace;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import java.time.Instant;
@@ -40,6 +41,9 @@ public class CardDto {
     String sourceContext;
     String sourceBookTitle;
     Integer sourceChapter;
+    /** The author's chapter the word was met in, and its part; null when the book did not say. */
+    ChapterPlace sourcePlace;
+
     Set<LearningIntent> learningIntents;
 
     @NotBlank

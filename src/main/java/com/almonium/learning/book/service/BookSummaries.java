@@ -86,13 +86,14 @@ public class BookSummaries {
         return copy.language().toLowerCase(Locale.ROOT);
     }
 
+    /** A guide's recaps link to pieces, so its count is of pieces and not of the author's chapters. */
     private static boolean matches(Copy copy, Book book) {
         return copy != null
                 && book != null
                 && copy.workSlug().equals(book.getWorkSlug())
                 && copy.editionSlug().equals(book.getEditionSlug())
                 && copy.sourceHash().equals(book.getSourceHash())
-                && copy.chapterCount().equals(book.getChapterCount());
+                && copy.chapterCount().equals(book.getPieceCount());
     }
 
     public List<Title> titles() {

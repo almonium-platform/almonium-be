@@ -1,5 +1,6 @@
 package com.almonium.learning.play.dto.response;
 
+import com.almonium.learning.book.model.entity.ChapterPlace;
 import java.util.List;
 import java.util.UUID;
 
@@ -22,6 +23,7 @@ public record SpellTheSoundWord(
         String contextWord,
         String sourceBookTitle,
         Integer sourceChapter,
+        ChapterPlace sourcePlace,
         List<Homophone> homophones) {
 
     /** A letter group over its sound; {@code unusual} when those letters rarely write that sound. */

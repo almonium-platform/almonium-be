@@ -209,6 +209,7 @@ public class SpellTheSoundService {
                 hasContext ? item.getEntry() : null,
                 hasContext ? item.getSourceBookTitle() : null,
                 hasContext ? item.getSourceChapter() : null,
+                hasContext ? item.getSourcePlace() : null,
                 alike);
     }
 

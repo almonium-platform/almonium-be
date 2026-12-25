@@ -17,6 +17,7 @@ import com.almonium.learning.book.model.entity.Book;
 import com.almonium.learning.book.model.entity.BookDetailsProjection;
 import com.almonium.learning.book.model.entity.BookFavorite;
 import com.almonium.learning.book.model.entity.BookMiniProjection;
+import com.almonium.learning.book.model.entity.BookOutline;
 import com.almonium.learning.book.model.entity.LearnerBookProgress;
 import com.almonium.learning.book.repository.BookFavoriteRepository;
 import com.almonium.learning.book.repository.BookRepository;
@@ -119,6 +120,7 @@ public class BookService {
                 null,
                 null,
                 book.getChapterCount(),
+                null,
                 hasVariant,
                 editions.stream()
                         .anyMatch(e -> e.language() != book.getLanguage() && aligned.contains(e.editionSlug())),
@@ -343,9 +345,12 @@ public class BookService {
         if (currentChapter == null) {
             return;
         }
-        Integer chapterCount = book.getChapterCount();
-        if (currentChapter < 1 || (chapterCount != null && chapterCount < currentChapter)) {
-            throw new BadUserRequestActionException("The chapter must be between 1 and the book's chapter count.");
+        // the number is a piece's, and most books count their pieces from 0
+        boolean known = book.getOutline() != null
+                ? BookOutline.place(book.getOutline(), currentChapter) != null
+                : currentChapter >= 0 && (book.getChapterCount() == null || currentChapter <= book.getChapterCount());
+        if (!known) {
+            throw new BadUserRequestActionException("The book has no such chapter.");
         }
         progress.setCurrentChapter(currentChapter);
     }

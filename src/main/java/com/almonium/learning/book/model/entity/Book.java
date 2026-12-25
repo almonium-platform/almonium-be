@@ -73,8 +73,12 @@ public class Book {
      */
     boolean spellingUpdated;
 
-    /** How many chapters the processor published; what the shelf's "chapter 3 of 24" counts against. Null before it was sent. */
+    /** How many chapters the author wrote; what the shelf's "chapter 3 of 24" counts against. Null before it was sent. */
     Integer chapterCount;
+
+    /** Which pieces make up each of those chapters; null for a book the processor has not sent it for. */
+    @JdbcTypeCode(SqlTypes.JSON)
+    BookOutline outline;
 
     @Enumerated(EnumType.STRING)
     Language language;
@@ -109,4 +113,9 @@ public class Book {
     String editionNote;
 
     Instant withdrawnAt;
+
+    /** How many pieces the processor serves the book in, which is more than its chapters when a long one was cut. */
+    public Integer getPieceCount() {
+        return outline == null ? chapterCount : Integer.valueOf(outline.pieceCount());
+    }
 }

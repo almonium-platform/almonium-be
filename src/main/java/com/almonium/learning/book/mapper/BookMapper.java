@@ -32,6 +32,7 @@ public interface BookMapper {
     @Mapping(target = "isTranslation", ignore = true)
     @Mapping(target = "progressPercentage", ignore = true)
     @Mapping(target = "currentChapter", ignore = true)
+    @Mapping(target = "place", ignore = true)
     @Mapping(target = "otherTitles", ignore = true)
     BookDto toDto(Book book);
 

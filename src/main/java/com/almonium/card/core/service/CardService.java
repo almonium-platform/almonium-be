@@ -21,6 +21,7 @@ import com.almonium.card.core.repository.ExampleRepository;
 import com.almonium.card.core.repository.LearningItemRepository;
 import com.almonium.card.core.repository.TagRepository;
 import com.almonium.card.core.repository.TranslationRepository;
+import com.almonium.learning.book.service.WordSources;
 import com.almonium.user.core.model.entity.Learner;
 import com.almonium.user.core.model.entity.User;
 import com.almonium.user.core.repository.LearnerRepository;
@@ -57,6 +58,7 @@ public class CardService {
     LearnerRepository learnerRepository;
 
     CardMapper cardMapper;
+    WordSources wordSources;
 
     public CardDto getCardById(User user, UUID id) {
         return cardMapper.cardEntityToDto(findOwnedCard(user, id));
@@ -70,6 +72,7 @@ public class CardService {
         // the book may be the owner's own upload, whose title is nobody else's to read
         dto.setSourceBookTitle(null);
         dto.setSourceChapter(null);
+        dto.setSourcePlace(null);
         dto.setLearningIntents(Set.of());
         return dto;
     }
@@ -98,6 +101,8 @@ public class CardService {
         Language language = dto.getLanguage();
         Learner learner = learnerFinder.findActiveLearner(user, language);
         LearningItem card = initializeCard(learner, dto);
+        card.setSourcePlace(wordSources.place(
+                user.getId(), dto.getSourceBookId(), dto.getSourceImportId(), dto.getSourceChapter()));
         List<CardTag> cardTags = createCardTags(card, dto.getTags());
         saveEntities(card, card.getTranslations(), card.getExamples(), cardTags, learner);
         log.info("Created card {} for user {}", card, learner);

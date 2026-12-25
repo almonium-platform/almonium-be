@@ -17,6 +17,7 @@ import com.almonium.learning.book.dto.request.BookImportEventRequest;
 import com.almonium.learning.book.dto.request.BookImportMetadataRequest;
 import com.almonium.learning.book.dto.response.BookImportDto;
 import com.almonium.learning.book.dto.response.BookImportQuotaDto;
+import com.almonium.learning.book.model.entity.BookOutline;
 import com.almonium.learning.book.model.entity.UserBookImport;
 import com.almonium.learning.book.model.entity.VocabularyProfile;
 import com.almonium.learning.book.model.enums.BookImportMetadataStatus;
@@ -39,6 +40,7 @@ import org.springframework.mock.web.MockMultipartFile;
 
 @ExtendWith(MockitoExtension.class)
 class UserBookImportServiceTest {
+    private static final BookOutline OUTLINE = new BookOutline(List.of(List.of(0), List.of(1, 2)));
     private static final VocabularyProfile COUNTED =
             new VocabularyProfile(120, 4, 80, 12.5, 3100, null, List.of(new VocabularyProfile.Coverage(1000, 0.8)));
 
@@ -147,6 +149,7 @@ class UserBookImportServiceTest {
         assertThat(bookImport.getTitle()).isEqualTo("Pride and Prejudice");
         assertThat(bookImport.getStatus()).isEqualTo(BookImportStatus.READY);
         assertThat(bookImport.getVocabulary()).isEqualTo(COUNTED);
+        assertThat(bookImport.getOutline()).isEqualTo(OUTLINE);
 
         // the words are counted after the book is ready, and the same event is sent again: one notification
         service.applyEvent(event(bookImport, "ready", 100, metadata("Renamed by a later run", true, provenance)));
@@ -354,6 +357,7 @@ class UserBookImportServiceTest {
                 progress,
                 120,
                 "ready".equals(status) ? COUNTED : null,
+                OUTLINE,
                 null,
                 metadata);
     }

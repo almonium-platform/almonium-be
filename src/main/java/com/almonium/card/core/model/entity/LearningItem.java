@@ -5,6 +5,7 @@ import static lombok.AccessLevel.PRIVATE;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.card.core.model.enums.LearningIntent;
 import com.almonium.card.core.model.enums.LearningItemType;
+import com.almonium.learning.book.model.entity.ChapterPlace;
 import com.almonium.user.core.model.entity.Learner;
 import com.almonium.util.uuid.UuidV7;
 import jakarta.persistence.CollectionTable;
@@ -33,6 +34,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
@@ -91,8 +94,12 @@ public class LearningItem {
     /** The book's title as the reader saw it when the word was saved, so the word can say where it came from. */
     String sourceBookTitle;
 
-    /** The chapter the word was met in, as the reader numbers it; null when it was saved outside a book. */
+    /** The piece the word was met in, by the processor's number; null when it was saved outside a book. */
     Integer sourceChapter;
+
+    /** The same place as a reader is told it, worked out when the word was saved. */
+    @JdbcTypeCode(SqlTypes.JSON)
+    ChapterPlace sourcePlace;
 
     @Builder.Default
     @ElementCollection(fetch = FetchType.EAGER)

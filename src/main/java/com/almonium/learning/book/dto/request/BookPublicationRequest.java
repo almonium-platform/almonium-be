@@ -2,6 +2,7 @@ package com.almonium.learning.book.dto.request;
 
 import com.almonium.analyzer.analyzer.model.enums.CEFR;
 import com.almonium.analyzer.translator.model.enums.Language;
+import com.almonium.learning.book.model.entity.BookOutline;
 import com.almonium.learning.book.model.entity.VocabularyProfile;
 import com.almonium.learning.book.model.enums.EditionSpelling;
 import jakarta.validation.constraints.NotBlank;
@@ -20,6 +21,7 @@ import java.util.UUID;
  * {@code spelling} is absent for a text that is not English, or that has too few telling words to say.
  * {@code spellingUpdated} is true for an original whose spelling the processor brought to today's, in the English
  * its author wrote, without changing a word; absent means the text is spelled as it was taken in.
+ * {@code chapterCount} counts the author's chapters and {@code outline} says which pieces each was cut into.
  */
 public record BookPublicationRequest(
         @NotBlank String editionSlug,
@@ -47,7 +49,8 @@ public record BookPublicationRequest(
         Boolean levelProvisional,
         VocabularyProfile vocabulary,
         EditionSpelling spelling,
-        Boolean spellingUpdated) {
+        Boolean spellingUpdated,
+        BookOutline outline) {
 
     /** A publication with a judged level, as every processor sent it before a text could arrive unjudged. */
     public BookPublicationRequest(
@@ -96,6 +99,7 @@ public record BookPublicationRequest(
                 chapterCount,
                 adaptsTo,
                 reachedLevels,
+                null,
                 null,
                 null,
                 null,
