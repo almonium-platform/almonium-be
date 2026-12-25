@@ -159,6 +159,9 @@ in a row and took six minutes of every release:
 
 - `test` runs the tests: `./mvnw -B verify -Dspotless.check.skip=true
   -Dspotbugs.skip=true`. It also refuses a change to an existing Liquibase patch.
+  The tests run in two processes, each with its own PostgreSQL container, and
+  with the JVM's second compiler off (`pom.xml`, the Surefire plugin, which says
+  what was measured). This holds on a laptop too.
 - `lint` runs the Spotless check and SpotBugs: `./mvnw -B -DskipTests verify`.
   SpotBugs reads compiled classes, so this job compiles as well.
 - `build` makes the image: `./mvnw -B -Dmaven.test.skip=true

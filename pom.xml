@@ -342,6 +342,22 @@
     <build>
         <plugins>
             <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <!-- Two test processes, each with its own PostgreSQL container and its own cached
+                         application contexts. A test process lives about a minute and runs most of its
+                         code once, so the JVM's second, slower compiler costs more than it gives back:
+                         TieredStopAtLevel=1 leaves it off. Measured on GitHub's four-processor runners
+                         on 25 December 2026: 62 to 77 seconds for the tests, against 92 to 111 with one
+                         process and both compilers. Two processes without the setting were slower than
+                         one, and three or four no faster than two. -->
+                    <forkCount>2</forkCount>
+                    <reuseForks>true</reuseForks>
+                    <argLine>-XX:TieredStopAtLevel=1</argLine>
+                </configuration>
+            </plugin>
+            <plugin>
                 <groupId>org.jetbrains.kotlin</groupId>
                 <artifactId>kotlin-maven-plugin</artifactId>
                 <version>${version.kotlin}</version>
