@@ -50,8 +50,13 @@ class DictionaryPagesTest {
         when(dictionary.sitemapWords("fr", "", DictionaryIndex.BATCH))
                 .thenReturn(List.of(new PublishedWord("café noir", TIME)));
         index.refresh();
-        assertThat(index.sitemapIndex())
+        assertThat(index.sitemapIndex(1))
                 .contains("/sitemap-books.xml", "/sitemap-dictionary.xml", "/sitemap-dictionary-fr-1.xml");
+        // a shelf cut into three files: the first keeps its address, the others are numbered from 2
+        assertThat(index.sitemapIndex(3))
+                .contains("/sitemap-books.xml", "/sitemap-books-2.xml", "/sitemap-books-3.xml")
+                .doesNotContain("/sitemap-books-1.xml", "/sitemap-books-4.xml");
+        assertThat(index.sitemapIndex(1)).doesNotContain("/sitemap-books-");
         assertThat(index.directorySitemap()).contains("/dictionary/fr</loc>");
         assertThat(index.sitemap("fr", 1).orElseThrow())
                 .contains("/dictionary/fr/caf%C3%A9%20noir", "<lastmod>" + TIME + "</lastmod>");
@@ -72,7 +77,7 @@ class DictionaryPagesTest {
                 .contains(TIME.plusSeconds(1).toString());
         when(dictionary.sitemapRevisions()).thenReturn(List.of(en));
         index.refresh();
-        assertThat(index.sitemapIndex()).doesNotContain("dictionary-fr");
+        assertThat(index.sitemapIndex(1)).doesNotContain("dictionary-fr");
         assertThat(index.sitemap("fr", 1)).isEmpty();
         verify(dictionary).sitemapWords("en", "", DictionaryIndex.BATCH);
     }
@@ -101,14 +106,14 @@ class DictionaryPagesTest {
                         "English",
                         "1 entry · Early coverage");
         assertThat(index.directorySitemap()).contains("/dictionary/uk</loc>");
-        assertThat(index.sitemapIndex()).contains("sitemap-dictionary-uk-1.xml");
+        assertThat(index.sitemapIndex(1)).contains("sitemap-dictionary-uk-1.xml");
         index.refresh();
         assertThat(pages.directory().getBody())
                 .contains("1,000 entries</small>")
                 .doesNotContain("999 entries");
         index.refresh();
         assertThat(pages.directory().getBody()).doesNotContain("Ukrainian");
-        assertThat(index.sitemapIndex()).doesNotContain("sitemap-dictionary-uk");
+        assertThat(index.sitemapIndex(1)).doesNotContain("sitemap-dictionary-uk");
     }
 
     @Test
@@ -121,7 +126,7 @@ class DictionaryPagesTest {
         when(dictionary.sitemapWords("en", "word" + DictionaryIndex.BATCH, DictionaryIndex.BATCH))
                 .thenReturn(List.of(new PublishedWord("you & I", TIME), new PublishedWord("..", TIME)));
         index.refresh();
-        assertThat(index.sitemapIndex()).contains("dictionary-en-2.xml").doesNotContain("dictionary-en-3.xml");
+        assertThat(index.sitemapIndex(1)).contains("dictionary-en-2.xml").doesNotContain("dictionary-en-3.xml");
         assertThat(index.sitemap("en", 2).orElseThrow())
                 .contains("you%20%26%20I")
                 .doesNotContain("/..");

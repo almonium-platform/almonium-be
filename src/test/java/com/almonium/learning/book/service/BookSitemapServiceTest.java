@@ -66,6 +66,38 @@ class BookSitemapServiceTest {
     }
 
     @Test
+    void cutsALongShelfIntoFilesAndKeepsABookWithItsChapters() {
+        when(bookRepository.findAll()).thenReturn(List.of(book("alice-en"), book("emma-en"), book("faust-de")));
+        when(content.chapterSequences())
+                .thenReturn(Map.of("alice-en", List.of(1, 2), "emma-en", List.of(1, 2, 3), "faust-de", List.of(1)));
+        // the seven public pages and Alice's three addresses fill the first file; Emma's four would not fit
+        service.setUrlsPerFile(10);
+
+        assertThat(service.files()).isEqualTo(2);
+        assertThat(service.sitemap())
+                .contains("<loc>https://almonium.com/pricing</loc>", "/books/alice-en/2<")
+                .doesNotContain("emma-en")
+                .endsWith("</urlset>\n");
+        assertThat(service.file(2))
+                .hasValueSatisfying(file -> assertThat(file)
+                        .startsWith("<?xml version=\"1.0\" encoding=\"UTF-8\"?>")
+                        .contains("/books/emma-en<", "/books/emma-en/3<", "/books/faust-de/1<")
+                        .doesNotContain("/pricing<", "alice-en"));
+        assertThat(service.file(1)).contains(service.sitemap());
+        assertThat(service.file(3)).isEmpty();
+        assertThat(service.file(0)).isEmpty();
+    }
+
+    @Test
+    void aShelfThatFitsIsOneFile() {
+        when(bookRepository.findAll()).thenReturn(List.of(book("alice-en")));
+        when(content.chapterSequences()).thenReturn(Map.of("alice-en", List.of(1)));
+
+        assertThat(service.files()).isEqualTo(1);
+        assertThat(service.file(2)).isEmpty();
+    }
+
+    @Test
     void servesTheBuiltDocumentWithoutAskingTheProcessorAgainUntilARefresh() {
         when(bookRepository.findAll()).thenReturn(List.of(book("alice-en")));
         when(content.chapterSequences())

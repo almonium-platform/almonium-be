@@ -3,6 +3,7 @@ package com.almonium.learning.book.controller.open;
 import com.almonium.learning.book.service.BookSitemapService;
 import com.almonium.learning.lexicon.pages.DictionaryIndex;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import java.util.Optional;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -24,12 +25,20 @@ public class SitemapOpenController {
 
     @GetMapping(value = "/public/sitemap.xml", produces = MediaType.APPLICATION_XML_VALUE)
     public ResponseEntity<String> sitemap() {
-        return xml(dictionary.sitemapIndex());
+        return xml(dictionary.sitemapIndex(sitemapService.files()));
     }
 
     @GetMapping(value = "/public/sitemap-books.xml", produces = MediaType.APPLICATION_XML_VALUE)
     public ResponseEntity<String> books() {
         return xml(sitemapService.sitemap());
+    }
+
+    /** The files after the first; {@code /sitemap-books-1.xml} is not an address, the first has its own. */
+    @GetMapping(value = "/public/sitemap-books-{file:[0-9]+}.xml", produces = MediaType.APPLICATION_XML_VALUE)
+    public ResponseEntity<String> books(@PathVariable int file) {
+        return (file < 2 ? Optional.<String>empty() : sitemapService.file(file))
+                .map(this::xml)
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @GetMapping(value = "/public/sitemap-dictionary.xml", produces = MediaType.APPLICATION_XML_VALUE)

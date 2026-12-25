@@ -114,9 +114,13 @@ public class DictionaryIndex {
         return "/dictionary/" + language + "/" + UriUtils.encode(word, StandardCharsets.UTF_8);
     }
 
-    public String sitemapIndex() {
+    /** The one index to submit: the books sitemap's files ({@code bookFiles} of them), then the dictionary's. */
+    public String sitemapIndex(int bookFiles) {
         StringBuilder xml = new StringBuilder(HEADER).append("<sitemapindex").append(NS);
         appendMap(xml, "/sitemap-books.xml");
+        for (int file = 2; file <= bookFiles; file++) {
+            appendMap(xml, "/sitemap-books-" + file + ".xml");
+        }
         var languages = languages();
         if (!languages.isEmpty()) appendMap(xml, "/sitemap-dictionary.xml");
         languages.forEach((code, language) -> {
