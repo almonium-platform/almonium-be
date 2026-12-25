@@ -40,6 +40,11 @@ class VoiceCatalogueTest {
         VoiceCatalogue catalogue = new VoiceCatalogue();
         assertThat(catalogue.requireVoice(LanguageVariety.EN_GB).voiceId()).isEqualTo("en-GB-Chirp3-HD-Charon");
         assertThat(catalogue.requireVoice(LanguageVariety.IT).languageCode()).isEqualTo("it-IT");
+        // Swedish and Turkish entries name their one variety with its country, as Polish and Italian do
+        assertThat(LanguageVariety.fromTag("sv-SE")).isEqualTo(LanguageVariety.SV);
+        assertThat(LanguageVariety.fromTag("tr-TR")).isEqualTo(LanguageVariety.TR);
+        assertThat(catalogue.requireVoice(LanguageVariety.SV).voiceId()).isEqualTo("sv-SE-Chirp3-HD-Charon");
+        assertThat(catalogue.requireVoice(LanguageVariety.TR).voiceId()).isEqualTo("tr-TR-Chirp3-HD-Charon");
         assertThat(catalogue.requireVoice(LanguageVariety.ZH_CN).languageCode()).isEqualTo("cmn-CN");
         assertThatThrownBy(() -> catalogue.requireVoice(LanguageVariety.DE_CH))
                 .isInstanceOf(ResponseStatusException.class)

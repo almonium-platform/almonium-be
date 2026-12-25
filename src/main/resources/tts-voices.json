@@ -992,7 +992,7 @@
     "gender": "MALE"
   },
   {
-    "variety": "sv",
+    "variety": "sv-SE",
     "provider": "GOOGLE",
     "enabled": true,
     "languageCode": "sv-SE",
@@ -1064,7 +1064,7 @@
     "gender": null
   },
   {
-    "variety": "tr",
+    "variety": "tr-TR",
     "provider": "GOOGLE",
     "enabled": true,
     "languageCode": "tr-TR",

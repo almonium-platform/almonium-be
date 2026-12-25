@@ -61,7 +61,9 @@ is introduced here. Those belong to the next TTS delivery slice.
 `LanguageVariety` owns supported tags and defaults. Every language resolves a
 non-null variety on API responses. A language with no regional distinction yet
 uses its bare BCP-47 language tag; common supported single choices have explicit
-regional tags such as `it-IT`, `uk-UA` and `pl-PL`. Clients only show a selector
+regional tags such as `it-IT`, `uk-UA`, `pl-PL`, `sv-SE` and `tr-TR`: a
+language the dictionary has entries for needs one, since an entry names its
+variety with a country. Clients only show a selector
 for languages with multiple choices. Client labels are kept in their respective
 language-varieties catalogues; update both when adding choices.
 
@@ -197,12 +199,12 @@ Enabled routes (the JSON file is authoritative):
 | `sk` | `sk-SK-Chirp3-HD-Charon` | MALE |
 | `sl` | `sl-SI-Chirp3-HD-Charon` | MALE |
 | `sw` | `sw-KE-Chirp3-HD-Charon` | MALE |
-| `sv` | `sv-SE-Chirp3-HD-Charon` | MALE |
+| `sv-SE` | `sv-SE-Chirp3-HD-Charon` | MALE |
 | `tl` | `fil-ph-Neural2-D` | MALE |
 | `ta` | `ta-IN-Chirp3-HD-Charon` | MALE |
 | `te` | `te-IN-Chirp3-HD-Charon` | MALE |
 | `th` | `th-TH-Chirp3-HD-Charon` | MALE |
-| `tr` | `tr-TR-Chirp3-HD-Charon` | MALE |
+| `tr-TR` | `tr-TR-Chirp3-HD-Charon` | MALE |
 | `uk-UA` | `uk-UA-Chirp3-HD-Charon` | MALE |
 | `ur` | `ur-IN-Chirp3-HD-Charon` | MALE |
 | `vi` | `vi-VN-Chirp3-HD-Charon` | MALE |
