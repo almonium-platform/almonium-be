@@ -176,7 +176,12 @@ jobs:
           sbom: true
           provenance: mode=max
           cache-from: type=gha
-          cache-to: type=gha,mode=max
+          # mode=min: only the layers of the image itself are kept. mode=max also kept the two
+          # layers that hold the whole JAR, which change on every release and are never read
+          # again: 48 seconds of upload each time. The layers worth keeping are still reused
+          # after the application changes (the libraries, and the apt-get step, 40 seconds
+          # when it has to run), tried on 25 December 2026.
+          cache-to: type=gha,mode=min
       - name: Record built artifact
         env:
           COMMIT_SHA: ${{ inputs.commit_sha }}

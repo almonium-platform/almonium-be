@@ -187,7 +187,9 @@ production deploy. The steps, in the order one commit goes through them:
 4. Configure Docker Buildx and authenticate to GHCR with the workflow's
    short-lived `GITHUB_TOKEN`.
 5. Build for `linux/arm64`, use the GitHub Actions layer cache, and push
-   `ghcr.io/almonium-platform/almonium-be:<commit_sha>`.
+   `ghcr.io/almonium-platform/almonium-be:<commit_sha>`. The cache keeps the
+   layers of the image itself (`mode=min`), so the libraries layer stays the
+   same from one release to the next and the host pulls only what changed.
 6. Capture Buildx's registry digest, attach BuildKit SBOM and max-mode
    provenance attestations to the image index, record the SHA/tag/digest in the
    workflow summary, scan the ARM64 image by digest, and return the digest to
