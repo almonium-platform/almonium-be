@@ -39,10 +39,15 @@ public record DiscoverSenseResponse(
         List<String> spellings,
         List<Map<String, Object>> patterns,
         List<Cue> cues,
-        List<Gloss> glosses) {
+        List<Gloss> glosses,
+        String noWord) {
     public record Cue(String kind, String text, String difficulty) {}
 
-    /** {@code when}: in the reader's language, when this translation is the one to use; null for most. */
+    /**
+     * {@code when}: in the reader's language, when this translation is the one to use; null for most. The sense's
+     * {@code noWord} says, in the reader's language, that it has no word for the sense and what it does instead
+     * ("Dativ, ohne Präposition"); null where it has one or nothing was said.
+     */
     public record Gloss(String text, Boolean exact, String collidesWith, String when) {}
 
     /** A sense as a translation provider gives it: no lexicon behind it. */
@@ -78,6 +83,7 @@ public record DiscoverSenseResponse(
                 List.of(),
                 List.of(),
                 List.of(),
-                List.of());
+                List.of(),
+                null);
     }
 }

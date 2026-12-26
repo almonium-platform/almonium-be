@@ -709,6 +709,38 @@ class DiscoverLookupServiceTest {
                 .isEqualTo("side");
         assertThat(mapper.toSenses(entry, "en").getFirst().glosses().getFirst().when())
                 .isEqualTo("of a table");
+        assertThat(mapper.toSenses(entry, "en").getFirst().noWord()).isNull();
+    }
+
+    @Test
+    void handsDiscoverWhatTheReadersLanguageDoesWhereItHasNoWordForTheSense() {
+        var sense = new SenseView(
+                UUID.randomUUID(),
+                UUID.randomUUID(),
+                1,
+                "used before a noun to show which one is meant",
+                "A1",
+                "writer",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                Map.of("de", List.of(new GlossView("der", null, null, null))),
+                List.of(),
+                List.of(),
+                Map.of("pl", "nie tłumaczy się"));
+        var entry = new LexiconEntryResponse("en", "the", List.of(lexeme("the", "DET", List.of(), List.of(sense))));
+        var mapper = new DiscoverLexiconMapper();
+
+        assertThat(mapper.toSenses(entry, "pl").getFirst().noWord()).isEqualTo("nie tłumaczy się");
+        assertThat(mapper.toSenses(entry, "pl").getFirst().translations()).isEmpty();
+        assertThat(mapper.toSenses(entry, "de").getFirst().noWord()).isNull();
+        assertThat(mapper.toSenses(entry, "de").getFirst().translations()).containsExactly("der");
     }
 
     @Test
@@ -1028,7 +1060,8 @@ class DiscoverLookupServiceTest {
                 null,
                 glosses,
                 examples,
-                List.of());
+                List.of(),
+                Map.of());
     }
 
     private static List<String> differing(DiscoverPronunciationResponse pronunciation) {

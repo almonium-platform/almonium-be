@@ -93,7 +93,8 @@ public class DiscoverLexiconMapper {
                         orEmpty(sense.cues()).stream()
                                 .map(c -> new DiscoverSenseResponse.Cue(c.kind(), c.text(), c.difficulty()))
                                 .toList(),
-                        glosses));
+                        glosses,
+                        sense.noWord() == null ? null : sense.noWord().get(translationLanguage)));
             }
         }
         return senses;

@@ -114,14 +114,16 @@ What the backend does with an entry (`LexiconPublicationService`):
 - **Glosses come with the entry, cues do not.** Since 26 December 2026 a sense may hold `translations`
   (the studio's `docs/LEXICON.md`, "Translations of senses"); the dictionary service answers them as the
   sense's `glosses`, each with an optional `when` in the reader's language, and Discover hands on the ones
-  of the requested translation language. No entry has any until the studio's pass has filled them. The
-  table for cues stays, empty, for its pass.
+  of the requested translation language. Where a language has no word for a sense (an article, a case, an
+  auxiliary) the entry says what it does instead, the service answers that as the sense's `noWord` by
+  language, and Discover hands on the reader's language's as the sense's `noWord`. The studio's pass has been
+  filling them since that day, the lowest levels first. The table for cues stays, empty, for its pass.
 
 Not done with it, in the order it will be felt:
 
 1. **A translation line on the sheet.** A learner who cannot read the definition yet sees no
    translation for a lexicon word until its senses have `translations` (above). The clients show a
-   gloss's text and not yet its `when`.
+   gloss's text, its `when` and the sense's `noWord`.
 2. ~~Regular forms.~~ Done on 3 December 2026: schema 4 lists only the forms a learner could not
    guess, and the lookup now asks Wiktionary's table of spellings for the rest, so *walked* opens
    *walk* ("When the dictionary has no entry").
