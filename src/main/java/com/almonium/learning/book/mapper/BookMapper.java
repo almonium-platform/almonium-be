@@ -4,7 +4,6 @@ import com.almonium.learning.book.dto.response.BookDetails;
 import com.almonium.learning.book.dto.response.BookDto;
 import com.almonium.learning.book.dto.response.BookLanguageVariant;
 import com.almonium.learning.book.dto.response.TranslationOrderDto;
-import com.almonium.learning.book.model.entity.Book;
 import com.almonium.learning.book.model.entity.BookDetailsProjection;
 import com.almonium.learning.book.model.entity.BookFavorite;
 import com.almonium.learning.book.model.entity.BookMiniProjection;
@@ -26,16 +25,6 @@ public interface BookMapper {
     TranslationOrderDto toDto(TranslationOrder order);
 
     List<TranslationOrderDto> toOrderDtos(List<TranslationOrder> orders);
-
-    @Mapping(target = "hasTranslation", ignore = true)
-    @Mapping(target = "hasParallelTranslation", ignore = true)
-    @Mapping(target = "isTranslation", ignore = true)
-    @Mapping(target = "progressPercentage", ignore = true)
-    @Mapping(target = "currentChapter", ignore = true)
-    @Mapping(target = "place", ignore = true)
-    @Mapping(target = "otherTitles", ignore = true)
-    @Mapping(target = "hook", ignore = true)
-    BookDto toDto(Book book);
 
     BookDto toDto(BookDetailsProjection book, List<String> otherTitles, boolean hasParallelTranslation, String hook);
 
@@ -59,6 +48,4 @@ public interface BookMapper {
         favorite.ifPresent(fav -> details.setFavorite(true));
         return details;
     }
-
-    List<BookDto> toBookDtos(List<Book> entities);
 }

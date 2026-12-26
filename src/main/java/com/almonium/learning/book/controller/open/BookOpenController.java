@@ -2,9 +2,9 @@ package com.almonium.learning.book.controller.open;
 
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.learning.book.controller.BookTextResponse;
+import com.almonium.learning.book.controller.ShelfResponse;
 import com.almonium.learning.book.dto.response.BookChapter;
 import com.almonium.learning.book.dto.response.BookDetails;
-import com.almonium.learning.book.dto.response.BookDto;
 import com.almonium.learning.book.dto.response.ChapterVocabulary;
 import com.almonium.learning.book.service.BookService;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import tools.jackson.databind.ObjectMapper;
 
 @Tag(name = "Books", description = "Operations related to discovering, managing, and interacting with books.")
 @RestController
@@ -27,6 +28,7 @@ import org.springframework.web.bind.annotation.RestController;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BookOpenController {
     BookService bookService;
+    ObjectMapper mapper;
 
     @GetMapping("/{editionSlug}/chapters")
     public ResponseEntity<List<BookChapter>> getChapters(@PathVariable String editionSlug) {
@@ -39,14 +41,16 @@ public class BookOpenController {
         return ResponseEntity.ok(bookService.getPublicChapterVocabulary(editionSlug, sequence));
     }
 
+    /** The whole shelf, as a list of {@code BookDto}. */
     @GetMapping
-    public ResponseEntity<List<BookDto>> getAllBooks() {
-        return ResponseEntity.ok(bookService.getBooks());
+    public ResponseEntity<byte[]> getAllBooks() {
+        return ShelfResponse.of(bookService.getBooks(), mapper);
     }
 
+    /** One language's shelf, as a list of {@code BookDto}. */
     @GetMapping("/lang/{language}")
-    public ResponseEntity<List<BookDto>> getMyBooks(@PathVariable Language language) {
-        return ResponseEntity.ok(bookService.getBooksInLanguage(language));
+    public ResponseEntity<byte[]> getMyBooks(@PathVariable Language language) {
+        return ShelfResponse.of(bookService.getBooksInLanguage(language), mapper);
     }
 
     @GetMapping("/{editionSlug}")

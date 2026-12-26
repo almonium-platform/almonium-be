@@ -3,6 +3,7 @@ package com.almonium.learning.book.dto.response;
 import com.almonium.analyzer.analyzer.model.enums.CEFR;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.learning.book.model.entity.ChapterPlace;
+import com.almonium.learning.book.model.enums.EditionSpelling;
 import java.util.List;
 import java.util.UUID;
 
@@ -12,6 +13,7 @@ public record BookDto(
         String workSlug,
         String title,
         String author,
+        /** Always null: no shelf shows it, and it was a quarter of the answer. The book's own page carries it. */
         String description,
         Integer publicationYear,
         String coverUrl,
@@ -31,4 +33,6 @@ public record BookDto(
         boolean levelProvisional,
         List<String> otherTitles,
         /** One line that sells the book, in the interface language; null where the work has no pitch. */
-        String hook) {}
+        String hook,
+        /** British or American, Brazilian or European, reformed German or not; null where the text does not say. */
+        EditionSpelling spelling) {}

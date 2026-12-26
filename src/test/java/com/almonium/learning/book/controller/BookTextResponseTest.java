@@ -14,13 +14,15 @@ import com.almonium.learning.book.service.BookService;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import tools.jackson.databind.ObjectMapper;
 
 class BookTextResponseTest {
     static final String PAGE = "/public/books/emma/text";
     static final BookText TEXT = BookText.of("<p>Emma</p>".getBytes());
 
     BookService books = mock(BookService.class);
-    MockMvc mvc = MockMvcBuilders.standaloneSetup(new BookOpenController(books)).build();
+    MockMvc mvc = MockMvcBuilders.standaloneSetup(new BookOpenController(books, new ObjectMapper()))
+            .build();
 
     @Test
     void sendsTheKeptPageCompressedAndLetsTheBrowserKeepIt() throws Exception {

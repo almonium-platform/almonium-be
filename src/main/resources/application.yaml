@@ -3,6 +3,12 @@ server:
   servlet:
     context-path: ${CONTEXT_PATH}
   forward-headers-strategy: framework
+  # The shelf alone was 747 KB of JSON sent as it stood on every visit; text this size packs to a quarter.
+  # A book's page is kept gzipped and names its own encoding, so it is left alone.
+  compression:
+    enabled: true
+    min-response-size: 2KB
+    mime-types: application/json,application/xml,text/html,text/xml,text/plain,image/svg+xml
 
 spring:
   servlet:

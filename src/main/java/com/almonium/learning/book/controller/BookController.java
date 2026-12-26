@@ -4,7 +4,6 @@ import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.auth.common.annotation.Auth;
 import com.almonium.learning.book.dto.response.BookDetails;
 import com.almonium.learning.book.dto.response.BookMiniDetails;
-import com.almonium.learning.book.dto.response.BookshelfViewDto;
 import com.almonium.learning.book.service.BookService;
 import com.almonium.user.core.model.entity.User;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -22,6 +21,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import tools.jackson.databind.ObjectMapper;
 
 @Tag(name = "Books", description = "Operations related to discovering, managing, and interacting with books.")
 @RestController
@@ -30,6 +30,7 @@ import org.springframework.web.bind.annotation.RestController;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BookController {
     BookService bookService;
+    ObjectMapper mapper;
 
     @GetMapping("/{bookId}/language/{language}")
     public ResponseEntity<BookDetails> getMyBook(
@@ -76,12 +77,13 @@ public class BookController {
         return ResponseEntity.notFound().build();
     }
 
+    /** The reader's shelf in one language, as a {@code BookshelfViewDto}. */
     @GetMapping("/language/{language}")
-    public ResponseEntity<BookshelfViewDto> getMyBooks(
+    public ResponseEntity<byte[]> getMyBooks(
             @Auth User user,
             @PathVariable Language language,
             @RequestParam(defaultValue = "true") boolean includeTranslations) {
-        return ResponseEntity.ok(bookService.getBooksInLanguage(user, language, includeTranslations));
+        return ShelfResponse.of(bookService.getBooksInLanguage(user, language, includeTranslations), mapper);
     }
 
     @DeleteMapping("/{bookId}/progress")

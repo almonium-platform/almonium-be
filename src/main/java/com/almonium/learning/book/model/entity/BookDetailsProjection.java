@@ -16,6 +16,7 @@ public interface BookDetailsProjection {
 
     String getAuthor();
 
+    /** Read for one book only ({@code findBookDtoById}); the shelves never show it, so they do not carry it. */
     String getDescription();
 
     Integer getPublicationYear();
@@ -69,7 +70,7 @@ public interface BookDetailsProjection {
     /** Read for one book only ({@code findBookDtoById}); the shelves do not carry it. */
     VocabularyProfile getVocabulary();
 
-    /** Read for one book only, like the vocabulary. */
+    /** The shelves carry it too: a reader picks British or American, Brazilian or European, from the whole shelf. */
     EditionSpelling getSpelling();
 
     /** Read for one book only, like the spelling it speaks of. */

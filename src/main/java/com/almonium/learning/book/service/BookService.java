@@ -112,7 +112,7 @@ public class BookService {
                 book.getWorkSlug(),
                 book.getTitle(),
                 book.getAuthor(),
-                book.getDescription(),
+                null,
                 book.getPublicationYear(),
                 book.getCoverUrl(),
                 book.getWordCount(),
@@ -131,7 +131,8 @@ public class BookService {
                 book.getAdaptsTo(),
                 book.isLevelProvisional(),
                 otherTitles(editions, book.getTitle()),
-                hook);
+                hook,
+                book.getSpelling());
     }
 
     private List<BookLanguageVariant> variantsFor(Book primary) {
