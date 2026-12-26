@@ -10,6 +10,8 @@ import com.almonium.learning.lexicon.pages.DictionaryIndex.Language;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.text.NumberFormat;
+import java.time.Year;
+import java.time.ZoneOffset;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
@@ -59,6 +61,7 @@ public class DictionaryPages {
         Context context = new Context(Locale.ENGLISH);
         context.setVariable("title", title + " | Almonium");
         context.setVariable("description", description);
+        context.setVariable("year", Year.now(ZoneOffset.UTC).getValue());
         context.setVariable("canonical", path == null ? null : site + path);
         return context;
     }
@@ -156,7 +159,8 @@ public class DictionaryPages {
         context.setVariable(
                 "discover", "/discover/" + code + "?text=" + URLEncoder.encode(word, StandardCharsets.UTF_8));
         context.setVariable(
-                "definitions", entry.lexemes().stream().map(this::definition).toList());
+                "definitions",
+                entry.lexemes().stream().map(lexeme -> definition(lexeme, code)).toList());
         var related = entry.lexemes().stream()
                 .flatMap(lexeme -> Stream.concat(
                         lexeme.relations().stream().map(r -> r.lemma()),
@@ -174,19 +178,19 @@ public class DictionaryPages {
         return render(page("Entry unavailable", "Browse the published dictionary.", null));
     }
 
-    private Definition definition(LexemeView lexeme) {
+    private Definition definition(LexemeView lexeme, String language) {
         var readings = lexeme.pronunciations().stream()
                 .filter(p -> p.formId() == null)
                 .map(this::reading)
                 .toList();
         var forms = lexeme.forms().stream()
-                .map(form -> new Form(form.form(), features(form.features())))
+                .map(form -> new Form(form.form(), DictionaryLabels.form(form.features(), language)))
                 .distinct()
                 .toList();
         return new Definition(
                 lexeme.lemma(),
-                partOfSpeech(lexeme.pos()),
-                features(lexeme.grammar()),
+                DictionaryLabels.partOfSpeech(lexeme.pos()),
+                DictionaryLabels.grammar(lexeme.grammar()),
                 readings,
                 lexeme.senses(),
                 forms);
@@ -194,55 +198,12 @@ public class DictionaryPages {
 
     private Reading reading(PronunciationView p) {
         String clip = p.clips().isEmpty() ? null : clips + p.clips().getFirst().id();
-        return new Reading(p.variety(), p.phonemic(), p.reading(), p.context() != null ? p.context() : p.note(), clip);
-    }
-
-    private static String partOfSpeech(String code) {
-        return switch (code) {
-            case "NOUN" -> "noun";
-            case "PROPN" -> "proper noun";
-            case "VERB" -> "verb";
-            case "ADJ" -> "adjective";
-            case "ADV" -> "adverb";
-            case "ADP" -> "preposition";
-            case "AUX" -> "auxiliary verb";
-            case "DET" -> "determiner";
-            case "INTJ" -> "interjection";
-            case "NUM" -> "numeral";
-            case "PART" -> "particle";
-            case "PRON" -> "pronoun";
-            case "CONJ", "CCONJ", "SCONJ" -> "conjunction";
-            default -> code.toLowerCase(Locale.ROOT);
-        };
-    }
-
-    private static String features(Map<String, Object> features) {
-        if (features == null) return "";
-        return String.join(
-                " · ",
-                features.entrySet().stream()
-                        .filter(feature -> !feature.getKey().equals("plural_class"))
-                        .map(Map.Entry::getValue)
-                        .filter(String.class::isInstance)
-                        .map(value -> switch (value.toString()) {
-                            case "Neut" -> "neuter";
-                            case "Masc" -> "masculine";
-                            case "Fem" -> "feminine";
-                            case "Count" -> "countable";
-                            case "Mass" -> "uncountable";
-                            case "Sing" -> "singular";
-                            case "Plur" -> "plural";
-                            case "Nom" -> "nominative";
-                            case "Gen" -> "genitive";
-                            case "Acc" -> "accusative";
-                            case "Dat" -> "dative";
-                            case "Pres" -> "present";
-                            case "Past" -> "past";
-                            case "Part" -> "participle";
-                            case "Inf" -> "infinitive";
-                            default -> value.toString().replace('_', ' ');
-                        })
-                        .toList());
+        return new Reading(
+                DictionaryLabels.variety(p.variety()),
+                p.phonemic(),
+                p.reading(),
+                p.context() != null ? p.context() : p.note(),
+                clip);
     }
 
     private String render(Context context) {

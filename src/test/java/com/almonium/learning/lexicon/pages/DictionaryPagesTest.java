@@ -18,6 +18,7 @@ import com.almonium.learning.lexicon.door.Dictionary.PublishedWord;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse;
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.stream.IntStream;
 import org.junit.jupiter.api.BeforeEach;
@@ -225,6 +226,31 @@ class DictionaryPagesTest {
         verify(dictionary).publishedEntry("en", "noes");
         verifyNoMoreInteractions(dictionary);
         verify(examples, never()).examplesForDictionary("en", "noes");
+    }
+
+    @Test
+    void saysAnEntrysKeysInWords() {
+        var entry = new JsonMapper().readValue("""
+            {"language":"uk","text":"рука","lexemes":[{"homographNo":1,"lemma":"рука","pos":"NOUN",
+             "grammar":{"declension":"1","countability":"Count","gender":"Fem"},
+             "forms":[{"form":"руці","features":{"Number":"Sing","Case":"Dat,Loc"}}],
+             "pronunciations":[{"rank":1,"variety":"uk-UA","phonemic":"/ruˈka/","clips":[]}],
+             "senses":[{"position":1,"definition":"кінцівка"}],"relations":[],"homophones":[]}]}
+            """, LexiconEntryResponse.class);
+        when(dictionary.publishedEntry("uk", "рука")).thenReturn(Optional.of(entry));
+        assertThat(pages.entry("uk", "рука").getBody())
+                .contains("noun</span>", " · feminine · countable</span>", "dative / locative singular", "/ruˈka/")
+                .doesNotContain("uk-UA", "Ukraine", "Dat,Loc", "· 1");
+
+        assertThat(DictionaryLabels.variety("en-GB")).isEqualTo("British");
+        assertThat(DictionaryLabels.variety("de-AT")).isEqualTo("Austria");
+        assertThat(DictionaryLabels.form(Map.of("Tense", "Past", "VerbForm", "Fin,Part"), "en"))
+                .isEqualTo("past and past participle");
+        assertThat(DictionaryLabels.form(Map.of("Case", "Loc", "Number", "Plur"), "ru"))
+                .isEqualTo("prepositional plural");
+        assertThat(DictionaryLabels.grammar(Map.of("number", "Plur", "often", List.of("number"))))
+                .isEqualTo("often plural");
+        assertThat(DictionaryLabels.grammar(Map.of("declension", "strong"))).isEmpty();
     }
 
     private static List<Optional<Instant>> undated(int bookFiles) {

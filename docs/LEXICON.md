@@ -17,6 +17,15 @@ senses. It never invokes Discover, queues work or calls a translation provider.
 A missing word returns 404 and a failed lookup returns 503. A language page
 can redirect a case-insensitive search to the exact spelling.
 
+The pages look like the web client but are served without it, so
+`dictionary/page.html` repeats the client's colours, public bar and footer by
+hand (27 December 2026): a change to those in `almonium-fe` is made there too.
+The fonts are the client's own files, copied to `/fonts/` by its build. The
+pages follow the system's light or dark setting and work without JavaScript; a
+short script only swaps the browser's audio player for a speaker button.
+`DictionaryLabels` turns an entry's keys (`en-GB`, `Dat,Loc`, `Imp`) into
+words, the same words Discover uses.
+
 For a published headword, `BookExampleService.examplesForDictionary` reads
 Studio's saved passages once. Studio checks the sentence still occurs in
 the chapter. The page matches Studio's sense keys to current Lexicon keys.
