@@ -437,7 +437,7 @@ site's school-programme pages (classes 5 to 11, read on 2026-12-26), each
 with the number the site knows the text by, its title, its author as the site
 writes the name and the author's years of birth and death from Wikidata, on
 which it is matched. Only authors dead by 1956 are in it (216 texts of 42
-authors); the site also carries living authors, and their texts are left
+authors, and Fata Morgana added by hand); the site also carries living authors, and their texts are left
 out. A text is referenced by the site's number: its page is
 `/books/printit.php?tid=<number>` and the file the studio fetches is the
 site's EPUB, `/books/getfile.php?tid=<number>&type=2`. For Ukrainian the order

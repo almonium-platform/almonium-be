@@ -15,7 +15,8 @@ import org.springframework.stereotype.Component;
  * list a program can read, so the works are the table {@code catalog/ukrlib-school.tsv}, taken on 2026-12-26 from
  * the site's school-programme pages (classes 5 to 11): the number the site knows a text by, its title, its author
  * as the site writes the name, and the author's years of birth and death from Wikidata. Only authors dead by 1956
- * are in it; the site also carries living authors, whose texts are not ours to take.
+ * are in it; the site also carries living authors, whose texts are not ours to take. A work outside the
+ * programme is added by its line (Fata Morgana, 2026-12-26).
  *
  * <p>The site writes names in Ukrainian where the catalogue has "Ivan Nechui-Levytskyi", so a text is matched on
  * its author's years. It is referenced by the site's number, from which both its page and its EPUB are addressed.
