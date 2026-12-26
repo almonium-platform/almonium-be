@@ -39,7 +39,8 @@ a revision per language from current headwords, lexeme IDs, versions and
 timestamps, so a withdrawal also changes it. For each changed language
 `DictionaryIndex` fetches `sitemapWords` in batches of up to 10,000 using the
 last headword as the cursor. Each URL uses the latest lexeme modification
-time across homographs. The index skips words that cannot safely occupy one
+time across homographs, and the root index lists each file with the newest
+of them as its `lastmod`. The index skips words that cannot safely occupy one
 path segment. Aliases, inflections without their own entries, pending requests
 and search queries have no sitemap rows.
 

@@ -3,7 +3,9 @@ package com.almonium.learning.book.repository;
 import com.almonium.learning.book.dto.response.BookText;
 import java.sql.Timestamp;
 import java.time.Instant;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
@@ -44,19 +46,35 @@ public class BookTextCopyStore {
                 .findFirst();
     }
 
-    /** {@code askedAt} is when Studio was asked, not when it answered: a change in between makes the copy due again. */
+    /**
+     * {@code askedAt} is when Studio was asked, not when it answered: a change in between makes the copy due again.
+     * changed_at moves only when the text differs from the one kept, so it dates the text and not the asking.
+     */
     public void save(Key key, BookText text, Instant askedAt) {
         jdbc.update(
                 """
-                insert into book_text_copy (edition_slug, companion_slug, html, etag, checked_at)
-                values (:edition, :companion, :html, :etag, :asked)
+                insert into book_text_copy (edition_slug, companion_slug, html, etag, checked_at, changed_at)
+                values (:edition, :companion, :html, :etag, :asked, :asked)
                 on conflict (edition_slug, companion_slug) do update
-                set html = excluded.html, etag = excluded.etag, checked_at = excluded.checked_at
+                set html = excluded.html, etag = excluded.etag, checked_at = excluded.checked_at,
+                    changed_at = case when book_text_copy.etag = excluded.etag
+                        then book_text_copy.changed_at else excluded.changed_at end
                 """,
                 params(key)
                         .addValue("html", text.gzipped())
                         .addValue("etag", text.etag())
                         .addValue("asked", Timestamp.from(askedAt)));
+    }
+
+    /** When the text of each edition on its own last changed, for the editions we keep a page of. */
+    public Map<String, Instant> changedAt() {
+        Map<String, Instant> changed = new HashMap<>();
+        jdbc.query("select edition_slug, changed_at from book_text_copy where companion_slug = ''", row -> {
+            changed.put(
+                    row.getString("edition_slug"),
+                    row.getTimestamp("changed_at").toInstant());
+        });
+        return changed;
     }
 
     public void delete(Key key) {

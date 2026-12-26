@@ -76,6 +76,17 @@ class BookTextCopyStoreTest {
     }
 
     @Test
+    void datesAnEditionByWhenItsTextLastDifferedAndNotByWhenItWasAsked() {
+        store.save(ALONE, page("one"), NOON);
+        store.save(ALONE, page("one"), NOON.plusSeconds(60));
+        store.save(PAIR, page("both"), NOON);
+        assertThat(store.changedAt()).containsExactly(java.util.Map.entry("kidnapped-en", NOON));
+
+        store.save(ALONE, page("two"), NOON.plusSeconds(120));
+        assertThat(store.changedAt()).containsExactly(java.util.Map.entry("kidnapped-en", NOON.plusSeconds(120)));
+    }
+
+    @Test
     void asksForMissingPagesFirstThenOldOnesAndNeverForWithdrawnBooks() {
         publish("old");
         publish("fresh");

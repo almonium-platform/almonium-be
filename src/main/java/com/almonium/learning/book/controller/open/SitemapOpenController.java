@@ -25,7 +25,7 @@ public class SitemapOpenController {
 
     @GetMapping(value = "/public/sitemap.xml", produces = MediaType.APPLICATION_XML_VALUE)
     public ResponseEntity<String> sitemap() {
-        return xml(dictionary.sitemapIndex(sitemapService.files()));
+        return xml(dictionary.sitemapIndex(sitemapService.changed()));
     }
 
     @GetMapping(value = "/public/sitemap-books.xml", produces = MediaType.APPLICATION_XML_VALUE)

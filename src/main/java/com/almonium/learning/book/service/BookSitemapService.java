@@ -3,12 +3,16 @@ package com.almonium.learning.book.service;
 import com.almonium.config.properties.AppProperties;
 import com.almonium.learning.book.model.entity.Book;
 import com.almonium.learning.book.repository.BookRepository;
+import com.almonium.learning.book.repository.BookTextCopyStore;
 import com.almonium.learning.rights.model.entity.WorkRightsBlock;
 import com.almonium.learning.rights.service.WorkRightsService;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicLong;
 import lombok.AccessLevel;
@@ -30,6 +34,10 @@ import org.springframework.web.util.HtmlUtils;
  * <p>The first request or scheduled tick after a publication rebuilds the document. Studio exposes the chapters
  * after the publication call returns, so the scheduler retries if the chapter list is incomplete. A Studio
  * outage reuses the known sequences with the current shelf.
+ *
+ * <p>A book and its chapters carry the date their text last changed in our own copy of it ({@code lastmod}), and
+ * the index gives each file the newest date in it: that is what tells a search engine which file to read again.
+ * Pages we hold no date for (the public pages, summaries, a book not copied yet) carry none rather than a guess.
  */
 @Slf4j
 @Service
@@ -44,6 +52,7 @@ public class BookSitemapService {
     private final AppProperties appProperties;
     private final WorkRightsService workRightsService;
     private final BookSummaries summaries;
+    private final BookTextCopyStore textCopies;
     private final AtomicLong publicationVersion = new AtomicLong();
 
     /** Addresses in one file, under the 50,000 a sitemap file may hold; such a file is about three megabytes. */
@@ -73,6 +82,11 @@ public class BookSitemapService {
     /** How many files the books sitemap is cut into: the index names the first plainly and the rest by number. */
     public int files() {
         return current().files().size();
+    }
+
+    /** For each file in order, the newest date a page in it changed; empty for a file with no dated page. */
+    public List<Optional<Instant>> changed() {
+        return current().changed();
     }
 
     private Built current() {
@@ -106,13 +120,13 @@ public class BookSitemapService {
         try {
             Map<String, List<Integer>> sequences = publishedBookContentService.chapterSequences();
             boolean complete = books.stream().allMatch(book -> hasExpectedChapters(book, sequences));
-            latest = new Built(build(books, sequences), sequences, version, complete);
+            latest = built(books, sequences, version, complete);
             return latest.files().getFirst();
         } catch (RestClientException | IllegalStateException unavailable) {
             log.warn("Sitemap reuses known chapter sequences; Studio unavailable: {}", unavailable.getMessage());
         }
         Map<String, List<Integer>> sequences = latest == null ? Map.of() : latest.sequences();
-        latest = new Built(build(books, sequences), sequences, version, false);
+        latest = built(books, sequences, version, false);
         return latest.files().getFirst();
     }
 
@@ -127,40 +141,72 @@ public class BookSitemapService {
      * (sitemaps.org), and a shelf of a few hundred books is past that with its chapters. A book and its chapters
      * stay in one file, so a file is closed when the next book would not fit.
      */
-    private List<String> build(List<Book> books, Map<String, List<Integer>> sequences) {
-        List<String> files = new ArrayList<>();
-        List<String> paths = new ArrayList<>(STATIC_PATHS);
-        if (books.stream().anyMatch(book -> summaries.path(book).isPresent())) paths.add("/summaries");
-        for (Book book : books) {
-            List<String> own = new ArrayList<>();
-            String bookPath = "/books/" + book.getEditionSlug();
-            own.add(bookPath);
-            summaries.path(book).ifPresent(own::add);
-            sequences.getOrDefault(book.getEditionSlug(), List.of()).stream()
-                    .sorted()
-                    .forEach(sequence -> own.add(bookPath + "/" + sequence));
-            if (!paths.isEmpty() && paths.size() + own.size() > urlsPerFile) {
-                files.add(document(paths));
-                paths = new ArrayList<>();
-            }
-            paths.addAll(own);
-        }
-        files.add(document(paths));
-        return List.copyOf(files);
+    private Built built(List<Book> books, Map<String, List<Integer>> sequences, long version, boolean complete) {
+        List<List<Page>> files = pages(books, sequences, textCopies.changedAt());
+        return new Built(
+                files.stream().map(this::document).toList(),
+                files.stream().map(BookSitemapService::newest).toList(),
+                sequences,
+                version,
+                complete);
     }
 
-    private String document(List<String> paths) {
+    private List<List<Page>> pages(
+            List<Book> books, Map<String, List<Integer>> sequences, Map<String, Instant> changedAt) {
+        List<List<Page>> files = new ArrayList<>();
+        List<Page> pages = new ArrayList<>();
+        STATIC_PATHS.forEach(path -> pages.add(new Page(path, null)));
+        if (books.stream().anyMatch(book -> summaries.path(book).isPresent())) pages.add(new Page("/summaries", null));
+        List<Page> open = pages;
+        for (Book book : books) {
+            List<Page> own = new ArrayList<>();
+            String bookPath = "/books/" + book.getEditionSlug();
+            Instant changed = changedAt.get(book.getEditionSlug());
+            own.add(new Page(bookPath, changed));
+            summaries.path(book).ifPresent(path -> own.add(new Page(path, null)));
+            sequences.getOrDefault(book.getEditionSlug(), List.of()).stream()
+                    .sorted()
+                    .forEach(sequence -> own.add(new Page(bookPath + "/" + sequence, changed)));
+            if (!open.isEmpty() && open.size() + own.size() > urlsPerFile) {
+                files.add(open);
+                open = new ArrayList<>();
+            }
+            open.addAll(own);
+        }
+        files.add(open);
+        return files;
+    }
+
+    private static Optional<Instant> newest(List<Page> pages) {
+        return pages.stream().map(Page::changed).filter(Objects::nonNull).max(Comparator.naturalOrder());
+    }
+
+    private String document(List<Page> pages) {
         StringBuilder xml = new StringBuilder("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n")
                 .append("<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n");
-        paths.forEach(path -> appendUrl(xml, path));
+        pages.forEach(page -> appendUrl(xml, page));
         return xml.append("</urlset>\n").toString();
     }
 
-    private void appendUrl(StringBuilder xml, String path) {
+    private void appendUrl(StringBuilder xml, Page page) {
+        String path = page.path();
         String location = "/".equals(path) ? appProperties.getWebDomain() + "/" : appProperties.getWebDomain() + path;
-        xml.append("  <url><loc>").append(HtmlUtils.htmlEscape(location)).append("</loc></url>\n");
+        xml.append("  <url><loc>").append(HtmlUtils.htmlEscape(location)).append("</loc>");
+        if (page.changed() != null) {
+            xml.append("<lastmod>")
+                    .append(page.changed().truncatedTo(ChronoUnit.SECONDS))
+                    .append("</lastmod>");
+        }
+        xml.append("</url>\n");
     }
 
+    /** {@code changed} is null for a page we hold no date for. */
+    private record Page(String path, Instant changed) {}
+
     private record Built(
-            List<String> files, Map<String, List<Integer>> sequences, long publicationVersion, boolean complete) {}
+            List<String> files,
+            List<Optional<Instant>> changed,
+            Map<String, List<Integer>> sequences,
+            long publicationVersion,
+            boolean complete) {}
 }

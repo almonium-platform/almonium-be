@@ -9,7 +9,9 @@ import static org.mockito.Mockito.when;
 import com.almonium.config.properties.AppProperties;
 import com.almonium.learning.book.model.entity.Book;
 import com.almonium.learning.book.repository.BookRepository;
+import com.almonium.learning.book.repository.BookTextCopyStore;
 import com.almonium.learning.rights.service.WorkRightsService;
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -33,13 +35,17 @@ class BookSitemapServiceTest {
     @Mock
     BookSummaries summaries;
 
+    @Mock
+    BookTextCopyStore textCopies;
+
     BookSitemapService service;
 
     @BeforeEach
     void setUp() {
         AppProperties properties = new AppProperties();
         properties.setWebDomain("https://almonium.com");
-        service = new BookSitemapService(bookRepository, content, properties, mock(WorkRightsService.class), summaries);
+        service = new BookSitemapService(
+                bookRepository, content, properties, mock(WorkRightsService.class), summaries, textCopies);
     }
 
     @Test
@@ -181,6 +187,44 @@ class BookSitemapServiceTest {
         assertThat(service.sitemap())
                 .contains("/summaries</loc>", "/summaries/gatsby</loc>", "/summaries/gatsby/fr</loc>");
         assertThat(service.refresh()).doesNotContain("/summaries");
+    }
+
+    @Test
+    void datesABookAndItsChaptersByWhenItsTextChangedAndEachFileByItsNewestPage() {
+        Instant alice = Instant.parse("2026-12-20T10:00:00.250Z");
+        Instant emma = Instant.parse("2026-12-25T08:30:00Z");
+        Book gatsby = book("gatsby-en");
+        when(summaries.path(org.mockito.ArgumentMatchers.any()))
+                .thenAnswer(
+                        asked -> asked.getArgument(0) == gatsby ? Optional.of("/summaries/gatsby") : Optional.empty());
+        when(bookRepository.findAll()).thenReturn(List.of(book("alice-en"), book("emma-en"), book("faust-de"), gatsby));
+        when(content.chapterSequences()).thenReturn(Map.of("alice-en", List.of(1), "emma-en", List.of(1, 2)));
+        when(textCopies.changedAt()).thenReturn(Map.of("alice-en", alice, "emma-en", emma, "gatsby-en", emma));
+        // the public pages, the summaries list and Alice fill the first file; faust-de has no kept text yet
+        service.setUrlsPerFile(10);
+
+        assertThat(service.sitemap())
+                .contains(
+                        "<loc>https://almonium.com/pricing</loc></url>",
+                        "/books/alice-en</loc><lastmod>2026-12-20T10:00:00Z</lastmod>",
+                        "/books/alice-en/1</loc><lastmod>2026-12-20T10:00:00Z</lastmod>");
+        assertThat(service.file(2))
+                .hasValueSatisfying(file -> assertThat(file)
+                        .contains(
+                                "/books/emma-en</loc><lastmod>2026-12-25T08:30:00Z</lastmod>",
+                                "/books/emma-en/2</loc><lastmod>2026-12-25T08:30:00Z</lastmod>",
+                                "/books/faust-de</loc></url>",
+                                "/summaries/gatsby</loc></url>"));
+        assertThat(service.changed()).containsExactly(Optional.of(alice), Optional.of(emma));
+    }
+
+    @Test
+    void aFileWithNoDatedPageHasNoDate() {
+        when(bookRepository.findAll()).thenReturn(List.of(book("alice-en")));
+        when(content.chapterSequences()).thenReturn(Map.of("alice-en", List.of(1)));
+
+        assertThat(service.sitemap()).doesNotContain("<lastmod>");
+        assertThat(service.changed()).containsExactly(Optional.empty());
     }
 
     private static Book book(String slug) {

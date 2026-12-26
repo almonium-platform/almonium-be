@@ -5,6 +5,8 @@ import com.almonium.learning.lexicon.door.Dictionary;
 import com.almonium.learning.lexicon.door.Dictionary.LanguageRevision;
 import com.almonium.learning.lexicon.door.Dictionary.PublishedWord;
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -32,8 +34,14 @@ public class DictionaryIndex {
     private final AppProperties app;
     private volatile Map<String, Language> snapshot;
 
+    /** {@code newest} holds, for each of {@code sitemaps} in order, the latest date a word in it changed. */
     public record Language(
-            String code, String revision, List<String> words, Map<String, Integer> initials, List<String> sitemaps) {
+            String code,
+            String revision,
+            List<String> words,
+            Map<String, Integer> initials,
+            List<String> sitemaps,
+            List<Instant> newest) {
         public boolean contains(String word) {
             return Collections.binarySearch(words, word, ORDER) >= 0;
         }
@@ -66,22 +74,28 @@ public class DictionaryIndex {
         String code = revision.language();
         List<String> words = new ArrayList<>();
         List<String> maps = new ArrayList<>();
+        List<Instant> newest = new ArrayList<>();
         String after = "";
         while (true) {
             var batch = dictionary.sitemapWords(code, after, BATCH);
             if (batch.isEmpty()) break;
             StringBuilder xml = new StringBuilder(HEADER).append("<urlset").append(NS);
             int previous = words.size();
+            Instant latest = Instant.MIN;
             for (PublishedWord word : batch) {
                 if (!addressable(word.headword())) continue;
                 words.add(word.headword());
+                if (word.modified().isAfter(latest)) latest = word.modified();
                 xml.append("<url><loc>")
                         .append(url(path(code, word.headword())))
                         .append("</loc><lastmod>")
                         .append(word.modified())
                         .append("</lastmod></url>\n");
             }
-            if (words.size() > previous) maps.add(xml.append("</urlset>\n").toString());
+            if (words.size() > previous) {
+                maps.add(xml.append("</urlset>\n").toString());
+                newest.add(latest);
+            }
             if (batch.size() < BATCH) break;
             String last = batch.getLast().headword();
             if (after.equals(last)) throw new IllegalStateException("Dictionary cursor did not advance");
@@ -98,7 +112,8 @@ public class DictionaryIndex {
                 revision.revision(),
                 List.copyOf(words),
                 Collections.unmodifiableMap(initials),
-                List.copyOf(maps));
+                List.copyOf(maps),
+                List.copyOf(newest));
     }
 
     /** A single URL segment that the browser, reverse proxy and Spring firewall all accept. */
@@ -114,25 +129,36 @@ public class DictionaryIndex {
         return "/dictionary/" + language + "/" + UriUtils.encode(word, StandardCharsets.UTF_8);
     }
 
-    /** The one index to submit: the books sitemap's files ({@code bookFiles} of them), then the dictionary's. */
-    public String sitemapIndex(int bookFiles) {
+    /**
+     * The one index to submit: the books sitemap's files, then the dictionary's. {@code bookFiles} holds one item
+     * for each books file, the newest date a page in it changed. Each file is listed with that date, which is how a
+     * search engine learns which one to read again; a file with no dated page is listed without one.
+     */
+    public String sitemapIndex(List<Optional<Instant>> bookFiles) {
         StringBuilder xml = new StringBuilder(HEADER).append("<sitemapindex").append(NS);
-        appendMap(xml, "/sitemap-books.xml");
-        for (int file = 2; file <= bookFiles; file++) {
-            appendMap(xml, "/sitemap-books-" + file + ".xml");
+        for (int file = 1; file <= bookFiles.size(); file++) {
+            appendMap(
+                    xml, file == 1 ? "/sitemap-books.xml" : "/sitemap-books-" + file + ".xml", bookFiles.get(file - 1));
         }
         var languages = languages();
-        if (!languages.isEmpty()) appendMap(xml, "/sitemap-dictionary.xml");
+        if (!languages.isEmpty()) appendMap(xml, "/sitemap-dictionary.xml", Optional.empty());
         languages.forEach((code, language) -> {
             for (int part = 1; part <= language.sitemaps().size(); part++) {
-                appendMap(xml, "/sitemap-dictionary-" + code + "-" + part + ".xml");
+                appendMap(
+                        xml,
+                        "/sitemap-dictionary-" + code + "-" + part + ".xml",
+                        Optional.of(language.newest().get(part - 1)));
             }
         });
         return xml.append("</sitemapindex>\n").toString();
     }
 
-    private void appendMap(StringBuilder xml, String path) {
-        xml.append("<sitemap><loc>").append(url(path)).append("</loc></sitemap>\n");
+    private void appendMap(StringBuilder xml, String path, Optional<Instant> changed) {
+        xml.append("<sitemap><loc>").append(url(path)).append("</loc>");
+        changed.ifPresent(at -> xml.append("<lastmod>")
+                .append(at.truncatedTo(ChronoUnit.SECONDS))
+                .append("</lastmod>"));
+        xml.append("</sitemap>\n");
     }
 
     private String url(String path) {

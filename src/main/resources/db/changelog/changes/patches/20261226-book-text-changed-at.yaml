@@ -1,0 +1,18 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261226-book-text-changed-at
+      author: claude
+      comment: >-
+        When a book's page last came back from Studio with different text: the date the sitemap
+        gives a search engine for the book and its chapters. Rows already there get the time of
+        this change, which is within two days of when they were first copied.
+      changes:
+        - addColumn:
+            tableName: book_text_copy
+            columns:
+              - column:
+                  name: changed_at
+                  type: timestamptz
+                  defaultValueComputed: now()
+                  constraints:
+                    nullable: false
