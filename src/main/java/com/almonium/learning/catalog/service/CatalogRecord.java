@@ -45,6 +45,7 @@ final class CatalogRecord {
     static final String STANDARD_EBOOKS = "STANDARD_EBOOKS";
     static final String WOLNE_LEKTURY = "WOLNE_LEKTURY";
     static final String ELTEC = "ELTEC";
+    static final String UKRLIB = "UKRLIB";
     static final String BEQ = "BEQ";
     static final String ELG = "ELG";
 

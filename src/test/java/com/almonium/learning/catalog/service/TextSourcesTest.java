@@ -174,6 +174,35 @@ class TextSourcesTest {
     }
 
     @Test
+    void anUkrlibTextIsFetchedAsTheSitesEpubAndShownOnItsPage() {
+        SourceRow row = source("UKRLIB", "uk", "907", false);
+        assertThat(TextSources.pageUrl(row)).isEqualTo("https://www.ukrlib.com.ua/books/printit.php?tid=907");
+        assertThat(TextSources.downloadUrl(row))
+                .isEqualTo("https://www.ukrlib.com.ua/books/getfile.php?tid=907&type=2");
+    }
+
+    @Test
+    void aWikisourcePageInsideACollectionIsExportedByItsWholeName() {
+        // cut to its last part the page was "Маруся", a list of four works of that name
+        SourceRow row = source(
+                "WIKISOURCE",
+                "uk",
+                "https://uk.wikisource.org/wiki/%D0%A2%D0%B2%D0%BE%D1%80%D0%B8/I/%D0%9C%D0%B0%D1%80%D1%83%D1%81%D1%8F",
+                false);
+        assertThat(TextSources.downloadUrl(row))
+                .isEqualTo("https://ws-export.wmcloud.org/?lang=uk&page="
+                        + java.net.URLEncoder.encode("Твори/I/Маруся", java.nio.charset.StandardCharsets.UTF_8)
+                        + "&format=epub-3");
+    }
+
+    @Test
+    void aWikisourcePageOfItsOwnIsExportedAsBefore() {
+        SourceRow row = source("WIKISOURCE", "en", "https://en.wikisource.org/wiki/Emma", false);
+        assertThat(TextSources.downloadUrl(row))
+                .isEqualTo("https://ws-export.wmcloud.org/?lang=en&page=Emma&format=epub-3");
+    }
+
+    @Test
     void theOptionsMarkTheFirstFreeTextAsTheDefaultAndListProtectedOnesToo() {
         CatalogWork work = warAndPeace();
         work.setOriginalLanguage("ru");

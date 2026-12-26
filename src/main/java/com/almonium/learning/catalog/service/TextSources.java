@@ -38,6 +38,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 public class TextSources {
     static final String WIKISOURCE_EXPORT = "https://ws-export.wmcloud.org/";
+    static final String UKRLIB = "https://www.ukrlib.com.ua/books/";
+    private static final String WIKI = "/wiki/";
 
     private final CatalogStore store;
     private final CatalogWorkRepository catalogWorkRepository;
@@ -174,8 +176,8 @@ public class TextSources {
 
     /**
      * The human page of a source. Gutenberg and Wolne Lektury are referenced by id and slug, Standard Ebooks by its
-     * path, ELTeC by the raw TEI file's address (its page is the same file on github.com), BEQ and ELG by the EPUB's
-     * address; Wikisource by the page's address.
+     * path, ELTeC by the raw TEI file's address (its page is the same file on github.com), UkrLib by the site's
+     * number for the text, BEQ and ELG by the EPUB's address; Wikisource by the page's address.
      */
     static String pageUrl(SourceRow source) {
         return switch (source.kind()) {
@@ -186,6 +188,7 @@ public class TextSources {
                 source.reference()
                         .replace("https://raw.githubusercontent.com/", "https://github.com/")
                         .replace("/master/", "/blob/master/");
+            case CatalogRecord.UKRLIB -> UKRLIB + "printit.php?tid=" + source.reference();
             default -> source.reference();
         };
     }
@@ -193,8 +196,10 @@ public class TextSources {
     /**
      * The file the studio fetches: Gutenberg's EPUB 3 with images (the processor falls back to the plain
      * build), Standard Ebooks' EPUB with the parameter without which the site answers a page, Wolne Lektury's EPUB
-     * from its media path, ELTeC's TEI, BEQ's and ELG's EPUB as referenced, and for Wikisource its export tool's
-     * EPUB of the page and its subpages.
+     * from its media path, ELTeC's TEI, UkrLib's EPUB (the site's file kind 2), BEQ's and ELG's EPUB as referenced,
+     * and for Wikisource its export tool's EPUB of the page and its subpages. A Wikisource page is named whole: a
+     * work inside a collection ("Твори/I/Маруся") is that page, and its last part alone ("Маруся") is another page,
+     * often a list of works of that name.
      */
     static String downloadUrl(SourceRow source) {
         switch (source.kind()) {
@@ -212,10 +217,13 @@ public class TextSources {
             case CatalogRecord.ELTEC, CatalogRecord.BEQ, CatalogRecord.ELG -> {
                 return source.reference();
             }
+            case CatalogRecord.UKRLIB -> {
+                return UKRLIB + "getfile.php?tid=" + source.reference() + "&type=2";
+            }
             default -> {}
         }
         String path = URI.create(source.reference()).getRawPath();
-        String page = path.substring(path.lastIndexOf('/') + 1);
+        String page = path.startsWith(WIKI) ? path.substring(WIKI.length()) : path.substring(path.lastIndexOf('/') + 1);
         String title = URLDecoder.decode(page, StandardCharsets.UTF_8);
         return WIKISOURCE_EXPORT + "?lang=" + source.language() + "&page="
                 + URLEncoder.encode(title, StandardCharsets.UTF_8) + "&format=epub-3";

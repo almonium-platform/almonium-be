@@ -415,13 +415,39 @@ its author (measured against production's search on 2026-12-26: Чорна ра�
 Перехресні стежки among them); the rest are works Wikidata does not list, or
 lists with no author, which the rights engine cannot judge.
 
+Since 2026-12-26 it reads UkrLib too (`UKRLIB`, ukrlib.com.ua, the library of
+Ukrainian literature; `UkrlibCatalogSource`). The owner named it after six
+school classics came from Ukrainian Wikisource as a title page: Wikisource
+holds scans of old printings (Кайдашева сім'я as the Lviv edition of 1879, in
+the spelling of its day), UkrLib the text in today's spelling. The site
+publishes no list a program can read, so its works are a table in this
+repository, `src/main/resources/catalog/ukrlib-school.tsv`: the works of the
+site's school-programme pages (classes 5 to 11, read on 2026-12-26), each
+with the number the site knows the text by, its title, its author as the site
+writes the name and the author's years of birth and death from Wikidata, on
+which it is matched. Only authors dead by 1956 are in it (216 texts of 42
+authors); the site also carries living authors, and their texts are left
+out. A text is referenced by the site's number: its page is
+`/books/printit.php?tid=<number>` and the file the studio fetches is the
+site's EPUB, `/books/getfile.php?tid=<number>&type=2`. For Ukrainian the order
+is ELTeC, UkrLib, Gutenberg, Wikisource. To add a work, add its line to the
+table; it is attached at the next import. The site asks for a link to it
+wherever its material is used, which is the source link every book shows;
+the EPUB's own metadata carries a notice against reproduction and commercial
+use, which the owner knows of (2026-12-26).
+
+A Wikisource page is exported by its whole name since the same day. The
+address was cut to its last part, so a work inside a collection
+(`Твори_Григорія_Квітки-Основяненка/I/Маруся`) was asked for as `Маруся`,
+which on Ukrainian Wikisource is a list of four works of that name.
+
 A work's sources come best first: free before unknown before protected; then a
 file the studio found suspect in shape sinks below the rest; then one
 edition's text before a page that may only list editions, originals before
 translations, the libraries in the order the text's language prefers, and a
 file measured sound before one never measured. The order per language is
 `app.catalog.source-order` (`en=STANDARD_EBOOKS,ELTEC,GUTENBERG,WIKISOURCE;
-pl=WOLNE_LEKTURY,…;*=…`; a library that does not carry a language is not on
+pl=WOLNE_LEKTURY,…;uk=ELTEC,UKRLIB,GUTENBERG,WIKISOURCE;*=…`; a library that does not carry a language is not on
 its list). The processor's verdicts arrive signed at
 `POST /internal/books/sources/shape` after every ingest and shake-down and live
 in `catalog_source_shape` by download address, apart from the source rows every

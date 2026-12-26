@@ -210,6 +210,12 @@ class LiveBookServiceTest {
     }
 
     @Test
+    void anUkrlibTextIsATextTheProcessorFetches() {
+        TextSourceView text = text("UKRLIB", "uk", false, RightsStatus.FREE);
+        assertThat(LiveBookService.originals(List.of(quebec, text))).containsExactly(text);
+    }
+
+    @Test
     void aWorkWithNoFreeTextToFetchOrNoYearIsLeftToBeWanted() {
         when(sources.forWork(work.getId())).thenReturn(List.of(quebec, unknown, german));
         assertThatThrownBy(() -> service.open(reader, new LiveBookRequest(work.getId(), null)))
