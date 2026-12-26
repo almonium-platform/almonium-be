@@ -9,6 +9,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.learning.book.model.entity.Book;
 import com.almonium.learning.book.model.entity.BookOutline;
 import com.almonium.learning.book.repository.BookRepository;
@@ -38,6 +39,7 @@ class BookSummariesTest {
         ReaderLocation location = mock(ReaderLocation.class);
         when(location.country()).thenReturn("DE");
         summaries = new BookSummaries(new JsonMapper(), books, new ReadingRights(rights, location), studio);
+        carol.setLanguage(Language.EN);
         carol.setEditionSlug("a-christmas-carol-en-original");
         carol.setWorkSlug("a-christmas-carol");
         carol.setSourceHash("8557960c8d5e62e23ebfeedacad8ad0a4ebf8d056c1ad37210b2a528c2a2d6cb");
@@ -151,6 +153,7 @@ class BookSummariesTest {
         french.setWorkSlug(slug);
         french.setEditionSlug("study-fr");
         french.setTitle("Étude");
+        french.setLanguage(Language.FR);
         french.setSourceHash("fr-hash");
         french.setChapterCount(6);
         when(books.findByEditionSlug(carol.getEditionSlug())).thenReturn(Optional.of(carol));
@@ -164,6 +167,7 @@ class BookSummariesTest {
         when(studio.summary(slug, "fr")).thenReturn(Optional.of(rendering));
 
         assertThat(summaries.titles().getFirst().translations()).containsExactly("fr");
+        assertThat(summaries.titles().getFirst().language()).isEqualTo("en");
         assertThat(summaries.path(carol)).contains("/summaries/study");
         assertThat(summaries.path(french)).contains("/summaries/study/fr");
         var original = summaries.read(slug, null);

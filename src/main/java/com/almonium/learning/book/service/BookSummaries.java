@@ -198,7 +198,7 @@ public class BookSummaries {
         }
     }
 
-    /** One guide's book, with the languages the same guide can be read in besides the original's. */
+    /** One guide's book and its language, with the languages the same guide can be read in besides that one. */
     public record Title(
             String workSlug,
             String editionSlug,
@@ -206,6 +206,7 @@ public class BookSummaries {
             String author,
             int year,
             String coverUrl,
+            String language,
             List<String> translations) {
         static Title of(Book book, List<String> translations) {
             return new Title(
@@ -215,6 +216,7 @@ public class BookSummaries {
                     book.getAuthor(),
                     book.getPublicationYear(),
                     book.getCoverUrl(),
+                    book.getLanguage().name().toLowerCase(Locale.ROOT),
                     translations);
         }
     }
