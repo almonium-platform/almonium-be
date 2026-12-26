@@ -182,6 +182,17 @@ class TextSourcesTest {
     }
 
     @Test
+    void anIlibraryTextIsFetchedFromItsContentsPageOrThePageItsPartStartsOn() {
+        SourceRow novel = source("ILIBRARY", "ru", "1199", false);
+        assertThat(TextSources.pageUrl(novel)).isEqualTo("https://ilibrary.ru/text/1199/index.html");
+        assertThat(TextSources.downloadUrl(novel)).isEqualTo("https://ilibrary.ru/text/1199/index.html");
+        // Тарас Бульба, a part of Миргород: the page it starts on
+        SourceRow part = source("ILIBRARY", "ru", "1070/p.3", false);
+        assertThat(TextSources.pageUrl(part)).isEqualTo("https://ilibrary.ru/text/1070/p.3/index.html");
+        assertThat(TextSources.downloadUrl(part)).isEqualTo("https://ilibrary.ru/text/1070/p.3/index.html");
+    }
+
+    @Test
     void aWikisourcePageInsideACollectionIsExportedByItsWholeName() {
         // cut to its last part the page was "Маруся", a list of four works of that name
         SourceRow row = source(

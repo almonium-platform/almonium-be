@@ -447,6 +447,35 @@ wherever its material is used, which is the source link every book shows;
 the EPUB's own metadata carries a notice against reproduction and commercial
 use, which the owner knows of (2026-12-26).
 
+Since the same day it reads ilibrary.ru (`ILIBRARY`, Alexei Komarov's library
+of Russian classics, kept since 1996; `IlibraryCatalogSource`). The Russian
+books taken from Wikisource came cut into scraps (Братья Карамазовы as 259
+chapters, 105 of them a few lines), and the owner asked for a better source
+in place of mending those pages one by one. The site takes its texts from
+academic editions, names the edition, and has each chapter on a page of its
+own. The file-sharing libraries the owner also named (flibusta, royallib)
+were not taken: they say nothing of where a text comes from, and both forbid
+a program to fetch their downloads. The site publishes no list a program can
+read, so its works are a table in this repository,
+`src/main/resources/catalog/ilibrary.tsv`, read from the site's author pages
+on 2026-12-26: the text, its title, its author as the site writes the name
+and the author's years from Wikidata, on which it is matched. A text is the
+site's number for a work (`96`), or the page of a collection one of its
+parts starts on (`1070/p.3`, Тарас Бульба in Миргород); its page and the
+address the studio is given are both
+`https://ilibrary.ru/text/<text>/index.html`, and the studio fetches the
+pages behind it and packs them. The table holds 1,055 texts of 53 Russian
+authors dead by 1955: prose, plays and long poems. Short verse (several
+thousand poems), the site's translations of foreign authors, and authors
+still protected everywhere (Akhmatova) are left out. For Russian the order
+is ilibrary.ru, ELTeC, Gutenberg, Wikisource. To add a work, add its line to
+the table; it is attached at the next import. The site states no licence;
+its footer claims the selection, the design and the programming, not the
+texts. Whether a work may be brought in is the engine's to say as for every
+source: an author in the table may still be protected in one country
+(a work first printed long after its author's death, a term lengthened for
+the war years).
+
 A Wikisource page is exported by its whole name since the same day. The
 address was cut to its last part, so a work inside a collection
 (`Твори_Григорія_Квітки-Основяненка/I/Маруся`) was asked for as `Маруся`,
@@ -458,7 +487,8 @@ edition's text before a page that may only list editions, originals before
 translations, the libraries in the order the text's language prefers, and a
 file measured sound before one never measured. The order per language is
 `app.catalog.source-order` (`en=STANDARD_EBOOKS,ELTEC,GUTENBERG,WIKISOURCE;
-pl=WOLNE_LEKTURY,…;uk=ELTEC,UKRLIB,GUTENBERG,WIKISOURCE;*=…`; a library that does not carry a language is not on
+pl=WOLNE_LEKTURY,…;uk=ELTEC,UKRLIB,GUTENBERG,WIKISOURCE;
+ru=ILIBRARY,ELTEC,GUTENBERG,WIKISOURCE;*=…`; a library that does not carry a language is not on
 its list). The processor's verdicts arrive signed at
 `POST /internal/books/sources/shape` after every ingest and shake-down and live
 in `catalog_source_shape` by download address, apart from the source rows every

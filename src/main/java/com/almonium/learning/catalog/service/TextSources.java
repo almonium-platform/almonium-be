@@ -39,6 +39,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class TextSources {
     static final String WIKISOURCE_EXPORT = "https://ws-export.wmcloud.org/";
     static final String UKRLIB = "https://www.ukrlib.com.ua/books/";
+    static final String ILIBRARY = "https://ilibrary.ru/text/";
     private static final String WIKI = "/wiki/";
 
     private final CatalogStore store;
@@ -189,6 +190,7 @@ public class TextSources {
                         .replace("https://raw.githubusercontent.com/", "https://github.com/")
                         .replace("/master/", "/blob/master/");
             case CatalogRecord.UKRLIB -> UKRLIB + "printit.php?tid=" + source.reference();
+            case CatalogRecord.ILIBRARY -> ILIBRARY + source.reference() + "/index.html";
             default -> source.reference();
         };
     }
@@ -196,7 +198,9 @@ public class TextSources {
     /**
      * The file the studio fetches: Gutenberg's EPUB 3 with images (the processor falls back to the plain
      * build), Standard Ebooks' EPUB with the parameter without which the site answers a page, Wolne Lektury's EPUB
-     * from its media path, ELTeC's TEI, UkrLib's EPUB (the site's file kind 2), BEQ's and ELG's EPUB as referenced,
+     * from its media path, ELTeC's TEI, UkrLib's EPUB (the site's file kind 2), for ilibrary.ru the work's contents
+     * page or the page a part of a collection starts on (the studio fetches the pages behind it and packs them),
+     * BEQ's and ELG's EPUB as referenced,
      * and for Wikisource its export tool's EPUB of the page and its subpages. A Wikisource page is named whole: a
      * work inside a collection ("Твори/I/Маруся") is that page, and its last part alone ("Маруся") is another page,
      * often a list of works of that name.
@@ -219,6 +223,9 @@ public class TextSources {
             }
             case CatalogRecord.UKRLIB -> {
                 return UKRLIB + "getfile.php?tid=" + source.reference() + "&type=2";
+            }
+            case CatalogRecord.ILIBRARY -> {
+                return ILIBRARY + source.reference() + "/index.html";
             }
             default -> {}
         }
