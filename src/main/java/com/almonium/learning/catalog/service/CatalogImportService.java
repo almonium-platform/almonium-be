@@ -388,10 +388,12 @@ public class CatalogImportService {
     }
 
     /**
-     * Attaches a library's texts to the works they are copies of, by folded title and author surname, as sources of
-     * the library's kind. A text that matches no work is left out: a library rarely records the dates the copyright
+     * Attaches a library's texts to the works they are copies of, by folded title and author, as sources of the
+     * library's kind. The author is the same when the work has one born and dead in the years the library gives,
+     * else by surname. A text that matches no work is left out: a library rarely records the dates the copyright
      * engine needs to make a work of it. A text whose language is not the work's is a translation by translators the
-     * library does not name, which the rights engine judges unknown. Returns how many were attached.
+     * library does not name, which the rights engine judges unknown. A text listed under several titles is attached
+     * once, under the first that names a work. Returns how many were attached.
      */
     static int attachLibraryTexts(List<CatalogRecord> records, List<LibraryCatalogSource.LibraryText> texts) {
         Map<String, List<CatalogRecord>> byTitle = new HashMap<>();
@@ -403,19 +405,20 @@ public class CatalogImportService {
             }
         }
         int attached = 0;
+        Set<String> done = new HashSet<>();
         for (LibraryCatalogSource.LibraryText text : texts) {
             String folded = TitleFolding.fold(TitleFolding.mainTitle(text.title()));
-            if (folded.isEmpty()) {
+            if (folded.isEmpty() || done.contains(text.kind() + " " + text.reference())) {
                 continue;
             }
-            String surname = surname(text.author());
             CatalogRecord match = byTitle.getOrDefault(folded, List.of()).stream()
-                    .filter(candidate -> sameAuthor(candidate, surname))
+                    .filter(candidate -> sameAuthor(candidate, text))
                     .max(Comparator.comparingInt(candidate -> candidate.popularity))
                     .orElse(null);
             if (match == null) {
                 continue;
             }
+            done.add(text.kind() + " " + text.reference());
             boolean translation = match.originalLanguage != null
                     && text.language() != null
                     && !match.originalLanguage.equals(text.language());
@@ -430,6 +433,19 @@ public class CatalogImportService {
     static String surname(String author) {
         String[] words = TitleFolding.fold(author == null ? "" : author).trim().split(" ");
         return words.length == 0 ? "" : words[words.length - 1];
+    }
+
+    /** An author of the work was born and died in the years the library gives, else has the surname it writes. */
+    static boolean sameAuthor(CatalogRecord record, LibraryCatalogSource.LibraryText text) {
+        Integer born = text.authorBirthYear();
+        Integer died = text.authorDeathYear();
+        if (born != null
+                && died != null
+                && record.authors.stream()
+                        .anyMatch(author -> born.equals(author.birthYear()) && died.equals(author.deathYear()))) {
+            return true;
+        }
+        return sameAuthor(record, surname(text.author()));
     }
 
     static boolean sameAuthor(CatalogRecord record, String surname) {

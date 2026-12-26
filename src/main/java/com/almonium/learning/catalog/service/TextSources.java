@@ -174,13 +174,18 @@ public class TextSources {
 
     /**
      * The human page of a source. Gutenberg and Wolne Lektury are referenced by id and slug, Standard Ebooks by its
-     * path, ELTeC by the raw TEI file's address, BEQ and ELG by the EPUB's address; Wikisource by the page's address.
+     * path, ELTeC by the raw TEI file's address (its page is the same file on github.com), BEQ and ELG by the EPUB's
+     * address; Wikisource by the page's address.
      */
     static String pageUrl(SourceRow source) {
         return switch (source.kind()) {
             case CatalogRecord.GUTENBERG -> "https://www.gutenberg.org/ebooks/" + source.reference();
             case CatalogRecord.STANDARD_EBOOKS -> "https://standardebooks.org" + source.reference();
             case CatalogRecord.WOLNE_LEKTURY -> "https://wolnelektury.pl/katalog/lektura/" + source.reference() + "/";
+            case CatalogRecord.ELTEC ->
+                source.reference()
+                        .replace("https://raw.githubusercontent.com/", "https://github.com/")
+                        .replace("/master/", "/blob/master/");
             default -> source.reference();
         };
     }

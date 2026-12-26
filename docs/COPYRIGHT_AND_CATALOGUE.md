@@ -386,8 +386,34 @@ texts, by folded title and author surname, to the works they are copies of
 dates the engine needs): Standard Ebooks (`STANDARD_EBOOKS`, English, read
 from its public listing twelve books a page, referenced by its path) and
 Wolne Lektury (`WOLNE_LEKTURY`, Polish prose from its open API, referenced by
-slug). ELTeC, the Bibliothèque électronique du Québec and Ebooks libres et
-gratuits (`ELTEC`, `BEQ`, `ELG`) are kinds with addresses but no importer yet.
+slug). The Bibliothèque électronique du Québec and Ebooks libres et gratuits
+(`BEQ`, `ELG`) are kinds with addresses but no importer yet.
+
+Since 2026-12-26 it reads ELTeC too (`ELTEC`, the European Literary Text
+Collection, github.com/COST-ELTeC; `EltecCatalogSource`): novels of 1840 to
+1920, a repository for each language, each novel one TEI file that the studio
+fetches as it lies there. The owner asked for it after the Ukrainian and
+Russian Wikisource pages came in copied over and cut short. Each collection
+publishes one table of its novels (`ELTeC-<collection>_metadata.tsv`); a text
+is referenced by its file's address. Only the collections named in
+`app.catalog.eltec-collections` are read, `ukr` so far (49 novels); another is
+added once the studio has read its files whole. Two things differ from the
+other libraries, and hold for any that follows:
+
+- **The author is matched on the years of birth and death** where the library
+  gives them, and by surname only otherwise. The table writes "Франко, Іван"
+  and the catalogue "Ivan Franko", so no Ukrainian novel matched by surname.
+- **A text may be listed under several titles**, the fullest first, and is
+  attached once, under the first that names a work. The table's titles carry
+  what kind of book it is ("Земля. Оповідання", "Чорна рада, хроніка 1663
+  року"), so each is also offered cut at its first sentence, before a bracket
+  and at its first comma.
+
+Of the 49 Ukrainian novels about fifteen name a work the catalogue knows with
+its author (measured against production's search on 2026-12-26: Чорна рада,
+Інститутка, Захар Беркут, Тіні забутих предків, Хіба ревуть воли, Земля,
+Перехресні стежки among them); the rest are works Wikidata does not list, or
+lists with no author, which the rights engine cannot judge.
 
 A work's sources come best first: free before unknown before protected; then a
 file the studio found suspect in shape sinks below the rest; then one

@@ -254,4 +254,44 @@ class CatalogImportServiceTest {
         assertThat(polish.translators()).isEmpty();
         assertThat(polish.reference()).isEqualTo("maly-ksiaze");
     }
+
+    @Test
+    void aLibrarysTextIsAttachedByItsAuthorsYearsWhereTheNameIsInAnotherScript() {
+        CatalogRecord rada =
+                work("Q1", "Чорна рада", new CatalogAuthor("Panteleimon Kulish", "Q2", 1819, 1897, false, null));
+        CatalogRecord namesake =
+                work("Q3", "Чорна рада", new CatalogAuthor("Somebody Else", "Q4", 1900, 1980, false, null));
+        String file =
+                "https://raw.githubusercontent.com/COST-ELTeC/ELTeC-ukr/master/level1/UKR18571_KulishChornaRada.xml";
+        var texts = List.of(
+                new LibraryCatalogSource.LibraryText(
+                        "ELTEC", file, "Чорна рада, хроніка 1663 року", "Пантелеймон Куліш", "uk", 1819, 1897),
+                new LibraryCatalogSource.LibraryText(
+                        "ELTEC", file, "Чорна рада", "Пантелеймон Куліш", "uk", 1819, 1897),
+                // the same file again under a title that also names the work: attached once
+                new LibraryCatalogSource.LibraryText(
+                        "ELTEC", file, "Чорна рада.", "Пантелеймон Куліш", "uk", 1819, 1897),
+                // the right title, an author of other years and another script: nobody's
+                new LibraryCatalogSource.LibraryText(
+                        "ELTEC", file.replace("Kulish", "Other"), "Чорна рада", "Інший Автор", "uk", 1850, 1910));
+
+        int attached = CatalogImportService.attachLibraryTexts(List.of(rada, namesake), texts);
+
+        assertThat(attached).isEqualTo(1);
+        assertThat(rada.sources).hasSize(1);
+        assertThat(rada.sources.getFirst().reference()).isEqualTo(file);
+        assertThat(rada.sources.getFirst().label()).isEqualTo("Чорна рада");
+        assertThat(rada.sources.getFirst().translation()).isFalse();
+        assertThat(namesake.sources).isEmpty();
+    }
+
+    private static CatalogRecord work(String wikidataId, String title, CatalogAuthor author) {
+        CatalogRecord record = new CatalogRecord();
+        record.wikidataId = wikidataId;
+        record.title = title;
+        record.originalLanguage = "uk";
+        record.authors.add(author);
+        record.addTitle(title, "uk");
+        return record;
+    }
 }

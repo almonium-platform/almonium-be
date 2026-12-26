@@ -45,7 +45,7 @@ public class LiveBookService {
     static final String WIKISOURCE = "WIKISOURCE";
 
     /** The libraries whose files this deployment's processor fetches. */
-    static final Set<String> FETCHED = Set.of("GUTENBERG", "STANDARD_EBOOKS", "WOLNE_LEKTURY", WIKISOURCE);
+    static final Set<String> FETCHED = Set.of("GUTENBERG", "STANDARD_EBOOKS", "WOLNE_LEKTURY", "ELTEC", WIKISOURCE);
 
     /** How many other texts stand by for one whose library cannot be had; the processor takes five at most. */
     static final int FALLBACKS = 3;

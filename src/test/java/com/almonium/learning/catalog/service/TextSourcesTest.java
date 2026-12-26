@@ -163,6 +163,17 @@ class TextSourcesTest {
     }
 
     @Test
+    void anEltecNovelIsFetchedAsItsFileAndShownOnGithub() {
+        String file = "https://raw.githubusercontent.com/COST-ELTeC/ELTeC-ukr/master/level1/"
+                + "UKR18831_FrankoZakharBerkut.xml";
+        SourceRow row = source("ELTEC", "uk", file, false);
+        assertThat(TextSources.downloadUrl(row)).isEqualTo(file);
+        assertThat(TextSources.pageUrl(row))
+                .isEqualTo("https://github.com/COST-ELTeC/ELTeC-ukr/blob/master/level1/"
+                        + "UKR18831_FrankoZakharBerkut.xml");
+    }
+
+    @Test
     void theOptionsMarkTheFirstFreeTextAsTheDefaultAndListProtectedOnesToo() {
         CatalogWork work = warAndPeace();
         work.setOriginalLanguage("ru");

@@ -51,7 +51,8 @@ class LiveBookServiceTest {
     TextSourceView standard = text("STANDARD_EBOOKS", "en", false, RightsStatus.FREE);
     TextSourceView gutenberg = text("GUTENBERG", "en", false, RightsStatus.FREE);
     TextSourceView german = text("GUTENBERG", "de", true, RightsStatus.FREE);
-    TextSourceView eltec = text("ELTEC", "en", false, RightsStatus.FREE);
+    // a library whose files the processor does not fetch
+    TextSourceView quebec = text("BEQ", "en", false, RightsStatus.FREE);
     TextSourceView unknown = text("GUTENBERG", "en", false, RightsStatus.UNKNOWN);
 
     @BeforeEach
@@ -65,7 +66,7 @@ class LiveBookServiceTest {
         when(works.findById(work.getId())).thenReturn(Optional.of(work));
         // the catalogue's order: a page about the work first, here, to show that a ready file is preferred
         when(sources.forWork(work.getId()))
-                .thenReturn(List.of(wikisource, eltec, standard, unknown, gutenberg, german));
+                .thenReturn(List.of(wikisource, quebec, standard, unknown, gutenberg, german));
         when(readerLocation.country()).thenReturn("DE");
         when(unlockDates.in(any(), any())).thenReturn(new UnlockDates.Unlock("DE", RightsStatus.FREE, null, null));
         when(preparations.find(any(), any())).thenReturn(Optional.empty());
@@ -124,7 +125,7 @@ class LiveBookServiceTest {
 
         assertThat(book.state()).isEqualTo(LiveBook.State.ARRIVING);
         // a text whose rights are not settled, or one the processor cannot fetch, is not opened on a reader's word
-        for (TextSourceView refused : List.of(unknown, eltec)) {
+        for (TextSourceView refused : List.of(unknown, quebec)) {
             assertThatThrownBy(() -> service.open(reader, new LiveBookRequest(work.getId(), refused.downloadUrl())))
                     .isInstanceOf(ResourceConflictException.class);
         }
@@ -203,8 +204,14 @@ class LiveBookServiceTest {
     }
 
     @Test
+    void anEltecNovelIsATextTheProcessorFetches() {
+        TextSourceView novel = text("ELTEC", "uk", false, RightsStatus.FREE);
+        assertThat(LiveBookService.originals(List.of(quebec, novel))).containsExactly(novel);
+    }
+
+    @Test
     void aWorkWithNoFreeTextToFetchOrNoYearIsLeftToBeWanted() {
-        when(sources.forWork(work.getId())).thenReturn(List.of(eltec, unknown, german));
+        when(sources.forWork(work.getId())).thenReturn(List.of(quebec, unknown, german));
         assertThatThrownBy(() -> service.open(reader, new LiveBookRequest(work.getId(), null)))
                 .isInstanceOfSatisfying(
                         LiveBookRefusal.class,
