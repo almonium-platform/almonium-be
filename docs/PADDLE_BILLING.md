@@ -48,9 +48,10 @@ country prices and not left to the base amount, so a change of the base amount
 does not reach them; change both.
 
 After Paddle's 5% + $0.50 and the tax inside the price, $5 nets about $4.25 in
-the United States and about $3.45 in Germany (19% VAT), and $3 about $1.85 in
-Ukraine (20% VAT). Paddle states separate, unpublished fees for items under
-$10; ask them before relying on these figures.
+an American state with no sales tax on it, about $3.87 where the tax is 8.25%
+(Texas at its highest), and about $3.45 in Germany (19% VAT); $3 nets about
+$1.85 in Ukraine (20% VAT). Paddle states separate, unpublished fees for items
+under $10; ask them before relying on these figures.
 
 Because the price differs by country, a client must show the visitor the price
 Paddle will charge them, not the base amount: `/public/billing/config` carries
@@ -91,14 +92,17 @@ per-region complexity to a twenty-slot promise that will never be material.
 
 ### Tax
 
-Set the account tax setting to **prices include tax**, and leave every price on
-**account default** so there is one lever rather than four. Displayed prices are
-final: the number on the page is the number charged, in every country.
+Every price is set to **Includes tax** (`tax_mode: internal`) on the price
+itself, in both accounts. Displayed prices are final: the number on the page is
+the number charged, in every country and every American state. The tax comes
+out of the price; Paddle, the seller of record, pays it over.
 
-Do not use "automatic based on location". It adds tax on top of the price in the
-United States, which would make the displayed amount wrong in the market the
-base price is built for, and it would double-count the VAT that the EU band
-already absorbs.
+Do not use "Automatic based on location", which is what Paddle's form selects
+for a new price. It adds sales tax on top of the price in the United States
+and Canada, so a reader shown $5 would be charged about $5.40 in Texas, and it
+would double-count the VAT that the EU band already absorbs. All five prices
+in each account were found on that setting on 26 December 2026 and changed
+that day; check the "Sales tax" field whenever a price is created.
 
 What that costs, per subscription, at Paddle's standard 5% + $0.50:
 
