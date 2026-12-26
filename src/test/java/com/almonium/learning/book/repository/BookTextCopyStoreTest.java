@@ -42,6 +42,21 @@ class BookTextCopyStoreTest {
     }
 
     @Test
+    void aPageStudioSaidToKeepStaysAndIsNotAskedForAgainAtOnce() {
+        assertThat(store.holds(ALONE)).isFalse();
+        store.save(ALONE, page("let out"), NOON.minusSeconds(600));
+        assertThat(store.holds(ALONE)).isTrue();
+        assertThat(store.holds(PAIR)).isFalse();
+
+        store.kept(ALONE, NOON);
+
+        var kept = store.find(ALONE).orElseThrow();
+        assertThat(new String(kept.text().html(), StandardCharsets.UTF_8)).isEqualTo("let out");
+        assertThat(kept.checkedAt()).isEqualTo(NOON);
+        assertThat(store.changedAt().get("kidnapped-en")).isEqualTo(NOON.minusSeconds(600));
+    }
+
+    @Test
     void keepsTheLatestPageOfEachEditionAndPair() {
         store.save(ALONE, page("old"), NOON.minusSeconds(60));
         store.save(ALONE, page("„neu“"), NOON);

@@ -58,19 +58,46 @@ class BookTextCopiesTest {
     @Test
     void servesAnOldCopyAtOnceAndKeepsItWhenStudioIsAway() {
         when(store.find(ALONE)).thenReturn(Optional.of(new Copy(KEPT, Instant.EPOCH)));
-        when(studio.textFor("emma")).thenThrow(new ResourceAccessException("Read timed out"));
+        when(store.holds(ALONE)).thenReturn(true);
+        when(studio.newerTextFor("emma")).thenThrow(new ResourceAccessException("Read timed out"));
 
         assertThat(copies.textFor("emma")).isSameAs(KEPT);
-        verify(studio, timeout(SOON)).textFor("emma");
+        verify(studio, timeout(SOON)).newerTextFor("emma");
         copies.stop();
         verify(store, never()).save(any(), any(), any());
+        verify(store, never()).kept(any(), any());
         verify(store, never()).delete(any());
+    }
+
+    @Test
+    void keepsThePageItHoldsWhileStudioHoldsTheNewWordingBack() {
+        when(store.find(ALONE)).thenReturn(Optional.of(new Copy(KEPT, Instant.EPOCH)));
+        when(store.holds(ALONE)).thenReturn(true);
+        when(studio.newerTextFor("emma")).thenReturn(Optional.empty());
+
+        assertThat(copies.textFor("emma")).isSameAs(KEPT);
+        verify(store, timeout(SOON)).kept(eq(ALONE), any());
+        copies.stop();
+        verify(store, never()).save(any(), any(), any());
+        verify(studio, never()).textFor(any());
+    }
+
+    @Test
+    void takesTheNewerPageOnceStudioLetsItOut() {
+        when(store.find(PAIR)).thenReturn(Optional.of(new Copy(KEPT, Instant.EPOCH)));
+        when(store.holds(PAIR)).thenReturn(true);
+        when(studio.newerParallelTextFor("emma", "emma-de")).thenReturn(Optional.of("newer".getBytes()));
+
+        copies.parallelTextFor("emma", "emma-de");
+        verify(store, timeout(SOON)).save(eq(PAIR), any(), any());
+        verify(store, never()).kept(any(), any());
     }
 
     @Test
     void dropsAParallelPageThatStudioNoLongerPairs() {
         when(store.find(PAIR)).thenReturn(Optional.of(new Copy(KEPT, Instant.EPOCH)));
-        when(studio.parallelTextFor("emma", "emma-de")).thenThrow(new EntityNotFoundException("no pair"));
+        when(store.holds(PAIR)).thenReturn(true);
+        when(studio.newerParallelTextFor("emma", "emma-de")).thenThrow(new EntityNotFoundException("no pair"));
 
         copies.parallelTextFor("emma", "emma-de");
         verify(store, timeout(SOON)).delete(PAIR);
@@ -79,8 +106,9 @@ class BookTextCopiesTest {
     @Test
     void aCorrectionReplacesEveryPageTheEditionIsOn() {
         when(store.markDue("emma")).thenReturn(List.of(ALONE, PAIR));
-        when(studio.textFor("emma")).thenReturn("a".getBytes());
-        when(studio.parallelTextFor("emma", "emma-de")).thenReturn("b".getBytes());
+        when(store.holds(any())).thenReturn(true);
+        when(studio.newerTextFor("emma")).thenReturn(Optional.of("a".getBytes()));
+        when(studio.newerParallelTextFor("emma", "emma-de")).thenReturn(Optional.of("b".getBytes()));
 
         copies.publicationChanged(new BookPublicationChanged("emma", false));
         verify(store, timeout(SOON)).save(eq(ALONE), any(), any());

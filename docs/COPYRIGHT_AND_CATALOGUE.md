@@ -224,6 +224,18 @@ each one daily. The browser may keep a page but must ask before using it
 (`ETag`, `no-cache`), so an unchanged book answers 304 without a body and a
 withdrawn one stops opening. The rows hold nothing original: delete them freely.
 
+**Studio may tell the backend to keep the page it holds** (26 December 2026). A
+published level is corrected in place, and until that day every rewritten
+paragraph reached readers as it was written, before the meaning check had read
+it. A refresh of a page the backend already holds now asks with `kept=1`
+(`PublishedBookContentService.newerTextFor`, `newerParallelTextFor`). Studio
+answers 304 while the level's rewritten paragraphs are unread by its check or a
+serious finding is open (studio `publishing/gate.py`, `text_held`), and
+`BookTextCopies` keeps the stored page and notes that it asked. A page the
+backend does not hold yet is asked for without `kept` and is always given the
+text as it stands, because nothing older exists. Deleting a held level's row
+therefore lets its newest wording through.
+
 ## Searching the shelf
 
 The public and learner shelves include `otherTitles` from published editions of

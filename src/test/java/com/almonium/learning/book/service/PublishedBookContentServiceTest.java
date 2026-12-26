@@ -207,6 +207,34 @@ class PublishedBookContentServiceTest {
     }
 
     @Test
+    void aPageStudioHoldsBackIsKeptAndALetOutOneIsRendered() throws Exception {
+        // Studio answers 304 with no body while a level's rewritten paragraphs are unchecked
+        when(restTemplate.getForObject(
+                        eq("https://books.example/api/v1/public/editions/{slug}/blocks/?kept=1"),
+                        eq(JsonNode[].class),
+                        any(Object[].class)))
+                .thenReturn(null);
+        when(restTemplate.getForObject(
+                        eq("https://books.example/api/v1/public/editions/{slug}/parallel/{otherSlug}/?kept=1"),
+                        eq(JsonNode.class),
+                        any(Object[].class)))
+                .thenReturn(null);
+        assertThat(service.newerTextFor("island-en-b2")).isEmpty();
+        assertThat(service.newerParallelTextFor("island-en", "island-en-b2")).isEmpty();
+
+        when(restTemplate.getForObject(
+                        eq("https://books.example/api/v1/public/editions/{slug}/blocks/?kept=1"),
+                        eq(JsonNode[].class),
+                        any(Object[].class)))
+                .thenReturn(objectMapper.readValue("""
+                        [{"chapter":1,"chapter_title":"One","block_type":"paragraph","text":"Read and let out."}]
+                        """, JsonNode[].class));
+        assertThat(service.newerTextFor("island-en-b2"))
+                .hasValueSatisfying(html ->
+                        assertThat(new String(html, StandardCharsets.UTF_8)).contains("Read and let out."));
+    }
+
+    @Test
     void rendersEscapedBlocksFromProcessorStorage() throws Exception {
         JsonNode[] blocks = objectMapper.readValue("""
                 [{"chapter":1,"chapter_title":"One & <Two>","block_type":"heading","text":"One & <Two>"},

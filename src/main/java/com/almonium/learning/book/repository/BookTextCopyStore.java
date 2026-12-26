@@ -66,6 +66,21 @@ public class BookTextCopyStore {
                         .addValue("asked", Timestamp.from(askedAt)));
     }
 
+    public boolean holds(Key key) {
+        return Boolean.TRUE.equals(jdbc.queryForObject("""
+                select exists (select 1 from book_text_copy
+                where edition_slug = :edition and companion_slug = :companion)
+                """, params(key), Boolean.class));
+    }
+
+    /** Studio was asked at {@code askedAt} and said the page we hold is the one to keep. */
+    public void kept(Key key, Instant askedAt) {
+        jdbc.update("""
+                update book_text_copy set checked_at = :asked
+                where edition_slug = :edition and companion_slug = :companion
+                """, params(key).addValue("asked", Timestamp.from(askedAt)));
+    }
+
     /** When the text of each edition on its own last changed, for the editions we keep a page of. */
     public Map<String, Instant> changedAt() {
         Map<String, Instant> changed = new HashMap<>();

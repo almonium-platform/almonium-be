@@ -9,6 +9,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ExecutorService;
@@ -183,6 +184,19 @@ public class PublishedBookContentService {
         return renderBlocks(blocks);
     }
 
+    /**
+     * The page as Studio has it now, for a caller that already holds one; empty when the one it holds is to be kept.
+     *
+     * <p>Studio answers 304 to {@code kept=1} while the text of a published level is held back: paragraphs were
+     * rewritten and its meaning check has not read them, or found something serious in them. The page we hold is then
+     * the last one that was let out. A caller with no page asks {@link #textFor}, which is always given the text.
+     */
+    public Optional<byte[]> newerTextFor(String editionSlug) {
+        JsonNode[] blocks = restTemplate.getForObject(
+                studioUrl + "/public/editions/{slug}/blocks/?kept=1", JsonNode[].class, editionSlug);
+        return Optional.ofNullable(blocks).map(this::renderBlocks);
+    }
+
     public byte[] privateTextFor(UUID importId, UUID ownerId) {
         JsonNode[] blocks = processorClient.privateImport(importId, ownerId, "blocks/", JsonNode[].class);
         if (blocks == null) {
@@ -242,6 +256,25 @@ public class PublishedBookContentService {
         } catch (HttpClientErrorException.NotFound unavailable) {
             throw new EntityNotFoundException("These editions do not have a published, compatible parallel text");
         }
+        return renderParallel(payload);
+    }
+
+    /** {@link #newerTextFor} for a parallel page: kept when either of its editions is held back. */
+    public Optional<byte[]> newerParallelTextFor(String primarySlug, String secondarySlug) {
+        JsonNode payload;
+        try {
+            payload = restTemplate.getForObject(
+                    studioUrl + "/public/editions/{slug}/parallel/{otherSlug}/?kept=1",
+                    JsonNode.class,
+                    primarySlug,
+                    secondarySlug);
+        } catch (HttpClientErrorException.NotFound unavailable) {
+            throw new EntityNotFoundException("These editions do not have a published, compatible parallel text");
+        }
+        return Optional.ofNullable(payload).map(this::renderParallel);
+    }
+
+    private byte[] renderParallel(JsonNode payload) {
         if (payload == null || !payload.path("blocks").isArray()) {
             throw new IllegalStateException("Published editions have no aligned content");
         }

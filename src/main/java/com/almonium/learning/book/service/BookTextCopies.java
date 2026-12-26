@@ -23,6 +23,10 @@ import org.springframework.transaction.event.TransactionalEventListener;
  * book changed, and when somebody opens a page last checked more than {@link #CHECK_AFTER} ago, because Studio also
  * adds word meanings and characters without announcing them. Whether a reader may open the book at all is decided
  * before this is asked, from our own records.
+ *
+ * <p>Studio may answer that the page we hold is the one to keep (26 December 2026): a published level whose
+ * paragraphs were rewritten is held back until its meaning check has read them and found nothing serious. The stored
+ * page is then the last one that was let out, and it stays.
  */
 @Slf4j
 @Service
@@ -79,7 +83,17 @@ public class BookTextCopies {
 
     private void refresh(Key key) {
         try {
-            fetch(key);
+            if (!store.holds(key)) {
+                fetch(key);
+                return;
+            }
+            Instant askedAt = Instant.now();
+            var newer = key.isPair()
+                    ? studio.newerParallelTextFor(key.edition(), key.companion())
+                    : studio.newerTextFor(key.edition());
+            // Studio holds a level's rewritten paragraphs back until their check has read them: ours is the page
+            if (newer.isPresent()) store.save(key, BookText.of(newer.get()), askedAt);
+            else store.kept(key, askedAt);
         } catch (EntityNotFoundException noLongerAPair) {
             store.delete(key);
         }
