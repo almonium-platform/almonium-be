@@ -106,6 +106,21 @@ class CatalogStoreTest {
         dracula.setEditionType("original");
         entityManager.persist(dracula);
         entityManager.flush();
+        // the renamed book's old row is still there, withdrawn
+        Book renamed = new Book();
+        renamed.setEditionSlug("book-28-ru-original");
+        renamed.setWorkSlug("book-28");
+        renamed.setSourceHash("b".repeat(64));
+        renamed.setTitle("Преступление и наказание");
+        renamed.setAuthor("Fyodor Dostoevsky");
+        renamed.setPublicationYear(1866);
+        renamed.setLanguage(Language.RU);
+        renamed.setOriginalLanguage(Language.RU);
+        renamed.setCefrLevel(CEFR.C1);
+        renamed.setEditionType("original");
+        renamed.setWithdrawnAt(Instant.now());
+        entityManager.persist(renamed);
+        entityManager.flush();
 
         assertThat(store.unlinkWorkSlugsOffTheShelf()).isEqualTo(1);
 
