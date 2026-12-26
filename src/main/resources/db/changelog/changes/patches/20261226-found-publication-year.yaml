@@ -1,0 +1,15 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261226-found-publication-year
+      author: claude
+      comment: >-
+        The year of first publication the studio found for a work Wikidata gives none, kept
+        apart from publication_year so a catalogue import, which rewrites that column, puts
+        it back while Wikidata still has no year of its own.
+      changes:
+        - addColumn:
+            tableName: catalog_work
+            columns:
+              - column:
+                  name: found_publication_year
+                  type: integer

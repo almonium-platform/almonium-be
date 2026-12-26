@@ -82,6 +82,43 @@ class CatalogStoreTest {
     }
 
     @Test
+    void anImportKeepsTheYearTheStudioFoundUntilWikidataHasOne() {
+        WorkRow thiel = works.stream()
+                .filter(row -> row.title().equals("Bahnwärter Thiel"))
+                .findFirst()
+                .orElseThrow();
+        jdbc.update(
+                "update catalog_work set publication_year = 1888, found_publication_year = 1888 where id = ?",
+                thiel.id());
+
+        store.upsertWorks(List.of(withYear(thiel, null)), Instant.now());
+        assertThat(yearOf(thiel)).isEqualTo(1888);
+
+        store.upsertWorks(List.of(withYear(thiel, 1887)), Instant.now());
+        assertThat(yearOf(thiel)).isEqualTo(1887);
+    }
+
+    Integer yearOf(WorkRow row) {
+        return jdbc.queryForObject("select publication_year from catalog_work where id = ?", Integer.class, row.id());
+    }
+
+    static WorkRow withYear(WorkRow row, Integer year) {
+        return new WorkRow(
+                row.id(),
+                row.wikidataId(),
+                null,
+                row.title(),
+                null,
+                null,
+                year,
+                row.authorDisplay(),
+                row.authors(),
+                row.popularity(),
+                row.productionStatus(),
+                null);
+    }
+
+    @Test
     void anExactTitleComesFirstThenTheBetterKnownWork() {
         assertThat(search("dracula")).startsWith("Dracula", "Bram Stoker's Dracula");
         assertThat(search("dracula stoker").getFirst()).isEqualTo("Dracula");

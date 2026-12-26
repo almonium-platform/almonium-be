@@ -40,6 +40,34 @@ Three pieces implement this:
    lacks. Texts nothing matches become their own works (one per title and first
    author), with popularity 0.
 
+### A year the studio found, and an import without a browser (26 December 2026)
+
+Wikidata gives no year for 232,673 of the 370,754 works (63%), and a work
+without one cannot go to the shelf (`FactoryService.shelve`, `LiveBookService`).
+The year is not guessed for the whole catalogue. The studio asks two models
+for it only for a book it is bringing in, and tells the catalogue:
+`POST /internal/books/catalog/years`, signed like a publication, body
+`{catalogWorkId, publicationYear}`, answer `{publicationYear, taken}`
+(`CatalogYears`).
+
+- The catalogue's own year wins: a work that has one answers it with
+  `taken: false` and nothing changes.
+- The year must fit the authors' lives, or the call answers 409 with the
+  reason: not before the first-born author was 10 (`YOUNGEST_AUTHOR`), not
+  more than 50 years after the last death (`LONGEST_AFTER_DEATH`), not in the
+  future. A year outside them is usually another edition, a translation or a
+  film.
+- It is kept in `catalog_work.found_publication_year` as well as in
+  `publication_year`. An import rewrites `publication_year`; while Wikidata
+  still has none it puts the found year back, and once Wikidata has one, that
+  wins. The work's production status is worked out again at once.
+
+`POST /internal/books/catalog/import` (empty JSON body, signed the same way)
+starts a catalogue import, as the /ops button does, and
+`POST /internal/books/catalog/import/last` answers how the last one went. The
+studio's `catalogue_import` command calls them, so an import can be started
+from a shell on the studio's server with no operator session.
+
 QLever quirk: comparing `wikibase:sitelinks` directly drops every row;
 `BIND(?links + 0 AS ?n) FILTER(?n > 0)` works.
 

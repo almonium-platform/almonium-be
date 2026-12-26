@@ -113,6 +113,7 @@ public class WebSecurityConfig {
                                 PathPatternRequestMatcher.withDefaults().matcher("/internal/studio/discover-demand"),
                                 PathPatternRequestMatcher.withDefaults().matcher("/internal/books/sources/shape"),
                                 PathPatternRequestMatcher.withDefaults().matcher("/internal/books/factory/**"),
+                                PathPatternRequestMatcher.withDefaults().matcher("/internal/books/catalog/**"),
                                 PathPatternRequestMatcher.withDefaults().matcher("/internal/books/pitches"),
                                 PathPatternRequestMatcher.withDefaults().matcher("/internal/covers/**"),
                                 PathPatternRequestMatcher.withDefaults().matcher("/actuator/**"),
@@ -130,6 +131,7 @@ public class WebSecurityConfig {
                                 "/internal/studio/discover-demand",
                                 "/internal/books/sources/shape",
                                 "/internal/books/factory/**",
+                                "/internal/books/catalog/**",
                                 "/internal/books/pitches",
                                 "/internal/covers/**")
                         .permitAll()

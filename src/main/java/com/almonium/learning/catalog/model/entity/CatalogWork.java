@@ -45,6 +45,13 @@ public class CatalogWork {
     String originalTitle;
     String originalLanguage;
     Integer publicationYear;
+
+    /**
+     * The year the studio found when Wikidata gave none ({@code CatalogYears}). {@code publicationYear} holds it
+     * too; an import, which rewrites that column, puts it back from here until Wikidata has a year of its own.
+     */
+    Integer foundPublicationYear;
+
     String authorDisplay;
 
     @JdbcTypeCode(SqlTypes.JSON)
