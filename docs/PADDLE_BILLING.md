@@ -26,7 +26,7 @@ A second product, `Almonium Edition`, has one price that is not recurring:
 
 | Application key | Base amount | Billing cycle | Quantity |
 | --- | ---: | --- | --- |
-| `edition` | $4.99 | none (one-time) | 1 to 1 |
+| `edition` | $5 | none (one-time) | 1 to 1 |
 
 A reader pays it once to have a missing translation of a book made now. The
 edition joins the shelf for everyone; the payment decides only that it is made
@@ -35,14 +35,22 @@ on the one price, like the public Premium prices:
 
 | Band | Price | Countries |
 | --- | ---: | --- |
-| United States and anywhere unlisted | $4.99 | |
-| European Union and United Kingdom | $5.99 | the 27 members and the United Kingdom |
-| Discount band | $2.99 | Ukraine, Moldova, Georgia, Armenia, Kazakhstan, Serbia, Bosnia and Herzegovina, North Macedonia, Albania, Montenegro, Turkey, Mexico, Brazil, Argentina, Colombia, Chile, Peru, Ecuador, Uruguay, Paraguay, Bolivia, Indonesia, Philippines, Vietnam, Thailand, Malaysia |
+| United States and anywhere unlisted | $5 | |
+| European Union and United Kingdom | $5 | the 27 members and the United Kingdom, each written out as its own country price |
+| Discount band | $3 | Ukraine, Moldova, Georgia, Armenia, Kazakhstan, Serbia, Bosnia and Herzegovina, North Macedonia, Albania, Montenegro, Turkey, Mexico, Brazil, Argentina, Colombia, Chile, Peru, Ecuador, Uruguay, Paraguay, Bolivia, Indonesia, Philippines, Vietnam, Thailand, Malaysia |
 
-After Paddle's 5% + $0.50 and the tax inside the price, $4.99 nets about $4.24
-in the United States, $5.99 about $4.23 in Germany (19% VAT) and $2.99 about
-$1.84 in Ukraine (20% VAT). Paddle states separate, unpublished fees for items
-under $10; ask them before relying on these figures.
+The amounts are round on purpose, like Premium's: no price here ends in .99.
+The United States and the European Union pay the same $5 (the owner, 26
+December 2026). Unlike Premium's $14, the European price does not rise to
+absorb VAT: tax differs by member state and by American state, and one number
+is simpler to say than two. The 28 European rows are stored as explicit $5
+country prices and not left to the base amount, so a change of the base amount
+does not reach them; change both.
+
+After Paddle's 5% + $0.50 and the tax inside the price, $5 nets about $4.25 in
+the United States and about $3.45 in Germany (19% VAT), and $3 about $1.85 in
+Ukraine (20% VAT). Paddle states separate, unpublished fees for items under
+$10; ask them before relying on these figures.
 
 Because the price differs by country, a client must show the visitor the price
 Paddle will charge them, not the base amount: `/public/billing/config` carries

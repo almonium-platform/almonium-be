@@ -164,9 +164,9 @@ a natural boundary rather than a punishment.
 ## One edition, paid once
 
 Decided 26 December 2026. A reader who wants one book in one language, and no
-subscription, may pay once to have that missing translation made now: $4.99 in
-the United States and anywhere unlisted, $5.99 in the European Union and the
-United Kingdom, $2.99 in the discount band (`PADDLE_BILLING.md`, "One edition,
+subscription, may pay once to have that missing translation made now: $5 in
+the United States, the European Union, the United Kingdom and anywhere
+unlisted, $3 in the discount band (`PADDLE_BILLING.md`, "One edition,
 made on request").
 
 It follows the rule at the top. The cost of making an edition is paid once and
