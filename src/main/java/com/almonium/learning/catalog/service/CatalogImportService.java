@@ -538,8 +538,15 @@ public class CatalogImportService {
         return rows;
     }
 
-    /** Points every shelf work not yet linked at the catalogue work it is an edition of. Returns how many were linked. */
+    /**
+     * Points every shelf work not yet linked at the catalogue work it is an edition of, after clearing the links
+     * to works no book goes by any more. Returns how many were linked.
+     */
     int linkShelf() {
+        int cleared = store.unlinkWorkSlugsOffTheShelf();
+        if (cleared > 0) {
+            log.info("Cleared {} catalogue links to works that left the shelf or changed address", cleared);
+        }
         int linked = 0;
         Set<String> done = new HashSet<>();
         for (Book book : bookRepository.findAll()) {

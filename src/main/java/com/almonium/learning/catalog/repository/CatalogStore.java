@@ -475,6 +475,19 @@ public class CatalogStore {
         jdbc.update("update catalog_work set work_slug = null where work_slug = ?", workSlug);
     }
 
+    /**
+     * Clears every link to a shelf work that no book goes by any more: one taken down, or one whose address
+     * changed. Such a link made the work look off the shelf and kept the book under its new address from being
+     * linked. Returns how many were cleared.
+     */
+    public int unlinkWorkSlugsOffTheShelf() {
+        return jdbc.update("""
+                update catalog_work set work_slug = null
+                where work_slug is not null
+                  and not exists (select 1 from book where book.work_slug = catalog_work.work_slug)
+                """);
+    }
+
     public boolean isLinked(String workSlug) {
         Integer count =
                 jdbc.queryForObject("select count(*) from catalog_work where work_slug = ?", Integer.class, workSlug);

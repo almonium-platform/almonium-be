@@ -2,7 +2,10 @@ package com.almonium.learning.catalog.repository;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.almonium.analyzer.analyzer.model.enums.CEFR;
+import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.config.PostgresContainer;
+import com.almonium.learning.book.model.entity.Book;
 import com.almonium.learning.catalog.model.CatalogAuthor;
 import com.almonium.learning.catalog.repository.CatalogStore.Hit;
 import com.almonium.learning.catalog.repository.CatalogStore.TitleRow;
@@ -10,6 +13,7 @@ import com.almonium.learning.catalog.repository.CatalogStore.WorkRow;
 import com.almonium.learning.catalog.service.TitleFolding;
 import com.almonium.learning.rights.engine.CountryTerms;
 import com.almonium.learning.rights.model.RightsStatus;
+import jakarta.persistence.EntityManager;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -29,6 +33,9 @@ import tools.jackson.databind.ObjectMapper;
 class CatalogStoreTest {
     @Autowired
     JdbcTemplate jdbc;
+
+    @Autowired
+    EntityManager entityManager;
 
     CatalogStore store;
     final List<WorkRow> works = new ArrayList<>();
@@ -79,6 +86,31 @@ class CatalogStoreTest {
         return store.search(TitleFolding.fold(query), 10).stream()
                 .map(Hit::title)
                 .toList();
+    }
+
+    @Test
+    void aLinkToAWorkNoBookGoesByAnyMoreIsCleared() {
+        // "book-28" was the address of a book since renamed; "dracula" has a book on the shelf
+        jdbc.update("update catalog_work set work_slug = 'book-28' where title = 'Bahnwärter Thiel'");
+        jdbc.update("update catalog_work set work_slug = 'dracula' where title = 'Dracula'");
+        Book dracula = new Book();
+        dracula.setEditionSlug("dracula-en-original");
+        dracula.setWorkSlug("dracula");
+        dracula.setSourceHash("a".repeat(64));
+        dracula.setTitle("Dracula");
+        dracula.setAuthor("Bram Stoker");
+        dracula.setPublicationYear(1897);
+        dracula.setLanguage(Language.EN);
+        dracula.setOriginalLanguage(Language.EN);
+        dracula.setCefrLevel(CEFR.C1);
+        dracula.setEditionType("original");
+        entityManager.persist(dracula);
+        entityManager.flush();
+
+        assertThat(store.unlinkWorkSlugsOffTheShelf()).isEqualTo(1);
+
+        assertThat(store.isLinked("dracula")).isTrue();
+        assertThat(store.isLinked("book-28")).isFalse();
     }
 
     @Test
