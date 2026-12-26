@@ -152,7 +152,18 @@ death" and who died in 1930–1953. For such an author with no recorded
 rehabilitation year, the engine lets the rehabilitation be any year up to
 1991, so their works come out unknown, not free, in Ukraine and Russia:
 production goes ahead (unknown passes) but the processor records why, and
-/ops can pin the year with an override. Other countries are unaffected.
+/ops can allow or block the work country by country. Other countries are
+unaffected.
+
+Since 2026-12-26 the years that are known are a table in this repository,
+`src/main/resources/catalog/rehabilitations.tsv` (`Rehabilitations`): an
+author's Wikidata id and the year. The import gives the year to every work of
+that author, so the engine answers exactly: Pidmohylny's Місто is protected
+in Ukraine to the end of 2026 and free on 1 January 2027, where without the
+year it stayed unknown until 2062. A year too early would publish a book
+before it is free, so a line is added only from a source that states the
+year; the table holds Pidmohylny alone so far. It takes effect at the next
+catalogue import.
 
 Known gaps, handled by /ops overrides rather than by the table: human
 translators' own rights (the catalogue models works, not editions), exact

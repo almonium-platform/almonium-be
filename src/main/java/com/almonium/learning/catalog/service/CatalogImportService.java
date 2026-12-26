@@ -252,7 +252,7 @@ public class CatalogImportService {
                             person.birthYear(),
                             person.deathYear(),
                             person.diedForFrance(),
-                            null,
+                            Rehabilitations.yearOf(person.id()),
                             person.repressed()));
                 }
             }
@@ -272,7 +272,7 @@ public class CatalogImportService {
                                 person.birthYear(),
                                 person.deathYear(),
                                 person.diedForFrance(),
-                                null,
+                                Rehabilitations.yearOf(person.id()),
                                 person.repressed()))
                         .toList();
                 // A page in another language than the work's (or when the work's is not recorded) is a translation.
