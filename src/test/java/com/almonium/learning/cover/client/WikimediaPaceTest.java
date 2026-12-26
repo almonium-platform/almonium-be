@@ -72,6 +72,33 @@ class WikimediaPaceTest {
     }
 
     @Test
+    void aRefusalOfThisServiceIsWaitedOutWithTheLineHeldAndABusyAnswerWithItFree() {
+        List<Boolean> heldWhileWaiting = new ArrayList<>();
+        WikimediaPace[] made = new WikimediaPace[1];
+        made[0] = new WikimediaPace(time -> heldWhileWaiting.add(made[0].lineHeld()), now::get, Duration.ZERO);
+        AtomicInteger asked = new AtomicInteger();
+
+        made[0].ask(() -> {
+            if (asked.incrementAndGet() == 1) {
+                throw tooManyRequests("12");
+            }
+            return "answered";
+        });
+        asked.set(0);
+        made[0].ask(() -> {
+            if (asked.incrementAndGet() == 1) {
+                throw new WikimediaBusyException("search is too busy", WikimediaPace.COME_BACK);
+            }
+            return "answered";
+        });
+
+        // the refusal's wait, then (the clock stands still here) the gap before each later request, held as well
+        assertThat(heldWhileWaiting).startsWith(true);
+        assertThat(heldWhileWaiting).contains(false);
+        assertThat(heldWhileWaiting.indexOf(false)).isGreaterThan(0);
+    }
+
+    @Test
     void aWaitIsNeverLongerThanAMinute() {
         AtomicInteger asked = new AtomicInteger();
 

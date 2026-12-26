@@ -61,15 +61,19 @@ public class WikimediaPace {
     }
 
     /**
-     * One request to a Wikimedia API, in its turn. A refusal (429, 503, or {@link WikimediaBusyException} from an
-     * answer that says "too busy") is waited out with the line held, since it is said to this whole service.
+     * One request to a Wikimedia API, in its turn. A refusal of this service (429, 503) is waited out with the line
+     * held, since it is said to every request here. An answer that says "too busy" ({@link WikimediaBusyException})
+     * is about that one request, most often Commons' search: it waits with the line free, so another work's
+     * category pages are still read meanwhile. On 26 December 2026 a busy search held the line for 35 seconds at a
+     * time and five covers were chosen in twenty minutes.
      */
     public <T> T ask(Supplier<T> request) {
-        line.lock();
-        try {
-            for (int attempt = 0; ; attempt++) {
+        for (int attempt = 0; ; attempt++) {
+            Duration wait;
+            boolean saidToAll = false;
+            line.lock();
+            try {
                 pause(Duration.ofNanos(nextAt - nanoTime.getAsLong()));
-                Duration wait;
                 try {
                     return request.get();
                 } catch (WikimediaBusyException busy) {
@@ -82,14 +86,24 @@ public class WikimediaPace {
                     }
                     wait = waitFor(refused.getResponseHeaders(), attempt);
                     refuse(refused, "Wikimedia answered " + status, attempt, wait);
+                    saidToAll = true;
                 } finally {
                     nextAt = nanoTime.getAsLong() + GAP.toNanos();
                 }
-                pause(wait);
+                if (saidToAll) {
+                    pause(wait);
+                    wait = Duration.ZERO;
+                }
+            } finally {
+                line.unlock();
             }
-        } finally {
-            line.unlock();
+            pause(wait);
         }
+    }
+
+    /** Whether a request holds the line now; for the tests. */
+    boolean lineHeld() {
+        return line.isLocked();
     }
 
     /** The whole search for one work. With {@link #WALKS} already running and no place soon, the caller comes back. */
