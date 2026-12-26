@@ -21,9 +21,16 @@ Three pieces implement this:
 1. **Wikidata, through QLever** (`app.catalog.sparql-url`). A work is any item
    that is an instance of literary work, novel, novella, short story, poem,
    play, poetry or story collection, fairy tale, epic poem, book or written
-   work, and that has at least one Wikipedia article. Five flat SPARQL
+   work, and that has at least one Wikipedia article. Since 26 December 2026
+   also the four kinds Wikidata files many classics under instead: dramatic
+   work (Q116476516, The Cherry Orchard), short novel (Q12799318, the
+   повість: Кайдашева сім'я, Захар Беркут), literary cycle (Q867335, The
+   Tales of Belkin) and narrative poetry (Q474090, Kotliarevsky's Eneida).
+   A work given several languages (War and Peace: Russian and French) is in
+   its author's native one when that is among them. Flat SPARQL
    queries: works (sitelink count as popularity, language, earliest
-   publication or inception year), work→author pairs, authors (name, birth,
+   publication year, else inception year, else a play's first performance,
+   P1191), work→author pairs, authors (name, birth,
    death, "mort pour la France" as award Q3324507), titles in the product
    languages plus `mul` plus the work's own language, and Gutenberg ids
    (P2034). The whole fetch takes about 35 seconds.

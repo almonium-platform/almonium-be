@@ -30,9 +30,15 @@ import org.springframework.web.client.RestClient;
 @Slf4j
 @Component
 public class WikidataCatalogSource {
-    /** Literary work, novel, novella, short story, poem, play, poetry and story collections, fairy tale, epic, book. */
+    /**
+     * Literary work, novel, novella, short story, poem, play, poetry and story collections, fairy tale, epic, book;
+     * then the kinds Wikidata files many classics under instead: dramatic work (The Cherry Orchard), short novel
+     * (the Ukrainian and Russian повість: Кайдашева сім'я), literary cycle (The Tales of Belkin) and narrative
+     * poetry (Kotliarevsky's Eneida).
+     */
     private static final String LITERARY_CLASSES = "wd:Q7725634 wd:Q8261 wd:Q149537 wd:Q49084 wd:Q5185279 "
-            + "wd:Q25379 wd:Q1279564 wd:Q1371849 wd:Q699 wd:Q37484";
+            + "wd:Q25379 wd:Q1279564 wd:Q1371849 wd:Q699 wd:Q37484 "
+            + "wd:Q116476516 wd:Q12799318 wd:Q867335 wd:Q474090";
 
     /** The literary classes plus the generic book and written work, which also hold non-fiction. */
     private static final String WORK_CLASSES = LITERARY_CLASSES + " wd:Q571 wd:Q47461344";
@@ -159,24 +165,36 @@ public class WikidataCatalogSource {
         Map<String, Work> works = new HashMap<>();
         query(
                 "SELECT ?w (SAMPLE(?links) AS ?l) (SAMPLE(?code) AS ?lang) (MIN(YEAR(?published)) AS ?p) "
-                        + "(MIN(YEAR(?made)) AS ?i) WHERE { "
+                        + "(MIN(YEAR(?made)) AS ?i) (MIN(YEAR(?staged)) AS ?s) WHERE { "
                         + NOTABLE_WORK
                         + "OPTIONAL { ?w wdt:P407 ?language . ?language wdt:P424 ?code } "
-                        + "OPTIONAL { ?w wdt:P577 ?published } OPTIONAL { ?w wdt:P571 ?made } } GROUP BY ?w",
+                        + "OPTIONAL { ?w wdt:P577 ?published } OPTIONAL { ?w wdt:P571 ?made } "
+                        + "OPTIONAL { ?w wdt:P1191 ?staged } } GROUP BY ?w",
                 cells -> {
                     Integer links = SparqlTsv.integer(SparqlTsv.value(cells.get(1)));
-                    // First publication when recorded; the date of writing ("inception") only without one, since
-                    // an earlier year makes the United States' publication-based term look shorter than it is.
-                    Integer published = SparqlTsv.integer(SparqlTsv.value(cells.get(3)));
-                    Integer written = SparqlTsv.integer(SparqlTsv.value(cells.get(4)));
                     works.put(
                             SparqlTsv.value(cells.get(0)),
                             new Work(
                                     SparqlTsv.value(cells.get(0)),
                                     links == null ? 0 : links,
                                     emptyToNull(SparqlTsv.value(cells.get(2))),
-                                    published != null ? published : written));
+                                    year(
+                                            SparqlTsv.integer(SparqlTsv.value(cells.get(3))),
+                                            SparqlTsv.integer(SparqlTsv.value(cells.get(4))),
+                                            SparqlTsv.integer(SparqlTsv.value(cells.get(5))))));
                 });
+
+        // A work Wikidata gives several languages (War and Peace: Russian and French, for its French passages)
+        // is in its author's native language when that is one of them and the author has exactly one.
+        query(
+                "SELECT ?w (SAMPLE(?code) AS ?lang) WHERE { " + NOTABLE_WORK
+                        + "?w wdt:P407 ?one , ?other . FILTER(?one != ?other) ?w wdt:P50 ?a . "
+                        + "?a wdt:P103 ?native . ?w wdt:P407 ?native . ?native wdt:P424 ?code } "
+                        + "GROUP BY ?w HAVING (COUNT(DISTINCT ?code) = 1)",
+                cells -> works.computeIfPresent(
+                        SparqlTsv.value(cells.get(0)),
+                        (id, work) -> new Work(
+                                id, work.popularity(), SparqlTsv.value(cells.get(1)), work.year(), work.literary())));
 
         // A work with no language of its own takes its author's native language when there is exactly one:
         // War and Peace records none, Tolstoy's is Russian.
@@ -406,6 +424,15 @@ public class WikidataCatalogSource {
                                     SparqlTsv.integer(SparqlTsv.value(cells.get(5))),
                                     france != null && france > 0));
                 });
+    }
+
+    /**
+     * First publication when recorded. Without one, the date of writing ("inception"), since an earlier year makes
+     * the United States' publication-based term look shorter than it is; and without that, a play's first
+     * performance, which made it public.
+     */
+    static Integer year(Integer published, Integer written, Integer staged) {
+        return published != null ? published : written != null ? written : staged;
     }
 
     /** The language of a Wikisource page, from its host ("fr" for fr.wikisource.org); null for the multilingual one. */

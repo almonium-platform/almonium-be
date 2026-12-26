@@ -78,12 +78,15 @@ class WikidataCatalogSourceTest {
         } else if (query.contains("SELECT DISTINCT ?w ?article")) {
             rows = "?w\t?article\n" + E + "Q25338>\t<https://fr.wikisource.org/wiki/Le_Petit_Prince>\n" + E
                     + "Q25338>\t<https://wikisource.org/wiki/Multilingual_page>\n";
+        } else if (query.contains("?other")) {
+            rows = "?w\t?lang\n" + E + "Q161531>\t\"ru\"\n";
         } else if (query.contains("P103")) {
             rows = "?w\t?lang\n" + E + "Q25338>\t\"en\"\n";
         } else if (query.contains("SELECT DISTINCT ?w WHERE { VALUES ?cls")) {
             rows = "?w\n" + E + "Q25338>\n";
         } else if (query.contains("AS ?p)")) {
-            rows = "?w\t?l\t?lang\t?p\t?i\n" + E + "Q25338>\t151\t\"fr\"\t1943\t1942\n";
+            rows = "?w\t?l\t?lang\t?p\t?i\t?s\n" + E + "Q25338>\t151\t\"fr\"\t1943\t1942\t\n" + E
+                    + "Q161531>\t200\t\"fr\"\t1869\t\t\n" + E + "Q478381>\t45\t\"ru\"\t\t\t1904\n";
         } else if (query.contains("SELECT DISTINCT ?w ?a")) {
             rows = "?w\t?a\n" + E + "Q25338>\t" + E + "Q2908>\n";
         } else if (query.contains("?france")) {
@@ -136,6 +139,45 @@ class WikidataCatalogSourceTest {
     }
 
     @Test
+    void aWorkGivenSeveralLanguagesIsInItsAuthorsNativeOne() {
+        // Wikidata gives War and Peace both Russian and French, for its French passages; Tolstoy's is Russian.
+        assertThat(source().fetch().works().get("Q161531").languageCode()).isEqualTo("ru");
+    }
+
+    @Test
+    void aPlayWithNoPublicationOrWritingYearTakesItsFirstPerformance() {
+        assertThat(source().fetch().works().get("Q478381").year()).isEqualTo(1904);
+        assertThat(WikidataCatalogSource.year(1943, 1942, 1950)).isEqualTo(1943);
+        assertThat(WikidataCatalogSource.year(null, 1942, 1950)).isEqualTo(1942);
+        assertThat(WikidataCatalogSource.year(null, null, null)).isNull();
+    }
+
+    @Test
+    void theKindsWikidataFilesClassicsUnderAreAsked() throws Exception {
+        // Dramatic work (The Cherry Orchard), short novel (Кайдашева сім'я), literary cycle (The Tales of
+        // Belkin), narrative poetry (Eneida): without them these works are missing from the catalogue.
+        java.util.List<String> asked = new java.util.concurrent.CopyOnWriteArrayList<>();
+        server.removeContext("/sparql");
+        server.createContext("/sparql", exchange -> {
+            String query = java.net.URLDecoder.decode(
+                    new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8),
+                    StandardCharsets.UTF_8);
+            asked.add(query);
+            byte[] body = answer(query);
+            exchange.sendResponseHeaders(200, body.length);
+            try (OutputStream out = exchange.getResponseBody()) {
+                out.write(body);
+            }
+        });
+
+        source().fetch();
+
+        assertThat(asked)
+                .anySatisfy(query ->
+                        assertThat(query).contains("wd:Q116476516", "wd:Q12799318", "wd:Q867335", "wd:Q474090"));
+    }
+
+    @Test
     void aWorkInARegionalFormOfALanguageKeepsTheLanguageAlone() {
         // The libraries call Pollyanna's text "en"; a work left as "en-us" would take it for a translation.
         assertThat(new WikidataCatalogSource.Work("Q1", 0, "en-us", 1913).languageCode())
@@ -153,7 +195,7 @@ class WikidataCatalogSourceTest {
         var snapshot = source().fetch();
 
         assertThat(snapshot.works()).containsKey("Q25338");
-        assertThat(requests.get()).isEqualTo(16 + 1);
+        assertThat(requests.get()).isEqualTo(17 + 1);
     }
 
     @Test
@@ -171,7 +213,7 @@ class WikidataCatalogSourceTest {
         var snapshot = source().fetch();
 
         assertThat(snapshot.works()).containsKey("Q25338");
-        assertThat(requests.get()).isEqualTo(16 + 2);
+        assertThat(requests.get()).isEqualTo(17 + 2);
     }
 
     @Test
