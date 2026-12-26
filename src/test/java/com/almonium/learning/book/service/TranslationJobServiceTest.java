@@ -19,8 +19,10 @@ import com.almonium.learning.book.dto.response.TranslationQueueRow;
 import com.almonium.learning.book.model.entity.Book;
 import com.almonium.learning.book.model.entity.TranslationJob;
 import com.almonium.learning.book.model.entity.TranslationOrder;
+import com.almonium.learning.book.model.enums.EditionPurchaseStatus;
 import com.almonium.learning.book.model.enums.TranslationJobPhase;
 import com.almonium.learning.book.model.enums.TranslationOrderStatus;
+import com.almonium.learning.book.repository.EditionPurchaseRepository;
 import com.almonium.learning.book.repository.TranslationJobRepository;
 import com.almonium.learning.book.repository.TranslationOrderRepository;
 import com.almonium.subscription.model.entity.enums.Entitlement;
@@ -35,6 +37,7 @@ import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -56,6 +59,9 @@ class TranslationJobServiceTest {
 
     @Mock
     TranslationOrderRepository orderRepository;
+
+    @Mock
+    EditionPurchaseRepository purchaseRepository;
 
     @InjectMocks
     TranslationJobService service;
@@ -252,6 +258,50 @@ class TranslationJobServiceTest {
         assertThat(job.isPaid()).isTrue();
         assertThat(job.getApprovedBy()).isNull();
         assertThat(job.getPhase()).isEqualTo(TranslationJobPhase.TRANSLATING);
+        verify(jobRepository, never()).findByPaidFalseAndApprovedAtGreaterThanEqualAndPhaseNot(any(), any());
+        verify(processorClient, never()).startTranslation(any(), any(), any(), any(), any());
+    }
+
+    @Test
+    void approvingAPairAReaderPaidForStartsThePaidJobPastTheBudget() {
+        Book effi = book("Effi Briest", "effi-briest-de-original");
+        when(bookService.getBookById(effi.getId())).thenReturn(effi);
+        when(bookService.getAvailableLanguagesForBook(effi.getId())).thenReturn(List.of(Language.DE));
+        when(jobRepository.findByBookIdAndLanguageAndPhaseIn(effi.getId(), Language.UK, TranslationJobPhase.LIVE))
+                .thenReturn(List.of());
+        when(processorClient.estimateTranslation("effi-briest-de-original", Language.UK, "quality", "batch"))
+                .thenReturn(new ProcessorTranslationEstimate(
+                        UUID.randomUUID(), "effi-briest-de-original", 36, 1400, new BigDecimal("400.00")));
+        when(purchaseRepository.existsByBookIdAndLanguageAndStatus(
+                        effi.getId(), Language.UK, EditionPurchaseStatus.PAID))
+                .thenReturn(true);
+        when(jobRepository.save(any(TranslationJob.class))).thenAnswer(invocation -> {
+            TranslationJob job = invocation.getArgument(0);
+            if (job.getId() == null) job.setId(UUID.randomUUID());
+            return job;
+        });
+        when(processorClient.startPaidTranslation(
+                        any(UUID.class), eq("effi-briest-de-original"), eq(Language.UK), eq("quality"), eq("batch")))
+                .thenReturn(new ProcessorTranslationStatus(
+                        UUID.randomUUID(),
+                        "effi-briest-uk-parallel",
+                        "processing",
+                        "translating",
+                        0,
+                        36,
+                        BigDecimal.ZERO,
+                        "",
+                        Instant.now(),
+                        null,
+                        null));
+        User operator = user();
+
+        service.approve(operator, effi.getId(), Language.UK, null);
+
+        ArgumentCaptor<TranslationJob> saved = ArgumentCaptor.forClass(TranslationJob.class);
+        verify(jobRepository, org.mockito.Mockito.atLeastOnce()).save(saved.capture());
+        assertThat(saved.getValue().isPaid()).isTrue();
+        assertThat(saved.getValue().getApprovedBy()).isSameAs(operator);
         verify(jobRepository, never()).findByPaidFalseAndApprovedAtGreaterThanEqualAndPhaseNot(any(), any());
         verify(processorClient, never()).startTranslation(any(), any(), any(), any(), any());
     }

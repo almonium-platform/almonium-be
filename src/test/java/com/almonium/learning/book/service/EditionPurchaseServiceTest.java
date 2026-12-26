@@ -90,6 +90,7 @@ class EditionPurchaseServiceTest {
 
     @BeforeEach
     void setUp() {
+        ReflectionTestUtils.setField(service, "ownerYesOverWords", 120_000);
         ReflectionTestUtils.setField(service, "maxAttempts", 3);
         ReflectionTestUtils.setField(service, "refundAfter", Duration.ofDays(14));
         reader = new User();
@@ -277,6 +278,27 @@ class EditionPurchaseServiceTest {
         service.paid(unknown, "txn_elsewhere");
 
         verifyNoInteractions(translationOrderService, accessGrantService);
+    }
+
+    @Test
+    void aPaidLongBookWaitsForTheOwnerAndTakesTheJobHeApproves() {
+        effi.setWordCount(211_819);
+        EditionPurchase purchase = paid(Instant.now());
+        when(translationJobService.liveJob(effi.getId(), Language.FR)).thenReturn(Optional.empty());
+
+        service.followUp(purchase.getId());
+
+        verify(translationJobService, never()).startPaid(any(), any());
+        assertThat(purchase.getStatus()).isEqualTo(EditionPurchaseStatus.PAID);
+        assertThat(purchase.getJob()).isNull();
+
+        TranslationJob approved = job(TranslationJobPhase.TRANSLATING);
+        when(translationJobService.liveJob(effi.getId(), Language.FR)).thenReturn(Optional.of(approved));
+
+        service.followUp(purchase.getId());
+
+        assertThat(purchase.getJob()).isSameAs(approved);
+        verify(translationJobService, never()).startPaid(any(), any());
     }
 
     @Test

@@ -84,9 +84,11 @@ app:
     # The month's ceiling on approved translation estimates; at the ceiling /ops stops approving and the queue keeps collecting.
     translation-budget-usd: ${ALMONIUM_BOOKS_TRANSLATION_BUDGET_USD:150}
     # A reader may pay to have a missing translation made (paddle.prices.edition), of a book of any length.
+    # owner-yes-over-words: a paid job for a longer original waits in the operators' queue for the owner's yes.
     # max-attempts: how many jobs one payment may start before the money goes back. refund-after: the money goes
     # back when the edition is still not published this long after payment.
     edition-purchase:
+      owner-yes-over-words: 120000
       max-attempts: 3
       refund-after: P14D
     # A book fetched while its reader waits (POST /books/live): how many a reader may start in a day, and how many

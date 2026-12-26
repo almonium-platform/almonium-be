@@ -22,6 +22,8 @@ public interface EditionPurchaseRepository extends JpaRepository<EditionPurchase
     /** Whether this account has paid for an edition before, whatever became of it. */
     boolean existsByUserIdAndPaidAtIsNotNull(UUID userId);
 
+    boolean existsByBookIdAndLanguageAndStatus(UUID bookId, Language language, EditionPurchaseStatus status);
+
     List<EditionPurchase> findByBookIdAndLanguageAndStatus(
             UUID bookId, Language language, EditionPurchaseStatus status);
 

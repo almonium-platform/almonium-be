@@ -39,8 +39,10 @@ import org.springframework.transaction.annotation.Transactional;
  * in yet. The edition joins the shelf for everyone; the payment only decides that it is made now and not when an
  * operator gets to it. The account's first such payment comes with a month of Premium.
  *
- * <p>A book of any length is sold (the owner, 26 December 2026): the price is the same for a long one, and what
- * its job costs is the owner's to weigh, in the operators' queue, where declining the pair returns the money.
+ * <p>A book of any length is sold (the owner, 26 December 2026) and the price is the same for a long one. But the
+ * job for an original over {@code owner-yes-over-words} words does not start by itself: it costs many times what
+ * was paid, so it waits in the operators' queue for the owner. Approving the pair there starts it; declining it
+ * returns the money, and so does saying nothing for {@code refund-after}.
  *
  * <p>The money is answered one of two ways and never left hanging: the edition is published, or the payment is
  * refunded in full. Nobody starts the job by hand. {@link #followUp} is run on a timer for every paid purchase and
@@ -68,6 +70,10 @@ public class EditionPurchaseService {
     EditionPurchaseRepository purchaseRepository;
 
     @NonFinal
+    @Value("${app.books.edition-purchase.owner-yes-over-words:120000}")
+    int ownerYesOverWords;
+
+    @NonFinal
     @Value("${app.books.edition-purchase.max-attempts:3}")
     int maxAttempts;
 
@@ -82,6 +88,11 @@ public class EditionPurchaseService {
      */
     public boolean soldTo(boolean operator) {
         return operator || !studioClient.booksAreOnlyRead();
+    }
+
+    /** An original longer than this is still sold, but its job waits for the owner; the reader is told before paying. */
+    public int ownerYesOverWords() {
+        return ownerYesOverWords;
     }
 
     @Transactional(readOnly = true)
@@ -172,6 +183,17 @@ public class EditionPurchaseService {
                 purchase.getBook().getEditionSlug(),
                 purchase.getLanguage(),
                 gift ? ", with a month of Premium" : "");
+        if (waitsForTheOwner(purchase.getBook())) {
+            // Said once, as an error, so that it is seen: nothing else tells the owner a payment waits for him.
+            log.error(
+                    "Edition purchase {} waits for the owner's yes: {} has {} words. Approve or decline {} in the"
+                            + " translation queue; the money goes back after {} days",
+                    purchase.getId(),
+                    purchase.getBook().getEditionSlug(),
+                    purchase.getBook().getWordCount(),
+                    purchase.getLanguage(),
+                    refundAfter.toDays());
+        }
     }
 
     /** The publication webhook: the edition exists, so every payment waiting for it is answered. */
@@ -245,6 +267,10 @@ public class EditionPurchaseService {
             purchaseRepository.save(purchase);
             return;
         }
+        if (waitsForTheOwner(book)) {
+            // Too long to start unasked: the owner approves the pair in the queue, and the job is found above.
+            return;
+        }
         if (purchase.getAttempts() >= maxAttempts) {
             refund(purchase, "the edition failed %d times".formatted(purchase.getAttempts()), now);
             return;
@@ -259,6 +285,10 @@ public class EditionPurchaseService {
                 book.getEditionSlug(),
                 language,
                 purchase.getAttempts());
+    }
+
+    private boolean waitsForTheOwner(Book book) {
+        return book.getWordCount() > ownerYesOverWords;
     }
 
     private void ready(EditionPurchase purchase, Instant now) {

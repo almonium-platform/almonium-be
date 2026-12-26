@@ -13,8 +13,10 @@ import com.almonium.learning.book.dto.response.TranslationQueueRow;
 import com.almonium.learning.book.model.entity.Book;
 import com.almonium.learning.book.model.entity.TranslationJob;
 import com.almonium.learning.book.model.entity.TranslationOrder;
+import com.almonium.learning.book.model.enums.EditionPurchaseStatus;
 import com.almonium.learning.book.model.enums.TranslationJobPhase;
 import com.almonium.learning.book.model.enums.TranslationOrderStatus;
+import com.almonium.learning.book.repository.EditionPurchaseRepository;
 import com.almonium.learning.book.repository.TranslationJobRepository;
 import com.almonium.learning.book.repository.TranslationOrderRepository;
 import com.almonium.subscription.model.entity.enums.Entitlement;
@@ -65,6 +67,7 @@ public class TranslationJobService {
     EffectiveAccessService effectiveAccessService;
     TranslationJobRepository jobRepository;
     TranslationOrderRepository orderRepository;
+    EditionPurchaseRepository purchaseRepository;
 
     @NonFinal
     @Value("${app.books.translation-budget-usd}")
@@ -125,6 +128,7 @@ public class TranslationJobService {
                     orders.size(),
                     Math.toIntExact(premium),
                     orders.size() - Math.toIntExact(premium),
+                    (int) orders.stream().filter(TranslationOrder::isPaid).count(),
                     estimate,
                     job == null ? null : toDto(job)));
         }
@@ -181,6 +185,11 @@ public class TranslationJobService {
                 processorClient.estimateTranslation(book.getEditionSlug(), language, tier, mode);
 
         Instant now = Instant.now();
+        // A reader paid for this pair and it waited for the owner (a long book): his yes starts the paid job, which
+        // the month's budget does not hold back, like any other paid one.
+        if (purchaseRepository.existsByBookIdAndLanguageAndStatus(book.getId(), language, EditionPurchaseStatus.PAID)) {
+            return toDto(start(book, language, tier, mode, estimate, operator, true, now));
+        }
         BigDecimal spend = monthSpend(monthStart(now));
         if (spend.compareTo(monthBudgetUsd) >= 0) {
             throw new ResourceConflictException("This month's translation budget is spent; the queue keeps collecting");
