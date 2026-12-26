@@ -47,8 +47,8 @@ under $10; ask them before relying on these figures.
 Because the price differs by country, a client must show the visitor the price
 Paddle will charge them, not the base amount: `/public/billing/config` carries
 `editionPriceId`, and the web client asks Paddle.js (`Paddle.PricePreview`) for
-it. `editionPriceId` is null where editions are not sold (staging, which only
-reads production's library).
+it. Whether a given reader may pay is `sold` in `GET /books/purchases/offer`:
+true for everyone in production, and on staging for operators only.
 
 The account's first payment comes with a month of Premium, as an access grant
 that ends by itself. It is given once per account, and not to a member or to a
@@ -299,8 +299,17 @@ refund Paddle later rejects is reported by the `adjustment.updated` handler and
 settled by hand; the purchase already says REFUNDED.
 
 A sandbox payment made from a developer's machine is reported to staging, which
-holds no such purchase; the handler logs it and answers 200. Staging sells no
-editions, so the paid path is covered by tests, not by a sandbox payment.
+holds no such purchase; the handler logs it and answers 200.
+
+To try the whole purchase, use staging as an operator (admin): the button is
+offered to operators there and to nobody else. Pay with one of Paddle's test
+cards. Staging marks the purchase paid, and within two minutes asks
+production's processor for the translation, the one order staging may place
+there. The translation is real: it costs real work and joins production's
+shelf as well as staging's, so choose a book worth having. When it is
+published, staging marks the purchase READY and sends the notice and the mail.
+To try the refund, decline the pair in staging's `/ops` translation queue while
+the job runs; the sandbox refund follows within two minutes.
 
 Dedicated `subscription.activated`, `subscription.past_due`,
 `subscription.paused`, and `subscription.resumed` events are not required. The

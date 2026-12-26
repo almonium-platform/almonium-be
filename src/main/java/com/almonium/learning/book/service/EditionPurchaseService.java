@@ -76,9 +76,13 @@ public class EditionPurchaseService {
     @Value("${app.books.edition-purchase.refund-after:P14D}")
     Duration refundAfter;
 
-    /** False where this environment only reads another's library: nothing can be made there, so nothing is sold. */
-    public boolean sold() {
-        return !studioClient.booksAreOnlyRead();
+    /**
+     * Whether this reader may pay for an edition here. Where this environment only reads another's library
+     * (staging reads production's), the money is test money and the work is real: production's studio makes the
+     * translation. So there only an operator may pay, to try the purchase from payment to publication.
+     */
+    public boolean soldTo(boolean operator) {
+        return operator || !studioClient.booksAreOnlyRead();
     }
 
     public int maxWords() {
@@ -86,17 +90,18 @@ public class EditionPurchaseService {
     }
 
     @Transactional(readOnly = true)
-    public EditionOfferDto offer(User user) {
-        return new EditionOfferDto(giftDue(user));
+    public EditionOfferDto offer(User user, boolean operator) {
+        return new EditionOfferDto(soldTo(operator), giftDue(user));
     }
 
     /**
      * Opens a Paddle payment for this book in this language and answers with the page that takes it. Nothing is
      * promised yet: the purchase stays PENDING until Paddle says the money arrived.
      */
-    public String checkout(User user, UUID bookId, Language language) {
-        if (!sold()) {
-            throw new ResourceConflictException("Editions are made, and sold, in production only");
+    public String checkout(User user, UUID bookId, Language language, boolean operator) {
+        if (!soldTo(operator)) {
+            throw new ResourceConflictException(
+                    "Here editions are sold to operators only; readers buy them in production");
         }
         Book book = readingRights.requireReadable(bookService.getBookById(bookId));
         if (book.getOriginalBook() != null) {

@@ -380,6 +380,15 @@ production's backend alone, and never arrive on staging. Cancelling a
 translation is refused too: the processor finds the job by its edition alone.
 They are tried locally, against the local processor.
 
+One order does go through from staging: the translation a reader's payment
+starts (`StudioClient.startPaidTranslation`). Staging takes Paddle's sandbox
+money, so only an operator (admin) may pay there, to try the purchase from
+payment to publication. Production's processor makes the translation, and
+because a publication is announced to both backends, the edition arrives on
+staging, where the purchase is waiting, and on production's shelf. Each such
+test is a real translation in the real library, paid for with real work: pick
+a book worth having.
+
 ## Environment and secret flow
 
 The rendered Compose template is the final configuration junction:

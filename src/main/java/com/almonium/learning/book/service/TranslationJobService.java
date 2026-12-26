@@ -250,8 +250,9 @@ public class TranslationJobService {
         job = jobRepository.save(job);
 
         try {
-            ProcessorTranslationStatus status =
-                    processorClient.startTranslation(job.getId(), book.getEditionSlug(), language, tier, mode);
+            ProcessorTranslationStatus status = paid
+                    ? processorClient.startPaidTranslation(job.getId(), book.getEditionSlug(), language, tier, mode)
+                    : processorClient.startTranslation(job.getId(), book.getEditionSlug(), language, tier, mode);
             apply(job, status, now);
         } catch (ApiIntegrationException exception) {
             // The estimate stays on the ledger only for jobs that exist; a job the processor never took is not spend.

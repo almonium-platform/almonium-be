@@ -47,9 +47,11 @@ Legend: ✅ allowed · ❌ refused by the backend · 🔢 allowed up to a limit
 | Report a rights problem with a book | ✅ | ✅ | ✅ | A signed-out visitor must leave an email; 5 per address per hour |
 
 On staging the rows that make the processor work answer 409 for everyone: a private import, a
-live book, a payment for a missing edition (refused before Paddle is asked, and
-`/public/billing/config` carries no `editionPriceId` there, so no client offers it), and on `/ops`
-a library ingest, a wanted book's start and a translation's approval.
+live book, and on `/ops`
+a library ingest, a wanted book's start and a translation's approval. A payment for a missing
+edition answers 409 there for everyone but an operator (admin): the money is Paddle's test money
+and the translation is made for real by production's processor, so only an operator may try it
+(`GET /books/purchases/offer` answers `sold: false` to everyone else, and no client offers it).
 Staging reads production's library (`ALMONIUM_BOOKS_READ_ONLY`, `docs/CI_CD_OVERVIEW.md`).
 
 ### Dictionary (Discover / lexicon)

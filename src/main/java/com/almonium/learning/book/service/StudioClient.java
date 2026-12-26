@@ -389,6 +389,21 @@ public class StudioClient {
     public ProcessorTranslationStatus startTranslation(
             UUID jobId, String editionSlug, Language language, String tier, String mode) {
         refuseWhereBooksAreOnlyRead();
+        return postTranslation(jobId, editionSlug, language, tier, mode);
+    }
+
+    /**
+     * The job a reader's payment starts. It is the one thing an environment that only reads books may ask the
+     * processor to make: there only an operator can pay, to try the purchase with test money, and a translation's
+     * publication is announced to every backend, so the edition does arrive where it was paid for.
+     */
+    public ProcessorTranslationStatus startPaidTranslation(
+            UUID jobId, String editionSlug, Language language, String tier, String mode) {
+        return postTranslation(jobId, editionSlug, language, tier, mode);
+    }
+
+    private ProcessorTranslationStatus postTranslation(
+            UUID jobId, String editionSlug, Language language, String tier, String mode) {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("job_id", jobId.toString());
         body.put("edition_slug", editionSlug);

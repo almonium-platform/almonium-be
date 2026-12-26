@@ -344,10 +344,13 @@ class StudioClientTest {
                             .estimatedCostUsd())
                     .isEqualByComparingTo("1.50");
             client.deletePrivateImport(id, owner);
+            // the one order that goes through: a translation a payment stands behind
+            client.startPaidTranslation(id, "emma", Language.DE, "standard", "full");
             assertThat(asked)
                     .containsExactly(
                             "GET /api/v1/internal/translations/estimate/",
-                            "DELETE /api/v1/internal/imports/" + id + "/");
+                            "DELETE /api/v1/internal/imports/" + id + "/",
+                            "POST /api/v1/internal/translations/");
         } finally {
             server.stop(0);
         }

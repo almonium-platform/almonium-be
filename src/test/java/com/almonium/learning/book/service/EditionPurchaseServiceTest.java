@@ -117,7 +117,7 @@ class EditionPurchaseServiceTest {
         when(paddleApiService.createEditionTransaction(eq(reader), any(UUID.class)))
                 .thenReturn(new PaddleApiService.CheckoutTransaction("txn_01", "https://pay.example/?_ptxn=txn_01"));
 
-        String url = service.checkout(reader, effi.getId(), Language.FR);
+        String url = service.checkout(reader, effi.getId(), Language.FR, false);
 
         assertThat(url).isEqualTo("https://pay.example/?_ptxn=txn_01");
         ArgumentCaptor<EditionPurchase> saved = ArgumentCaptor.forClass(EditionPurchase.class);
@@ -131,11 +131,21 @@ class EditionPurchaseServiceTest {
     }
 
     @Test
-    void nothingIsSoldWhereBooksAreOnlyRead() {
+    void whereBooksAreOnlyReadAnOperatorMayPayToTryThePurchase() {
+        when(studioClient.booksAreOnlyRead()).thenReturn(true);
+        when(paddleApiService.createEditionTransaction(eq(reader), any(UUID.class)))
+                .thenReturn(new PaddleApiService.CheckoutTransaction("txn_01", "https://pay.example/?_ptxn=txn_01"));
+
+        assertThat(service.offer(reader, true).sold()).isTrue();
+        assertThat(service.checkout(reader, effi.getId(), Language.FR, true)).endsWith("_ptxn=txn_01");
+    }
+
+    @Test
+    void nothingIsSoldToAReaderWhereBooksAreOnlyRead() {
         when(studioClient.booksAreOnlyRead()).thenReturn(true);
 
-        assertThat(service.sold()).isFalse();
-        assertThatThrownBy(() -> service.checkout(reader, effi.getId(), Language.FR))
+        assertThat(service.offer(reader, false).sold()).isFalse();
+        assertThatThrownBy(() -> service.checkout(reader, effi.getId(), Language.FR, false))
                 .isInstanceOf(ResourceConflictException.class);
         verifyNoInteractions(paddleApiService);
     }
@@ -144,7 +154,7 @@ class EditionPurchaseServiceTest {
     void anEditionThatExistsIsNotSold() {
         when(bookService.getAvailableLanguagesForBook(effi.getId())).thenReturn(List.of(Language.DE, Language.FR));
 
-        assertThatThrownBy(() -> service.checkout(reader, effi.getId(), Language.FR))
+        assertThatThrownBy(() -> service.checkout(reader, effi.getId(), Language.FR, false))
                 .isInstanceOf(BadUserRequestActionException.class);
         verifyNoInteractions(paddleApiService);
     }
@@ -152,11 +162,11 @@ class EditionPurchaseServiceTest {
     @Test
     void aBookTooLongOrOfUnknownLengthIsNotSold() {
         effi.setWordCount(120_001);
-        assertThatThrownBy(() -> service.checkout(reader, effi.getId(), Language.FR))
+        assertThatThrownBy(() -> service.checkout(reader, effi.getId(), Language.FR, false))
                 .isInstanceOf(BadUserRequestActionException.class);
 
         effi.setWordCount(0);
-        assertThatThrownBy(() -> service.checkout(reader, effi.getId(), Language.FR))
+        assertThatThrownBy(() -> service.checkout(reader, effi.getId(), Language.FR, false))
                 .isInstanceOf(BadUserRequestActionException.class);
         verifyNoInteractions(paddleApiService);
     }
@@ -171,7 +181,7 @@ class EditionPurchaseServiceTest {
         when(bookService.getBookById(translation.getId())).thenReturn(translation);
         when(readingRights.requireReadable(translation)).thenReturn(translation);
 
-        assertThatThrownBy(() -> service.checkout(reader, translation.getId(), Language.FR))
+        assertThatThrownBy(() -> service.checkout(reader, translation.getId(), Language.FR, false))
                 .isInstanceOf(BadUserRequestActionException.class);
     }
 
@@ -181,7 +191,7 @@ class EditionPurchaseServiceTest {
                         eq(reader.getId()), eq(effi.getId()), eq(Language.FR), any()))
                 .thenReturn(true);
 
-        assertThatThrownBy(() -> service.checkout(reader, effi.getId(), Language.FR))
+        assertThatThrownBy(() -> service.checkout(reader, effi.getId(), Language.FR, false))
                 .isInstanceOf(ResourceConflictException.class);
         verifyNoInteractions(paddleApiService);
     }
@@ -190,7 +200,7 @@ class EditionPurchaseServiceTest {
     void anEditionTheStudioCannotMakeIsNotSold() {
         when(translationJobService.estimate(effi, Language.FR)).thenThrow(new ApiIntegrationException("no such pair"));
 
-        assertThatThrownBy(() -> service.checkout(reader, effi.getId(), Language.FR))
+        assertThatThrownBy(() -> service.checkout(reader, effi.getId(), Language.FR, false))
                 .isInstanceOf(ResourceConflictException.class);
         verifyNoInteractions(paddleApiService);
     }
@@ -200,7 +210,7 @@ class EditionPurchaseServiceTest {
         when(paddleApiService.createEditionTransaction(eq(reader), any(UUID.class)))
                 .thenThrow(new PaddleIntegrationException("down"));
 
-        assertThatThrownBy(() -> service.checkout(reader, effi.getId(), Language.FR))
+        assertThatThrownBy(() -> service.checkout(reader, effi.getId(), Language.FR, false))
                 .isInstanceOf(PaddleIntegrationException.class);
         verify(purchaseRepository).delete(any(EditionPurchase.class));
     }

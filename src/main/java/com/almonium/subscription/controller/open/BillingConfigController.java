@@ -20,7 +20,7 @@ public class BillingConfigController {
         return new PaddleCheckoutConfigDto(
                 properties.getClientToken(),
                 properties.getEnvironment() == PaddleProperties.Environment.SANDBOX ? "sandbox" : "production",
-                editionPurchaseService.sold() ? properties.getPrices().getEdition() : null,
+                properties.getPrices().getEdition(),
                 editionPurchaseService.maxWords());
     }
 }

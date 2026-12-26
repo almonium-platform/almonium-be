@@ -232,7 +232,7 @@ class TranslationJobServiceTest {
             if (job.getId() == null) job.setId(UUID.randomUUID());
             return job;
         });
-        when(processorClient.startTranslation(
+        when(processorClient.startPaidTranslation(
                         any(UUID.class), eq("effi-briest-de-original"), eq(Language.UK), eq("quality"), eq("batch")))
                 .thenReturn(new ProcessorTranslationStatus(
                         UUID.randomUUID(),
@@ -253,6 +253,7 @@ class TranslationJobServiceTest {
         assertThat(job.getApprovedBy()).isNull();
         assertThat(job.getPhase()).isEqualTo(TranslationJobPhase.TRANSLATING);
         verify(jobRepository, never()).findByPaidFalseAndApprovedAtGreaterThanEqualAndPhaseNot(any(), any());
+        verify(processorClient, never()).startTranslation(any(), any(), any(), any(), any());
     }
 
     private static Book book(String title, String slug) {
