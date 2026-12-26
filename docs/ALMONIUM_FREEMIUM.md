@@ -96,21 +96,26 @@ records permanently as the evidence for the promise, not disposable launch data.
 
 ### Regional pricing
 
-Three bands, not one global price: $12 monthly in the United States and
-anywhere unlisted, $14 in the EU and UK, $6–7 in Ukraine, CEE, LATAM, and SEA.
-Annual is ten times the monthly in each band. Delivered through Paddle country
-overrides on a single price per billing cycle.
+Two amounts, not one global price and not three (decided 26 December 2026):
+$12 monthly in the United States, the EU, the UK and anywhere unlisted, and $7
+in the 26 lower-price countries of Eastern Europe, Latin America and
+South-East Asia (the list is in `PADDLE_BILLING.md`, "Regional bands"). Annual
+is ten times the monthly in each: $120 and $70. Delivered through Paddle
+country prices on a single price per billing cycle, and every client shows the
+visitor the amount their own country is charged.
 
-Prices are tax-inclusive, so the EU band is mostly VAT absorption rather than
-margin: $14 in a 19% VAT country nets $11.76, which is the US $12. The discount
-band is priced to what those markets bear, because the alternative to $6 there
-is not $12, it is nothing.
+No price ends in .99, and the EU pays what the United States pays. Prices
+include tax, so the same $12 nets less in a VAT country; an earlier plan
+answered that with $14 in the EU and was dropped for one number that can be
+said everywhere. The lower amount is priced to what those markets bear, because
+the alternative to $7 there is not $12, it is nothing.
 
-Note that Ukrainians living in Germany bill in the EU band, so your wedge
+Note that Ukrainians living in Germany pay the base amount, so your wedge
 audience splits across both.
 
-The founder price is global $80 with no overrides — twenty slots do not justify
-per-region complexity.
+The founder price follows the same two amounts: $80, and $50 in the lower-price
+countries. A single $80 would have cost a founder in Ukraine more than the
+public $70 a year.
 
 ### Lead with annual
 

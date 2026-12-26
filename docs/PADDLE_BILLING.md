@@ -65,30 +65,60 @@ reader already under a grant.
 
 ### Regional bands
 
-The base amount is the United States price. It is not a global price. Each
-public price carries country overrides — `unit_price_overrides` on the one
-price object for that billing cycle, not a separate price per region — so the
-`pri_` IDs and the backend configuration stay exactly as they are:
+Two amounts, decided 26 December 2026. The base amount is what the United
+States, the European Union, the United Kingdom and every unlisted country pay.
+The 26 lower-price countries pay less, through country prices
+(`unit_price_overrides`) on the one price object for that billing cycle, not a
+separate price per region, so the `pri_` IDs and the backend configuration stay
+exactly as they are:
 
-| Band | Monthly | Annual |
-| --- | ---: | ---: |
-| United States and anywhere unlisted | $12 | $120 |
-| European Union and United Kingdom | $14 | $140 |
-| Ukraine, CEE, LATAM, SEA | $6–7 | $60–70 |
+| Band | Monthly | Annual | Founder annual |
+| --- | ---: | ---: | ---: |
+| United States, EU, UK and anywhere unlisted | $12 | $120 | $80 |
+| Lower-price countries | $7 | $70 | $50 |
 
-The EU band is not opportunistic. Prices are tax-inclusive, so $14 in a 19% VAT
-country nets $11.76 — the US $12, after the VAT the higher sticker absorbs. The
-discount band is priced to what those markets bear rather than to what serving
-them costs, which is the point: the marginal cost of a reader there is the same
-as anywhere, and the alternative to $6 is not $12, it is nothing.
+The lower-price countries are the edition's: Ukraine, Moldova, Georgia,
+Armenia, Kazakhstan, Serbia, Bosnia and Herzegovina, North Macedonia, Albania,
+Montenegro, Turkey, Mexico, Brazil, Argentina, Colombia, Chile, Peru, Ecuador,
+Uruguay, Paraguay, Bolivia, Indonesia, Philippines, Vietnam, Thailand and
+Malaysia. A change to the list is made on every price, the edition's included.
 
-Note that a Ukrainian living in Germany bills in the EU band. The wedge audience
-splits across both, and no configuration can fix that — Paddle bands on the
+The European Union pays the United States amount. An earlier plan had $14
+there to absorb VAT; it was dropped for one number that can be said everywhere,
+as for the edition. Prices include tax, so $12 in a 19% VAT country nets about
+$8.98 where $14 would have netted about $10.56.
+
+$7 is the edition's proportion ($3 against $5). The lower amount is priced to
+what those markets bear rather than to what serving them costs: the marginal
+cost of a reader there is the same as anywhere, and the alternative to $7 is
+not $12, it is nothing. It can be lowered later; a price cannot be raised
+without upsetting the people who saw the old one. After 20% VAT and Paddle's
+fee, $7 nets about $4.98 in Ukraine.
+
+The founder price is banded too: $80, and $50 in the lower-price countries, the
+same two thirds of the public annual amount. A single $80 would have cost a
+founder in Ukraine more than the public $70. The retired monthly founder price
+carries $5 there for the same reason, until it is removed.
+
+Note that a Ukrainian living in Germany pays the base amount. The wedge audience
+splits across both, and no configuration can fix that: Paddle prices by the
 buyer's location, not their nationality.
 
-The founder price is a single global $80 with no country overrides. It is a
-customer-development budget rather than a revenue line, and banding it would add
-per-region complexity to a twenty-slot promise that will never be material.
+#### What a visitor is shown
+
+A pricing page must state the amount the visitor will be charged, so
+`GET /public/plans` answers with the amounts for the country the request comes
+from (`ReaderLocation`, the same address lookup the shelf uses). The amounts
+are Paddle's: `CountryPrices` reads each plan price from Paddle a few seconds
+after start-up and every ten minutes after (`app.billing.country-prices.refresh`),
+and keeps the last answer when Paddle does not reply. The `plan` table's
+`price` and `founder_price` are stated only until Paddle has answered once,
+and they are the base amounts, so the fallback never states less than is
+charged. A request whose country cannot be placed is shown the base amount.
+
+Paddle decides the country for itself at checkout, from the buyer's address.
+Where the two disagree (a VPN, a billing address abroad) the checkout page
+shows Paddle's amount before anything is paid.
 
 ### Tax
 
@@ -109,9 +139,11 @@ What that costs, per subscription, at Paddle's standard 5% + $0.50:
 | Buyer | Charged | Tax | Paddle fee | Net |
 | --- | ---: | ---: | ---: | ---: |
 | US monthly, no nexus | $12.00 | $0.00 | $1.10 | $10.90 |
-| EU monthly, 19% VAT | $14.00 | $2.24 | $1.20 | $10.56 |
+| EU monthly, 19% VAT | $12.00 | $1.92 | $1.10 | $8.98 |
+| Ukraine monthly, 20% VAT | $7.00 | $1.17 | $0.85 | $4.98 |
 | Founder annual, US | $80.00 | $0.00 | $4.50 | $75.50 |
 | Founder annual, 19% VAT | $80.00 | $12.77 | $4.50 | $62.73 |
+| Founder annual, Ukraine | $50.00 | $8.33 | $3.00 | $38.67 |
 
 ### The founder tier is annual-only
 
@@ -145,26 +177,19 @@ are configured, so an amount that disagrees with the Paddle catalog is not
 detected anywhere: the page advertises the local number and Paddle charges its
 own.
 
-Those columns hold the **US base amounts**. They cannot express regional bands,
-and they are not a substitute for asking Paddle what this visitor pays. Treat
-them as the pre-load fallback and the record of the base price. Verify all
+Those columns hold the **base amounts**. They cannot express regional bands,
+and they are not what a visitor is shown once Paddle has answered ("What a
+visitor is shown", above). Treat them as the fallback and the record of the
+base price. Verify all
 amounts by hand when creating a catalog, and update the `plan` rows through
 Liquibase whenever a base price changes.
 
 ### Decided, not yet implemented
 
-Both items below are settled product decisions that the code does not yet
-reflect. Until they land, the deployed behavior is the old behavior.
+The item below is a settled product decision that the code does not yet
+reflect. Until it lands, the deployed behavior is the old behavior.
 
-1. **Localized price display.** The pricing page shows one number to every
-   visitor, so a German sees $12 and is charged $14 at the Paddle overlay. The
-   fix is `Paddle.PricePreview()` in the client, which returns the visitor's
-   localized formatted price for a set of price IDs and needs only the
-   client-side token the backend already serves — no API key scope, no backend
-   call. Regional bands should not be switched on in the live catalog before
-   this lands, or every EU visitor meets a higher number at checkout than the
-   page promised.
-2. **Founder monthly retirement.** `PADDLE_PRICE_FOUNDER_MONTHLY` is still
+1. **Founder monthly retirement.** `PADDLE_PRICE_FOUNDER_MONTHLY` is still
    `@NotBlank` in `PaddleProperties`, `PaddlePriceCatalog.priceIdFor` still
    resolves a founder monthly price, and the `plan` row for PREMIUM/MONTHLY
    still carries `founder_price` 8.00. Retiring the tier means dropping the

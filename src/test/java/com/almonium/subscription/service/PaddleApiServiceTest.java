@@ -254,6 +254,43 @@ class PaddleApiServiceTest {
         server.verify();
     }
 
+    @Test
+    void readsTheBaseAmountOfAPriceAndTheAmountOfEachCountryWithItsOwn() {
+        server.expect(requestTo("https://sandbox-api.paddle.com/prices/pri_regular_monthly"))
+                .andExpect(method(GET))
+                .andRespond(withSuccess("""
+                                {"data":{"id":"pri_regular_monthly",
+                                  "unit_price":{"amount":"1200","currency_code":"USD"},
+                                  "unit_price_overrides":[
+                                    {"country_codes":["UA","BR"],"unit_price":{"amount":"700","currency_code":"USD"}}
+                                  ]}}
+                                """, MediaType.APPLICATION_JSON));
+
+        PaddleApiService.PriceBook book = service.priceBook("pri_regular_monthly");
+
+        assertThat(book.base()).isEqualTo(new PaddleApiService.Money(1200, "USD"));
+        assertThat(book.amountIn("UA")).isEqualTo(new PaddleApiService.Money(700, "USD"));
+        assertThat(book.amountIn("BR")).isEqualTo(new PaddleApiService.Money(700, "USD"));
+        assertThat(book.amountIn("DE")).isEqualTo(new PaddleApiService.Money(1200, "USD"));
+        server.verify();
+    }
+
+    @Test
+    void aPriceWithNoCountryAmountsCostsItsBaseAmountEverywhere() {
+        server.expect(requestTo("https://sandbox-api.paddle.com/prices/pri_founder_annual"))
+                .andExpect(method(GET))
+                .andRespond(withSuccess("""
+                                {"data":{"id":"pri_founder_annual",
+                                  "unit_price":{"amount":"8000","currency_code":"USD"},
+                                  "unit_price_overrides":[]}}
+                                """, MediaType.APPLICATION_JSON));
+
+        PaddleApiService.PriceBook book = service.priceBook("pri_founder_annual");
+
+        assertThat(book.byCountry()).isEmpty();
+        assertThat(book.amountIn("UA")).isEqualTo(new PaddleApiService.Money(8000, "USD"));
+    }
+
     private PaddleProperties properties() {
         PaddleProperties properties = new PaddleProperties();
         properties.getPrices().setPremiumMonthly("pri_regular_monthly");

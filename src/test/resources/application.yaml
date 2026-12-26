@@ -41,6 +41,9 @@ google:
 
 app:
   name: Almonium
+  billing:
+    country-prices:
+      enabled: false
   catalog:
     scheduled: false
   rights:

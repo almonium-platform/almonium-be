@@ -217,7 +217,7 @@ figures are what a year actually costs.
 | Clozemaster | $8 | — | Small US LLC |
 | Migaku | $10, or $15 early access | $96, or $499 lifetime | Ten-day trial |
 | LingQ | $14.99 | $120 ($10/mo), or $8.99/mo on 24 months | Premium Plus is $39.99 and includes human tutor credits |
-| **Almonium (planned)** | **$12 US, $14 EU/UK, $6–7 discount band** | **10× monthly, or $80 founding** | See `ALMONIUM_FREEMIUM.md` |
+| **Almonium** | **$12, or $7 in the lower-price countries** | **10× monthly, or $80 founding ($50 in the lower-price countries)** | See `ALMONIUM_FREEMIUM.md` |
 | Langua | $19.99, or $29.99 unlimited | $149.99, or $199.99 unlimited | Card-required 5–7 day trial |
 
 **Four things this table says.**

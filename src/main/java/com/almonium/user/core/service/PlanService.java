@@ -10,9 +10,12 @@ import com.almonium.subscription.model.entity.enums.PlanFeature;
 import com.almonium.subscription.repository.PlanFeatureLimit;
 import com.almonium.subscription.repository.PlanLimitRepository;
 import com.almonium.subscription.repository.PlanRepository;
+import com.almonium.subscription.service.CountryPrices;
+import com.almonium.subscription.service.PaddlePriceCatalog;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
@@ -31,6 +34,32 @@ public class PlanService {
     PlanLimitRepository planLimitRepository;
 
     PlanSubscriptionMapper planSubscriptionMapper;
+
+    CountryPrices countryPrices;
+
+    PaddlePriceCatalog priceCatalog;
+
+    /**
+     * The plans with the amounts a visitor in {@code country} is charged. Paddle holds those; a plan's own amount is
+     * stated only while Paddle has not answered.
+     */
+    public List<PlanDto> plansPricedFor(Optional<String> country) {
+        return getAvailableRecurringPremiumPlans().stream()
+                .map(plan -> pricedFor(plan, country))
+                .toList();
+    }
+
+    private PlanDto pricedFor(PlanDto plan, Optional<String> country) {
+        Double price = countryPrices
+                .priceIn(priceCatalog.priceIdFor(plan.type(), false), country)
+                .orElse(plan.price());
+        Double founderPrice = plan.founderPrice() == null
+                ? null
+                : countryPrices
+                        .priceIn(priceCatalog.priceIdFor(plan.type(), true), country)
+                        .orElse(plan.founderPrice());
+        return new PlanDto(plan.id(), plan.name(), plan.type(), plan.description(), price, founderPrice, plan.limits());
+    }
 
     public List<PlanDto> getAvailableRecurringPremiumPlans() {
         Map<Entitlement, Map<PlanFeature, Integer>> limitsByEntitlement = new EnumMap<>(Entitlement.class);

@@ -6,6 +6,7 @@ import com.almonium.subscription.model.entity.Plan;
 import com.almonium.subscription.model.entity.enums.ProrationBillingMode;
 import com.almonium.user.core.model.entity.User;
 import java.time.Instant;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -127,6 +128,34 @@ public class PaddleApiService {
         } catch (RestClientException exception) {
             log.error("Failed to get Paddle subscription {}", subscriptionId, exception);
             throw new PaddleIntegrationException("Failed to get Paddle subscription", exception);
+        }
+    }
+
+    /**
+     * A price as Paddle holds it: its base amount and the amount of every country that has its own. It does not log:
+     * the caller decides what a missing answer means.
+     */
+    public PriceBook priceBook(String priceId) {
+        try {
+            JsonNode response =
+                    paddleRestClient.get().uri("/prices/" + priceId).retrieve().body(JsonNode.class);
+            if (response == null || response.at("/data/unit_price/amount").isMissingNode()) {
+                throw new PaddleIntegrationException("Paddle returned no amount for a price");
+            }
+            Money base = money(response, "/data/unit_price/amount", "/data/unit_price/currency_code");
+            Map<String, Money> byCountry = new HashMap<>();
+            for (JsonNode override : response.at("/data/unit_price_overrides")) {
+                if (override.at("/unit_price/amount").isMissingNode()) {
+                    continue;
+                }
+                Money amount = money(override, "/unit_price/amount", "/unit_price/currency_code");
+                for (JsonNode country : override.at("/country_codes")) {
+                    byCountry.put(country.asString(), amount);
+                }
+            }
+            return new PriceBook(base, Map.copyOf(byCountry));
+        } catch (RestClientException exception) {
+            throw new PaddleIntegrationException("Failed to get a Paddle price", exception);
         }
     }
 
@@ -331,6 +360,13 @@ public class PaddleApiService {
     }
 
     public record Money(long minorUnits, String currencyCode) {}
+
+    /** What one price costs: {@code base} everywhere except in the countries of {@code byCountry} (ISO alpha-2). */
+    public record PriceBook(Money base, Map<String, Money> byCountry) {
+        public Money amountIn(String country) {
+            return byCountry.getOrDefault(country, base);
+        }
+    }
 
     /**
      * @param recurring what the subscription costs every period once the change has landed. Taken from Paddle rather

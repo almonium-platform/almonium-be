@@ -57,6 +57,16 @@ public class PaddlePriceCatalog {
                 || priceId.equals(properties.getPrices().getFounderAnnual());
     }
 
+    /** Every price a plan can be bought at, public and founder. */
+    public List<String> planPriceIds() {
+        PaddleProperties.Prices prices = properties.getPrices();
+        return List.of(
+                prices.getPremiumMonthly(),
+                prices.getPremiumAnnual(),
+                prices.getFounderMonthly(),
+                prices.getFounderAnnual());
+    }
+
     private List<String> allPriceIds() {
         PaddleProperties.Prices prices = properties.getPrices();
         return List.of(
