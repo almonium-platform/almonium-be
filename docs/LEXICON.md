@@ -92,7 +92,11 @@ What the backend does with an entry (`LexiconPublicationService`):
   ingests from nothing gives a sense the id of its definition, so a definition rewritten since
   the last publish would get a new key there: sync before ingesting.
 - **A lexeme** lands on the row of its language, lemma, part of speech and homograph number, so its
-  pronunciations stay where they are and the clips recorded for them stay attached.
+  pronunciations stay where they are and the clips recorded for them stay attached. It keeps its
+  place in the entry (`lexeme.position`, since 26 December 2026), and a reader sees the parts of
+  speech of a word in that order: the one the writer listed them in, the most used first. Until
+  that day they stood in the alphabetical order of their codes, the adverb of *bang* above its
+  verb and its noun. Senses within one part of speech were always in the writer's order.
 - **Labels** are stored as written, each axis by itself; the single register of schema 3 is not
   filled any more. Frames, their parts (`patterns`), collocations, antonyms, the spellings of a
   lexeme by variety, the parts of a multiword, a form's varieties and senses, a reading with its
