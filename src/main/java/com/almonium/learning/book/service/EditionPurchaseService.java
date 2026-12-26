@@ -39,6 +39,9 @@ import org.springframework.transaction.annotation.Transactional;
  * in yet. The edition joins the shelf for everyone; the payment only decides that it is made now and not when an
  * operator gets to it. The account's first such payment comes with a month of Premium.
  *
+ * <p>A book of any length is sold (the owner, 26 December 2026): the price is the same for a long one, and what
+ * its job costs is the owner's to weigh, in the operators' queue, where declining the pair returns the money.
+ *
  * <p>The money is answered one of two ways and never left hanging: the edition is published, or the payment is
  * refunded in full. Nobody starts the job by hand. {@link #followUp} is run on a timer for every paid purchase and
  * does whatever is next: starts the job, starts it again after a failure, or gives the money back.
@@ -65,10 +68,6 @@ public class EditionPurchaseService {
     EditionPurchaseRepository purchaseRepository;
 
     @NonFinal
-    @Value("${app.books.edition-purchase.max-words:120000}")
-    int maxWords;
-
-    @NonFinal
     @Value("${app.books.edition-purchase.max-attempts:3}")
     int maxAttempts;
 
@@ -83,10 +82,6 @@ public class EditionPurchaseService {
      */
     public boolean soldTo(boolean operator) {
         return operator || !studioClient.booksAreOnlyRead();
-    }
-
-    public int maxWords() {
-        return maxWords;
     }
 
     @Transactional(readOnly = true)
@@ -112,9 +107,6 @@ public class EditionPurchaseService {
         }
         if (bookService.getAvailableLanguagesForBook(book.getId()).contains(language)) {
             throw new BadUserRequestActionException("%s is already available for this book".formatted(language));
-        }
-        if (book.getWordCount() <= 0 || book.getWordCount() > maxWords) {
-            throw new BadUserRequestActionException("This book is too long to be made on request");
         }
         if (purchaseRepository.existsByUserIdAndBookIdAndLanguageAndStatusIn(user.getId(), bookId, language, HELD)) {
             throw new ResourceConflictException("You already paid for this book in this language");

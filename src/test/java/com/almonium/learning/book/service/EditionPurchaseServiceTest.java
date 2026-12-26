@@ -90,7 +90,6 @@ class EditionPurchaseServiceTest {
 
     @BeforeEach
     void setUp() {
-        ReflectionTestUtils.setField(service, "maxWords", 120_000);
         ReflectionTestUtils.setField(service, "maxAttempts", 3);
         ReflectionTestUtils.setField(service, "refundAfter", Duration.ofDays(14));
         reader = new User();
@@ -160,15 +159,12 @@ class EditionPurchaseServiceTest {
     }
 
     @Test
-    void aBookTooLongOrOfUnknownLengthIsNotSold() {
-        effi.setWordCount(120_001);
-        assertThatThrownBy(() -> service.checkout(reader, effi.getId(), Language.FR, false))
-                .isInstanceOf(BadUserRequestActionException.class);
+    void aBookOfAnyLengthIsSold() {
+        effi.setWordCount(560_000);
+        when(paddleApiService.createEditionTransaction(eq(reader), any(UUID.class)))
+                .thenReturn(new PaddleApiService.CheckoutTransaction("txn_01", "https://pay.example/?_ptxn=txn_01"));
 
-        effi.setWordCount(0);
-        assertThatThrownBy(() -> service.checkout(reader, effi.getId(), Language.FR, false))
-                .isInstanceOf(BadUserRequestActionException.class);
-        verifyNoInteractions(paddleApiService);
+        assertThat(service.checkout(reader, effi.getId(), Language.FR, false)).endsWith("_ptxn=txn_01");
     }
 
     @Test
