@@ -34,6 +34,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -56,6 +57,8 @@ import org.springframework.transaction.annotation.Transactional;
 @FieldDefaults(level = PRIVATE, makeFinal = true)
 public class TranslationJobService {
     private static final int FINISHED_WINDOW_DAYS = 30;
+    private static final String DEFAULT_TIER = "quality";
+    private static final String DEFAULT_MODE = "batch";
 
     BookService bookService;
     StudioClient processorClient;
@@ -172,8 +175,8 @@ public class TranslationJobService {
             throw new ResourceConflictException("A translation of this pair is already running");
         }
 
-        String tier = request == null ? "quality" : request.tierOrDefault();
-        String mode = request == null ? "batch" : request.modeOrDefault();
+        String tier = request == null ? DEFAULT_TIER : request.tierOrDefault();
+        String mode = request == null ? DEFAULT_MODE : request.modeOrDefault();
         ProcessorTranslationEstimate estimate =
                 processorClient.estimateTranslation(book.getEditionSlug(), language, tier, mode);
 
@@ -186,6 +189,53 @@ public class TranslationJobService {
             throw new ResourceConflictException("This translation would take the month past its budget");
         }
 
+        return toDto(start(book, language, tier, mode, estimate, operator, false, now));
+    }
+
+    /**
+     * The job a reader's payment starts. Nobody approves it and the month's budget does not hold it back: the
+     * payment is the decision, and the money for the work came with it. The caller has made sure the pair has no
+     * running job and no published translation.
+     */
+    @Transactional
+    public TranslationJob startPaid(Book book, Language language) {
+        ProcessorTranslationEstimate estimate = estimate(book, language);
+        return start(book, language, DEFAULT_TIER, DEFAULT_MODE, estimate, null, true, Instant.now());
+    }
+
+    /** What the processor expects this translation to cost, which is also its word that it can make the pair. */
+    public ProcessorTranslationEstimate estimate(Book book, Language language) {
+        return processorClient.estimateTranslation(book.getEditionSlug(), language, DEFAULT_TIER, DEFAULT_MODE);
+    }
+
+    /** The job for this pair the processor is still working on, if there is one. */
+    @Transactional(readOnly = true)
+    public Optional<TranslationJob> liveJob(UUID bookId, Language language) {
+        return jobRepository.findByBookIdAndLanguageAndPhaseIn(bookId, language, TranslationJobPhase.LIVE).stream()
+                .findFirst();
+    }
+
+    /**
+     * Asks the processor where a job stands. Publication arrives by itself; a failure does not, so a job nobody
+     * is watching in /ops has to be asked. A processor that does not answer leaves the job as it was.
+     */
+    @Transactional
+    public TranslationJob refresh(TranslationJob job) {
+        List<String> warnings = new ArrayList<>();
+        sync(job, warnings);
+        warnings.forEach(log::warn);
+        return job;
+    }
+
+    private TranslationJob start(
+            Book book,
+            Language language,
+            String tier,
+            String mode,
+            ProcessorTranslationEstimate estimate,
+            User operator,
+            boolean paid,
+            Instant now) {
         TranslationJob job = new TranslationJob();
         job.setBook(book);
         job.setLanguage(language);
@@ -195,6 +245,7 @@ public class TranslationJobService {
         job.setMode(mode);
         job.setApprovedBy(operator);
         job.setApprovedAt(now);
+        job.setPaid(paid);
         job.setError("");
         job = jobRepository.save(job);
 
@@ -210,7 +261,7 @@ public class TranslationJobService {
             jobRepository.save(job);
             throw exception;
         }
-        return toDto(jobRepository.save(job));
+        return jobRepository.save(job);
     }
 
     /** The requests stay open: cancelling a job puts the pair back in the queue, it does not answer anyone. */
@@ -301,7 +352,7 @@ public class TranslationJobService {
     private BigDecimal estimateQuietly(Book book, Language language, List<String> warnings) {
         try {
             return processorClient
-                    .estimateTranslation(book.getEditionSlug(), language, "quality", "batch")
+                    .estimateTranslation(book.getEditionSlug(), language, DEFAULT_TIER, DEFAULT_MODE)
                     .estimatedCostUsd();
         } catch (ApiIntegrationException exception) {
             warnings.add(
@@ -312,7 +363,7 @@ public class TranslationJobService {
 
     private BigDecimal monthSpend(Instant monthStart) {
         return jobRepository
-                .findByApprovedAtGreaterThanEqualAndPhaseNot(monthStart, TranslationJobPhase.CANCELLED)
+                .findByPaidFalseAndApprovedAtGreaterThanEqualAndPhaseNot(monthStart, TranslationJobPhase.CANCELLED)
                 .stream()
                 .map(TranslationJob::getEstimatedCostUsd)
                 .filter(Objects::nonNull)

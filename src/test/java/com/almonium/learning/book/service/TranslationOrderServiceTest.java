@@ -174,8 +174,9 @@ class TranslationOrderServiceTest {
         when(subscriptionService.getActiveSub(asker)).thenReturn(subscription());
         when(planValidationService.effectiveLimit(asker, MAX_TRANSLATION_REQUESTS_PER_MONTH))
                 .thenReturn(3);
-        when(translationOrderRepository.countByUserIdAndStatusInAndCreatedAtGreaterThanEqualAndCreatedAtLessThan(
-                        eq(asker.getId()), eq(SPENDING), any(), any()))
+        when(translationOrderRepository
+                        .countByUserIdAndPaidFalseAndStatusInAndCreatedAtGreaterThanEqualAndCreatedAtLessThan(
+                                eq(asker.getId()), eq(SPENDING), any(), any()))
                 .thenReturn(1L);
 
         service.publishTranslation(translation);
@@ -292,10 +293,30 @@ class TranslationOrderServiceTest {
     }
 
     @Test
+    void aPaymentOpensTheReadersRequestAgainAndMarksItPaid() {
+        User reader = user();
+        Book original = new Book();
+        original.setId(UUID.randomUUID());
+        TranslationOrder declined = new TranslationOrder(reader, original, Language.UK);
+        declined.setStatus(TranslationOrderStatus.DECLINED);
+        declined.setResolvedAt(Instant.now());
+        when(translationOrderRepository.findByUserIdAndBookIdAndLanguage(reader.getId(), original.getId(), Language.UK))
+                .thenReturn(Optional.of(declined));
+        when(translationOrderRepository.save(any(TranslationOrder.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+
+        TranslationOrder order = service.promise(reader, original, Language.UK);
+
+        assertThat(order.isPaid()).isTrue();
+        assertThat(order.getStatus()).isEqualTo(TranslationOrderStatus.ASKED);
+        assertThat(order.getResolvedAt()).isNull();
+    }
+
+    @Test
     void withdrawingOnlyTouchesAnOpenRequest() {
         UUID userId = UUID.randomUUID();
         UUID bookId = UUID.randomUUID();
-        when(translationOrderRepository.deleteByUserIdAndBookIdAndLanguageAndStatus(
+        when(translationOrderRepository.deleteByUserIdAndBookIdAndLanguageAndStatusAndPaidFalse(
                         userId, bookId, Language.UK, TranslationOrderStatus.ASKED))
                 .thenReturn(0);
 
@@ -318,8 +339,9 @@ class TranslationOrderServiceTest {
         when(subscriptionService.getActiveSub(user)).thenReturn(subscription());
         when(planValidationService.effectiveLimit(user, MAX_TRANSLATION_REQUESTS_PER_MONTH))
                 .thenReturn(limit);
-        when(translationOrderRepository.countByUserIdAndStatusInAndCreatedAtGreaterThanEqualAndCreatedAtLessThan(
-                        eq(user.getId()), eq(SPENDING), any(Instant.class), any(Instant.class)))
+        when(translationOrderRepository
+                        .countByUserIdAndPaidFalseAndStatusInAndCreatedAtGreaterThanEqualAndCreatedAtLessThan(
+                                eq(user.getId()), eq(SPENDING), any(Instant.class), any(Instant.class)))
                 .thenReturn(used);
     }
 

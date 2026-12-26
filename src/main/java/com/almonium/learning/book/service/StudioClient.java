@@ -579,6 +579,11 @@ public class StudioClient {
         return ingestStatus(getJson(studioUrl + "/internal/library-ingests/" + editionId + "/", "ingest"));
     }
 
+    /** True where this environment only reads another's library and may ask the studio to make nothing. */
+    public boolean booksAreOnlyRead() {
+        return readOnly;
+    }
+
     private void refuseWhereBooksAreOnlyRead() {
         if (readOnly) {
             throw new ResponseStatusException(

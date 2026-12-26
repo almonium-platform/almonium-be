@@ -47,6 +47,11 @@ public class PaddlePriceCatalog {
         throw new PaddleIntegrationException("Unknown Paddle price ID");
     }
 
+    /** The price of having one missing edition made: a single payment, not a plan. */
+    public String editionPriceId() {
+        return properties.getPrices().getEdition();
+    }
+
     public boolean isFounderPrice(String priceId) {
         return priceId.equals(properties.getPrices().getFounderMonthly())
                 || priceId.equals(properties.getPrices().getFounderAnnual());
@@ -58,6 +63,7 @@ public class PaddlePriceCatalog {
                 prices.getPremiumMonthly(),
                 prices.getPremiumAnnual(),
                 prices.getFounderMonthly(),
-                prices.getFounderAnnual());
+                prices.getFounderAnnual(),
+                prices.getEdition());
     }
 }

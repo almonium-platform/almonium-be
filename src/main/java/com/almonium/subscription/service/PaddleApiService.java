@@ -10,6 +10,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -25,6 +26,9 @@ import tools.jackson.databind.ObjectMapper;
 @Service
 @RequiredArgsConstructor
 public class PaddleApiService {
+    /** What {@code custom_data.kind} says on the payment for one edition. */
+    public static final String EDITION_KIND = "edition";
+
     private final RestClient paddleRestClient;
     private final PaddlePriceCatalog priceCatalog;
     private final ObjectMapper objectMapper;
@@ -54,6 +58,24 @@ public class PaddleApiService {
                         "plan_id", plan.getId(),
                         "founding_member_slot", foundingMemberSlot.orElseThrow())
                 : Map.of("user_id", user.getId().toString(), "plan_id", plan.getId());
+        return createCheckoutTransaction(user, priceId, customData);
+    }
+
+    /**
+     * The single payment that has one missing edition made. {@code kind} tells the payment webhook this is not a
+     * subscription, and {@code purchase_id} which purchase the money is for.
+     */
+    public CheckoutTransaction createEditionTransaction(User user, UUID purchaseId) {
+        return createCheckoutTransaction(
+                user,
+                priceCatalog.editionPriceId(),
+                Map.of(
+                        "user_id", user.getId().toString(),
+                        "kind", EDITION_KIND,
+                        "purchase_id", purchaseId.toString()));
+    }
+
+    private CheckoutTransaction createCheckoutTransaction(User user, String priceId, Map<String, Object> customData) {
         Map<String, Object> request = new LinkedHashMap<>(Map.of(
                 "items", List.of(Map.of("price_id", priceId, "quantity", 1)),
                 "customer_id", user.getPaddleCustomerId(),

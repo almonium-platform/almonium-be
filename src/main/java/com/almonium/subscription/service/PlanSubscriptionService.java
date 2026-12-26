@@ -264,7 +264,8 @@ public class PlanSubscriptionService {
         return targetPlan;
     }
 
-    private void setCustomerIdIfNeeded(User user) {
+    /** Every payment needs the payer known to Paddle; the first one, of any kind, makes the customer. */
+    public void setCustomerIdIfNeeded(User user) {
         if (user.getPaddleCustomerId() != null) {
             return;
         }

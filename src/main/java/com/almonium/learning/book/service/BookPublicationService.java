@@ -24,6 +24,7 @@ public class BookPublicationService {
     private final BookRepository bookRepository;
     private final TranslationOrderService translationOrderService;
     private final TranslationJobService translationJobService;
+    private final EditionPurchaseService editionPurchaseService;
     private final LibrarySuggestionService librarySuggestionService;
     private final WantService wantService;
     private final ProductionGate productionGate;
@@ -72,6 +73,7 @@ public class BookPublicationService {
                         || "human_translation".equals(saved.getEditionType()))) {
             translationOrderService.publishTranslation(saved);
             translationJobService.settlePublished(saved);
+            editionPurchaseService.settlePublished(saved);
         }
         if (request.externalJobId() != null) {
             librarySuggestionService.settlePublished(request.externalJobId(), saved);

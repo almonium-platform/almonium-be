@@ -17,7 +17,9 @@ public interface TranslationJobRepository extends JpaRepository<TranslationJob, 
 
     List<TranslationJob> findByFinishedAtGreaterThanEqual(Instant since);
 
-    List<TranslationJob> findByApprovedAtGreaterThanEqualAndPhaseNot(Instant since, TranslationJobPhase phase);
+    /** The jobs the month's budget answers for: those an operator approved, never one a reader paid for. */
+    List<TranslationJob> findByPaidFalseAndApprovedAtGreaterThanEqualAndPhaseNot(
+            Instant since, TranslationJobPhase phase);
 
     long countByPhase(TranslationJobPhase phase);
 }

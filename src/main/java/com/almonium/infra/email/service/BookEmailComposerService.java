@@ -45,7 +45,11 @@ public class BookEmailComposerService extends EmailComposerService<BookEmailType
                     "We could not add it to the library; your private copy is unchanged.", "suggestion-declined"),
             BookEmailType.REQUEST_PUBLISHED,
             new EmailSubjectTemplate(
-                    "%s is now on the shelf", "The book you asked for in %s is ready.", "request-published"));
+                    "%s is now on the shelf", "The book you asked for in %s is ready.", "request-published"),
+            BookEmailType.EDITION_REFUNDED,
+            new EmailSubjectTemplate(
+                    "Your payment for %s was refunded",
+                    "We could not make it in %s, so the money is on its way back.", "edition-refunded"));
 
     public BookEmailComposerService(
             EmailService emailService, SpringTemplateEngine templateEngine, AppProperties appProperties) {
@@ -75,7 +79,7 @@ public class BookEmailComposerService extends EmailComposerService<BookEmailType
             case TRANSLATION_READY ->
                 String.format(
                         template.subject(), emailContext.getValue(BOOK_TITLE), emailContext.getValue(LANGUAGE_NAME));
-            case TRANSLATION_DECLINED, SUGGESTION_PUBLISHED, SUGGESTION_DECLINED, REQUEST_PUBLISHED ->
+            case TRANSLATION_DECLINED, SUGGESTION_PUBLISHED, SUGGESTION_DECLINED, REQUEST_PUBLISHED, EDITION_REFUNDED ->
                 String.format(template.subject(), emailContext.getValue(BOOK_TITLE));
         };
     }
@@ -85,7 +89,8 @@ public class BookEmailComposerService extends EmailComposerService<BookEmailType
         return switch (emailContext.templateType()) {
             case TRANSLATION_READY, SUGGESTION_PUBLISHED, REQUEST_PUBLISHED ->
                 String.format(template.preheader(), valueOr(emailContext, MONTH, "the month you asked"));
-            case TRANSLATION_DECLINED -> String.format(template.preheader(), emailContext.getValue(LANGUAGE_NAME));
+            case TRANSLATION_DECLINED, EDITION_REFUNDED ->
+                String.format(template.preheader(), emailContext.getValue(LANGUAGE_NAME));
             case SUGGESTION_DECLINED -> template.preheader();
         };
     }

@@ -241,3 +241,5 @@ databaseChangeLog:
       file: db/changelog/changes/patches/20261225-book-outline.yaml
   - include:
       file: db/changelog/changes/patches/20261226-book-pitch.yaml
+  - include:
+      file: db/changelog/changes/patches/20261226-edition-purchase.yaml

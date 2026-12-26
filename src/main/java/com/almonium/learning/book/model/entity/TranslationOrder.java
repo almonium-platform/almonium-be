@@ -67,6 +67,9 @@ public class TranslationOrder {
     /** When the reader first opened a fulfilled request; the in-app notice shows until then. */
     Instant seenAt;
 
+    /** The reader paid to have this edition made. Such a request costs none of the month's requests. */
+    boolean paid;
+
     @CreatedDate
     Instant createdAt;
 

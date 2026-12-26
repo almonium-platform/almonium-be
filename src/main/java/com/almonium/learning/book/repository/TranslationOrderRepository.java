@@ -27,11 +27,12 @@ public interface TranslationOrderRepository extends JpaRepository<TranslationOrd
     List<TranslationOrder> findByUserIdAndStatusInOrderByCreatedAtDesc(
             UUID userId, Collection<TranslationOrderStatus> statuses);
 
-    long countByUserIdAndStatusInAndCreatedAtGreaterThanEqualAndCreatedAtLessThan(
+    /** What the month's allowance has been spent on. A request the reader paid for is not part of it. */
+    long countByUserIdAndPaidFalseAndStatusInAndCreatedAtGreaterThanEqualAndCreatedAtLessThan(
             UUID userId, Collection<TranslationOrderStatus> statuses, Instant from, Instant to);
 
     @Modifying
     @Transactional
-    int deleteByUserIdAndBookIdAndLanguageAndStatus(
+    int deleteByUserIdAndBookIdAndLanguageAndStatusAndPaidFalse(
             UUID id, UUID bookId, Language language, TranslationOrderStatus status);
 }

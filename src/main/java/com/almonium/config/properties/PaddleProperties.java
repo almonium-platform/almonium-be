@@ -90,5 +90,9 @@ public class PaddleProperties {
 
         @NotBlank
         String founderAnnual;
+
+        /** The single payment that has one missing edition of a book made. It is not a plan and renews nothing. */
+        @NotBlank
+        String edition;
     }
 }

@@ -20,6 +20,16 @@ class PaddlePriceCatalogTest {
     }
 
     @Test
+    void theEditionPriceIsOneOfThePricesThatMustDiffer() {
+        PaddleProperties properties = properties();
+        properties.getPrices().setEdition("pri_regular_monthly");
+
+        assertThatThrownBy(() -> new PaddlePriceCatalog(properties).validate())
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("unique");
+    }
+
+    @Test
     void rejectsDuplicatePriceIdsAtStartup() {
         PaddleProperties properties = properties();
         properties.getPrices().setFounderAnnual("pri_regular_monthly");
@@ -35,6 +45,7 @@ class PaddlePriceCatalogTest {
         properties.getPrices().setPremiumAnnual("pri_regular_annual");
         properties.getPrices().setFounderMonthly("pri_founder_monthly");
         properties.getPrices().setFounderAnnual("pri_founder_annual");
+        properties.getPrices().setEdition("pri_edition");
         return properties;
     }
 }

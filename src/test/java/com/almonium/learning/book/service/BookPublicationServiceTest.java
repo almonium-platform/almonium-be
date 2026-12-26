@@ -50,6 +50,9 @@ class BookPublicationServiceTest {
     TranslationJobService translationJobService;
 
     @Mock
+    EditionPurchaseService editionPurchaseService;
+
+    @Mock
     LibrarySuggestionService librarySuggestionService;
 
     @Mock
@@ -314,6 +317,7 @@ class BookPublicationServiceTest {
         ArgumentCaptor<Book> captor = ArgumentCaptor.forClass(Book.class);
         verify(translationOrderService).publishTranslation(captor.capture());
         verify(translationJobService).settlePublished(captor.getValue());
+        verify(editionPurchaseService).settlePublished(captor.getValue());
         assertThat(captor.getValue().getOriginalBook()).isEqualTo(original);
         verify(librarySuggestionService, never()).settlePublished(any(), any());
     }

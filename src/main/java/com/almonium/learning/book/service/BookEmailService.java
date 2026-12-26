@@ -79,6 +79,22 @@ public class BookEmailService {
                         actionPath));
     }
 
+    /**
+     * The edition a reader paid for could not be made and the money went back. This is about a payment, so it is
+     * sent whatever the reader chose for book mails.
+     */
+    public void editionRefunded(User user, String bookTitle, Language language) {
+        send(
+                user,
+                BookEmailType.EDITION_REFUNDED,
+                Map.of(
+                        BookEmailComposerService.BOOK_TITLE,
+                        bookTitle,
+                        BookEmailComposerService.LANGUAGE_NAME,
+                        LanguageNames.englishName(language)),
+                true);
+    }
+
     public void suggestionDeclined(User user, String bookTitle) {
         send(user, BookEmailType.SUGGESTION_DECLINED, Map.of(BookEmailComposerService.BOOK_TITLE, bookTitle));
     }
@@ -90,10 +106,14 @@ public class BookEmailService {
     }
 
     private void send(User user, BookEmailType type, Map<String, String> attributes) {
+        send(user, type, attributes, false);
+    }
+
+    private void send(User user, BookEmailType type, Map<String, String> attributes, boolean aboutMoney) {
         if (user.getEmail() == null || user.getEmail().isBlank()) {
             return;
         }
-        if (user.getProfile() != null && !user.getProfile().isBookEmailNotifications()) {
+        if (!aboutMoney && user.getProfile() != null && !user.getProfile().isBookEmailNotifications()) {
             log.info("Skipping {} mail for user {}: book notifications are off", type, user.getId());
             return;
         }

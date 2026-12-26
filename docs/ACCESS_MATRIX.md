@@ -41,12 +41,15 @@ Legend: ✅ allowed · ❌ refused by the backend · 🔢 allowed up to a limit
 | Open a catalogue work that is not on the shelf yet (`POST /books/live`) | ❌ | 🔢 | 🔢 | 5 per reader per day on every plan (`app.books.live.daily-limit`) |
 | Reading progress, certificates of completion | ❌ | ✅ | ✅ | Anyone can view a certificate at `/public/certificates/...`. The place in a reader's own upload is kept too (`POST /book-imports/{id}/progress`); an upload earns no certificate. |
 | Request a book translation | ❌ | 🔢 | 🔢 | Premium requests are counted first in the ops queue |
+| Pay once to have a missing translation made now | ❌ | ✅ | ✅ | `POST /books/{bookId}/language/{language}/purchase` opens a single Paddle payment (not a plan). When it is paid the job starts by itself, with no operator and outside the month's translation budget; the edition joins the shelf for everyone. The request it opens is marked `paid`, costs none of the month's requests and cannot be withdrawn. The account's first payment comes with a month of Premium, for a reader who is neither a member nor under a grant (`GET /books/purchases/offer` says whether it would). An original over 120,000 words, or of unknown length, is not sold (`app.books.edition-purchase.max-words`). The money goes back in full when the edition is not made: after 3 failed jobs, after 14 days without publication, when an operator declines the pair, or on a double payment. Levels are not sold this way yet. Web only: the store builds of the mobile app sell nothing. |
 | Suggest a book for the library | ❌ | ✅ | ✅ | Premium suggestions are counted first in the ops queue |
 | Import a private book | ❌ | ❌ | 🔢 | Its text, chapters and word lists are served to its owner alone. Free's limit is 0. **Gap:** the pricing page says "2 a month"; the backend allows 10 on the shelf at a time, with no monthly reset. |
 | Report a rights problem with a book | ✅ | ✅ | ✅ | A signed-out visitor must leave an email; 5 per address per hour |
 
 On staging the rows that make the processor work answer 409 for everyone: a private import, a
-live book, and on `/ops` a library ingest, a wanted book's start and a translation's approval.
+live book, a payment for a missing edition (refused before Paddle is asked, and
+`/public/billing/config` carries no `editionPriceId` there, so no client offers it), and on `/ops`
+a library ingest, a wanted book's start and a translation's approval.
 Staging reads production's library (`ALMONIUM_BOOKS_READ_ONLY`, `docs/CI_CD_OVERVIEW.md`).
 
 ### Dictionary (Discover / lexicon)
@@ -93,6 +96,7 @@ Staging reads production's library (`ALMONIUM_BOOKS_READ_ONLY`, `docs/CI_CD_OVER
 | Sign up, verify email, reset password | ✅ | — | — | `/public/auth`, rate-limited per address |
 | See plans, prices, founding places left | ✅ | ✅ | ✅ | `/public/plans`, `/public/billing`, `/public/founding-members` |
 | Subscribe, manage or cancel a subscription | ❌ | ✅ | ✅ | Paddle |
+| Pay once for a missing edition | ❌ | ✅ | ✅ | Paddle, a single payment; see "Books and reading" |
 | Send feedback | ✅ | ✅ | ✅ | Rate-limited |
 | Operations console (`/ops/**`) | ❌ | ❌ | ❌ | Admin role only, whatever the plan |
 

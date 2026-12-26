@@ -141,6 +141,15 @@ class EmailTemplateRenderingTest {
     }
 
     @Test
+    void theRefundMailNamesTheBookTheLanguageAndTheMoney() {
+        EmailDto email = render("books/edition-refunded", Map.of(BookEmailComposerService.LANGUAGE_NAME, "French"));
+
+        assertThat(email.subject()).isEqualTo("Your payment for Der Schimmelreiter was refunded");
+        assertThat(Jsoup.parse(email.body()).text())
+                .contains("We could not make Der Schimmelreiter in French, so we have refunded your payment in full.");
+    }
+
+    @Test
     void theFulfilmentMailClosesOnTheAllowanceLineOnlyWhenThereIsOne() {
         String limited = render(
                         "books/translation-ready",

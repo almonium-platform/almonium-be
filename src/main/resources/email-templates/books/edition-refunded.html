@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head th:replace="~{_fragments/head}"></head>
+<body bgcolor="#2C2530">
+
+<th:block th:replace="~{_fragments/preheader}"></th:block>
+<header th:replace="~{_fragments/header}"></header>
+
+<table role="presentation" class="email-container" width="600" cellpadding="0" cellspacing="0" border="0" align="center" bgcolor="#F9F6F5">
+    <tr>
+        <td class="email-content" bgcolor="#F9F6F5">
+            <p class="email-headline">We could not make <em th:text="${bookTitle}"></em> in
+                <span th:text="${languageName}"></span>, so we have refunded your payment in full.</p>
+            <p>The money goes back the way it came and usually arrives within a few days. If the edition is made
+                later, it will be on the shelf for you like any other book.</p>
+        </td>
+    </tr>
+</table>
+
+<th:block th:replace="~{_fragments/footer}"></th:block>
+
+</body>
+</html>

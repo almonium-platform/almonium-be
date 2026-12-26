@@ -118,9 +118,12 @@ public class TranslationOrderService {
         return orders.size();
     }
 
-    /** Withdrawing refunds the slot. A fulfilled request is history and cannot be taken back. */
+    /**
+     * Withdrawing refunds the slot. A fulfilled request is history and cannot be taken back, and neither can one
+     * the reader paid for: the money is answered by the edition or by a refund, never by a withdrawal.
+     */
     public boolean deleteTranslationOrder(UUID userId, UUID bookId, Language language) {
-        return translationOrderRepository.deleteByUserIdAndBookIdAndLanguageAndStatus(
+        return translationOrderRepository.deleteByUserIdAndBookIdAndLanguageAndStatusAndPaidFalse(
                         userId, bookId, language, TranslationOrderStatus.ASKED)
                 > 0;
     }
@@ -184,6 +187,34 @@ public class TranslationOrderService {
         return bookMapper.toDto(translationOrderRepository.save(order));
     }
 
+    /**
+     * The request a payment stands behind. It is the reader's own request for the pair, opened or reopened, so
+     * they hear about the edition the way every asker does; it spends none of the month's requests.
+     */
+    @Transactional
+    public TranslationOrder promise(User user, Book book, Language language) {
+        TranslationOrder order = translationOrderRepository
+                .findByUserIdAndBookIdAndLanguage(user.getId(), book.getId(), language)
+                .orElseGet(() -> new TranslationOrder(user, book, language));
+        order.setPaid(true);
+        if (order.getStatus() != TranslationOrderStatus.READY) {
+            order.setStatus(TranslationOrderStatus.ASKED);
+            order.setResolvedAt(null);
+            order.setSeenAt(null);
+            order.setFulfilledBook(null);
+        }
+        return translationOrderRepository.save(order);
+    }
+
+    /** Whether an operator turned the reader's request for this pair down. */
+    @Transactional(readOnly = true)
+    public boolean declined(UUID userId, UUID bookId, Language language) {
+        return translationOrderRepository
+                .findByUserIdAndBookIdAndLanguage(userId, bookId, language)
+                .map(order -> order.getStatus() == TranslationOrderStatus.DECLINED)
+                .orElse(false);
+    }
+
     @Transactional(readOnly = true)
     public List<TranslationOrderDto> list(User user) {
         return bookMapper.toOrderDtos(translationOrderRepository.findByUserIdAndStatusInOrderByCreatedAtDesc(
@@ -195,8 +226,10 @@ public class TranslationOrderService {
         BillingPeriod period =
                 billingPeriodService.currentPeriod(subscriptionService.getActiveSub(user), Instant.now());
         int limit = planValidationService.effectiveLimit(user, MAX_TRANSLATION_REQUESTS_PER_MONTH);
-        long used = translationOrderRepository.countByUserIdAndStatusInAndCreatedAtGreaterThanEqualAndCreatedAtLessThan(
-                user.getId(), SPENDING_STATUSES, period.startsAt(), period.endsAt());
+        long used =
+                translationOrderRepository
+                        .countByUserIdAndPaidFalseAndStatusInAndCreatedAtGreaterThanEqualAndCreatedAtLessThan(
+                                user.getId(), SPENDING_STATUSES, period.startsAt(), period.endsAt());
         return new TranslationRequestQuotaDto(limit, Math.toIntExact(used), period.startsAt(), period.endsAt());
     }
 }

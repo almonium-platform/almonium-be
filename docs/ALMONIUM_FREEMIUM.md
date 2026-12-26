@@ -161,6 +161,29 @@ a natural boundary rather than a punishment.
 
 ---
 
+## One edition, paid once
+
+Decided 26 December 2026. A reader who wants one book in one language, and no
+subscription, may pay once to have that missing translation made now: $4.99 in
+the United States and anywhere unlisted, $5.99 in the European Union and the
+United Kingdom, $2.99 in the discount band (`PADDLE_BILLING.md`, "One edition,
+made on request").
+
+It follows the rule at the top. The cost of making an edition is paid once and
+shared by everyone, so the edition stays free for every reader once it exists.
+What is sold is that it gets made today: the payment starts the job with no
+operator and outside the month's translation budget. Nothing that exists is
+put behind the payment, and reading is still never gated.
+
+- The account's first payment comes with a month of Premium, once per account.
+  It is the only trial the product gives, and it goes to somebody who has
+  already paid.
+- The money goes back in full when the edition is not made.
+- Translations only for now. Levels come second: they are made from originals
+  only, and a level that is not reached has to be refunded.
+- A book over 120,000 words is not sold; its cost needs the owner's yes.
+- Web only. The store builds of the mobile app sell nothing.
+
 ## Trial period: no
 
 Not at first. Reasons:

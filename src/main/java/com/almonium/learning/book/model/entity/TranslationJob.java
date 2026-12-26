@@ -27,8 +27,8 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 /**
- * One approved translation of one book into one language: the processor job an operator started, and what we last
- * heard about it. The estimate is written the moment the job is approved; that is the cost ledger the budget reads.
+ * One approved translation of one book into one language: the processor job an operator started, or a reader's
+ * payment did, and what we last heard about it. The estimate is written the moment the job is approved; that is the cost ledger the budget reads.
  */
 @Entity
 @Getter
@@ -84,6 +84,9 @@ public class TranslationJob {
     Book publishedBook;
 
     Instant lastSyncedAt;
+
+    /** A reader's payment started this job, not an operator. Its cost is not counted against the month's budget. */
+    boolean paid;
 
     @CreatedDate
     Instant createdAt;

@@ -20,6 +20,40 @@ There is no founder monthly price. The founder tier is annual-only; the
 reasoning is below, and the retirement of the monthly founder price is listed
 under "Decided, not yet implemented".
 
+### One edition, made on request
+
+A second product, `Almonium Edition`, has one price that is not recurring:
+
+| Application key | Base amount | Billing cycle | Quantity |
+| --- | ---: | --- | --- |
+| `edition` | $4.99 | none (one-time) | 1 to 1 |
+
+A reader pays it once to have a missing translation of a book made now. The
+edition joins the shelf for everyone; the payment decides only that it is made
+today and not when an operator gets to it. It carries country overrides in USD
+on the one price, like the public Premium prices:
+
+| Band | Price | Countries |
+| --- | ---: | --- |
+| United States and anywhere unlisted | $4.99 | |
+| European Union and United Kingdom | $5.99 | the 27 members and the United Kingdom |
+| Discount band | $2.99 | Ukraine, Moldova, Georgia, Armenia, Kazakhstan, Serbia, Bosnia and Herzegovina, North Macedonia, Albania, Montenegro, Turkey, Mexico, Brazil, Argentina, Colombia, Chile, Peru, Ecuador, Uruguay, Paraguay, Bolivia, Indonesia, Philippines, Vietnam, Thailand, Malaysia |
+
+After Paddle's 5% + $0.50 and the tax inside the price, $4.99 nets about $4.24
+in the United States, $5.99 about $4.23 in Germany (19% VAT) and $2.99 about
+$1.84 in Ukraine (20% VAT). Paddle states separate, unpublished fees for items
+under $10; ask them before relying on these figures.
+
+Because the price differs by country, a client must show the visitor the price
+Paddle will charge them, not the base amount: `/public/billing/config` carries
+`editionPriceId`, and the web client asks Paddle.js (`Paddle.PricePreview`) for
+it. `editionPriceId` is null where editions are not sold (staging, which only
+reads production's library).
+
+The account's first payment comes with a month of Premium, as an access grant
+that ends by itself. It is given once per account, and not to a member or to a
+reader already under a grant.
+
 ### Regional bands
 
 The base amount is the United States price. It is not a global price. Each
@@ -154,6 +188,7 @@ PADDLE_PRICE_PREMIUM_MONTHLY=pri_...
 PADDLE_PRICE_PREMIUM_ANNUAL=pri_...
 PADDLE_PRICE_FOUNDER_MONTHLY=pri_...
 PADDLE_PRICE_FOUNDER_ANNUAL=pri_...
+PADDLE_PRICE_EDITION=pri_...
 ```
 
 Local development should use only sandbox values. Staging is `SANDBOX`; prod
@@ -239,7 +274,7 @@ Enable exactly these events on the notification destination:
 | `subscription.created` | Records the Paddle subscription, grants Premium, confirms a founding-member reservation, and sends the welcome email. |
 | `subscription.updated` | Authoritatively synchronizes status, scheduled changes, billing dates, and monthly/annual plan changes. It covers renewal-period updates, payment recovery, cancellation scheduling/reversal, pause/resume, and terminal cancellation. |
 | `subscription.canceled` | Provides a dedicated terminal-cancellation signal. This overlaps the canceled `subscription.updated` payload intentionally; event ordering and state idempotency prevent duplicate effects. |
-| `transaction.completed` | Sends the renewal email only when `origin=subscription_recurring`, after Paddle has successfully collected and completed the renewal payment. Initial checkout and other transaction origins are ignored by this handler. |
+| `transaction.completed` | Sends the renewal email only when `origin=subscription_recurring`, after Paddle has successfully collected and completed the renewal payment. A transaction whose `custom_data.kind` is `edition` is the single payment for one edition: it must carry the edition price and a `purchase_id`, and it marks that purchase paid (see below). Initial checkout and other transaction origins are ignored by this handler. |
 | `transaction.payment_failed` | Sends the payment-recovery email when the failed transaction belongs to a subscription. Paddle may emit this for each failed attempt. |
 
 Enable `adjustment.updated` alongside them. A card refund is created as
@@ -248,6 +283,24 @@ guarantee refund that fails after the member has already been switched to
 monthly and charged is silent on both sides. The handler reports it rather than
 reversing anything — unwinding a subscription from a webhook turns one bad
 refund into two bad states, so it is settled by hand.
+
+The edition payment is created by the backend (`POST /transactions`, the
+edition price, `custom_data` naming the user, `kind: edition` and the
+`edition_purchase` row) and paid on the same checkout page as a subscription.
+`transaction.completed` turns the purchase from PENDING to PAID, opens the
+reader's translation request as a paid one and gives the first-purchase month
+of Premium. It does not start the job: `EditionPurchaseTask` runs every two
+minutes and gives each paid purchase its next step, so a studio that is away
+cannot lose a payment. It starts the translation job (no operator, outside the
+month's budget), starts it again after a failure, and refunds in full through
+`POST /adjustments` when the edition cannot be made. The publication webhook
+marks the purchase READY and tells the reader the way every asker is told. A
+refund Paddle later rejects is reported by the `adjustment.updated` handler and
+settled by hand; the purchase already says REFUNDED.
+
+A sandbox payment made from a developer's machine is reported to staging, which
+holds no such purchase; the handler logs it and answers 200. Staging sells no
+editions, so the paid path is covered by tests, not by a sandbox payment.
 
 Dedicated `subscription.activated`, `subscription.past_due`,
 `subscription.paused`, and `subscription.resumed` events are not required. The

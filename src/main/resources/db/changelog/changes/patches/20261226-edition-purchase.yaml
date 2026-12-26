@@ -1,0 +1,112 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261226-edition-purchase
+      author: claude
+      comment: >-
+        edition_purchase is one payment by one reader to have a missing edition of a book made: a translation into a
+        language the book is not in yet. It is PENDING until Paddle says the payment went through, PAID while the
+        edition is being made, READY when it is published and REFUNDED when it could not be made. translation_order.paid
+        marks the request such a payment stands behind, which costs none of the month's requests;
+        translation_job.paid marks a job a payment started, which is not counted against the month's budget.
+      changes:
+        - createTable:
+            tableName: edition_purchase
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: edition_purchase_pkey
+              - column:
+                  name: user_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+                    foreignKeyName: edition_purchase_user_fk
+                    references: user_core(id)
+                    deleteCascade: true
+              - column:
+                  name: book_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+                    foreignKeyName: edition_purchase_book_fk
+                    references: book(id)
+                    deleteCascade: true
+              - column:
+                  name: language
+                  type: varchar(12)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: varchar(16)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: paddle_transaction_id
+                  type: varchar(64)
+                  constraints:
+                    unique: true
+                    uniqueConstraintName: edition_purchase_transaction_key
+              - column:
+                  name: job_id
+                  type: uuid
+              - column:
+                  name: attempts
+                  type: int
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: premium_gift_until
+                  type: timestamptz
+              - column:
+                  name: created_at
+                  type: timestamptz
+                  constraints:
+                    nullable: false
+              - column:
+                  name: paid_at
+                  type: timestamptz
+              - column:
+                  name: resolved_at
+                  type: timestamptz
+        - addForeignKeyConstraint:
+            constraintName: edition_purchase_job_fk
+            baseTableName: edition_purchase
+            baseColumnNames: job_id
+            referencedTableName: translation_job
+            referencedColumnNames: id
+            onDelete: SET NULL
+        - createIndex:
+            tableName: edition_purchase
+            indexName: edition_purchase_status_idx
+            columns:
+              - column:
+                  name: status
+        - createIndex:
+            tableName: edition_purchase
+            indexName: edition_purchase_user_idx
+            columns:
+              - column:
+                  name: user_id
+        - addColumn:
+            tableName: translation_order
+            columns:
+              - column:
+                  name: paid
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+        - addColumn:
+            tableName: translation_job
+            columns:
+              - column:
+                  name: paid
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false

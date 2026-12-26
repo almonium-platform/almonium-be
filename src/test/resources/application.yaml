@@ -146,6 +146,7 @@ paddle:
     premium-annual: pri_00000000000000000000000002
     founder-monthly: pri_00000000000000000000000003
     founder-annual: pri_00000000000000000000000004
+    edition: pri_00000000000000000000000005
 
 external:
   api:

@@ -80,7 +80,7 @@ class TranslationJobServiceTest {
                 .thenReturn(Map.of(premium.getId(), Entitlement.PREMIUM, another.getId(), Entitlement.PREMIUM));
         when(jobRepository.findByPhaseIn(TranslationJobPhase.LIVE)).thenReturn(List.of());
         when(jobRepository.findByFinishedAtGreaterThanEqual(any(Instant.class))).thenReturn(List.of());
-        when(jobRepository.findByApprovedAtGreaterThanEqualAndPhaseNot(
+        when(jobRepository.findByPaidFalseAndApprovedAtGreaterThanEqualAndPhaseNot(
                         any(Instant.class), eq(TranslationJobPhase.CANCELLED)))
                 .thenReturn(List.of());
         when(processorClient.estimateTranslation(eq("effi-briest-de-original"), any(), eq("quality"), eq("batch")))
@@ -114,7 +114,7 @@ class TranslationJobServiceTest {
         when(processorClient.estimateTranslation("effi-briest-de-original", Language.UK, "quality", "batch"))
                 .thenReturn(new ProcessorTranslationEstimate(
                         UUID.randomUUID(), "effi-briest-de-original", 36, 1400, new BigDecimal("1.80")));
-        when(jobRepository.findByApprovedAtGreaterThanEqualAndPhaseNot(
+        when(jobRepository.findByPaidFalseAndApprovedAtGreaterThanEqualAndPhaseNot(
                         any(Instant.class), eq(TranslationJobPhase.CANCELLED)))
                 .thenReturn(List.of(job(effi, Language.PL, TranslationJobPhase.PUBLISHED, "46.00")));
         when(jobRepository.save(any(TranslationJob.class))).thenAnswer(invocation -> {
@@ -157,7 +157,7 @@ class TranslationJobServiceTest {
         when(processorClient.estimateTranslation("effi-briest-de-original", Language.UK, "draft", "inline"))
                 .thenReturn(new ProcessorTranslationEstimate(
                         UUID.randomUUID(), "effi-briest-de-original", 36, 1400, new BigDecimal("2.40")));
-        when(jobRepository.findByApprovedAtGreaterThanEqualAndPhaseNot(
+        when(jobRepository.findByPaidFalseAndApprovedAtGreaterThanEqualAndPhaseNot(
                         any(Instant.class), eq(TranslationJobPhase.CANCELLED)))
                 .thenReturn(List.of(job(effi, Language.PL, TranslationJobPhase.TRANSLATING, "149.00")));
 
@@ -219,6 +219,40 @@ class TranslationJobServiceTest {
         Instant start = TranslationJobService.monthStart(Instant.parse("2026-09-13T22:15:00Z"));
 
         assertThat(start).isEqualTo(Instant.parse("2026-09-01T00:00:00Z"));
+    }
+
+    @Test
+    void aPaidJobStartsWithoutAnOperatorAndWithoutAskingTheBudget() {
+        Book effi = book("Effi Briest", "effi-briest-de-original");
+        when(processorClient.estimateTranslation("effi-briest-de-original", Language.UK, "quality", "batch"))
+                .thenReturn(new ProcessorTranslationEstimate(
+                        UUID.randomUUID(), "effi-briest-de-original", 36, 1400, new BigDecimal("400.00")));
+        when(jobRepository.save(any(TranslationJob.class))).thenAnswer(invocation -> {
+            TranslationJob job = invocation.getArgument(0);
+            if (job.getId() == null) job.setId(UUID.randomUUID());
+            return job;
+        });
+        when(processorClient.startTranslation(
+                        any(UUID.class), eq("effi-briest-de-original"), eq(Language.UK), eq("quality"), eq("batch")))
+                .thenReturn(new ProcessorTranslationStatus(
+                        UUID.randomUUID(),
+                        "effi-briest-uk-parallel",
+                        "processing",
+                        "translating",
+                        0,
+                        36,
+                        BigDecimal.ZERO,
+                        "",
+                        Instant.now(),
+                        null,
+                        null));
+
+        TranslationJob job = service.startPaid(effi, Language.UK);
+
+        assertThat(job.isPaid()).isTrue();
+        assertThat(job.getApprovedBy()).isNull();
+        assertThat(job.getPhase()).isEqualTo(TranslationJobPhase.TRANSLATING);
+        verify(jobRepository, never()).findByPaidFalseAndApprovedAtGreaterThanEqualAndPhaseNot(any(), any());
     }
 
     private static Book book(String title, String slug) {

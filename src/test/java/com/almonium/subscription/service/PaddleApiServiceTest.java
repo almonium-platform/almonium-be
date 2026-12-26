@@ -106,6 +106,39 @@ class PaddleApiServiceTest {
     }
 
     @Test
+    void createsTheEditionPaymentWithTheEditionPriceAndThePurchaseItIsFor() {
+        UUID userId = UUID.fromString("01989ef4-f02f-7000-8000-000000000001");
+        UUID purchaseId = UUID.fromString("01989ef4-f02f-7000-8000-0000000000aa");
+        User user = User.builder()
+                .id(userId)
+                .email("reader@example.com")
+                .paddleCustomerId("ctm_01reader")
+                .build();
+        server.expect(requestTo("https://sandbox-api.paddle.com/transactions"))
+                .andExpect(method(POST))
+                .andExpect(content().json("""
+                        {
+                          "items": [{"price_id": "pri_edition", "quantity": 1}],
+                          "customer_id": "ctm_01reader",
+                          "custom_data": {
+                            "user_id": "01989ef4-f02f-7000-8000-000000000001",
+                            "kind": "edition",
+                            "purchase_id": "01989ef4-f02f-7000-8000-0000000000aa"
+                          }
+                        }
+                        """))
+                .andRespond(withSuccess("""
+                        {"data":{"id":"txn_01edition","checkout":{"url":"https://almonium.com/payment/checkout?_ptxn=txn_01edition"}}}
+                        """, MediaType.APPLICATION_JSON));
+
+        PaddleApiService.CheckoutTransaction transaction = service.createEditionTransaction(user, purchaseId);
+
+        assertThat(transaction.id()).isEqualTo("txn_01edition");
+        assertThat(transaction.checkoutUrl()).endsWith("_ptxn=txn_01edition");
+        server.verify();
+    }
+
+    @Test
     void readsSubscriptionSnapshotForReconciliation() {
         server.expect(requestTo("https://sandbox-api.paddle.com/subscriptions/sub_01test"))
                 .andExpect(method(GET))
@@ -227,6 +260,7 @@ class PaddleApiServiceTest {
         properties.getPrices().setPremiumAnnual("pri_regular_annual");
         properties.getPrices().setFounderMonthly("pri_founder_monthly");
         properties.getPrices().setFounderAnnual("pri_founder_annual");
+        properties.getPrices().setEdition("pri_edition");
         return properties;
     }
 }

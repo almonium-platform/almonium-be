@@ -49,6 +49,7 @@ class CadenceChangeSandboxTest {
         properties.getPrices().setPremiumAnnual(System.getenv("PADDLE_PRICE_PREMIUM_ANNUAL"));
         properties.getPrices().setFounderMonthly(System.getenv("PADDLE_PRICE_FOUNDER_MONTHLY"));
         properties.getPrices().setFounderAnnual(System.getenv("PADDLE_PRICE_FOUNDER_ANNUAL"));
+        properties.getPrices().setEdition(System.getenv("PADDLE_PRICE_EDITION"));
 
         priceCatalog = new PaddlePriceCatalog(properties);
         priceCatalog.validate();

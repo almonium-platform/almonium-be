@@ -1,16 +1,22 @@
 package com.almonium.subscription.webhook;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
 
 import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.Logger;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.read.ListAppender;
+import com.almonium.learning.book.service.EditionPurchaseService;
+import com.almonium.subscription.exception.PaddleIntegrationException;
+import com.almonium.subscription.service.PaddlePriceCatalog;
 import com.almonium.subscription.service.PlanSubscriptionService;
 import java.time.Instant;
 import java.util.Optional;
+import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
@@ -28,9 +34,15 @@ class PaddleWebhookHandlersTest {
     @Mock
     PlanSubscriptionService planSubscriptionService;
 
+    @Mock
+    EditionPurchaseService editionPurchaseService;
+
+    @Mock
+    PaddlePriceCatalog priceCatalog;
+
     @Test
     void completedRecurringTransactionEmitsTrueRenewal() throws Exception {
-        PaddleTransactionCompletedHandler handler = new PaddleTransactionCompletedHandler(planSubscriptionService);
+        PaddleTransactionCompletedHandler handler = transactionCompletedHandler();
         PaddleEvent event = event("transaction.completed", """
                 {"origin":"subscription_recurring","subscription_id":"sub_01test"}
                 """);
@@ -42,13 +54,50 @@ class PaddleWebhookHandlersTest {
 
     @Test
     void completedCheckoutTransactionIsNotTreatedAsRenewal() throws Exception {
-        PaddleTransactionCompletedHandler handler = new PaddleTransactionCompletedHandler(planSubscriptionService);
+        PaddleTransactionCompletedHandler handler = transactionCompletedHandler();
 
         handler.handle(event("transaction.completed", """
                 {"origin":"web","subscription_id":"sub_01test"}
                 """));
 
         verifyNoInteractions(planSubscriptionService);
+    }
+
+    @Test
+    void completedEditionPaymentSettlesThePurchaseAndIsNotARenewal() throws Exception {
+        when(priceCatalog.editionPriceId()).thenReturn("pri_edition");
+
+        transactionCompletedHandler().handle(event("transaction.completed", """
+                {
+                  "id":"txn_01edition",
+                  "origin":"api",
+                  "items":[{"price":{"id":"pri_edition"}}],
+                  "custom_data":{
+                    "user_id":"01989ef4-f02f-7000-8000-000000000001",
+                    "kind":"edition",
+                    "purchase_id":"01989ef4-f02f-7000-8000-0000000000aa"
+                  }
+                }
+                """));
+
+        verify(editionPurchaseService).paid(UUID.fromString("01989ef4-f02f-7000-8000-0000000000aa"), "txn_01edition");
+        verifyNoInteractions(planSubscriptionService);
+    }
+
+    @Test
+    void editionPaymentForAnotherPriceIsRefused() throws Exception {
+        when(priceCatalog.editionPriceId()).thenReturn("pri_edition");
+        PaddleEvent event = event("transaction.completed", """
+                {
+                  "id":"txn_01edition",
+                  "items":[{"price":{"id":"pri_monthly"}}],
+                  "custom_data":{"kind":"edition","purchase_id":"01989ef4-f02f-7000-8000-0000000000aa"}
+                }
+                """);
+
+        assertThatThrownBy(() -> transactionCompletedHandler().handle(event))
+                .isInstanceOf(PaddleIntegrationException.class);
+        verifyNoInteractions(editionPurchaseService);
     }
 
     @Test
@@ -107,6 +156,10 @@ class PaddleWebhookHandlersTest {
         appender.start();
         ((Logger) LoggerFactory.getLogger(type)).addAppender(appender);
         return appender;
+    }
+
+    private PaddleTransactionCompletedHandler transactionCompletedHandler() {
+        return new PaddleTransactionCompletedHandler(planSubscriptionService, editionPurchaseService, priceCatalog);
     }
 
     private PaddleEvent event(String eventType, String data) throws Exception {
