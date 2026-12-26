@@ -233,8 +233,8 @@ is `LIVE`. Deployment values live in the corresponding encrypted infra vault.
 
 ### API key scopes
 
-The backend calls six endpoints. Grant exactly the scopes they need and nothing
-else:
+The backend calls seven endpoints. Grant exactly the scopes they need and
+nothing else:
 
 | Scope | Read | Write | Used by |
 | --- | :--: | :--: | --- |
@@ -243,10 +243,16 @@ else:
 | Customer portal sessions | — | yes | `POST /customers/{id}/portal-sessions` |
 | Subscriptions | yes | yes | `GET /subscriptions/{id}` for reconciliation, `POST /subscriptions/{id}/cancel`, `PATCH /subscriptions/{id}` and its `/preview` for cadence changes |
 | Adjustments | — | yes | `POST /adjustments`, to refund an annual payment when a member switches to monthly inside the guarantee |
+| Prices | yes | — | `GET /prices/{id}`, read every ten minutes so a visitor is shown the amount their country is charged ("What a visitor is shown") |
 
-Products, prices, discounts, reports, and notification settings stay off.
-Notification destinations are configured in the dashboard, not through the API.
-Add prices read only when the amount-verification gap above is closed.
+Products, discounts, reports, and notification settings stay off, and so does
+prices write: amounts are changed in the dashboard. Notification destinations
+are configured in the dashboard, not through the API.
+
+Prices read fails quietly too. Without it the key is accepted and checkout
+works, `CountryPrices` logs "Paddle did not say what a plan costs" every ten
+minutes, and every visitor is shown the base amount. The live key lacked it
+until 26 December 2026.
 
 Paddle grants read with write on a resource, so the read column above describes
 what the code depends on rather than a box to tick separately.
