@@ -434,7 +434,7 @@ public class DiscoverLexiconMapper {
         return sense.glosses().getOrDefault(translationLanguage, List.of()).stream()
                 .sorted(EXACT_FIRST)
                 .filter(g -> g.text() != null && !g.text().isBlank())
-                .map(g -> new DiscoverSenseResponse.Gloss(g.text(), g.exact(), g.collidesWith()))
+                .map(g -> new DiscoverSenseResponse.Gloss(g.text(), g.exact(), g.collidesWith(), g.when()))
                 .distinct()
                 .toList();
     }

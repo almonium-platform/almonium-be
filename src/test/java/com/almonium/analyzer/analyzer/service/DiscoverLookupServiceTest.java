@@ -263,9 +263,11 @@ class DiscoverLookupServiceTest {
                 "B2",
                 Map.of(
                         "uk",
-                        List.of(new GlossView("чолов'яга", false, null), new GlossView("мужик", true, null)),
+                        List.of(
+                                new GlossView("чолов'яга", false, null, null),
+                                new GlossView("мужик", true, null, null)),
                         "de",
-                        List.of(new GlossView("Kerl", true, null))),
+                        List.of(new GlossView("Kerl", true, null, null))),
                 List.of(new ExampleView(
                         "He seems like a nice bloke.", "generated", Map.of("uk", "Він гарний мужик."))));
         SenseView boyfriend = sense(2, "a woman's partner", null, Map.of(), List.of());
@@ -685,7 +687,11 @@ class DiscoverLookupServiceTest {
                 "NOUN",
                 sounds,
                 List.of(sense(
-                        1, "example", "A1", Map.of("en", List.of(new GlossView("edge", false, "side"))), List.of()))));
+                        1,
+                        "example",
+                        "A1",
+                        Map.of("en", List.of(new GlossView("edge", false, "side", "of a table"))),
+                        List.of()))));
         org.mockito.Mockito.doReturn(List.of(new LexiconEntryResponse.RelationView(
                         "confusable", "箸", "NOUN", null, "different pitch", null, null)))
                 .when(word)
@@ -701,6 +707,8 @@ class DiscoverLookupServiceTest {
                 .isEqualTo("different pitch");
         assertThat(mapper.toSenses(entry, "en").getFirst().glosses().getFirst().collidesWith())
                 .isEqualTo("side");
+        assertThat(mapper.toSenses(entry, "en").getFirst().glosses().getFirst().when())
+                .isEqualTo("of a table");
     }
 
     @Test
@@ -804,7 +812,7 @@ class DiscoverLookupServiceTest {
                 1,
                 "to laugh quietly",
                 "B1",
-                Map.of("de", List.of(new GlossView("leise lachen", null, null))),
+                Map.of("de", List.of(new GlossView("leise lachen", null, null, null))),
                 List.of(new ExampleView("She chuckled.", "generated", null)));
         LexemeView verb = lexeme("chuckle", "VERB", List.of(), List.of(sense));
         when(dictionary.lookup("en", "chuckle"))
@@ -832,7 +840,7 @@ class DiscoverLookupServiceTest {
                         1,
                         "a single unit of language",
                         "A1",
-                        Map.of("uk", List.of(new GlossView("слово", true, null))),
+                        Map.of("uk", List.of(new GlossView("слово", true, null, null))),
                         List.of())));
         when(dictionary.lookup("fr", "word")).thenReturn(Optional.empty());
         when(dictionary.matchingLanguages("fr", "word")).thenReturn(List.of("en", "de"));

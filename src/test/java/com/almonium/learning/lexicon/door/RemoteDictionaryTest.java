@@ -319,7 +319,7 @@ class RemoteDictionaryTest {
                 null,
                 null,
                 List.of(),
-                Map.of("uk", List.of(new GlossView("ходити", true, null))),
+                Map.of("uk", List.of(new GlossView("ходити", true, null, null))),
                 List.of(new ExampleView("She walked home.", "writer", Map.of("uk", "Вона пішла додому."))),
                 List.of());
         LexemeView lexeme = new LexemeView(

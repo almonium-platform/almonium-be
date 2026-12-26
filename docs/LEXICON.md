@@ -111,14 +111,17 @@ What the backend does with an entry (`LexiconPublicationService`):
   *colour* shows *color* and *signed* shows *sign*.
 - **A variety**, wherever an entry names one (a transcription, a spelling, a form, grammar that
   differs by variety), must be one the product's catalogue lists for the language.
-- **No glosses and no cues.** The sheet shows the definition and the example in the word's own
-  language and no translation; the tables for glosses and cues stay, empty, for their passes.
+- **Glosses come with the entry, cues do not.** Since 26 December 2026 a sense may hold `translations`
+  (the studio's `docs/LEXICON.md`, "Translations of senses"); the dictionary service answers them as the
+  sense's `glosses`, each with an optional `when` in the reader's language, and Discover hands on the ones
+  of the requested translation language. No entry has any until the studio's pass has filled them. The
+  table for cues stays, empty, for its pass.
 
 Not done with it, in the order it will be felt:
 
 1. **A translation line on the sheet.** A learner who cannot read the definition yet sees no
-   translation for a lexicon word. Either the provider's translation beside the entry or the gloss
-   pass.
+   translation for a lexicon word until its senses have `translations` (above). The clients show a
+   gloss's text and not yet its `when`.
 2. ~~Regular forms.~~ Done on 3 December 2026: schema 4 lists only the forms a learner could not
    guess, and the lookup now asks Wiktionary's table of spellings for the rest, so *walked* opens
    *walk* ("When the dictionary has no entry").
