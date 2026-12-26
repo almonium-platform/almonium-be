@@ -438,3 +438,26 @@ Shelf rows (`BookDto`) carry `hook`; the book page's answer (`BookDetails`)
 carries `hook` and `whyRead`. Both are null for a work without a pitch. The
 clients show `whyRead` in place of `description` where there is one, and the
 hook on the card.
+
+## Book subjects (2026-12-26)
+
+What a work is about is kept in the codes of a published subject list, so that
+a list we add to later does not mean asking about every book again. The list
+is Thema, version 1.7, which EDItEUR publishes for the book trade: codes for
+genre (`FF` crime and mystery, `FM` fantasy), for the themes a story turns on
+(`FXD` love and relationships, `FXL` death, grief and loss), for form (`FYB`
+short stories, `DC` poetry, `DD` plays), and qualifiers for where (`1…`) and
+when (`3…`) a story is set. A code is a prefix of the narrower ones under it,
+so a filter on `FF` takes `FFC` and `FFD` with it.
+
+Studio asks a model once a work for all of them and sends
+`PUT /internal/books/subjects`, signed like a publication, with `workSlug`,
+`scheme` (`thema-1.7`) and `codes`, the most telling first. The backend keeps
+one row a work (`book_subjects`) and does not know the list: it stores the
+codes as written, refusing only what is not shaped like a code. A newer answer
+replaces the one kept whole.
+
+Shelf rows (`BookDto`) carry `subjects`, the work's codes in the order sent,
+and an empty list for a work nobody has described and for a reader's own
+upload. The names a client shows for a group of codes are its own shelf names;
+the list's own headings stay EDItEUR's, and are not copied into the clients.

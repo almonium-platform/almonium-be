@@ -35,4 +35,9 @@ public record BookDto(
         /** One line that sells the book, in the interface language; null where the work has no pitch. */
         String hook,
         /** British or American, Brazilian or European, reformed German or not; null where the text does not say. */
-        EditionSpelling spelling) {}
+        EditionSpelling spelling,
+        /**
+         * What the work is about, in the codes of the Thema subject list, the most telling first: genre, themes,
+         * form, and where and when it is set. Empty where nobody has described the work.
+         */
+        List<String> subjects) {}

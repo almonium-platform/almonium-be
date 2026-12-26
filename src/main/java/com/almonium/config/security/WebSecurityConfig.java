@@ -115,6 +115,7 @@ public class WebSecurityConfig {
                                 PathPatternRequestMatcher.withDefaults().matcher("/internal/books/factory/**"),
                                 PathPatternRequestMatcher.withDefaults().matcher("/internal/books/catalog/**"),
                                 PathPatternRequestMatcher.withDefaults().matcher("/internal/books/pitches"),
+                                PathPatternRequestMatcher.withDefaults().matcher("/internal/books/subjects"),
                                 PathPatternRequestMatcher.withDefaults().matcher("/internal/covers/**"),
                                 PathPatternRequestMatcher.withDefaults().matcher("/actuator/**"),
                                 request -> FirebaseBearerToken.from(request).isPresent()))
@@ -133,6 +134,7 @@ public class WebSecurityConfig {
                                 "/internal/books/factory/**",
                                 "/internal/books/catalog/**",
                                 "/internal/books/pitches",
+                                "/internal/books/subjects",
                                 "/internal/covers/**")
                         .permitAll()
                         .requestMatchers("/auth/session", "/auth/session/logout")

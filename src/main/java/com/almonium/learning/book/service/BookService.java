@@ -64,6 +64,7 @@ public class BookService {
     ReadingRights readingRights;
     BookSummaries summaries;
     BookPitches pitches;
+    BookSubjectsService subjects;
 
     public List<BookDto> getBooks() {
         return publicShelf(bookRepository.findAll());
@@ -78,12 +79,14 @@ public class BookService {
         var editions = shelfEditions(books.stream().map(Book::getWorkSlug));
         var aligned = publishedBookContentService.alignedEditions();
         var hooks = pitches.hooks(books.stream().map(Book::getWorkSlug).toList());
+        var about = subjects.of(books.stream().map(Book::getWorkSlug).toList());
         return books.stream()
                 .map(book -> toPublicBookDto(
                         book,
                         editions.getOrDefault(book.getWorkSlug(), List.of()),
                         aligned.getOrDefault(book.getEditionSlug(), Set.of()),
-                        hooks.get(book.getWorkSlug())))
+                        hooks.get(book.getWorkSlug()),
+                        about.getOrDefault(book.getWorkSlug(), List.of())))
                 .toList();
     }
 
@@ -104,7 +107,8 @@ public class BookService {
                 .toList();
     }
 
-    private BookDto toPublicBookDto(Book book, List<ShelfEdition> editions, Set<String> aligned, String hook) {
+    private BookDto toPublicBookDto(
+            Book book, List<ShelfEdition> editions, Set<String> aligned, String hook, List<String> about) {
         boolean hasVariant = editions.stream().anyMatch(edition -> edition.language() != book.getLanguage());
         return new BookDto(
                 book.getId(),
@@ -132,7 +136,8 @@ public class BookService {
                 book.isLevelProvisional(),
                 otherTitles(editions, book.getTitle()),
                 hook,
-                book.getSpelling());
+                book.getSpelling(),
+                about);
     }
 
     private List<BookLanguageVariant> variantsFor(Book primary) {
@@ -284,10 +289,11 @@ public class BookService {
                 Stream.of(started, available, favorites).flatMap(List::stream).map(BookDetailsProjection::getWorkSlug));
         var aligned = publishedBookContentService.alignedEditions();
         var hooks = pitches.hooks(editions.keySet());
+        var about = subjects.of(editions.keySet());
         return new BookshelfViewDto(
-                convertToBookDtos(started, editions, aligned, fluentLanguages, hooks),
-                convertToBookDtos(available, editions, aligned, fluentLanguages, hooks),
-                convertToBookDtos(favorites, editions, aligned, fluentLanguages, hooks));
+                convertToBookDtos(started, editions, aligned, fluentLanguages, hooks, about),
+                convertToBookDtos(available, editions, aligned, fluentLanguages, hooks, about),
+                convertToBookDtos(favorites, editions, aligned, fluentLanguages, hooks, about));
     }
 
     /** The pitch of the book's work, where it has one: the page shows it in place of the description. */
@@ -303,7 +309,8 @@ public class BookService {
             Map<String, List<ShelfEdition>> editions,
             Map<String, Set<String>> aligned,
             Set<Language> fluentLanguages,
-            Map<String, String> hooks) {
+            Map<String, String> hooks,
+            Map<String, List<String>> about) {
         return books.stream()
                 .map(book -> {
                     var siblings = editions.getOrDefault(book.getWorkSlug(), List.of());
@@ -313,7 +320,11 @@ public class BookService {
                                     && fluentLanguages.contains(e.language())
                                     && companions.contains(e.editionSlug()));
                     return bookMapper.toDto(
-                            book, otherTitles(siblings, book.getTitle()), parallel, hooks.get(book.getWorkSlug()));
+                            book,
+                            otherTitles(siblings, book.getTitle()),
+                            parallel,
+                            hooks.get(book.getWorkSlug()),
+                            about.getOrDefault(book.getWorkSlug(), List.of()));
                 })
                 .toList();
     }

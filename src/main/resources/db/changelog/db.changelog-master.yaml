@@ -247,3 +247,5 @@ databaseChangeLog:
       file: db/changelog/changes/patches/20261226-book-text-changed-at.yaml
   - include:
       file: db/changelog/changes/patches/20261226-found-publication-year.yaml
+  - include:
+      file: db/changelog/changes/patches/20261226-book-subjects.yaml

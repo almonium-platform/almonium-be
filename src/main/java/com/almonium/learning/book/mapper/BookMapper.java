@@ -26,7 +26,12 @@ public interface BookMapper {
 
     List<TranslationOrderDto> toOrderDtos(List<TranslationOrder> orders);
 
-    BookDto toDto(BookDetailsProjection book, List<String> otherTitles, boolean hasParallelTranslation, String hook);
+    BookDto toDto(
+            BookDetailsProjection book,
+            List<String> otherTitles,
+            boolean hasParallelTranslation,
+            String hook,
+            List<String> subjects);
 
     @Mapping(target = "aligned", ignore = true)
     BookLanguageVariant toDto(BookMiniProjection projection);

@@ -1,0 +1,34 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261226-book-subjects
+      author: claude
+      comment: >-
+        book_subjects is what a work is about, one row a work: the codes of a published subject list (Thema) for its
+        genre, themes, form, and where and when it is set, the most telling first, with the list's name and version.
+        The Studio asks for them once a work and sends them here; a work without a row has none.
+      changes:
+        - createTable:
+            tableName: book_subjects
+            columns:
+              - column:
+                  name: work_slug
+                  type: varchar(180)
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: book_subjects_pkey
+              - column:
+                  name: scheme
+                  type: varchar(24)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: codes
+                  type: jsonb
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamptz
+                  constraints:
+                    nullable: false

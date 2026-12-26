@@ -24,8 +24,8 @@ class BookEditionSelectionTest {
         BookText page = BookText.of(new byte[] {1});
         ReadingRights everywhere = mock(ReadingRights.class);
         when(everywhere.requireReadable(any())).thenAnswer(call -> call.getArgument(0));
-        BookService service =
-                new BookService(null, null, copies, repository, null, null, null, null, null, everywhere, null, null);
+        BookService service = new BookService(
+                null, null, copies, repository, null, null, null, null, null, everywhere, null, null, null);
         Book primary = book(level, "frankenstein");
         Book original = book("original", "frankenstein");
         when(repository.findByEditionSlug(level)).thenReturn(Optional.of(primary));
