@@ -1,5 +1,6 @@
 package com.almonium.analyzer.analyzer.dto;
 
+import com.almonium.learning.lexicon.pronunciation.WrittenSyllable;
 import java.util.List;
 
 /**
@@ -24,7 +25,8 @@ public record DiscoverPronunciationResponse(
         boolean matchesContext,
         String form,
         Details details,
-        String respelling) {
+        String respelling,
+        List<WrittenSyllable> syllables) {
     public record Details(String reading, String notation, Integer accent, String spelling, String note) {}
 
     public DiscoverPronunciationResponse(
@@ -38,7 +40,7 @@ public record DiscoverPronunciationResponse(
             boolean matchesContext,
             String form,
             Details details) {
-        this(variety, ipa, context, clipUrl, clipStatus, segments, senses, matchesContext, form, details, null);
+        this(variety, ipa, context, clipUrl, clipStatus, segments, senses, matchesContext, form, details, null, null);
     }
 
     public DiscoverPronunciationResponse(
@@ -54,18 +56,51 @@ public record DiscoverPronunciationResponse(
 
     public DiscoverPronunciationResponse forForm(String spelling) {
         return new DiscoverPronunciationResponse(
-                variety, ipa, context, clipUrl, clipStatus, segments, senses, true, spelling, details, respelling);
+                variety,
+                ipa,
+                context,
+                clipUrl,
+                clipStatus,
+                segments,
+                senses,
+                true,
+                spelling,
+                details,
+                respelling,
+                syllables);
     }
 
     /** The same reading, not said to be the one the passage holds. */
     public DiscoverPronunciationResponse notMarked() {
         return new DiscoverPronunciationResponse(
-                variety, ipa, context, clipUrl, clipStatus, segments, senses, false, form, details, respelling);
+                variety,
+                ipa,
+                context,
+                clipUrl,
+                clipStatus,
+                segments,
+                senses,
+                false,
+                form,
+                details,
+                respelling,
+                syllables);
     }
 
     public DiscoverPronunciationResponse matchedInContext() {
         return new DiscoverPronunciationResponse(
-                variety, ipa, context, clipUrl, clipStatus, segments, senses, true, form, details, respelling);
+                variety,
+                ipa,
+                context,
+                clipUrl,
+                clipStatus,
+                segments,
+                senses,
+                true,
+                form,
+                details,
+                respelling,
+                syllables);
     }
 
     public DiscoverPronunciationResponse withSegments(List<IpaSegmentResponse> segments) {
@@ -80,7 +115,8 @@ public record DiscoverPronunciationResponse(
                 matchesContext,
                 form,
                 details,
-                respelling);
+                respelling,
+                syllables);
     }
 
     public DiscoverPronunciationResponse withRespelling(String respelling) {
@@ -95,7 +131,8 @@ public record DiscoverPronunciationResponse(
                 matchesContext,
                 form,
                 details,
-                respelling);
+                respelling,
+                syllables);
     }
 
     public DiscoverPronunciationResponse withSenses(List<Integer> senses) {
@@ -110,6 +147,7 @@ public record DiscoverPronunciationResponse(
                 matchesContext,
                 form,
                 details,
-                respelling);
+                respelling,
+                syllables);
     }
 }

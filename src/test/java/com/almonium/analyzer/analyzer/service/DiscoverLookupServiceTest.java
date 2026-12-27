@@ -82,6 +82,31 @@ class DiscoverLookupServiceTest {
     }
 
     @Test
+    void writtenStressFollowsThePronunciationOfEachMeaning() {
+        var noun = lexeme(
+                "record",
+                "NOUN",
+                List.of(pronunciation(null, "en-US", 1, "/ˈɹɛk.ɚd/", List.of())),
+                List.of(sense(1, "an account", null, Map.of(), List.of())));
+        var verb = lexeme(
+                "record",
+                "VERB",
+                List.of(pronunciation(null, "en-US", 1, "/ɹɪ.ˈkɔːɹd/", List.of())),
+                List.of(sense(1, "to store", null, Map.of(), List.of())));
+        when(dictionary.lookup("en", "record"))
+                .thenReturn(Optional.of(new LexiconEntryResponse("en", "record", List.of(noun, verb))));
+        var readings = service.lookup("record", null, Language.EN, Language.UK).pronunciations();
+        assertThat(readings).hasSize(2);
+        assertThat(readings)
+                .extracting(r -> r.syllables().stream()
+                        .filter(s -> "primary".equals(s.stress()))
+                        .findFirst()
+                        .orElseThrow()
+                        .text())
+                .containsExactlyInAnyOrder("rec", "cord");
+    }
+
+    @Test
     void returnsStructuredSensesFrequencyEvidenceAndContext() {
         TranslationCardDto translation = TranslationCardDto.builder()
                 .provider("dictionary")

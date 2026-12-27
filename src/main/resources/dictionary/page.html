@@ -118,6 +118,9 @@
     .sounds{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:12px}
     .sound{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px}
     .sound small{font-size:13px;color:var(--soft)}
+    .syllables{color:var(--soft);overflow-wrap:anywhere}
+    .syllables .primary{font-weight:700;color:var(--text)}
+    .syllables .secondary{font-weight:500;color:var(--text)}
     .sound audio{height:34px;width:210px;max-width:100%}
     .say{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:999px;background:none;color:var(--soft);cursor:pointer}
     .say:hover,.say[aria-pressed=true]{background:var(--hover);color:var(--text)}
@@ -254,6 +257,7 @@
         <div class="sounds" th:unless="${lexeme.readings.isEmpty()}">
           <div class="sound" th:each="sound : ${lexeme.readings}">
             <small th:unless="${#strings.isEmpty(sound.variety)}" th:text="${sound.variety}"></small>
+            <span class="syllables" th:if="${sound.syllables != null}" th:lang="${code}"><th:block th:each="part, i : ${sound.syllables}"><th:block th:unless="${i.first}">·</th:block><span th:class="${part.stress}" th:text="${part.text}"></span></th:block></span>
             <span class="ipa" th:text="${sound.ipa}"></span>
             <span th:if="${sound.reading}" th:lang="${code}" th:text="${sound.reading}"></span>
             <audio th:if="${sound.clip}" controls preload="none" th:src="${sound.clip}" th:attr="aria-label=${'Listen to ' + word + (#strings.isEmpty(sound.variety) ? '' : ', ' + sound.variety)}"></audio>

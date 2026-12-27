@@ -201,6 +201,19 @@ class DictionaryPagesTest {
     }
 
     @Test
+    void keepsTheHeadwordAndShowsStressWithTheReading() {
+        var entry = new JsonMapper().readValue("""
+            {"language":"en","text":"banana","lexemes":[{"homographNo":1,"lemma":"banana","pos":"NOUN","forms":[],
+             "pronunciations":[{"rank":1,"variety":"en-GB","phonemic":"/bə.ˈnɑː.nə/","clips":[]}],
+             "senses":[{"position":1,"definition":"a fruit","examples":[]}],"relations":[],"homophones":[]}]}
+            """, LexiconEntryResponse.class);
+        when(dictionary.publishedEntry("en", "banana")).thenReturn(Optional.of(entry));
+        assertThat(pages.entry("en", "banana").getBody())
+                .contains(
+                        ">banana</h1>", ">ba</span>·<span class=\"primary\">na</span>·<span>na</span>", "/bə.ˈnɑː.nə/");
+    }
+
+    @Test
     void rendersEscapedHtmlWithoutJavascriptOrLookupSideEffects() {
         var entry = new JsonMapper().readValue("""
             {"language":"en","text":"no","lexemes":[{"homographNo":1,"lemma":"no","pos":"INTJ","forms":[{"form":"noes"}],

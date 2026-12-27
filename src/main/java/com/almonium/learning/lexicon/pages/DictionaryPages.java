@@ -7,6 +7,7 @@ import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.LexemeVie
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.PronunciationView;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.SenseView;
 import com.almonium.learning.lexicon.pages.DictionaryIndex.Language;
+import com.almonium.learning.lexicon.pronunciation.WrittenSyllable;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.text.NumberFormat;
@@ -47,7 +48,8 @@ public class DictionaryPages {
 
     public record Directory(String code, String name, String nativeName, String coverage) {}
 
-    public record Reading(String variety, String ipa, String reading, String note, String clip) {}
+    public record Reading(
+            String variety, String ipa, String reading, String note, String clip, List<WrittenSyllable> syllables) {}
 
     public record Definition(
             String lemma,
@@ -181,7 +183,7 @@ public class DictionaryPages {
     private Definition definition(LexemeView lexeme, String language) {
         var readings = lexeme.pronunciations().stream()
                 .filter(p -> p.formId() == null)
-                .map(this::reading)
+                .map(p -> reading(language, lexeme.lemma(), p))
                 .toList();
         var forms = lexeme.forms().stream()
                 .map(form -> new Form(form.form(), DictionaryLabels.form(form.features(), language)))
@@ -196,14 +198,15 @@ public class DictionaryPages {
                 forms);
     }
 
-    private Reading reading(PronunciationView p) {
+    private Reading reading(String language, String lemma, PronunciationView p) {
         String clip = p.clips().isEmpty() ? null : clips + p.clips().getFirst().id();
         return new Reading(
                 DictionaryLabels.variety(p.variety()),
                 p.phonemic(),
                 p.reading(),
                 p.context() != null ? p.context() : p.note(),
-                clip);
+                clip,
+                WrittenSyllable.of(language, p.spelling() != null ? p.spelling() : lemma, p.phonemic()));
     }
 
     private String render(Context context) {

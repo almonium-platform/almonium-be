@@ -558,6 +558,17 @@ says what is shown, not what an entry keeps: a transcription is kept whatever th
 by it (`docs/TTS_IPA_FINDINGS.md`). The dictionary service names the value in every answer (`LexiconEntryResponse.pronunciationGuide`), and the sheet passes it on.
 It is null when no lexicon entry stands behind the sheet.
 
+**Syllables in the original spelling.** For English, Discover can give a pronunciation (including a matched
+form) a `syllables` array. Its `text` parts join to the exact spelling. One has `stress: "primary"`, others
+can have `"secondary"` or no stress. Web and mobile show the parts with middle dots and emphasize the stressed
+syllable. The public dictionary page uses the same `WrittenSyllable` rule. The headword stays whole.
+
+The dots follow that reading's IPA syllables, so a verb and noun like *record* can stress different parts.
+`SpellingAligner` maps the sounds onto letters, splitting a doubled consonant between vowels (*hap·py*) and
+keeping *ti* with the following vowel in *na·tion*. This is an approximation for pronunciation, independent
+of line wrapping and word formation. Single syllables, phrases, missing stress and ambiguous alignments such
+as a silent group on the boundary receive no extra line. No entry rewrite or model call is needed.
+
 **The respelling.** Each pronunciation on the sheet carries `respelling`: its transcription written out in the
 letters of the reader's language (the sheet's `translationLanguage`), syllables parted by hyphens and the stressed
 one in capitals: *shih-BOO-kuh* for an English reader, *ши-БУ-ке* for a Ukrainian one. `Respelling` makes it by

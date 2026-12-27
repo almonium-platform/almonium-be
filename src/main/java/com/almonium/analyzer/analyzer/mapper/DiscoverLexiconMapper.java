@@ -15,6 +15,7 @@ import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.Homophone
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.LexemeView;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.PronunciationView;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.SenseView;
+import com.almonium.learning.lexicon.pronunciation.WrittenSyllable;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -237,7 +238,7 @@ public class DiscoverLexiconMapper {
                 if (applicable.isEmpty()) continue;
                 possible.addAll(applicable);
                 var indexes = applicable.stream().map(numbers::get).toList();
-                for (var reading : readingsOf(word, form, indexes)) {
+                for (var reading : readingsOf(entry.language(), word, form, indexes)) {
                     var previous = sounds.get(reading.variety());
                     if (previous != null && !sameSound(previous, reading)) ambiguous.add(reading.variety());
                     else sounds.merge(reading.variety(), reading, DiscoverLexiconMapper::merged);
@@ -266,10 +267,12 @@ public class DiscoverLexiconMapper {
      * How a listed form is said: its transcription in each variety, or, where it has none, its stressed spelling in
      * the one variety the lexeme is transcribed in.
      */
-    private List<DiscoverPronunciationResponse> readingsOf(LexemeView word, FormView form, List<Integer> senses) {
+    private List<DiscoverPronunciationResponse> readingsOf(
+            String language, LexemeView word, FormView form, List<Integer> senses) {
         var transcribed = word.pronunciations().stream()
                 .filter(sound -> form.id() != null && form.id().equals(sound.formId()) && sound.phonemic() != null)
-                .map(sound -> toPronunciation(sound, senses).forForm(form.form()))
+                .map(sound ->
+                        toPronunciation(language, form.form(), sound, senses).forForm(form.form()))
                 .toList();
         if (!transcribed.isEmpty() || form.reading() == null) return transcribed;
         var varieties = headwordPronunciations(word)
@@ -319,7 +322,7 @@ public class DiscoverLexiconMapper {
      */
     public List<DiscoverPronunciationResponse> toPronunciations(
             LexiconEntryResponse entry, Set<UUID> saidHere, String surface) {
-        record Said(PronunciationView pronunciation, List<Integer> senses) {}
+        record Said(String lemma, PronunciationView pronunciation, List<Integer> senses) {}
         List<Said> said = new ArrayList<>();
         boolean named = surface != null && entry.lexemes().stream().anyMatch(lexeme -> names(lexeme, surface));
         int senseCount = 0;
@@ -330,14 +333,15 @@ public class DiscoverLexiconMapper {
                     .toList();
             senseCount += senses.size();
             if (named && !names(lexeme, surface)) continue;
-            headwordPronunciations(lexeme).forEach(pronunciation -> said.add(new Said(pronunciation, senses)));
+            headwordPronunciations(lexeme)
+                    .forEach(pronunciation -> said.add(new Said(lexeme.lemma(), pronunciation, senses)));
         }
         record Reading(String variety, String ipa, String context, DiscoverPronunciationResponse.Details details) {}
         Map<Reading, DiscoverPronunciationResponse> byVarietyAndIpa = new LinkedHashMap<>();
         said.stream()
                 .sorted(Comparator.comparing(Said::pronunciation, VARIETY_THEN_RANK))
                 .map(each -> {
-                    var reading = toPronunciation(each.pronunciation(), each.senses());
+                    var reading = toPronunciation(entry.language(), each.lemma(), each.pronunciation(), each.senses());
                     return saidHere.contains(each.pronunciation().id()) ? reading.matchedInContext() : reading;
                 })
                 .forEach(pronunciation -> byVarietyAndIpa.merge(
@@ -405,7 +409,8 @@ public class DiscoverLexiconMapper {
                         && (pronunciation.phonemic() != null || pronunciation.reading() != null));
     }
 
-    private DiscoverPronunciationResponse toPronunciation(PronunciationView pronunciation, List<Integer> senses) {
+    private DiscoverPronunciationResponse toPronunciation(
+            String language, String word, PronunciationView pronunciation, List<Integer> senses) {
         ClipView best =
                 pronunciation.clips().isEmpty() ? null : pronunciation.clips().getFirst();
         return new DiscoverPronunciationResponse(
@@ -428,7 +433,12 @@ public class DiscoverLexiconMapper {
                                 pronunciation.notation(),
                                 pronunciation.accent(),
                                 pronunciation.spelling(),
-                                pronunciation.note()));
+                                pronunciation.note()),
+                null,
+                WrittenSyllable.of(
+                        language,
+                        pronunciation.spelling() != null ? pronunciation.spelling() : word,
+                        pronunciation.phonemic()));
     }
 
     private List<DiscoverSenseResponse.Gloss> glosses(SenseView sense, String translationLanguage) {
