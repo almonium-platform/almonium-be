@@ -81,6 +81,7 @@ app:
       recent-login-seconds: 300 # 5 minutes
   books:
     publisher-secret: ${ALMONIUM_STUDIO_PUBLISHER_SECRET}
+    reader-secret: ${LIBRARY_READER_SECRET:}
     studio-url: ${ALMONIUM_STUDIO_URL}
     # True where studio-url is another environment's processor (staging reads production's): its books are read,
     # and an import, a wanted book or a translation asked for here is refused before the processor hears of it.

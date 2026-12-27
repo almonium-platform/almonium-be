@@ -64,13 +64,16 @@ class LocalCorsConfigurationTest {
     }
 
     @Test
-    void productionOnlySharesCredentialFreePublicCoverReadsWithStaging() {
+    void productionOnlySharesCredentialFreePublicCoverReadsWithStagingAndLocal() {
         var props = new AppProperties();
         props.setWebDomain("https://almonium.com");
         var source = new WebSecurityConfig(null, props).corsConfigurationSource();
         String staging = "https://staging.almonium.com";
         for (String path : List.of("/public/covers", "/public/covers/the-shadow-line/image")) {
             var config = source.getCorsConfiguration(new MockHttpServletRequest("GET", path));
+            assertThat(config.checkOrigin("http://localhost:9999")).isEqualTo("http://localhost:9999");
+            assertThat(config.checkOrigin("https://127.0.0.1:4200")).isEqualTo("https://127.0.0.1:4200");
+            assertThat(config.checkOrigin("http://localhost.example.org:9999")).isNull();
             assertThat(config.checkOrigin(staging)).isEqualTo(staging);
             assertThat(config.checkOrigin(props.getWebDomain())).isEqualTo(props.getWebDomain());
             assertThat(config.checkOrigin("https://other.almonium.com")).isNull();
@@ -81,6 +84,9 @@ class LocalCorsConfigurationTest {
             assertThat(config.checkHeaders(List.of("ngsw-bypass"))).containsExactly("ngsw-bypass");
         }
         for (String path : List.of("/public/covers/other", "/public/books", "/ops/covers", "/users/me")) {
+            assertThat(source.getCorsConfiguration(new MockHttpServletRequest("GET", path))
+                            .checkOrigin("http://localhost:9999"))
+                    .isNull();
             assertThat(source.getCorsConfiguration(new MockHttpServletRequest("GET", path))
                             .checkOrigin(staging))
                     .isNull();

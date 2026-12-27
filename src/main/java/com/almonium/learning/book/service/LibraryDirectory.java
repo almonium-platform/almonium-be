@@ -207,13 +207,17 @@ public class LibraryDirectory {
         return new Author(id.toLowerCase(Locale.ROOT), author.name(), id, Set.of(), dates, "", null, null, List.of());
     }
 
-    private List<Series> series(Set<String> available, List<CatalogWork> linked) {
-        List<Series> result = new ArrayList<>();
-        Set<String> edited = new HashSet<>();
-        var ids = curated.stream()
+    List<String> curatedIds() {
+        return curated.stream()
                 .flatMap(s -> s.entries().stream())
                 .map(Entry::id)
                 .toList();
+    }
+
+    private List<Series> series(Set<String> available, List<CatalogWork> linked) {
+        List<Series> result = new ArrayList<>();
+        Set<String> edited = new HashSet<>();
+        var ids = curatedIds();
         var known =
                 catalog.findByWikidataIdIn(ids).stream().collect(Collectors.toMap(CatalogWork::getWikidataId, w -> w));
         for (Sequence s : curated) {
