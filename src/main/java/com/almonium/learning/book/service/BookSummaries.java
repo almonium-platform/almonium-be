@@ -1,5 +1,6 @@
 package com.almonium.learning.book.service;
 
+import com.almonium.analyzer.analyzer.model.enums.CEFR;
 import com.almonium.learning.book.model.entity.Book;
 import com.almonium.learning.book.repository.BookRepository;
 import com.almonium.learning.rights.service.ReadingRights;
@@ -12,6 +13,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -180,7 +182,25 @@ public class BookSummaries {
                 copy.detailed(),
                 copy.ending(),
                 copy.characters(),
-                copy.themes());
+                copy.themes(),
+                editions(book));
+    }
+
+    /**
+     * Where a chapter of this guide can be read: the guide's own edition, then its adapted levels from the hardest to
+     * the easiest. A level cut into other pieces is left out, because the guide's links would open the wrong ones.
+     */
+    private List<Edition> editions(Book book) {
+        return Stream.concat(
+                        Stream.of(book),
+                        books.findByWorkSlug(book.getWorkSlug()).stream()
+                                .filter(level -> "adaptation".equals(level.getEditionType())
+                                        && level.getLanguage() == book.getLanguage()
+                                        && level.getCefrLevel() != null
+                                        && Objects.equals(level.getPieceCount(), book.getPieceCount()))
+                                .sorted(Comparator.comparing(Book::getCefrLevel).reversed()))
+                .map(edition -> new Edition(edition.getEditionSlug(), edition.getCefrLevel()))
+                .toList();
     }
 
     private static Optional<Copy> rendering(Copy original, String language) {
@@ -252,7 +272,10 @@ public class BookSummaries {
             String detailed,
             String ending,
             List<Note> characters,
-            List<Note> themes) {}
+            List<Note> themes,
+            List<Edition> editions) {}
+
+    public record Edition(String editionSlug, CEFR cefrLevel) {}
 
     public record Chapter(int sequence, String heading, String recap) {}
 }

@@ -9,6 +9,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.almonium.analyzer.analyzer.model.enums.CEFR;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.learning.book.model.entity.Book;
 import com.almonium.learning.book.model.entity.BookOutline;
@@ -223,6 +224,35 @@ class BookSummariesTest {
 
         carol.setSourceHash("changed");
         assertThat(summaries.pathBeside(adapted)).isEmpty();
+    }
+
+    @Test
+    void namesTheLevelsAChapterCanBeReadAtAfterTheOriginal() {
+        carol.setCefrLevel(CEFR.C1);
+        Book b1 = level("carol-b1", CEFR.B1);
+        Book b2 = level("carol-b2", CEFR.B2);
+        Book cutOtherwise = level("carol-a2", CEFR.A2);
+        cutOtherwise.setChapterCount(5);
+        Book german = level("carol-de-b1", CEFR.B1);
+        german.setLanguage(Language.DE);
+        Book translation = level("carol-en-other", CEFR.B2);
+        translation.setEditionType("machine_translation");
+        when(rights.readable(carol.getWorkSlug(), "DE")).thenReturn(true);
+        when(books.findByWorkSlug(carol.getWorkSlug()))
+                .thenReturn(List.of(b1, carol, cutOtherwise, german, translation, b2));
+
+        assertThat(summaries.read(carol.getWorkSlug(), null).editions())
+                .containsExactly(
+                        new BookSummaries.Edition(carol.getEditionSlug(), CEFR.C1),
+                        new BookSummaries.Edition("carol-b2", CEFR.B2),
+                        new BookSummaries.Edition("carol-b1", CEFR.B1));
+    }
+
+    private Book level(String editionSlug, CEFR level) {
+        Book book = edition(carol.getWorkSlug(), editionSlug, Language.EN);
+        book.setEditionType("adaptation");
+        book.setCefrLevel(level);
+        return book;
     }
 
     private static Book edition(String workSlug, String editionSlug, Language language) {
