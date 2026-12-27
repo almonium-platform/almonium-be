@@ -16,10 +16,10 @@ import com.almonium.learning.book.model.entity.Book;
 import com.almonium.learning.book.repository.BookRepository;
 import com.almonium.learning.catalog.dto.response.CatalogHit;
 import com.almonium.learning.catalog.dto.response.CatalogHit.CatalogState;
+import com.almonium.learning.catalog.dto.response.RankedWork;
 import com.almonium.learning.catalog.dto.response.WorkUnlocksView;
 import com.almonium.learning.catalog.model.entity.CatalogWork;
 import com.almonium.learning.catalog.repository.CatalogStore;
-import com.almonium.learning.catalog.repository.CatalogStore.Hit;
 import com.almonium.learning.catalog.repository.CatalogWorkRepository;
 import com.almonium.learning.rights.engine.CopyrightEngine;
 import com.almonium.learning.rights.engine.CountryTerms;
@@ -64,7 +64,7 @@ class CatalogSearchServiceTest {
 
     @Test
     void aProtectedHitSaysWhenTheReaderCanOpenItAndWhereItIsFreeAlready() {
-        Hit pooh = new Hit(
+        RankedWork pooh = new RankedWork(
                 UUID.randomUUID(),
                 "Winnie-the-Pooh",
                 null,
@@ -131,11 +131,11 @@ class CatalogSearchServiceTest {
         assertThat(hit.title()).isEqualTo("Twilight");
         assertThat(hit.state()).isEqualTo(CatalogState.UNDER_COPYRIGHT);
         assertThat(hit.readerFreeFrom()).isNull();
-        verify(store).logSearch(eq("twilight"), any(Hit.class), isNull(), startsWith("g:"), any(Instant.class));
+        verify(store).logSearch(eq("twilight"), any(RankedWork.class), isNull(), startsWith("g:"), any(Instant.class));
     }
 
-    static Hit hit(String title, String workSlug, RightsStatus status) {
-        return new Hit(UUID.randomUUID(), title, null, null, 1900, "Someone", 10, workSlug, status, null, 1.0);
+    static RankedWork hit(String title, String workSlug, RightsStatus status) {
+        return new RankedWork(UUID.randomUUID(), title, null, null, 1900, "Someone", 10, workSlug, status, null, 1.0);
     }
 
     @Test
@@ -165,7 +165,7 @@ class CatalogSearchServiceTest {
 
     @Test
     void everySearchIsLoggedWithItsTopHitAndAnEmptyOneToo() {
-        Hit top = hit("Lolita", null, RightsStatus.PROTECTED);
+        RankedWork top = hit("Lolita", null, RightsStatus.PROTECTED);
         when(store.search("lolita", 20)).thenReturn(List.of(top));
         when(store.search("zzqx", 20)).thenReturn(List.of());
 
@@ -179,8 +179,8 @@ class CatalogSearchServiceTest {
     @Test
     void inALanguageEachHitSaysHowManyWantItAndWhetherTheReaderDoes() {
         UUID member = UUID.randomUUID();
-        Hit popular = hit("Popular", null, RightsStatus.FREE);
-        Hit lonely = hit("Lonely", null, RightsStatus.FREE);
+        RankedWork popular = hit("Popular", null, RightsStatus.FREE);
+        RankedWork lonely = hit("Lonely", null, RightsStatus.FREE);
         when(store.search("verne", 20)).thenReturn(List.of(popular, lonely));
         when(currentMember.id()).thenReturn(Optional.of(member));
         when(wants.readers(List.of(popular.id(), lonely.id()), Language.FR))
@@ -213,7 +213,7 @@ class CatalogSearchServiceTest {
 
     @Test
     void publicDomainDayListsNextYearsWorksWithoutLoggingASearch() {
-        Hit pooh = new Hit(
+        RankedWork pooh = new RankedWork(
                 UUID.randomUUID(),
                 "Winnie-the-Pooh",
                 null,
@@ -244,7 +244,7 @@ class CatalogSearchServiceTest {
         when(readerLocation.country()).thenReturn("US");
         when(readerLocation.detectedCountry()).thenReturn(Optional.of("US"));
 
-        Hit brecht = new Hit(
+        RankedWork brecht = new RankedWork(
                 UUID.randomUUID(),
                 "Mother Courage",
                 null,
@@ -256,7 +256,7 @@ class CatalogSearchServiceTest {
                 RightsStatus.PROTECTED,
                 2027,
                 0.0);
-        Hit pooh = new Hit(
+        RankedWork pooh = new RankedWork(
                 UUID.randomUUID(),
                 "Winnie-the-Pooh",
                 null,
@@ -268,7 +268,7 @@ class CatalogSearchServiceTest {
                 RightsStatus.PROTECTED,
                 2027,
                 0.0);
-        Hit waves = new Hit(
+        RankedWork waves = new RankedWork(
                 UUID.randomUUID(),
                 "The Waves",
                 null,
@@ -315,7 +315,7 @@ class CatalogSearchServiceTest {
         when(readerLocation.country()).thenReturn("DE");
         when(readerLocation.detectedCountry()).thenReturn(Optional.empty());
 
-        Hit pooh = new Hit(
+        RankedWork pooh = new RankedWork(
                 UUID.randomUUID(),
                 "Winnie-the-Pooh",
                 null,
@@ -347,8 +347,8 @@ class CatalogSearchServiceTest {
         assertThat(service.search("a", 20)).isEmpty();
     }
 
-    static Hit hit(String title, int popularity) {
-        return new Hit(
+    static RankedWork hit(String title, int popularity) {
+        return new RankedWork(
                 UUID.randomUUID(),
                 title,
                 null,
@@ -364,12 +364,12 @@ class CatalogSearchServiceTest {
 
     @Test
     void twoHitsOfOneSeriesUnfoldIntoTheWholeSeriesInReadingOrderWhereTheBestOneStood() {
-        Hit second = hit("Second", 90);
-        Hit other = hit("Other", 80);
-        Hit first = hit("First", 70);
-        Hit big1 = hit("Doctor Who 1", 60);
-        Hit big2 = hit("Doctor Who 2", 50);
-        Hit third = hit("Third", 1);
+        RankedWork second = hit("Second", 90);
+        RankedWork other = hit("Other", 80);
+        RankedWork first = hit("First", 70);
+        RankedWork big1 = hit("Doctor Who 1", 60);
+        RankedWork big2 = hit("Doctor Who 2", 50);
+        RankedWork third = hit("Third", 1);
         when(store.search("series", 20)).thenReturn(List.of(second, other, first, big1, big2));
         when(store.seriesOf(any()))
                 .thenReturn(java.util.Map.of(
@@ -394,7 +394,7 @@ class CatalogSearchServiceTest {
 
     @Test
     void aLoneHitOfASeriesStaysAsItIs() {
-        Hit only = hit("Only", 10);
+        RankedWork only = hit("Only", 10);
         when(store.search("only", 20)).thenReturn(List.of(only));
         when(store.seriesOf(any())).thenReturn(java.util.Map.of(only.id(), new CatalogStore.SeriesRef("QS", "S", "1")));
 

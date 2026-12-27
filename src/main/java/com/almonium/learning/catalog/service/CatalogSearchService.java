@@ -5,10 +5,10 @@ import com.almonium.auth.common.service.CurrentMember;
 import com.almonium.learning.book.repository.BookRepository;
 import com.almonium.learning.catalog.dto.response.CatalogHit;
 import com.almonium.learning.catalog.dto.response.CatalogHit.CatalogState;
+import com.almonium.learning.catalog.dto.response.RankedWork;
 import com.almonium.learning.catalog.dto.response.WorkUnlocksView;
 import com.almonium.learning.catalog.model.entity.CatalogWork;
 import com.almonium.learning.catalog.repository.CatalogStore;
-import com.almonium.learning.catalog.repository.CatalogStore.Hit;
 import com.almonium.learning.catalog.repository.CatalogWorkRepository;
 import com.almonium.learning.rights.engine.CountryTerms;
 import com.almonium.learning.rights.model.RightsFacts;
@@ -69,6 +69,12 @@ public class CatalogSearchService {
     private final SearchRequester searchRequester;
     private final Clock clock;
 
+    /** Only ranked title matches. The calling environment records demand and applies the reader's rights. */
+    @Transactional(readOnly = true)
+    public List<RankedWork> rankedTitles(String folded, int limit) {
+        return store.search(folded, limit);
+    }
+
     public List<CatalogHit> search(String query, int limit) {
         return search(query, limit, null);
     }
@@ -79,7 +85,7 @@ public class CatalogSearchService {
         if (folded.length() < MIN_QUERY) {
             return List.of();
         }
-        List<Hit> hits = store.search(folded, limit);
+        List<RankedWork> hits = store.search(folded, limit);
         Optional<UUID> member = currentMember.id();
         store.logSearch(
                 folded,
@@ -88,7 +94,7 @@ public class CatalogSearchService {
                 searchRequester.of(member.orElse(null)),
                 Instant.now(clock));
         Map<UUID, CatalogHit.CatalogSeries> series = new HashMap<>();
-        List<Hit> shown = foldSeries(hits, series);
+        List<RankedWork> shown = foldSeries(hits, series);
         return decorate(shown, language, member, loadRightsFacts(shown), series);
     }
 
@@ -97,9 +103,9 @@ public class CatalogSearchService {
      * the place of its best hit, in reading order, and the rest of its hits drop out. Fills {@code series} for every
      * work so placed.
      */
-    List<Hit> foldSeries(List<Hit> hits, Map<UUID, CatalogHit.CatalogSeries> series) {
+    List<RankedWork> foldSeries(List<RankedWork> hits, Map<UUID, CatalogHit.CatalogSeries> series) {
         Map<UUID, CatalogStore.SeriesRef> memberships =
-                store.seriesOf(hits.stream().map(Hit::id).toList());
+                store.seriesOf(hits.stream().map(RankedWork::id).toList());
         Map<String, Long> counts = memberships.values().stream()
                 .collect(Collectors.groupingBy(CatalogStore.SeriesRef::id, Collectors.counting()));
         Set<String> repeated = counts.entrySet().stream()
@@ -113,16 +119,16 @@ public class CatalogSearchService {
         if (foldable.isEmpty()) {
             return hits;
         }
-        Map<UUID, Hit> placed = new LinkedHashMap<>();
-        for (Hit hit : hits) {
+        Map<UUID, RankedWork> placed = new LinkedHashMap<>();
+        for (RankedWork hit : hits) {
             CatalogStore.SeriesRef ref = memberships.get(hit.id());
             if (ref == null || !foldable.contains(ref.id())) {
                 placed.putIfAbsent(hit.id(), hit);
             } else if (series.values().stream().noneMatch(s -> s.id().equals(ref.id()))) {
-                List<Hit> members = store.seriesMembers(ref.id());
+                List<RankedWork> members = store.seriesMembers(ref.id());
                 Map<UUID, CatalogStore.SeriesRef> places =
-                        store.seriesOf(members.stream().map(Hit::id).toList());
-                for (Hit work : members) {
+                        store.seriesOf(members.stream().map(RankedWork::id).toList());
+                for (RankedWork work : members) {
                     placed.remove(work.id());
                     placed.put(work.id(), work);
                     CatalogStore.SeriesRef place = places.get(work.id());
@@ -146,12 +152,12 @@ public class CatalogSearchService {
         String effectiveCountry = readerLocation.country();
         CountryTerms.CandidateWindow window = CountryTerms.candidateWindow(effectiveCountry, year);
         int candidateLimit = Math.max(limit * 10, 200);
-        List<Hit> candidates = store.freeFromCandidates(year, window, candidateLimit);
+        List<RankedWork> candidates = store.freeFromCandidates(year, window, candidateLimit);
         if (candidates.isEmpty()) {
             return List.of();
         }
         Map<UUID, RightsFacts> factsById = loadRightsFacts(candidates);
-        List<Hit> matched = candidates.stream()
+        List<RankedWork> matched = candidates.stream()
                 .filter(hit -> {
                     RightsFacts facts = factsById.get(hit.id());
                     return facts != null && Objects.equals(unlockDates.readerFreeFrom(facts, effectiveCountry), year);
@@ -169,7 +175,7 @@ public class CatalogSearchService {
         CatalogWork work = catalogWorkRepository
                 .findById(catalogWorkId)
                 .orElseThrow(() -> new EntityNotFoundException("Work not found"));
-        Hit hit = new Hit(
+        RankedWork hit = new RankedWork(
                 work.getId(),
                 work.getTitle(),
                 work.getOriginalTitle(),
@@ -215,17 +221,17 @@ public class CatalogSearchService {
     }
 
     /** Each hit with what the reader can do, and, in a language, how many want it and whether the reader does. */
-    private List<CatalogHit> decorate(List<Hit> hits, Language language, Optional<UUID> member) {
+    private List<CatalogHit> decorate(List<RankedWork> hits, Language language, Optional<UUID> member) {
         return decorate(hits, language, member, loadRightsFacts(hits));
     }
 
     private List<CatalogHit> decorate(
-            List<Hit> hits, Language language, Optional<UUID> member, Map<UUID, RightsFacts> facts) {
+            List<RankedWork> hits, Language language, Optional<UUID> member, Map<UUID, RightsFacts> facts) {
         return decorate(hits, language, member, facts, Map.of());
     }
 
     private List<CatalogHit> decorate(
-            List<Hit> hits,
+            List<RankedWork> hits,
             Language language,
             Optional<UUID> member,
             Map<UUID, RightsFacts> facts,
@@ -233,7 +239,7 @@ public class CatalogSearchService {
         Map<UUID, Long> readers = Map.of();
         Set<UUID> mine = Set.of();
         if (language != null && !hits.isEmpty()) {
-            List<UUID> ids = hits.stream().map(Hit::id).toList();
+            List<UUID> ids = hits.stream().map(RankedWork::id).toList();
             readers = wantRepository.readers(ids, language).stream()
                     .collect(Collectors.toMap(
                             WantRepository.WorkReaders::getCatalogWorkId, WantRepository.WorkReaders::getReaders));
@@ -256,15 +262,17 @@ public class CatalogSearchService {
                 .toList();
     }
 
-    private Map<UUID, RightsFacts> loadRightsFacts(List<Hit> hits) {
+    private Map<UUID, RightsFacts> loadRightsFacts(List<RankedWork> hits) {
         return hits.isEmpty()
                 ? Map.of()
-                : catalogWorkRepository.findAllById(hits.stream().map(Hit::id).toList()).stream()
+                : catalogWorkRepository
+                        .findAllById(hits.stream().map(RankedWork::id).toList())
+                        .stream()
                         .collect(Collectors.toMap(CatalogWork::getId, CatalogWork::rightsFacts));
     }
 
     private CatalogHit toHit(
-            Hit hit,
+            RankedWork hit,
             long readers,
             boolean wantedByMe,
             String effectiveCountry,

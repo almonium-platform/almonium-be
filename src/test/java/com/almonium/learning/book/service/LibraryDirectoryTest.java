@@ -6,6 +6,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import com.almonium.learning.book.model.entity.Book;
+import com.almonium.learning.catalog.dto.response.RankedWork;
 import com.almonium.learning.catalog.model.CatalogAuthor;
 import com.almonium.learning.catalog.model.entity.CatalogWork;
 import com.almonium.learning.catalog.repository.CatalogStore;
@@ -122,8 +123,8 @@ class LibraryDirectoryTest {
         return series.getFirst().order();
     }
 
-    private static CatalogStore.Hit hit(CatalogWork work) {
-        return new CatalogStore.Hit(
+    private static RankedWork hit(CatalogWork work) {
+        return new RankedWork(
                 work.getId(),
                 work.getWorkSlug(),
                 null,

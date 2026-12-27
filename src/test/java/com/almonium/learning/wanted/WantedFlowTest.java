@@ -14,6 +14,7 @@ import com.almonium.infra.notification.service.NotificationService;
 import com.almonium.learning.book.model.entity.Book;
 import com.almonium.learning.book.repository.BookRepository;
 import com.almonium.learning.book.service.BookEmailService;
+import com.almonium.learning.catalog.dto.response.RankedWork;
 import com.almonium.learning.catalog.model.CatalogAuthor;
 import com.almonium.learning.catalog.repository.CatalogStore;
 import com.almonium.learning.catalog.repository.CatalogStore.WorkRow;
@@ -252,7 +253,7 @@ class WantedFlowTest {
     @Test
     void searchesFoldTypingIntoOneAndCountCopyrightAndEmptyResults() {
         Instant now = Instant.parse("2026-10-06T12:00:00Z");
-        var lolitaHit = new CatalogStore.Hit(
+        var lolitaHit = new RankedWork(
                 lolita, "Lolita", null, "en", 1955, "Vladimir Nabokov", 60, null, RightsStatus.PROTECTED, 2048, 2.0);
         catalogStore.logSearch("lol", lolitaHit, null, "g:a", now);
         catalogStore.logSearch("lolita", lolitaHit, null, "g:a", now.plusSeconds(2));

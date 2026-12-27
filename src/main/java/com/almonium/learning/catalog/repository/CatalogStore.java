@@ -1,5 +1,6 @@
 package com.almonium.learning.catalog.repository;
 
+import com.almonium.learning.catalog.dto.response.RankedWork;
 import com.almonium.learning.catalog.model.CatalogAuthor;
 import com.almonium.learning.rights.engine.CountryTerms.CandidateWindow;
 import com.almonium.learning.rights.model.RightsStatus;
@@ -125,20 +126,6 @@ public class CatalogStore {
     }
 
     public record TitleRow(UUID workId, String text, String language, String kind, String normalized) {}
-
-    /** A work as search returns it, with how well it matched. */
-    public record Hit(
-            UUID id,
-            String title,
-            String originalTitle,
-            String originalLanguage,
-            Integer publicationYear,
-            String authorDisplay,
-            int popularity,
-            String workSlug,
-            RightsStatus productionStatus,
-            Integer productionFreeFrom,
-            double score) {}
 
     /** The ids existing works carry, by Wikidata id and by Gutenberg id, so an import keeps them. */
     public Map<String, UUID> idsByWikidata() {
@@ -338,7 +325,7 @@ public class CatalogStore {
      * Wonderland. Demoted, it ranks like a title that contains the query, as does an exact match on any other label
      * (Wikidata labels the Harry Potter prequel "Harry Potter" in some language).
      */
-    public List<Hit> search(String folded, int limit) {
+    public List<RankedWork> search(String folded, int limit) {
         String sql = """
                 with matched as (
                     select id, max(score) as score
@@ -419,7 +406,7 @@ public class CatalogStore {
     /**
      * Every work of one series in reading order: by its place when that is a number, then by year, then by title.
      */
-    public List<Hit> seriesMembers(String seriesId) {
+    public List<RankedWork> seriesMembers(String seriesId) {
         return named.query("""
                 select id, title, original_title, original_language, publication_year, author_display, popularity,
                        work_slug, production_status, production_free_from, 0.0 as score
@@ -496,7 +483,7 @@ public class CatalogStore {
     }
 
     /** Works with exactly this folded title, best known first: the candidates an import links a shelf book to. */
-    public List<Hit> exactTitle(String folded) {
+    public List<RankedWork> exactTitle(String folded) {
         return named.query("""
                 select distinct w.id, w.title, w.original_title, w.original_language, w.publication_year,
                        w.author_display, w.popularity, w.work_slug, w.production_status, w.production_free_from,
@@ -513,7 +500,7 @@ public class CatalogStore {
      * the last one): Public Domain Day. Only works whose year the facts pin down exactly are listed, and only novels,
      * plays, poems and the like: a list readers see is no place for every pamphlet that turns free.
      */
-    public List<Hit> freeFrom(int year, int limit) {
+    public List<RankedWork> freeFrom(int year, int limit) {
         return freeFromCandidates(year, new CandidateWindow(List.of(year), null), limit);
     }
 
@@ -521,7 +508,7 @@ public class CatalogStore {
      * Candidate literary works that may become free for a reader's country on 1 January of {@code year}, best known
      * first. Callers still verify each candidate's exact reader unlock year with the copyright engine.
      */
-    public List<Hit> freeFromCandidates(int year, CandidateWindow window, int limit) {
+    public List<RankedWork> freeFromCandidates(int year, CandidateWindow window, int limit) {
         MapSqlParameterSource params = new MapSqlParameterSource()
                 .addValue("prodYears", window.productionFreeFromYears())
                 .addValue("limit", limit);
@@ -546,7 +533,7 @@ public class CatalogStore {
     }
 
     /** One search as the demand page counts it. {@code requester} tells readers apart without storing an address. */
-    public void logSearch(String folded, Hit top, UUID memberId, String requester, Instant at) {
+    public void logSearch(String folded, RankedWork top, UUID memberId, String requester, Instant at) {
         jdbc.update(
                 "insert into catalog_search (query, top_work_id, top_state, member_id, requester, created_at)"
                         + " values (?, ?, ?, ?, ?, ?)",
@@ -587,8 +574,8 @@ public class CatalogStore {
         return text.length() <= length ? text : text.substring(0, length);
     }
 
-    private static Hit hit(ResultSet row, int index) throws SQLException {
-        return new Hit(
+    private static RankedWork hit(ResultSet row, int index) throws SQLException {
+        return new RankedWork(
                 row.getObject("id", UUID.class),
                 row.getString("title"),
                 row.getString("original_title"),

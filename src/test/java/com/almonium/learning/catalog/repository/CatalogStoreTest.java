@@ -6,8 +6,8 @@ import com.almonium.analyzer.analyzer.model.enums.CEFR;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.config.PostgresContainer;
 import com.almonium.learning.book.model.entity.Book;
+import com.almonium.learning.catalog.dto.response.RankedWork;
 import com.almonium.learning.catalog.model.CatalogAuthor;
-import com.almonium.learning.catalog.repository.CatalogStore.Hit;
 import com.almonium.learning.catalog.repository.CatalogStore.TitleRow;
 import com.almonium.learning.catalog.repository.CatalogStore.WorkRow;
 import com.almonium.learning.catalog.service.TitleFolding;
@@ -84,7 +84,7 @@ class CatalogStoreTest {
 
     List<String> search(String query) {
         return store.search(TitleFolding.fold(query), 10).stream()
-                .map(Hit::title)
+                .map(RankedWork::title)
                 .toList();
     }
 
@@ -248,7 +248,7 @@ class CatalogStoreTest {
         store.upsertWorks(series, Instant.now());
 
         assertThat(store.seriesMembers("Q8337"))
-                .extracting(Hit::title)
+                .extracting(RankedWork::title)
                 .containsExactly("Prequel", "Book 1", "Book 2", "Book 10", "Companion");
         assertThat(store.seriesSizes(List.of("Q8337", "Q0"))).containsExactly(java.util.Map.entry("Q8337", 5));
         assertThat(store.seriesOf(List.of(series.getFirst().id())))
@@ -276,7 +276,7 @@ class CatalogStoreTest {
                 Instant.now());
 
         assertThat(store.freeFrom(2027, 10))
-                .extracting(Hit::title)
+                .extracting(RankedWork::title)
                 .containsExactly("Winnie-the-Pooh", "The Caucasian Chalk Circle");
         assertThat(store.freeFrom(2028, 10)).isEmpty();
     }
@@ -294,10 +294,10 @@ class CatalogStoreTest {
                 Instant.now());
 
         assertThat(store.freeFromCandidates(2027, CountryTerms.candidateWindow("US", 2027), 10))
-                .extracting(Hit::title)
+                .extracting(RankedWork::title)
                 .containsExactly("The Waves", "Winnie-the-Pooh");
         assertThat(store.freeFromCandidates(2027, CountryTerms.candidateWindow("ES", 2027), 10))
-                .extracting(Hit::title)
+                .extracting(RankedWork::title)
                 .containsExactly("The War of the Worlds");
     }
 
@@ -331,7 +331,7 @@ class CatalogStoreTest {
         store.replaceTitles(titles);
 
         assertThat(store.isLinked("dracula")).isTrue();
-        assertThat(store.exactTitle("dracula")).extracting(Hit::workSlug).containsExactly("dracula");
+        assertThat(store.exactTitle("dracula")).extracting(RankedWork::workSlug).containsExactly("dracula");
         assertThat(jdbc.queryForObject("select count(*) from catalog_title", Integer.class))
                 .isEqualTo(titles.size());
     }

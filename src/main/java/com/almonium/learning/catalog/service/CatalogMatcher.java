@@ -1,8 +1,8 @@
 package com.almonium.learning.catalog.service;
 
+import com.almonium.learning.catalog.dto.response.RankedWork;
 import com.almonium.learning.catalog.model.entity.CatalogWork;
 import com.almonium.learning.catalog.repository.CatalogStore;
-import com.almonium.learning.catalog.repository.CatalogStore.Hit;
 import com.almonium.learning.catalog.repository.CatalogWorkRepository;
 import java.util.Comparator;
 import java.util.Optional;
@@ -35,7 +35,7 @@ public class CatalogMatcher {
                 .filter(hit -> surname.isEmpty()
                         || (" " + TitleFolding.fold(hit.authorDisplay()) + " ").contains(" " + surname + " "))
                 .findFirst()
-                .map(Hit::id)
+                .map(RankedWork::id)
                 .flatMap(catalogWorkRepository::findById);
     }
 
