@@ -772,3 +772,16 @@ row so the index stays small. Clients use
 both the URL and the index ETag. A crop edit changes only the index.
 Matching URLs are cacheable for one day. Missing or stale versions return
 the current image with `no-store`. Taken-down images return 404.
+
+Studio sends each decision to staging immediately after production accepts it.
+Staging also compares its approved covers with production's public index one
+minute after startup and every five minutes thereafter. For a missing picture,
+a different image version or a changed crop, staging asks production for the
+approved bytes and credit together via signed `POST /internal/covers/copy`.
+Only staging runs this job. It uses the existing publisher signature and
+contacts neither Studio nor the art collections.
+
+The copy must still match the index and its image digest. Under the cover
+write lock, staging skips a concurrent update or an operator takedown. Failed
+copies are retried on the next comparison. Absence from the public index
+does not authorize a deletion. The job only repairs approved artwork.

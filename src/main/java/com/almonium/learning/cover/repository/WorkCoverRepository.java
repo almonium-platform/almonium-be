@@ -5,6 +5,7 @@ import com.almonium.learning.cover.dto.CoverRow;
 import com.almonium.learning.cover.model.WorkCover;
 import java.time.Instant;
 import java.util.List;
+import java.util.Set;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
@@ -36,6 +37,9 @@ public interface WorkCoverRepository extends JpaRepository<WorkCover, String> {
     @Query(
             "select c.workSlug from WorkCover c where c.status = com.almonium.learning.cover.model.CoverStatus.NONE and c.checkedAt < :before")
     List<String> staleMisses(Instant before);
+
+    @Query("select c.workSlug from WorkCover c where c.status = com.almonium.learning.cover.model.CoverStatus.REJECTED")
+    Set<String> rejected();
 
     @Query("select c.workSlug from WorkCover c")
     List<String> workSlugs();

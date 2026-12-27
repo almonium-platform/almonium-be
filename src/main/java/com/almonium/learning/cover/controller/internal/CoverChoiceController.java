@@ -4,6 +4,7 @@ import com.almonium.learning.book.controller.internal.StudioSignature;
 import com.almonium.learning.cover.client.WikimediaBusyException;
 import com.almonium.learning.cover.client.WikimediaPace;
 import com.almonium.learning.cover.dto.CoverCandidates;
+import com.almonium.learning.cover.dto.CoverCopy;
 import com.almonium.learning.cover.dto.CoverDecision;
 import com.almonium.learning.cover.model.CoverStatus;
 import com.almonium.learning.cover.service.CoverService;
@@ -43,6 +44,20 @@ public class CoverChoiceController {
     private final WikimediaPace pace;
     private final ObjectMapper objectMapper;
     private final Validator validator;
+
+    /** Staging can recover an approval even when its original source or Studio is down. */
+    @PostMapping("/copy")
+    public ResponseEntity<CoverCopy> copy(
+            @RequestHeader("X-Almonium-Studio-Timestamp") long timestamp,
+            @RequestHeader("X-Almonium-Studio-Signature") String signed,
+            @RequestBody byte[] body) {
+        signature.verify(timestamp, signed, body);
+        String slug = read(body, JsonNode.class).path("copyWork").asString("");
+        if (slug.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "copyWork is required");
+        }
+        return ResponseEntity.of(coverService.image(slug).map(CoverCopy::from));
+    }
 
     /** Artwork already on the shelf. Checked again at commit in case two jobs chose the same file. */
     @PostMapping("/used")

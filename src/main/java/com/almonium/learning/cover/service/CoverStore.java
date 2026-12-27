@@ -1,9 +1,12 @@
 package com.almonium.learning.cover.service;
 
+import com.almonium.learning.cover.dto.CoverArt;
+import com.almonium.learning.cover.dto.CoverCopy;
 import com.almonium.learning.cover.model.CoverStatus;
 import com.almonium.learning.cover.model.WorkCover;
 import com.almonium.learning.cover.repository.WorkCoverRepository;
 import java.util.Arrays;
+import java.util.Objects;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,8 +20,24 @@ public class CoverStore {
     @Transactional
     public CoverStatus save(WorkCover cover) {
         covers.lockDecisions();
+        return save(cover, covers.findById(cover.getWorkSlug()).orElse(null));
+    }
+
+    /** A Studio push or another slot may have updated staging while the copy was in flight. */
+    @Transactional
+    public boolean restore(CoverCopy copy, CoverArt observed) {
+        covers.lockDecisions();
+        WorkCover existing = covers.findById(copy.art().workSlug()).orElse(null);
+        if (existing != null && existing.getStatus() == CoverStatus.REJECTED) return false;
+        CoverArt current =
+                existing != null && existing.getStatus() == CoverStatus.APPROVED ? CoverArt.from(existing) : null;
+        if (!Objects.equals(current, observed)) return false;
+        save(copy.approved(), existing);
+        return true;
+    }
+
+    private CoverStatus save(WorkCover cover, WorkCover existing) {
         String slug = cover.getWorkSlug();
-        WorkCover existing = covers.findById(slug).orElse(null);
         CoverStatus current = existing == null ? null : existing.getStatus();
         if (current == CoverStatus.REJECTED
                 || current == CoverStatus.APPROVED && cover.getStatus() == CoverStatus.NONE) {
