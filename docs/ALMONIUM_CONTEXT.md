@@ -59,7 +59,7 @@ page, honest terms and pricing, and any users who are not friends.
 Infrastructure: Oracle pay-as-you-go, self-hosted DB, Backblaze B2 backups,
 Zepto Mail. Near-zero monthly cost.
 
-Design language: paper-warm cream, literary serif, plum accent, round geometry,
+Design language: paper-warm cream, literary serif, raspberry buttons with plum links, round geometry,
 engraved illustration. Bookish and calm rather than streak-driven. This is a
 real asset.
 

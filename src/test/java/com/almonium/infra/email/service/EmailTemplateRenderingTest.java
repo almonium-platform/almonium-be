@@ -159,7 +159,7 @@ class EmailTemplateRenderingTest {
 
         assertThat(limited).contains("You have 2 requests left this month.");
         assertThat(unlimited).doesNotContain("requests left this month");
-        assertThat(Jsoup.parse(limited).select("td[bgcolor=#5A1A74] a").attr("href"))
+        assertThat(Jsoup.parse(limited).select("td[bgcolor=#872657] a").attr("href"))
                 .isEqualTo(WEB_DOMAIN + "/reader/effi-briest-de-original?parallel=UK");
     }
 
@@ -181,7 +181,7 @@ class EmailTemplateRenderingTest {
         assertThat(firstNode.attr("style")).contains("display:none");
 
         assertThat(html.body().text()).doesNotContain("Hello", "friendship");
-        assertThat(html.select("td[bgcolor=#5A1A74] a").text()).isEqualTo(action);
+        assertThat(html.select("td[bgcolor=#872657] a").text()).isEqualTo(action);
 
         assertThat(html.select("a:contains(Unsubscribe)").hasText()).isEqualTo(unsubscribable);
         if (unsubscribable) {
@@ -244,12 +244,12 @@ class EmailTemplateRenderingTest {
     @MethodSource("sends")
     void everyActionDrawsItsPillInOutlookForWindows(String send, String subject, String preheader, String action) {
         String body = render(send, Map.of()).body();
-        String href = Jsoup.parse(body).select("td[bgcolor=#5A1A74] a").attr("href");
+        String href = Jsoup.parse(body).select("td[bgcolor=#872657] a").attr("href");
 
         String vml = StringUtils.substringBetween(body, "<!--[if mso]>", "<![endif]-->");
         assertThat(vml).as("Outlook gets no pill at all").isNotNull();
         assertThat(vml)
-                .contains("<v:roundrect", "arcsize=\"50%\"", "fillcolor=\"#5A1A74\"", "v-text-anchor:middle")
+                .contains("<v:roundrect", "arcsize=\"50%\"", "fillcolor=\"#872657\"", "v-text-anchor:middle")
                 .contains(action)
                 .contains(href)
                 .containsPattern("width:\\d+px");
