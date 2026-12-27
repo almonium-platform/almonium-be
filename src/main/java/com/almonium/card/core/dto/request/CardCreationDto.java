@@ -10,6 +10,7 @@ import com.almonium.card.core.model.enums.LearningIntent;
 import com.almonium.card.core.model.enums.LearningItemType;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import java.util.Set;
 import java.util.UUID;
 import lombok.AllArgsConstructor;
@@ -27,7 +28,7 @@ public class CardCreationDto {
     @NotBlank
     String entry;
 
-    @NotBlank
+    @NotNull
     Language language;
 
     @NotEmpty
@@ -57,11 +58,11 @@ public class CardCreationDto {
     Set<LearningIntent> learningIntents;
     TagDto[] tags;
     ExampleDto[] examples;
-    boolean activeLearning;
-    boolean irregularPlural;
-    boolean falseFriend;
-    boolean irregularSpelling;
-    boolean learnt;
+    Boolean activeLearning;
+    Boolean irregularPlural;
+    Boolean falseFriend;
+    Boolean irregularSpelling;
+    Boolean learnt;
 
     String createdAt;
     String updatedAt;
