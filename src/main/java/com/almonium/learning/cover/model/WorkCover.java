@@ -40,7 +40,7 @@ public class WorkCover {
 
     String contentType;
 
-    /** Where the subject sits in the image, in percent from the left and the top, for the square crop. */
+    /** CSS background-position percentages. Zero aligns the left or top edge and 100 the right or bottom. */
     @Column(name = "focus_x")
     int focusX;
 

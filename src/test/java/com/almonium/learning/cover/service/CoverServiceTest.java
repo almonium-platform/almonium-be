@@ -315,4 +315,37 @@ class CoverServiceTest {
         assertThatThrownBy(() -> new CoverStore(covers).save(duplicate)).isInstanceOf(IllegalArgumentException.class);
         verify(covers, never()).save(any());
     }
+
+    @Test
+    void movingTheCropKeepsTheSameArtworkButCannotIntroduceADuplicate() {
+        WorkCover current = new WorkCover();
+        current.setWorkSlug("frankenstein");
+        current.setStatus(CoverStatus.APPROVED);
+        current.setImage(new byte[] {1, 2});
+        current.setSourcePageUrl("plate");
+        current.setArtist("Holst");
+        when(covers.findById("frankenstein")).thenReturn(Optional.of(current));
+        when(covers.taken("plate", "frankenstein")).thenReturn(true);
+        WorkCover crop = new WorkCover();
+        crop.setWorkSlug("frankenstein");
+        crop.setStatus(CoverStatus.APPROVED);
+        crop.setImage(new byte[] {1, 2});
+        crop.setSourcePageUrl("plate");
+        crop.setFocusX(50);
+        crop.setFocusY(5);
+        crop.setCheckedAt(CLOCK.instant());
+        CoverStore store = new CoverStore(covers);
+        assertThat(store.save(crop)).isEqualTo(CoverStatus.APPROVED);
+        verify(covers).save(current);
+        assertThat(current.getArtist()).isEqualTo("Holst");
+        assertThat(current.getFocusX()).isEqualTo(50);
+        assertThat(current.getFocusY()).isEqualTo(5);
+        assertThat(current.getCheckedAt()).isEqualTo(CLOCK.instant());
+
+        crop.setImage(new byte[] {3});
+        assertThatThrownBy(() -> store.save(crop)).isInstanceOf(IllegalArgumentException.class);
+        crop.setImage(current.getImage());
+        current.setStatus(CoverStatus.REJECTED);
+        assertThatThrownBy(() -> store.save(crop)).isInstanceOf(IllegalArgumentException.class);
+    }
 }

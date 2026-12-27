@@ -709,7 +709,10 @@ Institute of Chicago open-access catalogues for period art, then Commons.
 Studio signs the selected source record. The API accepts only Commons and the
 museum image locations in `CoverSource`, including a pinned Chicago image
 snapshot matched by artwork ID. It downloads its own copy and checks for an
-existing use of the source page within the final write transaction.
+existing use of the source page within the final write transaction. A work
+can reframe its own approved picture when the source page and bytes match.
+This keeps the original credit. Focus values are CSS background positions,
+so 0 and 100 align opposite edges of the square with the original image.
 
 The signed candidate endpoints accept `allowPartial`. A positive
 `retryAfterSeconds` means that the returned pictures may be used, but a

@@ -7,8 +7,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 /**
- * What a judge decided for one work: the candidate it chose, exactly as it was offered, or none. The focus is where
- * the subject sits in the image, in percent from the left and the top.
+ * What a judge decided for one work: the candidate it chose, exactly as it was offered, or none. Focus values are
+ * CSS background-position percentages along the available crop travel.
  */
 public record CoverDecision(
         @NotBlank @Size(max = 180) String workSlug,
