@@ -1,6 +1,7 @@
 package com.almonium.learning.lexicon.controller.open;
 
 import com.almonium.learning.lexicon.door.Dictionary;
+import com.almonium.learning.lexicon.dto.response.AffixEntry;
 import com.almonium.learning.lexicon.dto.response.EntryCount;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse;
 import com.almonium.learning.lexicon.dto.response.LexiconSuggestion;
@@ -40,6 +41,13 @@ public class LexiconOpenController {
         return ResponseEntity.ok()
                 .cacheControl(CacheControl.maxAge(FRESH_FOR).cachePublic())
                 .body(dictionary.entryCounts());
+    }
+
+    @GetMapping("/{language}/affixes")
+    public ResponseEntity<List<AffixEntry>> affixes(@PathVariable @Pattern(regexp = "^[a-z]{2,3}$") String language) {
+        return ResponseEntity.ok()
+                .cacheControl(CacheControl.maxAge(FRESH_FOR).cachePublic())
+                .body(dictionary.affixes(language));
     }
 
     @GetMapping("/{language}/recognized")

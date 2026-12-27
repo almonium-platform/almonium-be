@@ -1,6 +1,7 @@
 package com.almonium.learning.lexicon.door;
 
 import com.almonium.infra.stats.repository.LanguagePulseStore.LemmaCount;
+import com.almonium.learning.lexicon.dto.response.AffixEntry;
 import com.almonium.learning.lexicon.dto.response.EntryCount;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse;
 import com.almonium.learning.lexicon.dto.response.LexiconMiss;
@@ -23,6 +24,8 @@ import java.util.UUID;
  * stay as they are. Languages are lower-case, as the lexicon spells them.
  */
 public interface Dictionary {
+    List<AffixEntry> affixes(String language);
+
     Optional<LexiconEntryResponse> lookup(String language, String text);
 
     /** What a reader's word is when {@link #lookup} has nothing under it. */

@@ -11,6 +11,7 @@ import com.almonium.learning.lexicon.door.Dictionary.Reading;
 import com.almonium.learning.lexicon.door.Dictionary.Reported;
 import com.almonium.learning.lexicon.door.Dictionary.Standing;
 import com.almonium.learning.lexicon.door.Dictionary.WordDetail;
+import com.almonium.learning.lexicon.dto.response.AffixEntry;
 import com.almonium.learning.lexicon.dto.response.EntryCount;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.Capabilities;
@@ -76,6 +77,12 @@ class RemoteDictionaryTest {
     @Test
     void everyQuestionTravelsWithItsArgumentsAndComesBackWithItsAnswer() {
         Map<String, Case> cases = new LinkedHashMap<>();
+        cases.put(
+                "affixes",
+                new Case(
+                        d -> d.affixes("en"),
+                        List.of("en"),
+                        List.of(new AffixEntry("en", "un-", "prefix", List.of(), "Check the opposite."))));
         cases.put(
                 "lookup", new Case(d -> d.lookup("en", "walked"), Arrays.asList("en", "walked"), Optional.of(entry())));
         cases.put(

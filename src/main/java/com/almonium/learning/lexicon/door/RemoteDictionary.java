@@ -3,6 +3,7 @@ package com.almonium.learning.lexicon.door;
 import com.almonium.analyzer.client.exception.ApiIntegrationException;
 import com.almonium.infra.stats.repository.LanguagePulseStore.LemmaCount;
 import com.almonium.learning.book.controller.internal.StudioSignature;
+import com.almonium.learning.lexicon.dto.response.AffixEntry;
 import com.almonium.learning.lexicon.dto.response.EntryCount;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse;
 import com.almonium.learning.lexicon.dto.response.LexiconMiss;
@@ -54,6 +55,11 @@ public class RemoteDictionary implements Dictionary {
         this.wire = wire;
         this.clock = clock;
         this.remoteUrl = remoteUrl.replaceAll("/+$", "");
+    }
+
+    @Override
+    public List<AffixEntry> affixes(String language) {
+        return ask("affixes", language);
     }
 
     @Override

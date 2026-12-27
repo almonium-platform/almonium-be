@@ -7,6 +7,14 @@ backend asks the service through `Dictionary` (`learning/lexicon/door`). Until 4
 writers' scripts were in this repository under `scripts/lexicon_research/`; git history has them,
 with the measurement samples and the old word lists that were not carried over.
 
+## Productive affixes
+
+`GET /public/lexicon/{language}/affixes` asks `Dictionary.affixes` for the small editorial
+catalogue in the requested language. A language without a catalogue returns an empty list.
+Discover uses the marked spelling (`un-`, `-ness`) and links only the words explicitly given
+as examples. Affix entries are independent of word senses, word generation and frequency.
+The studio owns the shape and the dictionary service packages the checked export.
+
 ## Public dictionary pages and sitemaps
 
 Spring renders `/public/dictionary`, `/public/dictionary/{language}` and
