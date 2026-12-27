@@ -35,7 +35,8 @@ public class BookPublicationService {
     public BookPublicationResponse publish(BookPublicationRequest request) {
         productionGate.requirePublishable(
                 request.workSlug(), request.title(), request.author(), request.publicationYear());
-        Book book = bookRepository.findAnyByEditionSlug(request.editionSlug()).orElseGet(Book::new);
+        var existing = bookRepository.findAnyByEditionSlug(request.editionSlug());
+        Book book = existing.orElseGet(Book::new);
         // Publishing again is how a withdrawn book comes back.
         book.setWithdrawnAt(null);
         book.setEditionSlug(request.editionSlug());
@@ -69,6 +70,7 @@ public class BookPublicationService {
         } else {
             book.setOriginalBook(null);
         }
+        boolean newOriginal = existing.isEmpty() && "original".equals(book.getEditionType());
         Book saved = bookRepository.save(book);
         if (saved.getOriginalBook() != null
                 && ("machine_translation".equals(saved.getEditionType())
@@ -82,6 +84,7 @@ public class BookPublicationService {
         }
         wantService.settlePublished(saved);
         workRightsService.recompute(saved.getWorkSlug());
+        if (newOriginal) events.publishEvent(new AuthorFollows.NewOriginal(saved));
         events.publishEvent(new BookPublicationChanged(saved.getEditionSlug(), false));
         return new BookPublicationResponse(saved.getId());
     }

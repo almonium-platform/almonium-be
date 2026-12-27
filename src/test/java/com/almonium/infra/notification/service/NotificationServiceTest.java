@@ -88,6 +88,24 @@ class NotificationServiceTest {
     }
 
     @Test
+    void aFollowAlwaysReachesTheInboxAndOnlyRequestsAPushWithConsent() {
+        User reader = user("reader", true, false);
+        UUID id = UUID.randomUUID();
+        notificationService.notifyOfAuthorBook(reader, id, "Writer", "Novel", "/books/novel");
+        var row = ArgumentCaptor.forClass(Notification.class);
+        verify(notificationRepository).save(row.capture());
+        assertThat(row.getValue().getType()).isEqualTo(NotificationType.AUTHOR_BOOK_PUBLISHED);
+        assertThat(row.getValue().getReferenceId()).isEqualTo(id);
+        assertThat(row.getValue().getActionPath()).isEqualTo("/books/novel");
+        verify(eventPublisher, never()).publishEvent(any());
+        User subscriber = user("subscriber", true, true);
+        notificationService.notifyOfAuthorBook(subscriber, id, "Writer", "Novel", "/books/novel");
+        verify(eventPublisher)
+                .publishEvent(new NotificationService.AuthorPush(
+                        subscriber.getId(), "New on the shelf", "Novel by Writer", "/books/novel"));
+    }
+
+    @Test
     void fulfilmentRowCarriesTheBookTheTileAndThePath() {
         User reader = user("oleg", true);
         UUID orderId = UUID.randomUUID();

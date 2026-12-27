@@ -1,8 +1,10 @@
 package com.almonium.learning.book.controller.open;
 
+import com.almonium.learning.book.service.AuthorProfiles;
 import com.almonium.learning.book.service.LibraryDirectory;
 import java.time.Duration;
 import lombok.RequiredArgsConstructor;
+import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
 import org.springframework.http.CacheControl;
@@ -17,7 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/public/library")
 @RequiredArgsConstructor
 public class LibraryOpenController {
-    private final LibraryDirectory directory;
+    private final AuthorProfiles directory;
 
     @GetMapping
     public ResponseEntity<LibraryDirectory.Directory> index() {
@@ -27,7 +29,11 @@ public class LibraryOpenController {
     @GetMapping("/portraits/{file:Q[0-9]+[.](?:jpg|png)}")
     public ResponseEntity<Resource> portrait(@PathVariable String file) {
         Resource photo = new ClassPathResource("library/portraits/" + file);
-        if (!photo.exists()) return ResponseEntity.notFound().build();
+        if (!photo.exists()) {
+            byte[] bytes = directory.portrait(file);
+            if (bytes == null) return ResponseEntity.notFound().build();
+            photo = new ByteArrayResource(bytes);
+        }
         return ResponseEntity.ok()
                 .cacheControl(CacheControl.maxAge(Duration.ofDays(7)).cachePublic())
                 .contentType(file.endsWith(".jpg") ? MediaType.IMAGE_JPEG : MediaType.IMAGE_PNG)

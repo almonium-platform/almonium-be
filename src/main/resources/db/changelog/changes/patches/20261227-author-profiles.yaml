@@ -1,0 +1,28 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261227-author-profiles
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              create table author_profile (
+                person varchar(32) primary key,
+                name text not null,
+                dates text not null,
+                biography text,
+                guide text,
+                leased_until timestamptz,
+                photo bytea,
+                file_name text,
+                credit text,
+                next_photo_check timestamptz not null default now()
+              );
+              create table author_follow (
+                person varchar(32) not null,
+                user_id uuid not null references user_core(id) on delete cascade,
+                primary key (person, user_id)
+              );
+              create index author_follow_by_user on author_follow(user_id);
+              create table author_release (
+                work_slug varchar(180) primary key
+              );

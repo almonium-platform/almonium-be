@@ -239,6 +239,7 @@ class BookPublicationServiceTest {
         verify(bookRepository).save(captor.capture());
         verify(workRightsService).recompute("frankenstein");
         verify(events).publishEvent(new BookPublicationChanged(request.editionSlug(), false));
+        verify(events).publishEvent(new AuthorFollows.NewOriginal(captor.getValue()));
         Book book = captor.getValue();
         assertThat(book.getSourceHash()).isEqualTo("a".repeat(64));
         assertThat(book.getPublicationYear()).isEqualTo(1818);
@@ -319,6 +320,7 @@ class BookPublicationServiceTest {
 
         ArgumentCaptor<Book> captor = ArgumentCaptor.forClass(Book.class);
         verify(translationOrderService).publishTranslation(captor.capture());
+        verify(events, never()).publishEvent(any(AuthorFollows.NewOriginal.class));
         verify(translationJobService).settlePublished(captor.getValue());
         verify(editionPurchaseService).settlePublished(captor.getValue());
         assertThat(captor.getValue().getOriginalBook()).isEqualTo(original);
@@ -443,6 +445,7 @@ class BookPublicationServiceTest {
         when(bookRepository.save(any(Book.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         service.publish(request);
+        verify(events, never()).publishEvent(any(AuthorFollows.NewOriginal.class));
 
         ArgumentCaptor<Book> captor = ArgumentCaptor.forClass(Book.class);
         verify(bookRepository).save(captor.capture());

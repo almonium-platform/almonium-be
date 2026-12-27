@@ -1,6 +1,7 @@
 package com.almonium.learning.book.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.anyCollection;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -9,6 +10,7 @@ import com.almonium.learning.catalog.model.CatalogAuthor;
 import com.almonium.learning.catalog.model.entity.CatalogWork;
 import com.almonium.learning.catalog.repository.CatalogStore;
 import com.almonium.learning.catalog.repository.CatalogWorkRepository;
+import com.almonium.learning.rights.model.RightsStatus;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
@@ -68,13 +70,36 @@ class LibraryDirectoryTest {
     }
 
     @Test
-    void sortsFractionalPositionsNumericallyAndLeavesMissingOrTextualPositionsLast() {
-        assertThat(LibraryDirectory.position("0.5")).isEqualTo(0.5);
-        assertThat(LibraryDirectory.position("2")).isLessThan(LibraryDirectory.position("10"));
-        assertThat(LibraryDirectory.position(null)).isEqualTo(Double.POSITIVE_INFINITY);
-        for (String label : List.of("", "prelude", "2.3.4", "2.", "2e4", "9".repeat(33))) {
-            assertThat(LibraryDirectory.position(label)).isEqualTo(Double.POSITIVE_INFINITY);
-        }
+    void aMissingVolumeBecomesReadableInPlaceAndHiddenEditionsAreOmitted() {
+        var work = work(null, "Leblanc");
+        work.setWikidataId("Q2864487");
+        work.setTitle("Herlock Sholmes");
+        work.setProductionStatus(RightsStatus.FREE);
+        when(catalog.findByWikidataIdIn(anyCollection())).thenReturn(List.of(work));
+        var first = book("arsene-lupin-gentleman-cambrioleur");
+        var third = book("laiguille-creuse");
+        var s = directory.build(List.of(first, third)).series().getFirst();
+        assertThat(s.works()).hasSize(2);
+        assertThat(s.volumes().get(1))
+                .isEqualTo(new LibraryDirectory.Volume(null, work.getId(), work.getTitle(), true));
+        work.setProductionStatus(RightsStatus.PROTECTED);
+        assertThat(directory
+                        .build(List.of(first, third))
+                        .series()
+                        .getFirst()
+                        .volumes()
+                        .get(1)
+                        .requestable())
+                .isFalse();
+        work.setWorkSlug("two");
+        assertThat(directory.build(List.of(first, third)).series().getFirst().volumes())
+                .hasSize(2);
+        assertThat(directory
+                        .build(List.of(first, third, book("two")))
+                        .series()
+                        .getFirst()
+                        .works())
+                .containsExactly(first.getWorkSlug(), "two", third.getWorkSlug());
     }
 
     private Book book(String slug) {

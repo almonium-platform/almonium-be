@@ -324,6 +324,14 @@ public class CommonsClient {
                 : Optional.empty();
     }
 
+    /** Only the image assigned to this person, never a name search or a category neighbour. */
+    public List<CommonsFile> portraits(String person) {
+        Map<String, String> images = new LinkedHashMap<>();
+        values(entity(person).path("claims"), "P18")
+                .forEach(name -> images.putIfAbsent("File:" + name, WIKIDATA_IMAGE));
+        return describeAll(images);
+    }
+
     private JsonNode entity(String id) {
         return get(WIKIDATA, "action", "wbgetentities", "ids", id, "props", "claims|sitelinks")
                 .path("entities")

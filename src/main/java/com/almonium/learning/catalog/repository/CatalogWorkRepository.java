@@ -7,6 +7,8 @@ import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface CatalogWorkRepository extends JpaRepository<CatalogWork, UUID> {
+    List<CatalogWork> findByWikidataIdIn(java.util.Collection<String> ids);
+
     List<CatalogWork> findByWorkSlugIn(java.util.Collection<String> slugs);
 
     List<CatalogWork> findByWorkSlug(String workSlug);

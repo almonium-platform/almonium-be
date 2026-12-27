@@ -1,4 +1,4 @@
-alice	Alice	ordered	alices-adventures-in-wonderland|through-the-looking-glass
-sherlock-holmes	Sherlock Holmes	independent	a-study-in-scarlet|the-sign-of-four|the-adventures-of-sherlock-holmes|the-memoirs-of-sherlock-holmes|the-hound-of-the-baskervilles|the-return-of-sherlock-holmes|the-valley-of-fear|his-last-bow|the-case-book-of-sherlock-holmes
-arsene-lupin	Arsène Lupin	independent	arsene-lupin-gentleman-cambrioleur|arsene-lupin-contre-herlock-sholmes|laiguille-creuse
-tom-sawyer	Tom Sawyer	independent	the-adventures-of-tom-sawyer|adventures-of-huckleberry-finn
+alice	Alice	ordered	Q92640:alices-adventures-in-wonderland|Q220331:through-the-looking-glass
+sherlock-holmes	Sherlock Holmes	independent	Q223131:a-study-in-scarlet|Q500688:the-sign-of-four|Q392147:the-adventures-of-sherlock-holmes|Q860831:the-memoirs-of-sherlock-holmes|Q45192:the-hound-of-the-baskervilles|Q725752:the-return-of-sherlock-holmes|Q863438:the-valley-of-fear|Q733582|Q1129378
+arsene-lupin	Arsène Lupin	independent	Q82442:arsene-lupin-gentleman-cambrioleur|Q2864487|Q3082586:laiguille-creuse|Q2818471|Q3231700|Q3205177|Q3227807|Q1364469|Q3231937|Q1060935|Q3207685
+tom-sawyer	Tom Sawyer	independent	Q326914:the-adventures-of-tom-sawyer|Q215410:adventures-of-huckleberry-finn|Q558971|Q4460113

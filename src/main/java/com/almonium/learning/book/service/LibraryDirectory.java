@@ -6,6 +6,7 @@ import com.almonium.learning.catalog.model.CatalogAuthor;
 import com.almonium.learning.catalog.model.entity.CatalogWork;
 import com.almonium.learning.catalog.repository.CatalogStore;
 import com.almonium.learning.catalog.repository.CatalogWorkRepository;
+import com.almonium.learning.rights.model.RightsStatus;
 import com.almonium.learning.rights.service.ReadingRights;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -21,6 +22,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
+import java.util.UUID;
 import java.util.stream.Collectors;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
@@ -40,7 +42,20 @@ public class LibraryDirectory {
             String credit,
             List<String> works) {}
 
-    public record Series(String slug, String name, String order, List<String> works) {}
+    public record Volume(String workSlug, UUID catalogWorkId, String title, boolean requestable) {}
+
+    public record Series(String slug, String name, String order, List<String> works, List<Volume> volumes) {}
+
+    private record Entry(String id, String slug) {
+        static Entry parse(String value) {
+            int separator = value.indexOf(':');
+            return separator < 0
+                    ? new Entry(value, null)
+                    : new Entry(value.substring(0, separator), value.substring(separator + 1));
+        }
+    }
+
+    private record Sequence(String slug, String name, String order, List<Entry> entries) {}
 
     public record Directory(List<Author> authors, List<Series> series) {}
 
@@ -50,7 +65,7 @@ public class LibraryDirectory {
     private final CatalogStore store;
     private final Map<String, Author> people = new HashMap<>();
     private final Map<String, List<Author>> credits = new HashMap<>();
-    private final List<Series> curated = new ArrayList<>();
+    private final List<Sequence> curated = new ArrayList<>();
 
     public LibraryDirectory(
             BookRepository books, ReadingRights rights, CatalogWorkRepository catalog, CatalogStore store) {
@@ -80,7 +95,13 @@ public class LibraryDirectory {
                 credits.computeIfAbsent(work, k -> new ArrayList<>()).add(person);
         }
         for (String[] row : rows("series"))
-            curated.add(new Series(row[0], row[1], row[2], List.of(row[3].split("[|]"))));
+            curated.add(new Sequence(
+                    row[0],
+                    row[1],
+                    row[2],
+                    java.util.Arrays.stream(row[3].split("[|]"))
+                            .map(Entry::parse)
+                            .toList()));
     }
 
     static List<String[]> rows(String file) {
@@ -182,11 +203,25 @@ public class LibraryDirectory {
     private List<Series> series(Set<String> available, List<CatalogWork> linked) {
         List<Series> result = new ArrayList<>();
         Set<String> edited = new HashSet<>();
-        for (Series s : curated) {
-            edited.addAll(s.works());
-            List<String> visible =
-                    s.works().stream().filter(available::contains).toList();
-            if (visible.size() > 1) result.add(new Series(s.slug(), s.name(), s.order(), visible));
+        var ids = curated.stream()
+                .flatMap(s -> s.entries().stream())
+                .map(Entry::id)
+                .toList();
+        var known =
+                catalog.findByWikidataIdIn(ids).stream().collect(Collectors.toMap(CatalogWork::getWikidataId, w -> w));
+        for (Sequence s : curated) {
+            List<Volume> volumes = new ArrayList<>();
+            for (Entry entry : s.entries()) {
+                CatalogWork w = known.get(entry.id());
+                if (entry.slug() != null && available.contains(entry.slug())) {
+                    edited.add(entry.slug());
+                    volumes.add(new Volume(entry.slug(), null, null, false));
+                } else if (w != null) {
+                    if (w.getWorkSlug() != null) edited.add(w.getWorkSlug());
+                    addVolume(volumes, available, w.getWorkSlug(), w.getId(), w.getTitle(), w.getProductionStatus());
+                }
+            }
+            addSeries(result, s.slug(), s.name(), s.order(), volumes);
         }
         var refs = store.seriesOf(linked.stream().map(CatalogWork::getId).toList());
         var groups = linked.stream()
@@ -194,30 +229,28 @@ public class LibraryDirectory {
                 .collect(Collectors.groupingBy(w -> refs.get(w.getId()).id(), TreeMap::new, Collectors.toList()));
         groups.forEach((id, members) -> {
             String title = refs.get(members.getFirst().getId()).title();
-            List<String> slugs = members.stream()
-                    .sorted(Comparator.comparingDouble((CatalogWork w) ->
-                                    position(refs.get(w.getId()).position()))
-                            .thenComparing(CatalogWork::getPublicationYear, Comparator.nullsLast(Integer::compareTo))
-                            .thenComparing(CatalogWork::getWorkSlug))
-                    .map(CatalogWork::getWorkSlug)
-                    .distinct()
-                    .toList();
-            if (title != null && slugs.size() > 1)
-                result.add(new Series(id.toLowerCase(Locale.ROOT), title, "catalog", slugs));
+            var slugs = members.stream().map(CatalogWork::getWorkSlug).collect(Collectors.toSet());
+            if (title == null || slugs.size() < 2) return;
+            List<Volume> volumes = new ArrayList<>();
+            // The catalogue already sorts numeric positions, then publication year and title.
+            for (var hit : store.seriesMembers(id)) {
+                addVolume(volumes, slugs, hit.workSlug(), hit.id(), hit.title(), hit.productionStatus());
+            }
+            addSeries(result, id.toLowerCase(Locale.ROOT), title, "catalog", volumes);
         });
         return result;
     }
 
-    // Series ordinals are free text. Match the catalogue's numeric ordering, with labels last.
-    static double position(String value) {
-        if (value == null || value.isEmpty() || value.length() > 32) return Double.POSITIVE_INFINITY;
-        boolean decimal = false;
-        for (int i = 0; i < value.length(); i++) {
-            char c = value.charAt(i);
-            if (c >= '0' && c <= '9') continue;
-            if (c != '.' || decimal || i == 0 || i == value.length() - 1) return Double.POSITIVE_INFINITY;
-            decimal = true;
-        }
-        return Double.parseDouble(value);
+    private static void addVolume(
+            List<Volume> volumes, Set<String> available, String slug, UUID id, String title, RightsStatus status) {
+        if (slug == null) volumes.add(new Volume(null, id, title, status != RightsStatus.PROTECTED));
+        else if (available.contains(slug)) volumes.add(new Volume(slug, null, null, false));
+    }
+
+    private static void addSeries(List<Series> result, String slug, String name, String order, List<Volume> volumes) {
+        var sequence = volumes.stream().distinct().toList();
+        var works =
+                sequence.stream().map(Volume::workSlug).filter(Objects::nonNull).toList();
+        if (!works.isEmpty() && sequence.size() > 1) result.add(new Series(slug, name, order, works, sequence));
     }
 }

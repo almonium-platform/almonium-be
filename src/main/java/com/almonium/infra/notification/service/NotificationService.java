@@ -22,6 +22,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.event.TransactionalEventListener;
 
 @Slf4j
 @Service
@@ -145,6 +146,30 @@ public class NotificationService {
                 .build();
         notificationRepository.save(notification);
         pushBook(user, title, "The book you asked for in %s is ready.".formatted(monthAsked), actionPath);
+    }
+
+    record AuthorPush(UUID user, String title, String message, String path) {}
+
+    public void notifyOfAuthorBook(User user, UUID bookId, String author, String bookTitle, String path) {
+        String title = "New on the shelf";
+        String message = bookTitle + " by " + author;
+        notificationRepository.save(Notification.builder()
+                .title(title)
+                .message(message)
+                .recipient(user)
+                .type(NotificationType.AUTHOR_BOOK_PUBLISHED)
+                .referenceId(bookId)
+                .contextTitle(bookTitle)
+                .actionPath(path)
+                .build());
+        if (user.getProfile().isBookEmailNotifications()) {
+            eventPublisher.publishEvent(new AuthorPush(user.getId(), title, message, path));
+        }
+    }
+
+    @TransactionalEventListener
+    public void pushAuthorBook(AuthorPush push) {
+        Thread.startVirtualThread(() -> fcmService.sendToUser(push.user(), push.title(), push.message(), push.path()));
     }
 
     private void pushBook(User user, String title, String body, String actionPath) {

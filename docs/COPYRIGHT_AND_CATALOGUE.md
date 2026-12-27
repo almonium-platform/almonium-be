@@ -679,6 +679,22 @@ editorial credits, catalogue author QIDs connect it to existing profiles or
 supply basic pages. A name alone gets a work-specific credit until identified.
 This register never supplies facts to the copyright engine.
 
+The first book creates a basic page immediately. Studio's factory tick
+leases one identified author without a guide from the signed
+`/internal/books/catalog/author-profiles/next` endpoint. A verified
+introduction arrives by signed PUT to `/internal/books/catalog/author-profiles`.
+An empty answer leaves the basic page in place. The lease expires after an
+hour. Editorial text and portraits take precedence. The backend checks the
+person's Wikidata image on Commons separately, retaining the file page and
+only accepting images that pass the public-domain cover checks.
+
+Readers follow a person by QID. The first original edition of a new work
+writes one inbox row per follower, including when they follow several
+coauthors. The release marker and rows share the publishing transaction.
+Book pushes go to opted-in devices after commit. A translation, adaptation,
+replacement or revival produces no new alert. Opening the book still checks
+the reader's country.
+
 Each edition carries its own byline in `book.author`. After the copyright
 check and catalogue match, `BookBylines` uses the directory's author IDs and
 the edition language for originals, adaptations and translations. It replaces
@@ -696,10 +712,16 @@ new author can therefore appear first under the supplied name. The local
 cache holds missing labels until restart. Studio keeps its source metadata
 and can republish without undoing the language choice.
 
-`series.tsv` gives slug, title, ordered or independent, then work slugs
-in reading order (publication order for independent stories). Only available
-titles are counted. Uncurated works use the catalogue series and numeric
-position, then publication year. Series appear from two readable works.
+`series.tsv` gives slug, title, ordered or independent, then catalogue work
+QIDs with an optional `:work-slug` for an editorial match in reading
+order (publication order for independent
+stories). A QID follows the work onto the shelf when linked. Uncurated
+groups of two or more readable works use the catalogue series, sorted by
+numeric position and then publication year. The `works` list is readable
+slugs only. The `volumes` list also includes unlinked catalogue entries.
+Protected works have no request action. Country-hidden or withdrawn
+editions are omitted. Ordered stories count missing volumes and never
+skip one when recommending what to read next.
 
 ## Cover art
 
