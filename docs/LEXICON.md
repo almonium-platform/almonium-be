@@ -58,6 +58,11 @@ no analytics library and stores no visitor id: it uses the client's when the
 browser already has one. `app.analytics-key` is set for staging and production
 only.
 
+A dictionary page offers the browser extension once `app.chrome-store-url` holds
+its address in the Chrome Web Store; the client shows its own mentions once
+`chromeStoreUrl` in its `environment.prod.ts` holds the same. Both are empty until
+the store has published it, and local development has a stand-in in both.
+
 For a published headword, `BookExampleService.examplesForDictionary` reads
 Studio's saved passages once. Studio checks the sentence still occurs in
 the chapter. The page matches Studio's sense keys to current Lexicon keys.

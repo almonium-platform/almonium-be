@@ -190,6 +190,8 @@
     .links a:hover,.text-link:hover{text-decoration-thickness:2px}
     .links a,.text-link{text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:.22em}
 
+    .extension{font-size:14px;color:var(--soft)}
+    @media(pointer:coarse){.extension{display:none}} /* Chrome on a phone runs no extensions */
     footer{background:#2c2530;color:#a99aa8;font-size:13.5px}
     .foot{max-width:1120px;margin:auto;padding:40px 32px 28px}
     .foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 20px}
@@ -351,6 +353,7 @@
           <input type="search" name="word" required maxlength="200" th:placeholder="${'Search ' + language}" aria-label="Headword">
         </form>
       </section>
+      <p class="extension" th:unless="${#strings.isEmpty(extension)}">Look up words on any website: <a class="text-link" th:href="${extension}" target="_blank" rel="noopener">add Almonium to Chrome</a></p>
     </aside>
   </div>
   <section th:unless="${canonical}">

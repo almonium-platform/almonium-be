@@ -39,12 +39,14 @@ public class DictionaryPages {
     private final String site;
     private final String clips;
     private final String analyticsKey;
+    private final String extension;
 
     public DictionaryPages(
             AppProperties app, @Value("${app.lexicon.public-url}") String lexiconUrl, DictionaryPreview preview) {
         this.preview = preview;
         site = app.getWebDomain();
         analyticsKey = app.getAnalyticsKey();
+        extension = app.getChromeStoreUrl();
         clips = lexiconUrl.replaceAll("/+$", "") + "/public/lexicon/clips/";
         var templates = new ClassLoaderTemplateResolver();
         templates.setCharacterEncoding("UTF-8");
@@ -219,6 +221,7 @@ public class DictionaryPages {
         String meaning = shared.named() ? "?sense=" + shared.key() : "";
         context.setVariable("shareUrl", site + path + (viaShare && meaning.isEmpty() ? "?via=share" : meaning));
         context.setVariable("analytics", analyticsKey);
+        context.setVariable("extension", extension);
         context.setVariable("picture", site + path + "/preview.png" + meaning);
         context.setVariable("sharedSense", shared.named() ? shared.sense() : null);
         context.setVariable("code", code);

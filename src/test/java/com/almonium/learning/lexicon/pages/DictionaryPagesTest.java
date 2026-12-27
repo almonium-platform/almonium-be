@@ -195,6 +195,20 @@ class DictionaryPagesTest {
     }
 
     @Test
+    void namesTheBrowserExtensionOnlyOnceItHasAStorePage() {
+        var entry = new JsonMapper().readValue("""
+            {"language":"en","text":"bank","lexemes":[{"homographNo":1,"lemma":"bank","pos":"NOUN","forms":[],
+             "pronunciations":[],"senses":[{"position":1,"definition":"money"}],"relations":[],"homophones":[]}]}
+            """, LexiconEntryResponse.class);
+        when(dictionary.publishedEntry("en", "bank")).thenReturn(Optional.of(entry));
+        assertThat(pages.entry("en", "bank", null, null).getBody()).doesNotContain("to Chrome");
+        app.setChromeStoreUrl("https://chromewebstore.google.com/detail/almonium/abc");
+        setup();
+        assertThat(pages.entry("en", "bank", null, null).getBody())
+                .contains("href=\"https://chromewebstore.google.com/detail/almonium/abc\"", "add Almonium to Chrome");
+    }
+
+    @Test
     void opensAtASharedMeaningAndGivesMessengersItsPicture() throws Exception {
         var entry = new JsonMapper().readValue("""
             {"language":"en","text":"pay & go","lexemes":[{"homographNo":1,"lemma":"pay & go","pos":"NOUN","forms":[],

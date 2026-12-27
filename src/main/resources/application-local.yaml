@@ -33,6 +33,8 @@ logging:
 
 app:
   web-domain: http://localhost:9999
+  # Not published yet: a stand-in, so the lines about the extension can be seen here. Production gets the real address.
+  chrome-store-url: https://chromewebstore.google.com/search/Almonium
   api-domain: http://localhost:${server.port}
   # Any local origin, whatever port the dev server, a preview build or a browser-driving agent lands on.
   cors.allowed-origin-patterns:

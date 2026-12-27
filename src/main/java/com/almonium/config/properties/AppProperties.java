@@ -36,6 +36,9 @@ public class AppProperties {
      */
     String analyticsKey;
 
+    /** The browser extension's page in the Chrome Web Store. Until it has one the site does not mention it. */
+    String chromeStoreUrl;
+
     @NotNull
     @Valid
     @NestedConfigurationProperty
