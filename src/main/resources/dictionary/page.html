@@ -61,6 +61,7 @@
     ol,ul{padding:0;list-style:none}
     img{display:block}
     a{color:inherit;text-decoration:none}
+    [hidden]{display:none!important}
     :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:.25rem}
     h1,h2,h3,.name,.words,.meaning,.example,.links{overflow-wrap:anywhere}
 
@@ -123,6 +124,20 @@
     .part{font-weight:500;color:var(--text)}
     .kind{color:var(--soft)}
     .sounds{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:12px}
+    .headline{display:flex;align-items:center;gap:10px 18px}
+    .headline h1{min-width:0}
+    .share{position:relative;flex:none;font:400 13px/1.4 var(--ui)}
+    .share button{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--edge);border-radius:999px;background:var(--card);color:var(--brand);cursor:pointer}
+    .share button:hover{border-color:var(--brand)}
+    .share button:focus-visible{border-radius:999px}
+    .share-note{position:absolute;z-index:1;top:calc(100% + 6px);right:0;padding:5px 10px;border-radius:.5rem;background:var(--text);color:var(--ground);white-space:nowrap;pointer-events:none}
+    .headline .share-note{right:auto;left:0}
+    .share-note:empty{display:none}
+    .senses .share{position:absolute;top:-3px;right:0}
+    .senses .share button{border-color:transparent;background:none;color:var(--soft)}
+    .senses .share button:hover,.senses .share button:focus-visible{background:var(--hover);color:var(--brand)}
+    .senses>li.shared .share{top:10px;right:10px}
+    .senses .meaning{padding-right:44px}
     .shared-sound{display:flex;align-items:baseline;gap:9px;flex-basis:100%;flex-wrap:wrap}
     .sound{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px}
     .sound small{font-size:13px;color:var(--soft)}
@@ -261,9 +276,12 @@
       <a th:if="${next}" th:href="${next}">Next →</a>
     </div>
   </section>
-  <div class="entry" th:if="${word != null}">
+  <div class="entry" th:if="${word != null}" th:attr="data-analytics=${analytics},data-language=${code}">
     <div>
-      <h1 th:lang="${code}" th:text="${word}"></h1>
+      <div class="headline">
+        <h1 th:lang="${code}" th:text="${word}"></h1>
+        <span th:replace="~{::share('word', 'Share this word', ${canonical + '?via=share'})}"></span>
+      </div>
       <article class="lexeme" th:each="lexeme : ${definitions}">
         <h2 th:if="${lexeme.lemma != word}" th:lang="${code}" th:text="${lexeme.lemma}"></h2>
         <p class="kind"><span class="part" th:text="${lexeme.part}"></span><span th:unless="${#strings.isEmpty(lexeme.grammar)}" th:text="${' · ' + lexeme.grammar}"></span></p>
@@ -285,6 +303,7 @@
           <li th:each="sense : ${lexeme.senses}" th:classappend="${sharedSense != null and sense == sharedSense} ? 'shared'">
             <p class="whose" hidden th:if="${sharedSense != null and sense == sharedSense}" th:text="${word}"></p>
             <div class="meaning"><span th:text="${sense.definition}"></span><span class="level" th:if="${sense.cefr}" th:text="${sense.cefr}"></span></div>
+            <th:block th:if="${sense.key != null}"><span th:replace="~{::share('sense', 'Share this meaning', ${canonical + '?sense=' + #strings.substring(sense.key.toString(), 0, 8)})}"></span></th:block>
             <p class="example" th:each="example : ${sense.examples}" th:text="${example.text}"></p>
             <p class="usage" th:if="${!#lists.isEmpty(sense.frames)}"><strong lang="en">Usage</strong> <span th:text="${#strings.listJoin(sense.frames, ' · ')}"></span></p>
             <p class="usage" th:if="${!#lists.isEmpty(sense.collocations)}"><strong lang="en">Common combinations</strong> <span th:text="${#strings.listJoin(sense.collocations, ' · ')}"></span></p>
@@ -376,8 +395,54 @@
     clip.hidden = true;
     clip.after(button);
   });
+
+  // The same two events as the client (almonium-fe, AnalyticsService): a link was shared, a shared link was opened. The
+  // page loads no analytics library and stores no visitor id. It sends the client's own when this browser has one.
+  function count(event, properties) {
+    var key = document.querySelector('.entry').dataset.analytics;
+    if (!key || navigator.webdriver || /bot|crawl|spider|preview/i.test(navigator.userAgent)) return;
+    var visitor;
+    try { visitor = JSON.parse(localStorage.getItem('ph_' + key + '_posthog')).distinct_id; } catch (e) { /* none yet */ }
+    fetch('https://eu.i.posthog.com/i/v0/e/', {
+      method: 'POST', keepalive: true, headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({api_key: key, event: event, distinct_id: visitor || crypto.randomUUID(),
+        properties: Object.assign({platform: 'web', place: 'dictionary', language: document.querySelector('.entry').dataset.language,
+          $current_url: location.href, $referrer: document.referrer || '$direct', $process_person_profile: false}, properties)})
+    }).catch(function () { /* a count is never worth an error */ });
+  }
+
+  document.querySelectorAll('.share').forEach(function (share) {
+    var note = share.querySelector('.share-note'), timer;
+    function say(text) {
+      note.textContent = text;
+      clearTimeout(timer);
+      timer = setTimeout(function () { note.textContent = ''; }, 2500);
+    }
+    function shared(method) { count('share_link_created', {kind: share.dataset.kind, method: method}); }
+    function copy() {
+      return navigator.clipboard.writeText(share.dataset.link).then(function () { say('Link copied'); shared('copied'); });
+    }
+    share.hidden = false;
+    share.querySelector('button').onclick = function () {
+      // A phone opens its own share sheet, where the chats are. Elsewhere the link is copied, ready to paste.
+      var sent = navigator.share && matchMedia('(pointer: coarse)').matches
+        ? navigator.share({title: document.title, url: share.dataset.link}).then(function () { shared('sent'); },
+            function (error) { if (error.name !== 'AbortError') return copy(); })
+        : Promise.resolve().then(copy);
+      sent.catch(function () { say('Couldn’t copy the link'); });
+    };
+  });
+
+  // Only a shared link names a meaning or says it was shared. Reading the page again in the same tab is not another opening.
+  var query = new URLSearchParams(location.search), opened = 'opened:' + location.pathname + location.search;
+  if (document.querySelector('.entry') && (query.has('sense') || query.get('via') === 'share')) {
+    var again = false;
+    try { again = sessionStorage.getItem(opened); sessionStorage.setItem(opened, '1'); } catch (e) { /* count it */ }
+    if (!again) count('share_link_opened', {kind: query.has('sense') ? 'sense' : 'word'});
+  }
 </script>
 <th:block th:remove="all">
+  <span th:fragment="share(kind, label, link)" class="share" hidden lang="en" th:attr="data-kind=${kind},data-link=${link}"><button type="button" th:aria-label="${label}" th:title="${label}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button><span class="share-note" role="status"></span></span>
   <span th:fragment="guide(parts)" class="syllables" th:lang="${code}"><th:block th:each="part, i : ${parts}"><th:block th:unless="${i.first}">·</th:block><span th:class="${part.stress}" th:text="${part.text}"></span></th:block></span>
 </th:block>
 </body>

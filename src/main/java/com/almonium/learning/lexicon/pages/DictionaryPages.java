@@ -38,11 +38,13 @@ public class DictionaryPages {
     private final DictionaryPreview preview;
     private final String site;
     private final String clips;
+    private final String analyticsKey;
 
     public DictionaryPages(
             AppProperties app, @Value("${app.lexicon.public-url}") String lexiconUrl, DictionaryPreview preview) {
         this.preview = preview;
         site = app.getWebDomain();
+        analyticsKey = app.getAnalyticsKey();
         clips = lexiconUrl.replaceAll("/+$", "") + "/public/lexicon/clips/";
         var templates = new ClassLoaderTemplateResolver();
         templates.setCharacterEncoding("UTF-8");
@@ -201,7 +203,8 @@ public class DictionaryPages {
             LexiconEntryResponse entry,
             Language directory,
             List<BookExamplesResponse.Sense> examples,
-            String senseKey) {
+            String senseKey,
+            boolean viaShare) {
         String code = entry.language();
         String word = entry.text();
         String name = language(code);
@@ -212,9 +215,10 @@ public class DictionaryPages {
                 word + " — " + shared.sense().definition(),
                 path);
         // Search engines keep the one page of the word. A messenger reads og:url as the link itself, so it keeps the
-        // meaning.
+        // meaning, or the mark that says a word's link was shared.
         String meaning = shared.named() ? "?sense=" + shared.key() : "";
-        context.setVariable("shareUrl", site + path + meaning);
+        context.setVariable("shareUrl", site + path + (viaShare && meaning.isEmpty() ? "?via=share" : meaning));
+        context.setVariable("analytics", analyticsKey);
         context.setVariable("picture", site + path + "/preview.png" + meaning);
         context.setVariable("sharedSense", shared.named() ? shared.sense() : null);
         context.setVariable("code", code);

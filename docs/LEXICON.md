@@ -30,7 +30,8 @@ The pages look like the web client but are served without it, so
 hand (27 December 2026): a change to those in `almonium-fe` is made there too.
 The fonts are the client's own files, copied to `/fonts/` by its build. The
 pages follow the system's light or dark setting and work without JavaScript; a
-short script only swaps the browser's audio player for a speaker button.
+short script swaps the browser's audio player for a speaker button, runs the
+share buttons and counts opened links.
 `DictionaryLabels` turns an entry's keys (`en-GB`, `Dat,Loc`, `Imp`) into
 words, the same words Discover uses.
 
@@ -43,6 +44,17 @@ messengers, `/dictionary/{language}/{headword}/preview.png`, drawn by
 `DictionaryPreview` with the word, the meaning and its first example. The
 pronunciation is left out because the bundled Literata lacks some IPA letters.
 The clients build the address in their own `entry-share.ts`.
+
+The page has the same share button on the word and on every meaning. A link to a
+whole word carries `?via=share`, since nothing else would tell it from a visit
+from search; a link to a meaning needs no mark, because only sharing names one.
+The page sends PostHog the client's two events, `share_link_created` and
+`share_link_opened`, with `kind` (`word` or `sense`), `language` and `place`
+`dictionary`. It sends them from the reader's browser, so the programs that fetch
+a preview for a messenger are not counted, and one tab counts an address once. It
+loads no analytics library and stores no visitor id: it uses the client's when the
+browser already has one. `app.analytics-key` is set for staging and production
+only.
 
 For a published headword, `BookExampleService.examplesForDictionary` reads
 Studio's saved passages once. Studio checks the sentence still occurs in

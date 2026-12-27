@@ -58,12 +58,19 @@ public class DictionaryPageController {
 
     @GetMapping("/{code:[a-z]{2,3}}/{word}")
     public ResponseEntity<String> entry(
-            @PathVariable String code, @PathVariable String word, @RequestParam(required = false) String sense) {
+            @PathVariable String code,
+            @PathVariable String word,
+            @RequestParam(required = false) String sense,
+            @RequestParam(required = false) String via) {
         if (!DictionaryIndex.addressable(word)) return missing();
         return dictionary
                 .publishedEntry(code, word)
                 .map(entry -> html(pages.entry(
-                        entry, index.languages().get(code), bookExamples.examplesForDictionary(code, word), sense)))
+                        entry,
+                        index.languages().get(code),
+                        bookExamples.examplesForDictionary(code, word),
+                        sense,
+                        "share".equals(via))))
                 .orElseGet(this::missing);
     }
 

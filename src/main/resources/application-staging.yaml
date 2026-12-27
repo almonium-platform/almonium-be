@@ -1,4 +1,6 @@
 app:
   web-domain: https://staging.almonium.com
   api-domain: https://staging.api.almonium.com
+  # Public: it ships in the web client's bundle too (almonium-fe, src/environments).
+  analytics-key: phc_pLUMAC6rgmC2NMSSuP8LYRBYkrTi2B6ij2rk4zmagNa3
   email.dry-run: false

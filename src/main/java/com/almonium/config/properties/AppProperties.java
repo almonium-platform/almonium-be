@@ -30,6 +30,12 @@ public class AppProperties {
     @NotBlank
     String apiDomain;
 
+    /**
+     * The public PostHog project key for pages this service renders itself; the web client carries the same one. Empty
+     * outside staging and production, where nothing is counted.
+     */
+    String analyticsKey;
+
     @NotNull
     @Valid
     @NestedConfigurationProperty
