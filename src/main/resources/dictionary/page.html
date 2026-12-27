@@ -143,6 +143,7 @@
     .senses>li.shared{margin-inline:-16px;padding:14px 16px 16px 50px;border-radius:1rem;background:var(--chip);scroll-margin-top:96px}
     .senses>li.shared:before{left:16px;top:16px}
     .senses>li.shared:only-child{padding-left:16px}
+    .whose{font:600 24px/1.3 var(--book);margin-bottom:4px;overflow-wrap:anywhere}
     .senses>li.shared .level{background:var(--card)}
     .meaning{font:400 17px/1.6 var(--book);color:var(--text)}
     .level{display:inline-block;margin-left:9px;padding:0 8px;border-radius:999px;background:var(--chip);font:600 11px/20px var(--ui);color:var(--soft);vertical-align:1px}
@@ -282,6 +283,7 @@
         </div>
         <ol class="senses" th:lang="${code}">
           <li th:each="sense : ${lexeme.senses}" th:classappend="${sharedSense != null and sense == sharedSense} ? 'shared'">
+            <p class="whose" hidden th:if="${sharedSense != null and sense == sharedSense}" th:text="${word}"></p>
             <div class="meaning"><span th:text="${sense.definition}"></span><span class="level" th:if="${sense.cefr}" th:text="${sense.cefr}"></span></div>
             <p class="example" th:each="example : ${sense.examples}" th:text="${example.text}"></p>
             <p class="usage" th:if="${!#lists.isEmpty(sense.frames)}"><strong lang="en">Usage</strong> <span th:text="${#strings.listJoin(sense.frames, ' · ')}"></span></p>
@@ -358,7 +360,10 @@
 <script>
   // A link to one meaning opens at it. The first ones are already in view, under the word.
   var shared = document.querySelector('.senses>li.shared');
-  if (shared && shared.getBoundingClientRect().bottom > innerHeight) shared.scrollIntoView({block: 'center'});
+  if (shared && shared.getBoundingClientRect().bottom > innerHeight) {
+    shared.querySelector('.whose').hidden = false; // the title is out of sight by then
+    shared.scrollIntoView({block: 'center'});
+  }
   // The browser's player says too much for one word: with scripts on, a speaker takes its place.
   document.querySelectorAll('.sound audio').forEach(function (clip) {
     var button = document.createElement('button');

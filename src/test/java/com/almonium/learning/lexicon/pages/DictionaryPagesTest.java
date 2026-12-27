@@ -216,6 +216,7 @@ class DictionaryPagesTest {
                         "pay &amp; go — the shared meaning",
                         "summary_large_image")
                 .containsOnlyOnce("<li class=\"shared\"")
+                .containsOnlyOnce("class=\"whose\"")
                 .containsSubsequence("the first meaning", "<li class=\"shared\"", "the shared meaning");
         // no meaning named, one that is gone, or too little of a key: the word's own page
         for (String key : new String[] {null, "", "a", "99999999", "<b>"}) {
