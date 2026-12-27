@@ -50,6 +50,7 @@ class CommonsClientTest {
                 "Plik:Scene.jpg",
                 "Plik:Title page.jpg",
                 "Plik:Author.jpg",
+                "Plik:Henryk Sienkiewicz by Kazimierz Pochwalski.png",
                 "Plik:Polish original 1920.png");
         illustrations("it", "Q2", "File:Other illustration.jpg");
         illustrations("pt", "Q1", "Ficheiro:Scene.jpg", "Ficheiro:First_plate.jpg");

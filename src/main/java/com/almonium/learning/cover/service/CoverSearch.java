@@ -46,8 +46,9 @@ public final class CoverSearch {
             Pattern.compile("(?i)(\\(.*\\b1[4-9]\\d\\d\\b.*\\)|\\b1[4-9]\\d\\d\\b|editions?\\b)");
 
     private static final Pattern RASTER = Pattern.compile("(?i)\\.(jpe?g|png)$");
-    private static final Pattern LIKELY = Pattern.compile(
-            "(?i)(illustrat|frontispi|engraving|etching|woodcut|lithograph|drawing|\\bplate\\b|\\bscene\\b|\\bby [A-Z])");
+    private static final Pattern ILLUSTRATION = Pattern.compile(
+            "(?i)(illustrat|frontispi|engraving|etching|woodcut|lithograph|drawing|\\bplate\\b|\\bscene\\b)");
+    private static final Pattern CREDIT = Pattern.compile("(?i)\\bby [A-Z]");
     private static final Pattern UNLIKELY = Pattern.compile("(?i)(title[ _-]?page|titlepage|titelblatt|titelseite|"
             + "page de titre|portada|frontcover|\\bcover\\b|\\bspine\\b|\\bbinding\\b|contents|\\bindex\\b|advert|colophon|"
             + "imprint|half[ _-]?title|endpaper|manuscript|autograph|\\bletter\\b|signature|portrait|photo|\\bgrave\\b|tomb|"
@@ -99,7 +100,16 @@ public final class CoverSearch {
         if (UNLIKELY.matcher(fileTitle).find()) {
             return Promise.UNLIKELY;
         }
-        return LIKELY.matcher(fileTitle).find() ? Promise.LIKELY : Promise.UNKNOWN;
+        return ILLUSTRATION.matcher(fileTitle).find()
+                        || CREDIT.matcher(fileTitle).find()
+                ? Promise.LIKELY
+                : Promise.UNKNOWN;
+    }
+
+    /** A credit alone on a Wikipedia page often names the painter of the author's portrait. */
+    public static boolean articleIllustration(String fileTitle, boolean namesWork) {
+        return !UNLIKELY.matcher(fileTitle).find()
+                && (namesWork || ILLUSTRATION.matcher(fileTitle).find());
     }
 
     /**

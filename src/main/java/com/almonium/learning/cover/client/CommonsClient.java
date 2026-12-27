@@ -182,9 +182,7 @@ public class CommonsClient {
                 String name = key(title);
                 if (!seen.add(name)) continue;
                 // Articles also contain portraits of the author, signatures and pictures of unrelated works.
-                var promise = CoverSearch.promise(name);
-                if (promise == CoverSearch.Promise.LIKELY
-                        || (promise == CoverSearch.Promise.UNKNOWN && namesSubject(name, article.getValue()))) {
+                if (CoverSearch.articleIllustration(name, namesSubject(name, article.getValue()))) {
                     sources.put(title, "Wikipedia article (" + article.getKey() + ")");
                 }
             }
