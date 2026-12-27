@@ -38,6 +38,10 @@ public class WorkCover {
     /** Our copy of the file, at the width the shelf needs; null unless approved. */
     byte[] image;
 
+    @Column(insertable = false, updatable = false, length = 24)
+    @Setter(lombok.AccessLevel.NONE)
+    String imageVersion;
+
     String contentType;
 
     /** CSS background-position percentages. Zero aligns the left or top edge and 100 the right or bottom. */

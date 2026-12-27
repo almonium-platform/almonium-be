@@ -740,4 +740,11 @@ The signed candidate endpoints accept `allowPartial`. A positive
 `retryAfterSeconds` means that the returned pictures may be used, but a
 negative verdict is inconclusive. An empty, completed search is eligible again
 after 30 days. A takedown stays down until an operator explicitly resets it.
-The browser and mobile shelf APIs are unchanged.
+
+`GET /public/covers` and the operations list expose `imageVersion`, the first
+24 hex digits of the image’s SHA-256 digest. PostgreSQL stores it with the
+row so the index stays small. Clients use
+`/public/covers/{workSlug}/image?v={imageVersion}`. A replacement changes
+both the URL and the index ETag. A crop edit changes only the index.
+Matching URLs are cacheable for one day. Missing or stale versions return
+the current image with `no-store`. Taken-down images return 404.

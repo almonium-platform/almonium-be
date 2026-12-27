@@ -13,4 +13,5 @@ public record CoverRow(
         String licenceBasis,
         String reason,
         String model,
-        Instant checkedAt) {}
+        Instant checkedAt,
+        String imageVersion) {}

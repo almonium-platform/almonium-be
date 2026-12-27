@@ -1,0 +1,10 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261227-cover-image-version
+      author: codex
+      comment: Keep a content version on the row so listing covers never needs to read image bytes.
+      changes:
+        - sql:
+            sql: |
+              alter table work_cover add column image_version varchar(24)
+                generated always as (left(encode(sha256(image), 'hex'), 24)) stored;

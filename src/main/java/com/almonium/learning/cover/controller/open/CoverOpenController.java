@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import tools.jackson.databind.ObjectMapper;
 
@@ -28,12 +29,17 @@ public class CoverOpenController {
     }
 
     @GetMapping("/{workSlug}/image")
-    public ResponseEntity<byte[]> image(@PathVariable String workSlug) {
+    public ResponseEntity<byte[]> image(@PathVariable String workSlug, @RequestParam(required = false) String v) {
         return coverService
                 .image(workSlug)
                 .map(cover -> ResponseEntity.ok()
                         .contentType(MediaType.parseMediaType(cover.getContentType()))
-                        .cacheControl(CacheControl.maxAge(Duration.ofDays(1)).cachePublic())
+                        // An old tab may ask for an earlier version. Never cache the new bytes under that URL.
+                        .cacheControl(
+                                v != null && v.equals(cover.getImageVersion())
+                                        ? CacheControl.maxAge(Duration.ofDays(1))
+                                                .cachePublic()
+                                        : CacheControl.noStore())
                         .body(cover.getImage()))
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
