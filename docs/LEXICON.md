@@ -553,9 +553,9 @@ not left with `/ʃɪ.ˈbuː.kə/` alone.
 | `spelling` | the spelling itself; the transcription is one tap away | Spanish, Polish, Turkish, Korean |
 | `reading` | the reading in the language's own phonetic script (kana, pinyin) | Japanese, Chinese |
 
-The backend keeps no list of languages for this. The table is the writers' (`prompting.PRONUNCIATION_GUIDE` in the
-studio, where the same values decide whether a listed form is written with a transcription), the dictionary
-service names the value in every answer (`LexiconEntryResponse.pronunciationGuide`), and the sheet passes it on.
+The backend keeps no list of languages for this. The table is the studio's (`prompting.PRONUNCIATION_GUIDE`). It
+says what is shown, not what an entry keeps: a transcription is kept whatever the value, since the voices are driven
+by it (`docs/TTS_IPA_FINDINGS.md`). The dictionary service names the value in every answer (`LexiconEntryResponse.pronunciationGuide`), and the sheet passes it on.
 It is null when no lexicon entry stands behind the sheet.
 
 **The respelling.** Each pronunciation on the sheet carries `respelling`: its transcription written out in the
