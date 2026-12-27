@@ -67,6 +67,16 @@ class LibraryDirectoryTest {
         return work;
     }
 
+    @Test
+    void sortsFractionalPositionsNumericallyAndLeavesMissingOrTextualPositionsLast() {
+        assertThat(LibraryDirectory.position("0.5")).isEqualTo(0.5);
+        assertThat(LibraryDirectory.position("2")).isLessThan(LibraryDirectory.position("10"));
+        assertThat(LibraryDirectory.position(null)).isEqualTo(Double.POSITIVE_INFINITY);
+        for (String label : List.of("", "prelude", "2.3.4", "2.", "2e4", "9".repeat(33))) {
+            assertThat(LibraryDirectory.position(label)).isEqualTo(Double.POSITIVE_INFINITY);
+        }
+    }
+
     private Book book(String slug) {
         Book b = new Book();
         b.setWorkSlug(slug);

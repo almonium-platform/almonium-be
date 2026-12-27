@@ -194,9 +194,16 @@ public class LibraryDirectory {
         return result;
     }
 
-    private static double position(String value) {
-        return value != null && value.matches("[0-9]+([.][0-9]+)?")
-                ? Double.parseDouble(value)
-                : Double.POSITIVE_INFINITY;
+    // Series ordinals are free text. Match the catalogue's numeric ordering, with labels last.
+    static double position(String value) {
+        if (value == null || value.isEmpty() || value.length() > 32) return Double.POSITIVE_INFINITY;
+        boolean decimal = false;
+        for (int i = 0; i < value.length(); i++) {
+            char c = value.charAt(i);
+            if (c >= '0' && c <= '9') continue;
+            if (c != '.' || decimal || i == 0 || i == value.length() - 1) return Double.POSITIVE_INFINITY;
+            decimal = true;
+        }
+        return Double.parseDouble(value);
     }
 }
