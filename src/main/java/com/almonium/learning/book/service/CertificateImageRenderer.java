@@ -1,24 +1,19 @@
 package com.almonium.learning.book.service;
 
 import com.almonium.learning.book.dto.response.BookCertificateDto;
+import com.almonium.util.LinkPreview;
 import java.awt.AlphaComposite;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.FontMetrics;
 import java.awt.Graphics2D;
-import java.awt.RenderingHints;
 import java.awt.font.TextAttribute;
 import java.awt.image.BufferedImage;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import javax.imageio.ImageIO;
-import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 
 /**
@@ -28,8 +23,8 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class CertificateImageRenderer {
-    public static final int WIDTH = 1200;
-    public static final int HEIGHT = 630;
+    public static final int WIDTH = LinkPreview.WIDTH;
+    public static final int HEIGHT = LinkPreview.HEIGHT;
 
     private static final Color PAPER = new Color(0xF9F6F5);
     private static final Color FRAME = new Color(0x612B5E);
@@ -55,23 +50,19 @@ public class CertificateImageRenderer {
     private final BufferedImage wordmark;
 
     public CertificateImageRenderer() {
-        serif = load("certificate/fonts/Literata-Regular.ttf");
-        serifSemibold = load("certificate/fonts/Literata-SemiBold.ttf");
-        serifItalic = load("certificate/fonts/Literata-Italic.ttf");
-        mono = load("certificate/fonts/IBMPlexMono-Regular.ttf");
-        logoMark = image("certificate/logo-mark.png");
-        wordmark = image("certificate/wordmark.png");
+        serif = LinkPreview.load("certificate/fonts/Literata-Regular.ttf");
+        serifSemibold = LinkPreview.load("certificate/fonts/Literata-SemiBold.ttf");
+        serifItalic = LinkPreview.load("certificate/fonts/Literata-Italic.ttf");
+        mono = LinkPreview.load("certificate/fonts/IBMPlexMono-Regular.ttf");
+        logoMark = LinkPreview.image("certificate/logo-mark.png");
+        wordmark = LinkPreview.image("certificate/wordmark.png");
     }
 
     public byte[] render(BookCertificateDto certificate) {
         BufferedImage image = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_RGB);
         Graphics2D g = image.createGraphics();
         try {
-            g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-            g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-            g.setRenderingHint(RenderingHints.KEY_FRACTIONALMETRICS, RenderingHints.VALUE_FRACTIONALMETRICS_ON);
-            g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
-            g.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+            LinkPreview.smooth(g);
             g.setColor(PAPER);
             g.fillRect(0, 0, WIDTH, HEIGHT);
             drawFrame(g);
@@ -95,7 +86,7 @@ public class CertificateImageRenderer {
         } finally {
             g.dispose();
         }
-        return toPng(image);
+        return LinkPreview.toPng(image);
     }
 
     /** Double hairline: the outer line at the padding, the inner one four pixels in. */
@@ -115,7 +106,7 @@ public class CertificateImageRenderer {
         block.gap(12);
         float titleSize = certificate.title().length() > LONG_TITLE ? 44f : 52f;
         Font titleFont = serifSemibold.deriveFont(titleSize);
-        for (String line : wrap(g.getFontMetrics(titleFont), certificate.title(), width, 2)) {
+        for (String line : LinkPreview.wrap(g.getFontMetrics(titleFont), certificate.title(), width, 2)) {
             block.text(titleFont, INK, line, Math.round(titleSize * 1.08f));
         }
         block.gap(12);
@@ -165,70 +156,8 @@ public class CertificateImageRenderer {
         return name.isEmpty() ? certificate.language().name() : name;
     }
 
-    /** Greedy word wrap into at most {@code maxLines}; whatever does not fit ends the last line with an ellipsis. */
-    static List<String> wrap(FontMetrics metrics, String text, int width, int maxLines) {
-        List<String> lines = new ArrayList<>();
-        StringBuilder line = new StringBuilder();
-        for (String word : text.trim().split("\\s+")) {
-            String candidate = line.isEmpty() ? word : line + " " + word;
-            if (metrics.stringWidth(candidate) <= width || line.isEmpty()) {
-                line = new StringBuilder(candidate);
-            } else {
-                lines.add(line.toString());
-                line = new StringBuilder(word);
-            }
-        }
-        lines.add(line.toString());
-        if (lines.size() > maxLines) {
-            lines = new ArrayList<>(lines.subList(0, maxLines));
-            String last = lines.get(maxLines - 1);
-            while (!last.isEmpty() && metrics.stringWidth(last + "…") > width) {
-                last = last.substring(0, last.length() - 1).stripTrailing();
-            }
-            lines.set(maxLines - 1, last + "…");
-        }
-        return lines;
-    }
-
-    /** A font shrunk until the text fits the width, never below 18px: a long word is drawn whole, not cut. */
-    private static Font fitted(Graphics2D g, Font base, float size, String text, int width) {
-        Font font = base.deriveFont(size);
-        while (size > 18f && g.getFontMetrics(font).stringWidth(text) > width) {
-            size -= 1f;
-            font = base.deriveFont(size);
-        }
-        return font;
-    }
-
     private static Font tracked(Font font, float pixels) {
         return font.deriveFont(Map.of(TextAttribute.TRACKING, pixels / font.getSize2D()));
-    }
-
-    private static Font load(String path) {
-        try (InputStream stream = new ClassPathResource(path).getInputStream()) {
-            return Font.createFont(Font.TRUETYPE_FONT, stream);
-        } catch (Exception e) {
-            throw new IllegalStateException("Certificate font missing: " + path, e);
-        }
-    }
-
-    private static BufferedImage image(String path) {
-        try (InputStream stream = new ClassPathResource(path).getInputStream()) {
-            BufferedImage image = ImageIO.read(stream);
-            if (image == null) throw new IllegalStateException("Not an image: " + path);
-            return image;
-        } catch (IOException e) {
-            throw new IllegalStateException("Certificate image missing: " + path, e);
-        }
-    }
-
-    private static byte[] toPng(BufferedImage image) {
-        try (ByteArrayOutputStream stream = new ByteArrayOutputStream()) {
-            ImageIO.write(image, "png", stream);
-            return stream.toByteArray();
-        } catch (IOException e) {
-            throw new IllegalStateException("Could not encode the certificate image", e);
-        }
     }
 
     private record Run(Font font, Color color, String text) {
@@ -279,8 +208,8 @@ public class CertificateImageRenderer {
                 int gap,
                 String left,
                 String right) {
-            Font leftFont = fitted(g, base, size, left, cell);
-            Font rightFont = fitted(g, base, size, right, cell);
+            Font leftFont = LinkPreview.fitted(g, base, size, 18f, left, cell);
+            Font rightFont = LinkPreview.fitted(g, base, size, 18f, right, cell);
             int offset = height;
             height += lineHeight;
             items.add((graphics, x, y) -> {
