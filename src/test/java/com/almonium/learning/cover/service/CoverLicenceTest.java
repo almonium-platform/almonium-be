@@ -68,6 +68,14 @@ class CoverLicenceTest {
     }
 
     @Test
+    void acceptsTheCommonsCategoryForPlainPdOld100OnPortraits() {
+        var tags = List.of("Author died more than 100 years ago public domain images");
+        assertThat(CoverLicence.permitsPortrait(tags, 100)).isTrue();
+        assertThat(CoverLicence.permitsPortrait(tags, 101)).isFalse();
+        assertThat(CoverLicence.basis(tags, 70)).isEmpty();
+    }
+
+    @Test
     void takesAFileGivenToThePublicDomainByItsMaker() {
         assertThat(CoverLicence.basis(List.of("CC-zero"), 100)).contains("CC-zero");
     }

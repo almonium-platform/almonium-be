@@ -692,6 +692,17 @@ The image must also pass the public-domain cover checks or carry the exact
 [`PD-anon-expired`](https://commons.wikimedia.org/wiki/Template:PD-anon-expired)
 tag for anonymous publication at least 95 years ago. This additional tag
 applies only to portraits when the configured threshold is 95 years or less.
+For portraits the full Commons category "Author died more than 100 years
+ago public domain images" also counts as `PD-old-100`.
+
+If no Wikidata image works, the backend checks the lead images of up to
+four Wikipedia biographies linked from that person. Each biography must
+point back to the same Wikidata ID. Only distinct Commons JPEG or PNG
+images named for the author and shaped like portraits are considered.
+The same licence, source and download checks apply. This uses no AI.
+With no suitable image the page stays text-only and the worker checks
+again in 30 days. A temporary service failure leaves the hour-long lease
+to expire for an earlier retry.
 
 Readers follow a person by QID. The first original edition of a new work
 writes one inbox row per follower, including when they follow several

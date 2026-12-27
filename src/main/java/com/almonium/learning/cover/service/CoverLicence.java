@@ -36,6 +36,9 @@ public final class CoverLicence {
     /** Commons PD-anon-expired establishes at least 95 years since anonymous publication. */
     public static boolean permitsPortrait(List<String> hiddenCategories, int minYearsSinceDeath) {
         return basis(hiddenCategories, minYearsSinceDeath).isPresent()
+                // Plain PD-old-100 uses this category instead of the numbered template name.
+                || (minYearsSinceDeath <= 100
+                        && hiddenCategories.contains("Author died more than 100 years ago public domain images"))
                 || (minYearsSinceDeath <= ANONYMOUS_PUBLICATION_TERM && hiddenCategories.contains("PD-anon-expired"));
     }
 

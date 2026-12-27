@@ -3,6 +3,7 @@ package com.almonium.learning.cover.client;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.hamcrest.Matchers.startsWith;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.queryParam;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withStatus;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
@@ -29,6 +30,60 @@ class CommonsClientTest {
         server = MockRestServiceServer.createServer(restTemplate);
         // no waiting in a test: the pace's own behaviour is WikimediaPaceTest's
         client = new CommonsClient(restTemplate, properties, new WikimediaPace(time -> {}, () -> 0L, Duration.ZERO));
+    }
+
+    @Test
+    void alternativesUseOnlyDistinctCommonsLeadsFromTheSamePersonsBiographies() {
+        writer();
+        lead("en", "Q9", "Writer.jpg");
+        lead("de", "Q1", "Writer_default.jpg");
+        lead("fr", "Q1", "Writer_by_Artist.jpg");
+        lead("es", "Q1", "Writer_by_Artist.jpg");
+        server.expect(requestTo(startsWith("https://commons.wikimedia.org/w/api.php")))
+                .andExpect(queryParam("titles", "File%3AWriter%20by%20Artist.jpg"))
+                .andRespond(withSuccess("""
+                    {"query":{"pages":{"7":{"title":"File:Writer by Artist.jpg",
+                      "imageinfo":[{"width":480,"height":650}]}}}}
+                    """, MediaType.APPLICATION_JSON));
+
+        assertThat(client.alternativePortraits("Q1"))
+                .extracting(CommonsClient.CommonsFile::title)
+                .containsExactly("File:Writer by Artist.jpg");
+        server.verify();
+    }
+
+    @Test
+    void rejectsUnrelatedFilesSignaturesAndLandscapeScenes() {
+        writer();
+        lead("en", "Q1", "OtherWriter.jpg");
+        lead("de", "Q1", "Writer.svg");
+        lead("fr", "Q1", "Writer_signature.jpg");
+        lead("es", "Q1", "Writer_at_home.jpg");
+        commonsAnswers("""
+            {"query":{"pages":{
+              "1":{"title":"File:Writer signature.jpg","imageinfo":[{"width":400,"height":500}]},
+              "2":{"title":"File:Writer at home.jpg","imageinfo":[{"width":800,"height":500}]}
+            }}}
+            """);
+        assertThat(client.alternativePortraits("Q1")).isEmpty();
+        server.verify();
+    }
+
+    private void writer() {
+        server.expect(requestTo(startsWith("https://www.wikidata.org/w/api.php")))
+                .andRespond(withSuccess("""
+                    {"entities":{"Q1":{"claims":{"P18":[{"mainsnak":{"datavalue":{"value":"Writer default.jpg"}}}]},
+                    "sitelinks":{"enwiki":{"title":"Writer"},"dewiki":{"title":"Writer"},
+                    "frwiki":{"title":"Writer"},"eswiki":{"title":"Writer (poet)"},"itwiki":{"title":"Writer"}}}}}
+                    """, MediaType.APPLICATION_JSON));
+    }
+
+    private void lead(String language, String person, String file) {
+        server.expect(requestTo(startsWith("https://" + language + ".wikipedia.org/w/api.php")))
+                .andRespond(withSuccess("""
+                    {"query":{"pages":{"1":{"pageprops":{"wikibase_item":"%s"},"pageimage":"%s",
+                    "original":{"source":"https://upload.wikimedia.org/wikipedia/commons/1/11/%s"}}}}}
+                    """.formatted(person, file, file), MediaType.APPLICATION_JSON));
     }
 
     @Test

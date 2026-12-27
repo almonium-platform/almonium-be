@@ -75,6 +75,8 @@ public class CommonsClient {
                     + "\\bco\\.|\\bsons\\b|internet|google|flickr|https?:|\\d)");
     private static final Pattern FILM_OR_STAGE =
             Pattern.compile("(?i)\\b(film|movie|opera|ballet|musical|television|series|album|song|game|play by)\\b");
+    private static final Pattern NON_PORTRAIT = Pattern.compile(
+            "(?i)\\b(signature|autograph|stamp|grave|tomb|monument|statue|memorial|plaque|house|cover|poster|family|group|logo)\\b");
 
     private final RestTemplate restTemplate;
     private final CoverProperties properties;
@@ -324,12 +326,60 @@ public class CommonsClient {
                 : Optional.empty();
     }
 
-    /** Only the image assigned to this person, never a name search or a category neighbour. */
+    /** Images assigned directly to this person. */
     public List<CommonsFile> portraits(String person) {
         Map<String, String> images = new LinkedHashMap<>();
         values(entity(person).path("claims"), "P18")
                 .forEach(name -> images.putIfAbsent("File:" + name, WIKIDATA_IMAGE));
         return describeAll(images);
+    }
+
+    /** Only lead images from biographies of this exact person. Category neighbours include graves and signatures. */
+    public List<CommonsFile> alternativePortraits(String person) {
+        JsonNode writer = entity(person);
+        Set<String> seen = new HashSet<>();
+        values(writer.path("claims"), "P18").forEach(name -> seen.add(key(name)));
+        Map<String, String> images = new LinkedHashMap<>();
+        for (var article : articles(writer).entrySet()) {
+            String language = article.getKey();
+            JsonNode pages = get(
+                            "https://" + language + ".wikipedia.org/w/api.php",
+                            "action",
+                            "query",
+                            "titles",
+                            article.getValue(),
+                            "prop",
+                            "pageimages|pageprops",
+                            "ppprop",
+                            "wikibase_item",
+                            "piprop",
+                            "name|original")
+                    .path("query")
+                    .path("pages");
+            for (JsonNode page : pages) {
+                if (!person.equals(page.path("pageprops").path("wikibase_item").asString(""))) continue;
+                String file = key(page.path("pageimage").asString(""));
+                JsonNode original = page.path("original");
+                if (!original.path("source").asString("").startsWith("https://upload.wikimedia.org/wikipedia/commons/")
+                        || !CoverSearch.raster(file)
+                        || !namesSubject(file, article.getValue())
+                        || !seen.add(file)) continue;
+                images.put("File:" + file, "Wikipedia lead image (" + language + ")");
+            }
+        }
+        return describeAll(images).stream()
+                .filter(file ->
+                        file.width() >= 128 && file.width() <= file.height() && file.height() <= 2L * file.width())
+                .filter(file -> !NON_PORTRAIT.matcher(file.title()).find())
+                .toList();
+    }
+
+    private static boolean namesSubject(String file, String article) {
+        String name = article.replaceFirst(" \\(.*$", "").strip();
+        return !name.isEmpty()
+                && Pattern.compile("(?iu)\\b" + Pattern.quote(name) + "\\b")
+                        .matcher(file)
+                        .find();
     }
 
     private JsonNode entity(String id) {
