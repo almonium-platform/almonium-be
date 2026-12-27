@@ -50,9 +50,11 @@ whole word carries `?via=share`, since nothing else would tell it from a visit
 from search; a link to a meaning needs no mark, because only sharing names one.
 The page sends PostHog the client's two events, `share_link_created` and
 `share_link_opened`, with `kind` (`word` or `sense`), `language` and `place`
-`dictionary`. It sends them from the reader's browser, so the programs that fetch
-a preview for a messenger are not counted, and one tab counts an address once. It
-loads no analytics library and stores no visitor id: it uses the client's when the
+`dictionary`. As in the client, no looked-up text goes with them: the address
+is sent as `/dictionary`, and the page the reader came from only as its domain.
+It sends them from the reader's browser, so the programs that fetch a preview
+for a messenger are not counted, and one tab counts an address once. It loads
+no analytics library and stores no visitor id: it uses the client's when the
 browser already has one. `app.analytics-key` is set for staging and production
 only.
 

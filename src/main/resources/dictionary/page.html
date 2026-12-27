@@ -401,13 +401,15 @@
   function count(event, properties) {
     var key = document.querySelector('.entry').dataset.analytics;
     if (!key || navigator.webdriver || /bot|crawl|spider|preview/i.test(navigator.userAgent)) return;
-    var visitor;
+    var visitor, from = '$direct';
+    // Never the word, nor the address the reader came from: Discover's holds what was looked up, even a whole sentence.
+    try { from = new URL(document.referrer).hostname; } catch (e) { /* came from nowhere */ }
     try { visitor = JSON.parse(localStorage.getItem('ph_' + key + '_posthog')).distinct_id; } catch (e) { /* none yet */ }
     fetch('https://eu.i.posthog.com/i/v0/e/', {
       method: 'POST', keepalive: true, headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({api_key: key, event: event, distinct_id: visitor || crypto.randomUUID(),
         properties: Object.assign({platform: 'web', place: 'dictionary', language: document.querySelector('.entry').dataset.language,
-          $current_url: location.href, $referrer: document.referrer || '$direct', $process_person_profile: false}, properties)})
+          $current_url: location.origin + '/dictionary', $referring_domain: from, $process_person_profile: false}, properties)})
     }).catch(function () { /* a count is never worth an error */ });
   }
 

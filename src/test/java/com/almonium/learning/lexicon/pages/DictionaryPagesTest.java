@@ -231,7 +231,7 @@ class DictionaryPagesTest {
                         "data-kind=\"sense\" data-link=\"" + page + "?sense=12345678\"",
                         "data-kind=\"sense\" data-link=\"" + page + "?sense=abcdef12\"",
                         "data-language=\"en\"")
-                .doesNotContain("data-analytics");
+                .doesNotContain("data-analytics", "location.href", "$referrer");
         assertThat(pages.entry("en", "pay & go", null, "share").getBody())
                 .contains("og:url\" content=\"" + page + "?via=share\"", "rel=\"canonical\" href=\"" + page + "\"");
         assertThat(pages.entry("en", "pay & go", "abcdef12", "share").getBody())
