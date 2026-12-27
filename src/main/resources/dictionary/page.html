@@ -9,7 +9,14 @@
   <meta property="og:title" th:content="${title}">
   <meta property="og:description" th:content="${description}">
   <meta property="og:site_name" content="Almonium">
-  <meta th:if="${canonical}" property="og:url" th:content="${canonical}">
+  <meta th:if="${canonical}" property="og:url" th:content="${shareUrl ?: canonical}">
+  <th:block th:if="${picture}">
+    <meta property="og:image" th:content="${picture}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" th:content="${description}">
+    <meta name="twitter:card" content="summary_large_image">
+  </th:block>
   <link rel="icon" href="/assets/img/logo/logo-flat-tint.svg">
   <!-- The web client's tokens (src/styles/variables.less) and its public bar and footer, repeated by hand: this page
        is served without the client. A change there is made here too. The fonts are the client's files, in /fonts. -->
@@ -133,6 +140,10 @@
     .senses>li:before{content:counter(sense);position:absolute;left:0;top:2px;font:500 15px/1.6 var(--ui);color:var(--soft)}
     .senses>li:only-child{padding-left:0}
     .senses>li:only-child:before{content:none}
+    .senses>li.shared{margin-inline:-16px;padding:14px 16px 16px 50px;border-radius:1rem;background:var(--chip);scroll-margin-top:96px}
+    .senses>li.shared:before{left:16px;top:16px}
+    .senses>li.shared:only-child{padding-left:16px}
+    .senses>li.shared .level{background:var(--card)}
     .meaning{font:400 17px/1.6 var(--book);color:var(--text)}
     .level{display:inline-block;margin-left:9px;padding:0 8px;border-radius:999px;background:var(--chip);font:600 11px/20px var(--ui);color:var(--soft);vertical-align:1px}
     .example{margin-top:5px;font:italic 400 15px/1.6 var(--book);color:var(--soft)}
@@ -181,7 +192,7 @@
       .bar{padding:8.8px 18px}.lockup{gap:13px}.lockup .emblem{width:18px;height:18px}.lockup .wordmark{width:136px}
       .bar ul{display:none}.menu{display:block}.signin{margin-left:10px;padding:11.2px 16px}
       main{padding:24px 18px 56px}h1{font-size:34px}.trail{margin-bottom:20px}.caption{font-size:15px}
-      .languages{grid-template-columns:minmax(0,1fr)}.words{columns:2;column-gap:20px}.senses>li{padding-left:26px}
+      .languages{grid-template-columns:minmax(0,1fr)}.words{columns:2;column-gap:20px}.senses>li{padding-left:26px}.senses>li.shared{padding-left:42px}
       .books figure{padding:14px 16px}
       .foot{padding:32px 18px 24px}.foot-brand{flex-wrap:wrap}.legal a:last-child{margin-left:0}}
   </style>
@@ -270,7 +281,7 @@
           </div>
         </div>
         <ol class="senses" th:lang="${code}">
-          <li th:each="sense : ${lexeme.senses}">
+          <li th:each="sense : ${lexeme.senses}" th:classappend="${sharedSense != null and sense == sharedSense} ? 'shared'">
             <div class="meaning"><span th:text="${sense.definition}"></span><span class="level" th:if="${sense.cefr}" th:text="${sense.cefr}"></span></div>
             <p class="example" th:each="example : ${sense.examples}" th:text="${example.text}"></p>
             <p class="usage" th:if="${!#lists.isEmpty(sense.frames)}"><strong lang="en">Usage</strong> <span th:text="${#strings.listJoin(sense.frames, ' · ')}"></span></p>
@@ -345,6 +356,9 @@
   </div>
 </footer>
 <script>
+  // A link to one meaning opens at it. The first ones are already in view, under the word.
+  var shared = document.querySelector('.senses>li.shared');
+  if (shared && shared.getBoundingClientRect().bottom > innerHeight) shared.scrollIntoView({block: 'center'});
   // The browser's player says too much for one word: with scripts on, a speaker takes its place.
   document.querySelectorAll('.sound audio').forEach(function (clip) {
     var button = document.createElement('button');

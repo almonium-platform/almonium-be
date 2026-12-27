@@ -31,11 +31,17 @@ import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 public class DictionaryPages {
     public static final int PAGE_SIZE = 120;
     private static final int EARLY_BELOW = 1_000;
+    /** A shared link names a meaning by the start of its key: short enough to read, and it outlives a reordering. */
+    private static final int SHARED_KEY = 8;
+
     private final SpringTemplateEngine engine = new SpringTemplateEngine();
+    private final DictionaryPreview preview;
     private final String site;
     private final String clips;
 
-    public DictionaryPages(AppProperties app, @Value("${app.lexicon.public-url}") String lexiconUrl) {
+    public DictionaryPages(
+            AppProperties app, @Value("${app.lexicon.public-url}") String lexiconUrl, DictionaryPreview preview) {
+        this.preview = preview;
         site = app.getWebDomain();
         clips = lexiconUrl.replaceAll("/+$", "") + "/public/lexicon/clips/";
         var templates = new ClassLoaderTemplateResolver();
@@ -74,6 +80,42 @@ public class DictionaryPages {
             Pronunciations sounds,
             List<SenseView> senses,
             List<Form> forms) {}
+
+    /** The meaning a link points at, with the word it belongs to; {@code named} is false when the link names none. */
+    private record Shared(LexemeView lexeme, SenseView sense, boolean named) {
+        static Shared of(LexiconEntryResponse entry, String key) {
+            if (key != null && key.length() >= SHARED_KEY) {
+                for (var lexeme : entry.lexemes())
+                    for (var sense : lexeme.senses())
+                        if (sense.key() != null && sense.key().toString().startsWith(key.toLowerCase(Locale.ROOT)))
+                            return new Shared(lexeme, sense, true);
+            }
+            var first = entry.lexemes().getFirst();
+            return new Shared(first, first.senses().getFirst(), false);
+        }
+
+        String key() {
+            return sense.key().toString().substring(0, SHARED_KEY);
+        }
+
+        String kind(String language) {
+            return DictionaryLabels.partOfSpeech(lexeme.pos()) + " · " + language;
+        }
+    }
+
+    /** The picture for a link to this word, or to one meaning of it. */
+    public byte[] preview(LexiconEntryResponse entry, String senseKey) {
+        var shared = Shared.of(entry, senseKey);
+        var examples = shared.sense().examples();
+        return preview.render(
+                entry.text(),
+                shared.kind(language(entry.language())),
+                shared.sense().cefr(),
+                shared.sense().definition(),
+                examples == null || examples.isEmpty()
+                        ? null
+                        : examples.getFirst().text());
+    }
 
     private Context page(String title, String description, String path) {
         Context context = new Context(Locale.ENGLISH);
@@ -155,14 +197,26 @@ public class DictionaryPages {
         return "/dictionary/" + code + (page == 1 ? "" : "?page=" + page);
     }
 
-    public String entry(LexiconEntryResponse entry, Language directory, List<BookExamplesResponse.Sense> examples) {
+    public String entry(
+            LexiconEntryResponse entry,
+            Language directory,
+            List<BookExamplesResponse.Sense> examples,
+            String senseKey) {
         String code = entry.language();
         String word = entry.text();
         String name = language(code);
+        String path = DictionaryIndex.path(code, word);
+        var shared = Shared.of(entry, senseKey);
         var context = page(
-                word + " · " + name + " meaning and examples",
-                word + " — " + entry.lexemes().getFirst().senses().getFirst().definition(),
-                DictionaryIndex.path(code, word));
+                shared.named() ? word + ", " + shared.kind(name) : word + " · " + name + " meaning and examples",
+                word + " — " + shared.sense().definition(),
+                path);
+        // Search engines keep the one page of the word. A messenger reads og:url as the link itself, so it keeps the
+        // meaning.
+        String meaning = shared.named() ? "?sense=" + shared.key() : "";
+        context.setVariable("shareUrl", site + path + meaning);
+        context.setVariable("picture", site + path + "/preview.png" + meaning);
+        context.setVariable("sharedSense", shared.named() ? shared.sense() : null);
         context.setVariable("code", code);
         context.setVariable("language", name);
         context.setVariable("word", word);

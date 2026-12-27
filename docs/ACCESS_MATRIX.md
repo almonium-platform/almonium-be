@@ -90,6 +90,7 @@ Staging reads production's library (`ALMONIUM_BOOKS_READ_ONLY`, `docs/CI_CD_OVER
 |---|---|---|---|---|
 | View a shared card or deck | 👁 | ✅ | ✅ | `/public/shares` |
 | Add words from a shared card or deck | ❌ | ✅ | ✅ | Free is held to its one active language |
+| Share a dictionary word or one meaning | ✅ | ✅ | ✅ | From Discover. The link is the public dictionary page, `/dictionary/{language}/{word}?sense=`, with its picture at `/preview.png`. No account data is in it. |
 | Share a card or deck | ❌ | ✅ | ✅ | Every card and deck has a public link (`publicId`, `shareId`) on every plan. **Gap:** the pricing page sells "share word packs with friends" as Premium. FREEMIUM says Free may receive packs but not create them. Nothing gates it. |
 | View public profiles | 👁 | ✅ | ✅ | `/public/profiles` |
 | Friends, chat with friends, notifications | ❌ | ✅ | ✅ | Premium only shows as a badge (avatar, chat, share card) |

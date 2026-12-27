@@ -34,6 +34,16 @@ short script only swaps the browser's audio player for a speaker button.
 `DictionaryLabels` turns an entry's keys (`en-GB`, `Dat,Loc`, `Imp`) into
 words, the same words Discover uses.
 
+Discover on the web and the phone app share this page (27 December 2026).
+`?sense=` with the first eight characters of a sense key opens it at one
+meaning: that meaning is marked, scrolled to, and named in the title,
+description and `og:url`, while the canonical address stays the word's own.
+An unknown key shows the plain page. Every entry page names a picture for
+messengers, `/dictionary/{language}/{headword}/preview.png`, drawn by
+`DictionaryPreview` with the word, the meaning and its first example. The
+pronunciation is left out because the bundled Literata lacks some IPA letters.
+The clients build the address in their own `entry-share.ts`.
+
 For a published headword, `BookExampleService.examplesForDictionary` reads
 Studio's saved passages once. Studio checks the sentence still occurs in
 the chapter. The page matches Studio's sense keys to current Lexicon keys.

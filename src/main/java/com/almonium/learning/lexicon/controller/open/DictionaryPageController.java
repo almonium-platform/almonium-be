@@ -7,6 +7,7 @@ import com.almonium.learning.lexicon.pages.DictionaryIndex;
 import com.almonium.learning.lexicon.pages.DictionaryPages;
 import java.net.URI;
 import java.util.Collections;
+import java.util.concurrent.TimeUnit;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.CacheControl;
 import org.springframework.http.MediaType;
@@ -56,13 +57,28 @@ public class DictionaryPageController {
     }
 
     @GetMapping("/{code:[a-z]{2,3}}/{word}")
-    public ResponseEntity<String> entry(@PathVariable String code, @PathVariable String word) {
+    public ResponseEntity<String> entry(
+            @PathVariable String code, @PathVariable String word, @RequestParam(required = false) String sense) {
         if (!DictionaryIndex.addressable(word)) return missing();
         return dictionary
                 .publishedEntry(code, word)
                 .map(entry -> html(pages.entry(
-                        entry, index.languages().get(code), bookExamples.examplesForDictionary(code, word))))
+                        entry, index.languages().get(code), bookExamples.examplesForDictionary(code, word), sense)))
                 .orElseGet(this::missing);
+    }
+
+    /** What a messenger draws under a shared link. */
+    @GetMapping(value = "/{code:[a-z]{2,3}}/{word}/preview.png", produces = MediaType.IMAGE_PNG_VALUE)
+    public ResponseEntity<byte[]> preview(
+            @PathVariable String code, @PathVariable String word, @RequestParam(required = false) String sense) {
+        if (!DictionaryIndex.addressable(word)) return ResponseEntity.notFound().build();
+        return dictionary
+                .publishedEntry(code, word)
+                .map(entry -> ResponseEntity.ok()
+                        .contentType(MediaType.IMAGE_PNG)
+                        .cacheControl(CacheControl.maxAge(1, TimeUnit.DAYS).cachePublic())
+                        .body(pages.preview(entry, sense)))
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     private ResponseEntity<String> html(String body) {

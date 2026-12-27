@@ -37,7 +37,10 @@ class DictionaryPagesTest {
     void setup() {
         app.setWebDomain("https://almonium.com");
         pages = new DictionaryPageController(
-                dictionary, index, new DictionaryPages(app, "https://lexicon.almonium.com/v1"), examples);
+                dictionary,
+                index,
+                new DictionaryPages(app, "https://lexicon.almonium.com/v1", new DictionaryPreview()),
+                examples);
     }
 
     @Test
@@ -170,7 +173,7 @@ class DictionaryPagesTest {
                                         new Example("𝒜 banks & <trees>.", 2, 7, 0, novel),
                                         new Example("The bank.", 4, 8, 12, adapted),
                                         new Example("Banks!", 0, 5, 3, translation)))));
-        var html = pages.entry("en", "bank").getBody();
+        var html = pages.entry("en", "bank", null).getBody();
         assertThat(html)
                 .containsOnlyOnce("From books")
                 .containsSubsequence(
@@ -189,6 +192,44 @@ class DictionaryPagesTest {
                         "/books/tale-en/3?passage=Banks%21")
                 .doesNotContain("Stale quotation", "Not the adapter", "Not the translator");
         verify(examples).examplesForDictionary("en", "bank");
+    }
+
+    @Test
+    void opensAtASharedMeaningAndGivesMessengersItsPicture() throws Exception {
+        var entry = new JsonMapper().readValue("""
+            {"language":"en","text":"pay & go","lexemes":[{"homographNo":1,"lemma":"pay & go","pos":"NOUN","forms":[],
+             "pronunciations":[],"senses":[
+             {"position":1,"key":"12345678-1234-4321-8765-123456789abc","definition":"the first meaning"},
+             {"position":2,"key":"abcdef12-1234-4321-8765-123456789def","definition":"the shared meaning","cefr":"B2",
+              "examples":[{"text":"An example."}]}],
+             "relations":[],"homophones":[]}]}
+            """, LexiconEntryResponse.class);
+        when(dictionary.publishedEntry("en", "pay & go")).thenReturn(Optional.of(entry));
+        String page = "https://almonium.com/dictionary/en/pay%20%26%20go";
+        var shared = pages.entry("en", "pay & go", "abcdef12").getBody();
+        assertThat(shared)
+                .contains(
+                        "rel=\"canonical\" href=\"" + page + "\"",
+                        "property=\"og:url\" content=\"" + page + "?sense=abcdef12\"",
+                        "property=\"og:image\" content=\"" + page + "/preview.png?sense=abcdef12\"",
+                        "pay &amp; go, noun · English | Almonium",
+                        "pay &amp; go — the shared meaning",
+                        "summary_large_image")
+                .containsOnlyOnce("<li class=\"shared\"")
+                .containsSubsequence("the first meaning", "<li class=\"shared\"", "the shared meaning");
+        // no meaning named, one that is gone, or too little of a key: the word's own page
+        for (String key : new String[] {null, "", "a", "99999999", "<b>"}) {
+            assertThat(pages.entry("en", "pay & go", key).getBody())
+                    .contains("og:url\" content=\"" + page + "\"", "/preview.png\"", "pay &amp; go — the first meaning")
+                    .doesNotContain("class=\"shared\"", "?sense=");
+        }
+        var first = pages.preview("en", "pay & go", null).getBody();
+        var second = pages.preview("en", "pay & go", "abcdef12").getBody();
+        var picture = javax.imageio.ImageIO.read(new java.io.ByteArrayInputStream(second));
+        assertThat(picture.getWidth()).isEqualTo(1200);
+        assertThat(picture.getHeight()).isEqualTo(630);
+        assertThat(second).isNotEqualTo(first);
+        assertThat(pages.preview("en", "gone", null).getStatusCode().value()).isEqualTo(404);
     }
 
     @Test
@@ -222,7 +263,7 @@ class DictionaryPagesTest {
              "senses":[{"position":1,"definition":"a definition","examples":[]}],"relations":[],"homophones":[]}]}
             """.formatted(word, uk, us), LexiconEntryResponse.class);
         when(dictionary.publishedEntry("en", word)).thenReturn(Optional.of(entry));
-        return pages.entry("en", word).getBody();
+        return pages.entry("en", word, null).getBody();
     }
 
     @Test
@@ -233,7 +274,7 @@ class DictionaryPagesTest {
              "senses":[{"position":1,"definition":"a fruit","examples":[]}],"relations":[],"homophones":[]}]}
             """, LexiconEntryResponse.class);
         when(dictionary.publishedEntry("en", "banana")).thenReturn(Optional.of(entry));
-        assertThat(pages.entry("en", "banana").getBody())
+        assertThat(pages.entry("en", "banana", null).getBody())
                 .contains(
                         ">banana</h1>", ">ba</span>·<span class=\"primary\">na</span>·<span>na</span>", "/bə.ˈnɑː.nə/");
     }
@@ -247,7 +288,7 @@ class DictionaryPagesTest {
              "relations":[],"homophones":[]}]}
             """, LexiconEntryResponse.class);
         when(dictionary.publishedEntry("en", "no")).thenReturn(Optional.of(entry));
-        assertThat(pages.entry("en", "no").getBody())
+        assertThat(pages.entry("en", "no", null).getBody())
                 .doesNotContain("From books", "?passage=")
                 .contains(
                         "https://almonium.com/dictionary/en/no",
@@ -259,7 +300,7 @@ class DictionaryPagesTest {
                         "/nəʊ/",
                         "https://lexicon.almonium.com/v1/public/lexicon/clips/12345678-1234-4321-8765-123456789abc",
                         "/discover/en?text=no");
-        assertThat(pages.entry("en", "noes").getStatusCode().value()).isEqualTo(404);
+        assertThat(pages.entry("en", "noes", null).getStatusCode().value()).isEqualTo(404);
         verify(dictionary).publishedEntry("en", "no");
         verify(dictionary).publishedEntry("en", "noes");
         verifyNoMoreInteractions(dictionary);
@@ -276,7 +317,7 @@ class DictionaryPagesTest {
              "senses":[{"position":1,"definition":"кінцівка"}],"relations":[],"homophones":[]}]}
             """, LexiconEntryResponse.class);
         when(dictionary.publishedEntry("uk", "рука")).thenReturn(Optional.of(entry));
-        assertThat(pages.entry("uk", "рука").getBody())
+        assertThat(pages.entry("uk", "рука", null).getBody())
                 .contains("noun</span>", " · feminine · countable</span>", "dative / locative singular", "/ruˈka/")
                 .doesNotContain("uk-UA", "Ukraine", "Dat,Loc", "· 1");
 
