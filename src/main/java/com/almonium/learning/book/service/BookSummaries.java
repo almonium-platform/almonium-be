@@ -20,8 +20,10 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClientException;
+import org.springframework.web.server.ResponseStatusException;
 import tools.jackson.databind.ObjectMapper;
 
 /** Studio supplies the approved guides. Only the small discovery index is cached. */
@@ -30,6 +32,7 @@ import tools.jackson.databind.ObjectMapper;
 public class BookSummaries {
     private final Map<String, Copy> pilots;
     private final StudioClient studio;
+    private List<Copy> studioGuides;
     private Map<String, Copy> index;
     private Instant refreshAt = Instant.MIN;
     private final BookRepository books;
@@ -50,20 +53,29 @@ public class BookSummaries {
         if (Instant.now().isBefore(refreshAt)) return index;
         var byWork = new HashMap<>(pilots);
         try {
-            for (Copy entry : studio.summaryIndex()) {
+            studioGuides = List.copyOf(studio.summaryIndex());
+            for (Copy entry : studioGuides) {
                 byWork.put(entry.workSlug(), entry);
             }
         } catch (RestClientException unavailable) {
             log.warn("Studio summary index unavailable: {}", unavailable.getMessage());
             // A Studio that does not answer has not withdrawn its guides: the last list read stands.
-            if (index != null) {
-                refreshAt = Instant.now().plusSeconds(60);
-                return index;
-            }
+            if (index == null) index = pilots;
+            refreshAt = Instant.now().plusSeconds(studioGuides == null ? 5 : 60);
+            return index;
         }
         index = Map.copyOf(byWork);
         refreshAt = Instant.now().plusSeconds(60);
         return index;
+    }
+
+    // Share the same Studio read with local readers. Bundled guides are resolved by each app.
+    synchronized List<Copy> publishedIndex() {
+        index();
+        if (studioGuides == null) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Studio summary index unavailable");
+        }
+        return studioGuides;
     }
 
     public boolean hasSummary(Book book) {

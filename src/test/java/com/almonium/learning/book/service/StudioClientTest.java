@@ -66,9 +66,13 @@ class StudioClientTest {
         });
         server.start();
         try {
-            StudioClient client = new StudioClient(
-                    new com.almonium.config.RestTemplateConfig().restTemplate(new RestTemplateBuilder()),
-                    java.util.Optional.empty());
+            var http = new com.almonium.config.RestTemplateConfig().restTemplate(new RestTemplateBuilder());
+            var guideRequests = new java.util.ArrayList<String>();
+            http.getInterceptors().add((request, body, execution) -> {
+                guideRequests.add(request.getURI().getPath());
+                return execution.execute(request, body);
+            });
+            StudioClient client = new StudioClient(http, java.util.Optional.empty());
             ReflectionTestUtils.setField(
                     client,
                     "studioUrl",
@@ -87,6 +91,8 @@ class StudioClientTest {
             assertThat(page.characters().getFirst().label()).isEqualTo("Someone");
             assertThat(page.chapters().getFirst().sequence()).isZero();
             assertThat(client.summary("missing", null)).isEmpty();
+            // Both calls need the normal timeout budget, even when word examples are time-limited.
+            assertThat(guideRequests).contains("/internal/book-summaries/", "/internal/book-summaries/story/");
         } finally {
             server.stop(0);
         }

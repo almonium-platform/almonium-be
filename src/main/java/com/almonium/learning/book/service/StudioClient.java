@@ -289,7 +289,8 @@ public class StudioClient {
             }
             var url = UriComponentsBuilder.fromUriString(studioUrl + "/internal/book-summaries/{slug}/");
             if (language != null) url.queryParam("language", language);
-            return Optional.ofNullable(hurried.exchange(
+            return Optional.ofNullable(restTemplate
+                    .exchange(
                             url.buildAndExpand(workSlug).toUri(),
                             HttpMethod.GET,
                             new HttpEntity<>(internalHeaders()),

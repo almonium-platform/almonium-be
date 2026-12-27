@@ -23,6 +23,7 @@ public class LibraryReads {
     private final PublishedLibraryRows rows;
     private final CatalogStore catalog;
     private final LibraryDirectory directory;
+    private final BookSummaries summaries;
     private final StudioClient studio;
 
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
@@ -51,7 +52,7 @@ public class LibraryReads {
 
     public Object guides(LibraryRead request) {
         return request.operation() == LibraryRead.Operation.GUIDES
-                ? studio.summaryIndex()
+                ? summaries.publishedIndex()
                 : studio.summary(request.query(), request.language()).orElse(null);
     }
 }

@@ -26,6 +26,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.web.client.ResourceAccessException;
+import org.springframework.web.server.ResponseStatusException;
 import tools.jackson.databind.json.JsonMapper;
 
 class BookSummariesTest {
@@ -142,6 +143,23 @@ class BookSummariesTest {
         assertThat(summaries.exists(slug, null)).isTrue();
         ReflectionTestUtils.setField(summaries, "refreshAt", Instant.MIN);
         assertThat(summaries.exists(slug, null)).isTrue();
+        assertThat(summaries.publishedIndex()).containsExactly(page);
+        verify(studio, times(2)).summaryIndex();
+    }
+
+    @Test
+    void anUnavailableFirstIndexIsDistinctFromAnEmptyListOfPublishedGuides() {
+        when(studio.summaryIndex())
+                .thenThrow(new ResourceAccessException("Read timed out"))
+                .thenReturn(List.of());
+        assertThat(summaries.hasSummary(carol)).isTrue();
+        assertThatThrownBy(summaries::publishedIndex)
+                .isInstanceOfSatisfying(
+                        ResponseStatusException.class,
+                        error -> assertThat(error.getStatusCode().value()).isEqualTo(503));
+        ReflectionTestUtils.setField(summaries, "refreshAt", Instant.MIN);
+        assertThat(summaries.publishedIndex()).isEmpty();
+        assertThat(summaries.hasSummary(carol)).isTrue();
         verify(studio, times(2)).summaryIndex();
     }
 
