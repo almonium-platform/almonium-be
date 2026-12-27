@@ -46,14 +46,18 @@ public class AuthorProfiles {
                 author.name(),
                 author.wikidataId(),
                 author.aliases(),
-                written
-                        ? String.join(" ", author.description(), profile.biography())
-                                .strip()
-                        : author.description(),
+                written ? introduction(author.description(), profile.biography()) : author.description(),
                 written ? profile.guide() : author.guide(),
                 portrait ? profile.fileName() : author.portrait(),
                 portrait ? profile.credit() : author.credit(),
                 author.works());
+    }
+
+    private static String introduction(String dates, String biography) {
+        if (dates.isBlank()) return biography;
+        // Studio may give the years in prose or use a different dash from the catalogue.
+        List<String> numbers = List.of(biography.split("\\D+"));
+        return numbers.containsAll(List.of(dates.split("–"))) ? biography : dates + " · " + biography;
     }
 
     /** Called by Studio's quarter-hour pass. A retry gets the same facts even if another book arrived. */

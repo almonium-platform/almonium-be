@@ -28,9 +28,16 @@ public final class CoverLicence {
     private static final Pattern UNITED_STATES_ONLY = Pattern.compile("(?i)^PD[- ]US( expired| not renewed)?$");
 
     private static final int SEVENTY = 70;
+    private static final int ANONYMOUS_PUBLICATION_TERM = 95;
     private static final Pattern CC_ZERO = Pattern.compile("(?i)\\bCC[- ]?(zero|0)\\b");
 
     private CoverLicence() {}
+
+    /** Commons PD-anon-expired establishes at least 95 years since anonymous publication. */
+    public static boolean permitsPortrait(List<String> hiddenCategories, int minYearsSinceDeath) {
+        return basis(hiddenCategories, minYearsSinceDeath).isPresent()
+                || (minYearsSinceDeath <= ANONYMOUS_PUBLICATION_TERM && hiddenCategories.contains("PD-anon-expired"));
+    }
 
     /**
      * Whether a file with no basis of its own is at least marked free in the United States, so that the year its

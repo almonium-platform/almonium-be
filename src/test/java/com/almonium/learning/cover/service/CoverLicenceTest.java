@@ -57,6 +57,17 @@ class CoverLicenceTest {
     }
 
     @Test
+    void expiredAnonymousPublicationClearsOnlyPortraitsUpToNinetyFiveYears() {
+        var categories = List.of("PD-anon-expired");
+        assertThat(CoverLicence.permitsPortrait(categories, 95)).isTrue();
+        assertThat(CoverLicence.permitsPortrait(categories, 96)).isFalse();
+        assertThat(CoverLicence.permitsPortrait(List.of("PD-anon-expired (assumed)", "PD US"), 70))
+                .isFalse();
+        assertThat(CoverLicence.permitsPortrait(List.of("PD-old-100"), 100)).isTrue();
+        assertThat(CoverLicence.basis(categories, 70)).isEmpty();
+    }
+
+    @Test
     void takesAFileGivenToThePublicDomainByItsMaker() {
         assertThat(CoverLicence.basis(List.of("CC-zero"), 100)).contains("CC-zero");
     }

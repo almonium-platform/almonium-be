@@ -684,9 +684,14 @@ leases one identified author without a guide from the signed
 `/internal/books/catalog/author-profiles/next` endpoint. A verified
 introduction arrives by signed PUT to `/internal/books/catalog/author-profiles`.
 An empty answer leaves the basic page in place. The lease expires after an
-hour. Editorial text and portraits take precedence. The backend checks the
-person's Wikidata image on Commons separately, retaining the file page and
-only accepting images that pass the public-domain cover checks.
+hour. Editorial text and portraits take precedence. The page retains the
+catalogue dates unless the introduction already includes all known years.
+The backend checks the person's Wikidata image on Commons separately and
+retains the file page. Commons must mark the portrait uncopyrighted.
+The image must also pass the public-domain cover checks or carry the exact
+[`PD-anon-expired`](https://commons.wikimedia.org/wiki/Template:PD-anon-expired)
+tag for anonymous publication at least 95 years ago. This additional tag
+applies only to portraits when the configured threshold is 95 years or less.
 
 Readers follow a person by QID. The first original edition of a new work
 writes one inbox row per follower, including when they follow several

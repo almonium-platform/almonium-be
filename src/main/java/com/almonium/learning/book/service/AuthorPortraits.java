@@ -29,8 +29,7 @@ public class AuthorPortraits {
         try {
             for (var file : commons.portraits(person)) {
                 if (file.copyrighted()
-                        || CoverLicence.basis(file.hiddenCategories(), properties.getMinYearsSinceDeath())
-                                .isEmpty()
+                        || !CoverLicence.permitsPortrait(file.hiddenCategories(), properties.getMinYearsSinceDeath())
                         || !file.pageUrl().startsWith("https://commons.wikimedia.org/wiki/File:")
                         || !(file.imageUrl().startsWith("https://upload.wikimedia.org/")
                                 || file.imageUrl().startsWith("https://thumb.wikimedia.org/"))) continue;
