@@ -44,6 +44,9 @@ class BookPublicationServiceTest {
     BookRepository bookRepository;
 
     @Mock
+    BookBylines bylines;
+
+    @Mock
     TranslationOrderService translationOrderService;
 
     @Mock

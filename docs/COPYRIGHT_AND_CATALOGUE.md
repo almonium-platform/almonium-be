@@ -679,6 +679,23 @@ editorial credits, catalogue author QIDs connect it to existing profiles or
 supply basic pages. A name alone gets a work-specific credit until identified.
 This register never supplies facts to the copyright engine.
 
+Each edition carries its own byline in `book.author`. After the copyright
+check and catalogue match, `BookBylines` uses the directory's author IDs and
+the edition language for originals, adaptations and translations. It replaces
+a catalogue credit or a copied original name and preserves a distinct name
+from the edition's title page. `library/bylines.tsv` lists editorial spellings
+by Wikidata person ID and language, including pen names and short forms.
+Other names come from the exact language label on Wikidata. Without an
+identified author or a complete label for every author, the supplied credit
+stays. The directory continues to list the edition names as searchable aliases.
+
+On startup, after publications and after a catalogue import, the backend
+checks the published shelf and fetches missing names in batches outside
+the publication transaction. It updates only still-matching credits. A
+new author can therefore appear first under the supplied name. The local
+cache holds missing labels until restart. Studio keeps its source metadata
+and can republish without undoing the language choice.
+
 `series.tsv` gives slug, title, ordered or independent, then work slugs
 in reading order (publication order for independent stories). Only available
 titles are counted. Uncurated works use the catalogue series and numeric

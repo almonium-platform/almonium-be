@@ -25,6 +25,8 @@ import com.almonium.learning.book.service.BookService;
 import com.almonium.learning.book.service.BookSubjectsService;
 import com.almonium.learning.book.service.BookSummaries;
 import com.almonium.learning.book.service.PublishedBookContentService;
+import com.almonium.learning.catalog.model.entity.CatalogWork;
+import com.almonium.learning.rights.model.RightsStatus;
 import com.almonium.learning.rights.model.entity.WorkRightsBlock;
 import com.almonium.learning.rights.model.enums.BlockSource;
 import com.almonium.learning.rights.service.ReaderLocation;
@@ -62,6 +64,41 @@ class BookEditionRepositoryTest {
 
     @Autowired
     EntityManager entityManager;
+
+    @Test
+    void sameAuthorRecommendationsStillFindTheOriginalByItsCatalogueName() {
+        var work = new CatalogWork();
+        work.setId(UUID.randomUUID());
+        work.setWorkSlug("novel");
+        work.setTitle("Novel");
+        work.setAuthorDisplay("Vasyl Stefanyk");
+        work.setProductionStatus(RightsStatus.FREE);
+        work.setUpdatedAt(Instant.now());
+        entityManager.persist(work);
+        Book original = edition("novel-uk", Language.UK, CEFR.C1, null);
+        original.setAuthor("Василь Стефаник");
+        assertThat(books.findByAuthorContainingIgnoreCaseOrderByTitleAsc("stefanyk"))
+                .containsExactly(original);
+        assertThat(books.findByAuthorContainingIgnoreCaseOrderByTitleAsc("Стефаник"))
+                .containsExactly(original);
+    }
+
+    @Test
+    void correctsPublishedCreditsWithoutOverwritingAnInterveningEdit() {
+        Book original = edition("novel-uk", Language.UK, CEFR.C1, null);
+        Book withdrawn = edition("removed", Language.UK, CEFR.B1, original);
+        withdrawn.setWithdrawnAt(Instant.now());
+        entityManager.flush();
+        entityManager.clear();
+        assertThat(books.findAllBy())
+                .contains(new BookRepository.Byline(original.getId(), "novel", Language.UK, Language.EN, "Author"))
+                .noneMatch(row -> row.id().equals(withdrawn.getId()));
+        assertThat(books.replaceAuthor(original.getId(), "novel", Language.UK, "Author", "Автор"))
+                .isOne();
+        assertThat(books.replaceAuthor(original.getId(), "novel", Language.UK, "Author", "Other"))
+                .isZero();
+        assertThat(books.findById(original.getId()).orElseThrow().getAuthor()).isEqualTo("Автор");
+    }
 
     @Test
     @Sql("classpath:db/add-relationships.sql")

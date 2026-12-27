@@ -63,7 +63,9 @@ class WikidataCatalogSourceTest {
     /** One row per query shape, told apart by what each query selects. */
     static byte[] answer(String query) {
         String rows;
-        if (query.contains("pq:P1545")) {
+        if (query.contains("VALUES (?a ?lang) { (wd:Q1 \"ja\") ")) {
+            rows = "?a\t?name\n" + E + "Q1>\t\"作家\"@ja\n";
+        } else if (query.contains("pq:P1545")) {
             rows = "?w\t?s\t?position\n" + E + "Q25338>\t" + E + "Q8337>\t\"2\"\n" + E + "Q25338>\t" + E + "Q100>\t\n";
         } else if (query.contains("?nameMul") && query.contains("wdt:P179")) {
             rows = "?s\t?nameEn\t?nameMul\t?nameAny\n" + E + "Q8337>\t\t\"Harry Potter\"@mul\t\"Гаррі Поттер\"@uk\n";
@@ -111,6 +113,12 @@ class WikidataCatalogSourceTest {
                 "http://127.0.0.1:" + server.getAddress().getPort() + "/sparql",
                 List.of("en", "fr"),
                 List.of(Duration.ZERO, Duration.ZERO));
+    }
+
+    @Test
+    void asksOnlyForTheRequestedAuthorAndLanguage() {
+        var key = new WikidataCatalogSource.AuthorLanguage("Q1", "ja");
+        assertThat(source().authorNames(List.of(key))).containsExactlyEntriesOf(Map.of(key, "作家"));
     }
 
     @Test

@@ -22,6 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class BookPublicationService {
     private final BookRepository bookRepository;
+    private final BookBylines bylines;
     private final TranslationOrderService translationOrderService;
     private final TranslationJobService translationJobService;
     private final EditionPurchaseService editionPurchaseService;
@@ -44,6 +45,7 @@ public class BookPublicationService {
         book.setAuthor(request.author());
         book.setDescription(request.description());
         book.setLanguage(request.language());
+        bylines.localize(book);
         book.setWordCount(request.wordCount());
         book.setVocabulary(request.vocabulary());
         book.setSpelling(request.spelling());

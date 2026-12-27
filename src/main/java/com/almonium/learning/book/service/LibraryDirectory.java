@@ -83,7 +83,7 @@ public class LibraryDirectory {
             curated.add(new Series(row[0], row[1], row[2], List.of(row[3].split("[|]"))));
     }
 
-    private static List<String[]> rows(String file) {
+    static List<String[]> rows(String file) {
         try {
             return new ClassPathResource("library/" + file + ".tsv")
                     .getContentAsString(StandardCharsets.UTF_8)
@@ -105,20 +105,10 @@ public class LibraryDirectory {
                 editions.stream().collect(Collectors.groupingBy(Book::getWorkSlug, TreeMap::new, Collectors.toList()));
         if (works.isEmpty()) return new Directory(List.of(), List.of());
         List<CatalogWork> linked = catalog.findByWorkSlugIn(works.keySet());
-        Map<String, List<CatalogWork>> matches =
-                linked.stream().collect(Collectors.groupingBy(CatalogWork::getWorkSlug));
-        Map<String, Author> identities = new HashMap<>(people);
+        Map<String, List<Author>> byWork = writers(works.keySet(), linked);
         Map<Author, List<String>> bibliography = new HashMap<>();
         works.forEach((slug, variants) -> {
-            List<Author> writers = credits.get(slug);
-            if (writers == null) {
-                writers = matches.getOrDefault(slug, List.of()).stream()
-                        .flatMap(w -> w.getAuthors().stream())
-                        .filter(a -> a.wikidataId() != null && a.name() != null)
-                        .map(a -> identities.computeIfAbsent(a.wikidataId(), id -> identify(a)))
-                        .distinct()
-                        .toList();
-            }
+            List<Author> writers = byWork.get(slug);
             if (writers.isEmpty()) {
                 // A byline alone cannot disambiguate namesakes. Keep unlinked credits scoped to their work.
                 String name = variants.stream()
@@ -156,6 +146,30 @@ public class LibraryDirectory {
         });
         authors.sort(Comparator.comparing(Author::slug));
         return new Directory(authors, series(works.keySet(), linked));
+    }
+
+    Map<String, List<Author>> writers(Set<String> slugs) {
+        return writers(slugs, catalog.findByWorkSlugIn(slugs));
+    }
+
+    private Map<String, List<Author>> writers(Set<String> slugs, List<CatalogWork> linked) {
+        Map<String, List<CatalogWork>> matches =
+                linked.stream().collect(Collectors.groupingBy(CatalogWork::getWorkSlug));
+        Map<String, Author> identities = new HashMap<>(people);
+        Map<String, List<Author>> result = new HashMap<>();
+        for (String slug : slugs) {
+            List<Author> writers = credits.get(slug);
+            if (writers == null) {
+                writers = matches.getOrDefault(slug, List.of()).stream()
+                        .flatMap(w -> w.getAuthors().stream())
+                        .filter(a -> a.wikidataId() != null && a.name() != null)
+                        .map(a -> identities.computeIfAbsent(a.wikidataId(), id -> identify(a)))
+                        .distinct()
+                        .toList();
+            }
+            result.put(slug, writers);
+        }
+        return result;
     }
 
     private Author identify(CatalogAuthor author) {

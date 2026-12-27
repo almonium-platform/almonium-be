@@ -398,6 +398,38 @@ public class WikidataCatalogSource {
         return chosen;
     }
 
+    public record AuthorLanguage(String id, String language) {
+        public AuthorLanguage {
+            if (!id.matches("Q[0-9]+") || !language.matches("[a-z]{2,3}")) {
+                throw new IllegalArgumentException("Expected a Wikidata person and a language code");
+            }
+        }
+    }
+
+    /** Only the names needed by actual editions, including languages outside the title index. */
+    public Map<AuthorLanguage, String> authorNames(List<AuthorLanguage> requested) {
+        Map<AuthorLanguage, String> names = new HashMap<>();
+        for (int start = 0; start < requested.size(); start += 250) {
+            StringBuilder values = new StringBuilder();
+            for (var key : requested.subList(start, Math.min(start + 250, requested.size()))) {
+                values.append("(wd:")
+                        .append(key.id())
+                        .append(" \"")
+                        .append(key.language())
+                        .append("\") ");
+            }
+            query(
+                    "SELECT ?a ?name WHERE { VALUES (?a ?lang) { " + values
+                            + " } ?a rdfs:label ?name FILTER(LANG(?name) = ?lang) }",
+                    cells -> {
+                        var key = new AuthorLanguage(SparqlTsv.value(cells.get(0)), SparqlTsv.language(cells.get(1)));
+                        String name = SparqlTsv.value(cells.get(1)).strip();
+                        if (!name.isBlank()) names.put(key, name);
+                    });
+        }
+        return names;
+    }
+
     /** Names and lives of the people an inner {@code SELECT DISTINCT ?a} finds; ones already read are kept. */
     private void readPeople(String innerSelect, Map<String, Person> people) {
         query(

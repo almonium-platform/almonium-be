@@ -10,7 +10,9 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.transaction.annotation.Transactional;
 
 public interface BookRepository extends JpaRepository<Book, UUID> {
     Optional<Book> findByEditionSlug(String editionSlug);
@@ -25,6 +27,19 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
     Optional<Book> findAnyByEditionSlug(String editionSlug);
 
     List<Book> findByLanguage(Language language);
+
+    record Byline(UUID id, String workSlug, Language language, Language originalLanguage, String author) {}
+
+    List<Byline> findAllBy();
+
+    /** A republication while the names were being fetched wins. */
+    @Transactional
+    @Modifying
+    @Query("""
+            update Book b set b.author = :name where b.id = :id and b.author = :previous
+              and b.language = :language and b.workSlug = :workSlug and b.withdrawnAt is null
+            """)
+    int replaceAuthor(UUID id, String workSlug, Language language, String previous, String name);
 
     record ShelfEdition(String workSlug, String editionSlug, String title, Language language) {}
 
@@ -54,7 +69,14 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
     /** Every edition of a work, whatever its language; the caller matches the author. */
     List<Book> findByWorkSlug(String workSlug);
 
-    /** Shelf books whose author line contains a name, for "by the same author". */
+    /** "By the same author" starts with the catalogue surname, which can be in another script. */
+    @Query("""
+            select b from Book b
+            where locate(lower(:name), lower(b.author)) > 0
+               or exists (select w.id from CatalogWork w
+                          where w.workSlug = b.workSlug and locate(lower(:name), lower(w.authorDisplay)) > 0)
+            order by b.title
+            """)
     List<Book> findByAuthorContainingIgnoreCaseOrderByTitleAsc(String name);
 
     /** Every work on the shelf, once. */
