@@ -201,6 +201,31 @@ class DictionaryPagesTest {
     }
 
     @Test
+    void sharesOnlyMatchingGuidesAndIpaWithoutDroppingAudio() {
+        var happy = twoAccents("happy", "/ˈhæ.pi/", "/ˈhæ.pi/");
+        assertThat(happy)
+                .containsOnlyOnce("class=\"syllables\"")
+                .containsOnlyOnce("/ˈhæ.pi/")
+                .contains("British", "American");
+        assertThat(happy.split("<audio ").length).isEqualTo(3);
+        var banana = twoAccents("banana", "/bə.ˈnɑː.nə/", "/bə.ˈnæ.nə/");
+        assertThat(banana).containsOnlyOnce("class=\"syllables\"").contains("/bə.ˈnɑː.nə/", "/bə.ˈnæ.nə/");
+        var photography = twoAccents("photography", "/fə.ˈtɒɡ.ɹə.fi/", "/fə.ˈtɑː.ɡɹə.fi/");
+        assertThat(photography).contains(">tog</span>", ">to</span>").doesNotContain("class=\"shared-sound\"");
+    }
+
+    private String twoAccents(String word, String uk, String us) {
+        var entry = new JsonMapper().readValue("""
+            {"language":"en","text":"%1$s","lexemes":[{"homographNo":1,"lemma":"%1$s","pos":"NOUN","forms":[],
+             "pronunciations":[{"rank":1,"variety":"en-GB","phonemic":"%2$s","clips":[{"durationMs":800,"id":"12345678-1234-4321-8765-123456789abc"}]},
+             {"rank":1,"variety":"en-US","phonemic":"%3$s","clips":[{"durationMs":800,"id":"22345678-1234-4321-8765-123456789abc"}]}],
+             "senses":[{"position":1,"definition":"a definition","examples":[]}],"relations":[],"homophones":[]}]}
+            """.formatted(word, uk, us), LexiconEntryResponse.class);
+        when(dictionary.publishedEntry("en", word)).thenReturn(Optional.of(entry));
+        return pages.entry("en", word).getBody();
+    }
+
+    @Test
     void keepsTheHeadwordAndShowsStressWithTheReading() {
         var entry = new JsonMapper().readValue("""
             {"language":"en","text":"banana","lexemes":[{"homographNo":1,"lemma":"banana","pos":"NOUN","forms":[],

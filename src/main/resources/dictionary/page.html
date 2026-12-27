@@ -116,6 +116,7 @@
     .part{font-weight:500;color:var(--text)}
     .kind{color:var(--soft)}
     .sounds{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:12px}
+    .shared-sound{display:flex;align-items:baseline;gap:9px;flex-basis:100%;flex-wrap:wrap}
     .sound{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px}
     .sound small{font-size:13px;color:var(--soft)}
     .syllables{color:var(--soft);overflow-wrap:anywhere}
@@ -254,11 +255,15 @@
       <article class="lexeme" th:each="lexeme : ${definitions}">
         <h2 th:if="${lexeme.lemma != word}" th:lang="${code}" th:text="${lexeme.lemma}"></h2>
         <p class="kind"><span class="part" th:text="${lexeme.part}"></span><span th:unless="${#strings.isEmpty(lexeme.grammar)}" th:text="${' · ' + lexeme.grammar}"></span></p>
-        <div class="sounds" th:unless="${lexeme.readings.isEmpty()}">
-          <div class="sound" th:each="sound : ${lexeme.readings}">
+        <div class="sounds" th:with="sounds=${lexeme.sounds}" th:unless="${lexeme.sounds.accents.isEmpty()}">
+          <div class="shared-sound" th:if="${sounds.syllables != null or sounds.ipa != null}">
+            <th:block th:if="${sounds.syllables != null}"><span th:replace="~{::guide(${sounds.syllables})}"></span></th:block>
+            <span class="ipa" th:if="${sounds.ipa}" th:text="${sounds.ipa}"></span>
+          </div>
+          <div class="sound" th:each="sound : ${sounds.accents}">
             <small th:unless="${#strings.isEmpty(sound.variety)}" th:text="${sound.variety}"></small>
-            <span class="syllables" th:if="${sound.syllables != null}" th:lang="${code}"><th:block th:each="part, i : ${sound.syllables}"><th:block th:unless="${i.first}">·</th:block><span th:class="${part.stress}" th:text="${part.text}"></span></th:block></span>
-            <span class="ipa" th:text="${sound.ipa}"></span>
+            <th:block th:if="${sounds.syllables == null and sound.syllables != null}"><span th:replace="~{::guide(${sound.syllables})}"></span></th:block>
+            <span class="ipa" th:if="${sounds.ipa == null}" th:text="${sound.ipa}"></span>
             <span th:if="${sound.reading}" th:lang="${code}" th:text="${sound.reading}"></span>
             <audio th:if="${sound.clip}" controls preload="none" th:src="${sound.clip}" th:attr="aria-label=${'Listen to ' + word + (#strings.isEmpty(sound.variety) ? '' : ', ' + sound.variety)}"></audio>
             <p class="note" th:if="${sound.note}" th:text="${sound.note}"></p>
@@ -353,5 +358,8 @@
     clip.after(button);
   });
 </script>
+<th:block th:remove="all">
+  <span th:fragment="guide(parts)" class="syllables" th:lang="${code}"><th:block th:each="part, i : ${parts}"><th:block th:unless="${i.first}">·</th:block><span th:class="${part.stress}" th:text="${part.text}"></span></th:block></span>
+</th:block>
 </body>
 </html>

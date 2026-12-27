@@ -17,6 +17,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import org.springframework.beans.factory.annotation.Value;
@@ -51,11 +52,26 @@ public class DictionaryPages {
     public record Reading(
             String variety, String ipa, String reading, String note, String clip, List<WrittenSyllable> syllables) {}
 
+    /** Only share text across accents of one reading. Alternatives and contextual readings keep their own lines. */
+    public record Pronunciations(List<Reading> accents, List<WrittenSyllable> syllables, String ipa) {
+        static Pronunciations of(List<Reading> accents) {
+            if (accents.size() < 2
+                    || accents.stream().map(Reading::variety).distinct().count() != accents.size()
+                    || accents.stream().anyMatch(r -> r.note() != null || r.reading() != null)) {
+                return new Pronunciations(accents, null, null);
+            }
+            var first = accents.getFirst();
+            boolean sameGuide = accents.stream().allMatch(r -> Objects.equals(r.syllables(), first.syllables()));
+            boolean sameSound = sameGuide && accents.stream().allMatch(r -> Objects.equals(r.ipa(), first.ipa()));
+            return new Pronunciations(accents, sameGuide ? first.syllables() : null, sameSound ? first.ipa() : null);
+        }
+    }
+
     public record Definition(
             String lemma,
             String part,
             String grammar,
-            List<Reading> readings,
+            Pronunciations sounds,
             List<SenseView> senses,
             List<Form> forms) {}
 
@@ -193,7 +209,7 @@ public class DictionaryPages {
                 lexeme.lemma(),
                 DictionaryLabels.partOfSpeech(lexeme.pos()),
                 DictionaryLabels.grammar(lexeme.grammar()),
-                readings,
+                Pronunciations.of(readings),
                 lexeme.senses(),
                 forms);
     }
