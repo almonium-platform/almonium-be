@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.testcontainers.context.ImportTestcontainers;
 import org.springframework.jdbc.core.simple.JdbcClient;
+import tools.jackson.databind.ObjectMapper;
 
 @DataJpaTest
 @ImportTestcontainers(PostgresContainer.class)
@@ -28,7 +29,10 @@ class PublishedLibraryRowsTest {
           """).param(id).update();
         var shelf = rows.shelf(List.of("Q1"));
         assertThat(shelf.works()).contains("First", "Second").doesNotContain("Unrelated");
-        assertThat(shelf.works()).isEqualTo(rows.works(List.of(id)));
+        // Other shelf works may already be linked. A direct lookup returns just this series.
+        var requested = new ObjectMapper().readTree(rows.works(List.of(id)));
+        assertThat(requested.size()).isEqualTo(2);
+        assertThat(requested.findValuesAsString("title")).containsExactlyInAnyOrder("First", "Second");
         assertThat(rows.sources(List.of(id))).isEqualTo("[]");
     }
 }
