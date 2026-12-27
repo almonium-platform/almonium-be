@@ -4,6 +4,7 @@ import com.almonium.learning.book.dto.request.BookSubjectsRequest;
 import com.almonium.learning.book.service.BookSubjectsService;
 import jakarta.validation.Validator;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -16,6 +17,7 @@ import tools.jackson.databind.ObjectMapper;
 
 /** Where the Studio sends what a work is about, in a subject list's codes, signed like a publication. */
 @RestController
+@Profile("!staging")
 @RequestMapping("/internal/books/subjects")
 @RequiredArgsConstructor
 public class BookSubjectsController {

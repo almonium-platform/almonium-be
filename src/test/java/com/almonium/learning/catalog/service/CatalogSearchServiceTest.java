@@ -14,6 +14,7 @@ import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.auth.common.service.CurrentMember;
 import com.almonium.learning.book.model.entity.Book;
 import com.almonium.learning.book.repository.BookRepository;
+import com.almonium.learning.catalog.client.ProductionTitleSearch;
 import com.almonium.learning.catalog.dto.response.CatalogHit;
 import com.almonium.learning.catalog.dto.response.CatalogHit.CatalogState;
 import com.almonium.learning.catalog.dto.response.RankedWork;
@@ -54,12 +55,44 @@ class CatalogSearchServiceTest {
     CurrentMember currentMember = mock(CurrentMember.class);
     SearchRequester requester = new SearchRequester();
     CatalogSearchService service = new CatalogSearchService(
-            store, works, books, readingRights, readerLocation, unlockDates, wants, currentMember, requester, CLOCK);
+            store,
+            works,
+            books,
+            readingRights,
+            readerLocation,
+            unlockDates,
+            wants,
+            currentMember,
+            requester,
+            CLOCK,
+            Optional.empty());
 
     @BeforeEach
     void readerInGermany() {
         when(readerLocation.country()).thenReturn("DE");
         when(readerLocation.detectedCountry()).thenReturn(Optional.of("DE"));
+    }
+
+    @Test
+    void stagingRanksRemotelyButRecordsDemandLocally() {
+        ProductionTitleSearch index = mock(ProductionTitleSearch.class);
+        when(index.search("emma", 20)).thenReturn(List.of());
+        CatalogSearchService staging = new CatalogSearchService(
+                store,
+                works,
+                books,
+                readingRights,
+                readerLocation,
+                unlockDates,
+                wants,
+                currentMember,
+                requester,
+                CLOCK,
+                Optional.of(index));
+        assertThat(staging.search("Emma", 20)).isEmpty();
+        verify(index).search("emma", 20);
+        verify(store, never()).search("emma", 20);
+        verify(store).logSearch(eq("emma"), isNull(), isNull(), startsWith("g:"), eq(CLOCK.instant()));
     }
 
     @Test

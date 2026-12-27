@@ -3,6 +3,7 @@ package com.almonium.learning.catalog.service;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.auth.common.service.CurrentMember;
 import com.almonium.learning.book.repository.BookRepository;
+import com.almonium.learning.catalog.client.ProductionTitleSearch;
 import com.almonium.learning.catalog.dto.response.CatalogHit;
 import com.almonium.learning.catalog.dto.response.CatalogHit.CatalogState;
 import com.almonium.learning.catalog.dto.response.RankedWork;
@@ -68,6 +69,7 @@ public class CatalogSearchService {
     private final CurrentMember currentMember;
     private final SearchRequester searchRequester;
     private final Clock clock;
+    private final Optional<ProductionTitleSearch> production;
 
     /** Only ranked title matches. The calling environment records demand and applies the reader's rights. */
     @Transactional(readOnly = true)
@@ -85,7 +87,8 @@ public class CatalogSearchService {
         if (folded.length() < MIN_QUERY) {
             return List.of();
         }
-        List<RankedWork> hits = store.search(folded, limit);
+        List<RankedWork> hits =
+                production.map(index -> index.search(folded, limit)).orElseGet(() -> rankedTitles(folded, limit));
         Optional<UUID> member = currentMember.id();
         store.logSearch(
                 folded,

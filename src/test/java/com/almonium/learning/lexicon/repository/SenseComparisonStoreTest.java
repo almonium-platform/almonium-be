@@ -7,6 +7,7 @@ import com.almonium.learning.lexicon.dto.SenseComparisonSpendLine;
 import com.almonium.learning.lexicon.repository.SenseComparisonStore.NewComparison;
 import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -15,6 +16,7 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.testcontainers.context.ImportTestcontainers;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.test.context.jdbc.Sql;
 
 /** The comparison ledger against the real schema: one row per content, and the ceiling's count. */
@@ -33,7 +35,21 @@ class SenseComparisonStoreTest {
 
     @BeforeEach
     void setUp() {
-        store = new SenseComparisonStore(new NamedParameterJdbcTemplate(jdbc));
+        store = new SenseComparisonStore(new NamedParameterJdbcTemplate(jdbc), Optional.empty());
+    }
+
+    @Test
+    void stagingReusesAProductionAnswerWithoutChargingOrCopyingIt() {
+        jdbc.execute("create temporary table published_sense_comparison(content_hash text, summary text)");
+        jdbc.update("insert into published_sense_comparison values ('same', 'Shared'), ('local', 'Other')");
+        var staging = new SenseComparisonStore(
+                new NamedParameterJdbcTemplate(jdbc), Optional.of(new PublishedComparisons(JdbcClient.create(jdbc))));
+        assertThat(staging.summary("same")).contains("Shared");
+        assertThat(store.summary("same")).isEmpty();
+        assertThat(staging.summary("missing")).isEmpty();
+        assertThat(staging.boughtSince(JOHN, now.minusSeconds(60))).isZero();
+        staging.insert(comparison("local", "Mine", JOHN, 30, 4), now);
+        assertThat(staging.summary("local")).contains("Mine");
     }
 
     @Test

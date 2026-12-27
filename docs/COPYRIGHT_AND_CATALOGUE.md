@@ -14,6 +14,32 @@ Three pieces implement this:
 | Copyright engine | `learning.rights.engine` | Works out, per country and year, whether a work is free, protected, or unknown, from its publication year and its authors' lives. |
 | Reading rights | `learning.rights.service` | Which countries each shelf work is hidden in; the reader's country from their IP address; the publish-time check; /ops takedowns and the report button. |
 
+## One published library
+
+Production imports the catalogue and receives Studio publications and
+withdrawals. Its edition and catalogue UUIDs are also the ones returned by
+staging. Staging serves its own API and joins its local records to those
+rows through read-only PostgreSQL foreign tables. These expose editions,
+catalogue works and titles, series, text sources and their checks, aliases,
+author profiles, pitches, subjects and the published country blocks. Only
+production runs the writers and accepts edits to shared data. Each slot
+loads the blocks at startup and refreshes them every minute. Reports,
+staff identities, override reasons and user records stay in their own DB.
+
+For fuzzy search, staging signs a POST to the production backend at
+`/internal/books/catalog/titles` with just the folded title and result
+limit. The trigram operator otherwise brings the entire title index across
+the connection. Production returns ranked rows. Staging logs demand, folds
+series and applies local member and country information. A failed ranking
+request returns 503 and records no false miss.
+
+The staging-only `20261228-shared-library` migration clears disposable
+references to the old IDs and removes their foreign keys. PostgreSQL cannot
+enforce a local foreign key to a foreign table. Withdrawals keep the edition
+ID. A staging want cannot keep an unlinked work in a production import.
+Local development and tests still own their library and run without the
+production database. Cover URLs are described below.
+
 ## The catalogue
 
 `CatalogImportService` builds the catalogue in one transaction:

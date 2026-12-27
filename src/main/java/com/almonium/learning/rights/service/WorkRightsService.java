@@ -4,7 +4,6 @@ import com.almonium.learning.book.model.entity.Book;
 import com.almonium.learning.book.repository.BookRepository;
 import com.almonium.learning.catalog.model.entity.CatalogWork;
 import com.almonium.learning.catalog.repository.CatalogWorkRepository;
-import com.almonium.learning.catalog.service.CatalogImportedEvent;
 import com.almonium.learning.rights.engine.CopyrightEngine;
 import com.almonium.learning.rights.engine.CountryTerms;
 import com.almonium.learning.rights.model.AuthorFacts;
@@ -16,6 +15,7 @@ import com.almonium.learning.rights.model.enums.BlockSource;
 import com.almonium.learning.rights.model.enums.RightsEffect;
 import com.almonium.learning.rights.repository.RightsOverrideRepository;
 import com.almonium.learning.rights.repository.WorkRightsBlockRepository;
+import jakarta.annotation.PostConstruct;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -26,8 +26,6 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.context.event.EventListener;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -38,7 +36,6 @@ import org.springframework.transaction.support.TransactionTemplate;
  * we make or host books is hidden everywhere), and /ops overrides, which win. Reader requests check an in-memory copy
  * that every slot reloads each minute, so a takedown reaches every reader within a minute.
  */
-@Slf4j
 @Service
 @RequiredArgsConstructor
 public class WorkRightsService {
@@ -155,19 +152,18 @@ public class WorkRightsService {
         return slugs.size();
     }
 
-    @EventListener
-    public void onCatalogImported(CatalogImportedEvent event) {
-        int works = recomputeAll();
-        log.info("Recomputed reading rights for {} shelf works after a catalogue import", works);
+    /** The actual decision, including publisher overrides, without disclosing operator or report details. */
+    public Map<String, BlockSource> publishedBlocks(String workSlug) {
+        Map<String, BlockSource> blocks = new TreeMap<>();
+        blockRepository.findByWorkSlug(workSlug).forEach(row -> blocks.put(row.getCountry(), row.getSource()));
+        return blocks;
     }
 
-    @Scheduled(cron = "0 20 0 * * ?", zone = "UTC")
-    public void nightly() {
-        recomputeAll();
-    }
-
-    /** Picks up blocks the other application slot wrote. */
-    @Scheduled(fixedDelayString = "${app.rights.reload-interval:PT1M}", initialDelay = 0)
+    /** Load before serving traffic, then pick up publisher changes on every slot. */
+    @PostConstruct
+    @Scheduled(
+            fixedDelayString = "${app.rights.reload-interval:PT1M}",
+            initialDelayString = "${app.rights.reload-interval:PT1M}")
     public void reload() {
         Map<String, Set<String>> next = new HashMap<>();
         for (WorkRightsBlock block : blockRepository.findAll()) {

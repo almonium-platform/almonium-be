@@ -11,6 +11,7 @@ import com.almonium.learning.catalog.model.entity.CatalogWork;
 import com.almonium.learning.catalog.repository.CatalogWorkRepository;
 import com.almonium.learning.rights.engine.CopyrightEngine;
 import com.almonium.learning.rights.model.entity.RightsOverride;
+import com.almonium.learning.rights.model.entity.WorkRightsBlock;
 import com.almonium.learning.rights.model.enums.BlockSource;
 import com.almonium.learning.rights.model.enums.RightsEffect;
 import com.almonium.learning.rights.repository.RightsOverrideRepository;
@@ -30,6 +31,7 @@ class WorkRightsServiceTest {
     CatalogWorkRepository catalogWorks = mock(CatalogWorkRepository.class);
     BookRepository books = mock(BookRepository.class);
     RightsOverrideRepository overrides = mock(RightsOverrideRepository.class);
+    WorkRightsBlockRepository published = mock(WorkRightsBlockRepository.class);
     WorkRightsService service;
 
     @BeforeEach
@@ -41,7 +43,7 @@ class WorkRightsServiceTest {
                 catalogWorks,
                 books,
                 overrides,
-                mock(WorkRightsBlockRepository.class),
+                published,
                 mock(TransactionTemplate.class));
     }
 
@@ -59,6 +61,17 @@ class WorkRightsServiceTest {
         override.setCountry(country);
         override.setEffect(effect);
         return override;
+    }
+
+    @Test
+    void readerAndOperatorSeeTheSamePublishedDecisionWithoutAnOverrideRecord() {
+        var block = new WorkRightsBlock("emma", "DE", BlockSource.OVERRIDE);
+        when(published.findAll()).thenReturn(List.of(block));
+        when(published.findByWorkSlug("emma")).thenReturn(List.of(block));
+        service.reload();
+        assertThat(service.readable("emma", "DE")).isFalse();
+        assertThat(service.readable("emma", "FR")).isTrue();
+        assertThat(service.publishedBlocks("emma")).containsEntry("DE", BlockSource.OVERRIDE);
     }
 
     @Test

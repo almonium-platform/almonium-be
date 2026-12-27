@@ -434,6 +434,18 @@ infra repository configures daily custom-format tenant dumps plus encrypted
 restic snapshots to Backblaze B2. This is operational resilience, not part of
 the backend deploy transaction.
 
+## Staging library schema
+
+The staging backend playbook first provisions the `published_library`
+foreign server via infra's `ansible/files/shared-library/install.sql`.
+Only the database container holds the reader login. The staging Liquibase
+context requires the correct database, owner and server, and tests the
+connection inside the migration. Production and local databases keep their
+normal tables. When changing a shared table, deploy production columns
+first, then the reader grants and corresponding staging foreign table
+columns. Keep the previous slot's columns available during the rollout.
+See [the catalogue guide](COPYRIGHT_AND_CATALOGUE.md#one-published-library).
+
 ## Routine operating playbook
 
 ### Deploy a normal staging change

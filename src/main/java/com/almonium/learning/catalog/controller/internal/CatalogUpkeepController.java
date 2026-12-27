@@ -10,6 +10,7 @@ import jakarta.validation.Validator;
 import java.util.Comparator;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -26,6 +27,7 @@ import tools.jackson.databind.ObjectMapper;
  * year of first publication the studio found for a work that has none.
  */
 @RestController
+@Profile("!staging")
 @RequestMapping("/internal/books/catalog")
 @RequiredArgsConstructor
 public class CatalogUpkeepController {

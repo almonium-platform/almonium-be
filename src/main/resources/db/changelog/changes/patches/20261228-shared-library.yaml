@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261228-shared-library
+      author: codex
+      context: "@staging"
+      comment: Replace the staging catalogue and editions with read-only production relations.
+      preConditions:
+        - onFail: HALT
+        - sqlCheck:
+            expectedResult: "1"
+            sql: |
+              select count(*) from pg_foreign_server where srvname = 'published_library'
+                and current_database() = 'almonium_staging' and current_user = 'almonium_staging'
+      changes:
+        - sqlFile:
+            relativeToChangelogFile: true
+            path: 20261228-shared-library.sql

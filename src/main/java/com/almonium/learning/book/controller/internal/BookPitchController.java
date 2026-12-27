@@ -4,6 +4,7 @@ import com.almonium.learning.book.dto.request.BookPitchRequest;
 import com.almonium.learning.book.service.BookPitches;
 import jakarta.validation.Validator;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -16,6 +17,7 @@ import tools.jackson.databind.ObjectMapper;
 
 /** Where the Studio sends a work's pitch once it is written and its claims are checked, signed like a publication. */
 @RestController
+@Profile("!staging")
 @RequestMapping("/internal/books/pitches")
 @RequiredArgsConstructor
 public class BookPitchController {

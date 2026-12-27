@@ -164,7 +164,7 @@ public class RightsOperationsService {
             }
         }
         Map<String, String> blocked = new TreeMap<>();
-        workRightsService.computeBlocks(workSlug).forEach((country, source) -> blocked.put(country, source.name()));
+        workRightsService.publishedBlocks(workSlug).forEach((country, source) -> blocked.put(country, source.name()));
         CatalogWork catalogWork = facts.catalogWork();
         return new WorkRightsView(
                 workSlug,

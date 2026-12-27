@@ -20,6 +20,7 @@ import org.springframework.stereotype.Repository;
 @RequiredArgsConstructor
 public class SenseComparisonStore {
     private final NamedParameterJdbcTemplate jdbc;
+    private final Optional<PublishedComparisons> published;
 
     /** One sense with the word it belongs to; a null field is one the lexicon says nothing in. */
     public record SenseFacts(
@@ -57,7 +58,8 @@ public class SenseComparisonStore {
                         new MapSqlParameterSource("hash", contentHash),
                         String.class)
                 .stream()
-                .findFirst();
+                .findFirst()
+                .or(() -> published.flatMap(answers -> answers.summary(contentHash)));
     }
 
     /**

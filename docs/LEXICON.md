@@ -450,7 +450,11 @@ directly. This is written into the service's `AGENTS.md`.
 database: `entry_report` (its reporter a foreign key to the account), `sense_comparison_request`
 (who asked for a comparison that had to be written, which is what the daily allowance counts)
 and `sense_comparison` (the comparison itself, written by this backend's model and kept so that
-a pair is paid for once per environment; `20261203-sense-comparison-with-accounts`). All three
+a pair can be reused by content hash, `20261203-sense-comparison-with-accounts`).
+On a local cache miss, staging first checks the published production summary
+through a read-only foreign table exposing only hash and summary. A hit writes
+no request or spend. A new comparison and its cost stay in the requesting
+environment. All three
 name the word, the sense or the comparison by id, key or hash without a constraint, as a card
 names its sense: the dictionary is another database's, and is rewritten by publishing. What the
 operators' queue shows of a reported word (its definition now, how common it is, its current

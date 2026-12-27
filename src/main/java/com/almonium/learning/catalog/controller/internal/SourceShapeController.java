@@ -13,6 +13,7 @@ import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -28,6 +29,7 @@ import tools.jackson.databind.ObjectMapper;
  * work's sources can be ranked on it and a reader's default is a file that was checked.
  */
 @RestController
+@Profile("!staging")
 @RequestMapping("/internal/books/sources/shape")
 @RequiredArgsConstructor
 public class SourceShapeController {

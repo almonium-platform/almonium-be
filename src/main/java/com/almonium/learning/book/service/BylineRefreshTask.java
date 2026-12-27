@@ -13,7 +13,7 @@ import org.springframework.transaction.event.TransactionalEventListener;
 /** Coalesce simultaneous publications and keep SPARQL off the shared scheduler. */
 @Slf4j
 @Component
-@Profile("!test")
+@Profile("!test & !staging")
 @RequiredArgsConstructor
 class BylineRefreshTask {
     private final BookBylines bylines;

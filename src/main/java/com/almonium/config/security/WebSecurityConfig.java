@@ -21,6 +21,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.env.Environment;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -107,9 +109,26 @@ public class WebSecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(
-            HttpSecurity http, CsrfTokenRepository csrfTokenRepository, CsrfTokenRequestHandler csrfTokenRequestHandler)
+            HttpSecurity http,
+            Environment environment,
+            CsrfTokenRepository csrfTokenRepository,
+            CsrfTokenRequestHandler csrfTokenRequestHandler)
             throws Exception {
 
+        // Reports, requests and their moderation stay local. Only the publisher may edit shared content.
+        if (environment.matchesProfiles("staging")) {
+            http.authorizeHttpRequests(auth -> auth.requestMatchers(
+                            HttpMethod.POST,
+                            "/ops/catalog/import",
+                            "/ops/demand/aliases",
+                            "/ops/rights/overrides",
+                            "/ops/rights/recompute")
+                    .denyAll()
+                    .requestMatchers(HttpMethod.DELETE, "/ops/rights/overrides/*")
+                    .denyAll()
+                    .requestMatchers(HttpMethod.PUT, "/ops/rights/works/*/catalog")
+                    .denyAll());
+        }
         return http.csrf(csrf -> csrf.csrfTokenRepository(csrfTokenRepository)
                         .csrfTokenRequestHandler(csrfTokenRequestHandler)
                         .ignoringRequestMatchers(
