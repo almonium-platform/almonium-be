@@ -665,7 +665,8 @@ publication rule, and it needs a legal check before launch.
 GET `/public/library` lists authors and series with work slugs in the reader's
 country. Join them to `/public/books` by workSlug, keeping the local byline.
 The books sitemap uses the same grouping with its usual worldwide exclusions
-and lists `/authors` (the shelf of all authors), `/works/authors/{slug}` and `/works/series/{slug}` once each.
+and lists `/authors` and `/series` (the shelves of all authors and all series),
+`/works/authors/{slug}` and `/works/series/{slug}` once each.
 
 `src/main/resources/library/authors.tsv` is the editorial register. Columns
 are Wikidata person ID, name (also the basis of the URL), aliases, work

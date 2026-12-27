@@ -163,6 +163,7 @@ public class BookSitemapService {
         List<String> paths = new ArrayList<>();
         if (!library.authors().isEmpty()) paths.add("/authors");
         library.authors().forEach(a -> paths.add("/works/authors/" + a.slug()));
+        if (!library.series().isEmpty()) paths.add("/series");
         library.series().forEach(s -> paths.add("/works/series/" + s.slug()));
         for (String path : paths) {
             if (open.size() >= urlsPerFile) {

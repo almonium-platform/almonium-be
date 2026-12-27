@@ -247,6 +247,7 @@ class BookSitemapServiceTest {
         when(bookRepository.findAll()).thenReturn(List.of(alice, other, sequel));
         assertThat(service.sitemap())
                 .containsOnlyOnce("/authors</loc>")
+                .containsOnlyOnce("https://almonium.com/series</loc>")
                 .containsOnlyOnce("/works/authors/lewis-carroll</loc>")
                 .containsOnlyOnce("/works/series/alice</loc>")
                 .doesNotContain("jane-austen");
