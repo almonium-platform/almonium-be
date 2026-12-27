@@ -700,3 +700,19 @@ and can republish without undoing the language choice.
 in reading order (publication order for independent stories). Only available
 titles are counted. Uncurated works use the catalogue series and numeric
 position, then publication year. Series appear from two readable works.
+
+## Cover art
+
+All editions of a work share its art. Studio tries the book's own illustrations
+on Commons first. Its second pass searches local copies of The Met and Art
+Institute of Chicago open-access catalogues for period art, then Commons.
+Studio signs the selected source record. The API accepts only Commons and the
+museum image locations in `CoverSource`, including a pinned Chicago image
+snapshot matched by artwork ID. It downloads its own copy and checks for an
+existing use of the source page within the final write transaction.
+
+The signed candidate endpoints accept `allowPartial`. A positive
+`retryAfterSeconds` means that the returned pictures may be used, but a
+negative verdict is inconclusive. An empty, completed search is eligible again
+after 30 days. A takedown stays down until an operator explicitly resets it.
+The browser and mobile shelf APIs are unchanged.

@@ -3,7 +3,10 @@ package com.almonium.learning.cover.client;
 import com.almonium.analyzer.client.exception.ApiIntegrationException;
 import com.almonium.config.properties.CoverProperties;
 import com.almonium.learning.cover.service.CoverSearch;
+import com.google.common.cache.Cache;
+import com.google.common.cache.CacheBuilder;
 import java.net.URI;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -76,6 +79,14 @@ public class CommonsClient {
     private final RestTemplate restTemplate;
     private final CoverProperties properties;
     private final WikimediaPace pace;
+    // A busy search should not send the next attempt back through dozens of category pages.
+    private final Cache<URI, JsonNode> answers = CacheBuilder.newBuilder()
+            .maximumWeight(8_000_000)
+            .weigher((URI uri, JsonNode answer) ->
+                    Math.max(256, answer.toString().length()))
+            .expireAfterWrite(Duration.ofHours(2))
+            .build();
+
     /** An artist is looked up once; the same few illustrators sign most of a shelf's plates. */
     private final Map<String, Optional<Integer>> deathYears = new ConcurrentHashMap<>();
 
@@ -365,9 +376,16 @@ public class CommonsClient {
     }
 
     public byte[] download(String imageUrl) {
-        return restTemplate
+        byte[] bytes = restTemplate
                 .exchange(URI.create(imageUrl), HttpMethod.GET, new HttpEntity<>(headers()), byte[].class)
                 .getBody();
+        if (bytes == null
+                || bytes.length < 8
+                || !(bytes[0] == (byte) 0xff && bytes[1] == (byte) 0xd8
+                        || bytes[0] == (byte) 0x89 && bytes[1] == 'P' && bytes[2] == 'N' && bytes[3] == 'G')) {
+            throw new ApiIntegrationException("Cover download did not return an image");
+        }
+        return bytes;
     }
 
     private List<String> members(String category, String type, int limit) {
@@ -510,7 +528,11 @@ public class CommonsClient {
             variables.put(parameters[index], parameters[index + 1]);
         }
         URI uri = builder.encode().buildAndExpand(variables).toUri();
-        return pace.ask(() -> answer(uri));
+        JsonNode cached = answers.getIfPresent(uri);
+        if (cached != null) return cached;
+        JsonNode result = pace.ask(() -> answer(uri));
+        answers.put(uri, result);
+        return result;
     }
 
     private JsonNode answer(URI uri) {
@@ -518,7 +540,7 @@ public class CommonsClient {
                 .exchange(uri, HttpMethod.GET, new HttpEntity<>(headers()), JsonNode.class)
                 .getBody();
         if (body == null) {
-            return tools.jackson.databind.node.MissingNode.getInstance();
+            throw new ApiIntegrationException("Wikimedia returned no response body");
         }
         // Wikimedia reports its own trouble ("Search is currently too busy") with a 200: read as an empty result,
         // it was recorded as "no picture exists" and the work was never looked at again

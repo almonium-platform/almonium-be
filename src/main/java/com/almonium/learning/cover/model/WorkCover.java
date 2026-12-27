@@ -16,7 +16,7 @@ import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 
 /**
- * The cover art of one work, shared by all its editions: a period illustration from Wikimedia Commons, kept as our own
+ * The cover art of one work, shared by all its editions: a period illustration from a museum or Commons, kept as our own
  * copy with the record of where it came from and why it was free to take. A work that was looked at and got nothing
  * has a row too, so it is not paid for twice.
  */
@@ -47,14 +47,14 @@ public class WorkCover {
     @Column(name = "focus_y")
     int focusY;
 
-    /** The file's page on Commons, which carries its licence and author. */
+    /** The source record, which carries its licence and author. */
     String sourcePageUrl;
 
     String artist;
 
     String licence;
 
-    /** The Commons category the licence rule accepted the file on, such as {@code PD-old-100-expired}. */
+    /** The museum release or Commons category the licence rule accepted the file on, such as {@code PD-old-100-expired}. */
     String licenceBasis;
 
     /** The model's one line on why it chose this file, or why it chose none. */

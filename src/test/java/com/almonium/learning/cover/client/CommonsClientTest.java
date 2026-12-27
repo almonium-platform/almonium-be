@@ -55,6 +55,8 @@ class CommonsClientTest {
                 {"query": {"search": []}}""");
 
         assertThat(client.search("sailing ship painting")).isEmpty();
+        // The failed answer was retried, and the successful one is reused across attempts.
+        assertThat(client.search("sailing ship painting")).isEmpty();
         server.verify();
     }
 
@@ -65,6 +67,8 @@ class CommonsClientTest {
         commonsAnswers("""
                 {"query": {"search": []}}""");
 
+        assertThat(client.search("sailing ship painting")).isEmpty();
+        // The failed answer was retried, and the successful one is reused across attempts.
         assertThat(client.search("sailing ship painting")).isEmpty();
         server.verify();
     }
@@ -83,6 +87,13 @@ class CommonsClientTest {
                 {"error": {"code": "invalidcategory", "info": "The category name you entered is not valid."}}""");
 
         assertThat(client.search("sailing ship painting")).isEmpty();
+    }
+
+    @Test
+    void aChallengePageCannotBeSavedAsArtwork() {
+        String url = "https://images.metmuseum.org/CRDImages/dp/web-large/DP123.jpg";
+        server.expect(requestTo(url)).andRespond(withSuccess("<html>please wait</html>", MediaType.TEXT_HTML));
+        assertThatThrownBy(() -> client.download(url)).isInstanceOf(ApiIntegrationException.class);
     }
 
     private void commonsAnswers(String body) {

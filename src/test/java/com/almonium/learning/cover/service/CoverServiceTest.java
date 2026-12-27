@@ -19,6 +19,7 @@ import com.almonium.learning.catalog.repository.CatalogWorkRepository;
 import com.almonium.learning.cover.client.CommonsClient;
 import com.almonium.learning.cover.client.CommonsClient.CommonsFile;
 import com.almonium.learning.cover.client.CoverJudge;
+import com.almonium.learning.cover.client.WikimediaBusyException;
 import com.almonium.learning.cover.dto.CoverCandidate;
 import com.almonium.learning.cover.dto.CoverCandidates;
 import com.almonium.learning.cover.dto.CoverDecision;
@@ -26,6 +27,7 @@ import com.almonium.learning.cover.model.CoverStatus;
 import com.almonium.learning.cover.model.WorkCover;
 import com.almonium.learning.cover.repository.WorkCoverRepository;
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.List;
@@ -43,7 +45,8 @@ class CoverServiceTest {
     CommonsClient commons = mock(CommonsClient.class);
     CoverJudge judge = mock(CoverJudge.class);
     CoverProperties properties = new CoverProperties();
-    CoverService service = new CoverService(covers, books, works, commons, judge, properties, CLOCK);
+    CoverService service =
+            new CoverService(covers, books, works, commons, judge, properties, CLOCK, new CoverStore(covers));
 
     @BeforeEach
     void aBookLinkedToTheCatalogue() {
@@ -253,5 +256,63 @@ class CoverServiceTest {
                 "");
         assertThatThrownBy(() -> service.decide(new CoverDecision("frankenstein", elsewhere, 50, 50, "", "plan")))
                 .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void aBusySupplementDoesNotLoseIllustrationsOrRecordAnEmptySearch() {
+        when(commons.filesFor("Q150827")).thenReturn(List.of(file("File:Art.jpg", "image/jpeg", false, "PD Old")));
+        when(commons.search(any())).thenThrow(new WikimediaBusyException("wait", Duration.ofSeconds(80)));
+        CoverCandidates offer = service.candidates("frankenstein");
+        assertThat(offer.candidates()).hasSize(1);
+        assertThat(offer.retryAfterSeconds()).isEqualTo(80);
+        assertThatThrownBy(() -> service.prepare("frankenstein")).isInstanceOf(WikimediaBusyException.class);
+        verify(covers, never()).save(any());
+    }
+
+    @Test
+    void aMissCanBeRetriedAfterAMonth() {
+        when(books.findWorkSlugs()).thenReturn(List.of("new", "miss", "approved", "rejected"));
+        when(covers.workSlugs()).thenReturn(List.of("miss", "approved", "rejected"));
+        when(covers.staleMisses(CLOCK.instant().minus(Duration.ofDays(30)))).thenReturn(List.of("miss"));
+        assertThat(service.pending()).containsExactly("miss", "new");
+    }
+
+    @Test
+    void onlyMuseumUrlsMatchingTheirSignedSourceAreAccepted() {
+        String met = "https://images.metmuseum.org/CRDImages/dp/web-large/DP123.jpg";
+        String page = "https://www.metmuseum.org/art/collection/search/123";
+        String chicago =
+                "https://huggingface.co/datasets/bruel/aic-artworks/resolve/84b4ee9d510308afaed96db84e03ee10d66f9f43/images/3/123.jpg";
+        String object = "https://www.artic.edu/artworks/123";
+        assertThat(CoverSource.allowed(museum(page, met, "The Met Open Access")))
+                .isTrue();
+        assertThat(CoverSource.allowed(museum(object, chicago, "Art Institute of Chicago Open Access")))
+                .isTrue();
+        assertThat(CoverSource.allowed(
+                        museum(object, chicago.replace("123.jpg", "124.jpg"), "Art Institute of Chicago Open Access")))
+                .isFalse();
+        assertThat(CoverSource.allowed(museum(page, met.replace(".org/", ".org.example.com/"), "The Met Open Access")))
+                .isFalse();
+        assertThat(CoverSource.allowed(museum(object, met, "The Met Open Access")))
+                .isFalse();
+    }
+
+    private static CoverCandidate museum(String page, String url, String basis) {
+        return new CoverCandidate("Art", page, url, "image/jpeg", "Artist", "CC0", basis, "Painting");
+    }
+
+    @Test
+    void theFinalWriteCannotTakeAnotherWorksArtOrClearAnApproval() {
+        WorkCover existing = new WorkCover();
+        existing.setStatus(CoverStatus.APPROVED);
+        when(covers.findById("frankenstein")).thenReturn(Optional.of(existing));
+        assertThatThrownBy(() -> service.decide(new CoverDecision("frankenstein", null, 50, 50, "empty", "plan")))
+                .isInstanceOf(IllegalArgumentException.class);
+        WorkCover duplicate = new WorkCover();
+        duplicate.setWorkSlug("another");
+        duplicate.setSourcePageUrl("used");
+        when(covers.taken("used", "another")).thenReturn(true);
+        assertThatThrownBy(() -> new CoverStore(covers).save(duplicate)).isInstanceOf(IllegalArgumentException.class);
+        verify(covers, never()).save(any());
     }
 }

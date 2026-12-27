@@ -8,6 +8,7 @@ import com.almonium.learning.catalog.repository.CatalogWorkRepository;
 import com.almonium.learning.cover.client.CommonsClient;
 import com.almonium.learning.cover.client.CommonsClient.CommonsFile;
 import com.almonium.learning.cover.client.CoverJudge;
+import com.almonium.learning.cover.client.WikimediaBusyException;
 import com.almonium.learning.cover.dto.CoverArt;
 import com.almonium.learning.cover.dto.CoverCandidate;
 import com.almonium.learning.cover.dto.CoverCandidates;
@@ -17,8 +18,8 @@ import com.almonium.learning.cover.model.CoverStatus;
 import com.almonium.learning.cover.model.WorkCover;
 import com.almonium.learning.cover.repository.WorkCoverRepository;
 import jakarta.persistence.EntityNotFoundException;
-import java.net.URI;
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -35,7 +36,7 @@ import org.springframework.stereotype.Service;
  * Finds cover art for the works on the shelf with nobody watching. For one work: the files Wikimedia holds for it,
  * narrowed by the licence rule, shown to a judge, and the one it picks kept as our own copy beside the record of
  * where it came from. A work with no good candidate gets a row saying so and keeps its typographic cover. The judge
- * is a vision model on the owner's plan, asked by the studio ({@code catalog/covers.py}) through the internal
+ * is a vision model on the owner's plan, asked by the studio ({@code extras/covers.py}) through the internal
  * endpoints, or the API's model asked from here when {@code covers.api-judge} is on.
  *
  * <p>No class-level transaction: a work holds HTTP calls for seconds, and each row is saved on its own.
@@ -56,9 +57,6 @@ public class CoverService {
 
     private static final int MAX_BYTES = 2_000_000;
     private static final int CENTRE = 50;
-    /** Where Commons serves its files and their thumbnails from; a decision may name no other host. */
-    private static final Set<String> COMMONS_HOSTS = Set.of("upload.wikimedia.org", "thumb.wikimedia.org");
-
     private final WorkCoverRepository coverRepository;
     private final BookRepository bookRepository;
     private final CatalogWorkRepository catalogWorkRepository;
@@ -66,6 +64,7 @@ public class CoverService {
     private final CoverJudge judge;
     private final CoverProperties properties;
     private final Clock clock;
+    private final CoverStore store;
 
     public List<CoverArt> approved() {
         return coverRepository.approved();
@@ -86,9 +85,10 @@ public class CoverService {
         return bookRepository.findWorkSlugs().stream().sorted().toList();
     }
 
-    /** The works on the shelf that have never been looked at, in order. */
+    /** New works and month-old misses. A takedown never expires. */
     public List<String> pending() {
         Set<String> seen = new HashSet<>(coverRepository.workSlugs());
+        seen.removeAll(coverRepository.staleMisses(clock.instant().minus(Duration.ofDays(30))));
         return bookRepository.findWorkSlugs().stream()
                 .filter(workSlug -> !seen.contains(workSlug))
                 .sorted()
@@ -126,6 +126,22 @@ public class CoverService {
                 .filter(edition -> edition.getOriginalBook() == null)
                 .findFirst()
                 .orElse(editions.getFirst());
+        List<CoverCandidate> found = new ArrayList<>();
+        try {
+            findIllustrations(workSlug, book, found);
+        } catch (WikimediaBusyException busy) {
+            // Preserve category results even if the supplemental text search failed.
+            return offer(
+                    workSlug,
+                    book,
+                    found,
+                    busy.getMessage(),
+                    busy.getRetryAfter().toSeconds());
+        }
+        return offer(workSlug, book, found, found.isEmpty() ? "No illustration cleared on Commons." : "", 0);
+    }
+
+    private void findIllustrations(String workSlug, Book book, List<CoverCandidate> found) {
         Optional<String> wikidataId = catalogWorkRepository.findByWorkSlug(workSlug).stream()
                 .map(CatalogWork::getWikidataId)
                 .filter(id -> id != null && !id.isBlank())
@@ -134,34 +150,26 @@ public class CoverService {
             // the catalogue has rows without one (a Gutenberg row never merged with its Wikidata twin)
             wikidataId = commons.findWork(book.getTitle(), book.getAuthor());
         }
-        if (wikidataId.isEmpty()) {
-            return new CoverCandidates(
-                    workSlug,
-                    book.getTitle(),
-                    book.getAuthor(),
-                    List.of(),
-                    "The work is not linked to a catalogue entry with a Wikidata id.");
+        if (wikidataId.isPresent()) {
+            found.addAll(cleared(commons.filesFor(wikidataId.get()), book.getAuthor()));
         }
-        List<CoverCandidate> cleared = cleared(commons.filesFor(wikidataId.get()), book.getAuthor());
-        if (cleared.size() < FEW) {
-            // a thin category: Commons' own search is asked too, and the judge weeds out what is not this book
-            Set<String> known = new HashSet<>();
-            cleared.forEach(candidate -> known.add(candidate.title()));
-            cleared = new ArrayList<>(cleared);
-            for (CoverCandidate found : cleared(commons.search(searchWords(book)), book.getAuthor())) {
-                if (known.add(found.title())) {
-                    cleared.add(found);
-                }
-            }
+        if (found.size() < FEW) {
+            found.addAll(cleared(commons.search(searchWords(book)), book.getAuthor()));
         }
-        List<CoverCandidate> candidates = CoverSearch.deal(
-                cleared, CoverCandidate::foundIn, CoverCandidate::title, properties.getMaxCandidates());
+    }
+
+    private CoverCandidates offer(String slug, Book book, List<CoverCandidate> found, String note, long retry) {
+        Set<String> seen = new HashSet<>();
+        List<CoverCandidate> unique =
+                found.stream().filter(file -> seen.add(file.pageUrl())).toList();
         return new CoverCandidates(
-                workSlug,
+                slug,
                 book.getTitle(),
                 book.getAuthor(),
-                candidates,
-                candidates.isEmpty() ? "No file on Commons passed the licence rule." : "");
+                CoverSearch.deal(unique, CoverCandidate::foundIn, CoverCandidate::title, properties.getMaxCandidates()),
+                note,
+                book.getPublicationYear(),
+                retry);
     }
 
     /**
@@ -179,24 +187,26 @@ public class CoverService {
                 .findFirst()
                 .orElse(editions.getFirst());
         List<CoverCandidate> cleared = new ArrayList<>();
-        Set<String> known = new HashSet<>();
-        for (String query : queries.stream().limit(MAX_QUERIES).toList()) {
-            // bitmaps only: the search otherwise answers with scanned books and audio
-            for (CoverCandidate found :
-                    cleared(commons.search(query + " filetype:bitmap", "Search: " + query), book.getAuthor())) {
-                if (known.add(found.title())) {
-                    cleared.add(found);
-                }
+        for (String query : queries.stream().distinct().limit(MAX_QUERIES).toList()) {
+            try {
+                cleared.addAll(
+                        cleared(commons.search(query + " filetype:bitmap", "Search: " + query), book.getAuthor()));
+            } catch (WikimediaBusyException busy) {
+                if (cleared.isEmpty()) throw busy;
+                return offer(
+                        workSlug,
+                        book,
+                        cleared,
+                        busy.getMessage(),
+                        busy.getRetryAfter().toSeconds());
             }
         }
-        List<CoverCandidate> candidates = CoverSearch.deal(
-                cleared, CoverCandidate::foundIn, CoverCandidate::title, properties.getMaxCandidates());
-        return new CoverCandidates(
+        return offer(
                 workSlug,
-                book.getTitle(),
-                book.getAuthor(),
-                candidates,
-                candidates.isEmpty() ? "No fitting file on Commons passed the licence rule." : "");
+                book,
+                cleared,
+                cleared.isEmpty() ? "No fitting file on Commons passed the licence rule." : "",
+                0);
     }
 
     /** The files that are pictures large enough to print and free to take, each with the category it passed on. */
@@ -256,28 +266,28 @@ public class CoverService {
     }
 
     /**
-     * Records what a judge decided, replacing whatever was decided before. The chosen file is fetched from Commons
+     * Records what a judge decided, replacing whatever was decided before. The chosen file is fetched from its source
      * here, so what is served is the file the record names and never bytes a caller sent.
      */
     public CoverStatus decide(CoverDecision decision) {
-        WorkCover cover = coverRepository.findById(decision.workSlug()).orElseGet(WorkCover::new);
+        WorkCover cover = new WorkCover();
         cover.setWorkSlug(decision.workSlug());
         cover.setCheckedAt(Instant.now(clock));
-        clear(cover);
+        cover.setFocusX(CENTRE);
+        cover.setFocusY(CENTRE);
         cover.setReason(decision.reason());
         cover.setModel(decision.model());
         CoverCandidate chosen = decision.chosen();
         if (chosen == null) {
             cover.setStatus(CoverStatus.NONE);
-            coverRepository.save(cover);
-            return CoverStatus.NONE;
+            return store.save(cover);
         }
-        if (!RASTER.contains(chosen.mime()) || !servedByCommons(chosen.imageUrl())) {
-            throw new IllegalArgumentException("A cover is a JPEG or PNG served by Wikimedia Commons");
+        if (!CoverSource.allowed(chosen)) {
+            throw new IllegalArgumentException("Unknown cover source or image format");
         }
         byte[] image = commons.download(chosen.imageUrl());
         if (image == null || image.length == 0 || image.length > MAX_BYTES) {
-            throw new IllegalArgumentException("The chosen file could not be fetched from Commons");
+            throw new IllegalArgumentException("The chosen file could not be fetched");
         }
         cover.setStatus(CoverStatus.APPROVED);
         cover.setImage(image);
@@ -288,7 +298,7 @@ public class CoverService {
         cover.setArtist(chosen.artist());
         cover.setLicence(chosen.licence());
         cover.setLicenceBasis(chosen.licenceBasis());
-        coverRepository.save(cover);
+        store.save(cover);
         log.info("Cover for {} taken from {}", decision.workSlug(), chosen.pageUrl());
         return CoverStatus.APPROVED;
     }
@@ -299,6 +309,9 @@ public class CoverService {
             throw new IllegalStateException("Covers are chosen on the plan, not from here");
         }
         CoverCandidates offered = candidates(workSlug);
+        if (offered.retryAfterSeconds() > 0) {
+            throw new WikimediaBusyException(offered.note(), Duration.ofSeconds(offered.retryAfterSeconds()));
+        }
         if (offered.candidates().isEmpty()) {
             return decide(new CoverDecision(workSlug, null, CENTRE, CENTRE, offered.note(), null));
         }
@@ -313,7 +326,7 @@ public class CoverService {
             }
         }
         if (shown.isEmpty()) {
-            return decide(new CoverDecision(workSlug, null, CENTRE, CENTRE, "No candidate could be downloaded.", null));
+            throw new IllegalStateException("No candidate could be downloaded.");
         }
         CoverJudge.Verdict verdict = judge.choose(offered.title(), offered.author(), shown);
         return decide(new CoverDecision(
@@ -331,33 +344,13 @@ public class CoverService {
     }
 
     /** An operator takes a cover down. The record of what it was stays; the image goes. */
+    @org.springframework.transaction.annotation.Transactional
     public void reject(String workSlug) {
+        coverRepository.lockDecisions();
         WorkCover cover =
                 coverRepository.findById(workSlug).orElseThrow(() -> new EntityNotFoundException("Cover not found"));
         cover.setStatus(CoverStatus.REJECTED);
         cover.setImage(null);
         coverRepository.save(cover);
-    }
-
-    private static boolean servedByCommons(String imageUrl) {
-        try {
-            URI uri = URI.create(imageUrl);
-            return "https".equals(uri.getScheme()) && uri.getHost() != null && COMMONS_HOSTS.contains(uri.getHost());
-        } catch (IllegalArgumentException malformed) {
-            return false;
-        }
-    }
-
-    private static void clear(WorkCover cover) {
-        cover.setImage(null);
-        cover.setContentType(null);
-        cover.setFocusX(CENTRE);
-        cover.setFocusY(CENTRE);
-        cover.setSourcePageUrl(null);
-        cover.setArtist(null);
-        cover.setLicence(null);
-        cover.setLicenceBasis(null);
-        cover.setReason(null);
-        cover.setModel(null);
     }
 }

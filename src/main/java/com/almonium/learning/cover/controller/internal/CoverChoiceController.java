@@ -1,6 +1,7 @@
 package com.almonium.learning.cover.controller.internal;
 
 import com.almonium.learning.book.controller.internal.StudioSignature;
+import com.almonium.learning.cover.client.WikimediaBusyException;
 import com.almonium.learning.cover.client.WikimediaPace;
 import com.almonium.learning.cover.dto.CoverCandidates;
 import com.almonium.learning.cover.dto.CoverDecision;
@@ -8,6 +9,7 @@ import com.almonium.learning.cover.model.CoverStatus;
 import com.almonium.learning.cover.service.CoverService;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validator;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -42,7 +44,20 @@ public class CoverChoiceController {
     private final ObjectMapper objectMapper;
     private final Validator validator;
 
-    /** The works never looked at. The body is {@code {}}; it is there to be signed. */
+    /** Artwork already on the shelf. Checked again at commit in case two jobs chose the same file. */
+    @PostMapping("/used")
+    public ResponseEntity<List<String>> used(
+            @RequestHeader("X-Almonium-Studio-Timestamp") long timestamp,
+            @RequestHeader("X-Almonium-Studio-Signature") String signed,
+            @RequestBody byte[] body) {
+        signature.verify(timestamp, signed, body);
+        return ResponseEntity.ok(coverService.rows().stream()
+                .filter(row -> row.status() == CoverStatus.APPROVED && row.sourcePageUrl() != null)
+                .map(row -> row.sourcePageUrl())
+                .toList());
+    }
+
+    /** New works and month-old misses. The body is {@code {}}; it is there to be signed. */
     @PostMapping("/pending")
     public ResponseEntity<List<String>> pending(
             @RequestHeader("X-Almonium-Studio-Timestamp") long timestamp,
@@ -76,7 +91,7 @@ public class CoverChoiceController {
         if (workSlug.isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "workSlug is required");
         }
-        return ResponseEntity.ok(pace.walk(() -> coverService.candidates(workSlug)));
+        return response(body, pace.walk(() -> coverService.candidates(workSlug)));
     }
 
     /**
@@ -101,7 +116,15 @@ public class CoverChoiceController {
         if (workSlug.isBlank() || queries.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "workSlug and queries are required");
         }
-        return ResponseEntity.ok(pace.walk(() -> coverService.fitting(workSlug, queries)));
+        return response(body, pace.walk(() -> coverService.fitting(workSlug, queries)));
+    }
+
+    private ResponseEntity<CoverCandidates> response(byte[] body, CoverCandidates offer) {
+        if (offer.retryAfterSeconds() > 0
+                && !read(body, JsonNode.class).path("allowPartial").asBoolean(false)) {
+            throw new WikimediaBusyException(offer.note(), Duration.ofSeconds(offer.retryAfterSeconds()));
+        }
+        return ResponseEntity.ok(offer);
     }
 
     @PutMapping("/decisions")
