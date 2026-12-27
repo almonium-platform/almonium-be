@@ -196,6 +196,45 @@ class BookSummariesTest {
         assertThat(summaries.path(french)).isEmpty();
     }
 
+    @Test
+    void anAdaptedLevelOffersTheGuideOfItsBookInItsLanguage() {
+        String slug = "study";
+        carol.setWorkSlug(slug);
+        carol.setEditionSlug("study-original");
+        Book french = edition(slug, "study-fr", Language.FR);
+        Book adapted = edition(slug, "study-original-b1", Language.EN);
+        Book german = edition(slug, "study-de", Language.DE);
+        when(books.findByEditionSlug(carol.getEditionSlug())).thenReturn(Optional.of(carol));
+        when(books.findByEditionSlug(french.getEditionSlug())).thenReturn(Optional.of(french));
+        when(studio.summaryIndex())
+                .thenReturn(List.of(copy(slug, carol, "en", "Short", List.of(copy(slug, french, "fr", "Bref", null)))));
+
+        assertThat(summaries.pathBeside(carol)).contains("/summaries/study");
+        assertThat(summaries.pathBeside(french)).contains("/summaries/study/fr");
+        assertThat(summaries.pathBeside(adapted)).contains("/summaries/study");
+        assertThat(summaries.pathBeside(edition(slug, "study-fr-b1", Language.FR)))
+                .contains("/summaries/study/fr");
+        // no guide in the reader's language, and none for a work nobody summed up
+        assertThat(summaries.pathBeside(german)).isEmpty();
+        assertThat(summaries.pathBeside(edition("other", "other-en", Language.EN)))
+                .isEmpty();
+        // the sitemap lists a guide under its own edition only
+        assertThat(summaries.path(adapted)).isEmpty();
+
+        carol.setSourceHash("changed");
+        assertThat(summaries.pathBeside(adapted)).isEmpty();
+    }
+
+    private static Book edition(String workSlug, String editionSlug, Language language) {
+        Book book = new Book();
+        book.setWorkSlug(workSlug);
+        book.setEditionSlug(editionSlug);
+        book.setLanguage(language);
+        book.setSourceHash(editionSlug + "-hash");
+        book.setChapterCount(6);
+        return book;
+    }
+
     private static BookSummaries.Copy copy(
             String slug, Book book, String language, String nutshell, List<BookSummaries.Copy> translations) {
         return new BookSummaries.Copy(

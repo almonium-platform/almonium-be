@@ -410,6 +410,10 @@ uses the same country checks as the book. A work slug, edition slug, hash
 or count mismatch prevents access. The sitemap picks up newly released
 summaries on its periodic rebuild, even if no book republication follows.
 
+A book page offers the guide on every edition of the work in the guide's language, so an
+adapted level links to the guide of the edition it was adapted from. The sitemap still
+lists each guide once, under its own edition.
+
 `GET /public/summaries/{workSlug}` retains the book, nutshell and chapter
 links, including reader sequence zero. Studio guides add `language`, `quick`,
 `detailed`, `ending`, `characters` and `themes`. The last two contain label

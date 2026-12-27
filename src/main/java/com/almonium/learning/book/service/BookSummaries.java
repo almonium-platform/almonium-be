@@ -70,10 +70,29 @@ public class BookSummaries {
 
     /** Where this edition's own guide is read: the original's, or a translation's in its language. */
     public Optional<String> path(Book book) {
-        return guide(book).map(copy -> {
-            Copy original = index().get(copy.workSlug());
-            return "/summaries/" + copy.workSlug() + (copy == original ? "" : "/" + tag(copy));
-        });
+        return guide(book).map(this::path);
+    }
+
+    /**
+     * The guide to offer beside this edition. An adapted level tells the same story, so it has the guide of the
+     * edition it was adapted from, in its own language. The sitemap asks {@link #path}, which names a page once.
+     */
+    public Optional<String> pathBeside(Book book) {
+        return path(book)
+                .or(() -> Optional.ofNullable(book.getWorkSlug())
+                        .map(index()::get)
+                        .filter(original -> published(original).isPresent())
+                        .flatMap(original -> Stream.concat(Stream.of(original), original.renderings())
+                                .filter(copy -> published(copy)
+                                        .filter(source -> source.getLanguage() == book.getLanguage())
+                                        .isPresent())
+                                .findFirst())
+                        .map(this::path));
+    }
+
+    private String path(Copy copy) {
+        Copy original = index().get(copy.workSlug());
+        return "/summaries/" + copy.workSlug() + (copy == original ? "" : "/" + tag(copy));
     }
 
     private Optional<Copy> guide(Book book) {

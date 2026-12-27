@@ -154,7 +154,7 @@ public class BookService {
         details.setId(book.getId());
         details.setEditionSlug(book.getEditionSlug());
         details.setWorkSlug(book.getWorkSlug());
-        String summaryPath = summaries.path(book).orElse(null);
+        String summaryPath = summaries.pathBeside(book).orElse(null);
         details.setHasSummary(summaryPath != null);
         details.setSummaryPath(summaryPath);
         details.setTitle(book.getTitle());
