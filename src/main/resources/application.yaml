@@ -197,14 +197,24 @@ almo:
   daily-message-ceiling: 60
   open-ai:
     api-key: ${OPENAI_API_KEY}
-    model: ${ALMO_MODEL:gpt-4.1-mini}
+    # The two live features (this chat and the comparison of two senses) ask OpenAI's API themselves: somebody is
+    # waiting at a screen, and a plan's CLI takes seconds to start. Everything else that asks a model is the
+    # Studio's, on its plans. The model is the cheap line's current one (gpt-4.1-mini until 27 December 2026); a
+    # model named here needs its price in the list below.
+    model: ${ALMO_MODEL:gpt-6-luna}
+    reasoning-effort: ${ALMO_REASONING_EFFORT:low}
 
 # 12: the organisation side of OpenAI. The admin key reads the bill for the ops spend page; the price list turns our
 # own token ledger into dollars, since OpenAI publishes no pricing endpoint. Dollars per million tokens, keyed by the
-# alias we request; the dated snapshot OpenAI reports back (gpt-4.1-mini-2025-04-14) is priced under that alias.
+# alias we request; the dated snapshot OpenAI reports back (gpt-4.1-mini-2025-04-14) is priced under that alias. A
+# model no longer asked keeps its price: the ledger still holds its calls.
 openai:
   admin-key: ${OPENAI_ADMIN_KEY}
   pricing:
+    "[gpt-6-luna]":
+      input: 0.10
+      cached-input: 0.01
+      output: 0.50
     "[gpt-4.1-mini]":
       input: 0.40
       cached-input: 0.10

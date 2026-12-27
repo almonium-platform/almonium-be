@@ -5,6 +5,7 @@ import static lombok.AccessLevel.PRIVATE;
 import com.almonium.analyzer.client.exception.ApiIntegrationException;
 import com.almonium.config.properties.AlmoProperties;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
@@ -40,11 +41,14 @@ public class OpenAiChatClient {
         history.forEach(turn -> messages.add(Map.of("role", turn.role(), "content", turn.content())));
 
         AlmoProperties.OpenAi openAi = properties.getOpenAi();
-        Map<String, Object> body = Map.of(
-                "model", openAi.getModel(),
-                "max_completion_tokens", openAi.getMaxOutputTokens(),
-                "response_format", Map.of("type", "json_object"),
-                "messages", messages);
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("model", openAi.getModel());
+        body.put("max_completion_tokens", openAi.getMaxOutputTokens());
+        body.put("response_format", Map.of("type", "json_object"));
+        if (!openAi.getReasoningEffort().isBlank()) {
+            body.put("reasoning_effort", openAi.getReasoningEffort());
+        }
+        body.put("messages", messages);
 
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);

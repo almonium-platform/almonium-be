@@ -51,8 +51,18 @@ public class AlmoProperties {
         @NotBlank
         String apiKey;
 
+        /** The cheap, quick model of the day: somebody is waiting at a screen for every answer. */
         @NotBlank
-        String model = "gpt-4.1-mini";
+        String model = "gpt-6-luna";
+
+        /**
+         * How long the model may think before it answers; blank sends none, for a model that takes no such
+         * setting. Left to itself the model of 27 December 2026 thought for as many tokens as it answered in,
+         * and those count against {@code maxOutputTokens}; at {@code low} it answered a tutor's question in a
+         * second without thinking at all.
+         */
+        @NotNull
+        String reasoningEffort = "low";
 
         @NotBlank
         String url = "https://api.openai.com/v1/chat/completions";
