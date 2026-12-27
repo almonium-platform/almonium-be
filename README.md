@@ -40,7 +40,7 @@ local PostgreSQL/RabbitMQ startup command, application startup,
 troubleshooting, and the complete environment-variable catalogue.
 
 See the [Short.io link guide](docs/SHORT_LINKS.md) for the `go.almonium.com`
-public-link contract, current aliases, and safe usage boundaries.
+domain: it is kept, has no links today, and what it may be used for.
 
 See the [email-address list](docs/EMAIL_ADDRESSES.md) for every alias on
 `almonium.com`, what each one is for, and where it is already used.

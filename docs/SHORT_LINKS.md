@@ -1,26 +1,16 @@
 # Short links
 
 Almonium owns the `go.almonium.com` domain in Short.io. It is the stable,
-readable public-link layer for selected assets and public destinations. The
-backend does not call the Short.io API: it builds links from a fixed domain and
-an alias, while the redirect targets are managed in the Short.io dashboard.
+readable public-link layer for selected assets and public destinations. Nothing
+in the code builds these links or calls the Short.io API; aliases and their
+targets are managed in the Short.io dashboard.
 
 ## Current usage
 
-Nothing in the backend builds a short link any more.
-
-Chat channel artwork used to go through `/logo`, `/logo-en`, `/logo-de`,
-`/logo-es`, `/logo-fr`, `/logo-it` and `/saved-messages`. It is now served from
-the web client's own domain (`{web-domain}/chat/logo-de.png`, the same way
-`{web-domain}/email/wordmark-white.png` already worked), and each file lives in
-`almonium-fe/public/chat/`. Stream only ever stores that URL and hands it back
-to a client, so the redirect bought two external dependencies, a Firebase
-download token that would silently kill the artwork if rotated, and readability
-that no human was ever going to see. Saved Messages carries no image at all now
-- the client draws its own emblem.
-
-The aliases still exist in Short.io and still resolve; no code depends on them.
-Delete them when you are satisfied the new URLs are live.
+There are no links. The last twenty (chat artwork, old book covers and two
+group pictures) were deleted on 27 December 2026, after a month in which none
+of them had a human visit. The domain and its DNS record are kept for later
+use.
 
 The guidance below stands for the next link that genuinely wants to be public,
 readable, and redirectable.
@@ -30,8 +20,6 @@ readable, and redirectable.
 Use `go.almonium.com` when the destination is public, stable, and benefits from
 a readable or shareable URL:
 
-- Stream Chat images and other third-party integration fields that require a
-  public URL;
 - public brand assets such as `/logo`, `/favicon`, `/og-image`, and app badges;
 - stable public marketing or product destinations such as `/ios`, `/android`,
   `/extension`, `/pricing`, or `/docs`;
