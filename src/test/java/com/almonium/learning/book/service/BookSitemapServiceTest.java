@@ -10,6 +10,8 @@ import com.almonium.config.properties.AppProperties;
 import com.almonium.learning.book.model.entity.Book;
 import com.almonium.learning.book.repository.BookRepository;
 import com.almonium.learning.book.repository.BookTextCopyStore;
+import com.almonium.learning.catalog.repository.CatalogStore;
+import com.almonium.learning.catalog.repository.CatalogWorkRepository;
 import com.almonium.learning.rights.service.WorkRightsService;
 import java.time.Instant;
 import java.util.List;
@@ -45,7 +47,14 @@ class BookSitemapServiceTest {
         AppProperties properties = new AppProperties();
         properties.setWebDomain("https://almonium.com");
         service = new BookSitemapService(
-                bookRepository, content, properties, mock(WorkRightsService.class), summaries, textCopies);
+                bookRepository,
+                content,
+                properties,
+                mock(WorkRightsService.class),
+                summaries,
+                textCopies,
+                new LibraryDirectory(
+                        bookRepository, null, mock(CatalogWorkRepository.class), mock(CatalogStore.class)));
     }
 
     @Test
@@ -227,10 +236,26 @@ class BookSitemapServiceTest {
         assertThat(service.changed()).containsExactly(Optional.empty());
     }
 
+    @Test
+    void listsOneAuthorAcrossEditionsAndOnlySeriesWithMultipleTitles() {
+        Book alice = book("alice-en");
+        alice.setWorkSlug("alices-adventures-in-wonderland");
+        Book other = book("alice-fr");
+        other.setWorkSlug(alice.getWorkSlug());
+        Book sequel = book("looking-glass");
+        sequel.setWorkSlug("through-the-looking-glass");
+        when(bookRepository.findAll()).thenReturn(List.of(alice, other, sequel));
+        assertThat(service.sitemap())
+                .containsOnlyOnce("/works/authors/lewis-carroll</loc>")
+                .containsOnlyOnce("/works/series/alice</loc>")
+                .doesNotContain("jane-austen");
+    }
+
     private static Book book(String slug) {
         Book book = new Book();
         book.setId(UUID.randomUUID());
         book.setEditionSlug(slug);
+        book.setWorkSlug(slug);
         return book;
     }
 }

@@ -53,6 +53,7 @@ public class BookSitemapService {
     private final WorkRightsService workRightsService;
     private final BookSummaries summaries;
     private final BookTextCopyStore textCopies;
+    private final LibraryDirectory directory;
     private final AtomicLong publicationVersion = new AtomicLong();
 
     /** Addresses in one file, under the 50,000 a sitemap file may hold; such a file is about three megabytes. */
@@ -158,6 +159,17 @@ public class BookSitemapService {
         STATIC_PATHS.forEach(path -> pages.add(new Page(path, null)));
         if (books.stream().anyMatch(book -> summaries.path(book).isPresent())) pages.add(new Page("/summaries", null));
         List<Page> open = pages;
+        var library = directory.build(books);
+        List<String> paths = new ArrayList<>();
+        library.authors().forEach(a -> paths.add("/works/authors/" + a.slug()));
+        library.series().forEach(s -> paths.add("/works/series/" + s.slug()));
+        for (String path : paths) {
+            if (open.size() >= urlsPerFile) {
+                files.add(open);
+                open = new ArrayList<>();
+            }
+            open.add(new Page(path, null));
+        }
         for (Book book : books) {
             List<Page> own = new ArrayList<>();
             String bookPath = "/books/" + book.getEditionSlug();

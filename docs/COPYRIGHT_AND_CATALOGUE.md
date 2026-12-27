@@ -659,3 +659,27 @@ the `DE` access-control fallback).
 The rules are a careful estimate for showing dates, not legal advice: the
 table simplifies non-retroactive extensions, wartime extensions and the US
 publication rule, and it needs a legal check before launch.
+
+## Authors and series on the shelf
+
+GET `/public/library` lists authors and series with work slugs in the reader's
+country. Join them to `/public/books` by workSlug, keeping the local byline.
+The books sitemap uses the same grouping with its usual worldwide exclusions
+and lists `/works/authors/{slug}` and `/works/series/{slug}` once each.
+
+`src/main/resources/library/authors.tsv` is the editorial register. Columns
+are Wikidata person ID, name (also the basis of the URL), aliases, work
+slugs, short description, reading guide and portrait source or a dash.
+Aliases and works use pipes. A work may have several credits. The initial
+IDs and short descriptions come from Wikidata via English Wikipedia's page
+summary metadata. Portraits are Commons thumbnails marked public domain on
+the linked file pages, stored by QID. Check the file page before adding one.
+The guides are original English copy. For a newly published work without
+editorial credits, catalogue author QIDs connect it to existing profiles or
+supply basic pages. A name alone gets a work-specific credit until identified.
+This register never supplies facts to the copyright engine.
+
+`series.tsv` gives slug, title, ordered or independent, then work slugs
+in reading order (publication order for independent stories). Only available
+titles are counted. Uncurated works use the catalogue series and numeric
+position, then publication year. Series appear from two readable works.
