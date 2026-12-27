@@ -60,10 +60,10 @@ class AuthorLibraryTest {
                 values (?,?,'FREE',now(),?,'[{"name":"Writer","wikidataId":"Q123","birthYear":1800,"deathYear":1878,"diedForFrance":false,"repressed":false}]')
                 """).params(UUID.randomUUID(), work, work).update();
         }
-        assertThat(profiles.visible().authors().getFirst().guide()).isEmpty();
+        assertThat(writer().guide()).isEmpty();
         assertThat(profiles.next()).isEqualTo(new AuthorCandidate("Q123", "Writer", "1800–1878"));
         profiles.keep("Q123", "Biography", "Reading tip");
-        assertThat(profiles.visible().authors().getFirst().guide()).isEqualTo("Reading tip");
+        assertThat(writer().guide()).isEqualTo("Reading tip");
         assertThat(profiles.next()).isNull();
         follows.follow(reader, "Q123");
         var book = new Book();
@@ -80,6 +80,13 @@ class AuthorLibraryTest {
                         .query(String.class)
                         .list())
                 .containsExactly("/books/later-en");
+    }
+
+    private LibraryDirectory.Author writer() {
+        return profiles.visible().authors().stream()
+                .filter(author -> "Q123".equals(author.wikidataId()))
+                .findFirst()
+                .orElseThrow();
     }
 
     @Test
