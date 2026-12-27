@@ -69,6 +69,16 @@ public class WebSecurityConfig {
                 List.of(CONTENT_TYPE, AUTHORIZATION, CACHE_CONTROL, "X-XSRF-TOKEN", "ngsw-bypass"));
         configuration.setAllowCredentials(true); // `withCredentials: true` won't work without this
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        // Both web clients read the same public artwork. Only these reads cross environments.
+        if ("https://almonium.com".equals(appProperties.getWebDomain())) {
+            CorsConfiguration artwork = new CorsConfiguration();
+            artwork.setAllowedOrigins(List.of(appProperties.getWebDomain(), "https://staging.almonium.com"));
+            artwork.setAllowedMethods(List.of(GET));
+            artwork.setAllowedHeaders(List.of("ngsw-bypass", CACHE_CONTROL));
+            artwork.setAllowCredentials(false);
+            source.registerCorsConfiguration("/public/covers", artwork);
+            source.registerCorsConfiguration("/public/covers/{workSlug}/image", artwork);
+        }
         source.registerCorsConfiguration("/**", configuration);
         return source;
     }

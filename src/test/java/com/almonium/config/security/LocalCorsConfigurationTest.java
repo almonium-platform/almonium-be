@@ -14,6 +14,7 @@ import org.springframework.boot.context.properties.source.ConfigurationPropertyS
 import org.springframework.boot.env.YamlPropertySourceLoader;
 import org.springframework.core.env.PropertySource;
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.http.HttpMethod;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.web.cors.CorsConfiguration;
 
@@ -60,6 +61,30 @@ class LocalCorsConfigurationTest {
 
         assertThat(configuration.checkOrigin("https://almonium.com")).isEqualTo("https://almonium.com");
         assertThat(configuration.checkOrigin("http://localhost:4200")).isNull();
+    }
+
+    @Test
+    void productionOnlySharesCredentialFreePublicCoverReadsWithStaging() {
+        var props = new AppProperties();
+        props.setWebDomain("https://almonium.com");
+        var source = new WebSecurityConfig(null, props).corsConfigurationSource();
+        String staging = "https://staging.almonium.com";
+        for (String path : List.of("/public/covers", "/public/covers/the-shadow-line/image")) {
+            var config = source.getCorsConfiguration(new MockHttpServletRequest("GET", path));
+            assertThat(config.checkOrigin(staging)).isEqualTo(staging);
+            assertThat(config.checkOrigin(props.getWebDomain())).isEqualTo(props.getWebDomain());
+            assertThat(config.checkOrigin("https://other.almonium.com")).isNull();
+            assertThat(config.getAllowCredentials()).isFalse();
+            assertThat(config.checkHttpMethod(HttpMethod.GET)).containsExactly(HttpMethod.GET);
+            assertThat(config.checkHttpMethod(HttpMethod.POST)).isNull();
+            assertThat(config.checkHeaders(List.of("Authorization"))).isNull();
+            assertThat(config.checkHeaders(List.of("ngsw-bypass"))).containsExactly("ngsw-bypass");
+        }
+        for (String path : List.of("/public/covers/other", "/public/books", "/ops/covers", "/users/me")) {
+            assertThat(source.getCorsConfiguration(new MockHttpServletRequest("GET", path))
+                            .checkOrigin(staging))
+                    .isNull();
+        }
     }
 
     private static CorsConfiguration localCorsConfiguration() {

@@ -4,6 +4,7 @@ import com.almonium.learning.book.controller.ShelfResponse;
 import com.almonium.learning.cover.service.CoverService;
 import java.time.Duration;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Profile;
 import org.springframework.http.CacheControl;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -17,6 +18,7 @@ import tools.jackson.databind.ObjectMapper;
 /** Cover art for the shelf: which works have some, and the image itself. Open to guests, like the shelf. */
 @RestController
 @RequestMapping("/public/covers")
+@Profile("!staging")
 @RequiredArgsConstructor
 public class CoverOpenController {
     private final CoverService coverService;

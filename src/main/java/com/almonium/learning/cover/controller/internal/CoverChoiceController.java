@@ -4,7 +4,6 @@ import com.almonium.learning.book.controller.internal.StudioSignature;
 import com.almonium.learning.cover.client.WikimediaBusyException;
 import com.almonium.learning.cover.client.WikimediaPace;
 import com.almonium.learning.cover.dto.CoverCandidates;
-import com.almonium.learning.cover.dto.CoverCopy;
 import com.almonium.learning.cover.dto.CoverDecision;
 import com.almonium.learning.cover.model.CoverStatus;
 import com.almonium.learning.cover.service.CoverService;
@@ -16,6 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -35,6 +35,7 @@ import tools.jackson.databind.ObjectMapper;
  */
 @RestController
 @RequestMapping("/internal/covers")
+@Profile("!staging")
 @RequiredArgsConstructor
 public class CoverChoiceController {
     private static final int MAX_QUERY_LENGTH = 80;
@@ -44,20 +45,6 @@ public class CoverChoiceController {
     private final WikimediaPace pace;
     private final ObjectMapper objectMapper;
     private final Validator validator;
-
-    /** Staging can recover an approval even when its original source or Studio is down. */
-    @PostMapping("/copy")
-    public ResponseEntity<CoverCopy> copy(
-            @RequestHeader("X-Almonium-Studio-Timestamp") long timestamp,
-            @RequestHeader("X-Almonium-Studio-Signature") String signed,
-            @RequestBody byte[] body) {
-        signature.verify(timestamp, signed, body);
-        String slug = read(body, JsonNode.class).path("copyWork").asString("");
-        if (slug.isBlank()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "copyWork is required");
-        }
-        return ResponseEntity.of(coverService.image(slug).map(CoverCopy::from));
-    }
 
     /** Artwork already on the shelf. Checked again at commit in case two jobs chose the same file. */
     @PostMapping("/used")

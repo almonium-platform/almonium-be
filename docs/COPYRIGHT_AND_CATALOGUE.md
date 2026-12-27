@@ -773,15 +773,11 @@ both the URL and the index ETag. A crop edit changes only the index.
 Matching URLs are cacheable for one day. Missing or stale versions return
 the current image with `no-store`. Taken-down images return 404.
 
-Studio sends each decision to staging immediately after production accepts it.
-Staging also compares its approved covers with production's public index one
-minute after startup and every five minutes thereafter. For a missing picture,
-a different image version or a changed crop, staging asks production for the
-approved bytes and credit together via signed `POST /internal/covers/copy`.
-Only staging runs this job. It uses the existing publisher signature and
-contacts neither Studio nor the art collections.
-
-The copy must still match the index and its image digest. Under the cover
-write lock, staging skips a concurrent update or an operator takedown. Failed
-copies are retried on the next comparison. Absence from the public index
-does not authorize a deletion. The job only repairs approved artwork.
+Production owns the deployed cover collection. Studio sends its decisions
+only to production. The staging web client gets the public cover index and
+versioned images directly from `https://api.almonium.com/v1/public/covers`,
+while reading books and user data from staging. Production allows the staging
+origin to make credential-free GET requests to these two public routes.
+Staging redirects direct cover links to production and has no cover writer,
+administration routes or copy job. Operators manage covers in production.
+Local development continues to use its own artwork.
