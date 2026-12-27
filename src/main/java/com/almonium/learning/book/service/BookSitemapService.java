@@ -161,6 +161,7 @@ public class BookSitemapService {
         List<Page> open = pages;
         var library = directory.build(books);
         List<String> paths = new ArrayList<>();
+        if (!library.authors().isEmpty()) paths.add("/works/authors");
         library.authors().forEach(a -> paths.add("/works/authors/" + a.slug()));
         library.series().forEach(s -> paths.add("/works/series/" + s.slug()));
         for (String path : paths) {
