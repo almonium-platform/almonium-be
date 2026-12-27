@@ -41,7 +41,7 @@ public class PublishedBookContentService {
     private final RestTemplate restTemplate;
     private final StudioClient processorClient;
 
-    @Value("${app.books.studio-url}")
+    @Value("${app.books.published-url:${app.books.studio-url}}")
     private String studioUrl;
 
     private volatile Map<String, Set<String>> companions = Map.of();

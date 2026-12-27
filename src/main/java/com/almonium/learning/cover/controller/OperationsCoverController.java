@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
 /** /ops → covers: what was chosen for each work and why, a way to take one down, and a way to have it looked at again. */
 @RestController
 @RequestMapping("/ops")
-@Profile("!staging")
+@Profile("!staging & !local")
 @RequiredArgsConstructor
 public class OperationsCoverController {
     private final CoverService coverService;

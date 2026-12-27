@@ -18,7 +18,7 @@ import tools.jackson.databind.ObjectMapper;
 
 /** Run trigram matching beside its index. Staging supplies only a folded title and result limit. */
 @RestController
-@Profile("!staging")
+@Profile("!staging & !local")
 @RequiredArgsConstructor
 public class TitleLookupController {
     private final StudioSignature signature;

@@ -32,6 +32,8 @@ logging:
       type.descriptor.sql.BasicBinder: trace
 
 app:
+  # The local Studio handles private uploads. Published text is read only through public endpoints.
+  books.published-url: https://studio.almonium.com/api/v1
   web-domain: http://localhost:9999
   # Not published yet: a stand-in, so the lines about the extension can be seen here. Production gets the real address.
   chrome-store-url: https://chromewebstore.google.com/search/Almonium

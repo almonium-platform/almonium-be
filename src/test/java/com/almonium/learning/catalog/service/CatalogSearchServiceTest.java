@@ -65,6 +65,7 @@ class CatalogSearchServiceTest {
             currentMember,
             requester,
             CLOCK,
+            Optional.empty(),
             Optional.empty());
 
     @BeforeEach
@@ -88,7 +89,8 @@ class CatalogSearchServiceTest {
                 currentMember,
                 requester,
                 CLOCK,
-                Optional.of(index));
+                Optional.of(index),
+                Optional.empty());
         assertThat(staging.search("Emma", 20)).isEmpty();
         verify(index).search("emma", 20);
         verify(store, never()).search("emma", 20);

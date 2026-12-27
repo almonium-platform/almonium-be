@@ -89,7 +89,7 @@ the Liquibase context. This is an intentional naming convention:
 | Spring profile | Liquibase context | Database |
 | --- | --- | --- |
 | `local` | `local` | Docker `almonium_local` |
-| `staging` | `staging` | Schema `staging` of the deployed `almonium` (the database `almonium_staging` before the December 2026 move) |
+| `staging` | `staging` | Schema `public` of the deployed `almonium_staging` |
 | `prod` | `prod` | Schema `public` of the deployed `almonium` |
 | `test` | `test` | Testcontainers PostgreSQL |
 
@@ -206,6 +206,7 @@ docker build -t almonium-be:local .
 | Paddle Billing | `PADDLE_ENVIRONMENT`, `PADDLE_CLIENT_TOKEN`, `PADDLE_API_KEY`, `PADDLE_WEBHOOK_SECRET`, `PADDLE_PRICE_PREMIUM_MONTHLY`, `PADDLE_PRICE_PREMIUM_ANNUAL`, `PADDLE_PRICE_FOUNDER_MONTHLY`, `PADDLE_PRICE_FOUNDER_ANNUAL`, `PADDLE_PRICE_EDITION` | Paddle API, Paddle.js, webhook verification, and environment-specific catalog price IDs. |
 | Email/dictionaries | `ZEPTO_API_KEY`, `RAPID_API_KEY`, `WORDNIK_KEY` | Email delivery and dictionary providers. |
 | OpenAI | `OPENAI_API_KEY`, `OPENAI_ADMIN_KEY`, `ALMO_MODEL`, `ALMO_REASONING_EFFORT` | Chat with Almo and the comparison of two senses, the two features that ask OpenAI's API themselves (the cheap line's current model, with its price in `openai.pricing`), and the organisation Admin key the ops spend page reads the bill with. |
+| Library | `LIBRARY_READER_SECRET`, `ALMONIUM_STUDIO_URL`, `ALMONIUM_STUDIO_PUBLISHER_SECRET` | Read the production library and keep private imports on the local Studio. See “The library”. |
 | Dictionary | `LEXICON_URL`, `LEXICON_SECRET`, `LEXICON_PUBLIC_URL` | The dictionary service's API base, what signs the questions to it (the publisher secret when unset), and the base as a browser reaches it when that differs; see "The dictionary". |
 
 Google/Firebase clients are initialized eagerly, so
@@ -250,6 +251,32 @@ developer template unless current application configuration consumes them.
   ```sql
   CREATE CAST (varchar AS public.cefr_level) WITH INOUT AS IMPLICIT;
   ```
+
+## The library
+
+Set `LIBRARY_READER_SECRET` in the ignored `.env` to the dedicated
+`library_reader_secret` from the Almonium production vault. The application
+uses this only to sign reads of `/v1/internal/books/catalog/reader`. Keep
+`ALMONIUM_STUDIO_URL` and `ALMONIUM_STUDIO_PUBLISHER_SECRET` pointed at the
+local Studio for private uploads. No production database login or Studio
+publisher key belongs here.
+
+The first local library request checks production and fills a PostgreSQL
+cache. Later requests check at most once every 30 seconds. An unchanged
+revision returns 204. A changed one replaces the metadata and country
+blocks together. A failed check returns 503 and the next request retries.
+Search fetches matching works, their series and sources on demand.
+The browser gets credential-free artwork from the production API and
+the backend reads published text from Studio's public endpoints. The
+laptop can read books without a running local Studio. Library edits belong
+in production.
+
+The one-time `20261228-local-library` migration resets the previous local
+shelf, catalogue, cached text, artwork and references to their old IDs.
+This clears book progress, certificates, favourites, requests, purchases,
+orders, translation jobs, demand, rights reports and author releases. It
+leaves accounts, cards and private imports in place. Later shelf refreshes
+preserve references by production UUID. Tests still use isolated fixtures.
 
 ## The dictionary
 

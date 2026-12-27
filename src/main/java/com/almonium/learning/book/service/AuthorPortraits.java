@@ -15,7 +15,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.HttpClientErrorException;
 
 @Component
-@Profile("!test & !staging")
+@Profile("!test & !staging & !local")
 @RequiredArgsConstructor
 @Slf4j
 public class AuthorPortraits {

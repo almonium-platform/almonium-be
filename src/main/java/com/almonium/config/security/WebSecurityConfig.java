@@ -122,7 +122,7 @@ public class WebSecurityConfig {
             throws Exception {
 
         // Reports, requests and their moderation stay local. Only the publisher may edit shared content.
-        if (environment.matchesProfiles("staging")) {
+        if (environment.matchesProfiles("staging", "local")) {
             http.authorizeHttpRequests(auth -> auth.requestMatchers(
                             HttpMethod.POST,
                             "/ops/catalog/import",

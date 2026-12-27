@@ -7,19 +7,21 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.almonium.learning.cover.controller.internal.CoverChoiceController;
 import com.almonium.learning.cover.controller.open.CoverOpenController;
-import com.almonium.learning.cover.controller.open.StagingCoverController;
+import com.almonium.learning.cover.controller.open.SharedCoverController;
 import com.almonium.learning.cover.cron.CoverTask;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
-class StagingCoversTest {
-    @Test
-    void stagingOnlyRedirectsToPublicArtworkAndKeepsTheVersion() throws Exception {
+class SharedCoversTest {
+    @ParameterizedTest
+    @ValueSource(strings = {"local", "staging"})
+    void onlyRedirectsToPublicArtworkAndKeepsTheVersion(String profile) throws Exception {
         try (var context = new AnnotationConfigApplicationContext()) {
-            context.getEnvironment().setActiveProfiles("staging");
+            context.getEnvironment().setActiveProfiles(profile);
             context.register(
-                    StagingCoverController.class,
+                    SharedCoverController.class,
                     CoverOpenController.class,
                     OperationsCoverController.class,
                     CoverChoiceController.class,
@@ -29,7 +31,7 @@ class StagingCoversTest {
             assertThat(context.getBeansOfType(CoverChoiceController.class)).isEmpty();
             assertThat(context.getBeansOfType(CoverOpenController.class)).isEmpty();
             assertThat(context.getBeansOfType(CoverTask.class)).isEmpty();
-            var mvc = MockMvcBuilders.standaloneSetup(context.getBean(StagingCoverController.class))
+            var mvc = MockMvcBuilders.standaloneSetup(context.getBean(SharedCoverController.class))
                     .build();
             String index = "https://api.almonium.com/v1/public/covers";
             mvc.perform(get("/public/covers"))

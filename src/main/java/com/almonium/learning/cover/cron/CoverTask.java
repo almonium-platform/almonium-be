@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
 /** Each night, the works that joined the shelf since the last run get their cover looked for. */
 @Slf4j
 @Component
-@Profile("!staging")
+@Profile("!staging & !local")
 @RequiredArgsConstructor
 @ConditionalOnProperty(name = "covers.scheduled", havingValue = "true", matchIfMissing = true)
 public class CoverTask {

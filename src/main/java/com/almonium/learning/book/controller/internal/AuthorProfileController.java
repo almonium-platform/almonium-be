@@ -19,7 +19,7 @@ import org.springframework.web.server.ResponseStatusException;
 import tools.jackson.databind.ObjectMapper;
 
 @RestController
-@Profile("!staging")
+@Profile("!staging & !local")
 @RequestMapping("/internal/books/catalog/author-profiles")
 @RequiredArgsConstructor
 public class AuthorProfileController {

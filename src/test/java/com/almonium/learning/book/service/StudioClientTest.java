@@ -2,9 +2,12 @@ package com.almonium.learning.book.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verifyNoInteractions;
 
 import com.almonium.analyzer.client.exception.ApiIntegrationException;
 import com.almonium.analyzer.translator.model.enums.Language;
+import com.almonium.learning.book.library.LibraryReader;
 import com.sun.net.httpserver.HttpServer;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
@@ -18,6 +21,21 @@ import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.web.client.RestTemplate;
 
 class StudioClientTest {
+
+    @Test
+    void localPublicationRequestsCannotReachEitherStudioOrTheReadApi() {
+        var http = mock(RestTemplate.class);
+        var reader = mock(LibraryReader.class);
+        var local = new StudioClient(http, java.util.Optional.of(reader));
+        assertThat(local.booksAreOnlyRead()).isTrue();
+        assertThatThrownBy(() ->
+                        local.startTranslation(java.util.UUID.randomUUID(), "emma", Language.DE, "standard", "full"))
+                .isInstanceOf(org.springframework.web.server.ResponseStatusException.class)
+                .hasMessageContaining("409");
+        verifyNoInteractions(reader);
+        org.mockito.Mockito.verify(http).getMessageConverters();
+        org.mockito.Mockito.verifyNoMoreInteractions(http);
+    }
 
     @Test
     void summaryIndexAndApprovedCopyUseTheInternalStudioContract() throws Exception {
@@ -49,7 +67,8 @@ class StudioClientTest {
         server.start();
         try {
             StudioClient client = new StudioClient(
-                    new com.almonium.config.RestTemplateConfig().restTemplate(new RestTemplateBuilder()));
+                    new com.almonium.config.RestTemplateConfig().restTemplate(new RestTemplateBuilder()),
+                    java.util.Optional.empty());
             ReflectionTestUtils.setField(
                     client,
                     "studioUrl",
@@ -95,7 +114,7 @@ class StudioClientTest {
         try {
             RestTemplate restTemplate =
                     new com.almonium.config.RestTemplateConfig().restTemplate(new RestTemplateBuilder());
-            StudioClient client = new StudioClient(restTemplate);
+            StudioClient client = new StudioClient(restTemplate, java.util.Optional.empty());
             ReflectionTestUtils.setField(
                     client,
                     "studioUrl",
@@ -146,7 +165,7 @@ class StudioClientTest {
         try {
             RestTemplate restTemplate =
                     new com.almonium.config.RestTemplateConfig().restTemplate(new RestTemplateBuilder());
-            StudioClient client = new StudioClient(restTemplate);
+            StudioClient client = new StudioClient(restTemplate, java.util.Optional.empty());
             ReflectionTestUtils.setField(
                     client,
                     "studioUrl",
@@ -172,7 +191,7 @@ class StudioClientTest {
     @Test
     void wrapsProcessorHttpFailuresAsApiIntegrationException() {
         RestTemplate restTemplate = new RestTemplate();
-        StudioClient client = new StudioClient(restTemplate);
+        StudioClient client = new StudioClient(restTemplate, java.util.Optional.empty());
         ReflectionTestUtils.setField(client, "studioUrl", "http://127.0.0.1:1/api/v1");
         ReflectionTestUtils.setField(client, "sharedSecret", "test-secret");
 
@@ -486,7 +505,7 @@ class StudioClientTest {
     private static StudioClient client(HttpServer server) {
         RestTemplate restTemplate =
                 new com.almonium.config.RestTemplateConfig().restTemplate(new RestTemplateBuilder());
-        StudioClient client = new StudioClient(restTemplate);
+        StudioClient client = new StudioClient(restTemplate, java.util.Optional.empty());
         ReflectionTestUtils.setField(
                 client, "studioUrl", "http://127.0.0.1:" + server.getAddress().getPort() + "/api/v1");
         ReflectionTestUtils.setField(client, "sharedSecret", "test-secret");

@@ -18,7 +18,7 @@ import tools.jackson.databind.ObjectMapper;
 /** Cover art for the shelf: which works have some, and the image itself. Open to guests, like the shelf. */
 @RestController
 @RequestMapping("/public/covers")
-@Profile("!staging")
+@Profile("!staging & !local")
 @RequiredArgsConstructor
 public class CoverOpenController {
     private final CoverService coverService;

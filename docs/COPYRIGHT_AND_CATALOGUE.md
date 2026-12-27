@@ -37,8 +37,14 @@ The staging-only `20261228-shared-library` migration clears disposable
 references to the old IDs and removes their foreign keys. PostgreSQL cannot
 enforce a local foreign key to a foreign table. Withdrawals keep the edition
 ID. A staging want cannot keep an unlinked work in a production import.
-Local development and tests still own their library and run without the
-production database. Cover URLs are described below.
+
+The [local backend](LOCAL_DEVELOPMENT.md#the-library) reads published
+metadata and guides with a dedicated read-only API key. It keeps a local
+cache so progress and favourites join to the same UUIDs without a database
+connection across the internet. A signed search sends the folded title
+and limit. The desktop records its own demand and applies country checks
+locally. The published shelf and related series are cached together.
+The rest of the catalogue is fetched on demand. Tests own their fixtures.
 
 ## The catalogue
 
@@ -800,10 +806,10 @@ Matching URLs are cacheable for one day. Missing or stale versions return
 the current image with `no-store`. Taken-down images return 404.
 
 Production owns the deployed cover collection. Studio sends its decisions
-only to production. The staging web client gets the public cover index and
-versioned images directly from `https://api.almonium.com/v1/public/covers`,
-while reading books and user data from staging. Production allows the staging
-origin to make credential-free GET requests to these two public routes.
-Staging redirects direct cover links to production and has no cover writer,
-administration routes or copy job. Operators manage covers in production.
-Local development continues to use its own artwork.
+only to production. The local and staging web clients get the public cover
+index and versioned images directly from
+`https://api.almonium.com/v1/public/covers`. Each uses its own backend for
+books and user data. The production API allows credential-free GETs from
+staging and loopback origins on the two public cover routes. Local and
+staging backends redirect direct cover links and run no artwork writers.
+Operators manage covers in production.

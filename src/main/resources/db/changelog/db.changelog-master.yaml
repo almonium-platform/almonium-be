@@ -257,3 +257,5 @@ databaseChangeLog:
       file: db/changelog/changes/patches/20261227-retire-dictionary-provider.yaml
   - include:
       file: db/changelog/changes/patches/20261228-shared-library.yaml
+  - include:
+      file: db/changelog/changes/patches/20261228-local-library.yaml

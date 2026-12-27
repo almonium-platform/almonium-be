@@ -3,6 +3,7 @@ package com.almonium.learning.catalog.service;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.auth.common.service.CurrentMember;
 import com.almonium.learning.book.repository.BookRepository;
+import com.almonium.learning.book.service.LocalLibrary;
 import com.almonium.learning.catalog.client.ProductionTitleSearch;
 import com.almonium.learning.catalog.dto.response.CatalogHit;
 import com.almonium.learning.catalog.dto.response.CatalogHit.CatalogState;
@@ -70,6 +71,7 @@ public class CatalogSearchService {
     private final SearchRequester searchRequester;
     private final Clock clock;
     private final Optional<ProductionTitleSearch> production;
+    private final Optional<LocalLibrary> local;
 
     /** Only ranked title matches. The calling environment records demand and applies the reader's rights. */
     @Transactional(readOnly = true)
@@ -87,8 +89,9 @@ public class CatalogSearchService {
         if (folded.length() < MIN_QUERY) {
             return List.of();
         }
-        List<RankedWork> hits =
-                production.map(index -> index.search(folded, limit)).orElseGet(() -> rankedTitles(folded, limit));
+        List<RankedWork> hits = local.map(library -> library.search(folded, limit))
+                .or(() -> production.map(index -> index.search(folded, limit)))
+                .orElseGet(() -> rankedTitles(folded, limit));
         Optional<UUID> member = currentMember.id();
         store.logSearch(
                 folded,
@@ -155,7 +158,8 @@ public class CatalogSearchService {
         String effectiveCountry = readerLocation.country();
         CountryTerms.CandidateWindow window = CountryTerms.candidateWindow(effectiveCountry, year);
         int candidateLimit = Math.max(limit * 10, 200);
-        List<RankedWork> candidates = store.freeFromCandidates(year, window, candidateLimit);
+        List<RankedWork> candidates = local.map(library -> library.comingFree(year, effectiveCountry, limit))
+                .orElseGet(() -> store.freeFromCandidates(year, window, candidateLimit));
         if (candidates.isEmpty()) {
             return List.of();
         }

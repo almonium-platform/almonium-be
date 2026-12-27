@@ -1,0 +1,20 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261228-local-library
+      author: codex
+      context: "@local"
+      comment: Clear the laptop's independently allocated edition and work IDs before reading the production shelf.
+      preConditions:
+        - onFail: HALT
+        - sqlCheck:
+            expectedResult: "almonium_local"
+            sql: select current_database()
+      changes:
+        - sql:
+            sql: |
+              truncate learner_book_progress, book_favorite, book_certificate, translation_order,
+                  translation_job, edition_purchase, rights_override, rights_report, catalog_search,
+                  want, preparation, book_request, library_suggestion, author_release, book_text_copy,
+                  work_cover, work_rights_block, book, book_pitch, book_subjects, author_profile,
+                  catalog_title, catalog_text_source, catalog_source_shape, catalog_alias, catalog_work;
+              update card set source_book_id = null where source_book_id is not null;

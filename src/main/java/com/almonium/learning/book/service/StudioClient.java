@@ -7,6 +7,8 @@ import com.almonium.learning.book.dto.response.ProcessorIngestStatus;
 import com.almonium.learning.book.dto.response.ProcessorTranslationEstimate;
 import com.almonium.learning.book.dto.response.ProcessorTranslationStatus;
 import com.almonium.learning.book.dto.response.StoredFile;
+import com.almonium.learning.book.library.LibraryRead;
+import com.almonium.learning.book.library.LibraryReader;
 import java.math.BigDecimal;
 import java.net.URI;
 import java.time.Duration;
@@ -52,6 +54,9 @@ public class StudioClient {
     @Value("${app.books.studio-url}")
     private String studioUrl;
 
+    @Value("${app.books.published-url:}")
+    private String publishedUrl = "";
+
     @Value("${app.books.publisher-secret}")
     private String sharedSecret;
 
@@ -63,7 +68,10 @@ public class StudioClient {
     @Value("${app.books.read-only:false}")
     private boolean readOnly;
 
-    public StudioClient(RestTemplate restTemplate) {
+    private final Optional<LibraryReader> library;
+
+    public StudioClient(RestTemplate restTemplate, Optional<LibraryReader> library) {
+        this.library = library;
         this.restTemplate = restTemplate;
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
         factory.setConnectTimeout(EXAMPLES_TIMEOUT);
@@ -84,7 +92,7 @@ public class StudioClient {
             String description,
             Language language,
             Integer publicationYear) {
-        refuseWhereBooksAreOnlyRead();
+        refuseIfReadOnly(readOnly);
         MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
         body.add("import_id", importId.toString());
         body.add("owner_id", ownerId.toString());
@@ -120,7 +128,7 @@ public class StudioClient {
             String description,
             Language language,
             Integer publicationYear) {
-        refuseWhereBooksAreOnlyRead();
+        refuseIfReadOnly(readOnly);
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("title", title);
         body.put("author", author);
@@ -188,7 +196,8 @@ public class StudioClient {
      * never an error. A row that lacks a field or whose offsets fall outside its text is left out.
      */
     public List<BookSentence> bookSentences(Language language, String word) {
-        URI url = UriComponentsBuilder.fromUriString(studioUrl + "/public/examples/")
+        URI url = UriComponentsBuilder.fromUriString(
+                        (publishedUrl.isBlank() ? studioUrl : publishedUrl) + "/public/examples/")
                 .queryParam("language", "{language}")
                 .queryParam("word", "{word}")
                 .encode()
@@ -254,7 +263,14 @@ public class StudioClient {
     }
 
     List<BookSummaries.Copy> summaryIndex() {
-        BookSummaries.Copy[] rows = hurried.exchange(
+        if (library.isPresent()) {
+            var request = new LibraryRead(LibraryRead.Operation.GUIDES, null, 0, 0, null, null);
+            return List.of(Objects.requireNonNull(
+                    library.get().read(request, BookSummaries.Copy[].class).getBody()));
+        }
+        // The full guide index can take longer than the three-second word-example budget.
+        BookSummaries.Copy[] rows = restTemplate
+                .exchange(
                         studioUrl + "/internal/book-summaries/",
                         HttpMethod.GET,
                         new HttpEntity<>(internalHeaders()),
@@ -266,6 +282,11 @@ public class StudioClient {
     /** The original's guide, or with a language the guide of our translation into it. */
     Optional<BookSummaries.Copy> summary(String workSlug, String language) {
         try {
+            if (library.isPresent()) {
+                var request = new LibraryRead(LibraryRead.Operation.GUIDE, workSlug, 0, 0, null, language);
+                return Optional.ofNullable(
+                        library.get().read(request, BookSummaries.Copy.class).getBody());
+            }
             var url = UriComponentsBuilder.fromUriString(studioUrl + "/internal/book-summaries/{slug}/");
             if (language != null) url.queryParam("language", language);
             return Optional.ofNullable(hurried.exchange(
@@ -388,7 +409,7 @@ public class StudioClient {
     /** Posts one translation job. Idempotent on {@code jobId}: the processor returns the edition it already made. */
     public ProcessorTranslationStatus startTranslation(
             UUID jobId, String editionSlug, Language language, String tier, String mode) {
-        refuseWhereBooksAreOnlyRead();
+        refuseIfReadOnly(booksAreOnlyRead());
         return postTranslation(jobId, editionSlug, language, tier, mode);
     }
 
@@ -439,7 +460,7 @@ public class StudioClient {
     /** Best effort on the processor's side too: a batch already running may not stop, but nothing new starts. */
     public ProcessorTranslationStatus cancelTranslation(UUID editionId) {
         // the processor finds the job by its edition alone, whoever asks
-        refuseWhereBooksAreOnlyRead();
+        refuseIfReadOnly(booksAreOnlyRead());
         JsonNode response;
         try {
             response = restTemplate
@@ -468,7 +489,7 @@ public class StudioClient {
             String description,
             Language language,
             Integer publicationYear) {
-        refuseWhereBooksAreOnlyRead();
+        refuseIfReadOnly(booksAreOnlyRead());
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("suggestion_id", suggestionId.toString());
         body.put("import_id", importId.toString());
@@ -547,7 +568,7 @@ public class StudioClient {
             Integer publicationYear,
             boolean live,
             List<SourceText> fallbacks) {
-        refuseWhereBooksAreOnlyRead();
+        refuseIfReadOnly(booksAreOnlyRead());
         String downloadUrl = source.downloadUrl();
         String sourceKind = source.sourceKind();
         String sourcePageUrl = source.sourcePageUrl();
@@ -594,13 +615,13 @@ public class StudioClient {
         return ingestStatus(getJson(studioUrl + "/internal/library-ingests/" + editionId + "/", "ingest"));
     }
 
-    /** True where this environment only reads another's library and may ask the studio to make nothing. */
+    /** Publications are read-only on both staging and local. Private imports still use the laptop’s own Studio. */
     public boolean booksAreOnlyRead() {
-        return readOnly;
+        return readOnly || library.isPresent();
     }
 
-    private void refuseWhereBooksAreOnlyRead() {
-        if (readOnly) {
+    private static void refuseIfReadOnly(boolean forbidden) {
+        if (forbidden) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
                     "This environment reads production's library. Books are imported and made in production.");

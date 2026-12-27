@@ -27,7 +27,7 @@ import tools.jackson.databind.ObjectMapper;
  * year of first publication the studio found for a work that has none.
  */
 @RestController
-@Profile("!staging")
+@Profile("!staging & !local")
 @RequestMapping("/internal/books/catalog")
 @RequiredArgsConstructor
 public class CatalogUpkeepController {

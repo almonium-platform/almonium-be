@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
 
 /** Only the publisher derives country blocks from facts and staff overrides. */
 @Component
-@Profile("!staging")
+@Profile("!staging & !local")
 @RequiredArgsConstructor
 @Slf4j
 public class RightsRefreshTask {

@@ -29,7 +29,7 @@ import tools.jackson.databind.ObjectMapper;
  * work's sources can be ranked on it and a reader's default is a file that was checked.
  */
 @RestController
-@Profile("!staging")
+@Profile("!staging & !local")
 @RequestMapping("/internal/books/sources/shape")
 @RequiredArgsConstructor
 public class SourceShapeController {

@@ -35,7 +35,7 @@ import tools.jackson.databind.ObjectMapper;
  */
 @RestController
 @RequestMapping("/internal/covers")
-@Profile("!staging")
+@Profile("!staging & !local")
 @RequiredArgsConstructor
 public class CoverChoiceController {
     private static final int MAX_QUERY_LENGTH = 80;

@@ -17,7 +17,7 @@ import tools.jackson.databind.ObjectMapper;
 
 /** Where the Studio sends a work's pitch once it is written and its claims are checked, signed like a publication. */
 @RestController
-@Profile("!staging")
+@Profile("!staging & !local")
 @RequestMapping("/internal/books/pitches")
 @RequiredArgsConstructor
 public class BookPitchController {

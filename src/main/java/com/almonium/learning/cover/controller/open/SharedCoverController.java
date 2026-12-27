@@ -12,11 +12,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.util.UriComponentsBuilder;
 
-/** Direct links to the staging API resolve to the same artwork as the web client. */
+/** Direct links to a local or staging API resolve to the same artwork as the web client. */
 @RestController
-@Profile("staging")
+@Profile({"staging", "local"})
 @RequestMapping("/public/covers")
-public class StagingCoverController {
+public class SharedCoverController {
     private static final String COVERS = "https://api.almonium.com/v1/public/covers";
 
     @GetMapping

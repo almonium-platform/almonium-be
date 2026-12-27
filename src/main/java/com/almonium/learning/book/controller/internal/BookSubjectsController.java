@@ -17,7 +17,7 @@ import tools.jackson.databind.ObjectMapper;
 
 /** Where the Studio sends what a work is about, in a subject list's codes, signed like a publication. */
 @RestController
-@Profile("!staging")
+@Profile("!staging & !local")
 @RequestMapping("/internal/books/subjects")
 @RequiredArgsConstructor
 public class BookSubjectsController {

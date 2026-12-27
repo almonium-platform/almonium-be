@@ -17,7 +17,7 @@ import org.springframework.stereotype.Component;
  */
 @Slf4j
 @Component
-@Profile("!staging")
+@Profile("!staging & !local")
 @RequiredArgsConstructor
 @ConditionalOnProperty(name = "app.catalog.scheduled", havingValue = "true", matchIfMissing = true)
 public class CatalogImportTask {
