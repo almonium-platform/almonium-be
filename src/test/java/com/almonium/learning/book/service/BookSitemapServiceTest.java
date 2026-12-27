@@ -246,7 +246,7 @@ class BookSitemapServiceTest {
         sequel.setWorkSlug("through-the-looking-glass");
         when(bookRepository.findAll()).thenReturn(List.of(alice, other, sequel));
         assertThat(service.sitemap())
-                .containsOnlyOnce("/works/authors</loc>")
+                .containsOnlyOnce("/authors</loc>")
                 .containsOnlyOnce("/works/authors/lewis-carroll</loc>")
                 .containsOnlyOnce("/works/series/alice</loc>")
                 .doesNotContain("jane-austen");
