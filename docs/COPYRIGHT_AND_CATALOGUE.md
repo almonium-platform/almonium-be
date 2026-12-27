@@ -732,7 +732,9 @@ and can republish without undoing the language choice.
 `series.tsv` gives slug, title, ordered or independent, then catalogue work
 QIDs with an optional `:work-slug` for an editorial match in reading
 order (publication order for independent
-stories). A QID follows the work onto the shelf when linked. Uncurated
+stories). A row without QIDs is reading advice for a catalogue series, whose
+lower-case QID is its slug; its name there is a comment. A QID follows the
+work onto the shelf when linked. Uncurated
 groups of two or more readable works use the catalogue series, sorted by
 numeric position and then publication year. The `works` list is readable
 slugs only. The `volumes` list also includes unlinked catalogue entries.

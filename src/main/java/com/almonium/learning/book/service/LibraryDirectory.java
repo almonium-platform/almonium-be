@@ -66,6 +66,8 @@ public class LibraryDirectory {
     private final Map<String, Author> people = new HashMap<>();
     private final Map<String, List<Author>> credits = new HashMap<>();
     private final List<Sequence> curated = new ArrayList<>();
+    /** Reading advice for a series whose books and name come from the catalogue, which knows no order. */
+    private final Map<String, String> advice = new HashMap<>();
 
     public LibraryDirectory(
             BookRepository books, ReadingRights rights, CatalogWorkRepository catalog, CatalogStore store) {
@@ -94,7 +96,11 @@ public class LibraryDirectory {
             for (String work : row[3].split("[|]"))
                 credits.computeIfAbsent(work, k -> new ArrayList<>()).add(person);
         }
-        for (String[] row : rows("series"))
+        for (String[] row : rows("series")) {
+            if (row[3].isBlank()) {
+                advice.put(row[0], row[2]);
+                continue;
+            }
             curated.add(new Sequence(
                     row[0],
                     row[1],
@@ -102,6 +108,7 @@ public class LibraryDirectory {
                     java.util.Arrays.stream(row[3].split("[|]"))
                             .map(Entry::parse)
                             .toList()));
+        }
     }
 
     static List<String[]> rows(String file) {
@@ -236,7 +243,8 @@ public class LibraryDirectory {
             for (var hit : store.seriesMembers(id)) {
                 addVolume(volumes, slugs, hit.workSlug(), hit.id(), hit.title(), hit.productionStatus());
             }
-            addSeries(result, id.toLowerCase(Locale.ROOT), title, "catalog", volumes);
+            String slug = id.toLowerCase(Locale.ROOT);
+            addSeries(result, slug, title, advice.getOrDefault(slug, "catalog"), volumes);
         });
         return result;
     }

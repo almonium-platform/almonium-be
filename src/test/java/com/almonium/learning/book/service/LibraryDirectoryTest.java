@@ -14,6 +14,7 @@ import com.almonium.learning.rights.model.RightsStatus;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
@@ -21,7 +22,8 @@ import org.springframework.core.io.ClassPathResource;
 
 class LibraryDirectoryTest {
     private final CatalogWorkRepository catalog = mock(CatalogWorkRepository.class);
-    private final LibraryDirectory directory = new LibraryDirectory(null, null, catalog, mock(CatalogStore.class));
+    private final CatalogStore store = mock(CatalogStore.class);
+    private final LibraryDirectory directory = new LibraryDirectory(null, null, catalog, store);
 
     @Test
     void profilesHaveUniqueAddressesAndLocalPortraits() throws java.io.IOException {
@@ -100,6 +102,39 @@ class LibraryDirectoryTest {
                         .getFirst()
                         .works())
                 .containsExactly(first.getWorkSlug(), "two", third.getWorkSlug());
+    }
+
+    @Test
+    void aCatalogueSeriesTakesItsReadingAdviceFromTheRegister() {
+        assertThat(catalogueSeries("Q6027")).isEqualTo("independent");
+        assertThat(catalogueSeries("Q1")).isEqualTo("catalog");
+    }
+
+    private String catalogueSeries(String id) {
+        var first = work("one", "Zola");
+        var second = work("two", "Zola");
+        var ref = new CatalogStore.SeriesRef(id, "A series", null);
+        when(catalog.findByWorkSlugIn(Set.of("one", "two"))).thenReturn(List.of(first, second));
+        when(store.seriesOf(anyCollection())).thenReturn(Map.of(first.getId(), ref, second.getId(), ref));
+        when(store.seriesMembers(id)).thenReturn(List.of(hit(first), hit(second)));
+        var series = directory.build(List.of(book("one"), book("two"))).series();
+        assertThat(series).singleElement().satisfies(s -> assertThat(s.name()).isEqualTo("A series"));
+        return series.getFirst().order();
+    }
+
+    private static CatalogStore.Hit hit(CatalogWork work) {
+        return new CatalogStore.Hit(
+                work.getId(),
+                work.getWorkSlug(),
+                null,
+                "fr",
+                1880,
+                "Zola",
+                0,
+                work.getWorkSlug(),
+                RightsStatus.FREE,
+                null,
+                0);
     }
 
     private Book book(String slug) {
