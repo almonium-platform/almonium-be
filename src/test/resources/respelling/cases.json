@@ -1,0 +1,1916 @@
+[
+ {
+  "transcription": "/ˈɛʁn.tən/",
+  "language": "de",
+  "reader": "en",
+  "respelling": "EHRN-tuhn"
+ },
+ {
+  "transcription": "/ˈap.laː.ɡə.ʁʊŋ/",
+  "language": "de",
+  "reader": "en",
+  "respelling": "AHP-lah-guh-ruung"
+ },
+ {
+  "transcription": "/ˈflyː.ɡəl.hɔʁn/",
+  "language": "de",
+  "reader": "en",
+  "respelling": "FLUE-guhl-horn"
+ },
+ {
+  "transcription": "/ˈʃtuː.bə/",
+  "language": "de",
+  "reader": "en",
+  "respelling": "SHTOO-buh"
+ },
+ {
+  "transcription": "/ˈʁaʊ.xɪç/",
+  "language": "de",
+  "reader": "en",
+  "respelling": "ROW-khikh"
+ },
+ {
+  "transcription": "/ˈtaɪl.neː.mə.ʁɪn/",
+  "language": "de",
+  "reader": "en",
+  "respelling": "TIGHL-nay-muh-rin"
+ },
+ {
+  "transcription": "/bə.ˈveː.ɡʊŋs.ˌʃtøː.ʁʊŋ/",
+  "language": "de",
+  "reader": "en",
+  "respelling": "buh-VAY-guungs-shtur-ruung"
+ },
+ {
+  "transcription": "/ˈlɛ.ŋən.ˌɡʁaːt/",
+  "language": "de",
+  "reader": "en",
+  "respelling": "LEH-nguhn-graht"
+ },
+ {
+  "transcription": "/ˈan.zɪçt/",
+  "language": "de",
+  "reader": "en",
+  "respelling": "AHN-zikht"
+ },
+ {
+  "transcription": "/ˈʁaps/",
+  "language": "de",
+  "reader": "en",
+  "respelling": "rahps"
+ },
+ {
+  "transcription": "/fa.ˈsõː/",
+  "language": "de",
+  "reader": "en",
+  "respelling": "fah-SOHN"
+ },
+ {
+  "transcription": "/tɛç.no.lo.ˈɡiː.ʊn.tɐ.ˌneː.mən/",
+  "language": "de",
+  "reader": "en",
+  "respelling": "tekh-noh-loh-GHEE-uun-tuh-nay-muhn"
+ },
+ {
+  "transcription": "/ma.ˈlaː.ʁi.a/",
+  "language": "de",
+  "reader": "en",
+  "respelling": "mah-LAH-ree-ah"
+ },
+ {
+  "transcription": "/ˈfɔʁt.ˌʁaɪ.zən/",
+  "language": "de",
+  "reader": "en",
+  "respelling": "FORT-ry-zuhn"
+ },
+ {
+  "transcription": "/ɛ̃.kɔ̃.ti.ˈnɑ̃/",
+  "language": "fr",
+  "reader": "en",
+  "respelling": "an-kohn-tee-NAHN"
+ },
+ {
+  "transcription": "/mi.ˈklo/",
+  "language": "fr",
+  "reader": "en",
+  "respelling": "mee-KLOH"
+ },
+ {
+  "transcription": "/tak.si.ˈman/",
+  "language": "fr",
+  "reader": "en",
+  "respelling": "tahk-see-MAHN"
+ },
+ {
+  "transcription": "/ˈblaz/",
+  "language": "fr",
+  "reader": "en",
+  "respelling": "blahz"
+ },
+ {
+  "transcription": "/dɔ.de.ka.ˈɛdʁ/",
+  "language": "fr",
+  "reader": "en",
+  "respelling": "daw-day-kah-EDR"
+ },
+ {
+  "transcription": "/ˈsad/",
+  "language": "fr",
+  "reader": "en",
+  "respelling": "sahd"
+ },
+ {
+  "transcription": "/mu.tɔ.ˈne/",
+  "language": "fr",
+  "reader": "en",
+  "respelling": "moo-taw-NAY"
+ },
+ {
+  "transcription": "/a.ma.ˈse/",
+  "language": "fr",
+  "reader": "en",
+  "respelling": "ah-mah-SAY"
+ },
+ {
+  "transcription": "/la.ˈnjɛʁ/",
+  "language": "fr",
+  "reader": "en",
+  "respelling": "lah-NYEHR"
+ },
+ {
+  "transcription": "/ve.ʒe.ta.ˈsjɔ̃/",
+  "language": "fr",
+  "reader": "en",
+  "respelling": "vay-zhay-tah-SYOHN"
+ },
+ {
+  "transcription": "/o.ˈʁisk.də/",
+  "language": "fr",
+  "reader": "en",
+  "respelling": "oh-REESK-duh"
+ },
+ {
+  "transcription": "/ku.to.də.kɥi.ˈzin/",
+  "language": "fr",
+  "reader": "en",
+  "respelling": "koo-toh-duh-kwee-ZEEN"
+ },
+ {
+  "transcription": "/ty.ˈtœʁ/",
+  "language": "fr",
+  "reader": "en",
+  "respelling": "tue-TUR"
+ },
+ {
+  "transcription": "/i.zɔ.me.ʁi.za.ˈsjɔ̃/",
+  "language": "fr",
+  "reader": "en",
+  "respelling": "ee-zaw-may-ree-zah-SYOHN"
+ },
+ {
+  "transcription": "/ban.da.li.ˈsaɾ/",
+  "language": "es",
+  "reader": "en",
+  "respelling": "bahn-dah-lee-SAHR"
+ },
+ {
+  "transcription": "/e.mo.sjo.ˈnaɾ/",
+  "language": "es",
+  "reader": "en",
+  "respelling": "ay-moh-syoh-NAHR"
+ },
+ {
+  "transcription": "/θa.ka.ˈte.ko/",
+  "language": "es",
+  "reader": "en",
+  "respelling": "thah-kah-TAY-koh"
+ },
+ {
+  "transcription": "/ˌte.nwe.ˈmen.te/",
+  "language": "es",
+  "reader": "en",
+  "respelling": "tay-nway-MEN-tay"
+ },
+ {
+  "transcription": "/si.ˈle.sja/",
+  "language": "es",
+  "reader": "en",
+  "respelling": "see-LAY-syah"
+ },
+ {
+  "transcription": "/dis.ke.ˈte.ɾa/",
+  "language": "es",
+  "reader": "en",
+  "respelling": "dees-kay-TAY-rah"
+ },
+ {
+  "transcription": "/du.ˈɾa.ble/",
+  "language": "es",
+  "reader": "en",
+  "respelling": "doo-RAH-blay"
+ },
+ {
+  "transcription": "/a ˈɡus.to/",
+  "language": "es",
+  "reader": "en",
+  "respelling": "ah GOOS-toh"
+ },
+ {
+  "transcription": "/a.bɾe.ˈkaɾ.tas/",
+  "language": "es",
+  "reader": "en",
+  "respelling": "ah-bray-KAHR-tahs"
+ },
+ {
+  "transcription": "/im.pɾo.ˈbis.to/",
+  "language": "es",
+  "reader": "en",
+  "respelling": "eem-proh-BEES-toh"
+ },
+ {
+  "transcription": "/in.kon.di.sjo.ˈnal/",
+  "language": "es",
+  "reader": "en",
+  "respelling": "een-kohn-dee-syoh-NAHL"
+ },
+ {
+  "transcription": "/en.ˈɡan.tʃe/",
+  "language": "es",
+  "reader": "en",
+  "respelling": "en-GAHN-chay"
+ },
+ {
+  "transcription": "/es.fe.ɾi.θi.ˈdad/",
+  "language": "es",
+  "reader": "en",
+  "respelling": "es-fay-ree-thee-DAHD"
+ },
+ {
+  "transcription": "/lek.si.ˈkal/",
+  "language": "es",
+  "reader": "en",
+  "respelling": "lek-see-KAHL"
+ },
+ {
+  "transcription": "/pje.ˈɡe.vo.le/",
+  "language": "it",
+  "reader": "en",
+  "respelling": "pyay-GAY-voh-lay"
+ },
+ {
+  "transcription": "/ke.ˈtar.si/",
+  "language": "it",
+  "reader": "en",
+  "respelling": "kay-TAHR-see"
+ },
+ {
+  "transcription": "/ˈmet.te.re ˈin ˈkam.po/",
+  "language": "it",
+  "reader": "en",
+  "respelling": "MET-tay-ray een KAHM-poh"
+ },
+ {
+  "transcription": "/ko.re.ˈu.ti.ka/",
+  "language": "it",
+  "reader": "en",
+  "respelling": "koh-ray-OO-tee-kah"
+ },
+ {
+  "transcription": "/ir.re.fre.ˈna.bi.le/",
+  "language": "it",
+  "reader": "en",
+  "respelling": "eer-ray-fray-NAH-bee-lay"
+ },
+ {
+  "transcription": "/kar.ˈted.dʒo/",
+  "language": "it",
+  "reader": "en",
+  "respelling": "kahr-TED-joh"
+ },
+ {
+  "transcription": "/si.bi.ˈlan.te/",
+  "language": "it",
+  "reader": "en",
+  "respelling": "see-bee-LAHN-tay"
+ },
+ {
+  "transcription": "/pan.ˈkɔt.to/",
+  "language": "it",
+  "reader": "en",
+  "respelling": "pahn-KOT-toh"
+ },
+ {
+  "transcription": "/ak.kul.tu.rat.ˈtsjo.ne/",
+  "language": "it",
+  "reader": "en",
+  "respelling": "ahk-kool-too-raht-TSYOH-nay"
+ },
+ {
+  "transcription": "/ri.ver.ˈsa.re/",
+  "language": "it",
+  "reader": "en",
+  "respelling": "ree-vehr-SAH-ray"
+ },
+ {
+  "transcription": "/suf.ˈfis.so/",
+  "language": "it",
+  "reader": "en",
+  "respelling": "soof-FEES-soh"
+ },
+ {
+  "transcription": "/in.kon.se.ˈɡwɛn.te/",
+  "language": "it",
+  "reader": "en",
+  "respelling": "een-kohn-say-GWEN-tay"
+ },
+ {
+  "transcription": "/i.ne.ˈrɛn.te/",
+  "language": "it",
+  "reader": "en",
+  "respelling": "ee-nay-REN-tay"
+ },
+ {
+  "transcription": "/mi.ˈtʃi.no/",
+  "language": "it",
+  "reader": "en",
+  "respelling": "mee-CHEE-noh"
+ },
+ {
+  "transcription": "/de.fẽ.ˈsi.vu/",
+  "language": "pt",
+  "reader": "en",
+  "respelling": "day-fayn-SEE-voo"
+ },
+ {
+  "transcription": "/pu.ˈdɔ.lu.ɡu/",
+  "language": "pt",
+  "reader": "en",
+  "respelling": "poo-DAW-loo-goo"
+ },
+ {
+  "transcription": "/o.bis.ˈta.ku.lu/",
+  "language": "pt",
+  "reader": "en",
+  "respelling": "oh-bees-TAH-koo-loo"
+ },
+ {
+  "transcription": "/ˈkas.tu/",
+  "language": "pt",
+  "reader": "en",
+  "respelling": "KAHS-too"
+ },
+ {
+  "transcription": "/ˈbẽ.sɐ̃w/",
+  "language": "pt",
+  "reader": "en",
+  "respelling": "BAYN-soun"
+ },
+ {
+  "transcription": "/a.dʒi.mi.nis.ˈtɾaɾ/",
+  "language": "pt",
+  "reader": "en",
+  "respelling": "ah-jee-mee-nees-TRAHR"
+ },
+ {
+  "transcription": "/ˈfo.ɡu kɾu.ˈza.du/",
+  "language": "pt",
+  "reader": "en",
+  "respelling": "FOH-goo kroo-ZAH-doo"
+ },
+ {
+  "transcription": "/ˈʁɛ.ʒju/",
+  "language": "pt",
+  "reader": "en",
+  "respelling": "REH-zhyoo"
+ },
+ {
+  "transcription": "/pɐ.ˈkɛ.ɾɐ/",
+  "language": "pt",
+  "reader": "en",
+  "respelling": "puh-KEH-ruh"
+ },
+ {
+  "transcription": "/de.ma.ˈɡɔ.ʒi.ku/",
+  "language": "pt",
+  "reader": "en",
+  "respelling": "day-mah-GAW-zhee-koo"
+ },
+ {
+  "transcription": "/pa.tɾo.si.na.ˈdoʁ/",
+  "language": "pt",
+  "reader": "en",
+  "respelling": "pah-troh-see-nah-DOHR"
+ },
+ {
+  "transcription": "/pɾu.mu.ˈto.ɾɐ/",
+  "language": "pt",
+  "reader": "en",
+  "respelling": "proo-moo-TOH-ruh"
+ },
+ {
+  "transcription": "/ob.seɾ.ˈvɐ̃.sjɐ/",
+  "language": "pt",
+  "reader": "en",
+  "respelling": "ohb-sehr-VUHN-syuh"
+ },
+ {
+  "transcription": "/ɐ.sẽ.dɨ.ˈdoɾ/",
+  "language": "pt",
+  "reader": "en",
+  "respelling": "uh-sayn-dih-DOHR"
+ },
+ {
+  "transcription": "/ˈxʋɔʃtʃ/",
+  "language": "uk",
+  "reader": "en",
+  "respelling": "khvoshch"
+ },
+ {
+  "transcription": "/pɪ.ˈtalʲ.nɪj/",
+  "language": "uk",
+  "reader": "en",
+  "respelling": "pih-TAHL-niy"
+ },
+ {
+  "transcription": "/mɛ.tɛ.ɔ.rɔ.ˈlɔ.ɦi.ja/",
+  "language": "uk",
+  "reader": "en",
+  "respelling": "meh-teh-aw-raw-LAW-hee-yah"
+ },
+ {
+  "transcription": "/ɔ.sɔ.ˈka/",
+  "language": "uk",
+  "reader": "en",
+  "respelling": "aw-saw-KAH"
+ },
+ {
+  "transcription": "/zʋɔ.ˈru.ʃlɪ.ʋɔ/",
+  "language": "uk",
+  "reader": "en",
+  "respelling": "zvaw-ROO-shlih-vaw"
+ },
+ {
+  "transcription": "/ˈzɦa.du.ʋa.tɪ/",
+  "language": "uk",
+  "reader": "en",
+  "respelling": "ZHAH-doo-vah-tih"
+ },
+ {
+  "transcription": "/mulʲt.sɛ.rʲi.ˈal/",
+  "language": "uk",
+  "reader": "en",
+  "respelling": "moolt-seh-ree-AHL"
+ },
+ {
+  "transcription": "/drɔ.ˈtʃɪ.tɪ/",
+  "language": "uk",
+  "reader": "en",
+  "respelling": "draw-CHIH-tih"
+ },
+ {
+  "transcription": "/prɔ.ˈmɔ.ʋɛtsʲ/",
+  "language": "uk",
+  "reader": "en",
+  "respelling": "praw-MAW-vets"
+ },
+ {
+  "transcription": "/ar.ˈkan/",
+  "language": "uk",
+  "reader": "en",
+  "respelling": "ahr-KAHN"
+ },
+ {
+  "transcription": "/sprɪ.ˈtʃɪ.nʲu.ʋa.tɪ/",
+  "language": "uk",
+  "reader": "en",
+  "respelling": "sprih-CHIH-nyoo-vah-tih"
+ },
+ {
+  "transcription": "/tɛ.rɔ.ˈrɪzm/",
+  "language": "uk",
+  "reader": "en",
+  "respelling": "teh-raw-RIZM"
+ },
+ {
+  "transcription": "/alʲ.tɛr.na.ˈtɪʋ.nɪj/",
+  "language": "uk",
+  "reader": "en",
+  "respelling": "ahl-tehr-nah-TIV-niy"
+ },
+ {
+  "transcription": "/ʋid.sɔr.tu.ˈʋa.tɪ/",
+  "language": "uk",
+  "reader": "en",
+  "respelling": "veed-sor-too-VAH-tih"
+ },
+ {
+  "transcription": "/ɐ.kulʲ.ˈtʲizm/",
+  "language": "ru",
+  "reader": "en",
+  "respelling": "uh-kool-TEEZM"
+ },
+ {
+  "transcription": "/vɐnʲ.ˈzʲi.tsːə/",
+  "language": "ru",
+  "reader": "en",
+  "respelling": "vuhn-ZEE-tsuh"
+ },
+ {
+  "transcription": "/vɨ.ˈu.ʐɨ.vətʲ/",
+  "language": "ru",
+  "reader": "en",
+  "respelling": "vih-OO-zhih-vuht"
+ },
+ {
+  "transcription": "/ˈsvʲa.tsːɨ/",
+  "language": "ru",
+  "reader": "en",
+  "respelling": "SVYAH-tsih"
+ },
+ {
+  "transcription": "/bɐn.ˈde.rə.vʲɪts/",
+  "language": "ru",
+  "reader": "en",
+  "respelling": "buhn-DAY-ruh-vits"
+ },
+ {
+  "transcription": "/ɐj.ˈmak/",
+  "language": "ru",
+  "reader": "en",
+  "respelling": "uhy-MAHK"
+ },
+ {
+  "transcription": "/fxɐ.ˈdʲitʲ/",
+  "language": "ru",
+  "reader": "en",
+  "respelling": "fkhuh-DEET"
+ },
+ {
+  "transcription": "/prə.vɐ.ˈvʲe.dʲɪ.nʲi.jɪ/",
+  "language": "ru",
+  "reader": "en",
+  "respelling": "pruh-vuh-VYEH-dih-nee-yih"
+ },
+ {
+  "transcription": "/ˈʂtor.kə/",
+  "language": "ru",
+  "reader": "en",
+  "respelling": "SHTOHR-kuh"
+ },
+ {
+  "transcription": "/prʲɪ.ˈfʲekt/",
+  "language": "ru",
+  "reader": "en",
+  "respelling": "prih-FYEKT"
+ },
+ {
+  "transcription": "/mə.lɐ.ˈtɕːi.nə/",
+  "language": "ru",
+  "reader": "en",
+  "respelling": "muh-luh-CHEE-nuh"
+ },
+ {
+  "transcription": "/pʲɪ.rʲɪ.rʲɪ.ˈzatʲ/",
+  "language": "ru",
+  "reader": "en",
+  "respelling": "pih-rih-rih-ZAHT"
+ },
+ {
+  "transcription": "/ɐt.mɨ.ˈva.nʲi.jɪ ˈdʲe.nʲɪk/",
+  "language": "ru",
+  "reader": "en",
+  "respelling": "uht-mih-VAH-nee-yih DYEH-nik"
+ },
+ {
+  "transcription": "/u.pɐ.ˈko.vɨ.vətʲ/",
+  "language": "ru",
+  "reader": "en",
+  "respelling": "oo-puh-KOH-vih-vuht"
+ },
+ {
+  "transcription": "/ˈɡɔxa/",
+  "language": "pl",
+  "reader": "en",
+  "respelling": "gokhah"
+ },
+ {
+  "transcription": "/ɲɛ.ˈʑɛmskɔ/",
+  "language": "pl",
+  "reader": "en",
+  "respelling": "nyeh-ZHEMSKAW"
+ },
+ {
+  "transcription": "/ˌkinɛ.ˈtɨka/",
+  "language": "pl",
+  "reader": "en",
+  "respelling": "keeneh-TIKAH"
+ },
+ {
+  "transcription": "/vi.ˈd͡zɛɲɛ/",
+  "language": "pl",
+  "reader": "en",
+  "respelling": "vee-DZENYEH"
+ },
+ {
+  "transcription": "/ˈtrɨptɨk/",
+  "language": "pl",
+  "reader": "en",
+  "respelling": "triptik"
+ },
+ {
+  "transcription": "/mɛnɔ.ˈpawza/",
+  "language": "pl",
+  "reader": "en",
+  "respelling": "menaw-POWZAH"
+ },
+ {
+  "transcription": "/ʐɛ.ˈkɔmɔ/",
+  "language": "pl",
+  "reader": "en",
+  "respelling": "zheh-KOMAW"
+ },
+ {
+  "transcription": "/zarɛn.ˈt͡ʂɨnɨ/",
+  "language": "pl",
+  "reader": "en",
+  "respelling": "zahren-CHINIH"
+ },
+ {
+  "transcription": "/dɔ.ˈɕadat͡ɕ/",
+  "language": "pl",
+  "reader": "en",
+  "respelling": "daw-SHAHDAHCH"
+ },
+ {
+  "transcription": "/ˈpɔkɔs/",
+  "language": "pl",
+  "reader": "en",
+  "respelling": "pokos"
+ },
+ {
+  "transcription": "/lu.ˈbɛt͡ski/",
+  "language": "pl",
+  "reader": "en",
+  "respelling": "loo-BETSKEE"
+ },
+ {
+  "transcription": "/sta.ˈlɔvɨ/",
+  "language": "pl",
+  "reader": "en",
+  "respelling": "stah-LOVIH"
+ },
+ {
+  "transcription": "/ɛpidɛ.ˈmjɔlɔk/",
+  "language": "pl",
+  "reader": "en",
+  "respelling": "epeedeh-MYOLOK"
+ },
+ {
+  "transcription": "/ˈɡɛtrɨ/",
+  "language": "pl",
+  "reader": "en",
+  "respelling": "ghetrih"
+ },
+ {
+  "transcription": "/ˈtuloːpə(n)/",
+  "language": "nl",
+  "reader": "en",
+  "respelling": "toolohpuhn"
+ },
+ {
+  "transcription": "/ˈkeːk/",
+  "language": "nl",
+  "reader": "en",
+  "respelling": "kayk"
+ },
+ {
+  "transcription": "/ˌynaː.ˈnim/",
+  "language": "nl",
+  "reader": "en",
+  "respelling": "uenah-NEEM"
+ },
+ {
+  "transcription": "/və.ˈrustə(n)/",
+  "language": "nl",
+  "reader": "en",
+  "respelling": "vuh-ROOSTUHN"
+ },
+ {
+  "transcription": "/ˈdʒɪm/",
+  "language": "nl",
+  "reader": "en",
+  "respelling": "jim"
+ },
+ {
+  "transcription": "/ˈblɪnt.ɦɛit/",
+  "language": "nl",
+  "reader": "en",
+  "respelling": "BLINT-hayt"
+ },
+ {
+  "transcription": "/ˌɑləzbə.ˈpaːlənt/",
+  "language": "nl",
+  "reader": "en",
+  "respelling": "ahluhzbuh-PAHLUHNT"
+ },
+ {
+  "transcription": "/ˈɑfʋeːrə(n)/",
+  "language": "nl",
+  "reader": "en",
+  "respelling": "ahfvayruhn"
+ },
+ {
+  "transcription": "/ˈsnʏrkə(n)/",
+  "language": "nl",
+  "reader": "en",
+  "respelling": "snuerkuhn"
+ },
+ {
+  "transcription": "/oː.ˈmɪsi/",
+  "language": "nl",
+  "reader": "en",
+  "respelling": "oh-MISEE"
+ },
+ {
+  "transcription": "/ˈdinstfər.ˌleːnər/",
+  "language": "nl",
+  "reader": "en",
+  "respelling": "DEENSTFUHR-laynuhr"
+ },
+ {
+  "transcription": "/ˈœyt.ˌbraːkə(n)/",
+  "language": "nl",
+  "reader": "en",
+  "respelling": "OWT-brahkuhn"
+ },
+ {
+  "transcription": "/ˈdoːrstoːt/",
+  "language": "nl",
+  "reader": "en",
+  "respelling": "dohrstoht"
+ },
+ {
+  "transcription": "/ˈbɪnə(n)tɛ.ˌrɛin/",
+  "language": "nl",
+  "reader": "en",
+  "respelling": "BINUHNTEH-rayn"
+ },
+ {
+  "transcription": "/ɛf.ˈɛn/",
+  "language": "sv",
+  "reader": "en",
+  "respelling": "ef-EN"
+ },
+ {
+  "transcription": "/peː.deː.ˈɛf/",
+  "language": "sv",
+  "reader": "en",
+  "respelling": "pay-day-EF"
+ },
+ {
+  "transcription": "/ɔ.sɔ.ˈviː.da.rɛ/",
+  "language": "sv",
+  "reader": "en",
+  "respelling": "aw-saw-VEE-dah-reh"
+ },
+ {
+  "transcription": "/ˈliː.tɛn/",
+  "language": "sv",
+  "reader": "en",
+  "respelling": "LEE-ten"
+ },
+ {
+  "transcription": "/ˈɔf.ta/",
+  "language": "sv",
+  "reader": "en",
+  "respelling": "OF-tah"
+ },
+ {
+  "transcription": "/ɛ.lɛr ˈdyː.ˌliːkt/",
+  "language": "sv",
+  "reader": "en",
+  "respelling": "eh-lehr DUE-leekt"
+ },
+ {
+  "transcription": "/iː.ˈdeː/",
+  "language": "sv",
+  "reader": "en",
+  "respelling": "ee-DAY"
+ },
+ {
+  "transcription": "/ˌfroːn.ɔ.ˈmeːd/",
+  "language": "sv",
+  "reader": "en",
+  "respelling": "frohn-aw-MAYD"
+ },
+ {
+  "transcription": "/ˈsɪr.ka/",
+  "language": "sv",
+  "reader": "en",
+  "respelling": "SEER-kah"
+ },
+ {
+  "transcription": "/fœr ˈøː.vrɪt/",
+  "language": "sv",
+  "reader": "en",
+  "respelling": "furr UR-vrit"
+ },
+ {
+  "transcription": "/ˈbuː/",
+  "language": "sv",
+  "reader": "en",
+  "respelling": "boo"
+ },
+ {
+  "transcription": "/ˈnɵ.mɛr/",
+  "language": "sv",
+  "reader": "en",
+  "respelling": "NUU-mehr"
+ },
+ {
+  "transcription": "/ˈeːn.lɪt/",
+  "language": "sv",
+  "reader": "en",
+  "respelling": "AYN-lit"
+ },
+ {
+  "transcription": "/ˈviː.sɛ/",
+  "language": "sv",
+  "reader": "en",
+  "respelling": "VEE-seh"
+ },
+ {
+  "transcription": "/te.dʒe.me.ˈbe/",
+  "language": "tr",
+  "reader": "en",
+  "respelling": "tay-jay-may-BAY"
+ },
+ {
+  "transcription": "/do.ˈtʃent/",
+  "language": "tr",
+  "reader": "en",
+  "respelling": "doh-CHENT"
+ },
+ {
+  "transcription": "/aj.em.ˈef/",
+  "language": "tr",
+  "reader": "en",
+  "respelling": "eye-em-EF"
+ },
+ {
+  "transcription": "/ˈve ben.ze.ˈɾi/",
+  "language": "tr",
+  "reader": "en",
+  "respelling": "vay ben-zay-REE"
+ },
+ {
+  "transcription": "/a.vu.ˈkat/",
+  "language": "tr",
+  "reader": "en",
+  "respelling": "ah-voo-KAHT"
+ },
+ {
+  "transcription": "/ø.te.ˈve/",
+  "language": "tr",
+  "reader": "en",
+  "respelling": "ur-tay-VAY"
+ },
+ {
+  "transcription": "/mɯ/",
+  "language": "tr",
+  "reader": "en",
+  "respelling": "muh"
+ },
+ {
+  "transcription": "/ja.ˈtak o.da.ˈsɯ/",
+  "language": "tr",
+  "reader": "en",
+  "respelling": "yah-TAHK oh-dah-SUH"
+ },
+ {
+  "transcription": "/de.ve.ˈde/",
+  "language": "tr",
+  "reader": "en",
+  "respelling": "day-vay-DAY"
+ },
+ {
+  "transcription": "/ˈhaː.laː/",
+  "language": "tr",
+  "reader": "en",
+  "respelling": "HAH-lah"
+ },
+ {
+  "transcription": "/ˈtop/",
+  "language": "tr",
+  "reader": "en",
+  "respelling": "tohp"
+ },
+ {
+  "transcription": "/te.de.ˈce/",
+  "language": "tr",
+  "reader": "en",
+  "respelling": "tay-day-KAY"
+ },
+ {
+  "transcription": "/ce.he.ˈce/",
+  "language": "tr",
+  "reader": "en",
+  "respelling": "kay-hay-KAY"
+ },
+ {
+  "transcription": "/ejtʃ.aj.ˈvi/",
+  "language": "tr",
+  "reader": "en",
+  "respelling": "aych-eye-VEE"
+ },
+ {
+  "transcription": "/ˈæb.sest/",
+  "language": "en",
+  "reader": "uk",
+  "respelling": "ЕБ-сест"
+ },
+ {
+  "transcription": "/ˈsuː.pə.pleks/",
+  "language": "en",
+  "reader": "uk",
+  "respelling": "СУ-пе-плекс"
+ },
+ {
+  "transcription": "/ˈbest əv ˈbəʊθ ˈwɜːldz/",
+  "language": "en",
+  "reader": "uk",
+  "respelling": "бест ев боут верлдз"
+ },
+ {
+  "transcription": "/prɪ.ˈvɛn.tɪv.li/",
+  "language": "en",
+  "reader": "uk",
+  "respelling": "при-ВЕН-тив-лі"
+ },
+ {
+  "transcription": "/ˈwaɪt.aʊt/",
+  "language": "en",
+  "reader": "uk",
+  "respelling": "ВАЙТ-аут"
+ },
+ {
+  "transcription": "/ˈmæn.i.ɒk/",
+  "language": "en",
+  "reader": "uk",
+  "respelling": "МЕН-і-ок"
+ },
+ {
+  "transcription": "/ʌn.ˈsaʊn.dɪd/",
+  "language": "en",
+  "reader": "uk",
+  "respelling": "ан-САУН-дид"
+ },
+ {
+  "transcription": "/ˈɛn.tɹi.ɪst/",
+  "language": "en",
+  "reader": "uk",
+  "respelling": "ЕН-трі-ист"
+ },
+ {
+  "transcription": "/ˌæp.ɹə.ˈpəʊ əv ˈnʌθ.ɪŋ/",
+  "language": "en",
+  "reader": "uk",
+  "respelling": "еп-ре-ПОУ ев НАТ-инг"
+ },
+ {
+  "transcription": "/ˈbɹəʊ.ɡən/",
+  "language": "en",
+  "reader": "uk",
+  "respelling": "БРОУ-ґен"
+ },
+ {
+  "transcription": "/ˌfəʊ.nə.ˈlɒ.dʒɪ.kəl/",
+  "language": "en",
+  "reader": "uk",
+  "respelling": "фоу-не-ЛО-джи-кел"
+ },
+ {
+  "transcription": "/ˈɛs.eɪ/",
+  "language": "en",
+  "reader": "uk",
+  "respelling": "ЕС-ей"
+ },
+ {
+  "transcription": "/ˈʃtɹuː.dəl/",
+  "language": "en",
+  "reader": "uk",
+  "respelling": "ШТРУ-дел"
+ },
+ {
+  "transcription": "/ˈnʌt.i/",
+  "language": "en",
+  "reader": "uk",
+  "respelling": "НАТ-і"
+ },
+ {
+  "transcription": "/ˈmoːn.ˌbluː.mə/",
+  "language": "de",
+  "reader": "uk",
+  "respelling": "МОН-блу-ме"
+ },
+ {
+  "transcription": "/ˈaɪn.ˌflʏs.tɐn/",
+  "language": "de",
+  "reader": "uk",
+  "respelling": "АЙН-флюс-тан"
+ },
+ {
+  "transcription": "/ˈaʊs.ɛɐ.vɛːlt/",
+  "language": "de",
+  "reader": "uk",
+  "respelling": "АУС-еа-велт"
+ },
+ {
+  "transcription": "/ˈma.mʊt/",
+  "language": "de",
+  "reader": "uk",
+  "respelling": "МА-мут"
+ },
+ {
+  "transcription": "/ˈhɔf.nʊŋ/",
+  "language": "de",
+  "reader": "uk",
+  "respelling": "ГОФ-нунг"
+ },
+ {
+  "transcription": "/te.o.ˈʁeː.tɪʃ/",
+  "language": "de",
+  "reader": "uk",
+  "respelling": "те-о-РЕ-тиш"
+ },
+ {
+  "transcription": "/ma.te.ˈʁjɛl/",
+  "language": "de",
+  "reader": "uk",
+  "respelling": "ма-те-РЄЛ"
+ },
+ {
+  "transcription": "/ˈfɪlm.ma.te.ʁi.aːl/",
+  "language": "de",
+  "reader": "uk",
+  "respelling": "ФИЛМ-ма-те-рі-ал"
+ },
+ {
+  "transcription": "/ˈtaː.ɡəs.ʔɛɐ.ˌʔaɪ̯ɡ.nɪs/",
+  "language": "de",
+  "reader": "uk",
+  "respelling": "ТА-ґес-еа-айґ-нис"
+ },
+ {
+  "transcription": "/ɛk.ˈsɛm.pəl/",
+  "language": "de",
+  "reader": "uk",
+  "respelling": "ек-СЕМ-пел"
+ },
+ {
+  "transcription": "/ˈɡeː ˈbɪ.tə/",
+  "language": "de",
+  "reader": "uk",
+  "respelling": "ґе БИ-те"
+ },
+ {
+  "transcription": "/ˈniː ʊnt ˈnɪ.mɐ/",
+  "language": "de",
+  "reader": "uk",
+  "respelling": "ні унт НИ-ма"
+ },
+ {
+  "transcription": "/ˈdʁaɪ.ˌmas.tɐ/",
+  "language": "de",
+  "reader": "uk",
+  "respelling": "ДРАЙ-мас-та"
+ },
+ {
+  "transcription": "/ɛks.ˈkʊʁs/",
+  "language": "de",
+  "reader": "uk",
+  "respelling": "екс-КУРС"
+ },
+ {
+  "transcription": "/de.ˈpʁɑ̃dʁ/",
+  "language": "fr",
+  "reader": "uk",
+  "respelling": "де-ПРАНДР"
+ },
+ {
+  "transcription": "/ɡʁɑ̃.ˈtɔ̃kl/",
+  "language": "fr",
+  "reader": "uk",
+  "respelling": "ґран-ТОНКЛ"
+ },
+ {
+  "transcription": "/o ˈne e a la ˈbaʁb/",
+  "language": "fr",
+  "reader": "uk",
+  "respelling": "о не е а ла барб"
+ },
+ {
+  "transcription": "/ʁə.ku.vʁə.ˈmɑ̃/",
+  "language": "fr",
+  "reader": "uk",
+  "respelling": "ре-ку-вре-МАН"
+ },
+ {
+  "transcription": "/ˈdɑ̃ lə ˈfø də lak.ˈsjɔ̃/",
+  "language": "fr",
+  "reader": "uk",
+  "respelling": "дан ле фьо де лак-СЙОН"
+ },
+ {
+  "transcription": "/ʁe.y.njɔ̃d.fa.ˈmij/",
+  "language": "fr",
+  "reader": "uk",
+  "respelling": "ре-ю-нйонд-фа-МІЙ"
+ },
+ {
+  "transcription": "/syʁ.vɛ.ˈjɑ̃/",
+  "language": "fr",
+  "reader": "uk",
+  "respelling": "сюр-ве-ЯН"
+ },
+ {
+  "transcription": "/bɑ.jɔ.ˈne/",
+  "language": "fr",
+  "reader": "uk",
+  "respelling": "ба-йо-НЕ"
+ },
+ {
+  "transcription": "/sy.bʁɔ.ɡa.ˈsjɔ̃/",
+  "language": "fr",
+  "reader": "uk",
+  "respelling": "сю-бро-ґа-СЙОН"
+ },
+ {
+  "transcription": "/ˈɔ̃ ˈnə ˈpø ˈmjø/",
+  "language": "fr",
+  "reader": "uk",
+  "respelling": "он не пьо мйьо"
+ },
+ {
+  "transcription": "/a.ˈsaj/",
+  "language": "fr",
+  "reader": "uk",
+  "respelling": "а-САЙ"
+ },
+ {
+  "transcription": "/pwa.ˈɲe/",
+  "language": "fr",
+  "reader": "uk",
+  "respelling": "пуа-НЄ"
+ },
+ {
+  "transcription": "/sɑ̃.tə.ˈnje/",
+  "language": "fr",
+  "reader": "uk",
+  "respelling": "сан-те-НЄ"
+ },
+ {
+  "transcription": "/ˈkɛ̃z/",
+  "language": "fr",
+  "reader": "uk",
+  "respelling": "кенз"
+ },
+ {
+  "transcription": "/kwaɾ.ˈtel/",
+  "language": "es",
+  "reader": "uk",
+  "respelling": "куар-ТЕЛ"
+ },
+ {
+  "transcription": "/tʃa.mu.ˈʝe.ɾo/",
+  "language": "es",
+  "reader": "uk",
+  "respelling": "ча-му-Є-ро"
+ },
+ {
+  "transcription": "/kon.de.te.ni.ˈmjen.to/",
+  "language": "es",
+  "reader": "uk",
+  "respelling": "кон-де-те-ні-МЄН-то"
+ },
+ {
+  "transcription": "/lo.ˈbu.no/",
+  "language": "es",
+  "reader": "uk",
+  "respelling": "ло-БУ-но"
+ },
+ {
+  "transcription": "/o.ˈle/",
+  "language": "es",
+  "reader": "uk",
+  "respelling": "о-ЛЕ"
+ },
+ {
+  "transcription": "/es.ˈta.blo/",
+  "language": "es",
+  "reader": "uk",
+  "respelling": "ес-ТА-бло"
+ },
+ {
+  "transcription": "/ˈpun.to de paɾ.ˈti.da/",
+  "language": "es",
+  "reader": "uk",
+  "respelling": "ПУН-то де пар-ТІ-да"
+ },
+ {
+  "transcription": "/a.kɾi.ˈmo.nja/",
+  "language": "es",
+  "reader": "uk",
+  "respelling": "а-крі-МО-ня"
+ },
+ {
+  "transcription": "/to.ni.fi.ka.ˈsjon/",
+  "language": "es",
+  "reader": "uk",
+  "respelling": "то-ні-фі-ка-СЙОН"
+ },
+ {
+  "transcription": "/ˈkjo.wa/",
+  "language": "es",
+  "reader": "uk",
+  "respelling": "КЙО-ва"
+ },
+ {
+  "transcription": "/klo.ˈɾu.ɾo/",
+  "language": "es",
+  "reader": "uk",
+  "respelling": "кло-РУ-ро"
+ },
+ {
+  "transcription": "/mus.ˈtanɡ/",
+  "language": "es",
+  "reader": "uk",
+  "respelling": "мус-ТАНҐ"
+ },
+ {
+  "transcription": "/kon.ˈti.ɡo/",
+  "language": "es",
+  "reader": "uk",
+  "respelling": "кон-ТІ-ґо"
+ },
+ {
+  "transcription": "/ta.len.ˈto.so/",
+  "language": "es",
+  "reader": "uk",
+  "respelling": "та-лен-ТО-со"
+ },
+ {
+  "transcription": "/op.ˈtsjo.ne/",
+  "language": "it",
+  "reader": "uk",
+  "respelling": "оп-ЦЙО-не"
+ },
+ {
+  "transcription": "/ˈdʒwɔ.ko ˈdi pre.ˈsti.dʒo/",
+  "language": "it",
+  "reader": "uk",
+  "respelling": "ДЖУО-ко ді пре-СТІ-джо"
+ },
+ {
+  "transcription": "/ri.lut.ˈtan.te/",
+  "language": "it",
+  "reader": "uk",
+  "respelling": "рі-лут-ТАН-те"
+ },
+ {
+  "transcription": "/re.troʃ.ˈʃɛ.na/",
+  "language": "it",
+  "reader": "uk",
+  "respelling": "ре-трош-ШЕ-на"
+ },
+ {
+  "transcription": "/nas.kon.di.ˈmen.to/",
+  "language": "it",
+  "reader": "uk",
+  "respelling": "нас-кон-ді-МЕН-то"
+ },
+ {
+  "transcription": "/re.in.te.ɡrat.ˈtsjo.ne/",
+  "language": "it",
+  "reader": "uk",
+  "respelling": "ре-ін-те-ґрат-ЦЙО-не"
+ },
+ {
+  "transcription": "/staɲ.ˈɲi.no/",
+  "language": "it",
+  "reader": "uk",
+  "respelling": "стань-НІ-но"
+ },
+ {
+  "transcription": "/re.ˈstrin.dʒe.re/",
+  "language": "it",
+  "reader": "uk",
+  "respelling": "ре-СТРІН-дже-ре"
+ },
+ {
+  "transcription": "/in.ter.re.dʒo.ˈna.le/",
+  "language": "it",
+  "reader": "uk",
+  "respelling": "ін-тер-ре-джо-НА-ле"
+ },
+ {
+  "transcription": "/va.lu.tat.ˈtsjo.ne/",
+  "language": "it",
+  "reader": "uk",
+  "respelling": "ва-лу-тат-ЦЙО-не"
+ },
+ {
+  "transcription": "/ri.ˈstɔ.ro/",
+  "language": "it",
+  "reader": "uk",
+  "respelling": "рі-СТО-ро"
+ },
+ {
+  "transcription": "/pro.ˈpɛl.le.re/",
+  "language": "it",
+  "reader": "uk",
+  "respelling": "про-ПЕЛ-ле-ре"
+ },
+ {
+  "transcription": "/ˈin ˈvi.a ˈdi zvi.ˈlup.po/",
+  "language": "it",
+  "reader": "uk",
+  "respelling": "ін ВІ-а ді зві-ЛУП-по"
+ },
+ {
+  "transcription": "/fun.tsjo.na.ˈli.sta/",
+  "language": "it",
+  "reader": "uk",
+  "respelling": "фун-цйо-на-ЛІ-ста"
+ },
+ {
+  "transcription": "/ʁa.ˈpas/",
+  "language": "pt",
+  "reader": "uk",
+  "respelling": "ра-ПАС"
+ },
+ {
+  "transcription": "/is.tʃi.ˈlĩ.ɡi/",
+  "language": "pt",
+  "reader": "uk",
+  "respelling": "іс-чі-ЛІН-ґі"
+ },
+ {
+  "transcription": "/ku.kɐ.ˈi.nɐ/",
+  "language": "pt",
+  "reader": "uk",
+  "respelling": "ку-ка-І-на"
+ },
+ {
+  "transcription": "/sa.la.za.ˈɾiz.mu/",
+  "language": "pt",
+  "reader": "uk",
+  "respelling": "са-ла-за-РІЗ-му"
+ },
+ {
+  "transcription": "/ɐ.pi.ˈɲa.du/",
+  "language": "pt",
+  "reader": "uk",
+  "respelling": "а-пі-НЯ-ду"
+ },
+ {
+  "transcription": "/mɐ.ˈtɛ.ɾjɐ sĩ.ˈzẽ.tɐ/",
+  "language": "pt",
+  "reader": "uk",
+  "respelling": "ма-ТЕ-ря сін-ЗЕН-та"
+ },
+ {
+  "transcription": "/ˌvi.vɐ.ˈmẽ.tɨ/",
+  "language": "pt",
+  "reader": "uk",
+  "respelling": "ві-ва-МЕН-ти"
+ },
+ {
+  "transcription": "/diʃ.pɐ.ɾɐ.ˈdoɾ/",
+  "language": "pt",
+  "reader": "uk",
+  "respelling": "діш-па-ра-ДОР"
+ },
+ {
+  "transcription": "/ˈɡaj.tɐ/",
+  "language": "pt",
+  "reader": "uk",
+  "respelling": "ҐАЙ-та"
+ },
+ {
+  "transcription": "/tɾa.mi.ta.ˈsɐ̃w/",
+  "language": "pt",
+  "reader": "uk",
+  "respelling": "тра-мі-та-САУН"
+ },
+ {
+  "transcription": "/iʃ.ku.ˈdɐj.ɾɐ/",
+  "language": "pt",
+  "reader": "uk",
+  "respelling": "іш-ку-ДАЙ-ра"
+ },
+ {
+  "transcription": "/ˈlĩ.ɡwɐ/",
+  "language": "pt",
+  "reader": "uk",
+  "respelling": "ЛІН-ґуа"
+ },
+ {
+  "transcription": "/ˈbi.bi/",
+  "language": "pt",
+  "reader": "uk",
+  "respelling": "БІ-бі"
+ },
+ {
+  "transcription": "/ɡɐ.vi.ˈɐ̃w/",
+  "language": "pt",
+  "reader": "uk",
+  "respelling": "ґа-ві-АУН"
+ },
+ {
+  "transcription": "/ɐ.nu.ˈlʲi.rə.vətʲ/",
+  "language": "ru",
+  "reader": "uk",
+  "respelling": "а-ну-ЛІ-ра-вать"
+ },
+ {
+  "transcription": "/sɐ.ˈvrʲe.mʲɪ.nʲi.tsə/",
+  "language": "ru",
+  "reader": "uk",
+  "respelling": "са-ВРЄ-мі-ні-ца"
+ },
+ {
+  "transcription": "/ˈʂtraf/",
+  "language": "ru",
+  "reader": "uk",
+  "respelling": "штраф"
+ },
+ {
+  "transcription": "/ˈpro.fʲilʲ.nɨj/",
+  "language": "ru",
+  "reader": "uk",
+  "respelling": "ПРО-філь-ний"
+ },
+ {
+  "transcription": "/rəz.lɐ.ˈmatʲ/",
+  "language": "ru",
+  "reader": "uk",
+  "respelling": "раз-ла-МАТЬ"
+ },
+ {
+  "transcription": "/dɐ.ˈpros sprʲi.ˈstrasʲ.tʲi.jɪm/",
+  "language": "ru",
+  "reader": "uk",
+  "respelling": "да-ПРОС спрі-СТРАСЬ-ті-їм"
+ },
+ {
+  "transcription": "/prʲɪ.vəs.xɐ.ˈdʲi.tʲɪlʲ.stvə/",
+  "language": "ru",
+  "reader": "uk",
+  "respelling": "прі-вас-ха-ДІ-тіль-ства"
+ },
+ {
+  "transcription": "/nʲɪ.zɐ.ˈpʲat.nə.nɨj/",
+  "language": "ru",
+  "reader": "uk",
+  "respelling": "ні-за-ПЯТ-на-ний"
+ },
+ {
+  "transcription": "/ˈtrʲe.zvʲɪ.nʲːik/",
+  "language": "ru",
+  "reader": "uk",
+  "respelling": "ТРЄ-зві-нік"
+ },
+ {
+  "transcription": "/ɐ.ˈpo.rʲi.jə/",
+  "language": "ru",
+  "reader": "uk",
+  "respelling": "а-ПО-рі-я"
+ },
+ {
+  "transcription": "/ˈʂu.tɨr/",
+  "language": "ru",
+  "reader": "uk",
+  "respelling": "ШУ-тир"
+ },
+ {
+  "transcription": "/prə.vɐ.ˈmʲer.nɨj/",
+  "language": "ru",
+  "reader": "uk",
+  "respelling": "пра-ва-МЄР-ний"
+ },
+ {
+  "transcription": "/pə bɐlʲ.ˈʂo.mu ˈɕːo.tu/",
+  "language": "ru",
+  "reader": "uk",
+  "respelling": "па баль-ШО-му ЩО-ту"
+ },
+ {
+  "transcription": "/prə.vɐ.ˈdʲa.ɕːij/",
+  "language": "ru",
+  "reader": "uk",
+  "respelling": "пра-ва-ДЯ-щій"
+ },
+ {
+  "transcription": "/dɛpi.ˈlat͡sja/",
+  "language": "pl",
+  "reader": "uk",
+  "respelling": "депі-ЛАЦЯ"
+ },
+ {
+  "transcription": "/ˈubaf/",
+  "language": "pl",
+  "reader": "uk",
+  "respelling": "убаф"
+ },
+ {
+  "transcription": "/tɛr.rɔ.ˈrɨ.sta/",
+  "language": "pl",
+  "reader": "uk",
+  "respelling": "тер-ро-РИ-ста"
+ },
+ {
+  "transcription": "/pʂɛ.ˈbjɛʂka/",
+  "language": "pl",
+  "reader": "uk",
+  "respelling": "пше-БЄШКА"
+ },
+ {
+  "transcription": "/fɔtɔ.ˈradar/",
+  "language": "pl",
+  "reader": "uk",
+  "respelling": "фото-РАДАР"
+ },
+ {
+  "transcription": "/prɔ.ˈsumɛnt/",
+  "language": "pl",
+  "reader": "uk",
+  "respelling": "про-СУМЕНТ"
+ },
+ {
+  "transcription": "/na ˈratɨ/",
+  "language": "pl",
+  "reader": "uk",
+  "respelling": "на рати"
+ },
+ {
+  "transcription": "/ɔbrɔ.ˈɲɛɲɛ/",
+  "language": "pl",
+  "reader": "uk",
+  "respelling": "обро-НЄНЄ"
+ },
+ {
+  "transcription": "/ra.ˈpɔvɨ/",
+  "language": "pl",
+  "reader": "uk",
+  "respelling": "ра-ПОВИ"
+ },
+ {
+  "transcription": "/ˈvɨt͡ɕɔɲt͡ɕ/",
+  "language": "pl",
+  "reader": "uk",
+  "respelling": "вицьоньць"
+ },
+ {
+  "transcription": "/rɛ.ˈzɛrvat/",
+  "language": "pl",
+  "reader": "uk",
+  "respelling": "ре-ЗЕРВАТ"
+ },
+ {
+  "transcription": "/dɔ.ˈstatɲɔ/",
+  "language": "pl",
+  "reader": "uk",
+  "respelling": "до-СТАТНЬО"
+ },
+ {
+  "transcription": "/ˈmjɛʂt͡ʂux/",
+  "language": "pl",
+  "reader": "uk",
+  "respelling": "мєшчух"
+ },
+ {
+  "transcription": "/ˈtɨkfa/",
+  "language": "pl",
+  "reader": "uk",
+  "respelling": "тикфа"
+ },
+ {
+  "transcription": "/ˈfutərə(n)/",
+  "language": "nl",
+  "reader": "uk",
+  "respelling": "футерен"
+ },
+ {
+  "transcription": "/ˈkroːnjy.ˌweːl/",
+  "language": "nl",
+  "reader": "uk",
+  "respelling": "КРОНЙЮ-вел"
+ },
+ {
+  "transcription": "/ˈzaːk/",
+  "language": "nl",
+  "reader": "uk",
+  "respelling": "зак"
+ },
+ {
+  "transcription": "/ˈtutaːkələ(n)/",
+  "language": "nl",
+  "reader": "uk",
+  "respelling": "тутакелен"
+ },
+ {
+  "transcription": "/kɔŋ.ˈkaːf/",
+  "language": "nl",
+  "reader": "uk",
+  "respelling": "конг-КАФ"
+ },
+ {
+  "transcription": "/ˈsxɛtsbuk/",
+  "language": "nl",
+  "reader": "uk",
+  "respelling": "схецбук"
+ },
+ {
+  "transcription": "/ɔnt.ˈʋɛrp/",
+  "language": "nl",
+  "reader": "uk",
+  "respelling": "онт-ВЕРП"
+ },
+ {
+  "transcription": "/ɦøː.ˈrɪstis/",
+  "language": "nl",
+  "reader": "uk",
+  "respelling": "гьо-РИСТІС"
+ },
+ {
+  "transcription": "/ˈɔndər.ˌɑrm/",
+  "language": "nl",
+  "reader": "uk",
+  "respelling": "ОНДЕР-арм"
+ },
+ {
+  "transcription": "/ˌspeːʃaːli.ˈzeːrə(n)/",
+  "language": "nl",
+  "reader": "uk",
+  "respelling": "спешалі-ЗЕРЕН"
+ },
+ {
+  "transcription": "/ˈknɔkpɑr.ˌtɛi/",
+  "language": "nl",
+  "reader": "uk",
+  "respelling": "КНОКПАР-тей"
+ },
+ {
+  "transcription": "/aː.ˈkustis/",
+  "language": "nl",
+  "reader": "uk",
+  "respelling": "а-КУСТІС"
+ },
+ {
+  "transcription": "/ˈfrɔnt.ˌlini/",
+  "language": "nl",
+  "reader": "uk",
+  "respelling": "ФРОНТ-ліні"
+ },
+ {
+  "transcription": "/ˈkʋɑrtəl/",
+  "language": "nl",
+  "reader": "uk",
+  "respelling": "квартел"
+ },
+ {
+  "transcription": "/ˈhʉːs/",
+  "language": "sv",
+  "reader": "uk",
+  "respelling": "гус"
+ },
+ {
+  "transcription": "/ˈteː.vɛ/",
+  "language": "sv",
+  "reader": "uk",
+  "respelling": "ТЕ-ве"
+ },
+ {
+  "transcription": "/sta.ˈɧuːn/",
+  "language": "sv",
+  "reader": "uk",
+  "respelling": "ста-ХУН"
+ },
+ {
+  "transcription": "/ˌsoː ˈka.la.dɛ/",
+  "language": "sv",
+  "reader": "uk",
+  "respelling": "со КА-ла-де"
+ },
+ {
+  "transcription": "/ˈsiː.dʊr/",
+  "language": "sv",
+  "reader": "uk",
+  "respelling": "СІ-дур"
+ },
+ {
+  "transcription": "/fɛb.rɵ.ˈɑː.rɪ/",
+  "language": "sv",
+  "reader": "uk",
+  "respelling": "феб-ру-А-ри"
+ },
+ {
+  "transcription": "/ˈklɔ.kan/",
+  "language": "sv",
+  "reader": "uk",
+  "respelling": "КЛО-кан"
+ },
+ {
+  "transcription": "/rɛ.dak.ˈtœːr/",
+  "language": "sv",
+  "reader": "uk",
+  "respelling": "ре-дак-ТЬОР"
+ },
+ {
+  "transcription": "/ˈjɛm.ˌfœːr/",
+  "language": "sv",
+  "reader": "uk",
+  "respelling": "ЄМ-фьор"
+ },
+ {
+  "transcription": "/ˌfœː.rɛ ˈkrɪs.tɵs/",
+  "language": "sv",
+  "reader": "uk",
+  "respelling": "фьо-ре КРИС-тус"
+ },
+ {
+  "transcription": "/ˈɪŋ.klɵ.ˌsiː.vɛ/",
+  "language": "sv",
+  "reader": "uk",
+  "respelling": "ИНГ-клу-сі-ве"
+ },
+ {
+  "transcription": "/ˈmɛjl/",
+  "language": "sv",
+  "reader": "uk",
+  "respelling": "мейл"
+ },
+ {
+  "transcription": "/ˈrɛs.pɛk.ˌtiː.vɛ/",
+  "language": "sv",
+  "reader": "uk",
+  "respelling": "РЕС-пек-ті-ве"
+ },
+ {
+  "transcription": "/uː.ˈɛs/",
+  "language": "sv",
+  "reader": "uk",
+  "respelling": "у-ЕС"
+ },
+ {
+  "transcription": "/te.dʒe.me.ˈbe/",
+  "language": "tr",
+  "reader": "uk",
+  "respelling": "те-дже-ме-БЕ"
+ },
+ {
+  "transcription": "/te.be.me.ˈme/",
+  "language": "tr",
+  "reader": "uk",
+  "respelling": "те-бе-ме-МЕ"
+ },
+ {
+  "transcription": "/ˈhaː.laː/",
+  "language": "tr",
+  "reader": "uk",
+  "respelling": "ГА-ла"
+ },
+ {
+  "transcription": "/ˈzoɾ/",
+  "language": "tr",
+  "reader": "uk",
+  "respelling": "зор"
+ },
+ {
+  "transcription": "/ˈben/",
+  "language": "tr",
+  "reader": "uk",
+  "respelling": "бен"
+ },
+ {
+  "transcription": "/se.se.dʒe.ˈbe/",
+  "language": "tr",
+  "reader": "uk",
+  "respelling": "се-се-дже-БЕ"
+ },
+ {
+  "transcription": "/tʃo.ˈdʒuk/",
+  "language": "tr",
+  "reader": "uk",
+  "respelling": "чо-ДЖУК"
+ },
+ {
+  "transcription": "/di.vi.ˈdi/",
+  "language": "tr",
+  "reader": "uk",
+  "respelling": "ді-ві-ДІ"
+ },
+ {
+  "transcription": "/e.se.ˈmes/",
+  "language": "tr",
+  "reader": "uk",
+  "respelling": "е-се-МЕС"
+ },
+ {
+  "transcription": "/ˈmy/",
+  "language": "tr",
+  "reader": "uk",
+  "respelling": "мю"
+ },
+ {
+  "transcription": "/se.ɟe.ˈce/",
+  "language": "tr",
+  "reader": "uk",
+  "respelling": "се-ґе-КЕ"
+ },
+ {
+  "transcription": "/u.ˈnes.ko/",
+  "language": "tr",
+  "reader": "uk",
+  "respelling": "у-НЕС-ко"
+ },
+ {
+  "transcription": "/i.ˈban/",
+  "language": "tr",
+  "reader": "uk",
+  "respelling": "і-БАН"
+ },
+ {
+  "transcription": "/de.ˈmec/",
+  "language": "tr",
+  "reader": "uk",
+  "respelling": "де-МЕК"
+ },
+ {
+  "transcription": "/ʃɪ.ˈbuː.kə/",
+  "language": "en",
+  "reader": "uk",
+  "respelling": "ши-БУ-ке"
+ },
+ {
+  "transcription": "/kʁwa.ˈsɑ̃/",
+  "language": "fr",
+  "reader": "en",
+  "respelling": "krwah-SAHN"
+ },
+ {
+  "transcription": "/ˈtɕaj/",
+  "language": "ru",
+  "reader": "uk",
+  "respelling": "чай"
+ },
+ {
+  "transcription": "/ˈt͡ɕɛɕt͡ɕ/",
+  "language": "pl",
+  "reader": "uk",
+  "respelling": "цєсьць"
+ },
+ {
+  "transcription": "/ɟel.ˈmec/",
+  "language": "tr",
+  "reader": "en",
+  "respelling": "ghel-MEK"
+ },
+ {
+  "transcription": "/ˈnaɪt/",
+  "language": "en",
+  "reader": "uk",
+  "respelling": "найт"
+ },
+ {
+  "transcription": "/pɐ.ˈtrʲe.sKʲɪ/",
+  "language": "ru",
+  "reader": "en",
+  "respelling": null
+ },
+ {
+  "transcription": "/ˈzon ø.ˈʁo/",
+  "language": "fr",
+  "reader": "en",
+  "respelling": "zohn ur-ROH"
+ },
+ {
+  "transcription": "/ˈmɑuntə(n).ˌbɑi.kər/",
+  "language": "nl",
+  "reader": "en",
+  "respelling": "MOUNTUHN-by-kuhr"
+ },
+ {
+  "transcription": "/o.mi.ˈsɐ̃w/",
+  "language": "pt",
+  "reader": "en",
+  "respelling": "oh-mee-SOUN"
+ },
+ {
+  "transcription": "/o.mi.ˈsɐ̃w/",
+  "language": "pt",
+  "reader": "uk",
+  "respelling": "о-мі-САУН"
+ }
+]

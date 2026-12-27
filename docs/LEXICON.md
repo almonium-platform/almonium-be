@@ -539,6 +539,48 @@ Luna skipped the pronouns and articles in the English passage. A reviewer asked 
 uncertain decisions and gaps never saw those skips. Requalify any new model against ordinary
 word coverage, separated expressions and missing-entry and missing-sense cases.
 
+## How a word is said: what leads, and the respelling (27 December 2026)
+
+Two things reach a client beside each transcription, so that a reader who does not read the phonetic alphabet is
+not left with `/ʃɪ.ˈbuː.kə/` alone.
+
+**What tells a learner how a word of the language is said.** The Discover sheet carries `pronunciationGuide`, one of:
+
+| value | what the client leads with | languages |
+|---|---|---|
+| `transcription` | the transcription | English, German, French, Portuguese, Dutch, Swedish |
+| `stress` | the word with its stress marked (a reading's `reading`: рука́, àncora); the transcription is one tap away | Ukrainian, Russian, Italian |
+| `spelling` | the spelling itself; the transcription is one tap away | Spanish, Polish, Turkish, Korean |
+| `reading` | the reading in the language's own phonetic script (kana, pinyin) | Japanese, Chinese |
+
+The backend keeps no list of languages for this. The table is the writers' (`prompting.PRONUNCIATION_GUIDE` in the
+studio, where the same values decide whether a listed form is written with a transcription), the dictionary
+service names the value in every answer (`LexiconEntryResponse.pronunciationGuide`), and the sheet passes it on.
+It is null when no lexicon entry stands behind the sheet.
+
+**The respelling.** Each pronunciation on the sheet carries `respelling`: its transcription written out in the
+letters of the reader's language (the sheet's `translationLanguage`), syllables parted by hyphens and the stressed
+one in capitals: *shih-BOO-kuh* for an English reader, *ши-БУ-ке* for a Ukrainian one. `Respelling` makes it by
+rule when the sheet is built; nothing is stored and no entry holds it. A syllable is read sound by sound, the
+longest sound the table names first. The tables are `src/main/resources/respelling/<reader>.json` (English and
+Ukrainian so far); their header says how a value is read (`alone`, `final`, `vowel`, `other`, `in`, `joins`).
+There is no respelling for a reader whose language has no table, for a word of the reader's own language, or for
+a transcription with a sound the table does not name (2 of some 500,000 distinct transcriptions on the day it was built,
+both writer's slips).
+
+A respelling is an approximation and the transcription stays the exact form: English letters cannot say /x/ or
+/y/, so *Sprache* is *SHPRAH-khuh* and *Mühe* is *MUE-uh*.
+
+How the tables were checked: a second model (GPT-6.2) was shown only the respelled words, 396 for each reader
+across eleven languages, twice, and wrote down how a reader would say them; its transcription was compared with
+the entry's. The stress came back right in about 98%. The first round found letters that English spelling habits
+misread, and those were changed: *er* was read as in *her* (now *ehr*), *ge* as in *gem* (now *ghe*), *sown* for
+Portuguese *-ão* as in *grown* (now *soun*). What remains is what the letters cannot say: *kh* read as *k*, *ue*
+as *yoo*, a Ukrainian *е* for the English schwa. `RespellingTest` holds the rule to 319 real transcriptions.
+
+A new reader language is one more table and its name in `Respelling.READERS`; have a second model read its
+respellings blind before it ships.
+
 ## Follow-ups from the schema 4 assessment
 
 These proposals reuse entries written with prompts v4.10 and v4.11. Neither learning feature requires regenerating the dictionary.

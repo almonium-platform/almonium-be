@@ -15,7 +15,10 @@ import java.util.List;
  * is as far as can be told: one not written yet, a name, a misspelling with the entries spelled nearly like it. The
  * old provider's senses, when it has any, stand beside it. {@code wanted} is set beside a miss of a word not written
  * yet: the dictionary was asked to write its entry, and this is how that stands. A client that sees it waiting looks
- * the word up again until the entry is there.
+ * the word up again until the entry is there. {@code pronunciationGuide} is what tells a learner how a word of
+ * {@code language} is said, as the dictionary names it: {@code transcription}, {@code stress} (the word with its
+ * stress marked is enough), {@code spelling} or {@code reading} (kana, pinyin). A client leads with what it names
+ * and keeps the transcription one tap away; null when no lexicon entry stands behind the sheet.
  */
 public record DiscoverLookupResponse(
         String entry,
@@ -32,7 +35,43 @@ public record DiscoverLookupResponse(
         List<Language> availableLanguages,
         boolean scriptMismatch,
         LexiconMiss miss,
-        Wanted wanted) {
+        Wanted wanted,
+        String pronunciationGuide) {
+
+    public DiscoverLookupResponse(
+            String entry,
+            String sourceContext,
+            Language language,
+            Language translationLanguage,
+            String provider,
+            DiscoverFrequencyResponse frequency,
+            List<DiscoverSenseResponse> senses,
+            List<DiscoverPronunciationResponse> pronunciations,
+            List<DiscoverHomophoneResponse> homophones,
+            List<DiscoverLexemeResponse> lexemes,
+            Language requestedLanguage,
+            List<Language> availableLanguages,
+            boolean scriptMismatch,
+            LexiconMiss miss,
+            Wanted wanted) {
+        this(
+                entry,
+                sourceContext,
+                language,
+                translationLanguage,
+                provider,
+                frequency,
+                senses,
+                pronunciations,
+                homophones,
+                lexemes,
+                requestedLanguage,
+                availableLanguages,
+                scriptMismatch,
+                miss,
+                wanted,
+                null);
+    }
 
     public DiscoverLookupResponse(
             String entry,
@@ -83,7 +122,8 @@ public record DiscoverLookupResponse(
                 availableLanguages,
                 scriptMismatch,
                 miss,
-                wanted);
+                wanted,
+                pronunciationGuide);
     }
 
     /** A sheet no lexicon entry stands behind. */

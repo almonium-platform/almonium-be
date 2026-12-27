@@ -275,7 +275,7 @@ class DiscoverLookupServiceTest {
         LexemeView verb = lexeme(
                 "bloke", "VERB", List.of(pronunciation(null, "en-GB", 1, "/bləʊk/", List.of())), List.of(boyfriend));
         when(dictionary.lookup("en", "bloke"))
-                .thenReturn(Optional.of(new LexiconEntryResponse("en", "bloke", List.of(noun, verb))));
+                .thenReturn(Optional.of(new LexiconEntryResponse("en", "bloke", List.of(noun, verb), "transcription")));
         when(frequencyService.getFrequency(Language.EN, "bloke")).thenReturn(Optional.of(40));
 
         var result = service.lookup("bloke", "A nice bloke.", Language.EN, Language.UK);
@@ -304,23 +304,29 @@ class DiscoverLookupServiceTest {
         assertThat(withoutSegments(result.pronunciations()))
                 .containsExactly(
                         new DiscoverPronunciationResponse(
-                                "en-GB",
-                                "/ˈbləʊk/",
-                                null,
-                                "/public/lexicon/clips/" + verifiedClip,
-                                "verified",
-                                null,
-                                List.of(1)),
-                        new DiscoverPronunciationResponse("en-GB", "/bləʊk/", null, null, null, null, List.of(2)),
-                        new DiscoverPronunciationResponse("en-US", "/ˈbloʊk/", null, null, null, null, List.of(1)),
+                                        "en-GB",
+                                        "/ˈbləʊk/",
+                                        null,
+                                        "/public/lexicon/clips/" + verifiedClip,
+                                        "verified",
+                                        null,
+                                        List.of(1))
+                                .withRespelling("блоук"),
+                        new DiscoverPronunciationResponse("en-GB", "/bləʊk/", null, null, null, null, List.of(2))
+                                .withRespelling("блоук"),
+                        new DiscoverPronunciationResponse("en-US", "/ˈbloʊk/", null, null, null, null, List.of(1))
+                                .withRespelling("блоук"),
                         new DiscoverPronunciationResponse(
-                                "en-US",
-                                "/ˈblɔʊk/",
-                                null,
-                                "/public/lexicon/clips/" + doubtfulClip,
-                                "unverified",
-                                null,
-                                List.of(1)));
+                                        "en-US",
+                                        "/ˈblɔʊk/",
+                                        null,
+                                        "/public/lexicon/clips/" + doubtfulClip,
+                                        "unverified",
+                                        null,
+                                        List.of(1))
+                                .withRespelling("блоук"));
+        // what tells a learner how an English word is said is the dictionary's to say, and reaches the sheet
+        assertThat(result.pronunciationGuide()).isEqualTo("transcription");
         verify(languageProcessor, never()).translate(anyString(), any(), any());
         verify(lookupRecorder).record("bloke", Language.EN, Language.UK, AnsweredBy.LEXICON, null);
     }
@@ -358,15 +364,16 @@ class DiscoverLookupServiceTest {
         assertThat(withoutSegments(result.pronunciations()))
                 .containsExactly(
                         new DiscoverPronunciationResponse(
-                                "en-GB",
-                                "/ˈklɪə/",
-                                null,
-                                "/public/lexicon/clips/" + verifiedClip,
-                                "verified",
-                                null,
-                                List.of(1, 2, 3)),
-                        new DiscoverPronunciationResponse(
-                                "en-US", "/ˈklɪɹ/", null, null, null, null, List.of(1, 2, 3)));
+                                        "en-GB",
+                                        "/ˈklɪə/",
+                                        null,
+                                        "/public/lexicon/clips/" + verifiedClip,
+                                        "verified",
+                                        null,
+                                        List.of(1, 2, 3))
+                                .withRespelling("кліе"),
+                        new DiscoverPronunciationResponse("en-US", "/ˈklɪɹ/", null, null, null, null, List.of(1, 2, 3))
+                                .withRespelling("клир"));
         assertThat(result.pronunciations().get(0).segments())
                 .containsExactly(
                         new IpaSegmentResponse("/ˈklɪ", false),

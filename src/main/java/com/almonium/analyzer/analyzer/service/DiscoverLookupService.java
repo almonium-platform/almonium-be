@@ -4,6 +4,7 @@ import com.almonium.analyzer.analyzer.dto.DiscoverFrequencyResponse;
 import com.almonium.analyzer.analyzer.dto.DiscoverLookupResponse;
 import com.almonium.analyzer.analyzer.dto.DiscoverSenseResponse;
 import com.almonium.analyzer.analyzer.mapper.DiscoverLexiconMapper;
+import com.almonium.analyzer.analyzer.mapper.Respelling;
 import com.almonium.analyzer.analyzer.repository.DiscoverLookupLog.AnsweredBy;
 import com.almonium.analyzer.analyzer.service.DiscoverMemberLanguages.MemberLanguages;
 import com.almonium.analyzer.translator.dto.DefinitionDto;
@@ -317,6 +318,11 @@ public class DiscoverLookupService {
                                     && DiscoverLexiconMapper.sameSound(own, reading));
             if (!told) readings.add(reading);
         }
+        // for a reader who does not read the phonetic alphabet: each transcription in the letters of their language
+        var respelled = readings.stream()
+                .map(reading ->
+                        reading.withRespelling(Respelling.of(reading.ipa(), code(language), code(translationLanguage))))
+                .toList();
         var sheet = new DiscoverLookupResponse(
                 entry,
                 context,
@@ -325,14 +331,15 @@ public class DiscoverLookupService {
                 DiscoverLexiconMapper.PROVIDER,
                 frequency,
                 senses,
-                List.copyOf(readings),
+                respelled,
                 lexiconMapper.toHomophones(found),
                 lexiconMapper.toLexemes(found),
                 requestedLanguage,
                 availableLanguages,
                 false,
                 null,
-                null);
+                null,
+                found.pronunciationGuide());
         UUID preferred = senseId != null ? senseId : match.sense();
         return preferred == null ? sheet : sheet.preferSense(preferred);
     }
