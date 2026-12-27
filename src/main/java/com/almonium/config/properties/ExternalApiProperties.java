@@ -48,9 +48,6 @@ public class ExternalApiProperties {
         String wordnik;
 
         @NotBlank
-        String yandex;
-
-        @NotBlank
         String words;
     }
 }

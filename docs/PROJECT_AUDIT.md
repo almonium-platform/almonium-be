@@ -170,7 +170,7 @@ External systems visible in the code/dependencies include:
 
 - Paddle Billing for plans, checkout, subscriptions, the customer portal, and webhooks;
 - Google Translate and Text-to-Speech;
-- Yandex dictionary/translation;
+- ngrams.dev word frequency;
 - Free Dictionary and Urban Dictionary;
 - Firebase push notifications;
 - Stream Chat;

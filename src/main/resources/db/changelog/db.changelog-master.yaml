@@ -253,3 +253,5 @@ databaseChangeLog:
       file: db/changelog/changes/patches/20261227-author-profiles.yaml
   - include:
       file: db/changelog/changes/patches/20261227-cover-image-version.yaml
+  - include:
+      file: db/changelog/changes/patches/20261227-retire-dictionary-provider.yaml

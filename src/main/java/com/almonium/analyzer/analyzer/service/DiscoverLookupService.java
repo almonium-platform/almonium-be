@@ -2,13 +2,10 @@ package com.almonium.analyzer.analyzer.service;
 
 import com.almonium.analyzer.analyzer.dto.DiscoverFrequencyResponse;
 import com.almonium.analyzer.analyzer.dto.DiscoverLookupResponse;
-import com.almonium.analyzer.analyzer.dto.DiscoverSenseResponse;
 import com.almonium.analyzer.analyzer.mapper.DiscoverLexiconMapper;
 import com.almonium.analyzer.analyzer.mapper.Respelling;
 import com.almonium.analyzer.analyzer.repository.DiscoverLookupLog.AnsweredBy;
 import com.almonium.analyzer.analyzer.service.DiscoverMemberLanguages.MemberLanguages;
-import com.almonium.analyzer.translator.dto.DefinitionDto;
-import com.almonium.analyzer.translator.dto.TranslationCardDto;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.learning.lexicon.door.Dictionary;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse;
@@ -17,7 +14,6 @@ import com.almonium.learning.lexicon.dto.response.Wanted;
 import com.almonium.learning.lexicon.model.enums.WantedState;
 import java.time.Duration;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
@@ -30,8 +26,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 /**
- * Builds the Discover sheet for a word. The lexicon is asked first: when it has the word, its lexemes make the
- * sheet and the old translation provider is not called; otherwise the provider answers as before. When a standalone
+ * Discover gets meanings only from our dictionary. When a standalone
  * lookup (no sentence context) misses the requested language altogether, the lexicon is checked across other languages
  * so a reader who forgot which language profile was active still gets their entry or a clear explanation instead of a
  * dead end. A sheet the lexicon stands behind in no language says what the word is, as far as the index of spellings
@@ -41,7 +36,6 @@ import org.springframework.stereotype.Service;
 @Service
 @RequiredArgsConstructor
 public class DiscoverLookupService {
-    private final LanguageProcessor languageProcessor;
     private final FrequencyService frequencyService;
     private final Dictionary dictionary;
     private final DiscoverLexiconMapper lexiconMapper;
@@ -89,8 +83,6 @@ public class DiscoverLookupService {
         boolean scriptMatches = LanguageScripts.matches(language, entry);
 
         DiscoverFrequencyResponse frequency = null;
-        TranslationCardDto translation = null;
-        List<DiscoverSenseResponse> senses = List.of();
 
         LexiconMiss miss = null;
         Wanted wanted = null;
@@ -118,27 +110,6 @@ public class DiscoverLookupService {
                 wanted = want(entry, language, miss);
             }
             frequency = frequencyResponse(entry, language);
-            translation = lookupTranslation(entry, language, translationLanguage);
-            senses = mapSenses(entry, translation);
-            if (!senses.isEmpty()) {
-                lookupRecorder.record(entry, language, translationLanguage, AnsweredBy.PROVIDER, miss);
-                return new DiscoverLookupResponse(
-                        entry,
-                        context,
-                        language,
-                        translationLanguage,
-                        translation == null ? null : translation.getProvider(),
-                        frequency,
-                        senses,
-                        List.of(),
-                        List.of(),
-                        List.of(),
-                        redirectedFrom,
-                        otherLanguages,
-                        false,
-                        miss,
-                        wanted);
-            }
         }
 
         if (context == null && redirectedFrom == null && (miss == null || miss.generation() == null)) {
@@ -157,9 +128,9 @@ public class DiscoverLookupService {
                 context,
                 language,
                 translationLanguage,
-                translation == null ? null : translation.getProvider(),
+                null,
                 frequency,
-                senses,
+                List.of(),
                 List.of(),
                 List.of(),
                 List.of(),
@@ -382,19 +353,6 @@ public class DiscoverLookupService {
                 : new DiscoverFrequencyResponse(score, frequencyBand(score), frequencyProvenance(language));
     }
 
-    private TranslationCardDto lookupTranslation(String entry, Language language, Language translationLanguage) {
-        try {
-            return languageProcessor.translate(entry, language, translationLanguage);
-        } catch (RuntimeException exception) {
-            log.warn(
-                    "Discover translation unavailable for {} in {}: {}",
-                    loggable(entry),
-                    language,
-                    exception.getMessage());
-            return null;
-        }
-    }
-
     private Integer lookupFrequency(String entry, Language language) {
         try {
             return frequencyService.getFrequency(language, entry).orElse(null);
@@ -411,36 +369,6 @@ public class DiscoverLookupService {
     /** The entry is typed by the visitor; a line break in it must not forge a second log line. */
     private static String loggable(String entry) {
         return entry.replaceAll("[\\r\\n]", " ");
-    }
-
-    private List<DiscoverSenseResponse> mapSenses(String entry, TranslationCardDto translation) {
-        if (translation == null || translation.getDefinitions() == null) {
-            return List.of();
-        }
-        DefinitionDto[] definitions = translation.getDefinitions();
-        return java.util.stream.IntStream.range(0, definitions.length)
-                .mapToObj(index -> mapSense(entry, index, definitions[index]))
-                .toList();
-    }
-
-    private DiscoverSenseResponse mapSense(String entry, int index, DefinitionDto definition) {
-        List<String> translations = definition.getTranslations() == null
-                ? List.of()
-                : Arrays.stream(definition.getTranslations())
-                        .map(com.almonium.analyzer.translator.dto.TranslationDto::getText)
-                        .filter(text -> text != null && !text.isBlank())
-                        .distinct()
-                        .toList();
-        return new DiscoverSenseResponse(
-                index + 1,
-                null,
-                definition.getText() == null || definition.getText().isBlank() ? entry : definition.getText(),
-                definition.getPos(),
-                definition.getTranscription(),
-                translations,
-                null,
-                null,
-                List.of());
     }
 
     private String normalizeRequired(String value) {

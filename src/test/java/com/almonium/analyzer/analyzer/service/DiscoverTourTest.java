@@ -50,7 +50,6 @@ class DiscoverTourTest {
         var languages = mock(DiscoverMemberLanguages.class);
         when(languages.current()).thenReturn(DiscoverMemberLanguages.MemberLanguages.GUEST);
         var lookup = new DiscoverLookupService(
-                mock(LanguageProcessor.class),
                 frequency,
                 dictionary,
                 new DiscoverLexiconMapper(),

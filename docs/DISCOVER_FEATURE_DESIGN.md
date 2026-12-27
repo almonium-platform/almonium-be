@@ -10,18 +10,18 @@ The sheet has to answer five questions fast, in this order: what does it mean he
 
 | Surface | Today | Route |
 | --- | --- | --- |
-| Backend | Public lookup: lexicon first, provider senses as the fallback, ngrams.dev frequency band either way; no cache | `GET /public/discover/lookup/{lang}/{translationLang}` |
+| Backend | Public lookup: Almonium lexicon for meanings, ngrams.dev for frequency | `GET /public/discover/lookup/{lang}/{translationLang}` |
 | Web (Angular) | One client-rendered page; sentence paste, token sheet, Keep to `POST /cards`, Reader "Look up" hand-off | `/discover` |
 | Mobile (Expo) | Same lookup DTO, one dynamic screen | `app/d/[id].tsx` |
 | Audio | Authenticated, uncached, `no-store` Google TTS endpoint, unused by Discover | `GET /lang/words/{text}/audio/{lang}` |
 
 ### The lookup reads the lexicon first (2026-10-18)
 
-The public lookup resolves the entry through `LexiconLookupService` by headword, lemma or form before it asks any translation provider. When the lexicon has the word, the sheet is built from its lexemes and `provider` is `lexicon`: the senses are numbered across lexemes in order and each carries the lexeme's `headword`, `partOfSpeech`, the IPA of its first headword-level pronunciation as `transcription`, the glosses in the translation language as `translations` (exact ones first), plus the new `definition`, `cefr` and `examples` (`{text, translation}`, the translation being the one in the translation language or null). The response also gains `pronunciations`, one `{variety, ipa, clipUrl, clipStatus}` per headword-level pronunciation ordered by variety then rank, where `clipUrl` is the API-relative `/public/lexicon/clips/{id}` of the best clip (verified before unverified) or null, so Listen plays the lexicon's clip without a TTS call. When the lexicon has nothing, the old provider path answers exactly as before, with the new fields null or empty; the frequency band comes from ngrams.dev in both cases. The route stays public and looks at no user.
+The public lookup resolves the entry through `LexiconLookupService` by headword, lemma or form. When the lexicon has the word, the sheet is built from its lexemes and `provider` is `lexicon`: the senses are numbered across lexemes in order and each carries the lexeme's `headword`, `partOfSpeech`, the IPA of its first headword-level pronunciation as `transcription`, the glosses in the translation language as `translations` (exact ones first), plus the new `definition`, `cefr` and `examples` (`{text, translation}`, the translation being the one in the translation language or null). The response also gains `pronunciations`, one `{variety, ipa, clipUrl, clipStatus}` per headword-level pronunciation ordered by variety then rank, where `clipUrl` is the API-relative `/public/lexicon/clips/{id}` of the best clip (verified before unverified) or null, so Listen plays the lexicon's clip without a TTS call. On a miss, the sheet has no senses and a null provider. The frequency band comes from ngrams.dev in either case. The legacy /lang/translate endpoint has been retired.
 
 ### The sheet says what a word with no entry is (2026-12-03)
 
-Before an entry is given up on, the lookup tries the word without its accents and with a plain apostrophe (*cafe* opens *café*), then asks `lexicon.spelling`, Wiktionary's verdict on every spelling of the language, whether it is a form of words the lexicon has (*walked* opens *walk*). When there is still no entry the response carries `miss`: `{kind, word, suggestions}`, with `kind` one of `NOT_WRITTEN` (a word, or a form of one, that has no entry yet; `word` is the word to write), `NAME`, `SHORTENED_OR_MISSPELLED`, `FRAGMENT` and `UNKNOWN`, and `suggestions` up to three entries spelled nearly like it, in the entries endpoint's suggestion shape. `miss` is null whenever an entry was shown, and when the word is in another script than the language's. The provider's senses are still returned beside it when the provider has any, and the web sheet shows them under a line saying the entry is not written yet. A text of the form "X or Y" that is `NOT_WRITTEN` (*more or less*) is shown as the expression it is and not as two words compared. A client that meets a `kind` it does not know treats it as `UNKNOWN`. The rules, the table and its loader are in `docs/LEXICON.md`, "When the dictionary has no entry"; the next two steps (the entry written while the reader waits, a cheap model for spellings Wiktionary does not know) are not built.
+Before an entry is given up on, the lookup tries the word without its accents and with a plain apostrophe (*cafe* opens *café*), then asks `lexicon.spelling`, Wiktionary's verdict on every spelling of the language, whether it is a form of words the lexicon has (*walked* opens *walk*). When there is still no entry the response carries `miss`: `{kind, word, suggestions}`, with `kind` one of `NOT_WRITTEN` (a word, or a form of one, that has no entry yet; `word` is the word to write), `NAME`, `SHORTENED_OR_MISSPELLED`, `FRAGMENT` and `UNKNOWN`, and `suggestions` up to three entries spelled nearly like it, in the entries endpoint's suggestion shape. `miss` is null whenever an entry was shown, and when the word is in another script than the language's. The sheet shows the explanation and any suggestions. A text of the form "X or Y" that is `NOT_WRITTEN` (*more or less*) is shown as the expression it is and not as two words compared. A client that meets a `kind` it does not know treats it as `UNKNOWN`. The rules, the table and its loader are in `docs/LEXICON.md`, "When the dictionary has no entry"; the next two steps (the entry written while the reader waits, a cheap model for spellings Wiktionary does not know) are not built.
 
 ### Discover lookup demand (2026-12-23)
 
@@ -32,8 +32,8 @@ jobs without a web request and identifiable crawler agents are excluded. Normali
 lowercase and NFC, skipping inputs over 100 Unicode code points. No sentence context is logged.
 A logging failure leaves the sheet usable.
 
-`answered_by` distinguishes dictionary, provider and empty results. A provider answer still
-counts as a dictionary miss. Keep the dictionary's `miss_kind`, `generation` and proposed
+`answered_by` distinguishes dictionary and empty results. Historical provider answers
+count as dictionary misses. Keep the dictionary's `miss_kind`, `generation` and proposed
 `headword` independently. A spelling suggestion does not confirm a correction. An unavailable
 explanation is separate from an explicit UNKNOWN. The dictionary also reports whether the
 spelling appears in autocomplete. An indexed word with no spelling analysis counts as index_only
@@ -68,7 +68,7 @@ The pieces Discover needs are mostly present but disconnected: a lookup endpoint
 
 | Area | What is there | Where | Gap for Discover |
 | --- | --- | --- | --- |
-| Lookup | Provider senses (Yandex/Google via `LanguageProcessor`), ngrams.dev relative frequency scaled to 0–100 for EN, DE, RU | `analyzer/analyzer` | Nothing persisted; every visitor pays the provider call again |
+| Lookup | Almonium dictionary, ngrams.dev relative frequency scaled to 0–100 for EN, DE, RU | `analyzer/analyzer` | Records lookup demand as described above |
 | TTS | Google Cloud TTS client, MP3, `NEUTRAL` gender, no voice name, no speaking rate, synchronous per request | `GoogleTranslationServiceImpl`, `GoogleCloudConfig` | No cache, no slow variant, no voice pinning, response marked `no-store` |
 | Audio endpoint | Authenticated, text in the path, attachment disposition | `LangController.bulkPronounce` | Not public, not cacheable, not called by any Discover client |
 | Learning item | `entry`, `selectedSense` (text), intents incl. `PRONOUNCE`, source context | `card/core` `LearningItem` | No sense FK, no canonical entry |

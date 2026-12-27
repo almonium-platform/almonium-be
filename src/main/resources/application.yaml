@@ -242,7 +242,6 @@ external.api:
     urban: ${RAPID_API_KEY}
     words: ${RAPID_API_KEY}
     wordnik: ${WORDNIK_KEY}
-    yandex: ${YANDEX_KEY}
 
 # Cover art: period illustrations from Wikimedia Commons, filtered by a licence rule here and picked by a vision
 # model. The pick is made on the owner's plan by the studio (./plan-manage choose_covers) through /internal/covers. Setting

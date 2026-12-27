@@ -15,9 +15,6 @@ import com.almonium.analyzer.analyzer.dto.IpaSegmentResponse;
 import com.almonium.analyzer.analyzer.mapper.DiscoverLexiconMapper;
 import com.almonium.analyzer.analyzer.repository.DiscoverLookupLog.AnsweredBy;
 import com.almonium.analyzer.analyzer.service.DiscoverMemberLanguages.MemberLanguages;
-import com.almonium.analyzer.translator.dto.DefinitionDto;
-import com.almonium.analyzer.translator.dto.TranslationCardDto;
-import com.almonium.analyzer.translator.dto.TranslationDto;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.learning.lexicon.door.Dictionary;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse;
@@ -50,9 +47,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 @ExtendWith(MockitoExtension.class)
 class DiscoverLookupServiceTest {
     @Mock
-    LanguageProcessor languageProcessor;
-
-    @Mock
     FrequencyService frequencyService;
 
     @Mock
@@ -72,13 +66,7 @@ class DiscoverLookupServiceTest {
     @BeforeEach
     void setUp() {
         service = new DiscoverLookupService(
-                languageProcessor,
-                frequencyService,
-                dictionary,
-                new DiscoverLexiconMapper(),
-                lookupRecorder,
-                memberLanguages,
-                entryWait);
+                frequencyService, dictionary, new DiscoverLexiconMapper(), lookupRecorder, memberLanguages, entryWait);
     }
 
     @Test
@@ -107,48 +95,25 @@ class DiscoverLookupServiceTest {
     }
 
     @Test
-    void returnsStructuredSensesFrequencyEvidenceAndContext() {
-        TranslationCardDto translation = TranslationCardDto.builder()
-                .provider("dictionary")
-                .definitions(new DefinitionDto[] {
-                    DefinitionDto.builder()
-                            .text("die Ausgabe")
-                            .pos("noun")
-                            .transcription("aʊsɡaːbə")
-                            .translations(new TranslationDto[] {
-                                TranslationDto.builder().text("edition").build(),
-                                TranslationDto.builder().text("issue").build()
-                            })
-                            .build()
-                })
-                .build();
+    void missingEntryPreservesFrequencyAndContextWithoutExternalMeanings() {
         when(dictionary.lookup("de", "Ausgabe")).thenReturn(Optional.empty());
-        when(languageProcessor.translate("Ausgabe", Language.DE, Language.EN)).thenReturn(translation);
         when(frequencyService.getFrequency(Language.DE, "Ausgabe")).thenReturn(Optional.of(64));
 
         var result = service.lookup("  Ausgabe  ", " Die zweite Ausgabe erschien. ", Language.DE, Language.EN);
 
         assertThat(result.entry()).isEqualTo("Ausgabe");
         assertThat(result.sourceContext()).isEqualTo("Die zweite Ausgabe erschien.");
-        assertThat(result.provider()).isEqualTo("dictionary");
-        verify(lookupRecorder).record("Ausgabe", Language.DE, Language.EN, AnsweredBy.PROVIDER, null);
+        assertThat(result.provider()).isNull();
+        assertThat(result.senses()).isEmpty();
+        verify(lookupRecorder).record("Ausgabe", Language.DE, Language.EN, AnsweredBy.NOTHING, null);
         assertThat(result.frequency().band()).isEqualTo("Common in books");
         assertThat(result.frequency().provenance()).contains("ngrams.dev", "ger corpus");
         assertThat(result.pronunciations()).isEmpty();
-        assertThat(result.senses()).singleElement().satisfies(sense -> {
-            assertThat(sense.index()).isEqualTo(1);
-            assertThat(sense.translations()).containsExactly("edition", "issue");
-            assertThat(sense.definition()).isNull();
-            assertThat(sense.cefr()).isNull();
-            assertThat(sense.examples()).isEmpty();
-        });
     }
 
     @Test
-    void degradesToAnEmptySheetWhenExternalProvidersAreUnavailable() {
+    void degradesToAnEmptySheetWhenFrequencyIsUnavailable() {
         when(dictionary.lookup("de", "Ausgabe")).thenReturn(Optional.empty());
-        when(languageProcessor.translate("Ausgabe", Language.DE, Language.EN))
-                .thenThrow(new IllegalStateException("translator unavailable"));
         when(frequencyService.getFrequency(Language.DE, "Ausgabe"))
                 .thenThrow(new IllegalStateException("ngrams unavailable"));
 
@@ -178,7 +143,7 @@ class DiscoverLookupServiceTest {
     }
 
     @Test
-    void queuesAnApprovedEntryBeforeFetchingFrequencyAndTranslation() {
+    void queuesAnApprovedEntryBeforeFetchingFrequency() {
         LexiconMiss unwritten =
                 new LexiconMiss(LexiconMissKind.NOT_WRITTEN, "flânerie", List.of(), LexiconMiss.Generation.APPROVED);
         when(dictionary.lookup("fr", "flâneries")).thenReturn(Optional.empty());
@@ -190,10 +155,9 @@ class DiscoverLookupServiceTest {
         assertThat(result.miss()).isEqualTo(unwritten);
         assertThat(result.wanted()).isEqualTo(new Wanted("flânerie", WantedState.QUEUED));
         verify(lookupRecorder).record("flâneries", Language.FR, Language.EN, AnsweredBy.NOTHING, unwritten);
-        var order = inOrder(dictionary, frequencyService, languageProcessor);
+        var order = inOrder(dictionary, frequencyService);
         order.verify(dictionary).want("fr", "flâneries");
         order.verify(frequencyService).getFrequency(Language.FR, "flâneries");
-        order.verify(languageProcessor).translate("flâneries", Language.FR, Language.EN);
     }
 
     @Test
@@ -268,7 +232,7 @@ class DiscoverLookupServiceTest {
     }
 
     @Test
-    void servesTheLexiconWhenItHasTheWordAndLeavesTheProviderAlone() {
+    void servesMeaningsFromTheLexicon() {
         UUID verifiedClip = UUID.randomUUID();
         UUID doubtfulClip = UUID.randomUUID();
         UUID pluralForm = UUID.randomUUID();
@@ -352,7 +316,6 @@ class DiscoverLookupServiceTest {
                                 .withRespelling("блоук"));
         // what tells a learner how an English word is said is the dictionary's to say, and reaches the sheet
         assertThat(result.pronunciationGuide()).isEqualTo("transcription");
-        verify(languageProcessor, never()).translate(anyString(), any(), any());
         verify(lookupRecorder).record("bloke", Language.EN, Language.UK, AnsweredBy.LEXICON, null);
     }
 
@@ -1005,7 +968,6 @@ class DiscoverLookupServiceTest {
         assertThat(result.senses()).isEmpty();
         assertThat(result.scriptMismatch()).isTrue();
         verify(dictionary, never()).lookup(anyString(), anyString());
-        verify(languageProcessor, never()).translate(anyString(), any(), any());
         verify(frequencyService, never()).getFrequency(any(), anyString());
         verify(lookupRecorder, never()).record(anyString(), any(), any(), any(), any());
     }

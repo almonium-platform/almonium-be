@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261227-retire-dictionary-provider
+      author: almonium
+      changes:
+        - sql: |
+            delete from lang_pair_translator_mapping
+            where translator_id in (select id from translator where name = 'YANDEX');
+            delete from translator where name = 'YANDEX';

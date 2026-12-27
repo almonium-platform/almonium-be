@@ -6,14 +6,14 @@ import com.almonium.learning.lexicon.dto.response.Wanted;
 import java.util.List;
 
 /**
- * The Discover sheet for one word. {@code provider} is {@code lexicon} when the lexicon had the word, otherwise the
- * old translation provider's name; {@code pronunciations}, {@code homophones} and {@code lexemes} (the words the
+ * The Discover sheet for one word. {@code provider} is {@code lexicon} when the lexicon had the word, otherwise
+ * {@code null}. {@code pronunciations}, {@code homophones} and {@code lexemes} (the words the
  * senses belong to) are empty in the latter case. When a standalone lookup misses {@code requestedLanguage} and hits
  * another language the reader can open, {@code language} is the matched language and {@code requestedLanguage} names
  * the one originally asked for; {@code availableLanguages} lists other lexicon languages that also hold the word.
  * {@code miss} is set when the lexicon has no entry for the word in the language asked for, and says what the word
- * is as far as can be told: one not written yet, a name, a misspelling with the entries spelled nearly like it. The
- * old provider's senses, when it has any, stand beside it. {@code wanted} is set beside a miss of a word not written
+ * is as far as can be told: one not written yet, a name, a misspelling with the entries spelled nearly like it.
+ * {@code wanted} is set beside a miss of a word not written
  * yet: the dictionary was asked to write its entry, and this is how that stands. A client that sees it waiting looks
  * the word up again until the entry is there. {@code pronunciationGuide} is what tells a learner how a word of
  * {@code language} is said, as the dictionary names it: {@code transcription}, {@code stress} (the word with its

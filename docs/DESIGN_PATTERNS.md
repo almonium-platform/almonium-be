@@ -18,8 +18,7 @@ collaborators instead.
 
 ### Strategy
 
-Translation provider implementations encapsulate interchangeable external
-behavior behind common contracts.
+Catalog sources implement a common contract for finding books.
 
 Interview framing: "Strategy replaces a growing provider/type conditional with
 an interface whose implementations can be tested and selected independently."
@@ -33,7 +32,7 @@ transactional/application-service responsibility.
 
 ### Adapter
 
-External dictionary/translation response types are converted to internal DTOs,
+External dictionary response types are converted to internal DTOs,
 and MapStruct mappers adapt persistence/domain shapes to API shapes. The n-gram
 integration is another adapter-like boundary. `FirebaseAuthGateway` similarly
 keeps Admin SDK token/session details outside application services and provides
@@ -87,14 +86,6 @@ and lookup policy around that data structure. A useful registry:
 - rejects duplicate keys at startup;
 - owns missing-provider behavior;
 - exposes lookup without leaking construction/lifecycle details.
-
-Registry and Strategy commonly work together:
-
-```text
-caller -> registry.select("YANDEX") -> TranslationStrategy
-                                           |
-                                           -> translate(request)
-```
 
 Strategy answers "how can these behaviors be interchanged?" Registry answers
 "which implementations exist, and how do I find the requested one?" A plain
@@ -172,19 +163,6 @@ can later be re-established. The explicit transition component and its tests
 are the canonical lifecycle rules; keep this matrix and the README in sync.
 
 ## Good next pattern refactors
-
-### Translation: Strategy + Adapter + Registry + fallback chain
-
-Provider-specific clients should adapt external responses to one internal
-translation result. Strategies expose provider behavior; a registry discovers
-them by provider key; an ordered language-pair configuration selects candidates;
-and a small fallback chain tries the next eligible provider on a defined
-recoverable failure.
-
-Do not catch every exception and silently fall back. Authentication errors,
-invalid configuration, and malformed internal requests should fail loudly;
-timeouts, quota exhaustion, or provider unavailability may be eligible for a
-controlled fallback.
 
 ### Paddle webhooks: Command handlers + registry
 

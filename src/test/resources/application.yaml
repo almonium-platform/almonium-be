@@ -158,5 +158,4 @@ external:
     key:
       urban: dummy_urban_key
       wordnik: dummy_wordnik_key
-      yandex: dummy_yandex_key
       words: dummy_words_key

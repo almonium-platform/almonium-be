@@ -6,9 +6,8 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * One sense on the Discover sheet. Everything from {@code definition} on is filled only when the sense came from
- * the lexicon; the old providers leave it null and empty. {@code key} is the lexicon sense's identity across
- * rewrites, which a card saved from it keeps; null from the old providers. {@code lexeme} is the
+ * One sense on the Discover sheet. {@code key} is the lexicon sense's identity across
+ * rewrites, which a card saved from it keeps. {@code lexeme} is the
  * {@code DiscoverLexemeResponse.index} of the word the sense belongs to. {@code labels} says what kind of word this
  * is here, each axis by itself (formality, attitude, time, style, normativity, domain, figurative, rare,
  * politeness); {@code regions} where it is used when not everywhere; {@code grammar} what differs from the word's
@@ -50,7 +49,7 @@ public record DiscoverSenseResponse(
      */
     public record Gloss(String text, Boolean exact, String collidesWith, String when) {}
 
-    /** A sense as a translation provider gives it: no lexicon behind it. */
+    /** A sense without optional usage or grammar details. */
     public DiscoverSenseResponse(
             int index,
             UUID key,

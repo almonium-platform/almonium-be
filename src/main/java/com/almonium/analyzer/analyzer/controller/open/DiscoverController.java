@@ -130,7 +130,7 @@ public class DiscoverController {
 
     /**
      * How the request for a word's entry stands, for a sheet that waits for it: lighter than a lookup, which would
-     * call the translation provider and count as a reader's lookup each time. With {@code wait} the request is held
+     * fetch frequency data and count as a reader's lookup each time. With {@code wait} the request is held
      * while the entry is in line or being written and answered the moment that changes, or after that many seconds.
      */
     @GetMapping("/public/discover/wanted/{lang}")

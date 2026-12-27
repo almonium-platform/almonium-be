@@ -3,7 +3,6 @@ package com.almonium.analyzer.analyzer.controller;
 import static lombok.AccessLevel.PRIVATE;
 
 import com.almonium.analyzer.analyzer.service.LanguageProcessor;
-import com.almonium.analyzer.translator.dto.TranslationCardDto;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.auth.common.annotation.Auth;
 import com.almonium.card.core.dto.response.CardDto;
@@ -38,13 +37,6 @@ public class LangController {
     public ResponseEntity<List<CardDto>> search(
             @PathVariable String text, @PathVariable Language lang, @Auth User user) {
         return ResponseEntity.ok(cardService.searchByEntry(text, lang, user));
-    }
-
-    @GetMapping("/translate/{langFrom}/{langTo}/{text}")
-    public ResponseEntity<TranslationCardDto> translate(
-            @PathVariable String langFrom, @PathVariable String langTo, @PathVariable String text) {
-        return ResponseEntity.ok(
-                languageProcessor.translate(text, Language.valueOf(langFrom), Language.valueOf(langTo)));
     }
 
     @GetMapping("/words/{text}/audio/{lang}")
