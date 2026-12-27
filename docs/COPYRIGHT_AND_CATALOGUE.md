@@ -742,7 +742,12 @@ skip one when recommending what to read next.
 ## Cover art
 
 All editions of a work share its art. Studio tries the book's own illustrations
-on Commons first. Its second pass searches local copies of The Met and Art
+on Commons first. When fewer than 24 files clear the first pass, the backend
+checks up to four more Wikipedia articles for the same Wikidata work,
+starting with its original language if still unchecked. It looks for files
+named for the work or an illustration and checks at most 20 more files
+against the same Commons licence rules. Studio still reviews the art and crop.
+Its second pass searches local copies of The Met and Art
 Institute of Chicago open-access catalogues for period art, then Commons.
 Studio signs the selected source record. The API accepts only Commons and the
 museum image locations in `CoverSource`, including a pinned Chicago image

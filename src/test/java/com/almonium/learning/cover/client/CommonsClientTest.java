@@ -9,8 +9,10 @@ import static org.springframework.test.web.client.response.MockRestResponseCreat
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
 
 import com.almonium.analyzer.client.exception.ApiIntegrationException;
+import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.config.properties.CoverProperties;
 import java.time.Duration;
+import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
@@ -30,6 +32,53 @@ class CommonsClientTest {
         server = MockRestServiceServer.createServer(restTemplate);
         // no waiting in a test: the pace's own behaviour is WikimediaPaceTest's
         client = new CommonsClient(restTemplate, properties, new WikimediaPace(time -> {}, () -> 0L, Duration.ZERO));
+    }
+
+    @Test
+    void sparseWorksTryTheOriginalLanguageFirstAndSkipWrongWorksAndRepeatedFiles() {
+        server.expect(requestTo(startsWith("https://www.wikidata.org/w/api.php")))
+                .andRespond(withSuccess("""
+                    {"entities":{"Q1":{"sitelinks":{
+                      "enwiki":{"title":"A"},"dewiki":{"title":"B"},"frwiki":{"title":"C"},"eswiki":{"title":"D"},
+                      "itwiki":{"title":"E"},"ptwiki":{"title":"F"},"ruwiki":{"title":"G"},"ukwiki":{"title":"H"},
+                      "plwiki":{"title":"Polish original"}
+                    }}}}
+                    """, MediaType.APPLICATION_JSON));
+        illustrations(
+                "pl",
+                "Q1",
+                "Plik:Scene.jpg",
+                "Plik:Title page.jpg",
+                "Plik:Author.jpg",
+                "Plik:Polish original 1920.png");
+        illustrations("it", "Q2", "File:Other illustration.jpg");
+        illustrations("pt", "Q1", "Ficheiro:Scene.jpg", "Ficheiro:First_plate.jpg");
+        illustrations("ru", "Q1", "Файл:Signature.jpg");
+        server.expect(requestTo(startsWith("https://commons.wikimedia.org/w/api.php")))
+                .andExpect(queryParam("titles", "File%3AScene.jpg%7CFile%3APolish%20original%201920.png"))
+                .andRespond(withSuccess("""
+                    {"query":{"pages":{"7":{"title":"File:Scene.jpg","imageinfo":[{"width":600}]}}}}
+                    """, MediaType.APPLICATION_JSON));
+        var known = new CommonsClient.CommonsFile(
+                "File:First plate.jpg", "", "", "image/jpeg", 500, 600, "", "", false, List.of(), "");
+
+        assertThat(client.alternativeIllustrations("Q1", Language.PL, List.of(known)))
+                .singleElement()
+                .satisfies(file -> {
+                    assertThat(file.title()).isEqualTo("File:Scene.jpg");
+                    assertThat(file.foundIn()).isEqualTo("Wikipedia article (pl)");
+                });
+        server.verify();
+    }
+
+    private void illustrations(String language, String person, String... files) {
+        String images = java.util.Arrays.stream(files)
+                .map(name -> "{\"title\":\"" + name + "\"}")
+                .collect(java.util.stream.Collectors.joining(","));
+        server.expect(requestTo(startsWith("https://" + language + ".wikipedia.org/w/api.php")))
+                .andRespond(withSuccess("""
+                    {"query":{"pages":{"1":{"pageprops":{"wikibase_item":"%s"},"images":[%s]}}}}
+                    """.formatted(person, images), MediaType.APPLICATION_JSON));
     }
 
     @Test

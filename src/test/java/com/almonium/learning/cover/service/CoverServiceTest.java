@@ -114,6 +114,30 @@ class CoverServiceTest {
     }
 
     @Test
+    void additionalIllustrationsStillNeedClearanceAndTheJudgesApproval() {
+        var first = List.of(file("File:First.jpg", "image/jpeg", true, "PD Old"));
+        when(commons.filesFor("Q150827")).thenReturn(first);
+        when(commons.alternativeIllustrations("Q150827", null, first))
+                .thenReturn(List.of(
+                        file("File:Scene.jpg", "image/jpeg", false, "PD-old-100-expired"),
+                        file("File:Modern.jpg", "image/jpeg", true, "PD Old"),
+                        file("File:Unknown.jpg", "image/jpeg", false, "CC-PD-Mark")));
+        var offered = service.candidates("frankenstein");
+        assertThat(offered.candidates()).extracting(CoverCandidate::title).containsExactly("File:Scene.jpg");
+        verify(covers, never()).save(any());
+    }
+
+    @Test
+    void aFullSetOfIllustrationsNeedsNoExtraLookup() {
+        var files = java.util.stream.IntStream.range(0, 24)
+                .mapToObj(i -> file("File:Plate " + i + ".jpg", "image/jpeg", false, "PD Old"))
+                .toList();
+        when(commons.filesFor("Q150827")).thenReturn(files);
+        assertThat(service.candidates("frankenstein").candidates()).hasSize(24);
+        verify(commons, never()).alternativeIllustrations(any(), any(), anyList());
+    }
+
+    @Test
     void aWorkWithNothingFreeToTakeNeverReachesTheModel() {
         when(commons.filesFor("Q150827"))
                 .thenReturn(List.of(file("File:Poster 1931.jpg", "image/jpeg", true, "PD US")));

@@ -151,7 +151,13 @@ public class CoverService {
             wikidataId = commons.findWork(book.getTitle(), book.getAuthor());
         }
         if (wikidataId.isPresent()) {
-            found.addAll(cleared(commons.filesFor(wikidataId.get()), book.getAuthor()));
+            List<CommonsFile> files = commons.filesFor(wikidataId.get());
+            found.addAll(cleared(files, book.getAuthor()));
+            if (found.size() < FEW) {
+                found.addAll(cleared(
+                        commons.alternativeIllustrations(wikidataId.get(), book.getOriginalLanguage(), files),
+                        book.getAuthor()));
+            }
         }
         if (found.size() < FEW) {
             found.addAll(cleared(commons.search(searchWords(book)), book.getAuthor()));

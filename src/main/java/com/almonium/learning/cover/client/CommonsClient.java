@@ -1,6 +1,7 @@
 package com.almonium.learning.cover.client;
 
 import com.almonium.analyzer.client.exception.ApiIntegrationException;
+import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.config.properties.CoverProperties;
 import com.almonium.learning.cover.service.CoverSearch;
 import com.google.common.cache.Cache;
@@ -156,13 +157,41 @@ public class CommonsClient {
         }
         // what the encyclopedias' editors put beside the article: often the one period plate there is
         for (Map.Entry<String, String> article : articles(entity).entrySet()) {
-            for (String file : articleImages(article.getKey(), article.getValue())) {
+            for (String file : articleImages(wikidataId, article.getKey(), article.getValue())) {
                 if (foundIn.size() < MAX_FILES) {
                     foundIn.putIfAbsent(file, "Wikipedia article (" + article.getKey() + ")");
                 }
             }
         }
         return describeAll(foundIn);
+    }
+
+    /** When the first pass is thin, try four more linked articles, starting with the work's own language. */
+    public List<CommonsFile> alternativeIllustrations(String work, Language original, List<CommonsFile> checked) {
+        JsonNode item = entity(work);
+        Set<String> languages = new LinkedHashSet<>();
+        if (original != null) languages.add(original.name().toLowerCase(Locale.ROOT));
+        languages.addAll(ARTICLE_LANGUAGES);
+        languages.removeAll(articles(item).keySet());
+
+        Set<String> seen = new HashSet<>();
+        checked.forEach(file -> seen.add(key(file.title())));
+        Map<String, String> sources = new LinkedHashMap<>();
+        for (var article : articles(item, languages).entrySet()) {
+            for (String title : articleImages(work, article.getKey(), article.getValue())) {
+                String name = key(title);
+                if (!seen.add(name)) continue;
+                // Articles also contain portraits of the author, signatures and pictures of unrelated works.
+                var promise = CoverSearch.promise(name);
+                if (promise == CoverSearch.Promise.LIKELY
+                        || (promise == CoverSearch.Promise.UNKNOWN && namesSubject(name, article.getValue()))) {
+                    sources.put(title, "Wikipedia article (" + article.getKey() + ")");
+                }
+            }
+        }
+        // One metadata request, shared across languages so one gallery cannot crowd out the others.
+        return describe(
+                CoverSearch.deal(List.copyOf(sources.keySet()), sources::get, CommonsClient::key, BATCH), sources);
     }
 
     /**
@@ -191,8 +220,12 @@ public class CommonsClient {
 
     /** The work's articles in the encyclopedias worth asking, by language, at most {@link #ARTICLES} of them. */
     private Map<String, String> articles(JsonNode entity) {
+        return articles(entity, ARTICLE_LANGUAGES);
+    }
+
+    private Map<String, String> articles(JsonNode entity, Iterable<String> languages) {
         Map<String, String> articles = new LinkedHashMap<>();
-        for (String language : ARTICLE_LANGUAGES) {
+        for (String language : languages) {
             String title = entity.path("sitelinks")
                     .path(language + "wiki")
                     .path("title")
@@ -204,13 +237,15 @@ public class CommonsClient {
         return articles;
     }
 
-    private List<String> articleImages(String language, String article) {
+    private List<String> articleImages(String work, String language, String article) {
         JsonNode pages = get(
                         "https://" + language + ".wikipedia.org/w/api.php",
                         "action",
                         "query",
                         "prop",
-                        "images",
+                        "images|pageprops",
+                        "ppprop",
+                        "wikibase_item",
                         "imlimit",
                         "50",
                         "titles",
@@ -219,6 +254,7 @@ public class CommonsClient {
                 .path("pages");
         List<String> files = new ArrayList<>();
         for (JsonNode page : pages) {
+            if (!work.equals(page.path("pageprops").path("wikibase_item").asString(""))) continue;
             page.path("images").forEach(image -> {
                 // each encyclopedia names the file namespace in its own language; Commons knows it as File:
                 String title = image.path("title").asString("");
@@ -467,6 +503,7 @@ public class CommonsClient {
     }
 
     private List<CommonsFile> describe(List<String> titles, Map<String, String> foundIn) {
+        if (titles.isEmpty()) return List.of();
         JsonNode pages = get(
                         COMMONS,
                         "action",
