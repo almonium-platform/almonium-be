@@ -82,7 +82,20 @@ class RemoteDictionaryTest {
                 new Case(
                         d -> d.affixes("en"),
                         List.of("en"),
-                        List.of(new AffixEntry("en", "un-", "prefix", List.of(), "Check the opposite."))));
+                        List.of(new AffixEntry(
+                                "en",
+                                "in-",
+                                "prefix",
+                                List.of(new AffixEntry.AffixPattern(
+                                        "adjective",
+                                        "adjective",
+                                        "Opposite",
+                                        "Check the base.",
+                                        List.of(new AffixEntry.AffixExample(
+                                                "possible", "impossible", "cannot happen", true, false)),
+                                        "restricted")),
+                                "Check the opposite.",
+                                List.of(new AffixEntry.Variant("im-", "Before p"))))));
         cases.put(
                 "lookup", new Case(d -> d.lookup("en", "walked"), Arrays.asList("en", "walked"), Optional.of(entry())));
         cases.put(

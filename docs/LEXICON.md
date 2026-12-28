@@ -9,10 +9,14 @@ with the measurement samples and the old word lists that were not carried over.
 
 ## Productive affixes
 
-`GET /public/lexicon/{language}/affixes` asks `Dictionary.affixes` for the small editorial
+`GET /public/lexicon/{language}/affixes` asks `Dictionary.affixes` for the editorial
 catalogue in the requested language. A language without a catalogue returns an empty list.
-Discover uses the marked spelling (`un-`, `-ness`) and links only the words explicitly given
-as examples. Affix entries are independent of word senses, word generation and frequency.
+Discover accepts marked prefixes, suffixes and circumfixes (e.g. `ge-...-t`).
+The variants carry their own usage conditions. A pattern can have an explicit
+productivity level alongside its written advice. The service sets `baseAvailable`
+and `wordAvailable` for each example from published headwords in that language.
+Only those destinations get links. Only an explicit result can show word formation.
+Affix entries are independent of word senses, word generation and frequency.
 The studio owns the shape and the dictionary service packages the checked export.
 
 ## Public dictionary pages and sitemaps

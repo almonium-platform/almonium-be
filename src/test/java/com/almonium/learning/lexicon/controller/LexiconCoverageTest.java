@@ -15,7 +15,7 @@ class LexiconCoverageTest {
     @Test
     void theAffixCatalogueIsSeparateFromWordLookupsAndCacheable() {
         Dictionary dictionary = mock(Dictionary.class);
-        var entries = List.of(new AffixEntry("en", "un-", "prefix", List.of(), "Check the opposite."));
+        var entries = List.of(new AffixEntry("en", "un-", "prefix", List.of(), "Check the opposite.", List.of()));
         when(dictionary.affixes("en")).thenReturn(entries);
 
         var answer = new LexiconOpenController(dictionary).affixes("en");
