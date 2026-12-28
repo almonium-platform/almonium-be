@@ -56,12 +56,15 @@ class DiscoverControllerTest {
     @Mock
     BookExampleService bookExamples;
 
+    @Mock
+    com.almonium.analyzer.analyzer.service.ContextTrial trial;
+
     MockMvc mvc;
 
     @BeforeEach
     void setUp() {
-        mvc = MockMvcBuilders.standaloneSetup(
-                        new DiscoverController(frequencyService, lookupService, studio, member, access, bookExamples))
+        mvc = MockMvcBuilders.standaloneSetup(new DiscoverController(
+                        frequencyService, lookupService, studio, member, access, bookExamples, trial))
                 .build();
     }
 
@@ -135,6 +138,29 @@ class DiscoverControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("completed"));
         verifyNoInteractions(member, access);
+    }
+
+    @Test
+    void onlyMembersCanCheckOrUseTheWordTrial() throws Exception {
+        var user = com.almonium.user.core.model.entity.User.builder()
+                .id(java.util.UUID.randomUUID())
+                .build();
+        var request = post("/discover/resolve/EN")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"text\":\"Read it.\",\"entry\":\"Read\"}");
+        mvc.perform(get("/discover/context-allowance")).andExpect(status().isUnauthorized());
+        mvc.perform(request).andExpect(status().isUnauthorized());
+        verifyNoInteractions(trial);
+        when(member.find()).thenReturn(java.util.Optional.of(user));
+        when(trial.remaining(user.getId())).thenReturn(2);
+        mvc.perform(get("/discover/context-allowance"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.remaining").value(2))
+                .andExpect(jsonPath("$.premium").value(false));
+        when(trial.resolve(user.getId(), Language.EN, "Read it.", "Read"))
+                .thenReturn(org.springframework.http.ResponseEntity.accepted().build());
+        mvc.perform(request).andExpect(status().isAccepted());
+        verifyNoInteractions(studio);
     }
 
     @Test

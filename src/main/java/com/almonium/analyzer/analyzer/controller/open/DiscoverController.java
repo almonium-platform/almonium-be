@@ -3,6 +3,7 @@ package com.almonium.analyzer.analyzer.controller.open;
 import static lombok.AccessLevel.PRIVATE;
 
 import com.almonium.analyzer.analyzer.dto.DiscoverLookupResponse;
+import com.almonium.analyzer.analyzer.service.ContextTrial;
 import com.almonium.analyzer.analyzer.service.ContextualUnit;
 import com.almonium.analyzer.analyzer.service.DiscoverLookupService;
 import com.almonium.analyzer.analyzer.service.FrequencyService;
@@ -42,6 +43,7 @@ public class DiscoverController {
     CurrentMember member;
     EffectiveAccessService access;
     BookExampleService bookExamples;
+    ContextTrial trial;
 
     public record Passage(String text, String entry) {
         String excerpt() {
@@ -59,13 +61,25 @@ public class DiscoverController {
         return studio.cachedPassage(lang, passage.excerpt(), passage.entry());
     }
 
+    public record ContextAllowance(boolean premium, int remaining) {}
+
+    @GetMapping("/discover/context-allowance")
+    public ContextAllowance allowance() {
+        var user = member.find().orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
+        boolean premium = access.isPremium(user);
+        return new ContextAllowance(premium, premium ? 0 : trial.remaining(user.getId()));
+    }
+
     @PostMapping("/discover/resolve/{lang}")
     public ResponseEntity<JsonNode> resolve(@PathVariable Language lang, @RequestBody Passage passage) {
         var user = member.find().orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
-        if (!access.isPremium(user)) {
+        if (access.isPremium(user)) return studio.resolvePassage(lang, passage.excerpt(), passage.entry());
+        var entry = passage.entry();
+        if (entry == null || entry.isBlank()) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Premium membership required");
         }
-        return studio.resolvePassage(lang, passage.excerpt(), passage.entry());
+        if (entry.length() > 2000) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid entry");
+        return trial.resolve(user.getId(), lang, passage.excerpt(), entry.strip());
     }
 
     @GetMapping("/public/discover/freq/{lang}/")

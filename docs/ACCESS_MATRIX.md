@@ -61,7 +61,8 @@ Staging reads production's library (`ALMONIUM_BOOKS_READ_ONLY`, `docs/CI_CD_OVER
 | Action | Signed out | Free | Premium | Notes |
 |---|---|---|---|---|
 | Read saved contextual senses in Books and Discover | ✅ | ✅ | ✅ | Public lookups and POST `/public/discover/resolve/{lang}` read completed results only. |
-| Request fresh contextual senses | ❌ | ❌ | ✅ | POST `/discover/resolve/{lang}` resolves up to 2,000 characters, windowed around the word for longer reader excerpts. Studio shares the result and queues gaps for enrichment. |
+| Find a word’s meaning in context | ❌ | 🔢 | ✅ | POST `/discover/resolve/{lang}` with a nonblank `entry` resolves a word in up to 2,000 characters. Free accounts have three attempts in total across languages and devices. GET `/discover/context-allowance` returns `premium` and `remaining` (only meaningful for Free). |
+| Resolve a whole passage | ❌ | ❌ | ✅ | POST `/discover/resolve/{lang}` without an entry. Studio shares results and queues gaps for enrichment. |
 | Look up a word, word frequency | ✅ | ✅ | ✅ | `/public/discover`. A signed-in member's active and fluent languages steer the result when the language asked for is missing. A miss falls through to an external provider for everyone, with no limit. Only an exact approved unwritten headword queues automatically on lookup, for everyone; there is no limit per reader or per day (the service's 300 a day was removed on 5 December 2026). |
 | Browse prefixes and suffixes | ✅ | ✅ | ✅ | GET `/public/lexicon/{language}/affixes`. No account data or generation. |
 | Book sentences that show a looked-up word | ✅ | ✅ | ✅ | GET `/public/discover/examples/{lang}?entry=`. Sentences from published books under the meaning each shows, at most three a meaning. Only books the reader's country may open, by the same check as the book's text; a private import never appears. |
@@ -118,6 +119,8 @@ These are the `plan_limit` rows, read from a fully migrated database on
 | `MAX_FLUENT_LANGS` | 1 | no limit | no limit | `UserService` |
 | `MAX_BOOK_IMPORTS_ON_SHELF` | 0 | 10 | 10 | `UserBookImportService` |
 | `MAX_TRANSLATION_REQUESTS_PER_MONTH` | 1 | 3 | 3 | `TranslationOrderService` |
+
+The word-context trial is enforced separately by `ContextTrial`. A fresh submission uses one attempt even if the completed analysis has no exact match. Cached results and repeat polls within three minutes cost no additional attempts. Rejected submissions and reported failures release the reservation. Premium and Unlimited bypass the counter.
 
 Limits that do not depend on the plan:
 

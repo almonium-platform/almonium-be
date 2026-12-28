@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261228-context-trial
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              create table context_trial (
+                id uuid primary key,
+                user_id uuid not null references user_core(id) on delete cascade,
+                request_digest bytea not null,
+                started_at timestamptz not null default now()
+              );
+              create index context_trial_user on context_trial(user_id);

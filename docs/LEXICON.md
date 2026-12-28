@@ -565,7 +565,9 @@ Published book text can carry a saved dictionary sense for a particular occurren
 
 Books and Discover open a dictionary sheet immediately, using a supplied sense UUID or
 a completed Studio passage where available. The public passage endpoint reads the cache.
-An explicit Premium action submits the source text to `POST /discover/resolve/{lang}`.
+An explicit member action submits the source text to `POST /discover/resolve/{lang}`.
+A Free member can try three targeted word requests per account. Whole passages require
+Premium. See `ACCESS_MATRIX.md` for counting and polling. Opening a word never spends an attempt.
 For a word, both clients send the selected surface as `entry` alongside `text`. The backend
 centers long excerpts on that surface and forwards it to Studio for targeted resolution.
 Any component of a cached expression can reopen its sheet. Omitting `entry` requests the
