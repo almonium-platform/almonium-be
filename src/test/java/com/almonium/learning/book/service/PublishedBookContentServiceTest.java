@@ -379,6 +379,23 @@ class PublishedBookContentServiceTest {
     }
 
     @Test
+    void numbersThePiecesOfAnExpressionOtherWordsComeBetween() throws Exception {
+        JsonNode[] blocks = objectMapper.readValue("""
+                [{"chapter":1,"block_type":"paragraph","text":"She turned the job down.","sense_spans":[
+                {"start":4,"end":10,"senseId":"12345678-1234-1234-1234-123456789abc","unit":1},
+                {"start":11,"end":14,"senseId":"22345678-1234-1234-1234-123456789abc"},
+                {"start":19,"end":23,"senseId":"12345678-1234-1234-1234-123456789abc","unit":1}]}]
+                """, JsonNode[].class);
+        when(restTemplate.getForObject(anyString(), eq(JsonNode[].class), any(Object[].class)))
+                .thenReturn(blocks);
+        assertThat(new String(service.textFor("edition"), StandardCharsets.UTF_8))
+                .contains(
+                        "She <span data-sense-id=\"12345678-1234-1234-1234-123456789abc\" data-sense-unit=\"1\">turned</span> "
+                                + "<span data-sense-id=\"22345678-1234-1234-1234-123456789abc\">the</span> job "
+                                + "<span data-sense-id=\"12345678-1234-1234-1234-123456789abc\" data-sense-unit=\"1\">down</span>.");
+    }
+
+    @Test
     void rendersCharacterMentionsAtUnicodeOffsetsAndKeepsGlossesIndependent() throws Exception {
         JsonNode[] blocks = objectMapper.readValue("""
                 [{"chapter":11,"block_type":"paragraph","text":"🙂 Viktor and Henry.",

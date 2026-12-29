@@ -492,9 +492,12 @@ public class PublishedBookContentService {
                     || to <= from
                     || to > end
                     || !SENSE_ID.matcher(key).matches()) continue;
+            // The pieces of one expression that other words come between share a number within the paragraph.
+            int unit = span.path("unit").asInt(0);
             html.append(escapedText(codePointSlice(text, cursor, from)))
                     .append("<span data-sense-id=\"")
                     .append(HtmlUtils.htmlEscape(key))
+                    .append(unit > 0 ? "\" data-sense-unit=\"" + unit : "")
                     .append("\">")
                     .append(escapedText(codePointSlice(text, from, to)))
                     .append("</span>");

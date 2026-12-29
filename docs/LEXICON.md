@@ -562,7 +562,7 @@ matched language can be redirected. Other members see the matching language as a
 
 ## Book word lookups
 
-Published book text can carry a saved dictionary sense for a particular occurrence. Studio checks the chapter fingerprint before serving the ranges. The backend embeds each confirmed range in the reader HTML as a span with `data-sense-id`. Web and mobile pass that ID to Discover as `senseId`. Discover resolves its current headword and verifies the entry still contains the sense. Missing matches use the ordinary lookup for the tapped text.
+Published book text can carry a saved dictionary sense for a particular occurrence. Studio checks the chapter fingerprint before serving the ranges. The backend embeds each confirmed range in the reader HTML as a span with `data-sense-id`. The ranges of one expression that other words come between (*turned* the job *down*) also carry the same `data-sense-unit` number, which is unique within the paragraph; both readers light every piece when one is tapped. Web and mobile pass that ID to Discover as `senseId`. Discover resolves its current headword and verifies the entry still contains the sense. Missing matches use the ordinary lookup for the tapped text.
 
 ## Opening a word in context
 
