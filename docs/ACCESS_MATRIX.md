@@ -70,7 +70,7 @@ Staging reads production's library (`ALMONIUM_BOOKS_READ_ONLY`, `docs/CI_CD_OVER
 | Book sentences that show a looked-up word | ✅ | ✅ | ✅ | GET `/public/discover/examples/{lang}?entry=`. Sentences from published books under the meaning each shows, at most three a meaning. Only books the reader's country may open, by the same check as the book's text; a private import never appears. |
 | Explicitly generate an eligible indexed entry | ❌ | ❌ | ✅ | Authenticated POST `/lexicon/{language}/requests`. Effective Premium includes Unlimited. The dictionary checks eligibility and deduplicates by canonical headword. |
 | Browse the public dictionary and read headword pages | ✅ | ✅ | ✅ | `/public/dictionary` and its language and entry pages. Exact published entries only. A miss initiates no work. Each meaning may show up to three passages from published books available worldwide. |
-| Dictionary entries, suggestions, pronunciation clips, entry counts per language | ✅ | ✅ | ✅ | `/public/lexicon` |
+| Dictionary entries, suggestions, pronunciation clips, entry counts per language | ✅ | ✅ | ✅ | `/public/lexicon`. On web and mobile, dictionary and reader speakers use device speech when a clip is missing or fails. This includes alternate readings and requires no Premium plan. |
 | Translate, word audio (`/lang/...`) | ❌ | ✅ | ✅ | No plan check. **Gap:** the pricing page sells "audio in every variety" as Premium. |
 | Report a dictionary entry, compare entries | ❌ | ✅ | ✅ | |
 
