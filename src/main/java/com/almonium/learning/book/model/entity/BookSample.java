@@ -1,5 +1,6 @@
 package com.almonium.learning.book.model.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import jakarta.validation.constraints.Min;
 
@@ -15,6 +16,8 @@ public record BookSample(@Min(1) int chapters, @Min(1) int of, Integer next, Boo
         this(chapters, of, next, null);
     }
 
+    /** Not a property of the answer: the clients read {@code oneStory}. */
+    @JsonIgnore
     public boolean isOfACollection() {
         return Boolean.TRUE.equals(oneStory);
     }
