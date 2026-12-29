@@ -496,9 +496,10 @@ public class PublishedBookContentService {
             int unit = span.path("unit").asInt(0);
             html.append(escapedText(codePointSlice(text, cursor, from)))
                     .append("<span data-sense-id=\"")
-                    .append(HtmlUtils.htmlEscape(key))
-                    .append(unit > 0 ? "\" data-sense-unit=\"" + unit : "")
-                    .append("\">")
+                    .append(HtmlUtils.htmlEscape(key));
+            // A number is appended as a number: a string built from it reads as unescaped markup to SpotBugs.
+            if (unit > 0) html.append("\" data-sense-unit=\"").append(unit);
+            html.append("\">")
                     .append(escapedText(codePointSlice(text, from, to)))
                     .append("</span>");
             cursor = to;
