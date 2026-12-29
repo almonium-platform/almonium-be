@@ -102,7 +102,7 @@ public class FirebaseAdminAuthGateway implements FirebaseAuthGateway {
     @Override
     public Optional<String> generatePasswordResetLink(String email, String continueUrl) {
         try {
-            return Optional.of(firebaseAuth.generatePasswordResetLink(email, actionCodeSettings(continueUrl)));
+            return Optional.ofNullable(firebaseAuth.generatePasswordResetLink(email, actionCodeSettings(continueUrl)));
         } catch (FirebaseAuthException exception) {
             if (exception.getAuthErrorCode() == AuthErrorCode.USER_NOT_FOUND) {
                 return Optional.empty();
