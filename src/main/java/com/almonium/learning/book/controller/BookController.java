@@ -86,6 +86,24 @@ public class BookController {
         return ShelfResponse.of(bookService.getBooksInLanguage(user, language, includeTranslations), mapper);
     }
 
+    @PostMapping("/{bookId}/opened")
+    public int openReader(@Auth User user, @PathVariable UUID bookId) {
+        return bookService.openReader(user, bookId);
+    }
+
+    @PostMapping("/{bookId}/shelf")
+    public ResponseEntity<Void> changeShelf(
+            @Auth User user, @PathVariable UUID bookId, @RequestParam BookService.ShelfAction action) {
+        bookService.changeShelf(user, bookId, action);
+        return ResponseEntity.noContent().build();
+    }
+
+    @DeleteMapping("/language/{language}/recent")
+    public ResponseEntity<Void> clearRecent(@Auth User user, @PathVariable Language language) {
+        bookService.clearRecent(user, language);
+        return ResponseEntity.noContent().build();
+    }
+
     @DeleteMapping("/{bookId}/progress")
     public ResponseEntity<?> deleteBookProgress(@Auth User user, @PathVariable UUID bookId) {
         boolean success = bookService.deleteBookProgress(user, bookId);

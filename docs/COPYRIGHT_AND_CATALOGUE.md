@@ -820,3 +820,20 @@ books and user data. The production API allows credential-free GETs from
 staging and loopback origins on the two public cover routes. Local and
 staging backends redirect direct cover links and run no artwork writers.
 Operators manage covers in production.
+
+## Personal books
+
+The signed-in language shelf returns readable editions in `continueReading`,
+`available` and `favorites`. An edition can also be a favourite, so clients
+deduplicate by edition ID. Ordered `recent` IDs and `finished` pairs of book ID
+and first completion date refer to those same country-filtered editions.
+Only `continueReading` feeds Home. Private uploads stay in their own library.
+
+Opening the reader records a visit. A first visit takes 180 seconds of active
+forward reading to join Reading. Returning at least one minute after the
+previous opening takes 15 seconds. The clients count intervals of at most a
+minute between movements and exclude time in the background. Add and Remove
+work independently of the saved place. Removal and completion restart the
+qualification period. A sample cannot earn a completion. Read again resets
+the place and adds the edition to Reading, keeping the original completion
+and certificate. Clearing Recent only clears the history timestamps.

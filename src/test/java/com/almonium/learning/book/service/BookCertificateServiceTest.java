@@ -90,9 +90,10 @@ class BookCertificateServiceTest {
         when(learnerFinder.findLearner(user, Language.EN)).thenReturn(learner);
         when(learningItems.countByOwnerAndSourceBookId(learner, book.getId())).thenReturn(187L);
 
+        when(bookService.certificateDate(user, book.getId())).thenReturn(java.time.Instant.EPOCH);
         BookCertificateDto issued = service.issue(user, book.getId());
 
-        verify(bookService).saveBookProgress(user, book.getId(), 100, 2);
+        assertThat(issued.finishedAt()).isEqualTo(java.time.Instant.EPOCH);
         ArgumentCaptor<BookCertificate> saved = ArgumentCaptor.forClass(BookCertificate.class);
         verify(certificates).save(saved.capture());
         assertThat(saved.getValue().getFinishedAt()).isNotNull();

@@ -115,6 +115,9 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
                b.editionType as editionType,
                b.literaryRegister as literaryRegister,
                b.spelling as spelling,
+               bp.onShelf as onShelf,
+               bp.openedAt as openedAt,
+               bp.finishedAt as finishedAt,
                bp.progressPercentage as progressPercentage,
                bp.currentChapter as currentChapter,
                b.chapterCount as chapterCount,
@@ -186,14 +189,15 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
                b.editionType as editionType,
                b.literaryRegister as literaryRegister,
                b.spelling as spelling,
-               null as progressPercentage,
-               null as currentChapter,
+               bp.progressPercentage as progressPercentage,
+               bp.currentChapter as currentChapter,
                b.chapterCount as chapterCount,
                b.outline as outline,
                b.sample as sample,
         """ + EDITION_FLAGS + """
         from Book b
         join BookFavorite bf on b.id = bf.book.id
+        left join LearnerBookProgress bp on b.id = bp.book.id and bp.learner.id = :learnerId
         where bf.learner.id = :learnerId
         and b.language = :language
         """ + TRANSLATION_FILTER + """
@@ -224,6 +228,8 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
                b.vocabulary as vocabulary,
                b.spelling as spelling,
                b.spellingUpdated as spellingUpdated,
+               (select bp.onShelf from LearnerBookProgress bp
+                where bp.book.id = b.id and bp.learner.id = :learnerId) as onShelf,
                (select bp.progressPercentage from LearnerBookProgress bp
                 where bp.book.id = b.id and bp.learner.id = :learnerId) as progressPercentage,
                (select bp.currentChapter from LearnerBookProgress bp

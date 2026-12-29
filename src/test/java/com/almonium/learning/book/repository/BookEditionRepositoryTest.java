@@ -54,6 +54,9 @@ class BookEditionRepositoryTest {
     BookRepository books;
 
     @Autowired
+    LearnerBookProgressRepository progressRows;
+
+    @Autowired
     BookPitchRepository pitchRows;
 
     @Autowired
@@ -146,7 +149,7 @@ class BookEditionRepositoryTest {
                 null,
                 books,
                 users,
-                null,
+                progressRows,
                 favoriteRows,
                 null,
                 new BookMapperImpl(),
@@ -183,7 +186,15 @@ class BookEditionRepositoryTest {
         assertThat(books.findFavoriteBooks(Language.ES, learnerId, true)).hasSize(1);
         assertThat(books.findBooksInProgressByLearner(learnerId, Language.ES, true))
                 .hasSize(1);
+        assertThat(service.getBooksInLanguage(user, Language.ES, true).continueReading())
+                .isEmpty();
+        assertThat(service.openReader(user, spanish.getId())).isEqualTo(180);
+        service.changeShelf(user, spanish.getId(), BookService.ShelfAction.ADD);
         var shelf = service.getBooksInLanguage(user, Language.ES, true);
+        assertThat(shelf.recent()).containsExactly(spanish.getId());
+        assertThat(details(spanish, learnerId).getOnShelf()).isTrue();
+        service.clearRecent(user, Language.ES);
+        assertThat(service.getBooksInLanguage(user, Language.ES, true).recent()).isEmpty();
         assertThat(shelf.continueReading()).singleElement().satisfies(book -> {
             assertThat(book.hasParallelTranslation()).isTrue();
             assertThat(book.place()).isEqualTo(new ChapterPlace(2, 2, 3));

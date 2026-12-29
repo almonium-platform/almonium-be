@@ -64,6 +64,43 @@ class BookReadingPlaceTest {
     }
 
     @Test
+    void aPeekAndAResetLeaveTheShelfAloneAndRereadingKeepsTheFirstFinish() {
+        var progress = new LearnerBookProgress(new Learner(), book, 0);
+        when(progressRepository.findByUserIdAndBookId(user.getId(), book.getId()))
+                .thenReturn(Optional.of(progress));
+        var id = book.getId();
+        var first = java.time.Instant.EPOCH;
+        assertThat(progress.open(first)).isEqualTo(180);
+        service.saveBookProgress(user, id, 15);
+        assertThat(progress.isOnShelf()).isFalse();
+        assertThat(progress.open(first.plusSeconds(120))).isEqualTo(15);
+        service.changeShelf(user, id, BookService.ShelfAction.QUALIFY);
+        assertThat(progress.isOnShelf()).isTrue();
+        service.changeShelf(user, id, BookService.ShelfAction.REMOVE);
+        assertThat(progress.getProgressPercentage()).isEqualTo(15);
+        assertThat(progress.open(first.plusSeconds(300))).isEqualTo(180);
+        assertThat(progress.isOnShelf()).isFalse();
+        service.changeShelf(user, id, BookService.ShelfAction.ADD);
+        service.changeShelf(user, id, BookService.ShelfAction.FORGET);
+        assertThat(progress.getOpenedAt()).isNull();
+        assertThat(progress.isOnShelf()).isTrue();
+        service.saveBookProgress(user, id, 100);
+        var date = progress.getFinishedAt();
+        assertThat(date).isNotNull();
+        assertThat(progress.isOnShelf()).isFalse();
+        service.changeShelf(user, id, BookService.ShelfAction.REREAD);
+        assertThat(progress.isOnShelf()).isTrue();
+        assertThat(progress.getProgressPercentage()).isZero();
+        service.saveBookProgress(user, id, 23);
+        assertThat(service.certificateDate(user, id)).isEqualTo(date);
+        assertThat(progress.getProgressPercentage()).isEqualTo(23);
+        service.deleteBookProgress(user, id);
+        assertThat(progress.isOnShelf()).isTrue();
+        service.changeShelf(user, id, BookService.ShelfAction.FINISH);
+        assertThat(progress.getFinishedAt()).isEqualTo(date);
+    }
+
+    @Test
     void thePlaceIsSavedBesideThePercentage() {
         LearnerBookProgress progress = new LearnerBookProgress(new Learner(), book, 5);
         when(progressRepository.findByUserIdAndBookId(user.getId(), book.getId()))

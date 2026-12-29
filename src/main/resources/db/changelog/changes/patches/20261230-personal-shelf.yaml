@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261230-personal-shelf
+      author: almonium
+      changes:
+        - sql:
+            sql: |
+              alter table learner_book_progress
+                add column on_shelf boolean not null default false,
+                add column opened_at timestamptz,
+                add column finished_at timestamptz,
+                add column visited_at timestamptz;
+              create index recent_books on learner_book_progress (learner_id, opened_at desc)
+                where opened_at is not null;

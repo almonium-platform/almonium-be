@@ -82,6 +82,7 @@ public class BookDetails {
     Boolean isTranslation;
     List<BookLanguageVariant> languageVariants;
     boolean favorite;
+    boolean onShelf;
     Language originalLanguage;
     UUID originalId;
     String originalTitle;

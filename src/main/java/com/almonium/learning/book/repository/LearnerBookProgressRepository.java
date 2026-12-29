@@ -24,12 +24,25 @@ public interface LearnerBookProgressRepository extends JpaRepository<LearnerBook
             "update LearnerBookProgress p set p.progressPercentage = 0, p.currentChapter = null where p.book.id = :bookId")
     int startOver(UUID bookId);
 
+    // Serialize first opens and progress writes even when the progress row does not exist yet.
+    @Query(value = "select id from learner where user_id = :userId order by id for update", nativeQuery = true)
+    java.util.List<UUID> lockReader(UUID userId);
+
+    @Modifying(flushAutomatically = true)
+    @Query(value = """
+        update learner_book_progress set opened_at = null where id in (
+            select id from learner_book_progress where learner_id = :learnerId and opened_at is not null
+            order by opened_at desc, id desc offset 30)
+        """, nativeQuery = true)
+    int trimRecent(UUID learnerId);
+
     @Modifying
-    @Query("delete from LearnerBookProgress p where p.book.id = :bookId and p.learner.user.id = :userId")
-    int deleteByUserIdAndBookId(UUID userId, UUID bookId);
+    @Query(
+            "update LearnerBookProgress p set p.openedAt = null where p.learner.id = :learnerId and p.openedAt is not null")
+    int clearRecent(UUID learnerId);
 
     @Query("select p from LearnerBookProgress p where p.book.id = :bookId and p.learner.user.id = :userId")
     Optional<LearnerBookProgress> findByUserIdAndBookId(UUID userId, UUID bookId);
 
-    long countByLearnerIdAndProgressPercentageGreaterThanEqual(UUID learnerId, int progressPercentage);
+    long countByLearnerIdAndFinishedAtIsNotNull(UUID learnerId);
 }

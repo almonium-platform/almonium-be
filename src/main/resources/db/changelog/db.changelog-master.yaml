@@ -265,3 +265,5 @@ databaseChangeLog:
       file: db/changelog/changes/patches/20261229-book-sample.yaml
   - include:
       file: db/changelog/changes/patches/20261229-book-rest-request.yaml
+  - include:
+      file: db/changelog/changes/patches/20261230-personal-shelf.yaml

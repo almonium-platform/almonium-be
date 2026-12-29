@@ -19,7 +19,6 @@ import org.springframework.transaction.annotation.Transactional;
 @FieldDefaults(level = PRIVATE, makeFinal = true)
 @Transactional(readOnly = true)
 public class LearningStatsService {
-    static final int FINISHED_PERCENTAGE = 100;
 
     LearnerFinder learnerFinder;
     LearningItemRepository learningItemRepository;
@@ -29,7 +28,6 @@ public class LearningStatsService {
         Learner learner = learnerFinder.findLearner(user, language);
         return new LearningStatsResponse(
                 learningItemRepository.countByOwner(learner),
-                learnerBookProgressRepository.countByLearnerIdAndProgressPercentageGreaterThanEqual(
-                        learner.getId(), FINISHED_PERCENTAGE));
+                learnerBookProgressRepository.countByLearnerIdAndFinishedAtIsNotNull(learner.getId()));
     }
 }

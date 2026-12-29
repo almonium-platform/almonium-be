@@ -292,10 +292,30 @@ public class BookService {
         var aligned = publishedBookContentService.alignedEditions();
         var hooks = pitches.hooks(editions.keySet());
         var about = subjects.of(editions.keySet());
+        var reading = started.stream()
+                .filter(b -> Boolean.TRUE.equals(b.getOnShelf()))
+                .toList();
+        var other = Stream.concat(
+                        started.stream().filter(b -> !Boolean.TRUE.equals(b.getOnShelf())), available.stream())
+                .toList();
+        var recent = started.stream()
+                .filter(b -> b.getOpenedAt() != null)
+                .sorted(java.util.Comparator.comparing(BookDetailsProjection::getOpenedAt)
+                        .reversed())
+                .map(BookDetailsProjection::getId)
+                .toList();
+        var finished = started.stream()
+                .filter(b -> b.getFinishedAt() != null)
+                .sorted(java.util.Comparator.comparing(BookDetailsProjection::getFinishedAt)
+                        .reversed())
+                .map(b -> new BookshelfViewDto.Completion(b.getId(), b.getFinishedAt()))
+                .toList();
         return new BookshelfViewDto(
-                convertToBookDtos(started, editions, aligned, fluentLanguages, hooks, about),
-                convertToBookDtos(available, editions, aligned, fluentLanguages, hooks, about),
-                convertToBookDtos(favorites, editions, aligned, fluentLanguages, hooks, about));
+                convertToBookDtos(reading, editions, aligned, fluentLanguages, hooks, about),
+                convertToBookDtos(other, editions, aligned, fluentLanguages, hooks, about),
+                convertToBookDtos(favorites, editions, aligned, fluentLanguages, hooks, about),
+                recent,
+                finished);
     }
 
     /** The pitch of the book's work, where it has one: the page shows it in place of the description. */
@@ -332,8 +352,10 @@ public class BookService {
     }
 
     public boolean deleteBookProgress(User user, UUID bookId) {
-        int deletedCount = learnerBookProgressRepository.deleteByUserIdAndBookId(user.getId(), bookId);
-        return deletedCount > 0;
+        learnerBookProgressRepository.lockReader(user.getId());
+        var progress = learnerBookProgressRepository.findByUserIdAndBookId(user.getId(), bookId);
+        progress.ifPresent(LearnerBookProgress::resetPlace);
+        return progress.isPresent();
     }
 
     public void saveBookProgress(User user, UUID bookId, int progressPercentage) {
@@ -345,30 +367,87 @@ public class BookService {
      * sends none leaves the last known chapter alone. The count it is read against is the book's.
      */
     public void saveBookProgress(User user, UUID bookId, int progressPercentage, Integer currentChapter) {
-        // Resolve the book first: a withdrawn one is not readable any more, and
-        // the reader should be told that rather than have its progress row load
-        // an association that no longer resolves.
+        if (progressPercentage < 0 || progressPercentage > 100)
+            throw new BadUserRequestActionException("Invalid percentage");
+        var progress = progressFor(user, bookId);
+        var book = progress.getBook();
+        applyReadingPlace(progress, book, currentChapter);
+        progress.setProgressPercentage(progressPercentage);
+        progress.setLastReadAt(Instant.now());
+        if (progressPercentage == 100 && book.getSample() == null) progress.finish(Instant.now());
+        learnerBookProgressRepository.save(progress);
+    }
+
+    private LearnerBookProgress progressFor(User user, UUID bookId) {
         Book book = getReadableBookById(bookId);
-        Optional<LearnerBookProgress> progressOptional =
-                learnerBookProgressRepository.findByUserIdAndBookId(user.getId(), bookId);
+        learnerBookProgressRepository.lockReader(user.getId());
+        return learnerBookProgressRepository
+                .findByUserIdAndBookId(user.getId(), bookId)
+                .orElseGet(() -> {
+                    var progress =
+                            new LearnerBookProgress(learnerFinder.findLearner(user, book.getLanguage()), book, 0);
+                    progress.setLastReadAt(Instant.now());
+                    return progress;
+                });
+    }
 
-        if (progressOptional.isPresent()) {
-            LearnerBookProgress progress = progressOptional.get();
-            progress.setProgressPercentage(progressPercentage);
-            progress.setLastReadAt(Instant.now());
-            applyReadingPlace(progress, book, currentChapter);
-            learnerBookProgressRepository.save(progress);
-            log.debug("Updated progress for user {} and book {}", user.getId(), bookId);
-        } else {
-            log.debug("No existing progress found for user {} and book {}. Creating new record.", user.getId(), bookId);
+    public int openReader(User user, UUID bookId) {
+        var progress = progressFor(user, bookId);
+        int seconds = progress.open(Instant.now());
+        learnerBookProgressRepository.save(progress);
+        learnerBookProgressRepository.trimRecent(progress.getLearner().getId());
+        return seconds;
+    }
 
-            Learner learner = learnerFinder.findLearner(user, book.getLanguage());
+    public void clearRecent(User user, Language language) {
+        learnerBookProgressRepository.lockReader(user.getId());
+        learnerBookProgressRepository.clearRecent(
+                learnerFinder.findLearner(user, language).getId());
+    }
 
-            LearnerBookProgress newProgress = new LearnerBookProgress(learner, book, progressPercentage);
-            newProgress.setLastReadAt(Instant.now());
-            applyReadingPlace(newProgress, book, currentChapter);
-            learnerBookProgressRepository.save(newProgress);
+    public enum ShelfAction {
+        ADD,
+        REMOVE,
+        FINISH,
+        REREAD,
+        FORGET,
+        QUALIFY
+    }
+
+    public void changeShelf(User user, UUID bookId, ShelfAction action) {
+        var progress = progressFor(user, bookId);
+        switch (action) {
+            case FORGET -> progress.setOpenedAt(null);
+            case REMOVE -> {
+                progress.setOnShelf(false);
+                progress.setVisitedAt(null);
+            }
+            case ADD, REREAD, QUALIFY -> {
+                if (action == ShelfAction.QUALIFY && progress.getVisitedAt() == null) return;
+                if (action == ShelfAction.REREAD) progress.resetPlace();
+                progress.setOnShelf(true);
+                progress.setLastReadAt(Instant.now());
+            }
+            case FINISH -> finish(progress);
         }
+        learnerBookProgressRepository.save(progress);
+    }
+
+    private void finish(LearnerBookProgress progress) {
+        if (progress.getBook().getSample() != null)
+            throw new BadUserRequestActionException("A sample cannot be finished");
+        progress.finish(Instant.now());
+        progress.setCurrentChapter(null);
+    }
+
+    /** A first certificate requested during a reread still belongs to the original completion. */
+    public Instant certificateDate(User user, UUID bookId) {
+        var progress = progressFor(user, bookId);
+        if (progress.getFinishedAt() == null) {
+            finish(progress);
+            learnerBookProgressRepository.save(progress);
+        }
+        return progress.getFinishedAt();
     }
 
     private static void applyReadingPlace(LearnerBookProgress progress, Book book, Integer currentChapter) {

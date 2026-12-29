@@ -36,7 +36,6 @@ import org.springframework.transaction.annotation.Transactional;
 @FieldDefaults(level = PRIVATE, makeFinal = true)
 @Transactional
 public class BookCertificateService {
-    static final int FINISHED_PERCENTAGE = 100;
 
     BookCertificateRepository certificateRepository;
     BookService bookService;
@@ -54,9 +53,9 @@ public class BookCertificateService {
                     if (book.getSample() != null) {
                         throw new ResourceConflictException("Only the first chapter of this book is here.");
                     }
-                    bookService.saveBookProgress(user, bookId, FINISHED_PERCENTAGE, book.getChapterCount());
+                    Instant finishedAt = bookService.certificateDate(user, bookId);
                     // On by default: the username is already public on the profile page, so nothing new is exposed.
-                    BookCertificate issued = new BookCertificate(user, book, Instant.now(), true, rarestWords(book));
+                    BookCertificate issued = new BookCertificate(user, book, finishedAt, true, rarestWords(book));
                     log.info("Issued a certificate for user {} and book {}", user.getId(), bookId);
                     return issued;
                 });

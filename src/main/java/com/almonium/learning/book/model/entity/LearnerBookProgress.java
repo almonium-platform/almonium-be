@@ -55,6 +55,31 @@ public class LearnerBookProgress {
     Instant startedAt;
 
     Instant lastReadAt;
+    boolean onShelf;
+    Instant finishedAt;
+    /** Only this timestamp is cleared by history controls. */
+    Instant openedAt;
+    /** A removal or completion starts qualification afresh. */
+    Instant visitedAt;
+
+    public int open(Instant now) {
+        boolean returning = visitedAt != null && !now.isBefore(visitedAt.plusSeconds(60));
+        openedAt = now;
+        visitedAt = now;
+        return returning ? 15 : 180;
+    }
+
+    public void finish(Instant now) {
+        if (finishedAt == null) finishedAt = now;
+        onShelf = false;
+        visitedAt = null;
+        progressPercentage = 100;
+    }
+
+    public void resetPlace() {
+        progressPercentage = 0;
+        currentChapter = null;
+    }
 
     public LearnerBookProgress(Learner learner, Book book, int progressPercentage) {
         this.learner = learner;

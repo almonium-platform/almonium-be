@@ -40,6 +40,12 @@ public interface BookDetailsProjection {
 
     String getLiteraryRegister();
 
+    Boolean getOnShelf();
+
+    java.time.Instant getOpenedAt();
+
+    java.time.Instant getFinishedAt();
+
     Integer getProgressPercentage();
 
     /** The piece the reader is in, by the processor's number; null until a reader sends it. */
