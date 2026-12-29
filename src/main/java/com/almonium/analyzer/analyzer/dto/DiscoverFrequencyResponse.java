@@ -8,7 +8,7 @@ import java.util.Objects;
 /**
  * How common a word is in general use, from the Zipf frequency the lexicon keeps on its lexemes (wordfreq: subtitles,
  * news, the web, encyclopedias and books together). {@code score} puts Zipf 2 to 6 on 0 to 100, so each band is one
- * step of Zipf, ten times as common as the one below it.
+ * step of Zipf, ten times as common as the one below it. A word under Zipf 2, less than once in ten million, scores 0.
  */
 public record DiscoverFrequencyResponse(Integer score, String band, String provenance) {
 
@@ -25,7 +25,7 @@ public record DiscoverFrequencyResponse(Integer score, String band, String prove
     }
 
     private static DiscoverFrequencyResponse ofZipf(double zipf) {
-        int score = (int) Math.clamp(Math.round((zipf - 2) * 25), 1, 100);
+        int score = zipf < 2 ? 0 : (int) Math.clamp(Math.round((zipf - 2) * 25), 1, 100);
         return new DiscoverFrequencyResponse(
                 score, band(score), String.format(Locale.ROOT, "wordfreq · Zipf %.1f", zipf));
     }
@@ -34,6 +34,7 @@ public record DiscoverFrequencyResponse(Integer score, String band, String prove
         if (score >= 75) return "Very common";
         if (score >= 50) return "Common";
         if (score >= 25) return "Less common";
-        return "Rare";
+        if (score >= 1) return "Rare";
+        return "Super rare";
     }
 }

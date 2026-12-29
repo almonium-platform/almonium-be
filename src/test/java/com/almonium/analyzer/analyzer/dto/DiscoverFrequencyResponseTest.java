@@ -19,7 +19,9 @@ class DiscoverFrequencyResponseTest {
         "4.00, 50, Common",
         "3.00, 25, Less common",
         "2.87, 22, Rare",
-        "1.04, 1, Rare"
+        "2.00, 1, Rare",
+        "1.99, 0, Super rare",
+        "1.04, 0, Super rare"
     })
     void namesEachStepOfZipf(double zipf, int score, String band) {
         var frequency = of(word("word", zipf));
