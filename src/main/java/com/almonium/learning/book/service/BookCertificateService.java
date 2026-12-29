@@ -10,6 +10,7 @@ import com.almonium.learning.book.dto.response.ChapterVocabulary;
 import com.almonium.learning.book.model.entity.Book;
 import com.almonium.learning.book.model.entity.BookCertificate;
 import com.almonium.learning.book.repository.BookCertificateRepository;
+import com.almonium.user.core.exception.ResourceConflictException;
 import com.almonium.user.core.model.entity.Learner;
 import com.almonium.user.core.model.entity.User;
 import jakarta.persistence.EntityNotFoundException;
@@ -50,6 +51,9 @@ public class BookCertificateService {
         BookCertificate certificate = certificateRepository
                 .findByUserIdAndBookId(user.getId(), bookId)
                 .orElseGet(() -> {
+                    if (book.getSample() != null) {
+                        throw new ResourceConflictException("Only the first chapter of this book is here.");
+                    }
                     bookService.saveBookProgress(user, bookId, FINISHED_PERCENTAGE, book.getChapterCount());
                     // On by default: the username is already public on the profile page, so nothing new is exposed.
                     BookCertificate issued = new BookCertificate(user, book, Instant.now(), true, rarestWords(book));

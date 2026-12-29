@@ -9,6 +9,15 @@ import org.springframework.data.jpa.repository.Query;
 
 public interface LearnerBookProgressRepository extends JpaRepository<LearnerBookProgress, UUID> {
 
+    /** A book that held its first chapter alone is whole now: the same place is a smaller part of it. */
+    @Modifying(flushAutomatically = true)
+    @Query("""
+            update LearnerBookProgress p
+            set p.progressPercentage = cast(floor(p.progressPercentage * :before * 1.0 / :now) as integer)
+            where p.book.id = :bookId
+            """)
+    int rescale(UUID bookId, int before, int now);
+
     @Modifying
     @Query("delete from LearnerBookProgress p where p.book.id = :bookId and p.learner.user.id = :userId")
     int deleteByUserIdAndBookId(UUID userId, UUID bookId);

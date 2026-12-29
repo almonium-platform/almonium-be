@@ -1,0 +1,38 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261229-book-sample-staging
+      author: claude
+      context: "@staging"
+      comment: Staging reads production's books, whose reader was given the column before this release.
+      changes:
+        - sql:
+            sql: alter foreign table book add column sample jsonb
+  - changeSet:
+      id: 20261229-book-rest-request
+      author: claude
+      comment: >-
+        A reader who read the first chapter of a level (book.sample) asked for the rest of the book. Settled when the
+        whole book is published at the same address. One standing request a reader and book.
+      changes:
+        - sql:
+            sql: |
+              create table book_rest_request (
+                id uuid primary key,
+                user_id uuid not null references user_core(id) on delete cascade,
+                book_id uuid not null,
+                created_at timestamptz not null default now(),
+                settled_at timestamptz
+              );
+              create unique index book_rest_request_standing on book_rest_request(user_id, book_id)
+                where settled_at is null;
+              create index book_rest_request_book on book_rest_request(book_id);
+  - changeSet:
+      id: 20261229-book-rest-request-book
+      author: claude
+      context: "!staging"
+      comment: A foreign key cannot name staging's foreign table.
+      changes:
+        - sql:
+            sql: |
+              alter table book_rest_request add constraint book_rest_request_book_fk
+                foreign key (book_id) references book(id) on delete cascade

@@ -5,6 +5,7 @@ import com.almonium.learning.book.dto.request.BookWithdrawalRequest;
 import com.almonium.learning.book.dto.response.BookPublicationResponse;
 import com.almonium.learning.book.dto.response.BookWithdrawalResponse;
 import com.almonium.learning.book.model.entity.Book;
+import com.almonium.learning.book.model.entity.BookSample;
 import com.almonium.learning.book.repository.BookRepository;
 import com.almonium.learning.rights.service.ProductionGate;
 import com.almonium.learning.rights.service.WorkRightsService;
@@ -28,6 +29,7 @@ public class BookPublicationService {
     private final EditionPurchaseService editionPurchaseService;
     private final LibrarySuggestionService librarySuggestionService;
     private final WantService wantService;
+    private final RestRequestService restRequestService;
     private final ProductionGate productionGate;
     private final WorkRightsService workRightsService;
     private final ApplicationEventPublisher events;
@@ -37,6 +39,8 @@ public class BookPublicationService {
                 request.workSlug(), request.title(), request.author(), request.publicationYear());
         var existing = bookRepository.findAnyByEditionSlug(request.editionSlug());
         Book book = existing.orElseGet(Book::new);
+        BookSample sampleBefore = book.getSample();
+        int wordsBefore = book.getWordCount();
         // Publishing again is how a withdrawn book comes back.
         book.setWithdrawnAt(null);
         book.setEditionSlug(request.editionSlug());
@@ -53,6 +57,7 @@ public class BookPublicationService {
         book.setSpellingUpdated(Boolean.TRUE.equals(request.spellingUpdated()));
         book.setChapterCount(request.chapterCount());
         book.setOutline(request.outline());
+        book.setSample(request.sample());
         book.setPublicationYear(request.publicationYear());
         book.setCoverUrl(request.coverUrl());
         book.setCefrLevel(request.cefrLevel());
@@ -83,6 +88,7 @@ public class BookPublicationService {
             librarySuggestionService.settlePublished(request.externalJobId(), saved);
         }
         wantService.settlePublished(saved);
+        restRequestService.settlePublished(saved, sampleBefore, wordsBefore);
         workRightsService.recompute(saved.getWorkSlug());
         if (newOriginal) events.publishEvent(new AuthorFollows.NewOriginal(saved));
         events.publishEvent(new BookPublicationChanged(saved.getEditionSlug(), false));

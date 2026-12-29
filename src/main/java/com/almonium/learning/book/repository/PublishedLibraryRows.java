@@ -33,7 +33,8 @@ public class PublishedLibraryRows {
                         select id, title, author, publication_year, language, word_count, original_book_id, translator,
                                edition_slug, work_slug, source_hash, cover_url, original_language, cefr_level,
                                edition_type, description, withdrawn_at, edition_note, chapter_count, adapts_to,
-                               literary_register, level_provisional, vocabulary, spelling, spelling_updated, outline
+                               literary_register, level_provisional, vocabulary, spelling, spelling_updated, outline,
+                               sample
                           from book
                     ) b
                     """).query(String.class).single(),

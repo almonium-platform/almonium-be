@@ -80,6 +80,10 @@ public class Book {
     @JdbcTypeCode(SqlTypes.JSON)
     BookOutline outline;
 
+    /** This level holds only the first chapter of the story; null for a whole edition. */
+    @JdbcTypeCode(SqlTypes.JSON)
+    BookSample sample;
+
     @Enumerated(EnumType.STRING)
     Language language;
 

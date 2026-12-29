@@ -1,6 +1,6 @@
 # Access matrix: who can do what
 
-**Last checked against the code:** 2026-11-28
+**Last checked against the code:** 2026-11-28 (first chapters and requests for the rest: 2026-12-29)
 
 This is the one place that answers "may a signed-out visitor, a Free member, or
 a Premium member do X?" Every row says what the backend **enforces today**.
@@ -40,6 +40,8 @@ Legend: ✅ allowed · ❌ refused by the backend · 🔢 allowed up to a limit
 | Read a book's full text, chapters, chapter vocabulary and character reminders | ✅ | ✅ | ✅ | No plan check. Reading is subject only to the reader's country (from IP, answers 451); see [COPYRIGHT_AND_CATALOGUE.md](COPYRIGHT_AND_CATALOGUE.md) |
 | Parallel text and companion editions | ✅ | ✅ | ✅ | |
 | Level-adapted editions (B1/B2/C1) | ✅ | ✅ | ✅ | **Gap:** FREEMIUM says Free previews one chapter, and the pricing page sells "every book at your level" as Premium. Nothing gates it. |
+| Read a level published as its first chapter | ✅ | ✅ | ✅ | The book's `sample` says how many of its chapters are here. No certificate: `POST /books/{bookId}/certificate` answers 409 until the whole book is here. |
+| Ask for the rest of such a book | ❌ | ✅ | ✅ | `PUT`, `DELETE` and `GET /books/{bookId}/rest`: free, no monthly limit, one standing request a reader and book. The studio reads the list (signed `POST /internal/books/samples/requests`) and writes the most asked for first; it promises no date. When the whole book is published at the same address the reader is told once, in the app and by email. On staging the request is kept and nothing reads it. |
 | Open a catalogue work that is not on the shelf yet (`POST /books/live`) | ❌ | 🔢 | 🔢 | 5 per reader per day on every plan (`app.books.live.daily-limit`) |
 | Reading progress, certificates of completion | ❌ | ✅ | ✅ | Anyone can view a certificate at `/public/certificates/...`. The place in a reader's own upload is kept too (`POST /book-imports/{id}/progress`); an upload earns no certificate. |
 | Request a book translation | ❌ | 🔢 | 🔢 | Premium requests are counted first in the ops queue |

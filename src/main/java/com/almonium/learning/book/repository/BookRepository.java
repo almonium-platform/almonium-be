@@ -119,6 +119,7 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
                bp.currentChapter as currentChapter,
                b.chapterCount as chapterCount,
                b.outline as outline,
+               b.sample as sample,
         """ + EDITION_FLAGS + """
         from Book b
         join LearnerBookProgress bp on b.id = bp.book.id
@@ -150,6 +151,7 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
                null as currentChapter,
                b.chapterCount as chapterCount,
                b.outline as outline,
+               b.sample as sample,
         """ + EDITION_FLAGS + """
         from Book b
         where b.language = :language
@@ -188,6 +190,7 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
                null as currentChapter,
                b.chapterCount as chapterCount,
                b.outline as outline,
+               b.sample as sample,
         """ + EDITION_FLAGS + """
         from Book b
         join BookFavorite bf on b.id = bf.book.id
@@ -227,6 +230,7 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
                 where bp.book.id = b.id and bp.learner.id = :learnerId) as currentChapter,
                b.chapterCount as chapterCount,
                b.outline as outline,
+               b.sample as sample,
         """ + EDITION_FLAGS + """
         from Book b
         left join b.originalBook ob
@@ -239,7 +243,7 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
                    b.editionType as editionType, cast(b.cefrLevel as string) as cefrLevel,
                    b.literaryRegister as literaryRegister,
                    source.editionSlug as sourceEditionSlug, b.editionNote as editionNote,
-                   b.vocabulary as vocabulary, b.spelling as spelling
+                   b.vocabulary as vocabulary, b.spelling as spelling, b.sample as sample
             from Book b
             left join b.originalBook source
             where b.workSlug = (select selected.workSlug from Book selected where selected.id = :bookId)

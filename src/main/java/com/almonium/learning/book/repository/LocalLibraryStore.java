@@ -27,7 +27,8 @@ public class LocalLibraryStore {
                 withdrawn_at=excluded.withdrawn_at, edition_note=excluded.edition_note, chapter_count=excluded.chapter_count,
                 adapts_to=excluded.adapts_to, literary_register=excluded.literary_register,
                 level_provisional=excluded.level_provisional, vocabulary=excluded.vocabulary,
-                spelling=excluded.spelling, spelling_updated=excluded.spelling_updated, outline=excluded.outline
+                spelling=excluded.spelling, spelling_updated=excluded.spelling_updated, outline=excluded.outline,
+                sample=excluded.sample
             """, shelf.editions());
         jdbc.update("""
             update book set withdrawn_at=now() where withdrawn_at is null and id not in

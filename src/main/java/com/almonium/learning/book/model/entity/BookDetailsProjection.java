@@ -50,6 +50,9 @@ public interface BookDetailsProjection {
 
     BookOutline getOutline();
 
+    /** The first chapter alone is here; null for a whole edition. */
+    BookSample getSample();
+
     default ChapterPlace getPlace() {
         return BookOutline.place(getOutline(), getCurrentChapter());
     }

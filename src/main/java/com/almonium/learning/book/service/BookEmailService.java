@@ -79,6 +79,20 @@ public class BookEmailService {
                         actionPath));
     }
 
+    /** The first chapter of a level has become the whole book the reader asked for. */
+    public void restPublished(User user, String bookTitle, String monthAsked, String actionPath) {
+        send(
+                user,
+                BookEmailType.REST_PUBLISHED,
+                Map.of(
+                        BookEmailComposerService.BOOK_TITLE,
+                        bookTitle,
+                        BookEmailComposerService.MONTH,
+                        monthAsked,
+                        BookEmailComposerService.PATH,
+                        actionPath));
+    }
+
     /**
      * The edition a reader paid for could not be made and the money went back. This is about a payment, so it is
      * sent whatever the reader chose for book mails.

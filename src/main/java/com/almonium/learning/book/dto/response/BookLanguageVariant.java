@@ -1,6 +1,7 @@
 package com.almonium.learning.book.dto.response;
 
 import com.almonium.analyzer.translator.model.enums.Language;
+import com.almonium.learning.book.model.entity.BookSample;
 import com.almonium.learning.book.model.entity.VocabularyProfile;
 import com.almonium.learning.book.model.enums.EditionSpelling;
 import java.util.UUID;
@@ -29,6 +30,8 @@ public class BookLanguageVariant {
     VocabularyProfile vocabulary;
     /** British, American or both, for an English text; null when it cannot be said. */
     EditionSpelling spelling;
+    /** This level holds only the first chapter; null for a whole edition. */
+    BookSample sample;
 
     public BookLanguageVariant(UUID id, String editionSlug, Language language) {
         this.id = id;

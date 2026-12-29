@@ -148,6 +148,23 @@ public class NotificationService {
         pushBook(user, title, "The book you asked for in %s is ready.".formatted(monthAsked), actionPath);
     }
 
+    /** The rest of a book whose first chapter the reader read is here; the row opens it where the chapter ended. */
+    public void notifyOfRestPublished(
+            User user, UUID requestId, String bookTitle, String monthAsked, String coverUrl, String actionPath) {
+        String title = "The rest of %s is here".formatted(bookTitle);
+        notificationRepository.save(Notification.builder()
+                .title(title)
+                .message("You asked for it in %s.".formatted(monthAsked))
+                .recipient(user)
+                .type(NotificationType.BOOK_REQUEST_PUBLISHED)
+                .referenceId(requestId)
+                .pictureUrl(coverUrl)
+                .contextTitle(bookTitle)
+                .actionPath(actionPath)
+                .build());
+        pushBook(user, title, "Read on from where the first chapter ended.", actionPath);
+    }
+
     record AuthorPush(UUID user, String title, String message, String path) {}
 
     public void notifyOfAuthorBook(User user, UUID bookId, String author, String bookTitle, String path) {

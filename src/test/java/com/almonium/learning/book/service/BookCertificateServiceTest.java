@@ -17,7 +17,9 @@ import com.almonium.learning.book.dto.response.BookChapter;
 import com.almonium.learning.book.dto.response.ChapterVocabulary;
 import com.almonium.learning.book.model.entity.Book;
 import com.almonium.learning.book.model.entity.BookCertificate;
+import com.almonium.learning.book.model.entity.BookSample;
 import com.almonium.learning.book.repository.BookCertificateRepository;
+import com.almonium.user.core.exception.ResourceConflictException;
 import com.almonium.user.core.model.entity.Learner;
 import com.almonium.user.core.model.entity.User;
 import jakarta.persistence.EntityNotFoundException;
@@ -99,6 +101,16 @@ class BookCertificateServiceTest {
         assertThat(issued.wordsRead()).isEqualTo(24610);
         assertThat(issued.wordsSaved()).isEqualTo(187);
         assertThat(issued.publicPage()).isTrue();
+    }
+
+    @Test
+    void theEndOfAFirstChapterIsNotTheEndOfTheBook() {
+        book.setSample(new BookSample(1, 10, 2));
+        when(bookService.getBookById(book.getId())).thenReturn(book);
+        when(certificates.findByUserIdAndBookId(user.getId(), book.getId())).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> service.issue(user, book.getId())).isInstanceOf(ResourceConflictException.class);
+        verify(bookService, never()).saveBookProgress(any(), any(), anyInt(), any());
     }
 
     @Test

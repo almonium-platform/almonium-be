@@ -16,6 +16,7 @@ import com.almonium.learning.book.dto.request.BookWithdrawalRequest;
 import com.almonium.learning.book.dto.response.BookWithdrawalResponse;
 import com.almonium.learning.book.model.entity.Book;
 import com.almonium.learning.book.model.entity.BookOutline;
+import com.almonium.learning.book.model.entity.BookSample;
 import com.almonium.learning.book.model.entity.VocabularyProfile;
 import com.almonium.learning.book.model.entity.VocabularyProfile.Coverage;
 import com.almonium.learning.book.model.enums.EditionSpelling;
@@ -60,6 +61,9 @@ class BookPublicationServiceTest {
 
     @Mock
     WantService wantService;
+
+    @Mock
+    RestRequestService restRequestService;
 
     @Mock
     ProductionGate productionGate;
@@ -117,6 +121,7 @@ class BookPublicationServiceTest {
                 null,
                 null,
                 null,
+                null,
                 null);
     }
 
@@ -131,6 +136,14 @@ class BookPublicationServiceTest {
         service.publish(counted(counted));
         assertThat(book.getVocabulary()).isEqualTo(counted);
         assertThat(book.getOutline()).isEqualTo(OUTLINE);
+
+        // a level that had only its first chapter here is whole: what it was is handed on
+        BookSample first = new BookSample(1, 21, 2);
+        book.setSample(first);
+        book.setWordCount(4100);
+        service.publish(counted(counted));
+        assertThat(book.getSample()).isNull();
+        verify(restRequestService).settlePublished(book, first, 4100);
 
         // a changed text is published before its words are counted again
         service.publish(counted(null));
@@ -202,7 +215,8 @@ class BookPublicationServiceTest {
                 vocabulary,
                 spelling,
                 spellingUpdated,
-                OUTLINE);
+                OUTLINE,
+                null);
     }
 
     @Test

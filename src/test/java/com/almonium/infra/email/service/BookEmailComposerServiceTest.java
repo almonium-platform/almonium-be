@@ -61,6 +61,21 @@ class BookEmailComposerServiceTest {
                 .isEqualTo("We could not add it to the library; your private copy is unchanged.");
     }
 
+    @Test
+    void theRestOfABookOpensWhereItsFirstChapterEnded() {
+        EmailContext<BookEmailType> context = new EmailContext<>(
+                BookEmailType.REST_PUBLISHED,
+                Map.of(
+                        BookEmailComposerService.BOOK_TITLE, "Colomba",
+                        BookEmailComposerService.MONTH, "December",
+                        BookEmailComposerService.PATH, "/books/colomba-fr-b1/2"));
+
+        assertThat(subject(context)).isEqualTo("The rest of Colomba is here");
+        assertThat(preheader(context)).isEqualTo("You asked for it in December, and it is ready.");
+        assertThat(composer.getCustomPlaceholders(context))
+                .containsEntry("url", "https://almonium.example/books/colomba-fr-b1/2");
+    }
+
     private String subject(EmailContext<BookEmailType> context) {
         return composer.buildSubject(composer.getTemplateTypeConfigMap().get(context.templateType()), context);
     }

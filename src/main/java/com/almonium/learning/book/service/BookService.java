@@ -137,7 +137,8 @@ public class BookService {
                 otherTitles(editions, book.getTitle()),
                 hook,
                 book.getSpelling(),
-                about);
+                about,
+                book.getSample());
     }
 
     private List<BookLanguageVariant> variantsFor(Book primary) {
@@ -194,6 +195,7 @@ public class BookService {
                         ? book.getId()
                         : book.getOriginalBook().getId());
         details.setTranslator(book.getTranslator());
+        details.setSample(book.getSample());
         return details;
     }
 

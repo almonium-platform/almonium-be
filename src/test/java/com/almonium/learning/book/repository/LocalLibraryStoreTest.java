@@ -27,8 +27,9 @@ class LocalLibraryStoreTest {
         var id = UUID.randomUUID();
         jdbc.update("""
             insert into book(id,title,author,publication_year,language,word_count,edition_slug,work_slug,
-                source_hash,original_language,cefr_level,edition_type)
-            values(?, 'Emma','Jane Austen',1815,'EN',100,'emma-en','emma','abc','EN','B2','original')
+                source_hash,original_language,cefr_level,edition_type,sample)
+            values(?, 'Emma','Jane Austen',1815,'EN',100,'emma-en','emma','abc','EN','B2','original',
+                '{"chapters":1,"of":55,"next":2}')
             """, id);
         jdbc.update("insert into work_rights_block values ('emma','DE','OVERRIDE')");
         jdbc.update("insert into author_profile(person,name,dates,biography) values ('Q1','Jane Austen','','Writer')");
@@ -40,6 +41,8 @@ class LocalLibraryStoreTest {
         store.replace(shelf);
         assertThat(jdbc.queryForObject("select title from book where id=?", String.class, id))
                 .isEqualTo("Emma");
+        assertThat(jdbc.queryForObject("select sample->>'of' from book where id=?", String.class, id))
+                .isEqualTo("55");
         assertThat(jdbc.queryForObject("select country from work_rights_block where work_slug='emma'", String.class))
                 .isEqualTo("DE");
         assertThat(jdbc.queryForObject("select biography from author_profile where person='Q1'", String.class))

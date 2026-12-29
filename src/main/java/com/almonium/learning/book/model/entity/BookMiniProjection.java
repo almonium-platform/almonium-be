@@ -24,4 +24,6 @@ public interface BookMiniProjection {
     VocabularyProfile getVocabulary();
 
     EditionSpelling getSpelling();
+
+    BookSample getSample();
 }

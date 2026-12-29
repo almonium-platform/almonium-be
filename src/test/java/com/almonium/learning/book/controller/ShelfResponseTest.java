@@ -94,6 +94,7 @@ class ShelfResponseTest {
                 List.of(),
                 "A matchmaker who is wrong about everyone",
                 EditionSpelling.BRITISH,
-                List.of("FBC", "FRH", "1DDU-GB-E", "3MNB"));
+                List.of("FBC", "FRH", "1DDU-GB-E", "3MNB"),
+                null);
     }
 }

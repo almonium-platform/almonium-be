@@ -46,6 +46,9 @@ public class BookEmailComposerService extends EmailComposerService<BookEmailType
             BookEmailType.REQUEST_PUBLISHED,
             new EmailSubjectTemplate(
                     "%s is now on the shelf", "The book you asked for in %s is ready.", "request-published"),
+            BookEmailType.REST_PUBLISHED,
+            new EmailSubjectTemplate(
+                    "The rest of %s is here", "You asked for it in %s, and it is ready.", "rest-published"),
             BookEmailType.EDITION_REFUNDED,
             new EmailSubjectTemplate(
                     "Your payment for %s was refunded",
@@ -79,15 +82,19 @@ public class BookEmailComposerService extends EmailComposerService<BookEmailType
             case TRANSLATION_READY ->
                 String.format(
                         template.subject(), emailContext.getValue(BOOK_TITLE), emailContext.getValue(LANGUAGE_NAME));
-            case TRANSLATION_DECLINED, SUGGESTION_PUBLISHED, SUGGESTION_DECLINED, REQUEST_PUBLISHED, EDITION_REFUNDED ->
-                String.format(template.subject(), emailContext.getValue(BOOK_TITLE));
+            case TRANSLATION_DECLINED,
+                    SUGGESTION_PUBLISHED,
+                    SUGGESTION_DECLINED,
+                    REQUEST_PUBLISHED,
+                    REST_PUBLISHED,
+                    EDITION_REFUNDED -> String.format(template.subject(), emailContext.getValue(BOOK_TITLE));
         };
     }
 
     @Override
     protected String buildPreheader(EmailSubjectTemplate template, EmailContext<BookEmailType> emailContext) {
         return switch (emailContext.templateType()) {
-            case TRANSLATION_READY, SUGGESTION_PUBLISHED, REQUEST_PUBLISHED ->
+            case TRANSLATION_READY, SUGGESTION_PUBLISHED, REQUEST_PUBLISHED, REST_PUBLISHED ->
                 String.format(template.preheader(), valueOr(emailContext, MONTH, "the month you asked"));
             case TRANSLATION_DECLINED, EDITION_REFUNDED ->
                 String.format(template.preheader(), emailContext.getValue(LANGUAGE_NAME));
