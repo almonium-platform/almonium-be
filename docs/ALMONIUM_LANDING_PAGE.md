@@ -65,7 +65,7 @@ matching colours on both sides. No cursor, no chrome, no UI noise.
 
 **Copy:**
 
-> # Read anything. Keep every word.
+> # Read a classic at your level. Then in the author’s own words.
 >
 > Almonium turns the books you read into the vocabulary you actually use.
 > Read in your target language with the translation beside it, tap any word to

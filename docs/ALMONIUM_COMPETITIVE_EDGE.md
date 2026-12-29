@@ -181,6 +181,14 @@ Candidate lines:
 I would test the first. It names both surfaces, implies the loop, and takes
 nothing that Readlang already owns.
 
+**30 December 2026:** the first line ran on the landing page and in the footers
+until this day and was replaced with *Read a classic at your level. Then in the
+author's own words.* Two reasons: "keep" is unclear to a learner (save it, or
+remember it for good?), and the matched pair of commands read as
+machine-written. The new line leads with the adapted editions and the path up
+to the original, which no competitor in the table above offers, and names no
+level, because the levels a book reaches differ from book to book.
+
 ---
 
 ## Margin, since you asked

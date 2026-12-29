@@ -21,7 +21,8 @@ usable language.
 Reading, Discover, review, stories, sharing, and games are surfaces around one
 personal knowledge and memory system. They are not separate products.
 
-**Working proposition:** *Read anything. Keep every word.*
+**Working proposition:** *Read a classic at your level. Then in the author’s own words.*
+(since 30 December 2026; until then *Read anything. Keep every word.*)
 
 ## 2. Who built it and why
 

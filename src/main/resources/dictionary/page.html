@@ -195,8 +195,9 @@
     footer{background:#2c2530;color:#a99aa8;font-size:13.5px}
     .foot{max-width:1120px;margin:auto;padding:40px 32px 28px}
     .foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 20px}
-    .foot-brand{display:flex;align-items:center;gap:20px;white-space:nowrap}
-    .foot-brand a{display:flex;align-items:center;gap:11px}
+    .foot-brand{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+    .foot-brand a{display:flex;flex-shrink:0;align-items:center;gap:11px}
+    .foot-brand span{text-wrap:balance}
     .foot-links{display:flex;flex-wrap:wrap;gap:10px 22px;color:#c9c0cc}
     .legal{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px;padding-top:16px;border-top:1px solid #3d3542;font-size:12px}
     .legal a:last-child{margin-left:auto}
@@ -212,7 +213,7 @@
       main{padding:24px 18px 56px}h1{font-size:34px}.trail{margin-bottom:20px}.caption{font-size:15px}
       .languages{grid-template-columns:minmax(0,1fr)}.words{columns:2;column-gap:20px}.senses>li{padding-left:26px}.senses>li.shared{padding-left:42px}
       .books figure{padding:14px 16px}
-      .foot{padding:32px 18px 24px}.foot-brand{flex-wrap:wrap}.legal a:last-child{margin-left:0}}
+      .foot{padding:32px 18px 24px}.legal a:last-child{margin-left:0}}
   </style>
 </head>
 <body>
@@ -366,7 +367,7 @@
     <div class="foot-top">
       <div class="foot-brand">
         <a href="/" aria-label="Almonium home"><img src="/assets/img/logo/logo-flat-tint.svg" alt="" width="25" height="25"><img src="/assets/img/titles/wordmark-cream.svg" alt="" height="18"></a>
-        <span>Read anything. Keep every word.</span>
+        <span>Read a classic at your level. Then in the author’s own words.</span>
       </div>
       <nav class="foot-links" aria-label="Footer navigation">
         <a href="/read">Books</a><a href="/authors">Authors</a><a href="/series">Series</a><a href="/summaries">Book summaries</a><a href="/pricing">Pricing</a><a href="/languages">Languages</a><a href="/dictionary">Dictionary</a><a href="/lexicon-api">Lexicon API</a><a href="/about">About</a>
