@@ -584,6 +584,12 @@ first with its original dictionary index. If identical surfaces have different s
 the offset or the occurrence's known UUID to distinguish them. A text-only ambiguous selection opens the
 ordinary sheet. Contextual translation uses the selected sense's target-language translations.
 
+An expanded Discover breakdown can switch between definitions and translations.
+POST `/public/discover/translations/{lang}/{fluent}` takes an array of up to 2,000 sense UUIDs
+and returns their published translations by UUID in display order. The dictionary answers
+`senseTranslations` in one read. The client keeps each occurrence separate and shows its
+definition when it has no translation. Switching views never submits the passage to Studio.
+
 A dictionary ranking (including a preferred inflection) doesn't establish a meaning in the
 sentence. In Reader and Discover, an ambiguous word opened in context has no selected sense
 until the reader chooses one or a confirmed match is available. An explicit unmatched result

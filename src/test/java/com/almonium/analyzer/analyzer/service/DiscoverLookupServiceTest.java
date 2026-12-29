@@ -67,6 +67,17 @@ class DiscoverLookupServiceTest {
     }
 
     @Test
+    void batchesDistinctSenseKeysWithoutCombiningDifferentMeaningsOfOneWord() {
+        UUID land = UUID.randomUUID();
+        UUID money = UUID.randomUUID();
+        var translations = Map.of(land, List.of("берег"), money, List.of("банк"));
+        when(dictionary.senseTranslations("en", "uk", List.of(land, money))).thenReturn(translations);
+
+        assertThat(service.translations(Language.EN, Language.UK, List.of(land, money, land)))
+                .isEqualTo(translations);
+    }
+
+    @Test
     void writtenStressFollowsThePronunciationOfEachMeaning() {
         var noun = lexeme(
                 "record",

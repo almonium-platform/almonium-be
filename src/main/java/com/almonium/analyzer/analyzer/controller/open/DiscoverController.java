@@ -16,6 +16,9 @@ import com.almonium.learning.lexicon.dto.response.Wanted;
 import com.almonium.subscription.service.EffectiveAccessService;
 import com.fasterxml.jackson.annotation.JsonUnwrapped;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.http.HttpStatus;
@@ -85,6 +88,15 @@ public class DiscoverController {
     }
 
     public record ContextSheet(@JsonUnwrapped DiscoverLookupResponse sheet, String resolutionStatus) {}
+
+    @PostMapping("/public/discover/translations/{lang}/{fluent}")
+    public Map<UUID, List<String>> translations(
+            @PathVariable Language lang, @PathVariable Language fluent, @RequestBody List<UUID> senseIds) {
+        if (senseIds.size() > Passage.LIMIT || senseIds.contains(null)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid passage sense IDs");
+        }
+        return discoverLookupService.translations(lang, fluent, senseIds);
+    }
 
     @PostMapping("/public/discover/resolve/{lang}")
     public ResponseEntity<JsonNode> cached(@PathVariable Language lang, @RequestBody Passage passage) {

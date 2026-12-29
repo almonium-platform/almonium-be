@@ -205,6 +205,12 @@ class RemoteDictionaryTest {
                         List.of(reported),
                         Arrays.asList(new Standing("a man", new BigDecimal("3.40"), 3), new Standing(null, null, 0))));
         cases.put(
+                "senseTranslations",
+                new Case(
+                        d -> d.senseTranslations("en", "uk", List.of(KEY)),
+                        List.of("en", "uk", List.of(KEY)),
+                        Map.of(KEY, List.of("берег", "узбережжя"))));
+        cases.put(
                 "facts",
                 new Case(
                         d -> d.facts(KEY),

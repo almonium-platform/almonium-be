@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
@@ -41,6 +42,12 @@ public class DiscoverLookupService {
     private final DiscoverLookupRecorder lookupRecorder;
     private final DiscoverMemberLanguages memberLanguages;
     private final DiscoverEntryWait entryWait;
+
+    /** Translate known matches in one read, without requesting missing entries or resolving context. */
+    public Map<UUID, List<String>> translations(Language language, Language fluent, List<UUID> senseIds) {
+        return dictionary.senseTranslations(
+                code(language), code(fluent), senseIds.stream().distinct().toList());
+    }
 
     public DiscoverLookupResponse lookup(
             String rawEntry, String rawContext, Language language, Language translationLanguage) {

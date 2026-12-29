@@ -16,6 +16,7 @@ import com.almonium.learning.play.dto.response.HigherLowerWord;
 import java.lang.reflect.Method;
 import java.time.Clock;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
@@ -165,6 +166,11 @@ public class RemoteDictionary implements Dictionary {
     @Override
     public List<Standing> standing(List<Reported> reported) {
         return reported.isEmpty() ? List.of() : ask("standing", reported);
+    }
+
+    @Override
+    public Map<UUID, List<String>> senseTranslations(String language, String fluent, List<UUID> keys) {
+        return keys.isEmpty() ? Map.of() : ask("senseTranslations", language, fluent, keys);
     }
 
     @Override

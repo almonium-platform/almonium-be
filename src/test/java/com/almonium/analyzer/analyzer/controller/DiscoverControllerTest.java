@@ -26,6 +26,8 @@ import com.almonium.learning.lexicon.dto.response.Wanted;
 import com.almonium.learning.lexicon.model.enums.LexiconMissKind;
 import com.almonium.learning.lexicon.model.enums.WantedState;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -62,6 +64,31 @@ class DiscoverControllerTest {
         mvc = MockMvcBuilders.standaloneSetup(
                         new DiscoverController(lookupService, studio, member, access, bookExamples, trial))
                 .build();
+    }
+
+    @Test
+    void readsOnlyTranslationsOfKnownSensesWithoutAnalysis() throws Exception {
+        var key = UUID.randomUUID();
+        when(lookupService.translations(Language.EN, Language.UK, List.of(key)))
+                .thenReturn(Map.of(key, List.of("берег")));
+        mvc.perform(post("/public/discover/translations/EN/UK")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("[\"" + key + "\"]"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$['" + key + "'][0]").value("берег"));
+        verifyNoInteractions(member, access, studio, trial);
+    }
+
+    @Test
+    void rejectsNullAndOversizedBatchesBeforeDictionaryLookup() throws Exception {
+        var key = "\"" + UUID.randomUUID() + "\"";
+        for (String body : List.of("[null]", "[" + (key + ",").repeat(2000) + key + "]")) {
+            mvc.perform(post("/public/discover/translations/EN/UK")
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content(body))
+                    .andExpect(status().isBadRequest());
+        }
+        verifyNoInteractions(lookupService);
     }
 
     @Test
