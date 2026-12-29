@@ -35,7 +35,10 @@ hand (27 December 2026): a change to those in `almonium-fe` is made there too.
 The fonts are the client's own files, copied to `/fonts/` by its build. The
 pages follow the system's light or dark setting and work without JavaScript; a
 short script swaps the browser's audio player for a speaker button, runs the
-share buttons and counts opened links.
+share buttons and counts opened links. Each speaker tries its recording first.
+On browsers with speech synthesis, a missing or failed clip falls back to
+the device voice for the reading's language tag, as in Discover and the reader.
+The device reads the spelling and may give the same stress for two readings.
 `DictionaryLabels` turns an entry's keys (`en-GB`, `Dat,Loc`, `Imp`) into
 words, the same words Discover uses.
 

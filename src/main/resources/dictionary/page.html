@@ -292,7 +292,7 @@
             <th:block th:if="${sounds.syllables != null}"><span th:replace="~{::guide(${sounds.syllables})}"></span></th:block>
             <span class="ipa" th:if="${sounds.ipa}" th:text="${sounds.ipa}"></span>
           </div>
-          <div class="sound" th:each="sound : ${sounds.accents}">
+          <div class="sound" th:each="sound : ${sounds.accents}" th:attr="data-voice=${sound.tag},data-word=${lexeme.lemma}">
             <small th:unless="${#strings.isEmpty(sound.variety)}" th:text="${sound.variety}"></small>
             <th:block th:if="${sounds.syllables == null and sound.syllables != null}"><span th:replace="~{::guide(${sound.syllables})}"></span></th:block>
             <span class="ipa" th:if="${sounds.ipa == null}" th:text="${sound.ipa}"></span>
@@ -387,16 +387,41 @@
     shared.scrollIntoView({block: 'center'});
   }
   // The browser's player says too much for one word: with scripts on, a speaker takes its place.
-  document.querySelectorAll('.sound audio').forEach(function (clip) {
+  var synthesis = window.speechSynthesis;
+  var playingClip;
+  var playRequest = 0;
+  document.querySelectorAll('.sound').forEach(function (row) {
+    var clip = row.querySelector('audio');
+    var canSpeak = synthesis && window.SpeechSynthesisUtterance;
+    if (!clip && !canSpeak) return;
+    var accent = row.querySelector('small');
     var button = document.createElement('button');
     button.type = 'button';
     button.className = 'say';
-    button.setAttribute('aria-label', clip.getAttribute('aria-label'));
+    button.setAttribute('aria-label', 'Listen to ' + row.dataset.word + (accent ? ', ' + accent.textContent : ''));
     button.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
-    button.onclick = function () { clip.currentTime = 0; clip.play(); };
-    clip.controls = false;
-    clip.hidden = true;
-    clip.after(button);
+    button.onclick = function () {
+      var request = ++playRequest;
+      if (playingClip) playingClip.pause();
+      if (canSpeak) synthesis.cancel();
+      playingClip = clip;
+      function speak() {
+        if (!canSpeak || request !== playRequest) return;
+        var utterance = new SpeechSynthesisUtterance(row.dataset.word);
+        utterance.lang = row.dataset.voice;
+        synthesis.speak(utterance);
+      }
+      if (!clip) return speak();
+      clip.currentTime = 0;
+      clip.play().catch(function (error) {
+        if (error.name !== 'AbortError') speak();
+      });
+    };
+    if (clip) {
+      clip.controls = false;
+      clip.hidden = true;
+    }
+    row.insertBefore(button, row.querySelector('.note'));
   });
 
   // The same two events as the client (almonium-fe, AnalyticsService): a link was shared, a shared link was opened. The

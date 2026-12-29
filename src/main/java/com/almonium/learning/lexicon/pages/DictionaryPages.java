@@ -60,7 +60,13 @@ public class DictionaryPages {
     public record Directory(String code, String name, String nativeName, String coverage) {}
 
     public record Reading(
-            String variety, String ipa, String reading, String note, String clip, List<WrittenSyllable> syllables) {}
+            String variety,
+            String tag,
+            String ipa,
+            String reading,
+            String note,
+            String clip,
+            List<WrittenSyllable> syllables) {}
 
     /** Only share text across accents of one reading. Alternatives and contextual readings keep their own lines. */
     public record Pronunciations(List<Reading> accents, List<WrittenSyllable> syllables, String ipa) {
@@ -279,6 +285,7 @@ public class DictionaryPages {
         String clip = p.clips().isEmpty() ? null : clips + p.clips().getFirst().id();
         return new Reading(
                 DictionaryLabels.variety(p.variety()),
+                p.variety() == null || p.variety().isBlank() ? language : p.variety(),
                 p.phonemic(),
                 p.reading(),
                 p.context() != null ? p.context() : p.note(),

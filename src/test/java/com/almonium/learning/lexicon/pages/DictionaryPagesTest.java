@@ -21,6 +21,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.IntStream;
+import org.jsoup.Jsoup;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import tools.jackson.databind.json.JsonMapper;
@@ -303,7 +304,12 @@ class DictionaryPagesTest {
         when(dictionary.publishedEntry("en", "banana")).thenReturn(Optional.of(entry));
         assertThat(pages.entry("en", "banana", null, null).getBody())
                 .contains(
-                        ">banana</h1>", ">ba</span>·<span class=\"primary\">na</span>·<span>na</span>", "/bə.ˈnɑː.nə/");
+                        ">banana</h1>",
+                        ">ba</span>·<span class=\"primary\">na</span>·<span>na</span>",
+                        "/bə.ˈnɑː.nə/",
+                        "data-voice=\"en-GB\"",
+                        "data-word=\"banana\"")
+                .doesNotContain("<audio ");
     }
 
     @Test
@@ -345,8 +351,10 @@ class DictionaryPagesTest {
              "senses":[{"position":1,"definition":"кінцівка"}],"relations":[],"homophones":[]}]}
             """, LexiconEntryResponse.class);
         when(dictionary.publishedEntry("uk", "рука")).thenReturn(Optional.of(entry));
-        assertThat(pages.entry("uk", "рука", null, null).getBody())
-                .contains("noun</span>", " · feminine · countable</span>", "dative / locative singular", "/ruˈka/")
+        var page = Jsoup.parse(pages.entry("uk", "рука", null, null).getBody());
+        assertThat(page.select(".sound").attr("data-voice")).isEqualTo("uk-UA");
+        assertThat(page.text())
+                .contains("noun", "feminine · countable", "dative / locative singular", "/ruˈka/")
                 .doesNotContain("uk-UA", "Ukraine", "Dat,Loc", "· 1");
 
         assertThat(DictionaryLabels.variety("en-GB")).isEqualTo("British");
