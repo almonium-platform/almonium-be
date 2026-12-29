@@ -26,6 +26,8 @@ import com.almonium.auth.firebase.service.FirebaseUserProvisioningService;
 import com.almonium.config.WebMvcConfig;
 import com.almonium.config.aspect.RecentLoginAspect;
 import com.almonium.config.security.WebSecurityConfig;
+import com.almonium.learning.book.controller.BookController;
+import com.almonium.learning.book.service.BookService;
 import com.almonium.user.core.factory.UserRegistrationService;
 import com.almonium.user.core.model.entity.Profile;
 import com.almonium.user.core.model.entity.User;
@@ -51,7 +53,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
-@WebMvcTest(controllers = {FirebaseSessionController.class, CsrfController.class})
+@WebMvcTest(controllers = {FirebaseSessionController.class, CsrfController.class, BookController.class})
 @Import({
     WebSecurityConfig.class,
     WebMvcConfig.class,
@@ -90,7 +92,34 @@ class FirebaseSecurityIntegrationTest {
     @MockitoBean
     UserService userService;
 
+    @MockitoBean
+    BookService books;
+
     private User user;
+
+    @Test
+    void personalShelfUsesTheSessionWithCsrfOrTheNativeBearerIdentity() throws Exception {
+        var bookId = UUID.randomUUID();
+        var cookie = new Cookie(COOKIE_NAME, SESSION_COOKIE);
+        stubSuccessfulBearerAuthentication(Instant.now());
+        when(firebaseAuthGateway.verifySessionCookie(SESSION_COOKIE, false)).thenReturn(identity(Instant.now()));
+        when(userRepository.findById(user.getId())).thenReturn(Optional.of(user));
+        when(books.openReader(user, bookId)).thenReturn(180);
+        mockMvc.perform(post("/books/{id}/opened", bookId).cookie(cookie)).andExpect(status().isForbidden());
+        mockMvc.perform(
+                        post("/books/{id}/opened", bookId)
+                                .cookie(cookie)
+                                .with(org.springframework.security.test.web.servlet.request
+                                        .SecurityMockMvcRequestPostProcessors.csrf()))
+                .andExpect(status().isOk())
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.content()
+                        .string("180"));
+        mockMvc.perform(post("/books/{id}/shelf", bookId)
+                        .param("action", "REMOVE")
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + ID_TOKEN))
+                .andExpect(status().isNoContent());
+        verify(books).changeShelf(user, bookId, BookService.ShelfAction.REMOVE);
+    }
 
     @BeforeEach
     void setUp() {
