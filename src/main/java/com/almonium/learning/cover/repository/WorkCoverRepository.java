@@ -5,6 +5,7 @@ import com.almonium.learning.cover.dto.CoverRow;
 import com.almonium.learning.cover.model.WorkCover;
 import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
@@ -17,6 +18,13 @@ public interface WorkCoverRepository extends JpaRepository<WorkCover, String> {
         order by c.workSlug
         """)
     List<CoverArt> approved();
+
+    @Query("""
+        select c.imageVersion
+        from WorkCover c
+        where c.workSlug = :slug and c.status = com.almonium.learning.cover.model.CoverStatus.APPROVED
+        """)
+    Optional<String> approvedVersion(String slug);
 
     @Query("""
         select new com.almonium.learning.cover.dto.CoverRow(

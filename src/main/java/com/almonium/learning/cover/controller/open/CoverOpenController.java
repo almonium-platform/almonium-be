@@ -33,16 +33,17 @@ public class CoverOpenController {
     @GetMapping("/{workSlug}/image")
     public ResponseEntity<byte[]> image(@PathVariable String workSlug, @RequestParam(required = false) String v) {
         return coverService
-                .image(workSlug)
-                .map(cover -> ResponseEntity.ok()
-                        .contentType(MediaType.parseMediaType(cover.getContentType()))
+                .print(workSlug)
+                .map(print -> ResponseEntity.ok()
+                        .contentType(MediaType.parseMediaType(print.contentType()))
                         // An old tab may ask for an earlier version. Never cache the new bytes under that URL.
                         .cacheControl(
-                                v != null && v.equals(cover.getImageVersion())
-                                        ? CacheControl.maxAge(Duration.ofDays(1))
+                                v != null && v.equals(print.version())
+                                        ? CacheControl.maxAge(Duration.ofDays(365))
                                                 .cachePublic()
+                                                .immutable()
                                         : CacheControl.noStore())
-                        .body(cover.getImage()))
+                        .body(print.bytes()))
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 }

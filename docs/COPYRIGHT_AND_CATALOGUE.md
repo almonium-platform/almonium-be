@@ -802,8 +802,15 @@ after 30 days. A takedown stays down until an operator explicitly resets it.
 row so the index stays small. Clients use
 `/public/covers/{workSlug}/image?v={imageVersion}`. A replacement changes
 both the URL and the index ETag. A crop edit changes only the index.
-Matching URLs are cacheable for one day. Missing or stale versions return
-the current image with `no-store`. Taken-down images return 404.
+Matching URLs are cacheable for a year. Missing or stale versions return
+the current image with `no-store`. Taken-down images return 404 and leave the
+index, so no page asks for them; a browser that already has one may keep its
+copy.
+
+The image is sent as a print (`CoverPrints`): grey, because every client prints
+covers in one ink, and at most 400 px on its shorter side. The database keeps
+the original. The version is the original's, so a change to how prints are
+made does not reach browsers that hold the old one unless the URL changes too.
 
 Production owns the deployed cover collection. Studio sends its decisions
 only to production. The local and staging web clients get the public cover

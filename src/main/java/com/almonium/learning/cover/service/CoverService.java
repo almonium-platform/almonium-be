@@ -13,6 +13,7 @@ import com.almonium.learning.cover.dto.CoverArt;
 import com.almonium.learning.cover.dto.CoverCandidate;
 import com.almonium.learning.cover.dto.CoverCandidates;
 import com.almonium.learning.cover.dto.CoverDecision;
+import com.almonium.learning.cover.dto.CoverPrint;
 import com.almonium.learning.cover.dto.CoverRow;
 import com.almonium.learning.cover.model.CoverStatus;
 import com.almonium.learning.cover.model.WorkCover;
@@ -65,6 +66,7 @@ public class CoverService {
     private final CoverProperties properties;
     private final Clock clock;
     private final CoverStore store;
+    private final CoverPrints prints;
 
     public List<CoverArt> approved() {
         return coverRepository.approved();
@@ -74,10 +76,15 @@ public class CoverService {
         return coverRepository.rows();
     }
 
-    public Optional<WorkCover> image(String workSlug) {
+    /** The approved picture, made light for the shelf. The original is read only when no print of it is at hand. */
+    public Optional<CoverPrint> print(String workSlug) {
         return coverRepository
-                .findById(workSlug)
-                .filter(cover -> cover.getStatus() == CoverStatus.APPROVED && cover.getImage() != null);
+                .approvedVersion(workSlug)
+                .flatMap(version -> prints.kept(version)
+                        .or(() -> coverRepository
+                                .findById(workSlug)
+                                .filter(cover -> cover.getStatus() == CoverStatus.APPROVED && cover.getImage() != null)
+                                .map(prints::make)));
     }
 
     /** Every work on the shelf, in order. */

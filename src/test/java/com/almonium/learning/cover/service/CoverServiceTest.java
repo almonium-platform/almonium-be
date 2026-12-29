@@ -45,8 +45,8 @@ class CoverServiceTest {
     CommonsClient commons = mock(CommonsClient.class);
     CoverJudge judge = mock(CoverJudge.class);
     CoverProperties properties = new CoverProperties();
-    CoverService service =
-            new CoverService(covers, books, works, commons, judge, properties, CLOCK, new CoverStore(covers));
+    CoverService service = new CoverService(
+            covers, books, works, commons, judge, properties, CLOCK, new CoverStore(covers), new CoverPrints());
 
     @BeforeEach
     void aBookLinkedToTheCatalogue() {

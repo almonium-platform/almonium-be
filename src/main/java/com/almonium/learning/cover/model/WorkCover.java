@@ -35,7 +35,7 @@ public class WorkCover {
     @Enumerated(EnumType.STRING)
     CoverStatus status;
 
-    /** Our copy of the file, at the width the shelf needs; null unless approved. */
+    /** Our copy of the file as its source serves it; null unless approved. Clients get a lighter print of it. */
     byte[] image;
 
     @Column(insertable = false, updatable = false, length = 24)

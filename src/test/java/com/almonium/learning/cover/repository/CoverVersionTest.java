@@ -9,6 +9,7 @@ import com.almonium.learning.cover.controller.open.CoverOpenController;
 import com.almonium.learning.cover.dto.CoverArt;
 import com.almonium.learning.cover.model.CoverStatus;
 import com.almonium.learning.cover.model.WorkCover;
+import com.almonium.learning.cover.service.CoverPrints;
 import com.almonium.learning.cover.service.CoverService;
 import java.time.Instant;
 import org.junit.jupiter.api.Test;
@@ -55,13 +56,15 @@ class CoverVersionTest {
                 .satisfies(row -> assertThat(row.imageVersion()).isEqualTo(art.imageVersion()));
 
         var service = mock(CoverService.class);
-        when(service.image(art.workSlug())).thenReturn(covers.findById(art.workSlug()));
+        when(service.print(art.workSlug()))
+                .thenReturn(covers.findById(art.workSlug()).map(new CoverPrints()::make));
+        assertThat(covers.approvedVersion(art.workSlug())).contains(art.imageVersion());
         var controller = new CoverOpenController(service, new ObjectMapper());
         assertThat(controller
                         .image(art.workSlug(), art.imageVersion())
                         .getHeaders()
                         .getCacheControl())
-                .contains("max-age=86400", "public");
+                .contains("max-age=31536000", "public", "immutable");
         var stale = controller.image(art.workSlug(), first);
         assertThat(stale.getHeaders().getCacheControl()).isEqualTo("no-store");
         assertThat(stale.getBody()).containsExactly(1, 3);
