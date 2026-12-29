@@ -10,7 +10,7 @@ import java.util.concurrent.TimeUnit;
 import org.springframework.stereotype.Component;
 
 @Component
-public class AccountLookupRateLimiter {
+public class PublicAuthRateLimiter {
     static final int MAX_ATTEMPTS = 10;
     static final Duration WINDOW = Duration.ofMinutes(1);
 
@@ -20,7 +20,13 @@ public class AccountLookupRateLimiter {
             .build();
 
     public boolean tryAcquire(String clientAddress) {
-        return tryAcquire(clientAddress, Instant.now());
+        return tryAcquire("lookup:" + clientAddress, Instant.now());
+    }
+
+    public void checkEmailRequests(String clientAddress) {
+        if (!tryAcquire("mail:" + clientAddress, Instant.now())) {
+            throw new AuthEmailRateLimitException();
+        }
     }
 
     boolean tryAcquire(String clientAddress, Instant now) {

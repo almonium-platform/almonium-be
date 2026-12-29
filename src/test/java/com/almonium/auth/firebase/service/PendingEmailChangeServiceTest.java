@@ -44,7 +44,27 @@ class PendingEmailChangeServiceTest {
         AppProperties properties = new AppProperties();
         properties.setWebDomain("https://almonium.com");
         service = new PendingEmailChangeService(
-                pendingEmailChangeRepository, userRepository, firebaseAuthGateway, emailComposerService, properties);
+                pendingEmailChangeRepository,
+                userRepository,
+                firebaseAuthGateway,
+                emailComposerService,
+                properties,
+                new AuthEmailCooldown());
+    }
+
+    @Test
+    void limitsChangesByBothRequesterAndDestinationBeforeReplacingToken() {
+        UUID first = UUID.randomUUID();
+        UUID second = UUID.randomUUID();
+        when(userRepository.findById(any()))
+                .thenReturn(Optional.of(User.builder().email("old@example.com").build()));
+        service.request(first, "new@example.com");
+        assertThatThrownBy(() -> service.request(first, "another@example.com"))
+                .isInstanceOf(AuthEmailRateLimitException.class);
+        assertThatThrownBy(() -> service.request(second, "NEW@example.com"))
+                .isInstanceOf(AuthEmailRateLimitException.class);
+        verify(pendingEmailChangeRepository).save(any());
+        verify(emailComposerService).sendEmail(any(), any(), any());
     }
 
     @Test

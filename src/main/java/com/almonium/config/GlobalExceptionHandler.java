@@ -4,6 +4,7 @@ import com.almonium.analyzer.client.exception.ApiIntegrationException;
 import com.almonium.auth.common.exception.RecentLoginRequiredException;
 import com.almonium.auth.firebase.exception.FirebaseAuthenticationException;
 import com.almonium.auth.firebase.exception.FirebaseIdentityManagementException;
+import com.almonium.auth.firebase.service.AuthEmailRateLimitException;
 import com.almonium.infra.email.exception.EmailConfigurationException;
 import com.almonium.infra.qr.exception.QRCodeGenerationException;
 import com.almonium.learning.cover.client.WikimediaBusyException;
@@ -157,6 +158,13 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiResponse> handleHttpRequestMethodNotSupportedException(
             HttpRequestMethodNotSupportedException ex) {
         return ResponseEntity.status(HttpStatus.METHOD_NOT_ALLOWED).body(new ApiResponse(false, ex.getMessage()));
+    }
+
+    @ExceptionHandler(AuthEmailRateLimitException.class)
+    public ResponseEntity<ApiResponse> handleAuthEmailRateLimit(AuthEmailRateLimitException ex) {
+        return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
+                .header(HttpHeaders.RETRY_AFTER, "60")
+                .body(new ApiResponse(false, ex.getMessage()));
     }
 
     @ExceptionHandler(ResponseStatusException.class)

@@ -10,23 +10,17 @@ import com.almonium.infra.email.service.AuthEmailComposerService;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.Map;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.util.UriComponentsBuilder;
 
 @Service
+@RequiredArgsConstructor
 public class FirebaseAuthEmailService {
     private final FirebaseAuthGateway firebaseAuthGateway;
     private final AuthEmailComposerService emailComposerService;
     private final AppProperties appProperties;
-
-    public FirebaseAuthEmailService(
-            FirebaseAuthGateway firebaseAuthGateway,
-            AuthEmailComposerService emailComposerService,
-            AppProperties appProperties) {
-        this.firebaseAuthGateway = firebaseAuthGateway;
-        this.emailComposerService = emailComposerService;
-        this.appProperties = appProperties;
-    }
+    private final AuthEmailCooldown cooldown;
 
     public void sendEmailVerification(String idToken) {
         FirebaseIdentity identity = firebaseAuthGateway.verifyIdToken(idToken, true);
@@ -34,6 +28,7 @@ public class FirebaseAuthEmailService {
             return;
         }
         String email = requiredEmail(identity);
+        cooldown.reserve(AuthEmailTemplateType.EMAIL_VERIFICATION, email);
         String destination = actionUrl(
                 firebaseAuthGateway.generateEmailVerificationLink(
                         email, appProperties.getWebDomain() + "/verify-email"),
@@ -43,6 +38,7 @@ public class FirebaseAuthEmailService {
 
     public void sendPasswordReset(String email) {
         String normalizedEmail = email.trim().toLowerCase(java.util.Locale.ROOT);
+        cooldown.reserve(AuthEmailTemplateType.PASSWORD_RESET, normalizedEmail);
         firebaseAuthGateway
                 .generatePasswordResetLink(normalizedEmail, appProperties.getWebDomain() + "/reset-password")
                 .map(link -> actionUrl(link, "/reset-password"))

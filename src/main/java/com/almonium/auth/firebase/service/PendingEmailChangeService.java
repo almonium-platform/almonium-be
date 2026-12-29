@@ -35,6 +35,7 @@ public class PendingEmailChangeService {
     private final FirebaseAuthGateway firebaseAuthGateway;
     private final AuthEmailComposerService emailComposerService;
     private final AppProperties appProperties;
+    private final AuthEmailCooldown cooldown;
 
     @Transactional
     public void request(UUID userId, String requestedEmail) {
@@ -44,6 +45,7 @@ public class PendingEmailChangeService {
             throw new BadUserRequestActionException("New email must differ from your current email");
         }
 
+        cooldown.reserveChange(userId, email);
         String token = nextToken();
         pendingEmailChangeRepository.save(
                 new PendingEmailChange(userId, email, hash(token), Instant.now().plusSeconds(LIFETIME_SECONDS)));

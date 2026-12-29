@@ -1,5 +1,6 @@
 package com.almonium.auth.firebase.service;
 
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
@@ -35,7 +36,8 @@ class FirebaseAuthEmailServiceTest {
     void setUp() {
         AppProperties properties = new AppProperties();
         properties.setWebDomain("https://almonium.com");
-        service = new FirebaseAuthEmailService(firebaseAuthGateway, emailComposerService, properties);
+        service = new FirebaseAuthEmailService(
+                firebaseAuthGateway, emailComposerService, properties, new AuthEmailCooldown());
     }
 
     @Test
@@ -47,6 +49,9 @@ class FirebaseAuthEmailServiceTest {
                 .thenReturn("https://almonium.firebaseapp.com/__/auth/action?mode=verifyEmail&oobCode=one-time-code");
 
         service.sendEmailVerification("id-token");
+        assertThatThrownBy(() -> service.sendEmailVerification("id-token"))
+                .isInstanceOf(AuthEmailRateLimitException.class);
+        verify(firebaseAuthGateway).generateEmailVerificationLink(any(), any());
 
         @SuppressWarnings("unchecked")
         ArgumentCaptor<EmailContext<AuthEmailTemplateType>> context = ArgumentCaptor.forClass(EmailContext.class);
@@ -65,6 +70,9 @@ class FirebaseAuthEmailServiceTest {
                 .thenReturn(Optional.empty());
 
         service.sendPasswordReset("Missing@example.com");
+        assertThatThrownBy(() -> service.sendPasswordReset("missing@example.com"))
+                .isInstanceOf(AuthEmailRateLimitException.class);
+        verify(firebaseAuthGateway).generatePasswordResetLink(any(), any());
 
         verify(emailComposerService, never()).sendEmail(any(), any(), any());
     }
@@ -77,6 +85,9 @@ class FirebaseAuthEmailServiceTest {
                         "https://almonium.firebaseapp.com/__/auth/action?mode=resetPassword&oobCode=one-time-code"));
 
         service.sendPasswordReset("learner@example.com");
+        assertThatThrownBy(() -> service.sendPasswordReset("LEARNER@example.com"))
+                .isInstanceOf(AuthEmailRateLimitException.class);
+        verify(firebaseAuthGateway).generatePasswordResetLink(any(), any());
 
         @SuppressWarnings("unchecked")
         ArgumentCaptor<EmailContext<AuthEmailTemplateType>> context = ArgumentCaptor.forClass(EmailContext.class);

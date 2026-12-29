@@ -43,6 +43,12 @@ custom authentication platform.
   to choose between password sign-in and account creation. Because the response
   necessarily reveals account existence, the endpoint is limited to ten lookups
   per client address per rolling minute and its in-memory limiter is bounded.
+- Public password reset and verification share a separate budget of ten requests
+  per client address per rolling minute. Each action reserves its normalized
+  destination for one minute before generating a link, including reset requests
+  for unknown accounts. Email changes also reserve the requesting user for one
+  minute before replacing the pending token. Limits return 429 with a conservative
+  60-second Retry-After. These bounded caches are per instance and reset on restart.
 - The existing Firebase service account is reused for Admin Auth, and its
   key's `project_id` selects the Firebase project; no provider secret is stored
   in this backend.

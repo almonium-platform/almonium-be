@@ -3,10 +3,10 @@ package com.almonium.auth.firebase.controller;
 import com.almonium.auth.firebase.dto.EmailAccountResponse;
 import com.almonium.auth.firebase.dto.EmailAddressRequest;
 import com.almonium.auth.firebase.dto.FirebaseSessionRequest;
-import com.almonium.auth.firebase.service.AccountLookupRateLimiter;
 import com.almonium.auth.firebase.service.FirebaseAccountLookupService;
 import com.almonium.auth.firebase.service.FirebaseAuthEmailService;
 import com.almonium.auth.firebase.service.PendingEmailChangeService;
+import com.almonium.auth.firebase.service.PublicAuthRateLimiter;
 import com.almonium.util.dto.ApiResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -26,12 +26,12 @@ public class PublicFirebaseAuthEmailController {
     private final FirebaseAuthEmailService firebaseAuthEmailService;
     private final PendingEmailChangeService pendingEmailChangeService;
     private final FirebaseAccountLookupService firebaseAccountLookupService;
-    private final AccountLookupRateLimiter accountLookupRateLimiter;
+    private final PublicAuthRateLimiter publicAuthRateLimiter;
 
     @PostMapping("/email-accounts")
     public ResponseEntity<EmailAccountResponse> lookupEmailAccount(
             @Valid @RequestBody EmailAddressRequest request, HttpServletRequest httpRequest) {
-        if (!accountLookupRateLimiter.tryAcquire(httpRequest.getRemoteAddr())) {
+        if (!publicAuthRateLimiter.tryAcquire(httpRequest.getRemoteAddr())) {
             return ResponseEntity.status(429).header("Retry-After", "60").build();
         }
         return ResponseEntity.ok()
@@ -40,13 +40,17 @@ public class PublicFirebaseAuthEmailController {
     }
 
     @PostMapping("/email-verification")
-    public ResponseEntity<Void> sendEmailVerification(@Valid @RequestBody FirebaseSessionRequest request) {
+    public ResponseEntity<Void> sendEmailVerification(
+            @Valid @RequestBody FirebaseSessionRequest request, HttpServletRequest httpRequest) {
+        publicAuthRateLimiter.checkEmailRequests(httpRequest.getRemoteAddr());
         firebaseAuthEmailService.sendEmailVerification(request.idToken());
         return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/password-resets")
-    public ResponseEntity<ApiResponse> sendPasswordReset(@Valid @RequestBody EmailAddressRequest request) {
+    public ResponseEntity<ApiResponse> sendPasswordReset(
+            @Valid @RequestBody EmailAddressRequest request, HttpServletRequest httpRequest) {
+        publicAuthRateLimiter.checkEmailRequests(httpRequest.getRemoteAddr());
         firebaseAuthEmailService.sendPasswordReset(request.email());
         return ResponseEntity.accepted()
                 .body(new ApiResponse(true, "If an account exists, a password reset link has been sent."));

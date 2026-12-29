@@ -7,10 +7,10 @@ import static org.mockito.Mockito.when;
 
 import com.almonium.auth.firebase.dto.EmailAccountResponse;
 import com.almonium.auth.firebase.dto.EmailAddressRequest;
-import com.almonium.auth.firebase.service.AccountLookupRateLimiter;
 import com.almonium.auth.firebase.service.FirebaseAccountLookupService;
 import com.almonium.auth.firebase.service.FirebaseAuthEmailService;
 import com.almonium.auth.firebase.service.PendingEmailChangeService;
+import com.almonium.auth.firebase.service.PublicAuthRateLimiter;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -32,7 +32,7 @@ class PublicFirebaseAuthEmailControllerTest {
     FirebaseAccountLookupService firebaseAccountLookupService;
 
     @Mock
-    AccountLookupRateLimiter accountLookupRateLimiter;
+    PublicAuthRateLimiter publicAuthRateLimiter;
 
     @InjectMocks
     PublicFirebaseAuthEmailController controller;
@@ -41,7 +41,7 @@ class PublicFirebaseAuthEmailControllerTest {
     void returnsUncacheableAccountStatusWithinRateLimit() {
         MockHttpServletRequest httpRequest = new MockHttpServletRequest();
         httpRequest.setRemoteAddr("192.0.2.1");
-        when(accountLookupRateLimiter.tryAcquire("192.0.2.1")).thenReturn(true);
+        when(publicAuthRateLimiter.tryAcquire("192.0.2.1")).thenReturn(true);
         when(firebaseAccountLookupService.accountExists("learner@example.com")).thenReturn(true);
 
         ResponseEntity<EmailAccountResponse> response =
@@ -56,7 +56,7 @@ class PublicFirebaseAuthEmailControllerTest {
     void rejectsLookupWhenClientExceedsRateLimit() {
         MockHttpServletRequest httpRequest = new MockHttpServletRequest();
         httpRequest.setRemoteAddr("192.0.2.1");
-        when(accountLookupRateLimiter.tryAcquire("192.0.2.1")).thenReturn(false);
+        when(publicAuthRateLimiter.tryAcquire("192.0.2.1")).thenReturn(false);
 
         ResponseEntity<EmailAccountResponse> response =
                 controller.lookupEmailAccount(new EmailAddressRequest("learner@example.com"), httpRequest);
