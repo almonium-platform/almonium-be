@@ -1,0 +1,16 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261229-book-sample
+      author: claude
+      context: "!staging"
+      comment: >-
+        A level the Studio published as its first chapter alone: how many of the book's chapters it holds, of how
+        many, and where the original goes on (BookSample). Null for a whole edition. Staging reads production's
+        books: its foreign table gets the column in the next release, once its reader may read it.
+      changes:
+        - addColumn:
+            tableName: book
+            columns:
+              - column:
+                  name: sample
+                  type: jsonb

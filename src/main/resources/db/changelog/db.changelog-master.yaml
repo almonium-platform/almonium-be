@@ -261,3 +261,5 @@ databaseChangeLog:
       file: db/changelog/changes/patches/20261228-local-library.yaml
   - include:
       file: db/changelog/changes/patches/20261228-context-trial.yaml
+  - include:
+      file: db/changelog/changes/patches/20261229-book-sample.yaml
