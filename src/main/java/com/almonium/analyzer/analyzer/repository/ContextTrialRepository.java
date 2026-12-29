@@ -1,5 +1,6 @@
 package com.almonium.analyzer.analyzer.repository;
 
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
@@ -16,7 +17,8 @@ public class ContextTrialRepository {
     }
 
     public int used(UUID user) {
-        return jdbc.queryForObject("select count(*) from context_trial where user_id = ?", Integer.class, user);
+        return Objects.requireNonNull(
+                jdbc.queryForObject("select count(*) from context_trial where user_id = ?", Integer.class, user));
     }
 
     // Clients poll for two minutes. Studio won't restart a job until five minutes have elapsed.
