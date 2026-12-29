@@ -584,6 +584,16 @@ first with its original dictionary index. If identical surfaces have different s
 the offset or the occurrence's known UUID to distinguish them. A text-only ambiguous selection opens the
 ordinary sheet. Contextual translation uses the selected sense's target-language translations.
 
+A dictionary ranking (including a preferred inflection) doesn't establish a meaning in the
+sentence. In Reader and Discover, an ambiguous word opened in context has no selected sense
+until the reader chooses one or a confirmed match is available. An explicit unmatched result
+also stays unselected.
+
+Opening a word checks Studio's cache with 600 ms connect and read timeouts. If that check
+times out, the ordinary entry opens. Trial checks and explicit analysis use their normal
+timeouts. The Ngrams client gives frequency requests 650 ms overall, including retries.
+When frequency is unavailable the sheet omits the badge.
+
 **Model decision, 5 December 2026.** Sol is the minimum quality for lexical-unit discovery,
 sense selection and missing-sense review. Use Sol by default. Opus is an approved alternative.
 Do not route these stages to Luna under load or when a plan runs out. In the paired trial,

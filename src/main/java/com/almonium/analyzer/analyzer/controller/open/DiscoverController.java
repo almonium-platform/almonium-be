@@ -140,7 +140,7 @@ public class DiscoverController {
             var excerpt = new Passage(context, entry, wordStart).excerpt();
             JsonNode body;
             try {
-                body = studio.cachedPassage(lang, excerpt.text(), entry, excerpt.wordStart())
+                body = studio.peekWord(lang, excerpt.text(), entry, excerpt.wordStart())
                         .getBody();
             } catch (ApiIntegrationException | ResponseStatusException unavailable) {
                 // A cache outage or unsupported language must still allow a dictionary lookup.

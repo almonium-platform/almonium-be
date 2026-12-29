@@ -33,6 +33,31 @@ class NgramsClientConfigTest {
     }
 
     @Test
+    void capsTheWholeFrequencyRequestWhenTheProviderStalls() throws Exception {
+        var server = com.sun.net.httpserver.HttpServer.create(new java.net.InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/", exchange -> {
+            try (exchange) {
+                Thread.sleep(3000);
+            } catch (InterruptedException interrupted) {
+                Thread.currentThread().interrupt();
+            }
+        });
+        server.start();
+        try {
+            var properties = new ExternalApiProperties();
+            properties
+                    .getNgrams()
+                    .setUrl("http://127.0.0.1:" + server.getAddress().getPort());
+            var client = new NgramsClientConfig(properties, meterRegistry).ngramsClient();
+            assertThatThrownBy(() -> client.searchWord("eng", "bank"))
+                    .isInstanceOf(NgramsApiIntegrationException.class)
+                    .hasRootCauseInstanceOf(java.util.concurrent.TimeoutException.class);
+        } finally {
+            server.stop(0);
+        }
+    }
+
+    @Test
     void givenTransientFailure_whenRequestingNgrams_thenRetriesTwiceBeforeSucceeding() {
         AtomicInteger attempts = new AtomicInteger();
 

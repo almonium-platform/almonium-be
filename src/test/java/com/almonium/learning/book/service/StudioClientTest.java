@@ -23,6 +23,33 @@ import org.springframework.web.client.RestTemplate;
 class StudioClientTest {
 
     @Test
+    void passiveWordLookupStopsWaitingForASlowCache() throws Exception {
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/internal/resolve/cached/", exchange -> {
+            try (exchange) {
+                exchange.getRequestBody().readAllBytes();
+                Thread.sleep(3000);
+            } catch (InterruptedException interrupted) {
+                Thread.currentThread().interrupt();
+            }
+        });
+        server.start();
+        try {
+            StudioClient client = new StudioClient(new RestTemplate(), java.util.Optional.empty());
+            ReflectionTestUtils.setField(
+                    client,
+                    "studioUrl",
+                    "http://127.0.0.1:" + server.getAddress().getPort());
+            ReflectionTestUtils.setField(client, "sharedSecret", "test-secret");
+            assertThatThrownBy(() -> client.peekWord(Language.EN, "A bank", "bank", 2))
+                    .isInstanceOf(ApiIntegrationException.class)
+                    .hasRootCauseInstanceOf(java.net.SocketTimeoutException.class);
+        } finally {
+            server.stop(0);
+        }
+    }
+
+    @Test
     void localPublicationRequestsCannotReachEitherStudioOrTheReadApi() {
         var http = mock(RestTemplate.class);
         var reader = mock(LibraryReader.class);

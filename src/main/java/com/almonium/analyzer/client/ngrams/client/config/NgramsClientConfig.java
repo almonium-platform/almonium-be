@@ -28,7 +28,9 @@ import reactor.util.retry.Retry;
 public class NgramsClientConfig {
     private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(5);
     private static final Duration RESPONSE_TIMEOUT = Duration.ofSeconds(10);
-    private static final Duration INITIAL_RETRY_BACKOFF = Duration.ofMillis(200);
+    // The frequency badge is optional. Include DNS, retries and body decoding in a single budget.
+    private static final Duration LOOKUP_TIMEOUT = Duration.ofMillis(650);
+    private static final Duration INITIAL_RETRY_BACKOFF = Duration.ofMillis(75);
     private static final int MAX_RETRIES = 2;
     private static final int MAX_RESPONSE_BYTES = 256 * 1024;
 
@@ -51,9 +53,10 @@ public class NgramsClientConfig {
                 .filter(this::mapTransportFailure)
                 .build();
 
-        NgramsClient client = HttpServiceProxyFactory.builderFor(WebClientAdapter.create(webClient))
-                .build()
-                .createClient(NgramsClient.class);
+        var adapter = WebClientAdapter.create(webClient);
+        adapter.setBlockTimeout(LOOKUP_TIMEOUT);
+        NgramsClient client =
+                HttpServiceProxyFactory.builderFor(adapter).build().createClient(NgramsClient.class);
         return (corpus, query) -> {
             try {
                 return client.searchWord(corpus, query);

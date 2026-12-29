@@ -50,6 +50,7 @@ public class StudioClient {
 
     private final RestTemplate restTemplate;
     private final RestTemplate hurried;
+    private final RestTemplate wordCache;
 
     @Value("${app.books.studio-url}")
     private String studioUrl;
@@ -73,13 +74,19 @@ public class StudioClient {
     public StudioClient(RestTemplate restTemplate, Optional<LibraryReader> library) {
         this.library = library;
         this.restTemplate = restTemplate;
-        SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
-        factory.setConnectTimeout(EXAMPLES_TIMEOUT);
-        factory.setReadTimeout(EXAMPLES_TIMEOUT);
-        this.hurried = new RestTemplate(factory);
-        // The same JSON reading as every other Studio call.
         var converters = restTemplate.getMessageConverters();
-        if (converters != null && !converters.isEmpty()) this.hurried.setMessageConverters(converters);
+        this.hurried = withTimeout(EXAMPLES_TIMEOUT, converters);
+        this.wordCache = withTimeout(Duration.ofMillis(600), converters);
+    }
+
+    private static RestTemplate withTimeout(
+            Duration timeout, List<org.springframework.http.converter.HttpMessageConverter<?>> converters) {
+        SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
+        factory.setConnectTimeout(timeout);
+        factory.setReadTimeout(timeout);
+        var client = new RestTemplate(factory);
+        if (converters != null && !converters.isEmpty()) client.setMessageConverters(converters);
+        return client;
     }
 
     public void createPrivateImport(
@@ -150,15 +157,20 @@ public class StudioClient {
 
     /** Submit or poll the same passage. Studio returns 202 until sense resolution finishes. */
     public ResponseEntity<JsonNode> resolvePassage(Language language, String text, String entry, Integer wordStart) {
-        return passage(language, text, entry, wordStart, "/internal/resolve/");
+        return passage(restTemplate, language, text, entry, wordStart, "/internal/resolve/");
     }
 
     public ResponseEntity<JsonNode> cachedPassage(Language language, String text, String entry, Integer wordStart) {
-        return passage(language, text, entry, wordStart, "/internal/resolve/cached/");
+        return passage(restTemplate, language, text, entry, wordStart, "/internal/resolve/cached/");
+    }
+
+    /** Opening a word can fall back to its ordinary sheet. Trial checks and paid work keep their usual timeout. */
+    public ResponseEntity<JsonNode> peekWord(Language language, String text, String entry, Integer wordStart) {
+        return passage(wordCache, language, text, entry, wordStart, "/internal/resolve/cached/");
     }
 
     private ResponseEntity<JsonNode> passage(
-            Language language, String text, String entry, Integer wordStart, String path) {
+            RestTemplate client, Language language, String text, String entry, Integer wordStart, String path) {
         HttpHeaders headers = internalHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
         var payload = new java.util.HashMap<String, Object>();
@@ -167,7 +179,7 @@ public class StudioClient {
         payload.put("text", text);
         if (entry != null && !entry.isBlank()) payload.put("entry", entry.strip());
         try {
-            var result = restTemplate.exchange(
+            var result = client.exchange(
                     studioUrl + path, HttpMethod.POST, new HttpEntity<>(payload, headers), JsonNode.class);
             return ResponseEntity.status(result.getStatusCode()).body(result.getBody());
         } catch (HttpClientErrorException.BadRequest unsupported) {

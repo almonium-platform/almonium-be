@@ -115,7 +115,7 @@ class DiscoverControllerTest {
     @Test
     void cacheMissOpensTheOrdinarySheetWithoutStartingAJob() throws Exception {
         var miss = new tools.jackson.databind.ObjectMapper().readTree("{\"status\":\"unresolved\"}");
-        when(studio.cachedPassage(Language.EN, "They turned it down.", "down", null))
+        when(studio.peekWord(Language.EN, "They turned it down.", "down", null))
                 .thenReturn(org.springframework.http.ResponseEntity.ok(miss));
         mvc.perform(get("/public/discover/lookup/EN/UK")
                         .param("entry", "down")
@@ -125,6 +125,20 @@ class DiscoverControllerTest {
                 .lookup("down", "They turned it down.", Language.EN, Language.UK, false);
         org.mockito.Mockito.verify(studio, org.mockito.Mockito.never())
                 .resolvePassage(Language.EN, "They turned it down.", "down", null);
+    }
+
+    @Test
+    void slowCacheStillOpensTheDictionaryWithoutSpending() throws Exception {
+        when(studio.peekWord(Language.EN, "bank and bank", "bank", 9))
+                .thenThrow(new com.almonium.analyzer.client.exception.ApiIntegrationException(
+                        "timeout", new java.net.SocketTimeoutException()));
+        mvc.perform(get("/public/discover/lookup/EN/UK")
+                        .param("entry", "bank")
+                        .param("context", "bank and bank")
+                        .param("wordStart", "9"))
+                .andExpect(status().isOk());
+        org.mockito.Mockito.verify(lookupService).lookup("bank", "bank and bank", Language.EN, Language.UK, false);
+        verifyNoInteractions(trial);
     }
 
     @Test
@@ -213,7 +227,7 @@ class DiscoverControllerTest {
                 """.formatted(first, second));
         String context = "  Hi. 🙂 bank and bank.";
         for (int position : new int[] {6, 15}) {
-            when(studio.cachedPassage(Language.EN, context.strip(), "bank", position))
+            when(studio.peekWord(Language.EN, context.strip(), "bank", position))
                     .thenReturn(org.springframework.http.ResponseEntity.ok(body));
             mvc.perform(get("/public/discover/lookup/EN/UK")
                             .param("entry", "bank")
@@ -251,7 +265,7 @@ class DiscoverControllerTest {
                 {"status":"completed","sentences":[{"text":"They turned it down.","units":[
                 {"headword":"turn down","parts":[[5,11],[15,19]],"senseId":"%s"}]}]}
                 """.formatted(id));
-        when(studio.cachedPassage(Language.EN, "They turned it down.", "down", null))
+        when(studio.peekWord(Language.EN, "They turned it down.", "down", null))
                 .thenReturn(org.springframework.http.ResponseEntity.ok(body));
         mvc.perform(get("/public/discover/lookup/EN/UK")
                         .param("entry", "down")
@@ -263,7 +277,7 @@ class DiscoverControllerTest {
 
     @Test
     void rendersTheLexiconSheetWithPronunciationsDefinitionsAndExamples() throws Exception {
-        when(studio.cachedPassage(Language.EN, "A nice bloke.", "bloke", null))
+        when(studio.peekWord(Language.EN, "A nice bloke.", "bloke", null))
                 .thenReturn(org.springframework.http.ResponseEntity.ok(new tools.jackson.databind.ObjectMapper()
                         .readTree("{\"status\":\"completed\",\"sentences\":[]}")));
         when(lookupService.lookupSurface("bloke", "bloke", "A nice bloke.", Language.EN, Language.UK, false))
