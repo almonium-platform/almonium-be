@@ -10,7 +10,7 @@ The sheet has to answer five questions fast, in this order: what does it mean he
 
 | Surface | Today | Route |
 | --- | --- | --- |
-| Backend | Public lookup: Almonium lexicon for meanings, ngrams.dev for frequency | `GET /public/discover/lookup/{lang}/{translationLang}` |
+| Backend | Public lookup: Almonium lexicon for meanings and general frequency | `GET /public/discover/lookup/{lang}/{translationLang}` |
 | Web (Angular) | One client-rendered page; sentence paste, token sheet, Keep to `POST /cards`, Reader "Look up" hand-off | `/discover` |
 | Mobile (Expo) | Same lookup DTO, one dynamic screen | `app/d/[id].tsx` |
 | Audio | Authenticated, uncached, `no-store` Google TTS endpoint, unused by Discover | `GET /lang/words/{text}/audio/{lang}` |
@@ -68,7 +68,7 @@ The pieces Discover needs are mostly present but disconnected: a lookup endpoint
 
 | Area | What is there | Where | Gap for Discover |
 | --- | --- | --- | --- |
-| Lookup | Almonium dictionary, ngrams.dev relative frequency scaled to 0–100 for EN, DE, RU | `analyzer/analyzer` | Records lookup demand as described above |
+| Lookup | Almonium dictionary with its Zipf frequency (wordfreq), 2 to 6 scaled to 0–100, for single words in every language it measures | `analyzer/analyzer` | Records lookup demand as described above |
 | TTS | Google Cloud TTS client, MP3, `NEUTRAL` gender, no voice name, no speaking rate, synchronous per request | `GoogleTranslationServiceImpl`, `GoogleCloudConfig` | No cache, no slow variant, no voice pinning, response marked `no-store` |
 | Audio endpoint | Authenticated, text in the path, attachment disposition | `LangController.bulkPronounce` | Not public, not cacheable, not called by any Discover client |
 | Learning item | `entry`, `selectedSense` (text), intents incl. `PRONOUNCE`, source context | `card/core` `LearningItem` | No sense FK, no canonical entry |
@@ -91,7 +91,7 @@ Discover is one page with twelve features. Three are foundations everything else
 | 1 | Audio: Listen and Slowly | Pronounce the headword (and later any example) at normal and slow pace; member-only, cached globally | Audio cache, entitlement key | Now |
 | 2 | Canonical lexical entry | One stored, versioned entry per (language, lemma), LLM-generated to a strict schema, served to every visitor; first lookup pays, later lookups are a DB read | Backlog 1.19 | Now |
 | 3 | Sense identity | `Sense` as a row with a stable id; `LearningItem.selectedSense` becomes a FK; keeping the same sense twice is prevented | 2 | Now |
-| 4 | Frequency with provenance | Per-million count, rank, register band (print vs speech), corpus label; `wordfreq` offline replaces ngrams.dev | Backlog 1.23 | Next |
+| 4 | Frequency with provenance | Per-million count, rank, register band (print vs speech), corpus label; the lexicon's `wordfreq` Zipf already gives the band | Backlog 1.23 | Next |
 | 5 | Meaning in every fluent language | Translations per sense for all of the learner's fluent languages, one for signed-out | 2, 3 | Next |
 | 6 | Sentence paste and token sheet | Already shipped; extend to a paragraph for members, keep the source sentence on Keep | — | Shipped |
 | 7 | Reader hand-off | Reader selection opens the same sheet inline without losing position | 6 | Next |

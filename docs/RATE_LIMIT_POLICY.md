@@ -47,9 +47,6 @@
 
   ### Next priority
 
-  - GET /public/discover/freq/...: public and calls the external ngrams API; its text parameter is currently unbounded in src/main/java/com/almonium/analyzer/analyzer/controller/
-    open/DiscoverController.java:26.
-
   - Card and relationship searches: limit request rate, query length, and result count. Card search uses %term% and currently returns the complete match list.
   - Friendship requests and card suggestions: protect against notification/social spam. Rate limiting alone is insufficient; add per-recipient cooldowns.
   - Account deletion: calls Firebase and Stream-related cleanup, although recent-login checks already reduce exposure.

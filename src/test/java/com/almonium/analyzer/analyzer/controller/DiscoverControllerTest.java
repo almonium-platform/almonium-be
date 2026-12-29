@@ -15,7 +15,6 @@ import com.almonium.analyzer.analyzer.dto.DiscoverPronunciationResponse;
 import com.almonium.analyzer.analyzer.dto.DiscoverSenseResponse;
 import com.almonium.analyzer.analyzer.dto.IpaSegmentResponse;
 import com.almonium.analyzer.analyzer.service.DiscoverLookupService;
-import com.almonium.analyzer.analyzer.service.FrequencyService;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.auth.common.service.CurrentMember;
 import com.almonium.learning.book.dto.response.BookExamplesResponse;
@@ -39,9 +38,6 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 @ExtendWith(MockitoExtension.class)
 class DiscoverControllerTest {
     @Mock
-    FrequencyService frequencyService;
-
-    @Mock
     DiscoverLookupService lookupService;
 
     @Mock
@@ -63,8 +59,8 @@ class DiscoverControllerTest {
 
     @BeforeEach
     void setUp() {
-        mvc = MockMvcBuilders.standaloneSetup(new DiscoverController(
-                        frequencyService, lookupService, studio, member, access, bookExamples, trial))
+        mvc = MockMvcBuilders.standaloneSetup(
+                        new DiscoverController(lookupService, studio, member, access, bookExamples, trial))
                 .build();
     }
 
@@ -287,7 +283,7 @@ class DiscoverControllerTest {
                         Language.EN,
                         Language.UK,
                         "lexicon",
-                        new DiscoverFrequencyResponse(40, "Less common in books", "ngrams.dev"),
+                        new DiscoverFrequencyResponse(40, "Less common", "wordfreq · Zipf 3.6"),
                         List.of(new DiscoverSenseResponse(
                                 1,
                                 null,

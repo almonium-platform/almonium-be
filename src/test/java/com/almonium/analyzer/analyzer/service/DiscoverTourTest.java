@@ -46,11 +46,9 @@ class DiscoverTourTest {
                 .flatExtracting(lexeme -> lexeme.pronunciations())
                 .anyMatch(sound -> Boolean.TRUE.equals(sound.weak()) && "/las/".equals(sound.phonemic()));
 
-        var frequency = mock(FrequencyService.class);
         var languages = mock(DiscoverMemberLanguages.class);
         when(languages.current()).thenReturn(DiscoverMemberLanguages.MemberLanguages.GUEST);
         var lookup = new DiscoverLookupService(
-                frequency,
                 dictionary,
                 new DiscoverLexiconMapper(),
                 mock(DiscoverLookupRecorder.class),
@@ -58,7 +56,6 @@ class DiscoverTourTest {
                 mock(DiscoverEntryWait.class));
         var mvc = MockMvcBuilders.standaloneSetup(
                         new DiscoverController(
-                                frequency,
                                 lookup,
                                 mock(StudioClient.class),
                                 mock(CurrentMember.class),

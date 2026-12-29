@@ -22,20 +22,7 @@ public class ExternalApiProperties {
     @NotNull
     @Valid
     @NestedConfigurationProperty
-    Ngrams ngrams = new Ngrams();
-
-    @NotNull
-    @Valid
-    @NestedConfigurationProperty
     ApiKeys key = new ApiKeys();
-
-    @Getter
-    @Setter
-    @FieldDefaults(level = PRIVATE)
-    public static class Ngrams {
-        @NotBlank
-        String url;
-    }
 
     @Getter
     @Setter

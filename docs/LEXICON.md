@@ -591,8 +591,8 @@ also stays unselected.
 
 Opening a word checks Studio's cache with 600 ms connect and read timeouts. If that check
 times out, the ordinary entry opens. Trial checks and explicit analysis use their normal
-timeouts. The Ngrams client gives frequency requests 650 ms overall, including retries.
-When frequency is unavailable the sheet omits the badge.
+timeouts. The frequency badge is the Zipf stored on the entry, so it costs no request. A phrase, or a
+word without a measure, has no badge.
 
 **Model decision, 5 December 2026.** Sol is the minimum quality for lexical-unit discovery,
 sense selection and missing-sense review. Use Sol by default. Opus is an approved alternative.

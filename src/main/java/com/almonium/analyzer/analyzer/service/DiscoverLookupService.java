@@ -36,7 +36,6 @@ import org.springframework.stereotype.Service;
 @Service
 @RequiredArgsConstructor
 public class DiscoverLookupService {
-    private final FrequencyService frequencyService;
     private final Dictionary dictionary;
     private final DiscoverLexiconMapper lexiconMapper;
     private final DiscoverLookupRecorder lookupRecorder;
@@ -82,22 +81,18 @@ public class DiscoverLookupService {
             String surface) {
         boolean scriptMatches = LanguageScripts.matches(language, entry);
 
-        DiscoverFrequencyResponse frequency = null;
-
         LexiconMiss miss = null;
         Wanted wanted = null;
         if (scriptMatches) {
             Optional<LexiconEntryResponse> lexiconEntry = dictionary.lookup(code(language), entry);
             if (lexiconEntry.isPresent() && !lexiconEntry.get().lexemes().isEmpty()) {
                 LexiconEntryResponse found = lexiconEntry.get();
-                frequency = frequencyResponse(entry, language);
                 lookupRecorder.record(entry, language, translationLanguage, AnsweredBy.LEXICON, null);
                 return lexiconResponse(
                         entry,
                         context,
                         language,
                         translationLanguage,
-                        frequency,
                         found,
                         redirectedFrom,
                         otherLanguages,
@@ -109,12 +104,11 @@ public class DiscoverLookupService {
             if (requestEntry) {
                 wanted = want(entry, language, miss);
             }
-            frequency = frequencyResponse(entry, language);
         }
 
         if (context == null && redirectedFrom == null && (miss == null || miss.generation() == null)) {
-            Optional<DiscoverLookupResponse> redirected = resolveCrossLanguageMiss(
-                    entry, language, translationLanguage, frequency, scriptMatches, requestEntry);
+            Optional<DiscoverLookupResponse> redirected =
+                    resolveCrossLanguageMiss(entry, language, translationLanguage, scriptMatches, requestEntry);
             if (redirected.isPresent()) {
                 return redirected.get();
             }
@@ -129,7 +123,7 @@ public class DiscoverLookupService {
                 language,
                 translationLanguage,
                 null,
-                frequency,
+                null,
                 List.of(),
                 List.of(),
                 List.of(),
@@ -164,7 +158,6 @@ public class DiscoverLookupService {
                         normalizeOptional(rawContext),
                         language,
                         translationLanguage,
-                        frequencyResponse(headword, language),
                         entry.get(),
                         null,
                         List.of(),
@@ -223,7 +216,6 @@ public class DiscoverLookupService {
             String entry,
             Language requestedLanguage,
             Language requestedTranslationLanguage,
-            DiscoverFrequencyResponse requestedFrequency,
             boolean scriptMatches,
             boolean requestEntry) {
         List<Language> matches = toLanguages(dictionary.matchingLanguages(code(requestedLanguage), entry));
@@ -254,7 +246,7 @@ public class DiscoverLookupService {
                 requestedLanguage,
                 requestedTranslationLanguage,
                 null,
-                requestedFrequency,
+                null,
                 List.of(),
                 List.of(),
                 List.of(),
@@ -271,7 +263,6 @@ public class DiscoverLookupService {
             String context,
             Language language,
             Language translationLanguage,
-            DiscoverFrequencyResponse frequency,
             LexiconEntryResponse found,
             Language requestedLanguage,
             List<Language> availableLanguages,
@@ -300,7 +291,7 @@ public class DiscoverLookupService {
                 language,
                 translationLanguage,
                 DiscoverLexiconMapper.PROVIDER,
-                frequency,
+                DiscoverFrequencyResponse.of(found),
                 senses,
                 respelled,
                 lexiconMapper.toHomophones(found),
@@ -346,26 +337,6 @@ public class DiscoverLookupService {
         return language.name().toLowerCase(Locale.ROOT);
     }
 
-    private DiscoverFrequencyResponse frequencyResponse(String entry, Language language) {
-        Integer score = lookupFrequency(entry, language);
-        return score == null
-                ? null
-                : new DiscoverFrequencyResponse(score, frequencyBand(score), frequencyProvenance(language));
-    }
-
-    private Integer lookupFrequency(String entry, Language language) {
-        try {
-            return frequencyService.getFrequency(language, entry).orElse(null);
-        } catch (RuntimeException exception) {
-            log.warn(
-                    "Discover frequency unavailable for {} in {}: {}",
-                    loggable(entry),
-                    language,
-                    exception.getMessage());
-            return null;
-        }
-    }
-
     /** The entry is typed by the visitor; a line break in it must not forge a second log line. */
     private static String loggable(String entry) {
         return entry.replaceAll("[\\r\\n]", " ");
@@ -380,22 +351,5 @@ public class DiscoverLookupService {
 
     private String normalizeOptional(String value) {
         return value == null || value.isBlank() ? null : value.strip().replaceAll("\\s+", " ");
-    }
-
-    private String frequencyBand(int score) {
-        if (score >= 75) return "Very common in books";
-        if (score >= 50) return "Common in books";
-        if (score >= 25) return "Less common in books";
-        return "Rare in books";
-    }
-
-    private String frequencyProvenance(Language language) {
-        String corpus =
-                switch (language) {
-                    case DE -> "ger";
-                    case RU -> "rus";
-                    default -> "eng";
-                };
-        return "ngrams.dev · " + corpus + " corpus · relative frequency";
     }
 }

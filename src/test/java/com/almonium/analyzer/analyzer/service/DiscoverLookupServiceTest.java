@@ -4,12 +4,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.almonium.analyzer.analyzer.dto.DiscoverExampleResponse;
+import com.almonium.analyzer.analyzer.dto.DiscoverFrequencyResponse;
 import com.almonium.analyzer.analyzer.dto.DiscoverPronunciationResponse;
 import com.almonium.analyzer.analyzer.dto.IpaSegmentResponse;
 import com.almonium.analyzer.analyzer.mapper.DiscoverLexiconMapper;
@@ -47,9 +47,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 @ExtendWith(MockitoExtension.class)
 class DiscoverLookupServiceTest {
     @Mock
-    FrequencyService frequencyService;
-
-    @Mock
     Dictionary dictionary;
 
     @Mock
@@ -66,7 +63,7 @@ class DiscoverLookupServiceTest {
     @BeforeEach
     void setUp() {
         service = new DiscoverLookupService(
-                frequencyService, dictionary, new DiscoverLexiconMapper(), lookupRecorder, memberLanguages, entryWait);
+                dictionary, new DiscoverLexiconMapper(), lookupRecorder, memberLanguages, entryWait);
     }
 
     @Test
@@ -95,9 +92,8 @@ class DiscoverLookupServiceTest {
     }
 
     @Test
-    void missingEntryPreservesFrequencyAndContextWithoutExternalMeanings() {
+    void missingEntryKeepsContextAndClaimsNoFrequency() {
         when(dictionary.lookup("de", "Ausgabe")).thenReturn(Optional.empty());
-        when(frequencyService.getFrequency(Language.DE, "Ausgabe")).thenReturn(Optional.of(64));
 
         var result = service.lookup("  Ausgabe  ", " Die zweite Ausgabe erschien. ", Language.DE, Language.EN);
 
@@ -106,23 +102,7 @@ class DiscoverLookupServiceTest {
         assertThat(result.provider()).isNull();
         assertThat(result.senses()).isEmpty();
         verify(lookupRecorder).record("Ausgabe", Language.DE, Language.EN, AnsweredBy.NOTHING, null);
-        assertThat(result.frequency().band()).isEqualTo("Common in books");
-        assertThat(result.frequency().provenance()).contains("ngrams.dev", "ger corpus");
-        assertThat(result.pronunciations()).isEmpty();
-    }
-
-    @Test
-    void degradesToAnEmptySheetWhenFrequencyIsUnavailable() {
-        when(dictionary.lookup("de", "Ausgabe")).thenReturn(Optional.empty());
-        when(frequencyService.getFrequency(Language.DE, "Ausgabe"))
-                .thenThrow(new IllegalStateException("ngrams unavailable"));
-
-        var result = service.lookup("Ausgabe", null, Language.DE, Language.EN);
-
-        assertThat(result.provider()).isNull();
-        verify(lookupRecorder).record("Ausgabe", Language.DE, Language.EN, AnsweredBy.NOTHING, null);
         assertThat(result.frequency()).isNull();
-        assertThat(result.senses()).isEmpty();
         assertThat(result.pronunciations()).isEmpty();
     }
 
@@ -143,7 +123,7 @@ class DiscoverLookupServiceTest {
     }
 
     @Test
-    void queuesAnApprovedEntryBeforeFetchingFrequency() {
+    void queuesAnApprovedEntry() {
         LexiconMiss unwritten =
                 new LexiconMiss(LexiconMissKind.NOT_WRITTEN, "flânerie", List.of(), LexiconMiss.Generation.APPROVED);
         when(dictionary.lookup("fr", "flâneries")).thenReturn(Optional.empty());
@@ -155,9 +135,7 @@ class DiscoverLookupServiceTest {
         assertThat(result.miss()).isEqualTo(unwritten);
         assertThat(result.wanted()).isEqualTo(new Wanted("flânerie", WantedState.QUEUED));
         verify(lookupRecorder).record("flâneries", Language.FR, Language.EN, AnsweredBy.NOTHING, unwritten);
-        var order = inOrder(dictionary, frequencyService);
-        order.verify(dictionary).want("fr", "flâneries");
-        order.verify(frequencyService).getFrequency(Language.FR, "flâneries");
+        verify(dictionary).want("fr", "flâneries");
     }
 
     @Test
@@ -265,13 +243,12 @@ class DiscoverLookupServiceTest {
                 "bloke", "VERB", List.of(pronunciation(null, "en-GB", 1, "/bləʊk/", List.of())), List.of(boyfriend));
         when(dictionary.lookup("en", "bloke"))
                 .thenReturn(Optional.of(new LexiconEntryResponse("en", "bloke", List.of(noun, verb), "transcription")));
-        when(frequencyService.getFrequency(Language.EN, "bloke")).thenReturn(Optional.of(40));
 
         var result = service.lookup("bloke", "A nice bloke.", Language.EN, Language.UK);
 
         assertThat(result.provider()).isEqualTo("lexicon");
         assertThat(result.lexemes()).extracting(word -> word.id()).containsExactly(noun.id(), verb.id());
-        assertThat(result.frequency().score()).isEqualTo(40);
+        assertThat(result.frequency()).isNull();
         assertThat(result.senses()).hasSize(2);
         assertThat(result.senses().get(0)).satisfies(sense -> {
             assertThat(sense.index()).isEqualTo(1);
@@ -844,7 +821,6 @@ class DiscoverLookupServiceTest {
         LexemeView verb = lexeme("chuckle", "VERB", List.of(), List.of(sense));
         when(dictionary.lookup("en", "chuckle"))
                 .thenReturn(Optional.of(new LexiconEntryResponse("en", "chuckle", List.of(verb))));
-        when(frequencyService.getFrequency(Language.EN, "chuckle")).thenReturn(Optional.empty());
 
         var result = service.lookup("chuckle", null, Language.EN, Language.DE);
 
@@ -855,6 +831,17 @@ class DiscoverLookupServiceTest {
             assertThat(found.translations()).containsExactly("leise lachen");
             assertThat(found.examples()).containsExactly(new DiscoverExampleResponse("She chuckled.", null));
         });
+    }
+
+    @Test
+    void saysHowCommonTheWordIsFromTheLexicon() {
+        LexemeView noun = lexeme("domain", "NOUN", 4.31, List.of(), List.of());
+        when(dictionary.lookup("en", "domain"))
+                .thenReturn(Optional.of(new LexiconEntryResponse("en", "domain", List.of(noun))));
+
+        var frequency = service.lookup("domain", null, Language.EN, Language.UK).frequency();
+
+        assertThat(frequency).isEqualTo(new DiscoverFrequencyResponse(58, "Common", "wordfreq · Zipf 4.3"));
     }
 
     @Test
@@ -876,7 +863,6 @@ class DiscoverLookupServiceTest {
                         true, List.of(Language.FR, Language.EN, Language.DE), Set.of(Language.EN, Language.UK)));
         when(dictionary.lookup("en", "word"))
                 .thenReturn(Optional.of(new LexiconEntryResponse("en", "word", List.of(noun))));
-        when(frequencyService.getFrequency(Language.EN, "word")).thenReturn(Optional.of(80));
 
         var result = service.lookup("word", null, Language.FR, Language.EN);
 
@@ -968,12 +954,16 @@ class DiscoverLookupServiceTest {
         assertThat(result.senses()).isEmpty();
         assertThat(result.scriptMismatch()).isTrue();
         verify(dictionary, never()).lookup(anyString(), anyString());
-        verify(frequencyService, never()).getFrequency(any(), anyString());
         verify(lookupRecorder, never()).record(anyString(), any(), any(), any(), any());
     }
 
     private static LexemeView lexeme(
             String headword, String pos, List<PronunciationView> pronunciations, List<SenseView> senses) {
+        return lexeme(headword, pos, null, pronunciations, senses);
+    }
+
+    private static LexemeView lexeme(
+            String headword, String pos, Double zipf, List<PronunciationView> pronunciations, List<SenseView> senses) {
         return new LexemeView(
                 UUID.randomUUID(),
                 headword,
@@ -985,7 +975,7 @@ class DiscoverLookupServiceTest {
                 null,
                 null,
                 null,
-                null,
+                zipf,
                 "provisional",
                 null,
                 List.of(new FormView(UUID.randomUUID(), headword, Map.of(), null, null, null, null, null, null)),

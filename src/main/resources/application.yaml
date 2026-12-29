@@ -237,8 +237,6 @@ paddle:
     edition: ${PADDLE_PRICE_EDITION}
 
 external.api:
-  # free/non-rated
-  ngrams.url: https://api.ngrams.dev
   key:
     urban: ${RAPID_API_KEY}
     words: ${RAPID_API_KEY}

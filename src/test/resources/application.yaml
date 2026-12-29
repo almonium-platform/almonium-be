@@ -153,8 +153,6 @@ paddle:
 
 external:
   api:
-    ngrams: # free/non-rated
-      url: https://api.ngrams.dev
     key:
       urban: dummy_urban_key
       wordnik: dummy_wordnik_key

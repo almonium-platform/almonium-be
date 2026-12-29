@@ -6,7 +6,6 @@ import com.almonium.analyzer.analyzer.dto.DiscoverLookupResponse;
 import com.almonium.analyzer.analyzer.service.ContextTrial;
 import com.almonium.analyzer.analyzer.service.ContextualUnit;
 import com.almonium.analyzer.analyzer.service.DiscoverLookupService;
-import com.almonium.analyzer.analyzer.service.FrequencyService;
 import com.almonium.analyzer.client.exception.ApiIntegrationException;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.auth.common.service.CurrentMember;
@@ -17,7 +16,6 @@ import com.almonium.learning.lexicon.dto.response.Wanted;
 import com.almonium.subscription.service.EffectiveAccessService;
 import com.fasterxml.jackson.annotation.JsonUnwrapped;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.http.HttpStatus;
@@ -36,7 +34,6 @@ import tools.jackson.databind.JsonNode;
 @RequiredArgsConstructor
 @FieldDefaults(level = PRIVATE, makeFinal = true)
 public class DiscoverController {
-    FrequencyService frequencyService;
     DiscoverLookupService discoverLookupService;
 
     StudioClient studio;
@@ -117,11 +114,6 @@ public class DiscoverController {
         return trial.resolve(user.getId(), lang, excerpt.text(), entry.strip(), excerpt.wordStart());
     }
 
-    @GetMapping("/public/discover/freq/{lang}/")
-    public ResponseEntity<Optional<Integer>> search(@PathVariable Language lang, @RequestParam String text) {
-        return ResponseEntity.ok(frequencyService.getFrequency(lang, text));
-    }
-
     @GetMapping("/public/discover/lookup/{lang}/{translationLang}")
     public ResponseEntity<?> lookup(
             @PathVariable Language lang,
@@ -181,7 +173,7 @@ public class DiscoverController {
 
     /**
      * How the request for a word's entry stands, for a sheet that waits for it: lighter than a lookup, which would
-     * fetch frequency data and count as a reader's lookup each time. With {@code wait} the request is held
+     * read the whole entry and count as a reader's lookup each time. With {@code wait} the request is held
      * while the entry is in line or being written and answered the moment that changes, or after that many seconds.
      */
     @GetMapping("/public/discover/wanted/{lang}")
