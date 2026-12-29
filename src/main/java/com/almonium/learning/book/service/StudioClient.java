@@ -149,18 +149,20 @@ public class StudioClient {
     }
 
     /** Submit or poll the same passage. Studio returns 202 until sense resolution finishes. */
-    public ResponseEntity<JsonNode> resolvePassage(Language language, String text, String entry) {
-        return passage(language, text, entry, "/internal/resolve/");
+    public ResponseEntity<JsonNode> resolvePassage(Language language, String text, String entry, Integer wordStart) {
+        return passage(language, text, entry, wordStart, "/internal/resolve/");
     }
 
-    public ResponseEntity<JsonNode> cachedPassage(Language language, String text, String entry) {
-        return passage(language, text, entry, "/internal/resolve/cached/");
+    public ResponseEntity<JsonNode> cachedPassage(Language language, String text, String entry, Integer wordStart) {
+        return passage(language, text, entry, wordStart, "/internal/resolve/cached/");
     }
 
-    private ResponseEntity<JsonNode> passage(Language language, String text, String entry, String path) {
+    private ResponseEntity<JsonNode> passage(
+            Language language, String text, String entry, Integer wordStart, String path) {
         HttpHeaders headers = internalHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
-        var payload = new java.util.HashMap<String, String>();
+        var payload = new java.util.HashMap<String, Object>();
+        if (wordStart != null) payload.put("wordStart", wordStart);
         payload.put("language", processorCode(language));
         payload.put("text", text);
         if (entry != null && !entry.isBlank()) payload.put("entry", entry.strip());

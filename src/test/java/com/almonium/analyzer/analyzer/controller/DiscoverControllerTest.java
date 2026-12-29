@@ -115,7 +115,7 @@ class DiscoverControllerTest {
     @Test
     void cacheMissOpensTheOrdinarySheetWithoutStartingAJob() throws Exception {
         var miss = new tools.jackson.databind.ObjectMapper().readTree("{\"status\":\"unresolved\"}");
-        when(studio.cachedPassage(Language.EN, "They turned it down.", "down"))
+        when(studio.cachedPassage(Language.EN, "They turned it down.", "down", null))
                 .thenReturn(org.springframework.http.ResponseEntity.ok(miss));
         mvc.perform(get("/public/discover/lookup/EN/UK")
                         .param("entry", "down")
@@ -124,13 +124,13 @@ class DiscoverControllerTest {
         org.mockito.Mockito.verify(lookupService)
                 .lookup("down", "They turned it down.", Language.EN, Language.UK, false);
         org.mockito.Mockito.verify(studio, org.mockito.Mockito.never())
-                .resolvePassage(Language.EN, "They turned it down.", "down");
+                .resolvePassage(Language.EN, "They turned it down.", "down", null);
     }
 
     @Test
     void anyoneCanReadAnExistingPassage() throws Exception {
         var body = new tools.jackson.databind.ObjectMapper().readTree("{\"status\":\"completed\",\"sentences\":[]}");
-        when(studio.cachedPassage(Language.EN, "Read it.", null))
+        when(studio.cachedPassage(Language.EN, "Read it.", null, null))
                 .thenReturn(org.springframework.http.ResponseEntity.ok(body));
         mvc.perform(post("/public/discover/resolve/EN")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -157,7 +157,7 @@ class DiscoverControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.remaining").value(2))
                 .andExpect(jsonPath("$.premium").value(false));
-        when(trial.resolve(user.getId(), Language.EN, "Read it.", "Read"))
+        when(trial.resolve(user.getId(), Language.EN, "Read it.", "Read", null))
                 .thenReturn(org.springframework.http.ResponseEntity.accepted().build());
         mvc.perform(request).andExpect(status().isAccepted());
         verifyNoInteractions(studio);
@@ -174,7 +174,7 @@ class DiscoverControllerTest {
         mvc.perform(request).andExpect(status().isForbidden());
         verifyNoInteractions(studio);
         when(access.isPremium(user)).thenReturn(true);
-        when(studio.resolvePassage(Language.EN, "Read it.", null))
+        when(studio.resolvePassage(Language.EN, "Read it.", null, null))
                 .thenReturn(org.springframework.http.ResponseEntity.accepted().build());
         mvc.perform(request).andExpect(status().isAccepted());
     }
@@ -187,9 +187,9 @@ class DiscoverControllerTest {
         var input = """
                 {"text":"They turned it down.","entry":"down"}
                 """;
-        when(studio.resolvePassage(Language.EN, "They turned it down.", "down"))
+        when(studio.resolvePassage(Language.EN, "They turned it down.", "down", null))
                 .thenReturn(org.springframework.http.ResponseEntity.accepted().build());
-        when(studio.cachedPassage(Language.EN, "They turned it down.", "down"))
+        when(studio.cachedPassage(Language.EN, "They turned it down.", "down", null))
                 .thenReturn(org.springframework.http.ResponseEntity.ok().build());
         mvc.perform(post("/discover/resolve/EN")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -199,7 +199,49 @@ class DiscoverControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(input))
                 .andExpect(status().isOk());
-        org.mockito.Mockito.verify(studio).cachedPassage(Language.EN, "They turned it down.", "down");
+        org.mockito.Mockito.verify(studio).cachedPassage(Language.EN, "They turned it down.", "down", null);
+    }
+
+    @Test
+    void selectsTheTappedBankInACachedPassage() throws Exception {
+        var first = java.util.UUID.randomUUID();
+        var second = java.util.UUID.randomUUID();
+        var body = new tools.jackson.databind.ObjectMapper().readTree("""
+                {"status":"completed","sentences":[{"text":"🙂 bank and bank.","start":4,"units":[
+                {"headword":"bank","parts":[[2,6]],"senseId":"%s"},
+                {"headword":"bank","parts":[[11,15]],"senseId":"%s"}]}]}
+                """.formatted(first, second));
+        String context = "  Hi. 🙂 bank and bank.";
+        for (int position : new int[] {6, 15}) {
+            when(studio.cachedPassage(Language.EN, context.strip(), "bank", position))
+                    .thenReturn(org.springframework.http.ResponseEntity.ok(body));
+            mvc.perform(get("/public/discover/lookup/EN/UK")
+                            .param("entry", "bank")
+                            .param("context", context)
+                            .param("wordStart", Integer.toString(position + 2)))
+                    .andExpect(status().isOk());
+            org.mockito.Mockito.verify(lookupService)
+                    .lookup("bank", context, Language.EN, Language.UK, false, position == 6 ? first : second);
+        }
+    }
+
+    @Test
+    void clipsAroundSelectedOccurrenceAndRejectsMismatchedOffsets() throws Exception {
+        String text = "bank " + "🙂".repeat(2100) + " bank";
+        when(studio.cachedPassage(Language.EN, "🙂".repeat(1995) + " bank", "bank", 1996))
+                .thenReturn(org.springframework.http.ResponseEntity.ok().build());
+        mvc.perform(post("/public/discover/resolve/EN")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                {"text":"%s","entry":"bank","wordStart":2106}
+                """.formatted(text)))
+                .andExpect(status().isOk());
+        mvc.perform(post("/public/discover/resolve/EN")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                {"text":"bank and bank","entry":"bank","wordStart":1}
+                """))
+                .andExpect(status().isBadRequest());
     }
 
     @Test
@@ -209,7 +251,7 @@ class DiscoverControllerTest {
                 {"status":"completed","sentences":[{"text":"They turned it down.","units":[
                 {"headword":"turn down","parts":[[5,11],[15,19]],"senseId":"%s"}]}]}
                 """.formatted(id));
-        when(studio.cachedPassage(Language.EN, "They turned it down.", "down"))
+        when(studio.cachedPassage(Language.EN, "They turned it down.", "down", null))
                 .thenReturn(org.springframework.http.ResponseEntity.ok(body));
         mvc.perform(get("/public/discover/lookup/EN/UK")
                         .param("entry", "down")
@@ -221,7 +263,7 @@ class DiscoverControllerTest {
 
     @Test
     void rendersTheLexiconSheetWithPronunciationsDefinitionsAndExamples() throws Exception {
-        when(studio.cachedPassage(Language.EN, "A nice bloke.", "bloke"))
+        when(studio.cachedPassage(Language.EN, "A nice bloke.", "bloke", null))
                 .thenReturn(org.springframework.http.ResponseEntity.ok(new tools.jackson.databind.ObjectMapper()
                         .readTree("{\"status\":\"completed\",\"sentences\":[]}")));
         when(lookupService.lookupSurface("bloke", "bloke", "A nice bloke.", Language.EN, Language.UK, false))

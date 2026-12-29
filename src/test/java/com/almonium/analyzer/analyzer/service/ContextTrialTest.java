@@ -54,13 +54,13 @@ class ContextTrialTest {
                 insert into user_core (id, email, email_verified, username, registered, setup_step)
                 values (?, 'trial@example.com', true, 'trial', now(), 'COMPLETED')
                 """, user);
-        when(studio.cachedPassage(any(), any(), any())).thenReturn(result("unresolved"));
-        when(studio.resolvePassage(any(), any(), any())).thenReturn(result("pending"));
+        when(studio.cachedPassage(any(), any(), any(), any())).thenReturn(result("unresolved"));
+        when(studio.resolvePassage(any(), any(), any(), any())).thenReturn(result("pending"));
         try (var executor = Executors.newFixedThreadPool(6)) {
             var requests = IntStream.range(0, 6)
                     .mapToObj(i -> executor.submit(() -> {
                         try {
-                            trial.resolve(user, Language.EN, "Read number " + i, "Read");
+                            trial.resolve(user, Language.EN, "Read number " + i, "Read", null);
                             return 1;
                         } catch (ResponseStatusException exhausted) {
                             assertThat(exhausted.getStatusCode()).isEqualTo(HttpStatus.FORBIDDEN);
@@ -80,33 +80,44 @@ class ContextTrialTest {
     @Test
     @Sql("classpath:db/add-relationships.sql")
     void limitsFreshWordsAcrossLanguagesButNotPollsOrCachedResults() {
-        when(studio.cachedPassage(any(), any(), any())).thenReturn(result("unresolved"));
-        when(studio.resolvePassage(any(), any(), any())).thenReturn(result("pending"));
-        trial.resolve(USER, Language.EN, "Read it.", "Read");
-        trial.resolve(USER, Language.EN, "Read it.", "it");
-        trial.resolve(USER, Language.ES, "Hola mundo.", "Hola");
-        trial.resolve(USER, Language.ES, "Hola mundo.", "Hola");
+        when(studio.cachedPassage(any(), any(), any(), any())).thenReturn(result("unresolved"));
+        when(studio.resolvePassage(any(), any(), any(), any())).thenReturn(result("pending"));
+        trial.resolve(USER, Language.EN, "Read it.", "Read", null);
+        trial.resolve(USER, Language.EN, "Read it.", "it", null);
+        trial.resolve(USER, Language.ES, "Hola mundo.", "Hola", null);
+        trial.resolve(USER, Language.ES, "Hola mundo.", "Hola", null);
         assertThat(trial.remaining(USER)).isZero();
         assertThat(trial.remaining(UUID.randomUUID())).isEqualTo(3);
-        assertThatThrownBy(() -> trial.resolve(USER, Language.EN, "See it.", "See"))
+        assertThatThrownBy(() -> trial.resolve(USER, Language.EN, "See it.", "See", null))
                 .isInstanceOfSatisfying(
                         ResponseStatusException.class,
                         e -> assertThat(e.getStatusCode()).isEqualTo(HttpStatus.FORBIDDEN));
         var hit = result("completed");
-        when(studio.cachedPassage(Language.EN, "See it.", "See")).thenReturn(hit);
-        assertThat(trial.resolve(USER, Language.EN, "See it.", "See")).isEqualTo(hit);
-        verify(studio, never()).resolvePassage(Language.EN, "See it.", "See");
+        when(studio.cachedPassage(Language.EN, "See it.", "See", null)).thenReturn(hit);
+        assertThat(trial.resolve(USER, Language.EN, "See it.", "See", null)).isEqualTo(hit);
+        verify(studio, never()).resolvePassage(Language.EN, "See it.", "See", null);
+    }
+
+    @Test
+    @Sql("classpath:db/add-relationships.sql")
+    void repeatedWordsCountIndependentlyButPollsAreFree() {
+        when(studio.cachedPassage(any(), any(), any(), any())).thenReturn(result("unresolved"));
+        when(studio.resolvePassage(any(), any(), any(), any())).thenReturn(result("pending"));
+        for (int position : new int[] {0, 5, 5}) {
+            trial.resolve(USER, Language.EN, "bank bank", "bank", position);
+        }
+        assertThat(trial.remaining(USER)).isEqualTo(1);
     }
 
     @Test
     @Sql("classpath:db/add-relationships.sql")
     void releasesFailedAttempts() {
-        when(studio.cachedPassage(any(), any(), any())).thenReturn(result("unresolved"));
-        when(studio.resolvePassage(any(), any(), any()))
+        when(studio.cachedPassage(any(), any(), any(), any())).thenReturn(result("unresolved"));
+        when(studio.resolvePassage(any(), any(), any(), any()))
                 .thenReturn(result("failed"))
                 .thenThrow(new IllegalStateException());
-        trial.resolve(USER, Language.EN, "Read it.", "Read");
-        assertThatThrownBy(() -> trial.resolve(USER, Language.EN, "Read it.", "it"))
+        trial.resolve(USER, Language.EN, "Read it.", "Read", null);
+        assertThatThrownBy(() -> trial.resolve(USER, Language.EN, "Read it.", "it", null))
                 .isInstanceOf(IllegalStateException.class);
         assertThat(trial.remaining(USER)).isEqualTo(3);
     }

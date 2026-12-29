@@ -45,12 +45,45 @@ public class DiscoverController {
     BookExampleService bookExamples;
     ContextTrial trial;
 
-    public record Passage(String text, String entry) {
-        String excerpt() {
-            if (text == null || text.isBlank() || (text.length() > 2000 && (entry == null || entry.isBlank()))) {
-                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Supply up to 2000 characters");
+    /** wordStart counts Unicode code points from the start of the supplied text. */
+    public record Passage(String text, String entry, Integer wordStart) {
+        private static final int LIMIT = 2000;
+
+        Passage excerpt() {
+            if (text == null || text.isBlank()) throw invalid();
+            String word = entry == null ? "" : entry.strip();
+            int length = text.codePointCount(0, text.length());
+            int size = word.codePointCount(0, word.length());
+            if (size > LIMIT || (word.isEmpty() && (wordStart != null || length > LIMIT))) throw invalid();
+            int at = 0;
+            if (wordStart != null) {
+                if (wordStart < 0 || wordStart > length - size) throw invalid();
+                at = text.offsetByCodePoints(0, wordStart);
+                if (!text.regionMatches(true, at, word, 0, word.length())) throw invalid();
+            } else if (length > LIMIT) {
+                at = java.util.regex.Pattern.compile(
+                                word,
+                                java.util.regex.Pattern.LITERAL
+                                        | java.util.regex.Pattern.CASE_INSENSITIVE
+                                        | java.util.regex.Pattern.UNICODE_CASE)
+                        .matcher(text)
+                        .results()
+                        .findFirst()
+                        .map(java.util.regex.MatchResult::start)
+                        .orElse(0);
             }
-            return ContextualUnit.excerpt(text.strip(), entry, 2000);
+            int position = text.codePointCount(0, at);
+            int left = Math.max(0, Math.min(length - LIMIT, position - (LIMIT - size) / 2));
+            int from = text.offsetByCodePoints(0, left);
+            int to = text.offsetByCodePoints(0, Math.min(length, left + LIMIT));
+            String window = text.substring(from, to);
+            String trimmed = window.stripLeading();
+            int skipped = window.codePointCount(0, window.length() - trimmed.length());
+            return new Passage(trimmed.stripTrailing(), entry, wordStart == null ? null : position - left - skipped);
+        }
+
+        private static ResponseStatusException invalid() {
+            return new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid passage or word position");
         }
     }
 
@@ -58,7 +91,8 @@ public class DiscoverController {
 
     @PostMapping("/public/discover/resolve/{lang}")
     public ResponseEntity<JsonNode> cached(@PathVariable Language lang, @RequestBody Passage passage) {
-        return studio.cachedPassage(lang, passage.excerpt(), passage.entry());
+        var excerpt = passage.excerpt();
+        return studio.cachedPassage(lang, excerpt.text(), excerpt.entry(), excerpt.wordStart());
     }
 
     public record ContextAllowance(boolean premium, int remaining) {}
@@ -73,13 +107,14 @@ public class DiscoverController {
     @PostMapping("/discover/resolve/{lang}")
     public ResponseEntity<JsonNode> resolve(@PathVariable Language lang, @RequestBody Passage passage) {
         var user = member.find().orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
-        if (access.isPremium(user)) return studio.resolvePassage(lang, passage.excerpt(), passage.entry());
+        var excerpt = passage.excerpt();
+        if (access.isPremium(user))
+            return studio.resolvePassage(lang, excerpt.text(), excerpt.entry(), excerpt.wordStart());
         var entry = passage.entry();
         if (entry == null || entry.isBlank()) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Premium membership required");
         }
-        if (entry.length() > 2000) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid entry");
-        return trial.resolve(user.getId(), lang, passage.excerpt(), entry.strip());
+        return trial.resolve(user.getId(), lang, excerpt.text(), entry.strip(), excerpt.wordStart());
     }
 
     @GetMapping("/public/discover/freq/{lang}/")
@@ -95,22 +130,24 @@ public class DiscoverController {
             @RequestParam(required = false) String context,
             @RequestParam(defaultValue = "true") boolean requestEntry,
             @RequestParam(required = false) java.util.UUID senseId,
-            @RequestParam(defaultValue = "false") boolean contextResolved) {
+            @RequestParam(defaultValue = "false") boolean contextResolved,
+            @RequestParam(required = false) Integer wordStart) {
         if (senseId == null
                 && !contextResolved
                 && context != null
                 && !context.isBlank()
                 && !context.strip().equalsIgnoreCase(entry.strip())) {
-            var excerpt = ContextualUnit.excerpt(context.strip(), entry, 2000);
+            var excerpt = new Passage(context, entry, wordStart).excerpt();
             JsonNode body;
             try {
-                body = studio.cachedPassage(lang, excerpt, entry).getBody();
+                body = studio.cachedPassage(lang, excerpt.text(), entry, excerpt.wordStart())
+                        .getBody();
             } catch (ApiIntegrationException | ResponseStatusException unavailable) {
                 // A cache outage or unsupported language must still allow a dictionary lookup.
                 body = null;
             }
             if (body != null && "completed".equals(body.path("status").asString(""))) {
-                var unit = ContextualUnit.find(body, entry.strip());
+                var unit = ContextualUnit.find(body, entry.strip(), excerpt.text(), excerpt.wordStart());
                 var sheet = unit.senseId() == null
                         ? discoverLookupService.lookupSurface(
                                 unit.headword(), entry, context, lang, translationLang, false)

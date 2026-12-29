@@ -122,7 +122,7 @@ These are the `plan_limit` rows, read from a fully migrated database on
 | `MAX_BOOK_IMPORTS_ON_SHELF` | 0 | 10 | 10 | `UserBookImportService` |
 | `MAX_TRANSLATION_REQUESTS_PER_MONTH` | 1 | 3 | 3 | `TranslationOrderService` |
 
-The word-context trial is enforced separately by `ContextTrial`. A fresh submission uses one attempt even if the completed analysis has no exact match. Cached results and repeat polls within three minutes cost no additional attempts. Rejected submissions and reported failures release the reservation. Premium and Unlimited bypass the counter.
+The word-context trial is enforced separately by `ContextTrial`. A fresh submission uses one attempt even if the completed analysis has no exact match. Different occurrences of a repeated word are separate requests. Cached results and repeat polls for the same occurrence within three minutes cost no additional attempts. Rejected submissions and reported failures release the reservation. Premium and Unlimited bypass the counter.
 
 Limits that do not depend on the plan:
 

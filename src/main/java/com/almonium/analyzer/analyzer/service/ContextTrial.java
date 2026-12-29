@@ -24,12 +24,13 @@ public class ContextTrial {
         return Math.max(0, LIMIT - trials.used(user));
     }
 
-    public ResponseEntity<JsonNode> resolve(UUID user, Language language, String text, String entry) {
-        var cached = studio.cachedPassage(language, text, entry);
+    public ResponseEntity<JsonNode> resolve(
+            UUID user, Language language, String text, String entry, Integer wordStart) {
+        var cached = studio.cachedPassage(language, text, entry, wordStart);
         if ("completed".equals(status(cached))) return cached;
 
         // Retain only a digest, never the passage. The length disambiguates the word from its context.
-        String request = language.name() + ":" + entry.length() + ":" + entry + text;
+        String request = language.name() + ":" + wordStart + ":" + entry.length() + ":" + entry + text;
         // Serialize reservations for this account only. Never hold the lock across a Studio call.
         UUID attempt = transaction.execute(tx -> {
             trials.lockMember(user);
@@ -42,7 +43,7 @@ public class ContextTrial {
         });
         ResponseEntity<JsonNode> result;
         try {
-            result = studio.resolvePassage(language, text, entry);
+            result = studio.resolvePassage(language, text, entry, wordStart);
         } catch (RuntimeException failure) {
             trials.release(attempt);
             throw failure;

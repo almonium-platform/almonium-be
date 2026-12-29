@@ -571,15 +571,17 @@ a completed Studio passage where available. The public passage endpoint reads th
 An explicit member action submits the source text to `POST /discover/resolve/{lang}`.
 A Free member can try three targeted word requests per account. Whole passages require
 Premium. See `ACCESS_MATRIX.md` for counting and polling. Opening a word never spends an attempt.
-For a word, both clients send the selected surface as `entry` alongside `text`. The backend
-centers long excerpts on that surface and forwards it to Studio for targeted resolution.
+For a tap, both clients send the selected surface as `entry` and its zero-based Unicode
+code point offset as `wordStart` in the exact `text` (GET lookup uses `context`). The backend
+centers long excerpts on that occurrence and adjusts the offset before asking Studio.
+Studio returns a sentence's `start` in the passage and sentence-relative `parts`.
 Any component of a cached expression can reopen its sheet. Omitting `entry` requests the
 whole breakdown. A partial result cannot satisfy that request. Publication and edits
 leave whole-chapter processing to the manual Studio command.
 
 Studio shares passage jobs by text, language and resolver version. The selected sense appears
 first with its original dictionary index. If identical surfaces have different senses, supply
-the occurrence's known UUID to distinguish them. A text-only ambiguous selection opens the
+the offset or the occurrence's known UUID to distinguish them. A text-only ambiguous selection opens the
 ordinary sheet. Contextual translation uses the selected sense's target-language translations.
 
 **Model decision, 5 December 2026.** Sol is the minimum quality for lexical-unit discovery,
