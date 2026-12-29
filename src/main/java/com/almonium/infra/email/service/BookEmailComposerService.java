@@ -49,6 +49,9 @@ public class BookEmailComposerService extends EmailComposerService<BookEmailType
             BookEmailType.REST_PUBLISHED,
             new EmailSubjectTemplate(
                     "The rest of %s is here", "You asked for it in %s, and it is ready.", "rest-published"),
+            BookEmailType.STORIES_PUBLISHED,
+            new EmailSubjectTemplate(
+                    "The rest of %s is here", "You asked for it in %s, and it is ready.", "stories-published"),
             BookEmailType.EDITION_REFUNDED,
             new EmailSubjectTemplate(
                     "Your payment for %s was refunded",
@@ -87,6 +90,7 @@ public class BookEmailComposerService extends EmailComposerService<BookEmailType
                     SUGGESTION_DECLINED,
                     REQUEST_PUBLISHED,
                     REST_PUBLISHED,
+                    STORIES_PUBLISHED,
                     EDITION_REFUNDED -> String.format(template.subject(), emailContext.getValue(BOOK_TITLE));
         };
     }
@@ -94,7 +98,7 @@ public class BookEmailComposerService extends EmailComposerService<BookEmailType
     @Override
     protected String buildPreheader(EmailSubjectTemplate template, EmailContext<BookEmailType> emailContext) {
         return switch (emailContext.templateType()) {
-            case TRANSLATION_READY, SUGGESTION_PUBLISHED, REQUEST_PUBLISHED, REST_PUBLISHED ->
+            case TRANSLATION_READY, SUGGESTION_PUBLISHED, REQUEST_PUBLISHED, REST_PUBLISHED, STORIES_PUBLISHED ->
                 String.format(template.preheader(), valueOr(emailContext, MONTH, "the month you asked"));
             case TRANSLATION_DECLINED, EDITION_REFUNDED ->
                 String.format(template.preheader(), emailContext.getValue(LANGUAGE_NAME));

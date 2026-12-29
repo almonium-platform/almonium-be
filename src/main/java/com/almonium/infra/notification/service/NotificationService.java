@@ -150,7 +150,13 @@ public class NotificationService {
 
     /** The rest of a book whose first chapter the reader read is here; the row opens it where the chapter ended. */
     public void notifyOfRestPublished(
-            User user, UUID requestId, String bookTitle, String monthAsked, String coverUrl, String actionPath) {
+            User user,
+            UUID requestId,
+            String bookTitle,
+            String monthAsked,
+            String coverUrl,
+            String actionPath,
+            boolean oneStory) {
         String title = "The rest of %s is here".formatted(bookTitle);
         notificationRepository.save(Notification.builder()
                 .title(title)
@@ -162,7 +168,9 @@ public class NotificationService {
                 .contextTitle(bookTitle)
                 .actionPath(actionPath)
                 .build());
-        pushBook(user, title, "Read on from where the first chapter ended.", actionPath);
+        String message =
+                oneStory ? "Every story of the book is here now." : "Read on from where the first chapter ended.";
+        pushBook(user, title, message, actionPath);
     }
 
     record AuthorPush(UUID user, String title, String message, String path) {}

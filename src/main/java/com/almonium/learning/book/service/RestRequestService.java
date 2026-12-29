@@ -64,24 +64,28 @@ public class RestRequestService {
 
     /**
      * The whole book has taken the place of its first chapter. A reader who was through the chapter is that far into
-     * the book, not at its end; and whoever asked is told, with a link to where the chapter left them.
+     * the book, not at its end; and whoever asked is told, with a link to where the chapter left them. Of a collection
+     * they read one story, which need not be the first: the whole book opens at its beginning.
      */
     public void settlePublished(Book book, BookSample was, int wordsBefore) {
         if (was == null || book.getSample() != null) {
             return;
         }
-        if (wordsBefore > 0 && book.getWordCount() > wordsBefore) {
+        boolean oneStory = was.isOfACollection();
+        if (oneStory) {
+            progress.startOver(book.getId());
+        } else if (wordsBefore > 0 && book.getWordCount() > wordsBefore) {
             progress.rescale(book.getId(), wordsBefore, book.getWordCount());
         }
-        String path = "/books/" + book.getEditionSlug() + (was.next() == null ? "" : "/" + was.next());
+        String path = "/books/" + book.getEditionSlug() + (oneStory || was.next() == null ? "" : "/" + was.next());
         List<RestRequest> settled = requests.findByBookIdAndSettledAtIsNull(book.getId());
         Instant now = Instant.now();
         for (RestRequest request : settled) {
             request.setSettledAt(now);
             String month = BookEmailService.monthOf(request.getCreatedAt());
             notifications.notifyOfRestPublished(
-                    request.getUser(), request.getId(), book.getTitle(), month, book.getCoverUrl(), path);
-            emails.restPublished(request.getUser(), book.getTitle(), month, path);
+                    request.getUser(), request.getId(), book.getTitle(), month, book.getCoverUrl(), path, oneStory);
+            emails.restPublished(request.getUser(), book.getTitle(), month, path, oneStory);
         }
         requests.saveAll(settled);
     }

@@ -3,6 +3,7 @@ package com.almonium.learning.book.service;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
@@ -162,14 +163,15 @@ class RestRequestFlowTest {
                 .isEqualTo(5);
         verify(notifications)
                 .notifyOfRestPublished(
-                        eq(john), any(), eq("colomba"), anyString(), any(), eq("/books/colomba-fr-b1/2"));
-        verify(emails).restPublished(eq(john), eq("colomba"), anyString(), eq("/books/colomba-fr-b1/2"));
+                        eq(john), any(), eq("colomba"), anyString(), any(), eq("/books/colomba-fr-b1/2"), eq(false));
+        verify(emails).restPublished(eq(john), eq("colomba"), anyString(), eq("/books/colomba-fr-b1/2"), eq(false));
         assertThat(service.waiting()).isEmpty();
         assertThat(service.asked(john, colomba.getId())).isFalse();
 
         // published again whole, nobody is told twice
         service.settlePublished(colomba, null, 40000);
-        verify(notifications).notifyOfRestPublished(eq(john), any(), anyString(), anyString(), any(), anyString());
+        verify(notifications)
+                .notifyOfRestPublished(eq(john), any(), anyString(), anyString(), any(), anyString(), anyBoolean());
     }
 
     @Test
@@ -177,7 +179,31 @@ class RestRequestFlowTest {
         service.ask(john, colomba.getId());
         service.settlePublished(colomba, FIRST, 2000);
 
-        verify(notifications, never()).notifyOfRestPublished(any(), any(), any(), any(), any(), any());
+        verify(notifications, never()).notifyOfRestPublished(any(), any(), any(), any(), any(), any(), anyBoolean());
         assertThat(service.asked(john, colomba.getId())).isTrue();
+    }
+
+    @Test
+    void theWholeOfACollectionOpensAtItsBeginningForWhoReadOneStory() {
+        BookSample story = new BookSample(1, 8, 3, true);
+        colomba.setSample(story);
+        Learner learner = new Learner(john, Language.FR, CEFR.B1);
+        entityManager.persist(learner);
+        LearnerBookProgress place = new LearnerBookProgress(learner, colomba, 100);
+        place.setCurrentChapter(2);
+        place.setLastReadAt(Instant.now());
+        progress.saveAndFlush(place);
+        service.ask(john, colomba.getId());
+
+        colomba.setSample(null);
+        colomba.setWordCount(40000);
+        service.settlePublished(colomba, story, 2000);
+        entityManager.flush();
+        entityManager.clear();
+
+        LearnerBookProgress after = progress.findById(place.getId()).orElseThrow();
+        assertThat(after.getProgressPercentage()).isZero();
+        assertThat(after.getCurrentChapter()).isNull();
+        verify(emails).restPublished(eq(john), eq("colomba"), anyString(), eq("/books/colomba-fr-b1"), eq(true));
     }
 }

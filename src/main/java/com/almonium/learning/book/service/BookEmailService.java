@@ -80,10 +80,10 @@ public class BookEmailService {
     }
 
     /** The first chapter of a level has become the whole book the reader asked for. */
-    public void restPublished(User user, String bookTitle, String monthAsked, String actionPath) {
+    public void restPublished(User user, String bookTitle, String monthAsked, String actionPath, boolean oneStory) {
         send(
                 user,
-                BookEmailType.REST_PUBLISHED,
+                oneStory ? BookEmailType.STORIES_PUBLISHED : BookEmailType.REST_PUBLISHED,
                 Map.of(
                         BookEmailComposerService.BOOK_TITLE,
                         bookTitle,
