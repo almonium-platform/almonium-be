@@ -82,7 +82,7 @@ Staging reads production's library (`ALMONIUM_BOOKS_READ_ONLY`, `docs/CI_CD_OVER
 | Action | Signed out | Free | Premium | Notes |
 |---|---|---|---|---|
 | Browse and practise dictionary decks, save private rules | ❌ | ✅ | ✅ | `/study-decks/{language}` scopes saved rules to the learner. Set-aside languages are read-only. Practice leaves the schedule alone. Keeping a meaning uses the usual card API. |
-| Create a [Daily Read](WORD_HISTORY.md#daily-read) | ❌ | 🔢 | 🔢 | One private story per active language per local day on every plan. Up to three attempts if generation fails. Reopening history and managing bookmarks are free. |
+| Create a [Daily Read](WORD_HISTORY.md#daily-read) | ❌ | 🔢 | 🔢 | One private story per active language per local day on every plan. Up to three attempts. Provider outages without a metered answer do not use an attempt. Reopening history and managing bookmarks are free. |
 | Record and read personal [word history](WORD_HISTORY.md) | ❌ | ✅ | ✅ | `POST /encounters` and `GET /encounters/{language}` use the signed-in account only. Guests can still use public lookup. |
 | Save words and cards | ❌ | ✅ | ✅ | **Gap:** Free's limit of 100 saved words is decided and shown on the membership page, but the backend does not enforce it (it has no limit key for it; see `almonium-fe/src/app/models/plan-offer.ts`). |
 | Review sessions, learning stats | ❌ | ✅ | ✅ | |

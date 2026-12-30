@@ -64,12 +64,17 @@ public class DailyReadStore {
     }
 
     // Claim the day atomically with no connection held while the model writes. A stale writer cannot replace a retry.
+    // A released claim without a metered answer can reuse its attempt, even on the last try.
+    // Expired claims still count because a writer may have died after the provider charged it.
     public Optional<Integer> claim(UUID id, UUID owner, Language language, LocalDate day) {
         return jdbc.sql("""
             insert into daily_read (id, user_id, language, day, started_at) values (?, ?, ?, ?, now())
             on conflict (user_id, language, day) do update
-            set id = excluded.id, started_at = now(), attempts = daily_read.attempts + 1
-            where daily_read.passage is null and daily_read.attempts < 3
+            set id = excluded.id, started_at = now(), attempts = daily_read.attempts +
+                case when daily_read.started_at is null and not exists
+                    (select from daily_read_usage where id = daily_read.id) then 0 else 1 end
+            where daily_read.passage is null and (daily_read.attempts < 3 or
+                (daily_read.started_at is null and not exists (select from daily_read_usage where id = daily_read.id)))
               and (daily_read.started_at is null or daily_read.started_at < now() - interval '2 minutes')
             returning attempts
             """)

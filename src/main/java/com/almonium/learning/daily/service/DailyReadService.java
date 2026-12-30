@@ -1,6 +1,7 @@
 package com.almonium.learning.daily.service;
 
 import com.almonium.analyzer.analyzer.model.enums.CEFR;
+import com.almonium.analyzer.client.exception.ApiIntegrationException;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.card.core.service.LearnerFinder;
 import com.almonium.config.aspect.SkipLogging;
@@ -11,10 +12,12 @@ import jakarta.persistence.EntityNotFoundException;
 import java.time.*;
 import java.util.*;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 @SkipLogging
@@ -81,6 +84,10 @@ public class DailyReadService {
                     previous);
             if (!store.publish(id, passage)) throw busy();
             return new Issue(id, shelf.day(), false, passage);
+        } catch (ApiIntegrationException e) {
+            store.release(id);
+            log.warn("Daily Read provider unavailable for {}", language, e);
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Daily Read is temporarily unavailable.");
         } catch (RuntimeException e) {
             store.release(id);
             throw e;

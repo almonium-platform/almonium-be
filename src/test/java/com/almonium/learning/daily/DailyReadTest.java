@@ -4,6 +4,7 @@ import static com.almonium.analyzer.translator.model.enums.Language.*;
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
+import com.almonium.analyzer.client.exception.ApiIntegrationException;
 import com.almonium.card.core.service.LearnerFinder;
 import com.almonium.config.PostgresContainer;
 import com.almonium.learning.almo.client.OpenAiChatClient;
@@ -127,6 +128,28 @@ class DailyReadTest {
     }
 
     @Test
+    void providerOutageDoesNotSpendTheLastAttemptOrCreateAStory() {
+        var john = em.find(User.class, JOHN);
+        var rejected = new ApiIntegrationException("429 credit_balance_exhausted");
+        var invalid = new OpenAiChatClient.Completion("{}", "sample", 10, 2);
+        when(model.complete(any(), any()))
+                .thenReturn(invalid, invalid)
+                .thenThrow(rejected, rejected)
+                .thenReturn(story());
+        for (int status : List.of(502, 502, 503, 503)) {
+            assertThatThrownBy(() -> reads.create(john, EN, 0, true))
+                    .isInstanceOf(ResponseStatusException.class)
+                    .hasMessageContaining(String.valueOf(status));
+        }
+        assertThat(reads.history(john, EN, false, null).items()).isEmpty();
+        assertThat(reads.create(john, EN, 0, true).passage().title()).isEqualTo("Last stop");
+        assertThat(store.spendBetween(Instant.EPOCH, Instant.now().plusSeconds(10))
+                        .getFirst()
+                        .requests())
+                .isEqualTo(3);
+    }
+
+    @Test
     void inFlightRequestCannotBeDuplicatedAndFailuresAreBounded() {
         var john = em.find(User.class, JOHN);
         var day = reads.shelf(john, EN, 0).day();
@@ -136,6 +159,7 @@ class DailyReadTest {
             assertThatThrownBy(() -> reads.create(john, EN, 0, true))
                     .isInstanceOf(ResponseStatusException.class)
                     .hasMessageContaining("409");
+            store.meter(id, story());
             store.release(id);
         }
         assertThatThrownBy(() -> reads.create(john, EN, 0, true))

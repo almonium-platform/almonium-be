@@ -72,7 +72,9 @@ Any word can open the dictionary with its paragraph as context.
 A single database claim covers concurrent devices without keeping a database
 connection open across the model call. A busy request returns 409. A failed
 attempt releases its claim, or the claim expires after two minutes if the writer
-disappears. After three failed attempts the day returns 429. The ops spend report
+disappears. Provider outages return 503. A released request that received no
+metered answer can reuse its attempt. Three rejected answers or expired
+claims exhaust the day and return 429. The ops spend report
 includes model usage even for answers rejected during validation. Its usage
 records contain no learner or passage text.
 
