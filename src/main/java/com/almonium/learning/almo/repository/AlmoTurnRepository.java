@@ -41,7 +41,16 @@ public interface AlmoTurnRepository extends JpaRepository<AlmoTurn, UUID> {
         """)
     int finish(UUID id, String reply, String model, int promptTokens, int completionTokens);
 
-    long countByUserIdAndReplyMessageIdIsNotNullAndCreatedAtAfter(UUID userId, Instant after);
+    @Query(value = "select id from user_core where id = :owner for no key update", nativeQuery = true)
+    UUID lockAccount(UUID owner);
+
+    // The same two-minute lease as claim(). Read completed and pending turns in one snapshot.
+    @Query(value = """
+        select * from almo_turn where user_id = :owner and created_at > now() - interval '24 hours'
+        and (reply_message_id is not null or created_at >= now() - interval '2 minutes')
+        order by created_at desc
+        """, nativeQuery = true)
+    List<AlmoTurn> recent(UUID owner);
 
     @Query("""
             select new com.almonium.learning.almo.dto.AlmoSpendLine(

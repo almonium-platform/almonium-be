@@ -2,6 +2,7 @@ package com.almonium.learning.almo.service;
 
 import static com.almonium.analyzer.translator.model.enums.Language.EN;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.*;
 
 import com.almonium.card.core.service.LearnerFinder;
@@ -11,9 +12,9 @@ import com.almonium.learning.almo.repository.AlmoTurnRepository;
 import com.almonium.learning.inference.InferenceClient;
 import com.almonium.learning.review.service.ReviewService;
 import com.almonium.subscription.service.EffectiveAccessService;
+import com.almonium.user.core.exception.ResourceConflictException;
 import com.almonium.user.core.model.entity.User;
 import io.getstream.chat.java.models.Message;
-import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.*;
@@ -34,6 +35,7 @@ import tools.jackson.databind.ObjectMapper;
 @ImportTestcontainers(PostgresContainer.class)
 @Import({
     AlmoChatService.class,
+    AlmoAllowanceService.class,
     AlmoLanguageCopy.class,
     AlmoPromptBuilder.class,
     LearnerFinder.class,
@@ -80,6 +82,37 @@ class AlmoReplyIntegrationTest {
     @Autowired
     JdbcTemplate jdbc;
 
+    @Autowired
+    AlmoAllowanceService allowances;
+
+    @Test
+    void freeAccountSharesTenRepliesAcrossLanguagesAndRecoversOneAtATime() {
+        UUID owner = UUID.fromString("01956ce2-34fa-71f2-97b1-dacd41dbaf90");
+        var user = User.builder().id(owner).build();
+        seedReplies(owner, 10);
+        var first = turns.findByUserMessageId("sent-10").orElseThrow();
+        var blocked = chats.reply(user, EN, "eleventh");
+        assertThat(blocked.ceilingReached()).isTrue();
+        assertThat(blocked.allowance().dailyLimit()).isEqualTo(10);
+        assertThat(blocked.allowance().nextReplyAt())
+                .isEqualTo(first.getCreatedAt().plusSeconds(86400));
+        assertThat(chats.reply(user, EN, "sent-10").replyMessageId()).isEqualTo("reply-10");
+        verifyNoInteractions(model, stream);
+        when(access.isPremium(user)).thenReturn(true);
+        assertThat(allowances.current(user).nextReplyAt()).isNull();
+        when(access.isPremium(user)).thenReturn(false);
+        jdbc.update("update almo_turn set created_at = now() - interval '24 hours' where id = ?", first.getId());
+        assertThat(allowances.current(user).nextReplyAt()).isNull();
+    }
+
+    private void seedReplies(UUID owner, int count) {
+        jdbc.update("""
+            insert into almo_turn(id,user_id,language,user_message_id,reply_message_id,model,created_at)
+            select gen_random_uuid(),?,case when i % 2 = 0 then 'EN' else 'DE' end,
+                'sent-' || i,'reply-' || i,'test',now() - i * interval '1 minute' from generate_series(1,?) i
+            """, owner, count);
+    }
+
     @Test
     void onlyCompletedTurnsCountAndAnAbandonedClaimCanBeRecovered() {
         UUID owner = UUID.fromString("01956ce2-34fa-71f2-97b1-dacd41dbaf90");
@@ -87,8 +120,9 @@ class AlmoReplyIntegrationTest {
         UUID next = UUID.randomUUID();
         assertThat(turns.claim(old, owner, "EN", "retry")).isOne();
         assertThat(turns.claim(next, owner, "EN", "retry")).isZero();
-        assertThat(turns.countByUserIdAndReplyMessageIdIsNotNullAndCreatedAtAfter(owner, Instant.EPOCH))
-                .isZero();
+        assertThat(turns.recent(owner)).hasSize(1);
+        assertThat(allowances.current(User.builder().id(owner).build()).nextReplyAt())
+                .isNull();
         turns.release(old);
         assertThat(turns.claim(old, owner, "EN", "retry")).isOne();
         jdbc.update("update almo_turn set created_at = now() - interval '3 minutes' where id = ?", old);
@@ -98,8 +132,7 @@ class AlmoReplyIntegrationTest {
         assertThat(turns.finish(next, "reply", "test", 1, 2)).isOne();
         turns.release(next);
         assertThat(turns.claim(old, owner, "EN", "retry")).isZero();
-        assertThat(turns.countByUserIdAndReplyMessageIdIsNotNullAndCreatedAtAfter(owner, Instant.EPOCH))
-                .isOne();
+        assertThat(turns.recent(owner)).extracting(t -> t.getReplyMessageId()).containsExactly("reply");
     }
 
     @Test
@@ -107,7 +140,7 @@ class AlmoReplyIntegrationTest {
         var user = User.builder()
                 .id(UUID.fromString("01956ce2-34fa-71f2-97b1-dacd41dbaf90"))
                 .build();
-        when(access.isPremium(user)).thenReturn(true);
+        seedReplies(user.getId(), 9);
         when(stream.channelId(user.getId(), EN)).thenReturn("conversation");
         when(stream.almoUserId()).thenReturn("almo");
         Message sent = mock(Message.class);
@@ -135,11 +168,17 @@ class AlmoReplyIntegrationTest {
             try {
                 assertThat(writing.await(10, TimeUnit.SECONDS)).isTrue();
                 assertThat(chats.reply(user, EN, "sent").replyMessageId()).isNull();
+                assertThatThrownBy(() -> allowances.reserve(UUID.randomUUID(), user.getId(), EN, "parallel", 10))
+                        .isInstanceOf(ResourceConflictException.class);
+                assertThat(turns.findByUserMessageId("parallel")).isEmpty();
                 verify(stream, never()).sendReply(any(), any(), any(), any());
             } finally {
                 finish.countDown();
             }
-            assertThat(first.get().replyMessageId()).isEqualTo("reply");
+            var result = first.get();
+            assertThat(result.replyMessageId()).isEqualTo("reply");
+            assertThat(result.ceilingReached()).isFalse();
+            assertThat(result.allowance().nextReplyAt()).isNotNull();
         }
         assertThat(chats.reply(user, EN, "sent").replyMessageId()).isEqualTo("reply");
         verify(stream).sendReply(anyString(), eq("sent"), anyString(), any());

@@ -90,7 +90,7 @@ Staging reads production's library (`ALMONIUM_BOOKS_READ_ONLY`, `docs/CI_CD_OVER
 | Target languages on the account | ❌ | 🔢 | 🔢 | How many may exist at all, the same on every plan |
 | Target languages active at once | ❌ | 🔢 | 🔢 | When a member downgrades, extra languages are switched off, never deleted |
 | Fluent (bridge) languages | ❌ | 🔢 | ✅ | |
-| Chat with Almo | ❌ | ❌ | 🔢 | Refused for Free (`AlmoChatService`). Premium has a silent ceiling of 60 replies per rolling day. |
+| Chat with Almo | ❌ | 🔢 | 🔢 | 10 replies on Free, 60 on Premium and Unlimited per rolling 24 hours, shared across languages and devices. |
 | Play Higher or Lower | ✅ | ✅ | ✅ | Words from `/public/play/higher-lower/{language}/words`, no limit. A signed-in member's best run per language is kept (`/play/higher-lower/bests`); a guest's run is not. Nothing touches the deck or review. |
 | Play the card game (Forbidden Library) | ❌ | ✅ | ✅ | Rooms under `/cardgame/rooms` and the table's socket at `/cardgame/ws` need a signed-in member; no plan limit. Only the host adds bots, empties a seat or starts. A bot may play an absent member's seat when that member or the host says so. A member who is not seated may watch a table by its id and sees no hand. Nothing touches the deck or review. See `docs/CARDGAME.md`. |
 
@@ -131,11 +131,12 @@ These are the `plan_limit` rows, read from a fully migrated database on
 
 The word-context trial is enforced separately by `ContextTrial`. A fresh submission uses one attempt even if the completed analysis has no exact match. Different occurrences of a repeated word are separate requests. Cached results and repeat polls for the same occurrence within three minutes cost no additional attempts. Rejected submissions and reported failures release the reservation. Premium and Unlimited bypass the counter.
 
+Almo uses `almo.free-daily-message-ceiling` (10) and `almo.daily-message-ceiling` (60) with effective access, including grants. Only completed replies count. Pending requests reserve a place and failed attempts release it. Channel setup, reply responses and `GET /almo/chats/allowance` return the limit and the next available time when full. Each place opens 24 hours after the corresponding turn began.
+
 Limits that do not depend on the plan:
 
 | Limit | Value | Where |
 |---|---|---|
-| Almo replies | 60 per rolling day (Premium and Unlimited only) | `app.almo.daily-message-ceiling` |
 | Live books | 5 per reader per day | `app.books.live.daily-limit` |
 | Rights reports from signed-out visitors | 5 per email address per hour | `learning.rights` |
 
@@ -172,8 +173,7 @@ current: delete an item when it is resolved.
     places allow, some 18 a minute, out of the plan the list writers share.
     `RATE_LIMIT_POLICY.md` is a proposal; most of it is not built.
 11. **No single limits table for yes/no features.** Numeric limits live in
-    `plan_limit`, but on/off gates (Almo today, anything added for the gaps
-    above) are `isPremium` checks in each service. FREEMIUM's Enforcement
+    `plan_limit`, but on/off gates such as whole-passage resolution are `isPremium` checks in each service. FREEMIUM's Enforcement
     section asks for one place.
 
 ## Where the truth lives

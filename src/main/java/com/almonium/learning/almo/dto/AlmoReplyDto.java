@@ -1,7 +1,4 @@
 package com.almonium.learning.almo.dto;
 
-/**
- * What became of a request for a reply. The reply itself arrives through Stream; {@code ceilingReached} is the one
- * case where nothing will, and the client is expected to say nothing about it.
- */
-public record AlmoReplyDto(String replyMessageId, boolean ceilingReached) {}
+/** The last allowed reply succeeds and carries the time the next slot opens. Only a refusal sets ceilingReached. */
+public record AlmoReplyDto(String replyMessageId, boolean ceilingReached, AlmoAllowanceDto allowance) {}

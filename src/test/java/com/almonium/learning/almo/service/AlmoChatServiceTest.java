@@ -18,6 +18,7 @@ import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.card.core.model.entity.LearningItem;
 import com.almonium.card.core.service.LearnerFinder;
 import com.almonium.config.properties.AlmoProperties;
+import com.almonium.learning.almo.dto.AlmoAllowanceDto;
 import com.almonium.learning.almo.dto.AlmoChatDto;
 import com.almonium.learning.almo.dto.AlmoOpenerDto;
 import com.almonium.learning.almo.dto.AlmoReplyDto;
@@ -28,7 +29,6 @@ import com.almonium.learning.inference.InferenceClient;
 import com.almonium.learning.review.repository.ConfusionEdgeRepository;
 import com.almonium.learning.review.service.ReviewService;
 import com.almonium.subscription.service.EffectiveAccessService;
-import com.almonium.user.core.exception.ResourceNotAccessibleException;
 import com.almonium.user.core.model.entity.Learner;
 import com.almonium.user.core.model.entity.User;
 import com.almonium.user.core.repository.LearnerRepository;
@@ -38,9 +38,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.IntStream;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -91,7 +94,7 @@ class AlmoChatServiceTest {
     @BeforeEach
     void setUp() {
         service = new AlmoChatService(
-                effectiveAccessService,
+                new AlmoAllowanceService(effectiveAccessService, properties, turnRepository),
                 learnerRepository,
                 learnerFinder,
                 queueRepository,
@@ -115,19 +118,10 @@ class AlmoChatServiceTest {
         beherrschen = item("beherrschen");
     }
 
-    @Test
-    void freeAccountGetsNoChannelAndStreamIsNeverAsked() {
-        when(effectiveAccessService.isPremium(user)).thenReturn(false);
-
-        assertThat(service.ensureChats(user)).isEmpty();
-
-        verify(stream, never()).ensureAlmoUser();
-        verify(stream, never()).ensureChannel(any(), any(), any());
-    }
-
-    @Test
-    void memberGetsOneChannelPerActiveLanguageWithAnOpenerFromTheQueue() {
-        when(effectiveAccessService.isPremium(user)).thenReturn(true);
+    @ParameterizedTest
+    @ValueSource(booleans = {true, false})
+    void everyMemberGetsOneChannelPerActiveLanguageWithAnOpenerFromTheQueue(boolean premium) {
+        when(effectiveAccessService.isPremium(user)).thenReturn(premium);
         Learner setAside = Learner.builder().language(Language.FR).active(false).build();
         when(learnerRepository.findAllByUserIdOrderByLanguage(user.getId())).thenReturn(List.of(learner, setAside));
         when(stream.ensureChannel(user.getId(), Language.DE, "Almo · Deutsch")).thenReturn("private:almo_x_de");
@@ -138,18 +132,11 @@ class AlmoChatServiceTest {
         verify(stream).ensureAlmoUser();
         assertThat(chats).hasSize(1);
         AlmoChatDto chat = chats.get(0);
+        assertThat(chat.allowance()).isEqualTo(new AlmoAllowanceDto(premium ? 60 : 10, null));
         assertThat(chat.cid()).isEqualTo("private:almo_x_de");
         assertThat(chat.name()).isEqualTo("Almo · Deutsch");
         assertThat(chat.placeholder()).isEqualTo("Schreib auf Deutsch");
         assertThat(chat.openers()).contains(new AlmoOpenerDto("Ein Satz mit sich vornehmen", "sich vornehmen"));
-    }
-
-    @Test
-    void freeAccountCannotAskForAReply() {
-        when(effectiveAccessService.isPremium(user)).thenReturn(false);
-
-        assertThatThrownBy(() -> service.reply(user, Language.DE, USER_MESSAGE))
-                .isInstanceOf(ResourceNotAccessibleException.class);
     }
 
     @Test
@@ -164,13 +151,12 @@ class AlmoChatServiceTest {
 
         AlmoReplyDto reply = service.reply(user, Language.DE, USER_MESSAGE);
 
-        assertThat(reply).isEqualTo(new AlmoReplyDto("reply-1", false));
+        assertThat(reply).isEqualTo(new AlmoReplyDto("reply-1", false, new AlmoAllowanceDto(60, null)));
         verify(model, never()).complete(any(), any(), any(), any());
     }
 
     @Test
     void aCompletedTurnIsPrivateToTheOriginalLearnerAndLanguage() {
-        when(effectiveAccessService.isPremium(user)).thenReturn(true);
         when(turnRepository.findByUserMessageId(USER_MESSAGE))
                 .thenReturn(
                         Optional.of(AlmoTurn.builder()
@@ -197,16 +183,24 @@ class AlmoChatServiceTest {
                 .isNotEqualTo(AlmoStreamGateway.replyId("other", "a"));
     }
 
-    @Test
-    void ceilingReachedAnswersNothingAndSaysSoOnlyToTheClient() {
-        when(effectiveAccessService.isPremium(user)).thenReturn(true);
-        when(turnRepository.findByUserMessageId(USER_MESSAGE)).thenReturn(Optional.empty());
-        when(turnRepository.countByUserIdAndReplyMessageIdIsNotNullAndCreatedAtAfter(eq(user.getId()), any()))
-                .thenReturn((long) properties.getDailyMessageCeiling());
+    @ParameterizedTest
+    @ValueSource(booleans = {true, false})
+    void fullAccountReturnsTheCorrectTimeEvenAfterADowngrade(boolean premium) {
+        when(effectiveAccessService.isPremium(user)).thenReturn(premium);
+        var now = Instant.now();
+        int limit = premium ? 60 : 10;
+        when(turnRepository.recent(user.getId()))
+                .thenReturn(IntStream.rangeClosed(1, 60)
+                        .mapToObj(i -> AlmoTurn.builder()
+                                .createdAt(now.minusSeconds(i))
+                                .replyMessageId("reply-" + i)
+                                .build())
+                        .toList());
 
         AlmoReplyDto reply = service.reply(user, Language.DE, USER_MESSAGE);
 
         assertThat(reply.ceilingReached()).isTrue();
+        assertThat(reply.allowance()).isEqualTo(new AlmoAllowanceDto(limit, now.plusSeconds(86400 - limit)));
         assertThat(reply.replyMessageId()).isNull();
         verify(model, never()).complete(any(), any(), any(), any());
         verify(stream, never()).typing(any(), eq(true));
@@ -234,7 +228,7 @@ class AlmoChatServiceTest {
 
         AlmoReplyDto reply = service.reply(user, Language.DE, USER_MESSAGE);
 
-        assertThat(reply).isEqualTo(new AlmoReplyDto("reply-9", false));
+        assertThat(reply).isEqualTo(new AlmoReplyDto("reply-9", false, new AlmoAllowanceDto(60, null)));
 
         ArgumentCaptor<List<InferenceClient.Turn>> history = ArgumentCaptor.forClass(List.class);
         verify(model).complete(any(), any(), anyString(), history.capture());
@@ -305,8 +299,6 @@ class AlmoChatServiceTest {
     private void openThread(Message... messages) {
         when(effectiveAccessService.isPremium(user)).thenReturn(true);
         when(turnRepository.findByUserMessageId(USER_MESSAGE)).thenReturn(Optional.empty());
-        when(turnRepository.countByUserIdAndReplyMessageIdIsNotNullAndCreatedAtAfter(eq(user.getId()), any()))
-                .thenReturn(0L);
         when(learnerFinder.findLearner(user, Language.DE)).thenReturn(learner);
         when(stream.almoUserId()).thenReturn(ALMO);
         String channelId = "almo_" + user.getId() + "_de";

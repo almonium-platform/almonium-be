@@ -195,6 +195,7 @@ almo:
   user-id: almo
   prompt-words: 40
   history-size: 20
+  free-daily-message-ceiling: 10
   daily-message-ceiling: 60
 # 12: the organisation side of OpenAI. The admin key reads the bill for the ops spend page; the price list turns our
 # own token ledger into dollars, since OpenAI publishes no pricing endpoint. Dollars per million tokens, keyed by the

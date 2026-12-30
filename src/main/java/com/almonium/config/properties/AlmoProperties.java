@@ -28,7 +28,10 @@ public class AlmoProperties {
     @Min(1)
     int historySize = 20;
 
-    /** Soft ceiling on Almo's replies per user per rolling day, enforced here and not surfaced by the client. */
+    /** Replies per account in a rolling 24 hours. Premium and Unlimited share the higher limit. */
+    @Min(1)
+    int freeDailyMessageCeiling = 10;
+
     @Min(1)
     int dailyMessageCeiling = 60;
 }

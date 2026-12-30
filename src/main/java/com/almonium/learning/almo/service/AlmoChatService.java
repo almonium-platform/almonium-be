@@ -16,14 +16,11 @@ import com.almonium.learning.inference.InferenceClient;
 import com.almonium.learning.review.model.ConfusionEdge;
 import com.almonium.learning.review.repository.ConfusionEdgeRepository;
 import com.almonium.learning.review.service.ReviewService;
-import com.almonium.subscription.service.EffectiveAccessService;
-import com.almonium.user.core.exception.ResourceNotAccessibleException;
 import com.almonium.user.core.model.entity.Learner;
 import com.almonium.user.core.model.entity.User;
 import com.almonium.user.core.repository.LearnerRepository;
 import io.getstream.chat.java.models.Message;
 import jakarta.persistence.EntityNotFoundException;
-import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -40,7 +37,7 @@ import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 
 /**
- * 11: chat with Almo. Premium, one channel per target language, and a reply generated on request from the words in
+ * 11: chat with Almo. One channel per target language, and a reply generated on request from the words in
  * the learner's queue. The clients own the sending; this owns the answering, the ceiling and the evidence.
  *
  * <p>No class-level transaction: a turn holds an HTTP call to the model for seconds, and a database connection has no
@@ -57,7 +54,7 @@ public class AlmoChatService {
     private static final String ASSISTANT = "assistant";
     private static final String LEARNER = "user";
 
-    EffectiveAccessService effectiveAccessService;
+    AlmoAllowanceService allowances;
     LearnerRepository learnerRepository;
     LearnerFinder learnerFinder;
     AlmoQueueRepository queueRepository;
@@ -73,12 +70,10 @@ public class AlmoChatService {
 
     /**
      * One channel per active target language, created on demand and idempotent, so a client asks on every load and a
-     * new language or a new plan needs no event of its own. A free account gets an empty list and no channel.
+     * new language or a new plan needs no event of its own.
      */
     public List<AlmoChatDto> ensureChats(User user) {
-        if (!effectiveAccessService.isPremium(user)) {
-            return List.of();
-        }
+        var allowance = allowances.current(user);
 
         stream.ensureAlmoUser();
         return learnerRepository.findAllByUserIdOrderByLanguage(user.getId()).stream()
@@ -94,37 +89,32 @@ public class AlmoChatService {
                             language,
                             copy.channelName(language),
                             copy.placeholder(language),
-                            copy.openers(language, word));
+                            copy.openers(language, word),
+                            allowance);
                 })
                 .toList();
     }
 
     /**
-     * Answers the learner's message. Keyed by that message, so two clients asking for the same reply buy one; capped
-     * per rolling day, silently, because the ceiling is a cost control and not a feature.
+     * Answers the learner's message. Keyed by that message, so two clients asking for the same reply buy one.
      */
     public AlmoReplyDto reply(User user, Language language, String userMessageId) {
-        if (!effectiveAccessService.isPremium(user)) {
-            throw new ResourceNotAccessibleException("Almo talks with members only");
-        }
         Optional<AlmoTurn> answered = turnRepository.findByUserMessageId(userMessageId);
         if (answered.isPresent()
                 && (!user.getId().equals(answered.get().getUserId())
                         || language != answered.get().getLanguage())) {
             throw new EntityNotFoundException("That message is not in this chat");
         }
+        var allowance = allowances.current(user);
         if (answered.isPresent() && answered.get().getReplyMessageId() != null) {
-            return new AlmoReplyDto(answered.get().getReplyMessageId(), false);
+            return new AlmoReplyDto(answered.get().getReplyMessageId(), false, allowance);
+        }
+
+        if (allowance.nextReplyAt() != null) {
+            return new AlmoReplyDto(null, true, allowance);
         }
 
         Instant now = Instant.now();
-        long today = turnRepository.countByUserIdAndReplyMessageIdIsNotNullAndCreatedAtAfter(
-                user.getId(), now.minus(Duration.ofDays(1)));
-        if (today >= properties.getDailyMessageCeiling()) {
-            log.info("Almo's daily ceiling reached for user {} in {}", user.getId(), language);
-            return new AlmoReplyDto(null, true);
-        }
-
         Learner learner = learnerFinder.findLearner(user, language);
         String channelId = stream.channelId(user.getId(), language);
         List<InferenceClient.Turn> history =
@@ -135,16 +125,8 @@ public class AlmoChatService {
         String system = prompts.system(language, learner.getSelfReportedLevel(), queue, confusions);
 
         UUID claim = UUID.randomUUID();
-        if (turnRepository.claim(claim, user.getId(), language.name(), userMessageId) == 0) {
-            // The owning request will deliver the bubble to every tab through Stream.
-            return new AlmoReplyDto(
-                    turnRepository
-                            .findByUserMessageId(userMessageId)
-                            .filter(turn -> user.getId().equals(turn.getUserId()) && language == turn.getLanguage())
-                            .map(AlmoTurn::getReplyMessageId)
-                            .orElse(null),
-                    false);
-        }
+        var existing = allowances.reserve(claim, user.getId(), language, userMessageId, allowance.dailyLimit());
+        if (existing.isPresent()) return existing.get();
         AlmoDraft draft;
         String replyId;
         try {
@@ -185,7 +167,7 @@ public class AlmoChatService {
 
         recordEvidence(user, queue, draft);
 
-        return new AlmoReplyDto(replyId, false);
+        return new AlmoReplyDto(replyId, false, allowances.current(user));
     }
 
     /** The thread up to and including the message being answered; anything the learner typed after it waits its turn. */
