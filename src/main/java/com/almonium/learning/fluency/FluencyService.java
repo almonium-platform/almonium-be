@@ -18,6 +18,7 @@ import jakarta.validation.Validator;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import java.security.SecureRandom;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayDeque;
@@ -25,7 +26,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
-import java.util.concurrent.ThreadLocalRandom;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -37,6 +37,7 @@ import tools.jackson.databind.ObjectMapper;
 @RequiredArgsConstructor
 @SkipLogging
 public class FluencyService {
+    private static final SecureRandom RANDOM = new SecureRandom();
     private final InferenceClient model;
     private final LearnerFinder learners;
     private final UserRepository users;
@@ -91,7 +92,7 @@ public class FluencyService {
                 Job.FLUENCY_PROMPTS,
                 user.getId() + ":" + UUID.randomUUID(),
                 context + task,
-                topics.get(ThreadLocalRandom.current().nextInt(topics.size())),
+                topics.get(RANDOM.nextInt(topics.size())),
                 Prompts.class);
     }
 
