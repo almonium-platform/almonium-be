@@ -1,0 +1,127 @@
+package com.almonium.card.deck.service;
+
+import com.almonium.analyzer.translator.model.enums.Language;
+import com.almonium.card.deck.dto.response.SharedWordDto;
+import com.almonium.learning.lexicon.door.Dictionary;
+import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.SenseView;
+import java.text.Normalizer;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Random;
+import java.util.Set;
+import java.util.UUID;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+/** A round contains only a public card id and a shuffle seed. The card itself is opened after the guess. */
+@Service
+@RequiredArgsConstructor
+public class CardQuizService {
+    private final SharedLinkService shares;
+    private final Dictionary dictionary;
+
+    public record Question(Language language, String prompt, boolean reverse, List<String> choices) {}
+
+    public Optional<Question> question(UUID publicId, long round) {
+        var card = shares.viewCard(publicId);
+        var word = card.word();
+        var translation = word.translations().stream()
+                .map(String::strip)
+                .filter(value -> !value.isEmpty() && !key(value).equals(key(word.entry())))
+                .findFirst();
+        if (word.entry().isBlank()) return Optional.empty();
+
+        var language = card.language().name().toLowerCase(Locale.ROOT);
+        var senses = dictionary.lookup(language, word.entry()).stream()
+                .flatMap(entry -> entry.lexemes().stream())
+                .flatMap(lexeme -> lexeme.senses().stream())
+                .toList();
+        String meaning = translation.orElseGet(() -> {
+            if (word.selectedSense() != null && !word.selectedSense().isBlank()) {
+                return word.selectedSense().strip().replaceFirst("^\\d+:\\s+", "");
+            }
+            return senses.stream()
+                    .map(SenseView::definition)
+                    .filter(d -> d != null && !d.isBlank())
+                    .findFirst()
+                    .orElse("");
+        });
+        if (meaning.isBlank() || key(meaning).equals(key(word.entry()))) return Optional.empty();
+        // A saved translation has no language tag. Only mix in other translations when we know its language.
+        var languages = senses.stream()
+                .flatMap(sense -> sense.glosses().entrySet().stream())
+                .filter(row -> row.getValue().stream()
+                        .anyMatch(gloss -> key(gloss.text()).equals(key(meaning))))
+                .map(Map.Entry::getKey)
+                .distinct()
+                .toList();
+        String fluent = languages.size() == 1 && translation.isPresent() ? languages.getFirst() : null;
+        var rules = new HashMap<String, List<String>>();
+        if (word.partOfSpeech() != null && !word.partOfSpeech().isBlank()) {
+            rules.put("pos", List.of(word.partOfSpeech().toUpperCase(Locale.ROOT)));
+        }
+        var pool = dictionary
+                .deck(language, fluent == null ? language : fluent, rules, 0, 50)
+                .items();
+        if (pool.size() < 4 && !rules.isEmpty()) {
+            pool = dictionary
+                    .deck(language, fluent == null ? language : fluent, Map.of(), 0, 50)
+                    .items();
+        }
+        var random = new Random(round ^ publicId.getMostSignificantBits() ^ publicId.getLeastSignificantBits());
+        var candidates = new ArrayList<>(pool);
+        Collections.shuffle(candidates, random);
+        if (fluent != null && meaning.length() <= 80) {
+            var options = choices(word, senses, candidates, meaning, false, random);
+            if (!options.isEmpty()) return Optional.of(new Question(card.language(), word.entry(), false, options));
+        }
+        var options = choices(word, senses, candidates, word.entry(), true, random);
+        return options.isEmpty()
+                ? Optional.empty()
+                : Optional.of(new Question(card.language(), meaning, true, options));
+    }
+
+    private static List<String> choices(
+            SharedWordDto word,
+            List<SenseView> senses,
+            List<Dictionary.DeckSense> pool,
+            String answer,
+            boolean reverse,
+            Random random) {
+        Set<String> excluded = new HashSet<>();
+        excluded.add(key(word.entry()));
+        word.translations().forEach(text -> excluded.add(key(text)));
+        // A translation of a different sense of this same word would also be a defensible answer.
+        for (var sense : senses) {
+            sense.glosses().values().forEach(glosses -> glosses.forEach(gloss -> excluded.add(key(gloss.text()))));
+        }
+        var options = new ArrayList<>(List.of(answer));
+        for (var candidate : pool) {
+            if (excluded.contains(key(candidate.word()))) continue;
+            String gloss = candidate.translation();
+            if (gloss != null && Arrays.stream(gloss.split(", ")).anyMatch(t -> excluded.contains(key(t)))) {
+                continue;
+            }
+            String option = reverse ? candidate.word() : gloss == null ? "" : gloss.split(", ", 2)[0];
+            option = option.strip();
+            if (option.isEmpty() || option.length() > 80 || !excluded.add(key(option))) continue;
+            options.add(option);
+            if (options.size() == 4) {
+                Collections.shuffle(options, random);
+                return options;
+            }
+        }
+        return List.of();
+    }
+
+    private static String key(String value) {
+        return Normalizer.normalize(value.strip(), Normalizer.Form.NFKC).toLowerCase(Locale.ROOT);
+    }
+}
