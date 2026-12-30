@@ -156,8 +156,11 @@ class AlmoChatServiceTest {
     void aMessageAlreadyAnsweredIsNotAnsweredTwice() {
         when(effectiveAccessService.isPremium(user)).thenReturn(true);
         when(turnRepository.findByUserMessageId(USER_MESSAGE))
-                .thenReturn(
-                        Optional.of(AlmoTurn.builder().replyMessageId("reply-1").build()));
+                .thenReturn(Optional.of(AlmoTurn.builder()
+                        .userId(user.getId())
+                        .language(Language.DE)
+                        .replyMessageId("reply-1")
+                        .build()));
 
         AlmoReplyDto reply = service.reply(user, Language.DE, USER_MESSAGE);
 
@@ -166,10 +169,39 @@ class AlmoChatServiceTest {
     }
 
     @Test
+    void aCompletedTurnIsPrivateToTheOriginalLearnerAndLanguage() {
+        when(effectiveAccessService.isPremium(user)).thenReturn(true);
+        when(turnRepository.findByUserMessageId(USER_MESSAGE))
+                .thenReturn(
+                        Optional.of(AlmoTurn.builder()
+                                .userId(UUID.randomUUID())
+                                .language(Language.DE)
+                                .replyMessageId("reply-1")
+                                .build()),
+                        Optional.of(AlmoTurn.builder()
+                                .userId(user.getId())
+                                .language(Language.EN)
+                                .replyMessageId("reply-2")
+                                .build()));
+        for (int i = 0; i < 2; i++) {
+            assertThatThrownBy(() -> service.reply(user, Language.DE, USER_MESSAGE))
+                    .isInstanceOf(jakarta.persistence.EntityNotFoundException.class);
+        }
+    }
+
+    @Test
+    void streamRetriesAddressTheSameBubbleOnlyInTheSameThread() {
+        assertThat(AlmoStreamGateway.replyId("room", "a"))
+                .isEqualTo(AlmoStreamGateway.replyId("room", "a"))
+                .isNotEqualTo(AlmoStreamGateway.replyId("room", "b"))
+                .isNotEqualTo(AlmoStreamGateway.replyId("other", "a"));
+    }
+
+    @Test
     void ceilingReachedAnswersNothingAndSaysSoOnlyToTheClient() {
         when(effectiveAccessService.isPremium(user)).thenReturn(true);
         when(turnRepository.findByUserMessageId(USER_MESSAGE)).thenReturn(Optional.empty());
-        when(turnRepository.countByUserIdAndCreatedAtAfter(eq(user.getId()), any()))
+        when(turnRepository.countByUserIdAndReplyMessageIdIsNotNullAndCreatedAtAfter(eq(user.getId()), any()))
                 .thenReturn((long) properties.getDailyMessageCeiling());
 
         AlmoReplyDto reply = service.reply(user, Language.DE, USER_MESSAGE);
@@ -197,7 +229,7 @@ class AlmoChatServiceTest {
                          "contrast": ["Besitzen", "beherrscht"],
                          "confusion": {"misused": "besitzen", "intended": "beherrschen"}}
                         """, "gpt-test", 321, 45));
-        when(stream.sendReply(eq("almo_" + user.getId() + "_de"), anyString(), any()))
+        when(stream.sendReply(eq("almo_" + user.getId() + "_de"), eq(USER_MESSAGE), anyString(), any()))
                 .thenReturn("reply-9");
 
         AlmoReplyDto reply = service.reply(user, Language.DE, USER_MESSAGE);
@@ -209,7 +241,7 @@ class AlmoChatServiceTest {
         assertThat(history.getValue()).extracting(InferenceClient.Turn::role).containsExactly("assistant", "user");
 
         ArgumentCaptor<Map<String, Object>> fields = ArgumentCaptor.forClass(Map.class);
-        verify(stream).sendReply(anyString(), anyString(), fields.capture());
+        verify(stream).sendReply(anyString(), eq(USER_MESSAGE), anyString(), fields.capture());
         assertThat(fields.getValue())
                 .containsEntry(AlmoChatService.WORDS_FIELD, List.of("dabei"))
                 .containsEntry(AlmoChatService.CONTRAST_FIELD, List.of("Besitzen", "beherrscht"))
@@ -224,14 +256,8 @@ class AlmoChatServiceTest {
         verify(reviewService).recordProduction(List.of(vornehmen));
         verify(reviewService).recordMisuse(user, beherrschen, besitzen);
 
-        ArgumentCaptor<AlmoTurn> turn = ArgumentCaptor.forClass(AlmoTurn.class);
-        verify(turnRepository).save(turn.capture());
-        assertThat(turn.getValue().getUserMessageId()).isEqualTo(USER_MESSAGE);
-        assertThat(turn.getValue().getReplyMessageId()).isEqualTo("reply-9");
-        assertThat(turn.getValue().getModel()).isEqualTo("gpt-test");
-        assertThat(turn.getValue().getPromptTokens()).isEqualTo(321);
-        assertThat(turn.getValue().getCompletionTokens()).isEqualTo(45);
-        assertThat(turn.getValue().getLanguage()).isEqualTo(Language.DE);
+        verify(turnRepository).claim(any(), eq(user.getId()), eq("DE"), eq(USER_MESSAGE));
+        verify(turnRepository).finish(any(), eq("reply-9"), eq("gpt-test"), eq(321), eq(45));
     }
 
     @Test
@@ -245,10 +271,11 @@ class AlmoChatServiceTest {
              "learner_words":[{"entry":"sich vornehmen","surface":"vornehmen"}],
              "reply_words":[{"entry":"besitzen","surface":"besitzen"}]}
             """, "fallback", 30, 15));
-        when(stream.sendReply(anyString(), anyString(), any())).thenReturn("reply-10");
+        when(stream.sendReply(anyString(), eq(USER_MESSAGE), anyString(), any()))
+                .thenReturn("reply-10");
         service.reply(user, Language.DE, USER_MESSAGE);
         verify(stream, never()).annotateMessage(any(), any(), any());
-        verify(stream).sendReply(anyString(), anyString(), eq(Map.of()));
+        verify(stream).sendReply(anyString(), eq(USER_MESSAGE), anyString(), eq(Map.of()));
         verify(reviewService, never()).recordProduction(any());
     }
 
@@ -261,8 +288,8 @@ class AlmoChatServiceTest {
                 .isInstanceOf(ApiIntegrationException.class);
 
         verify(stream).typing(anyString(), eq(false));
-        verify(stream, never()).sendReply(any(), any(), any());
-        verify(turnRepository, never()).save(any());
+        verify(stream, never()).sendReply(any(), any(), any(), any());
+        verify(turnRepository).release(any());
     }
 
     @Test
@@ -278,13 +305,19 @@ class AlmoChatServiceTest {
     private void openThread(Message... messages) {
         when(effectiveAccessService.isPremium(user)).thenReturn(true);
         when(turnRepository.findByUserMessageId(USER_MESSAGE)).thenReturn(Optional.empty());
-        when(turnRepository.countByUserIdAndCreatedAtAfter(eq(user.getId()), any()))
+        when(turnRepository.countByUserIdAndReplyMessageIdIsNotNullAndCreatedAtAfter(eq(user.getId()), any()))
                 .thenReturn(0L);
         when(learnerFinder.findLearner(user, Language.DE)).thenReturn(learner);
         when(stream.almoUserId()).thenReturn(ALMO);
         String channelId = "almo_" + user.getId() + "_de";
         when(stream.channelId(user.getId(), Language.DE)).thenReturn(channelId);
         when(stream.recentMessages(eq(channelId), anyInt())).thenReturn(List.of(messages));
+        lenient()
+                .when(turnRepository.claim(any(), eq(user.getId()), eq("DE"), eq(USER_MESSAGE)))
+                .thenReturn(1);
+        lenient()
+                .when(turnRepository.finish(any(), anyString(), anyString(), anyInt(), anyInt()))
+                .thenReturn(1);
         // The thread is read before the queue is, so a refused message never gets this far.
         lenient()
                 .when(queueRepository.words(eq(learner), any(), eq(properties.getPromptWords())))

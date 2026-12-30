@@ -31,6 +31,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
@@ -107,12 +108,18 @@ public class AlmoChatService {
             throw new ResourceNotAccessibleException("Almo talks with members only");
         }
         Optional<AlmoTurn> answered = turnRepository.findByUserMessageId(userMessageId);
-        if (answered.isPresent()) {
+        if (answered.isPresent()
+                && (!user.getId().equals(answered.get().getUserId())
+                        || language != answered.get().getLanguage())) {
+            throw new EntityNotFoundException("That message is not in this chat");
+        }
+        if (answered.isPresent() && answered.get().getReplyMessageId() != null) {
             return new AlmoReplyDto(answered.get().getReplyMessageId(), false);
         }
 
         Instant now = Instant.now();
-        long today = turnRepository.countByUserIdAndCreatedAtAfter(user.getId(), now.minus(Duration.ofDays(1)));
+        long today = turnRepository.countByUserIdAndReplyMessageIdIsNotNullAndCreatedAtAfter(
+                user.getId(), now.minus(Duration.ofDays(1)));
         if (today >= properties.getDailyMessageCeiling()) {
             log.info("Almo's daily ceiling reached for user {} in {}", user.getId(), language);
             return new AlmoReplyDto(null, true);
@@ -121,34 +128,52 @@ public class AlmoChatService {
         Learner learner = learnerFinder.findLearner(user, language);
         String channelId = stream.channelId(user.getId(), language);
         List<InferenceClient.Turn> history =
-                history(stream.recentMessages(channelId, properties.getHistorySize()), userMessageId);
+                history(stream.recentMessages(channelId, properties.getHistorySize()), userMessageId, user.getId());
 
         List<LearningItem> queue = queueRepository.words(learner, now, properties.getPromptWords());
         List<ConfusionEdge> confusions = confusionEdgeRepository.findAllByOwnerAndSourceItemLanguage(user, language);
         String system = prompts.system(language, learner.getSelfReportedLevel(), queue, confusions);
 
-        stream.typing(channelId, true);
-        InferenceClient.Completion completion;
+        UUID claim = UUID.randomUUID();
+        if (turnRepository.claim(claim, user.getId(), language.name(), userMessageId) == 0) {
+            // The owning request will deliver the bubble to every tab through Stream.
+            return new AlmoReplyDto(
+                    turnRepository
+                            .findByUserMessageId(userMessageId)
+                            .filter(turn -> user.getId().equals(turn.getUserId()) && language == turn.getLanguage())
+                            .map(AlmoTurn::getReplyMessageId)
+                            .orElse(null),
+                    false);
+        }
         AlmoDraft draft;
+        String replyId;
         try {
-            completion = model.complete(InferenceClient.Job.ALMO_CHAT, userMessageId, system, history);
+            stream.typing(channelId, true);
+            var completion = model.complete(InferenceClient.Job.ALMO_CHAT, userMessageId, system, history);
             String learnerText =
                     !history.isEmpty() && LEARNER.equals(history.getLast().role())
                             ? history.getLast().content()
                             : "";
             draft = parse(completion.content(), learnerText);
+            if (draft.reply().isBlank()) {
+                throw new ApiIntegrationException("The model answered with an empty reply");
+            }
+            replyId = stream.sendReply(channelId, userMessageId, draft.reply(), replyFields(draft));
+            if (turnRepository.finish(
+                            claim,
+                            replyId,
+                            completion.model(),
+                            completion.promptTokens(),
+                            completion.completionTokens())
+                    != 1) {
+                throw new ApiIntegrationException("Almo reply claim expired");
+            }
         } catch (RuntimeException e) {
-            stream.typing(channelId, false);
+            turnRepository.release(claim);
             throw e;
-        }
-
-        if (draft.reply().isBlank()) {
+        } finally {
             stream.typing(channelId, false);
-            throw new ApiIntegrationException("The model answered with an empty reply");
         }
-
-        String replyId = stream.sendReply(channelId, draft.reply(), replyFields(draft));
-        stream.typing(channelId, false);
 
         List<String> learnerSurfaces = draft.learnerWords().stream()
                 .map(AlmoDraft.WordUse::surface)
@@ -160,22 +185,11 @@ public class AlmoChatService {
 
         recordEvidence(user, queue, draft);
 
-        turnRepository.save(AlmoTurn.builder()
-                .userId(user.getId())
-                .language(language)
-                .userMessageId(userMessageId)
-                .replyMessageId(replyId)
-                .model(completion.model())
-                .promptTokens(completion.promptTokens())
-                .completionTokens(completion.completionTokens())
-                .createdAt(now)
-                .build());
-
         return new AlmoReplyDto(replyId, false);
     }
 
     /** The thread up to and including the message being answered; anything the learner typed after it waits its turn. */
-    private List<InferenceClient.Turn> history(List<Message> messages, String userMessageId) {
+    private List<InferenceClient.Turn> history(List<Message> messages, String userMessageId, UUID sender) {
         List<InferenceClient.Turn> turns = new ArrayList<>();
         boolean found = false;
         for (Message message : messages) {
@@ -188,7 +202,8 @@ public class AlmoChatService {
             if (userMessageId.equals(message.getId())) {
                 found = text != null
                         && !text.isBlank()
-                        && LEARNER.equals(turns.getLast().role());
+                        && message.getUser() != null
+                        && sender.toString().equals(message.getUser().getId());
                 break;
             }
         }

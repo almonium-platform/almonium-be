@@ -12,6 +12,7 @@ import io.getstream.chat.java.models.Event;
 import io.getstream.chat.java.models.Message;
 import io.getstream.chat.java.models.MessagePaginationParameters;
 import io.getstream.chat.java.models.User;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -126,10 +127,17 @@ public class AlmoStreamGateway {
         }
     }
 
-    public String sendReply(String channelId, String text, Map<String, Object> fields) {
+    // A retry after a lost Stream acknowledgement must address the same bubble.
+    static String replyId(String channelId, String userMessageId) {
+        return UUID.nameUUIDFromBytes(("almo/" + channelId + "/" + userMessageId).getBytes(StandardCharsets.UTF_8))
+                .toString();
+    }
+
+    public String sendReply(String channelId, String userMessageId, String text, Map<String, Object> fields) {
         try {
             return Message.send(CHANNEL_TYPE, channelId)
                     .message(Message.MessageRequestObject.builder()
+                            .id(replyId(channelId, userMessageId))
                             .text(text)
                             .userId(almoUserId())
                             .additionalFields(fields)

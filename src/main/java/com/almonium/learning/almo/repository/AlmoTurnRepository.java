@@ -7,18 +7,47 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.transaction.annotation.Transactional;
 
 public interface AlmoTurnRepository extends JpaRepository<AlmoTurn, UUID> {
     Optional<AlmoTurn> findByUserMessageId(String userMessageId);
 
-    long countByUserIdAndCreatedAtAfter(UUID userId, Instant after);
+    // One writer across tabs and deployment slots. A crashed writer's claim can be replaced,
+    // but its old token can no longer finish or release its successor's turn.
+    @Transactional
+    @Modifying
+    @Query(value = """
+        insert into almo_turn(id, user_id, language, user_message_id, model, created_at)
+        values (:id, :owner, :language, :message, 'pending', now())
+        on conflict (user_message_id) do update set id = excluded.id, created_at = now()
+        where almo_turn.user_id = excluded.user_id and almo_turn.language = excluded.language
+          and almo_turn.reply_message_id is null and almo_turn.created_at < now() - interval '2 minutes'
+        """, nativeQuery = true)
+    int claim(UUID id, UUID owner, String language, String message);
+
+    @Transactional
+    @Modifying
+    @Query("delete from AlmoTurn t where t.id = :id and t.replyMessageId is null")
+    void release(UUID id);
+
+    @Transactional
+    @Modifying
+    @Query("""
+        update AlmoTurn t set t.replyMessageId = :reply, t.model = :model,
+            t.promptTokens = :promptTokens, t.completionTokens = :completionTokens
+        where t.id = :id and t.replyMessageId is null
+        """)
+    int finish(UUID id, String reply, String model, int promptTokens, int completionTokens);
+
+    long countByUserIdAndReplyMessageIdIsNotNullAndCreatedAtAfter(UUID userId, Instant after);
 
     @Query("""
             select new com.almonium.learning.almo.dto.AlmoSpendLine(
                 t.model, count(t), coalesce(sum(t.promptTokens), 0L), coalesce(sum(t.completionTokens), 0L))
             from AlmoTurn t
-            where t.createdAt >= :since and t.createdAt < :until
+            where t.replyMessageId is not null and t.createdAt >= :since and t.createdAt < :until
             group by t.model
             order by t.model
             """)

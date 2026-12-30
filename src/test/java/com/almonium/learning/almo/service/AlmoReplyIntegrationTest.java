@@ -7,18 +7,22 @@ import static org.mockito.Mockito.*;
 import com.almonium.card.core.service.LearnerFinder;
 import com.almonium.config.PostgresContainer;
 import com.almonium.config.properties.AlmoProperties;
+import com.almonium.learning.almo.repository.AlmoTurnRepository;
 import com.almonium.learning.inference.InferenceClient;
 import com.almonium.learning.review.service.ReviewService;
 import com.almonium.subscription.service.EffectiveAccessService;
 import com.almonium.user.core.model.entity.User;
 import io.getstream.chat.java.models.Message;
+import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.*;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.testcontainers.context.ImportTestcontainers;
 import org.springframework.context.annotation.Import;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.jdbc.Sql;
 import org.springframework.transaction.annotation.Propagation;
@@ -70,8 +74,36 @@ class AlmoReplyIntegrationTest {
     @MockitoBean
     InferenceClient model;
 
+    @Autowired
+    AlmoTurnRepository turns;
+
+    @Autowired
+    JdbcTemplate jdbc;
+
     @Test
-    void answersFromDueAndRecentlySavedWordsOutsideTheDatabaseTransaction() {
+    void onlyCompletedTurnsCountAndAnAbandonedClaimCanBeRecovered() {
+        UUID owner = UUID.fromString("01956ce2-34fa-71f2-97b1-dacd41dbaf90");
+        UUID old = UUID.randomUUID();
+        UUID next = UUID.randomUUID();
+        assertThat(turns.claim(old, owner, "EN", "retry")).isOne();
+        assertThat(turns.claim(next, owner, "EN", "retry")).isZero();
+        assertThat(turns.countByUserIdAndReplyMessageIdIsNotNullAndCreatedAtAfter(owner, Instant.EPOCH))
+                .isZero();
+        turns.release(old);
+        assertThat(turns.claim(old, owner, "EN", "retry")).isOne();
+        jdbc.update("update almo_turn set created_at = now() - interval '3 minutes' where id = ?", old);
+        assertThat(turns.claim(next, owner, "EN", "retry")).isOne();
+        turns.release(old);
+        assertThat(turns.finish(old, "old", "test", 1, 2)).isZero();
+        assertThat(turns.finish(next, "reply", "test", 1, 2)).isOne();
+        turns.release(next);
+        assertThat(turns.claim(old, owner, "EN", "retry")).isZero();
+        assertThat(turns.countByUserIdAndReplyMessageIdIsNotNullAndCreatedAtAfter(owner, Instant.EPOCH))
+                .isOne();
+    }
+
+    @Test
+    void concurrentRequestsUseOnePromptAndPostOneReplyWithoutHoldingATransaction() throws Exception {
         var user = User.builder()
                 .id(UUID.fromString("01956ce2-34fa-71f2-97b1-dacd41dbaf90"))
                 .build();
@@ -85,17 +117,32 @@ class AlmoReplyIntegrationTest {
         when(sent.getId()).thenReturn("sent");
         when(sent.getText()).thenReturn("Hello");
         when(stream.recentMessages(eq("conversation"), anyInt())).thenReturn(List.of(sent));
+        CountDownLatch writing = new CountDownLatch(1);
+        CountDownLatch finish = new CountDownLatch(1);
         when(model.complete(eq(InferenceClient.Job.ALMO_CHAT), eq("sent"), anyString(), anyList()))
                 .thenAnswer(call -> {
                     assertThat(TransactionSynchronizationManager.isActualTransactionActive())
                             .isFalse();
                     assertThat(call.<String>getArgument(2)).containsSubsequence("scarce - rare", "train - locomotive");
+                    writing.countDown();
+                    assertThat(finish.await(10, TimeUnit.SECONDS)).isTrue();
                     return new InferenceClient.Completion("{\"reply\":\"Where are you going?\"}", "test", 20, 5);
                 });
-        when(stream.sendReply(eq("conversation"), eq("Where are you going?"), any()))
+        when(stream.sendReply(eq("conversation"), eq("sent"), eq("Where are you going?"), any()))
                 .thenReturn("reply");
+        try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
+            var first = executor.submit(() -> chats.reply(user, EN, "sent"));
+            try {
+                assertThat(writing.await(10, TimeUnit.SECONDS)).isTrue();
+                assertThat(chats.reply(user, EN, "sent").replyMessageId()).isNull();
+                verify(stream, never()).sendReply(any(), any(), any(), any());
+            } finally {
+                finish.countDown();
+            }
+            assertThat(first.get().replyMessageId()).isEqualTo("reply");
+        }
         assertThat(chats.reply(user, EN, "sent").replyMessageId()).isEqualTo("reply");
-        assertThat(chats.reply(user, EN, "sent").replyMessageId()).isEqualTo("reply");
-        verify(stream).sendReply(anyString(), anyString(), any());
+        verify(stream).sendReply(anyString(), eq("sent"), anyString(), any());
+        verify(model).complete(any(), any(), any(), any());
     }
 }
