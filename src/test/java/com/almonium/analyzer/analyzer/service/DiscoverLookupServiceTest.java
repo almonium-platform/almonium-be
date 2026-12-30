@@ -665,6 +665,7 @@ class DiscoverLookupServiceTest {
                         reading.key(),
                         "past")
                 .pronunciations();
+        assertThat(sounds.getFirst().ipa()).isEqualTo("/ɹɛd/");
         assertThat(sounds)
                 .filteredOn(r -> r.senses().contains(1))
                 .singleElement()

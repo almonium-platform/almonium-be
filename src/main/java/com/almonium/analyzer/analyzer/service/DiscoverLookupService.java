@@ -338,6 +338,10 @@ public class DiscoverLookupService {
                                     && DiscoverLexiconMapper.sameSound(own, reading));
             if (!told) readings.add(reading);
         }
+        // A homographic noun can still have the headword sound. Lead with the verb the reader tapped.
+        if (verbForm != null && !verbForm.isBlank() && "en".equals(found.language())) {
+            readings.sort(Comparator.comparing(reading -> !reading.matchesContext()));
+        }
         // for a reader who does not read the phonetic alphabet: each transcription in the letters of their language
         var respelled = readings.stream()
                 .map(reading ->
