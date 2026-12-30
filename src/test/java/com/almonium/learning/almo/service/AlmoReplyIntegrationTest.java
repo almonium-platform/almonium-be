@@ -38,15 +38,18 @@ import tools.jackson.databind.ObjectMapper;
 })
 // Match a web request. A test transaction would keep lazy associations alive across the Stream and Studio calls.
 @Transactional(propagation = Propagation.NOT_SUPPORTED)
-@Sql("classpath:db/add-users.sql")
+@Sql(
+        statements = "delete from user_core where id='01956ce2-34fa-71f2-97b1-dacd41dbaf90'",
+        executionPhase = Sql.ExecutionPhase.AFTER_TEST_METHOD)
 @Sql(
         statements = {
-            "insert into learner(id,user_id,language,self_reported_level,active,created_at) values (gen_random_uuid(),'01956ce2-34fa-71f2-97b1-dacd41dbaba1','EN','B1',true,now())",
+            "insert into user_core(id,username,email,email_verified,registered,setup_step) values ('01956ce2-34fa-71f2-97b1-dacd41dbaf90','almo_tester','almo@example.com',true,now(),'COMPLETED')",
+            "insert into learner(id,user_id,language,self_reported_level,active,created_at) values (gen_random_uuid(),'01956ce2-34fa-71f2-97b1-dacd41dbaf90','EN','B1',true,now())",
             """
     insert into card(id,public_id,owner_id,learner_id,language,entry,normalized_form,created_at,updated_at,due_at,frequency)
     select gen_random_uuid(),gen_random_uuid(),user_id,id,'EN',word,word,now(),now(),due,0 from learner
     cross join (values ('scarce', now()-interval '1 hour'),('train',now()+interval '1 day')) words(word,due)
-    where user_id='01956ce2-34fa-71f2-97b1-dacd41dbaba1' and language='EN';
+    where user_id='01956ce2-34fa-71f2-97b1-dacd41dbaf90' and language='EN';
     """,
             "insert into translation(id,card_id,translation) select gen_random_uuid(),id,'rare' from card where entry='scarce'",
             "insert into translation(id,card_id,translation) select gen_random_uuid(),id,'locomotive' from card where entry='train'"
@@ -70,7 +73,7 @@ class AlmoReplyIntegrationTest {
     @Test
     void answersFromDueAndRecentlySavedWordsOutsideTheDatabaseTransaction() {
         var user = User.builder()
-                .id(UUID.fromString("01956ce2-34fa-71f2-97b1-dacd41dbaba1"))
+                .id(UUID.fromString("01956ce2-34fa-71f2-97b1-dacd41dbaf90"))
                 .build();
         when(access.isPremium(user)).thenReturn(true);
         when(stream.channelId(user.getId(), EN)).thenReturn("conversation");
