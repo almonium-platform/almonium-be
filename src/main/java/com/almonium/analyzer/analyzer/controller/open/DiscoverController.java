@@ -87,7 +87,8 @@ public class DiscoverController {
         }
     }
 
-    public record ContextSheet(@JsonUnwrapped DiscoverLookupResponse sheet, String resolutionStatus) {}
+    public record ContextSheet(
+            @JsonUnwrapped DiscoverLookupResponse sheet, String resolutionStatus, List<List<Integer>> contextParts) {}
 
     @PostMapping("/public/discover/translations/{lang}/{fluent}")
     public Map<UUID, List<String>> translations(
@@ -151,7 +152,10 @@ public class DiscoverController {
                 body = null;
             }
             if (body != null && "completed".equals(body.path("status").asString(""))) {
-                var unit = ContextualUnit.find(body, entry.strip(), excerpt.text(), excerpt.wordStart());
+                int excerptStart = wordStart == null
+                        ? context.codePointCount(0, context.indexOf(excerpt.text()))
+                        : wordStart - excerpt.wordStart();
+                var unit = ContextualUnit.find(body, entry.strip(), excerpt.text(), excerpt.wordStart(), excerptStart);
                 var sheet = unit.senseId() == null
                         ? discoverLookupService.lookupSurface(
                                 unit.headword(), entry, context, lang, translationLang, false)
@@ -160,7 +164,8 @@ public class DiscoverController {
                         && sheet != null
                         && !sheet.senses().isEmpty()
                         && unit.senseId().equals(sheet.senses().getFirst().key());
-                return ResponseEntity.ok(new ContextSheet(sheet, matched ? "matched" : "unmatched"));
+                return ResponseEntity.ok(
+                        new ContextSheet(sheet, matched ? "matched" : "unmatched", matched ? unit.parts() : List.of()));
             }
             return ResponseEntity.ok(discoverLookupService.lookup(entry, context, lang, translationLang, false));
         }

@@ -30,6 +30,7 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.client.BufferingClientHttpRequestFactory;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.util.LinkedMultiValueMap;
@@ -84,7 +85,8 @@ public class StudioClient {
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
         factory.setConnectTimeout(timeout);
         factory.setReadTimeout(timeout);
-        var client = new RestTemplate(factory);
+        // Django reads the JSON body by Content-Length. Streaming a chunked POST loses the word selection.
+        var client = new RestTemplate(new BufferingClientHttpRequestFactory(factory));
         if (converters != null && !converters.isEmpty()) client.setMessageConverters(converters);
         return client;
     }

@@ -622,7 +622,9 @@ For a tap, both clients send the selected surface as `entry` and its zero-based 
 code point offset as `wordStart` in the exact `text` (GET lookup uses `context`). The backend
 centers long excerpts on that occurrence and adjusts the offset before asking Studio.
 Studio returns a sentence's `start` in the passage and sentence-relative `parts`.
-Any component of a cached expression can reopen its sheet. Omitting `entry` requests the
+Any component of a cached expression can reopen its sheet. A matched GET returns
+`contextParts`, the half-open Unicode code point ranges of the expression in the original
+`context` before whitespace normalization. Highlight every range, including separated particles. Omitting `entry` requests the
 whole breakdown. A partial result cannot satisfy that request. Publication and edits
 leave whole-chapter processing to the manual Studio command.
 

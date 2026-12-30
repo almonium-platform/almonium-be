@@ -290,12 +290,25 @@ class DiscoverControllerTest {
                 """.formatted(id));
         when(studio.peekWord(Language.EN, "They turned it down.", "down", null))
                 .thenReturn(org.springframework.http.ResponseEntity.ok(body));
+        var sense = new DiscoverSenseResponse(1, id, "turn down", "VERB", null, List.of(), "refuse", null, List.of());
+        when(lookupService.lookup("down", "They turned it down.", Language.EN, Language.UK, false, id))
+                .thenReturn(new DiscoverLookupResponse(
+                        "turn down",
+                        "They turned it down.",
+                        Language.EN,
+                        Language.UK,
+                        "lexicon",
+                        null,
+                        List.of(sense),
+                        List.of(),
+                        List.of()));
         mvc.perform(get("/public/discover/lookup/EN/UK")
                         .param("entry", "down")
                         .param("context", "They turned it down."))
-                .andExpect(status().isOk());
-        org.mockito.Mockito.verify(lookupService)
-                .lookup("down", "They turned it down.", Language.EN, Language.UK, false, id);
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.resolutionStatus").value("matched"))
+                .andExpect(jsonPath("$.contextParts[0][0]").value(5))
+                .andExpect(jsonPath("$.contextParts[1][1]").value(19));
     }
 
     @Test

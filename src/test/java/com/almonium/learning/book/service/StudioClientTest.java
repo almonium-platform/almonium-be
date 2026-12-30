@@ -23,6 +23,38 @@ import org.springframework.web.client.RestTemplate;
 class StudioClientTest {
 
     @Test
+    void passiveWordLookupSendsTheLengthOfItsUtf8Body() throws Exception {
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/internal/resolve/cached/", exchange -> {
+            try (exchange) {
+                byte[] body = exchange.getRequestBody().readAllBytes();
+                boolean readable = Integer.toString(body.length)
+                                .equals(exchange.getRequestHeaders().getFirst("Content-Length"))
+                        && new String(body, StandardCharsets.UTF_8).contains("turned");
+                byte[] reply = "{}".getBytes(StandardCharsets.UTF_8);
+                exchange.getResponseHeaders().set("Content-Type", MediaType.APPLICATION_JSON_VALUE);
+                exchange.sendResponseHeaders(readable ? 200 : 400, reply.length);
+                exchange.getResponseBody().write(reply);
+            }
+        });
+        server.start();
+        try {
+            var client = new StudioClient(new RestTemplate(), java.util.Optional.empty());
+            ReflectionTestUtils.setField(
+                    client,
+                    "studioUrl",
+                    "http://127.0.0.1:" + server.getAddress().getPort());
+            ReflectionTestUtils.setField(client, "sharedSecret", "test-secret");
+            assertThat(client.peekWord(Language.EN, "🙂 She turned the job down", "down", 21)
+                            .getStatusCode()
+                            .value())
+                    .isEqualTo(200);
+        } finally {
+            server.stop(0);
+        }
+    }
+
+    @Test
     void passiveWordLookupStopsWaitingForASlowCache() throws Exception {
         HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         server.createContext("/internal/resolve/cached/", exchange -> {
