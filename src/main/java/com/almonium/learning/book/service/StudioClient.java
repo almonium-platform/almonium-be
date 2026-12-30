@@ -178,6 +178,19 @@ public class StudioClient {
         }
     }
 
+    public ResponseEntity<JsonNode> grammar(String ref, Language target, boolean generate) {
+        var payload = Map.of("ref", ref, "target", processorCode(target), "generate", generate);
+        try {
+            var result = hurried.postForEntity(
+                    studioUrl + "/internal/resolve/grammar/",
+                    new HttpEntity<>(payload, internalHeaders()),
+                    JsonNode.class);
+            return ResponseEntity.status(result.getStatusCode()).body(result.getBody());
+        } catch (RestClientException exception) {
+            throw new ApiIntegrationException("studio grammar translation unavailable", exception);
+        }
+    }
+
     private ResponseEntity<JsonNode> passage(
             RestTemplate client, Language language, String text, String entry, Integer wordStart, String path) {
         HttpHeaders headers = internalHeaders();

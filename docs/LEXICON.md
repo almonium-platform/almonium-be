@@ -652,6 +652,12 @@ matching past form recording and IPA for the verb senses. Other senses keep thei
 readings. Without an occurrence the same sense can appear twice with different forms,
 so no form is inferred.
 
+The note's `ref` identifies a completed analysis and `index` selects the occurrence
+in its list of grammar notes. Clients send only the reference to translate all
+notes together into a fluent language. Studio caches these by language. English
+remains available while the translation loads and if it fails. Translating a
+saved analysis leaves the meaning, verb form and trial allowance unchanged.
+
 Opening a word checks Studio's cache with 900 ms connect and read timeouts and retries
 one connection or read failure. If both fail, the ordinary entry opens. Trial checks and explicit analysis use their normal
 timeouts. The frequency badge is the Zipf stored on the entry, so it costs no request. A phrase, or a
