@@ -3,6 +3,7 @@ package com.almonium.card.deck.service;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.card.deck.dto.response.SharedWordDto;
 import com.almonium.learning.lexicon.door.Dictionary;
+import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.LexemeView;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.SenseView;
 import java.text.Normalizer;
 import java.util.ArrayList;
@@ -39,10 +40,11 @@ public class CardQuizService {
         if (word.entry().isBlank()) return Optional.empty();
 
         var language = card.language().name().toLowerCase(Locale.ROOT);
-        var senses = dictionary.lookup(language, word.entry()).stream()
+        var lexemes = dictionary.lookup(language, word.entry()).stream()
                 .flatMap(entry -> entry.lexemes().stream())
-                .flatMap(lexeme -> lexeme.senses().stream())
                 .toList();
+        var senses =
+                lexemes.stream().flatMap(lexeme -> lexeme.senses().stream()).toList();
         String meaning = translation.orElseGet(() -> {
             if (word.selectedSense() != null && !word.selectedSense().isBlank()) {
                 return word.selectedSense().strip().replaceFirst("^\\d+:\\s+", "");
@@ -63,17 +65,11 @@ public class CardQuizService {
                 .distinct()
                 .toList();
         String fluent = languages.size() == 1 && translation.isPresent() ? languages.getFirst() : null;
-        var rules = new HashMap<String, List<String>>();
-        if (word.partOfSpeech() != null && !word.partOfSpeech().isBlank()) {
-            rules.put("pos", List.of(word.partOfSpeech().toUpperCase(Locale.ROOT)));
-        }
-        var pool = dictionary
-                .deck(language, fluent == null ? language : fluent, rules, 0, 50)
-                .items();
-        if (pool.size() < 4 && !rules.isEmpty()) {
-            pool = dictionary
-                    .deck(language, fluent == null ? language : fluent, Map.of(), 0, 50)
-                    .items();
+        var rules = filters(lexemes, word, meaning);
+        String target = fluent == null ? language : fluent;
+        var pool = dictionary.deck(language, target, rules, 0, 50).items();
+        if (pool.size() < 8 && rules.remove("level") != null) {
+            pool = dictionary.deck(language, target, rules, 0, 50).items();
         }
         var random = new Random(round ^ publicId.getMostSignificantBits() ^ publicId.getLeastSignificantBits());
         var candidates = new ArrayList<>(pool);
@@ -86,6 +82,28 @@ public class CardQuizService {
         return options.isEmpty()
                 ? Optional.empty()
                 : Optional.of(new Question(card.language(), meaning, true, options));
+    }
+
+    /** Cards kept before lookup, for example from a book, may carry only the word. */
+    private static Map<String, List<String>> filters(List<LexemeView> lexemes, SharedWordDto word, String meaning) {
+        var rules = new HashMap<String, List<String>>();
+        if (word.partOfSpeech() != null && !word.partOfSpeech().isBlank()) {
+            rules.put("pos", List.of(word.partOfSpeech().toUpperCase(Locale.ROOT)));
+        }
+        for (var lexeme : lexemes) {
+            if (lexeme.pos() != null) rules.putIfAbsent("pos", List.of(lexeme.pos()));
+            for (var sense : lexeme.senses()) {
+                if (meaning.equals(sense.definition())
+                        || sense.glosses().values().stream()
+                                .flatMap(List::stream)
+                                .anyMatch(gloss -> key(gloss.text()).equals(key(meaning)))) {
+                    if (lexeme.pos() != null) rules.put("pos", List.of(lexeme.pos()));
+                    if (sense.cefr() != null) rules.put("level", List.of(sense.cefr()));
+                    return rules;
+                }
+            }
+        }
+        return rules;
     }
 
     private static List<String> choices(

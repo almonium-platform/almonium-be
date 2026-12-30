@@ -31,10 +31,11 @@ class CardQuizServiceTest {
                         "en",
                         List.of(new GlossView("sea", true, null, null), new GlossView("ocean", true, null, null))));
         var lexeme = mock(LexiconEntryResponse.LexemeView.class);
+        when(lexeme.pos()).thenReturn("NOUN");
         when(lexeme.senses()).thenReturn(List.of(sense));
         when(dictionary.lookup("fr", "mer"))
                 .thenReturn(Optional.of(new LexiconEntryResponse("fr", "mer", List.of(lexeme))));
-        when(dictionary.deck(eq("fr"), anyString(), eq(Map.of()), eq(0), eq(50)))
+        when(dictionary.deck(eq("fr"), anyString(), eq(Map.of("pos", List.of("NOUN"))), eq(0), eq(50)))
                 .thenReturn(new Dictionary.DeckPage(pool.size(), pool));
     }
 
@@ -60,7 +61,7 @@ class CardQuizServiceTest {
                 .extracting(String::toLowerCase)
                 .containsExactlyInAnyOrder("sea", "beach", "sand", "wave");
         assertThat(quizzes.question(publicId, 72)).contains(question);
-        verify(dictionary, times(2)).deck("fr", "en", Map.of(), 0, 50);
+        verify(dictionary, times(2)).deck("fr", "en", Map.of("pos", List.of("NOUN")), 0, 50);
     }
 
     @Test
