@@ -31,6 +31,14 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
     @Query(value = "select * from book where edition_slug = :editionSlug", nativeQuery = true)
     Optional<Book> findAnyByEditionSlug(String editionSlug);
 
+    /** The floor is a verdict on the work, shared by all its editions in every language. */
+    @Modifying
+    @Query("""
+            update Book b set b.adaptsTo = :floor
+            where b.workSlug = :workSlug and b.withdrawnAt is null and b.adaptsTo is distinct from :floor
+            """)
+    int updateAdaptationFloor(String workSlug, CEFR floor);
+
     @EntityGraph("Book.shelf")
     List<Book> findByLanguage(Language language);
 

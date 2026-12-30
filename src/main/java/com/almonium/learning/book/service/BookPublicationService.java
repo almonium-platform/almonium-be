@@ -37,6 +37,8 @@ public class BookPublicationService {
     public BookPublicationResponse publish(BookPublicationRequest request) {
         productionGate.requirePublishable(
                 request.workSlug(), request.title(), request.author(), request.publicationYear());
+        // Update the work before loading any edition into the persistence context.
+        bookRepository.updateAdaptationFloor(request.workSlug(), request.adaptsTo());
         var existing = bookRepository.findAnyByEditionSlug(request.editionSlug());
         Book book = existing.orElseGet(Book::new);
         BookSample sampleBefore = book.getSample();

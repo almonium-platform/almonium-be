@@ -26,6 +26,11 @@ production runs the writers and accepts edits to shared data. Each slot
 loads the blocks at startup and refreshes them every minute. Reports,
 staff identities, override reasons and user records stay in their own DB.
 
+Studio sends the lowest reviewed adaptation level for the whole work in
+`adaptsTo`. Publishing any edition sets or clears that field across the
+work's active editions, including translations. Each edition keeps its own
+`cefrLevel`. A passing chapter probe alone never sets a floor.
+
 For fuzzy search, staging signs a POST to the production backend at
 `/internal/books/catalog/titles` with just the folded title and result
 limit. The trigram operator otherwise brings the entire title index across

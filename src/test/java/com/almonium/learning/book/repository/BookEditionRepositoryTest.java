@@ -70,6 +70,29 @@ class BookEditionRepositoryTest {
     EntityManager entityManager;
 
     @Test
+    void theFloorChangesForOneWorkAcrossLanguagesWithoutChangingEditionLevels() {
+        Book original = edition("original", Language.EN, CEFR.C1, null);
+        edition("translated", Language.FR, CEFR.B2, original);
+        Book other = edition("unrelated", Language.EN, CEFR.C1, null);
+        other.setWorkSlug("other");
+        entityManager.flush();
+        entityManager.clear();
+
+        assertThat(books.updateAdaptationFloor("novel", CEFR.B2)).isEqualTo(2);
+        assertThat(books.updateAdaptationFloor("novel", CEFR.B2)).isZero();
+        assertThat(books.updateAdaptationFloor("novel", CEFR.B1)).isEqualTo(2);
+        assertThat(books.findByWorkSlug("novel"))
+                .extracting(Book::getCefrLevel, Book::getAdaptsTo)
+                .containsExactlyInAnyOrder(tuple(CEFR.C1, CEFR.B1), tuple(CEFR.B2, CEFR.B1));
+        assertThat(books.findByEditionSlug("unrelated").orElseThrow().getAdaptsTo())
+                .isNull();
+
+        entityManager.clear();
+        assertThat(books.updateAdaptationFloor("novel", null)).isEqualTo(2);
+        assertThat(books.findByWorkSlug("novel")).allMatch(book -> book.getAdaptsTo() == null);
+    }
+
+    @Test
     void eachShelfReadsItsEditionsInOneQueryEvenWhenTheirSourcesAreElsewhere() {
         Book original = edition("original", Language.EN, CEFR.C1, null);
         Book translated = edition("translated", Language.FR, CEFR.C1, original);

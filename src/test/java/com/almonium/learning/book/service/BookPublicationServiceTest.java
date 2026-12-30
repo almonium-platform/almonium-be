@@ -459,6 +459,7 @@ class BookPublicationServiceTest {
         when(bookRepository.save(any(Book.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         service.publish(request);
+        verify(bookRepository).updateAdaptationFloor("frankenstein", request.adaptsTo());
         verify(events, never()).publishEvent(any(AuthorFollows.NewOriginal.class));
 
         ArgumentCaptor<Book> captor = ArgumentCaptor.forClass(Book.class);
