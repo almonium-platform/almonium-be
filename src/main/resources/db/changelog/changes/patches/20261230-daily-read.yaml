@@ -1,0 +1,27 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261230-daily-read
+      author: almonium
+      changes:
+        - sql:
+            sql: |
+              create table daily_read (
+                id uuid primary key,
+                user_id uuid not null references user_core(id) on delete cascade,
+                language varchar(10) not null,
+                day date not null,
+                title text,
+                passage jsonb,
+                bookmarked boolean not null default false,
+                started_at timestamptz,
+                attempts integer not null default 1,
+                unique (user_id, language, day)
+              );
+              create table daily_read_usage (
+                id uuid primary key,
+                created_at timestamptz not null default statement_timestamp(),
+                model text not null,
+                prompt_tokens integer not null,
+                completion_tokens integer not null
+              );
+              create index daily_read_usage_time on daily_read_usage (created_at);

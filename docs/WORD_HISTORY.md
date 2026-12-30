@@ -44,15 +44,39 @@ already present. Deleting a card removes that card's save and review evidence
 with it. Independent lookups and displays remain. No historical lookups can
 be inferred from a saved card.
 
-## Planned reading practice
+## Daily Read
 
-**Daily Read** uses the active review queue by default. Choose a natural
-cluster of due or difficult words together with a compatible interest and
-the learner's CEFR level. Keep discovery open on every word. When there is
-no good cluster, offer an interest-and-level reading and say how it was
-chosen. Allow that choice on demand too. Offer optional highlighting.
-Opening a passage puts it in reading history. Bookmarking it and practising
-it are separate choices.
+Home opens **Your daily read** at `/read/daily`. Each signed-in learner can create one
+private story per active language per local day. History keeps each story as written.
+A bookmark marks it for easy return. Creating a story never adds a card or grades a review.
+
+- `GET /daily-reads/{language}` returns today's issue when present, the learner's CEFR
+  level (B1 when unspecified), interests and the number of available candidates.
+- `POST /daily-reads/{language}` creates or returns today's issue. Both calls accept
+  `offset` in minutes east of UTC, from −720 to 840. The server determines the date.
+  Pass `queue=false` to leave all vocabulary out of the generation request.
+- `GET /daily-reads/{language}/history` lists the newest 15 stories. Pass `saved=true`
+  for bookmarks and `before` with the last day on a page for earlier stories.
+  `GET /daily-reads/{language}/{id}` reopens one. `PUT /daily-reads/{language}/{id}/bookmark`
+  with `saved=true` or `false` changes only its bookmark.
+
+Generation is on demand. The model receives the language, level, interests, up to
+five recent titles and, by default, up to 16 entries with short meaning hints.
+Due words and recent difficulties come first. Items removed from review for
+repeated misses are excluded. The writer chooses a compatible topic and words,
+or writes from interests and level alone. With no interests it chooses an everyday
+topic. The service checks the text for actual spellings before offering optional
+highlights. A visible target counts as a Reader display, once per visit.
+Any word can open the dictionary with its paragraph as context.
+
+A single database claim covers concurrent devices without keeping a database
+connection open across the model call. A busy request returns 409. A failed
+attempt releases its claim, or the claim expires after two minutes if the writer
+disappears. After three failed attempts the day returns 429. The ops spend report
+includes model usage even for answers rejected during validation. Its usage
+records contain no learner or passage text.
+
+## Planned passage practice
 
 **Learn by heart** keeps the exact passage the learner chose. Start with
 the complete text, hide selected queue words, then progressively remove

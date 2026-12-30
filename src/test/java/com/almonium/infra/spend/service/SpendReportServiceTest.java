@@ -16,6 +16,7 @@ import com.almonium.learning.almo.dto.AlmoSpendLine;
 import com.almonium.learning.almo.repository.AlmoTurnRepository;
 import com.almonium.learning.book.dto.response.BooksSpendLine;
 import com.almonium.learning.book.service.StudioClient;
+import com.almonium.learning.daily.repository.DailyReadStore;
 import com.almonium.learning.lexicon.dto.SenseComparisonSpendLine;
 import com.almonium.learning.lexicon.repository.SenseComparisonStore;
 import java.math.BigDecimal;
@@ -38,6 +39,9 @@ class SpendReportServiceTest {
     private SenseComparisonStore comparisonStore;
 
     @Mock
+    private DailyReadStore dailyReads;
+
+    @Mock
     private PassageTranslationRepository translations;
 
     @Mock
@@ -58,7 +62,16 @@ class SpendReportServiceTest {
         mini.setOutput(new BigDecimal("1.60"));
         properties.getPricing().put("gpt-4.1-mini", mini);
         service = new SpendReportService(
-                turnRepository, comparisonStore, translations, bookProcessor, costsClient, properties);
+                turnRepository, comparisonStore, dailyReads, translations, bookProcessor, costsClient, properties);
+    }
+
+    @Test
+    void includesDailyReads() {
+        when(dailyReads.spendBetween(any(), any()))
+                .thenReturn(List.of(new com.almonium.learning.daily.dto.DailyRead.Usage("gpt-4.1-mini", 1, 1000, 500)));
+        var report = service.report(7);
+        assertThat(report.estimatedUsd()).isEqualByComparingTo("0.0012");
+        assertThat(report.estimated().getFirst().feature()).isEqualTo("daily-read");
     }
 
     @Test

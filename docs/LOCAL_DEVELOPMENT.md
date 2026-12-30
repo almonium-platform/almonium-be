@@ -205,7 +205,7 @@ docker build -t almonium-be:local .
 | Stream | `STREAM_KEY`, `STREAM_SECRET` | Stream Chat server integration. |
 | Paddle Billing | `PADDLE_ENVIRONMENT`, `PADDLE_CLIENT_TOKEN`, `PADDLE_API_KEY`, `PADDLE_WEBHOOK_SECRET`, `PADDLE_PRICE_PREMIUM_MONTHLY`, `PADDLE_PRICE_PREMIUM_ANNUAL`, `PADDLE_PRICE_FOUNDER_MONTHLY`, `PADDLE_PRICE_FOUNDER_ANNUAL`, `PADDLE_PRICE_EDITION` | Paddle API, Paddle.js, webhook verification, and environment-specific catalog price IDs. |
 | Email/dictionaries | `ZEPTO_API_KEY`, `RAPID_API_KEY`, `WORDNIK_KEY` | Email delivery and dictionary providers. |
-| OpenAI | `OPENAI_API_KEY`, `OPENAI_ADMIN_KEY`, `ALMO_MODEL`, `ALMO_REASONING_EFFORT` | Chat with Almo and the comparison of two senses, the two features that ask OpenAI's API themselves (the cheap line's current model, with its price in `openai.pricing`), and the organisation Admin key the ops spend page reads the bill with. |
+| OpenAI | `OPENAI_API_KEY`, `OPENAI_ADMIN_KEY`, `ALMO_MODEL`, `ALMO_REASONING_EFFORT` | Daily Read, chat with Almo and the comparison of two senses, the features that ask OpenAI's API themselves (the cheap line's current model, with its price in `openai.pricing`), and the organisation Admin key the ops spend page reads the bill with. |
 | Library | `LIBRARY_READER_SECRET`, `ALMONIUM_STUDIO_URL`, `ALMONIUM_STUDIO_PUBLISHER_SECRET` | Read the production library and keep private imports on the local Studio. See “The library”. |
 | Dictionary | `LEXICON_URL`, `LEXICON_SECRET`, `LEXICON_PUBLIC_URL` | The dictionary service's API base, what signs the questions to it (the publisher secret when unset), and the base as a browser reaches it when that differs; see "The dictionary". |
 

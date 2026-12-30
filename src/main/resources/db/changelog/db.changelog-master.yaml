@@ -277,3 +277,5 @@ databaseChangeLog:
       file: db/changelog/changes/patches/20261230-study-decks.yaml
   - include:
       file: db/changelog/changes/patches/20261230-word-encounters.yaml
+  - include:
+      file: db/changelog/changes/patches/20261230-daily-read.yaml

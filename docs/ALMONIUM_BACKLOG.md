@@ -48,7 +48,7 @@ diagnose → re-encounter.
 |---|------|--------|-------|
 | 1.1 | Introduce `LearningItem` alongside `Card` | L | Fields: language, written form, normalized form, lemma, item type (word/phrase/chunk/template), POS, selected sense, learning intent, source contexts, memory state. `Card` becomes a presentation, not the domain object. |
 | 1.2 | `Sense` as a first-class entity | M | One spelling, many senses, different CEFR levels. Do not force `spend`(n) and `spend`(v) into one row. |
-| 1.3 | [Word history](WORD_HISTORY.md) | M | Discover, Reader and Review implemented. Games later. Daily Read and progressive passage recall are planned in the linked note. |
+| 1.3 | [Word history](WORD_HISTORY.md) | M | Discover, Reader and Review implemented. Daily Read implemented. Games and progressive passage recall remain open. |
 | 1.4 | `ReviewEvent` append-only table, partitioned by month | M | A power user generates ~70k rows/year. Partition from day one; retrofitting is painful. |
 | 1.5 | `ConfusionEdge` table | S | (item_a, item_b, type, evidence_count). Types: confused_with, false_friend, sounds_like, near_synonym. |
 | 1.6 | Paraphrase pool per sense | M | Store 4–6 wordings of each definition/translation at creation time (one AI call, cached). Solves shape-memorization. |

@@ -13,6 +13,7 @@ import com.almonium.infra.spend.dto.SpendReport.GoogleTranslations;
 import com.almonium.infra.spend.dto.SpendReport.TranslationLine;
 import com.almonium.learning.almo.repository.AlmoTurnRepository;
 import com.almonium.learning.book.service.StudioClient;
+import com.almonium.learning.daily.repository.DailyReadStore;
 import com.almonium.learning.lexicon.repository.SenseComparisonStore;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -46,6 +47,7 @@ public class SpendReportService {
 
     AlmoTurnRepository turnRepository;
     SenseComparisonStore comparisonStore;
+    DailyReadStore dailyReads;
     PassageTranslationRepository translations;
     StudioClient bookProcessor;
     OpenAiCostsClient costsClient;
@@ -63,6 +65,19 @@ public class SpendReportService {
 
         List<EstimatedLine> estimated = new ArrayList<>(almoLines(since, until, warnings));
         estimated.addAll(comparisonLines(since, until, warnings));
+        for (var line : dailyReads.spendBetween(since, until)) {
+            var price = properties.priceFor(line.model()).orElse(null);
+            if (price == null) warnings.add("No price is configured for Daily Read with " + line.model());
+            estimated.add(new EstimatedLine(
+                    ALMO,
+                    "daily-read",
+                    line.model(),
+                    line.requests(),
+                    line.input(),
+                    0,
+                    line.output(),
+                    price == null ? null : priced(price, line.input(), line.output())));
+        }
         for (var line : translations.spendBetween(since, until)) {
             var price = properties.priceFor(line.model()).orElse(null);
             if (price == null) warnings.add("No price is configured for passage translations with " + line.model());

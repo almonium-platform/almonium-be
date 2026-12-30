@@ -30,6 +30,8 @@ import com.almonium.config.aspect.RecentLoginAspect;
 import com.almonium.config.security.WebSecurityConfig;
 import com.almonium.learning.book.controller.BookController;
 import com.almonium.learning.book.service.BookService;
+import com.almonium.learning.daily.controller.DailyReadController;
+import com.almonium.learning.daily.service.DailyReadService;
 import com.almonium.learning.encounter.controller.EncounterController;
 import com.almonium.learning.encounter.dto.Encounter;
 import com.almonium.learning.encounter.service.EncounterService;
@@ -66,6 +68,7 @@ import org.springframework.test.web.servlet.MvcResult;
             CsrfController.class,
             BookController.class,
             EncounterController.class,
+            DailyReadController.class,
             OperationsReviewController.class
         })
 @Import({
@@ -111,6 +114,27 @@ class FirebaseSecurityIntegrationTest {
 
     @MockitoBean
     EncounterService encounters;
+
+    @MockitoBean
+    DailyReadService dailyReads;
+
+    @Test
+    void dailyReadNeedsACookieAndCsrfOrANativeToken() throws Exception {
+        var url = "/daily-reads/EN";
+        var cookie = new Cookie(COOKIE_NAME, SESSION_COOKIE);
+        mockMvc.perform(get(url)).andExpect(status().isUnauthorized());
+        stubSuccessfulBearerAuthentication(Instant.now());
+        when(firebaseAuthGateway.verifySessionCookie(SESSION_COOKIE, false)).thenReturn(identity(Instant.now()));
+        when(userRepository.findById(user.getId())).thenReturn(Optional.of(user));
+        mockMvc.perform(post(url).cookie(cookie)).andExpect(status().isForbidden());
+        mockMvc.perform(post(url).cookie(cookie).with(csrf()).param("offset", "900"))
+                .andExpect(status().isBadRequest());
+        mockMvc.perform(post(url).cookie(cookie).with(csrf())).andExpect(status().isOk());
+        verify(dailyReads).create(user, com.almonium.analyzer.translator.model.enums.Language.EN, 0, true);
+        mockMvc.perform(post(url).param("queue", "false").header(HttpHeaders.AUTHORIZATION, "Bearer " + ID_TOKEN))
+                .andExpect(status().isOk());
+        verify(dailyReads).create(user, com.almonium.analyzer.translator.model.enums.Language.EN, 0, false);
+    }
 
     @Test
     void encounterHistoryIsPrivateAndAcceptsOnlyObservations() throws Exception {
