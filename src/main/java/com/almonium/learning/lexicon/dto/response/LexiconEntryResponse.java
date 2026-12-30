@@ -1,6 +1,8 @@
 package com.almonium.learning.lexicon.dto.response;
 
 import com.almonium.learning.lexicon.model.RegionScope;
+import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
@@ -17,7 +19,11 @@ import java.util.UUID;
  * A usage match lists the parents of a phrase. Each distinct headword owns its own dictionary sheet.
  */
 public record LexiconEntryResponse(
-        String language, String text, List<LexemeView> lexemes, String pronunciationGuide, boolean usageMatch) {
+        String language,
+        String text,
+        List<LexemeView> lexemes,
+        String pronunciationGuide,
+        @JsonSetter(nulls = Nulls.AS_EMPTY) boolean usageMatch) {
 
     public LexiconEntryResponse(String language, String text, List<LexemeView> lexemes, String pronunciationGuide) {
         this(language, text, lexemes, pronunciationGuide, false);

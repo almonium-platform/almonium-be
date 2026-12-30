@@ -75,6 +75,14 @@ class RemoteDictionaryTest {
     record Case(Function<Dictionary, Object> ask, List<Object> with, Object answer) {}
 
     @Test
+    void readsAnEntryFromADictionarySlotWithoutTheUsageFlag() {
+        var entry = objectMapper.readValue("""
+                {"language":"en","text":"record","lexemes":[]}
+                """, LexiconEntryResponse.class);
+        assertThat(entry.usageMatch()).isFalse();
+    }
+
+    @Test
     void everyQuestionTravelsWithItsArgumentsAndComesBackWithItsAnswer() {
         Map<String, Case> cases = new LinkedHashMap<>();
         cases.put(
