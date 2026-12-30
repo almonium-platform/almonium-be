@@ -5,7 +5,6 @@ import static lombok.AccessLevel.PRIVATE;
 import com.almonium.analyzer.client.exception.ApiIntegrationException;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.card.core.model.entity.LearningItem;
-import com.almonium.card.core.repository.LearningItemRepository;
 import com.almonium.card.core.service.LearnerFinder;
 import com.almonium.config.properties.AlmoProperties;
 import com.almonium.learning.almo.dto.AlmoChatDto;
@@ -28,7 +27,6 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -36,7 +34,6 @@ import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
@@ -62,7 +59,6 @@ public class AlmoChatService {
     EffectiveAccessService effectiveAccessService;
     LearnerRepository learnerRepository;
     LearnerFinder learnerFinder;
-    LearningItemRepository learningItemRepository;
     AlmoQueueRepository queueRepository;
     ConfusionEdgeRepository confusionEdgeRepository;
     AlmoTurnRepository turnRepository;
@@ -89,8 +85,9 @@ public class AlmoChatService {
                 .map(learner -> {
                     Language language = learner.getLanguage();
                     String cid = stream.ensureChannel(user.getId(), language, copy.channelName(language));
-                    Optional<String> word =
-                            queue(learner).stream().map(LearningItem::getEntry).findFirst();
+                    Optional<String> word = queueRepository.words(learner, Instant.now(), 1).stream()
+                            .map(LearningItem::getEntry)
+                            .findFirst();
                     return new AlmoChatDto(
                             cid,
                             language,
@@ -126,7 +123,7 @@ public class AlmoChatService {
         List<InferenceClient.Turn> history =
                 history(stream.recentMessages(channelId, properties.getHistorySize()), userMessageId);
 
-        List<LearningItem> queue = queue(learner);
+        List<LearningItem> queue = queueRepository.words(learner, now, properties.getPromptWords());
         List<ConfusionEdge> confusions = confusionEdgeRepository.findAllByOwnerAndSourceItemLanguage(user, language);
         String system = prompts.system(language, learner.getSelfReportedLevel(), queue, confusions);
 
@@ -175,27 +172,6 @@ public class AlmoChatService {
                 .build());
 
         return new AlmoReplyDto(replyId, false);
-    }
-
-    /** Due words first, then the most recently saved, up to the prompt's cap. Never the whole deck. */
-    private List<LearningItem> queue(Learner learner) {
-        int cap = properties.getPromptWords();
-        Map<java.util.UUID, LearningItem> picked = new LinkedHashMap<>();
-        learningItemRepository
-                .findAllByOwnerAndLeechFalseAndDueAtLessThanEqualOrderByDueAtAsc(learner, Instant.now())
-                .stream()
-                .limit(cap)
-                .forEach(item -> picked.put(item.getId(), item));
-        if (picked.size() < cap) {
-            queueRepository
-                    .findAllByOwnerAndLeechFalseOrderByCreatedAtDesc(learner, PageRequest.of(0, cap))
-                    .forEach(item -> {
-                        if (picked.size() < cap) {
-                            picked.putIfAbsent(item.getId(), item);
-                        }
-                    });
-        }
-        return new ArrayList<>(picked.values());
     }
 
     /** The thread up to and including the message being answered; anything the learner typed after it waits its turn. */

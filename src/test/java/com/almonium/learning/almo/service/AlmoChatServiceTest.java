@@ -16,7 +16,6 @@ import static org.mockito.Mockito.when;
 import com.almonium.analyzer.client.exception.ApiIntegrationException;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.card.core.model.entity.LearningItem;
-import com.almonium.card.core.repository.LearningItemRepository;
 import com.almonium.card.core.service.LearnerFinder;
 import com.almonium.config.properties.AlmoProperties;
 import com.almonium.learning.almo.dto.AlmoChatDto;
@@ -62,9 +61,6 @@ class AlmoChatServiceTest {
     LearnerFinder learnerFinder;
 
     @Mock
-    LearningItemRepository learningItemRepository;
-
-    @Mock
     AlmoQueueRepository queueRepository;
 
     @Mock
@@ -98,7 +94,6 @@ class AlmoChatServiceTest {
                 effectiveAccessService,
                 learnerRepository,
                 learnerFinder,
-                learningItemRepository,
                 queueRepository,
                 confusionEdgeRepository,
                 turnRepository,
@@ -136,10 +131,7 @@ class AlmoChatServiceTest {
         Learner setAside = Learner.builder().language(Language.FR).active(false).build();
         when(learnerRepository.findAllByUserIdOrderByLanguage(user.getId())).thenReturn(List.of(learner, setAside));
         when(stream.ensureChannel(user.getId(), Language.DE, "Almo · Deutsch")).thenReturn("private:almo_x_de");
-        when(learningItemRepository.findAllByOwnerAndLeechFalseAndDueAtLessThanEqualOrderByDueAtAsc(eq(learner), any()))
-                .thenReturn(List.of(vornehmen));
-        when(queueRepository.findAllByOwnerAndLeechFalseOrderByCreatedAtDesc(eq(learner), any()))
-                .thenReturn(List.of(besitzen));
+        when(queueRepository.words(eq(learner), any(), eq(1))).thenReturn(List.of(vornehmen));
 
         List<AlmoChatDto> chats = service.ensureChats(user);
 
@@ -295,12 +287,8 @@ class AlmoChatServiceTest {
         when(stream.recentMessages(eq(channelId), anyInt())).thenReturn(List.of(messages));
         // The thread is read before the queue is, so a refused message never gets this far.
         lenient()
-                .when(learningItemRepository.findAllByOwnerAndLeechFalseAndDueAtLessThanEqualOrderByDueAtAsc(
-                        eq(learner), any()))
-                .thenReturn(List.of(vornehmen, besitzen));
-        lenient()
-                .when(queueRepository.findAllByOwnerAndLeechFalseOrderByCreatedAtDesc(eq(learner), any()))
-                .thenReturn(List.of(beherrschen, vornehmen));
+                .when(queueRepository.words(eq(learner), any(), eq(properties.getPromptWords())))
+                .thenReturn(List.of(vornehmen, besitzen, beherrschen));
         lenient()
                 .when(confusionEdgeRepository.findAllByOwnerAndSourceItemLanguage(user, Language.DE))
                 .thenReturn(List.of());
