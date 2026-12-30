@@ -3,6 +3,7 @@ package com.almonium.auth.firebase;
 import static com.almonium.auth.firebase.service.FirebaseSessionCookieService.COOKIE_NAME;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -29,6 +30,9 @@ import com.almonium.config.aspect.RecentLoginAspect;
 import com.almonium.config.security.WebSecurityConfig;
 import com.almonium.learning.book.controller.BookController;
 import com.almonium.learning.book.service.BookService;
+import com.almonium.learning.encounter.controller.EncounterController;
+import com.almonium.learning.encounter.dto.Encounter;
+import com.almonium.learning.encounter.service.EncounterService;
 import com.almonium.learning.review.controller.OperationsReviewController;
 import com.almonium.learning.review.service.EnglishReviewSeedService;
 import com.almonium.user.core.factory.UserRegistrationService;
@@ -61,6 +65,7 @@ import org.springframework.test.web.servlet.MvcResult;
             FirebaseSessionController.class,
             CsrfController.class,
             BookController.class,
+            EncounterController.class,
             OperationsReviewController.class
         })
 @Import({
@@ -103,6 +108,47 @@ class FirebaseSecurityIntegrationTest {
 
     @MockitoBean
     BookService books;
+
+    @MockitoBean
+    EncounterService encounters;
+
+    @Test
+    void encounterHistoryIsPrivateAndAcceptsOnlyObservations() throws Exception {
+        var cookie = new Cookie(COOKIE_NAME, SESSION_COOKIE);
+        var body = """
+                {"language":"EN","entries":["fox"],"source":"DISCOVER","kind":"INSPECTED"}
+                """;
+        mockMvc.perform(get("/encounters/EN")).andExpect(status().isUnauthorized());
+        stubSuccessfulBearerAuthentication(Instant.now());
+        when(firebaseAuthGateway.verifySessionCookie(SESSION_COOKIE, false)).thenReturn(identity(Instant.now()));
+        when(userRepository.findById(user.getId())).thenReturn(Optional.of(user));
+        mockMvc.perform(post("/encounters")
+                        .cookie(cookie)
+                        .contentType("application/json")
+                        .content(body))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(post("/encounters")
+                        .cookie(cookie)
+                        .with(csrf())
+                        .contentType("application/json")
+                        .content(body.replace("INSPECTED", "REVIEWED")))
+                .andExpect(status().isBadRequest());
+        verify(encounters, never()).record(any(), any());
+        mockMvc.perform(post("/encounters")
+                        .cookie(cookie)
+                        .with(csrf())
+                        .contentType("application/json")
+                        .content(body))
+                .andExpect(status().isNoContent());
+        verify(encounters).record(eq(user.getId()), any());
+        when(encounters.history(user.getId(), com.almonium.analyzer.translator.model.enums.Language.EN, "fox", 0))
+                .thenReturn(new Encounter.Page(List.of(), false));
+        mockMvc.perform(get("/encounters/EN")
+                        .param("entry", "fox")
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + ID_TOKEN))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.more").value(false));
+    }
 
     @MockitoBean
     EnglishReviewSeedService seed;

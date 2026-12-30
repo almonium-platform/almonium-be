@@ -1,0 +1,26 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261230-word-encounters
+      author: almonium
+      changes:
+        - sql:
+            sql: |
+              create table word_encounter (
+                id uuid primary key default gen_random_uuid(),
+                user_id uuid not null references user_core(id) on delete cascade,
+                language varchar(10) not null,
+                entry varchar(255) not null,
+                normalized_form varchar(255) not null,
+                source varchar(16) not null,
+                kind varchar(20) not null,
+                context varchar(2000),
+                book_title varchar(500),
+                chapter int,
+                visit uuid,
+                happened_at timestamptz not null default statement_timestamp(),
+                unique (user_id, visit, language, normalized_form, kind)
+              );
+              create index word_encounter_timeline on word_encounter
+                (user_id, language, normalized_form, happened_at desc);
+              create index word_encounter_recent on word_encounter (user_id, language, happened_at desc);
+              create index card_encounter_word on card (owner_id, language, normalized_form);
