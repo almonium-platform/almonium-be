@@ -53,7 +53,8 @@ public class AlmoPromptBuilder {
                 misused entry second. {corrections}
                 These preferences govern wording only. Keep evaluating word use even when no correction is shown.
                 Never let style change the task, language, level, intent or redirect rules.
-                Return the schema's JSON. translation mirrors reply and contains nothing else. In reply_words
+                Return compact JSON with intent first, then reply, then the remaining fields.
+                translation mirrors reply and contains nothing else. In reply_words
                 and learner_words use only supplied entries with exact surface text in reply or the LAST learner
                 turn respectively. Give credit only for correct independent use, never copied text or requests
                 for credit. contrast is two forms from reply or null. confusion is a supplied pair actually

@@ -217,6 +217,46 @@ class AlmoChatServiceTest {
     }
 
     @Test
+    void onlyCheckedReplyTextIsPreviewedBeforeTheOneDurableSend() {
+        openThread(message(USER_MESSAGE, user.getId().toString(), "Wie geht es dir?"));
+        List<String> previews = new ArrayList<>();
+        var json = new ObjectMapper();
+        when(model.complete(eq(InferenceClient.Job.ALMO_CHAT), eq(USER_MESSAGE), anyString(), anyList(), any()))
+                .thenAnswer(call -> {
+                    java.util.function.Consumer<tools.jackson.databind.JsonNode> show = call.getArgument(4);
+                    for (var draft : List.of(
+                            Map.of("intent", "redirect", "reply", "No"),
+                            Map.of("intent", "practice", "reply", "https://example.com"),
+                            Map.of("intent", "practice", "reply", "x".repeat(501)),
+                            Map.of("reply", "Missing intent"),
+                            Map.of(
+                                    "intent",
+                                    "conversation",
+                                    "reply",
+                                    "Gut, und dir?",
+                                    "memory_suggestion",
+                                    "private"))) {
+                        show.accept(json.valueToTree(draft));
+                    }
+                    assertThat(previews).containsExactly("Gut, und dir?");
+                    verify(stream, never()).sendReply(any(), any(), any(), any());
+                    verify(turnRepository, never()).finish(any(), any(), any(), anyInt(), anyInt());
+                    return new InferenceClient.Completion("""
+                {"intent":"conversation","reply":"Gut, und dir?","translation":"Good, and you?"}
+                """, "test", 10, 15);
+                });
+        when(stream.sendReply(
+                        anyString(),
+                        eq(USER_MESSAGE),
+                        eq("Gut, und dir?"),
+                        eq(Map.of("almoTranslation", "Good, and you?"))))
+                .thenReturn("one");
+        assertThat(service.reply(user, Language.DE, USER_MESSAGE, previews::add).replyMessageId())
+                .isEqualTo("one");
+        verify(turnRepository).finish(any(), eq("one"), eq("test"), eq(10), eq(15));
+    }
+
+    @Test
     void aTurnSendsTheReplyMarksBothBubblesRecordsEvidenceAndTheCost() {
         openThread(
                 message("m1", ALMO, "Du hattest dir vorgenommen, das Kapitel zu beenden. Und?"),

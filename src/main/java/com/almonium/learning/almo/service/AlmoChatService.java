@@ -34,12 +34,15 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.function.Consumer;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
 /**
@@ -118,6 +121,11 @@ public class AlmoChatService {
      */
     @SkipLogging
     public AlmoReplyDto reply(User user, Language language, String userMessageId) {
+        return reply(user, language, userMessageId, null);
+    }
+
+    @SkipLogging
+    public AlmoReplyDto reply(User user, Language language, String userMessageId, Consumer<String> preview) {
         Optional<AlmoTurn> answered = turnRepository.findByUserMessageId(userMessageId);
         if (answered.isPresent()
                 && (!user.getId().equals(answered.get().getUserId())
@@ -159,8 +167,11 @@ public class AlmoChatService {
         String suggestion = null;
         AlmoDraft draft;
         String replyId;
+        CompletableFuture<Void> typing = CompletableFuture.completedFuture(null);
         try {
-            stream.typing(channelId, true);
+            // Send the typing event in parallel with inference. Stop it after the start has settled.
+            typing = CompletableFuture.runAsync(() -> stream.typing(channelId, true), Thread::startVirtualThread)
+                    .exceptionally(ignored -> null);
             String fallback = copy.redirect(language);
             InferenceClient.Completion completion;
             if (redirect) {
@@ -173,15 +184,16 @@ public class AlmoChatService {
                             new InferenceClient.Turn("memory", objectMapper.writeValueAsString(memory.notes())));
                 }
                 history.addFirst(prompts.vocabulary(queue, confusions));
-                completion = model.complete(
-                        InferenceClient.Job.ALMO_CHAT,
-                        userMessageId,
-                        prompts.system(
-                                language,
-                                learner.getSelfReportedLevel(),
-                                learner.getAlmoPreferences(),
-                                memory.canSuggest()),
-                        history);
+                var system = prompts.system(
+                        language, learner.getSelfReportedLevel(), learner.getAlmoPreferences(), memory.canSuggest());
+                completion = preview == null
+                        ? model.complete(InferenceClient.Job.ALMO_CHAT, userMessageId, system, history)
+                        : model.complete(
+                                InferenceClient.Job.ALMO_CHAT,
+                                userMessageId,
+                                system,
+                                history,
+                                frame -> showReply(frame, preview));
                 draft = parse(completion.content(), learnerText, queue, confusions, fallback);
                 suggestion = AlmoMemoryService.suggestion(memory, draft, learnerText);
             }
@@ -199,6 +211,7 @@ public class AlmoChatService {
             turnRepository.release(claim);
             throw e;
         } finally {
+            typing.join();
             stream.typing(channelId, false);
         }
 
@@ -248,6 +261,14 @@ public class AlmoChatService {
             }
         }
         return turns;
+    }
+
+    private static void showReply(JsonNode frame, Consumer<String> preview) {
+        var intent = frame.path("intent");
+        var reply = frame.path("reply");
+        if (intent.isString() && reply.isString() && AlmoDraft.canShow(intent.asString(), reply.asString())) {
+            preview.accept(reply.asString().strip());
+        }
     }
 
     private AlmoDraft parse(

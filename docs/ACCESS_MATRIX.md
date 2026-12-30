@@ -134,6 +134,8 @@ The word-context trial is enforced separately by `ContextTrial`. A fresh submiss
 
 Almo uses `almo.free-daily-message-ceiling` (10) and `almo.daily-message-ceiling` (60) with effective access, including grants. Only completed replies count, including redirects back to language practice. Clear code requests, attempts to override instructions and messages over 1,200 characters can receive a local redirect without spending model tokens. Redirects never affect vocabulary reviews. Pending requests reserve a place and failed attempts release it. Channel setup, reply responses and `GET /almo/chats/allowance` return the limit and the next available time when full. Each place opens 24 hours after the corresponding turn began.
 
+On `POST /almo/chats/{language}/replies?stream=true`, the requesting tab can see a checked reply preview before the final reply receipt. Only the final message is stored in Stream. Previews have no separate allowance, memory or review effects.
+
 Almo memory is available on every signed-in plan. Each target language starts with no saved notes. A reply may suggest a quote from the latest learner message. Only a learner's explicit save writes notes. Managing them at `GET` and `PUT /almo/chats/{language}/memory` costs no replies. Pausing stops recall and suggestions. Clearing notes leaves chat history and review progress intact. The editor must send the revision it read, so a stale tab cannot restore deleted notes. A set-aside language still allows reading, pausing and removal.
 
 Limits that do not depend on the plan:

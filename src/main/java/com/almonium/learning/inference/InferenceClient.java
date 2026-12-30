@@ -165,11 +165,11 @@ public class InferenceClient {
             if (queued == null) throw unavailable();
             UUID id = UUID.fromString(queued.path("id").asString(""));
             while (System.nanoTime() - start < WAIT.toNanos()) {
-                // Catch the first correction promptly without polling faster for an entire slow turn.
-                boolean firstCorrection = job == Job.FLUENCY_FEEDBACK
+                // Catch the first preview promptly without polling faster for an entire slow turn.
+                boolean firstPreview = (job == Job.FLUENCY_FEEDBACK || job == Job.ALMO_CHAT)
                         && lastDraft == null
                         && System.nanoTime() - start < Duration.ofSeconds(3).toNanos();
-                Thread.sleep(firstCorrection ? 120 : 350);
+                Thread.sleep(firstPreview ? 120 : 350);
                 var answer = http.exchange(
                                 endpoint + id + "/", HttpMethod.GET, new HttpEntity<>(headers), JsonNode.class)
                         .getBody();

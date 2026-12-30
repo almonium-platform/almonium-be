@@ -28,6 +28,10 @@ import com.almonium.auth.firebase.service.FirebaseUserProvisioningService;
 import com.almonium.config.WebMvcConfig;
 import com.almonium.config.aspect.RecentLoginAspect;
 import com.almonium.config.security.WebSecurityConfig;
+import com.almonium.learning.almo.controller.AlmoChatController;
+import com.almonium.learning.almo.dto.AlmoReplyDto;
+import com.almonium.learning.almo.service.AlmoAllowanceService;
+import com.almonium.learning.almo.service.AlmoChatService;
 import com.almonium.learning.book.controller.BookController;
 import com.almonium.learning.book.service.BookService;
 import com.almonium.learning.daily.controller.DailyReadController;
@@ -71,6 +75,7 @@ import org.springframework.test.web.servlet.MvcResult;
             BookController.class,
             EncounterController.class,
             DailyReadController.class,
+            AlmoChatController.class,
             FluencyController.class,
             OperationsReviewController.class
         })
@@ -145,6 +150,43 @@ class FirebaseSecurityIntegrationTest {
                     .andExpect(text.equals("Hello") ? status().isOk() : status().isBadRequest());
         }
         verify(trainer).feedback(eq(user), any(), any());
+    }
+
+    @MockitoBean
+    AlmoChatService almo;
+
+    @MockitoBean
+    AlmoAllowanceService almoAllowances;
+
+    @Test
+    void almoPreviewsUseTheExistingMemberAndCsrfBoundary() throws Exception {
+        String url = "/almo/chats/EN/replies?stream=true";
+        var cookie = new Cookie(COOKIE_NAME, SESSION_COOKIE);
+        stubSuccessfulBearerAuthentication(Instant.now());
+        when(firebaseAuthGateway.verifySessionCookie(SESSION_COOKIE, false)).thenReturn(identity(Instant.now()));
+        when(userRepository.findById(user.getId())).thenReturn(Optional.of(user));
+        mockMvc.perform(post(url).with(csrf())).andExpect(status().isUnauthorized());
+        mockMvc.perform(post(url).cookie(cookie)).andExpect(status().isForbidden());
+        when(almo.reply(eq(user), any(), eq("sent"), any())).thenAnswer(call -> {
+            java.util.function.Consumer<String> show = call.getArgument(3);
+            show.accept("How are you?");
+            return new AlmoReplyDto("final", false, null);
+        });
+        var response = mockMvc.perform(post(url)
+                        .cookie(cookie)
+                        .with(csrf())
+                        .contentType("application/json")
+                        .content("""
+              {"userMessageId":"sent"}
+              """))
+                .andExpect(status().isOk())
+                .andReturn()
+                .getResponse();
+        assertThat(response.getContentType()).startsWith("application/x-ndjson");
+        var lines = response.getContentAsString().lines().toList();
+        assertThat(lines).hasSize(2);
+        assertThat(lines.getFirst()).isEqualTo("{\"preview\":\"How are you?\"}");
+        assertThat(lines.getLast()).contains("final", "replyMessageId");
     }
 
     @Test

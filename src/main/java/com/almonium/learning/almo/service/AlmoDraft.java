@@ -30,9 +30,12 @@ public record AlmoDraft(
         return new AlmoDraft("redirect", question, "", List.of(), List.of(), List.of(), null, null);
     }
 
+    static boolean canShow(String intent, String reply) {
+        return ("conversation".equals(intent) || "practice".equals(intent)) && LearnerGuardrails.prose(reply, 500);
+    }
+
     AlmoDraft checked(String learnerText, List<LearningItem> queue, List<ConfusionEdge> pairs, String fallback) {
-        if (!("conversation".equals(intent) || "practice".equals(intent))
-                || !LearnerGuardrails.prose(reply, 500)
+        if (!canShow(intent, reply)
                 || (translation != null && !translation.isBlank() && !LearnerGuardrails.prose(translation, 700))) {
             return redirect(fallback);
         }
