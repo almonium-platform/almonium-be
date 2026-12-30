@@ -539,6 +539,19 @@ is left on the server for the owner to drop.
 
 ## Discover autocomplete
 
+Discover also searches the wording shown under **Patterns** and **Goes with**. The service indexes
+collocations and literal frames by language and sense in `usage_phrase`. Publishing replaces these
+links with the sense, including publications from the previous slot during a rollout. Autocomplete
+offers a phrase once as `SERVED_BY_LEXICON`, without borrowing its parent's gloss. Recognition
+checks the same phrases before a long query goes to passage resolution.
+
+The ordinary entry lookup wins, including aliases and forms. Otherwise an exact usage opens only
+the matching senses, with their own headwords and keys. The longest headword at the beginning
+comes first, then frequency. For *marry into money*, Discover opens *marry into* before *money*.
+Both clients highlight the matching wording. Saving keeps the parent sense. This creates no new
+headword or translation. Slots are literal (*marry into sth*), with no inference about fillers
+or inflected variants. Standalone entry publication and requests still check the entry itself.
+
 The public suggestions endpoint accepts two- and three-letter language codes, including languages
 without a writing list. The dictionary combines published headwords, aliases and forms with the
 studio's offline prefix index. Each suggestion carries `availability`. A spelling with an entry
