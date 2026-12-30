@@ -570,11 +570,18 @@ starting with a known base verb, even when the usage belongs to a noun. For exam
 `matchedText` for highlighting. Autocomplete retains the marker and recognition uses the same
 retry before passage resolution. An exact match like *to boot* still wins.
 
-For an inflected opening verb, the dictionary tries the verb's listed forms and the spelling
+For an inflected verb, the dictionary tries the verb's listed forms and the spelling
 index, even when the typed word has its own entry. For example, *married* alone can be an
 adjective, while *married into money* matches *marry into money* on both parent cards.
-Everything after the verb must still match an indexed usage. Autocomplete keeps the inflection,
-and each card uses the base phrase in `matchedText` for highlighting.
+Autocomplete keeps the inflection, and each card uses the matched phrase in `matchedText`
+for highlighting.
+
+After the full query misses, Discover can also recognize a complete verb phrase after up to
+three leading words. It tries the longest suffix first, checks the verb against the dictionary
+and keeps every word after it. A final sentence mark is optional. *She married into money.*
+therefore opens the same two cards, with the full query still in the field. A longer lead-in,
+a sentence boundary or extra words after the expression leave the text for passage analysis
+unless the dictionary also knows that longer expression.
 
 The public suggestions endpoint accepts two- and three-letter language codes, including languages
 without a writing list. The dictionary combines published headwords, aliases and forms with the
