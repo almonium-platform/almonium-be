@@ -3,6 +3,7 @@ package com.almonium.analyzer.analyzer.dto;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.learning.lexicon.dto.response.LexiconMiss;
 import com.almonium.learning.lexicon.dto.response.Wanted;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import java.util.List;
 
 /**
@@ -36,7 +37,8 @@ public record DiscoverLookupResponse(
         boolean scriptMismatch,
         LexiconMiss miss,
         Wanted wanted,
-        String pronunciationGuide) {
+        String pronunciationGuide,
+        @JsonInclude(JsonInclude.Include.NON_EMPTY) List<DiscoverLookupResponse> additionalEntries) {
 
     public DiscoverLookupResponse(
             String entry,
@@ -70,7 +72,8 @@ public record DiscoverLookupResponse(
                 scriptMismatch,
                 miss,
                 wanted,
-                null);
+                null,
+                List.of());
     }
 
     public DiscoverLookupResponse(
@@ -123,7 +126,8 @@ public record DiscoverLookupResponse(
                 scriptMismatch,
                 miss,
                 wanted,
-                pronunciationGuide);
+                pronunciationGuide,
+                additionalEntries);
     }
 
     /** A sheet no lexicon entry stands behind. */

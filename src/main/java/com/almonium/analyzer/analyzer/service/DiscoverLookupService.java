@@ -9,12 +9,14 @@ import com.almonium.analyzer.analyzer.service.DiscoverMemberLanguages.MemberLang
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.learning.lexicon.door.Dictionary;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse;
+import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse.LexemeView;
 import com.almonium.learning.lexicon.dto.response.LexiconMiss;
 import com.almonium.learning.lexicon.dto.response.Wanted;
 import com.almonium.learning.lexicon.model.enums.WantedState;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -22,6 +24,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -275,6 +278,18 @@ public class DiscoverLookupService {
             List<Language> availableLanguages,
             UUID senseId,
             String surface) {
+        // Split usage parents before numbering senses or comparing sounds. An ordinary lookup
+        // may also have several headwords (forms and aliases), which stay together as before.
+        List<DiscoverLookupResponse> additional = List.of();
+        if (found.usageMatch()) {
+            var parents = usageParents(found);
+            found = parents.getFirst();
+            additional = parents.stream()
+                    .skip(1)
+                    .map(parent -> lexiconResponse(
+                            entry, context, language, translationLanguage, parent, null, List.of(), null, surface))
+                    .toList();
+        }
         var senses = lexiconMapper.toSenses(found, code(translationLanguage));
         var match = lexiconMapper.matchForm(found, surface, senseId);
         var readings = new ArrayList<>(lexiconMapper.toPronunciations(
@@ -308,9 +323,19 @@ public class DiscoverLookupService {
                 false,
                 null,
                 null,
-                found.pronunciationGuide());
+                found.pronunciationGuide(),
+                additional);
         UUID preferred = senseId != null ? senseId : match.sense();
         return preferred == null ? sheet : sheet.preferSense(preferred);
+    }
+
+    private static List<LexiconEntryResponse> usageParents(LexiconEntryResponse usage) {
+        var parents = usage.lexemes().stream()
+                .collect(Collectors.groupingBy(LexemeView::headword, LinkedHashMap::new, Collectors.toList()));
+        return parents.values().stream()
+                .map(words -> new LexiconEntryResponse(
+                        usage.language(), words.getFirst().headword(), words, usage.pronunciationGuide()))
+                .toList();
     }
 
     private static Language resolveTranslationLanguage(

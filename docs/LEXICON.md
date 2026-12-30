@@ -548,7 +548,11 @@ checks the same phrases before a long query goes to passage resolution.
 The ordinary entry lookup wins, including aliases and forms. Otherwise an exact usage opens only
 the matching senses, with their own headwords and keys. The longest headword at the beginning
 comes first, then frequency. For *marry into money*, Discover opens *marry into* before *money*.
-Both clients highlight the matching wording. Saving keeps the parent sense. This creates no new
+The dictionary marks this fallback with `usageMatch`. Discover groups those results by headword
+before calculating frequency, numbering senses or comparing pronunciations. The first sheet stays
+at the top level and `additionalEntries` holds each further sheet in search order. Each sheet keeps
+the original query in `entry` for highlighting. Web and mobile render separate cards under the phrase.
+Saving keeps the parent sense. This creates no new
 headword or translation. Slots are literal (*marry into sth*), with no inference about fillers
 or inflected variants. Standalone entry publication and requests still check the entry itself.
 

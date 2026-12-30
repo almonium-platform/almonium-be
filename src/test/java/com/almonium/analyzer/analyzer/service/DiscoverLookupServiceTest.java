@@ -67,6 +67,48 @@ class DiscoverLookupServiceTest {
     }
 
     @Test
+    void eachUsageParentHasItsOwnFrequencySoundsAndSenseNumbers() {
+        String phrase = "marry into the aristocracy";
+        var marry = lexeme(
+                "marry into",
+                "VERB",
+                List.of(pronunciation(null, "en-US", 1, "/mæɹi/", List.of())),
+                List.of(sense(1, "join a family", null, Map.of(), List.of())));
+        var aristocracy = lexeme(
+                "aristocracy",
+                "NOUN",
+                3.2,
+                List.of(pronunciation(null, "en-US", 1, "/æɹ/", List.of())),
+                List.of(sense(1, "a social class", null, Map.of(), List.of())));
+        when(dictionary.lookup("en", phrase))
+                .thenReturn(Optional.of(
+                        new LexiconEntryResponse("en", phrase, List.of(marry, aristocracy), "transcription", true)));
+        var sheet = service.lookup(phrase, null, Language.EN, Language.UK);
+        assertThat(sheet.entry()).isEqualTo(phrase);
+        assertThat(sheet.frequency()).isNull();
+        assertThat(sheet.senses())
+                .singleElement()
+                .satisfies(sense -> assertThat(sense.headword()).isEqualTo("marry into"));
+        assertThat(sheet.pronunciations())
+                .singleElement()
+                .satisfies(sound -> assertThat(sound.ipa()).isEqualTo("/mæɹi/"));
+        assertThat(sheet.additionalEntries()).singleElement().satisfies(other -> {
+            assertThat(other.entry()).isEqualTo(phrase);
+            assertThat(other.frequency().score()).isEqualTo(30);
+            assertThat(other.additionalEntries()).isEmpty();
+            assertThat(other.senses()).singleElement().satisfies(sense -> {
+                assertThat(sense.headword()).isEqualTo("aristocracy");
+                assertThat(sense.index()).isOne();
+                assertThat(sense.lexeme()).isOne();
+            });
+            assertThat(other.pronunciations()).singleElement().satisfies(sound -> {
+                assertThat(sound.ipa()).isEqualTo("/æɹ/");
+                assertThat(sound.senses()).containsExactly(1);
+            });
+        });
+    }
+
+    @Test
     void batchesDistinctSenseKeysWithoutCombiningDifferentMeaningsOfOneWord() {
         UUID land = UUID.randomUUID();
         UUID money = UUID.randomUUID();
