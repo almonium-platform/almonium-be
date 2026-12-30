@@ -262,9 +262,11 @@ local Studio for private uploads. No production database login or Studio
 publisher key belongs here.
 
 The first local library request checks production and fills a PostgreSQL
-cache. Later requests check at most once every 30 seconds. An unchanged
-revision returns 204. A changed one replaces the metadata and country
-blocks together. A failed check returns 503 and the next request retries.
+cache. The reader requests compressed responses for the shelf and guides
+and decodes them as they arrive. Later shelf checks run at most once every
+30 seconds. An unchanged revision returns 204. A changed one replaces the
+metadata and country blocks together. A failed check returns 503 and the
+next request retries.
 Search fetches matching works, their series and sources on demand.
 The browser gets credential-free artwork from the production API and
 the backend reads published text from Studio's public endpoints. The
