@@ -2,10 +2,12 @@ package com.almonium.user.core.repository;
 
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.user.core.model.entity.Learner;
+import jakarta.persistence.LockModeType;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 
 public interface LearnerRepository extends JpaRepository<Learner, UUID> {
@@ -18,6 +20,9 @@ public interface LearnerRepository extends JpaRepository<Learner, UUID> {
     List<Language> findActiveLanguagesByUserId(UUID userId);
 
     Optional<Learner> findByUserIdAndLanguage(UUID userId, Language language);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    Optional<Learner> findForUpdateByUserIdAndLanguage(UUID userId, Language language);
 
     List<Learner> findAllByUserIdOrderByLanguage(UUID userId);
 

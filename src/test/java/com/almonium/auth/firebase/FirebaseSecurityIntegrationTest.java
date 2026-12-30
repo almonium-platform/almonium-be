@@ -6,6 +6,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.cookie;
@@ -28,6 +29,8 @@ import com.almonium.config.aspect.RecentLoginAspect;
 import com.almonium.config.security.WebSecurityConfig;
 import com.almonium.learning.book.controller.BookController;
 import com.almonium.learning.book.service.BookService;
+import com.almonium.learning.review.controller.OperationsReviewController;
+import com.almonium.learning.review.service.EnglishReviewSeedService;
 import com.almonium.user.core.factory.UserRegistrationService;
 import com.almonium.user.core.model.entity.Profile;
 import com.almonium.user.core.model.entity.User;
@@ -53,7 +56,13 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
-@WebMvcTest(controllers = {FirebaseSessionController.class, CsrfController.class, BookController.class})
+@WebMvcTest(
+        controllers = {
+            FirebaseSessionController.class,
+            CsrfController.class,
+            BookController.class,
+            OperationsReviewController.class
+        })
 @Import({
     WebSecurityConfig.class,
     WebMvcConfig.class,
@@ -94,6 +103,33 @@ class FirebaseSecurityIntegrationTest {
 
     @MockitoBean
     BookService books;
+
+    @MockitoBean
+    EnglishReviewSeedService seed;
+
+    @Test
+    void seedingNeedsAnAdminWithARecentLoginAndCsrfAndUsesTheSelectedAccount() throws Exception {
+        var target = UUID.randomUUID();
+        var path = "/ops/users/" + target + "/review/seed-english";
+        var cookie = new Cookie(COOKIE_NAME, SESSION_COOKIE);
+        var admin = new FirebaseIdentity(UID, EMAIL, true, Instant.now(), "password", true);
+        var stale = new FirebaseIdentity(UID, EMAIL, true, Instant.now().minusSeconds(600), "password", true);
+        when(userRepository.findByFirebaseUid(UID)).thenReturn(Optional.of(user));
+        when(userRepository.findById(user.getId())).thenReturn(Optional.of(user));
+        when(firebaseAuthGateway.verifySessionCookie(SESSION_COOKIE, false)).thenReturn(identity(Instant.now()));
+        mockMvc.perform(post(path).cookie(cookie).with(csrf())).andExpect(status().isForbidden());
+        when(firebaseAuthGateway.verifySessionCookie(SESSION_COOKIE, false)).thenReturn(admin);
+        mockMvc.perform(post(path).cookie(cookie)).andExpect(status().isForbidden());
+        when(firebaseAuthGateway.verifySessionCookie(SESSION_COOKIE, true)).thenReturn(stale);
+        mockMvc.perform(post(path).cookie(cookie).with(csrf())).andExpect(status().isForbidden());
+        verify(seed, never()).seed(any(), any());
+        when(firebaseAuthGateway.verifySessionCookie(SESSION_COOKIE, true)).thenReturn(admin);
+        when(seed.seed(target, user.getId())).thenReturn(new EnglishReviewSeedService.Result(64, 0, 160));
+        mockMvc.perform(post(path).cookie(cookie).with(csrf()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.added").value(64))
+                .andExpect(jsonPath("$.reviews").value(160));
+    }
 
     private User user;
 

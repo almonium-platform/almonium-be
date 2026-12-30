@@ -116,3 +116,20 @@ those exist, making the stronger claim would be product dishonesty.
 - `POST /review/events/{eventId}/mistype` — append a correction signal.
 - `POST /review/leeches/{itemId}/reencounter` — change prompt shape and return
   the owned item to the queue.
+
+## Sample history for testing
+
+In the web operations console, look up the account by email and select **Add
+sample English reviews**. A recently signed-in admin confirms the account.
+`POST /ops/users/{userId}/review/seed-english` requires active English and
+returns the counts `added`, `skipped` and `reviews`. The transaction locks the
+English learner and skips existing normalized forms, so retrying keeps the
+learner's answers and schedule.
+
+An empty English collection gets 64 words across eight topics and 160
+simulated answers over 80 days. The sessions use ordinary grading, hints,
+reveals and FSRS scheduling. They leave new, learning, overdue, future,
+relearning and stuck words to try. These are permanent review records and
+count in statistics, even when the simulated dates predate registration.
+Use a test account for a clean separation from personal progress. No
+reading activity or dictionary lookups are created.
