@@ -106,7 +106,10 @@ class BookEditionRepositoryTest {
         try {
             entityManager.clear();
             long before = stats.getPrepareStatementCount();
-            assertThat(books.findByLanguage(Language.FR)).hasSize(2);
+            assertThat(books.findByLanguage(Language.FR))
+                    .filteredOn(book -> "novel".equals(book.getWorkSlug()))
+                    .extracting(Book::getEditionSlug)
+                    .containsExactlyInAnyOrder("translated", "adapted");
             assertThat(stats.getPrepareStatementCount() - before).isOne();
 
             entityManager.clear();
@@ -116,7 +119,10 @@ class BookEditionRepositoryTest {
 
             entityManager.clear();
             before = stats.getPrepareStatementCount();
-            assertThat(books.findShelfBy()).hasSize(3);
+            assertThat(books.findShelfBy())
+                    .filteredOn(book -> "novel".equals(book.getWorkSlug()))
+                    .extracting(Book::getEditionSlug)
+                    .containsExactlyInAnyOrder("original", "translated", "adapted");
             assertThat(stats.getPrepareStatementCount() - before).isOne();
         } finally {
             stats.setStatisticsEnabled(enabled);
