@@ -9,7 +9,6 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.almonium.auth.common.service.CurrentMember;
-import com.almonium.config.properties.AppProperties;
 import com.almonium.info.feedback.dto.FeedbackRequest;
 import com.almonium.infra.email.dto.EmailDto;
 import com.almonium.infra.email.service.EmailService;
@@ -19,6 +18,7 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.Optional;
+import org.jsoup.Jsoup;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -43,12 +43,10 @@ class FeedbackServiceTest {
         resolver.setCharacterEncoding("UTF-8");
         SpringTemplateEngine engine = new SpringTemplateEngine();
         engine.setTemplateResolver(resolver);
-        AppProperties properties = new AppProperties();
-        properties.setWebDomain("https://almonium.example");
         when(currentMember.find()).thenReturn(Optional.empty());
         // 18:40 UTC on 2 October is 21:40 in Kyiv.
         Clock clock = Clock.fixed(Instant.parse("2026-10-02T18:40:00Z"), ZoneOffset.UTC);
-        service = new FeedbackService(email, engine, currentMember, properties, "hello@almonium.com", clock);
+        service = new FeedbackService(email, engine, currentMember, "hello@almonium.com", clock);
     }
 
     @Test
@@ -56,6 +54,10 @@ class FeedbackServiceTest {
         service.submit(new FeedbackRequest(ANSWER, "marta@example.com", "uk-UA", ""));
 
         EmailDto mail = sent();
+        var html = Jsoup.parse(mail.body());
+        assertThat(html.select("img.header-wordmark").attr("src")).isEqualTo("cid:almonium-wordmark");
+        assertThat(html.select(".email-content").attr("style")).contains("border-radius: 20px");
+        assertThat(html.select(".plan-panel-cell").attr("style")).contains("border-radius: 14px");
         assertThat(mail.recipient()).isEqualTo("hello@almonium.com");
         assertThat(mail.replyTo()).isEqualTo("marta@example.com");
         assertThat(mail.subject()).isEqualTo("“I always wanted a tool that lets me keep…”");

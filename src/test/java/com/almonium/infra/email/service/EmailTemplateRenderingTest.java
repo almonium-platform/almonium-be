@@ -132,6 +132,32 @@ class EmailTemplateRenderingTest {
                         false));
     }
 
+    static Stream<String> allTemplates() {
+        return Stream.concat(
+                sends().map(args -> (String) args.get()[0]),
+                Stream.of(
+                        "auth/account-deleted",
+                        "books/translation-declined",
+                        "books/suggestion-declined",
+                        "books/request-published",
+                        "books/rest-published",
+                        "books/stories-published",
+                        "books/edition-refunded"));
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("allTemplates")
+    void embedsTheWordmarkAndRoundsEveryPaintedCell(String send) {
+        Document html = Jsoup.parse(render(send, Map.of()).body());
+        assertThat(html.select("img")).hasSize(1);
+        assertThat(html.select("img.header-wordmark").attr("src")).isEqualTo("cid:almonium-wordmark");
+        assertThat(html.select(".email-container, .email-content"))
+                .hasSize(2)
+                .allSatisfy(element -> assertThat(element.attr("style")).contains("border-radius: 20px"));
+        assertThat(html.select(".plan-panel, .plan-panel-cell"))
+                .allSatisfy(element -> assertThat(element.attr("style")).contains("border-radius: 14px"));
+    }
+
     @Test
     void everySendPointsAtSettingsEvenWhenThereIsNothingToUnsubscribeFrom() {
         Document html = Jsoup.parse(render("books/translation-ready", Map.of()).body());
@@ -299,7 +325,13 @@ class EmailTemplateRenderingTest {
                         "new@example.com",
                         new EmailContext<>(
                                 authType(template),
-                                Map.of(AuthEmailComposerService.ACTION_URL, WEB_DOMAIN + "/verify-email?oobCode=abc")));
+                                Map.of(
+                                        AuthEmailComposerService.ACTION_URL,
+                                        WEB_DOMAIN + "/verify-email?oobCode=abc",
+                                        AuthEmailComposerService.USERNAME,
+                                        "there",
+                                        AuthEmailComposerService.DELETED_AT,
+                                        "2031-09-12T00:00:00Z")));
             case "friendship" ->
                 friendshipComposer.sendEmail(
                         "oleg",
@@ -316,6 +348,7 @@ class EmailTemplateRenderingTest {
             case "books" -> {
                 Map<String, String> attributes = new java.util.HashMap<>(extraAttributes);
                 attributes.put(BookEmailComposerService.MONTH, "August");
+                attributes.putIfAbsent(BookEmailComposerService.LANGUAGE_NAME, "French");
                 if (template.startsWith("translation")) {
                     attributes.put(BookEmailComposerService.BOOK_TITLE, "Effi Briest");
                     attributes.put(BookEmailComposerService.LANGUAGE_NAME, "Ukrainian");

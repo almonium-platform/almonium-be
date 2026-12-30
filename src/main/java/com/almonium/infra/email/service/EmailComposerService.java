@@ -8,6 +8,7 @@ import com.almonium.infra.email.exception.EmailConfigurationException;
 import com.almonium.infra.email.model.dto.EmailContext;
 import com.almonium.infra.email.model.dto.EmailSubjectTemplate;
 import com.almonium.infra.email.util.CssInliner;
+import com.almonium.infra.email.util.EmailWordmark;
 import com.almonium.infra.email.util.PlainTextEmailBody;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
@@ -94,7 +95,7 @@ public abstract class EmailComposerService<T> {
                 RECIPIENT_EMAIL,
                 recipientEmail,
                 "logoUrl",
-                appProperties.getWebDomain() + "/email/wordmark-white.png",
+                EmailWordmark.SOURCE,
                 SETTINGS_URL,
                 buildActionUrl(SETTINGS_PATH),
                 UNSUBSCRIBE_URL,

@@ -1,6 +1,7 @@
 package com.almonium.util;
 
 import com.almonium.infra.email.dto.EmailDto;
+import com.almonium.infra.email.util.EmailWordmark;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -15,7 +16,7 @@ public class HtmlFileWriter {
 
     @SneakyThrows
     public void saveEmailToFile(EmailDto emailDto) {
-        String content = emailDto.body();
+        String content = EmailWordmark.forPreview(emailDto.body());
         // create temp directory if not exists
         Path path = Paths.get(TEMP_EMAIL_PATH);
         Path parent = path.getParent();

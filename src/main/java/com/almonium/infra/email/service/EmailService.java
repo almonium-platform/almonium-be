@@ -5,6 +5,7 @@ import static lombok.AccessLevel.PRIVATE;
 import com.almonium.config.properties.AppProperties;
 import com.almonium.infra.email.dto.EmailDto;
 import com.almonium.infra.email.exception.EmailConfigurationException;
+import com.almonium.infra.email.util.EmailWordmark;
 import com.almonium.util.HtmlFileWriter;
 import java.util.HashMap;
 import java.util.List;
@@ -66,6 +67,9 @@ public class EmailService {
                 "to", List.of(Map.of("email_address", Map.of("address", emailDto.recipient()))),
                 "subject", emailDto.subject(),
                 "htmlbody", emailDto.body()));
+        if (EmailWordmark.isReferencedIn(emailDto.body())) {
+            body.put("inline_images", List.of(EmailWordmark.inlineImage()));
+        }
         if (emailDto.textBody() != null && !emailDto.textBody().isBlank()) {
             body.put("textbody", emailDto.textBody());
         }

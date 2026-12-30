@@ -1,11 +1,11 @@
 package com.almonium.info.feedback.service;
 
 import com.almonium.auth.common.service.CurrentMember;
-import com.almonium.config.properties.AppProperties;
 import com.almonium.info.feedback.dto.FeedbackRequest;
 import com.almonium.infra.email.dto.EmailDto;
 import com.almonium.infra.email.service.EmailService;
 import com.almonium.infra.email.util.CssInliner;
+import com.almonium.infra.email.util.EmailWordmark;
 import com.almonium.infra.email.util.PlainTextEmailBody;
 import com.almonium.user.core.exception.BadUserRequestActionException;
 import com.almonium.user.core.model.entity.User;
@@ -40,7 +40,6 @@ public class FeedbackService {
     private final EmailService emailService;
     private final SpringTemplateEngine templateEngine;
     private final CurrentMember currentMember;
-    private final AppProperties appProperties;
     private final String inboxAddress;
     private final Clock clock;
 
@@ -49,22 +48,19 @@ public class FeedbackService {
             EmailService emailService,
             SpringTemplateEngine templateEngine,
             CurrentMember currentMember,
-            AppProperties appProperties,
             @Value("${app.feedback.address:hello@almonium.com}") String inboxAddress) {
-        this(emailService, templateEngine, currentMember, appProperties, inboxAddress, Clock.systemUTC());
+        this(emailService, templateEngine, currentMember, inboxAddress, Clock.systemUTC());
     }
 
     FeedbackService(
             EmailService emailService,
             SpringTemplateEngine templateEngine,
             CurrentMember currentMember,
-            AppProperties appProperties,
             String inboxAddress,
             Clock clock) {
         this.emailService = emailService;
         this.templateEngine = templateEngine;
         this.currentMember = currentMember;
-        this.appProperties = appProperties;
         this.inboxAddress = inboxAddress;
         this.clock = clock;
     }
@@ -88,7 +84,7 @@ public class FeedbackService {
     private EmailDto compose(String message, String email, User member, String locale) {
         Context context = new Context();
         context.setVariable("preheader", preheader(email));
-        context.setVariable("logoUrl", appProperties.getWebDomain() + "/email/wordmark-white.png");
+        context.setVariable("logoUrl", EmailWordmark.SOURCE);
         context.setVariable("message", message);
         context.setVariable("email", email);
         context.setVariable("sentAt", SENT_AT.format(ZonedDateTime.now(clock.withZone(INBOX_ZONE))));
