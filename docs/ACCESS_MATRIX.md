@@ -90,7 +90,7 @@ Staging reads production's library (`ALMONIUM_BOOKS_READ_ONLY`, `docs/CI_CD_OVER
 | Target languages on the account | ❌ | 🔢 | 🔢 | How many may exist at all, the same on every plan |
 | Target languages active at once | ❌ | 🔢 | 🔢 | When a member downgrades, extra languages are switched off, never deleted |
 | Fluent (bridge) languages | ❌ | 🔢 | ✅ | |
-| Practise with the fluency trainer | ❌ | 🔢 | 🔢 | POST `/fluency/{language}/prompts` (three exercises) and `/feedback` (400 characters). Active target only. Use a fluent language or the target for explanations. |
+| Practise with the fluency trainer | ❌ | 🔢 | 🔢 | POST `/fluency/{language}/prompts` (three exercises) and `/feedback` or `/feedback/stream` (NDJSON drafts followed by final feedback, 400 characters). Active target only. Use a fluent language or the target for explanations. |
 | Chat with Almo | ❌ | 🔢 | 🔢 | 10 replies on Free, 60 on Premium and Unlimited per rolling 24 hours, shared across languages and devices. |
 | Play Higher or Lower | ✅ | ✅ | ✅ | Words from `/public/play/higher-lower/{language}/words`, no limit. A signed-in member's best run per language is kept (`/play/higher-lower/bests`); a guest's run is not. Nothing touches the deck or review. |
 | Play the card game (Forbidden Library) | ❌ | ✅ | ✅ | Rooms under `/cardgame/rooms` and the table's socket at `/cardgame/ws` need a signed-in member; no plan limit. Only the host adds bots, empties a seat or starts. A bot may play an absent member's seat when that member or the host says so. A member who is not seated may watch a table by its id and sees no hand. Nothing touches the deck or review. See `docs/CARDGAME.md`. |

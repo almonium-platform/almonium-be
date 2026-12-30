@@ -79,6 +79,27 @@ class FluencyServiceTest {
     }
 
     @Test
+    void checksPreviewSpansAndRejectsIncompleteFinalFeedback() {
+        var json = JsonMapper.builder().build();
+        String draft = """
+            {"natural":"I took a photo.","fixes":[{"kind":"Verb","before":"imagined","after":"took","why":"Collocation"}]}
+            """;
+        when(model.complete(any(), any(), any(), any(), any())).thenAnswer(call -> {
+            java.util.function.Consumer<tools.jackson.databind.JsonNode> preview = call.getArgument(4);
+            preview.accept(json.readTree("{}"));
+            preview.accept(json.readTree(draft));
+            return new InferenceClient.Completion(draft, "test", 5, 6);
+        });
+        var drafts = new java.util.ArrayList<FluencyService.Feedback>();
+        assertThatThrownBy(() -> trainer.feedback(user, Language.EN, attempt, drafts::add))
+                .isInstanceOf(ApiIntegrationException.class);
+        assertThat(drafts).singleElement().satisfies(value -> {
+            assertThat(value.natural()).isEqualTo("I took a photo.");
+            assertThat(value.fixes()).isEmpty();
+        });
+    }
+
+    @Test
     void checksQuotedSpansAndRequiredFields() {
         String reply = """
             {"natural":"I took a photo.","note":"One change","fixes":[{"kind":"Verb","before":"made","after":"took","why":"Collocation"}],

@@ -78,14 +78,22 @@ class InferenceClientTest {
                 .andExpect(jsonPath("$.schema.properties.fixes.items.properties.before.type")
                         .value("string"))
                 .andRespond(withSuccess("{\"id\":\"" + ID + "\"}", MediaType.APPLICATION_JSON));
-        server.expect(requestTo(URL + ID + "/")).andRespond(withSuccess("""
+        var drafts = new java.util.ArrayList<String>();
+        for (int i = 0; i < 2; i++)
+            server.expect(requestTo(URL + ID + "/")).andRespond(withSuccess("""
+            {"status":"queued","draft":{"natural":"Hello"}}
+            """, MediaType.APPLICATION_JSON));
+        server.expect(requestTo(URL + ID + "/"))
+                .andExpect(request -> assertThat(drafts).containsExactly("Hello"))
+                .andRespond(withSuccess("""
                         {"status":"completed","model":"coach","text":"{}"}
                         """, MediaType.APPLICATION_JSON));
         var reply = client.complete(
                 InferenceClient.Job.FLUENCY_FEEDBACK,
                 "learner",
                 "Coach",
-                List.of(new InferenceClient.Turn("user", "At the weekend")));
+                List.of(new InferenceClient.Turn("user", "At the weekend")),
+                node -> drafts.add(node.path("natural").asString()));
         assertThat(reply.model()).isEqualTo("coach");
         server.verify();
     }

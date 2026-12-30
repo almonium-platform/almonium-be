@@ -148,6 +148,39 @@ class FirebaseSecurityIntegrationTest {
     }
 
     @Test
+    void streamsMemberFeedbackBehindCsrf() throws Exception {
+        var url = "/fluency/EN/feedback/stream";
+        stubSuccessfulBearerAuthentication(Instant.now());
+        var cookie = new Cookie(COOKIE_NAME, SESSION_COOKIE);
+        mockMvc.perform(post(url).with(csrf())).andExpect(status().isUnauthorized());
+        when(firebaseAuthGateway.verifySessionCookie(SESSION_COOKIE, false)).thenReturn(identity(Instant.now()));
+        when(userRepository.findById(user.getId())).thenReturn(Optional.of(user));
+        mockMvc.perform(post(url).cookie(cookie)).andExpect(status().isForbidden());
+        when(trainer.feedback(eq(user), any(), any(), any())).thenAnswer(call -> {
+            java.util.function.Consumer<FluencyService.Feedback> preview = call.getArgument(3);
+            preview.accept(new FluencyService.Feedback("Hello", null, List.of(), null, null, null));
+            var tone = new FluencyService.Tone("Hi", "Short");
+            return new FluencyService.Feedback("Hello", "Good", List.of(), tone, tone, null);
+        });
+        var lines = mockMvc.perform(post(url)
+                        .cookie(cookie)
+                        .with(csrf())
+                        .contentType("application/json")
+                        .content("""
+                {"bridge":"UK","text":"Hello"}
+                """))
+                .andExpect(status().isOk())
+                .andReturn()
+                .getResponse()
+                .getContentAsString()
+                .lines()
+                .toList();
+        assertThat(lines).hasSize(2);
+        assertThat(lines.getFirst()).contains("draft", "Hello");
+        assertThat(lines.getLast()).contains("feedback", "Good");
+    }
+
+    @Test
     void dailyReadNeedsACookieAndCsrfOrANativeToken() throws Exception {
         var url = "/daily-reads/EN";
         var cookie = new Cookie(COOKIE_NAME, SESSION_COOKIE);

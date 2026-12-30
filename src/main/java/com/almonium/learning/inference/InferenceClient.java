@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.Consumer;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
@@ -133,6 +134,11 @@ public class InferenceClient {
     }
 
     public Completion complete(Job job, String salt, String system, List<Turn> history) {
+        return complete(job, salt, system, history, draft -> {});
+    }
+
+    public Completion complete(Job job, String salt, String system, List<Turn> history, Consumer<JsonNode> onDraft) {
+        JsonNode lastDraft = null;
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
         headers.set("X-Almonium-Studio-Secret", secret);
@@ -163,7 +169,14 @@ public class InferenceClient {
                         .getBody();
                 if (answer == null) throw unavailable();
                 String status = answer.path("status").asString("");
-                if ("queued".equals(status)) continue;
+                if ("queued".equals(status)) {
+                    var draft = answer.path("draft");
+                    if (draft.isObject() && !draft.equals(lastDraft)) {
+                        onDraft.accept(draft);
+                        lastDraft = draft;
+                    }
+                    continue;
+                }
                 if (!"completed".equals(status)
                         || !answer.path("text").isString()
                         || !answer.path("model").isString()) throw unavailable();
