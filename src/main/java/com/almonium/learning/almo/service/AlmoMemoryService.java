@@ -9,8 +9,10 @@ import com.almonium.learning.inference.LearnerGuardrails;
 import com.almonium.learning.inference.WordMatch;
 import com.almonium.user.core.exception.ResourceConflictException;
 import com.almonium.user.core.model.entity.User;
+import java.util.List;
 import java.util.Locale;
 import java.util.regex.Pattern;
+import java.util.stream.Stream;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -32,32 +34,62 @@ public class AlmoMemoryService {
     @Transactional
     public AlmoMemory save(User user, Language language, AlmoMemory request) {
         var learner = learners.findLearner(user, language);
-        var notes = request.notes().stream().map(String::strip).toList();
+        var notes = clean(request.notes());
+        var personal = clean(request.personalNotes());
+        var current = store.read(learner.getId());
+        if (!current.revision().equals(request.revision())
+                || !current.personalRevision().equals(request.personalRevision())) {
+            throw conflict();
+        }
+        if (!learner.isActive()
+                && (!current.notes().containsAll(notes)
+                        || !current.personalNotes().containsAll(personal)
+                        || (request.enabled() && !current.enabled()))) {
+            learners.requireActive(learner);
+        }
+
+        // Moving a note between scopes must succeed or roll back as a unit.
+        long personalRevision = current.personalRevision();
+        if (!personal.equals(current.personalNotes())) {
+            if (!store.replacePersonal(user.getId(), personalRevision, personal)) throw conflict();
+            personalRevision++;
+        }
+        var memory = new AlmoMemory(current.revision(), request.enabled(), notes, personalRevision, personal);
+        if (!store.replace(learner.getId(), memory)) throw conflict();
+        return new AlmoMemory(current.revision() + 1, request.enabled(), notes, personalRevision, personal);
+    }
+
+    private static ResourceConflictException conflict() {
+        return new ResourceConflictException("Almo’s memory changed. Reload it before saving.");
+    }
+
+    private static List<String> clean(List<String> input) {
+        var notes = input.stream().map(String::strip).toList();
         if (notes.stream().anyMatch(note -> !allowed(note))
                 || notes.stream().map(AlmoMemoryService::key).distinct().count() != notes.size()) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST, "Use distinct short notes without contact details, links or instructions.");
         }
-        if (!learner.isActive()) {
-            var current = store.read(learner.getId());
-            if (!current.notes().containsAll(notes) || (request.enabled() && !current.enabled())) {
-                learners.requireActive(learner);
-            }
-        }
-        var memory = new AlmoMemory(request.revision(), request.enabled(), notes);
-        if (!store.replace(learner.getId(), memory)) {
-            throw new ResourceConflictException("Almo’s memory changed. Reload it before saving.");
-        }
-        return new AlmoMemory(request.revision() + 1, request.enabled(), notes);
+        return notes;
     }
 
     /** A suggestion is ephemeral. It must come directly from this learner's latest words. */
     static String suggestion(AlmoMemory memory, AlmoDraft draft, String learnerText) {
         String quote = draft.memorySuggestion();
         if (!memory.canSuggest() || !"conversation".equals(draft.intent()) || quote == null) return null;
+        var target =
+                switch (draft.memoryScope()) {
+                    case "personal" -> memory.personalNotes();
+                    case "language" -> memory.notes();
+                    case null, default -> null;
+                };
+        if (target == null || target.size() >= AlmoMemory.MAX_NOTES) return null;
         String note = quote.strip();
         if (!allowed(note) || !learnerText.contains(note) || !WordMatch.contains(learnerText, note)) return null;
-        return memory.notes().stream().anyMatch(saved -> key(saved).equals(key(note))) ? null : note;
+        return Stream.concat(memory.notes().stream(), memory.personalNotes().stream())
+                        .anyMatch(saved -> key(saved).equals(key(note)))
+                ? null
+                : note;
     }
 
     private static boolean allowed(String note) {

@@ -136,13 +136,13 @@ Almo uses `almo.free-daily-message-ceiling` (10) and `almo.daily-message-ceiling
 
 On `POST /almo/chats/{language}/replies?stream=true`, the requesting tab can see a checked reply preview before the final reply receipt. Only the final message is stored in Stream. Previews have no separate allowance, memory or review effects.
 
-Almo memory is available on every signed-in plan. Each target language starts with no saved notes. A reply may suggest a quote from the latest learner message. Only a learner's explicit save writes notes. Managing them at `GET` and `PUT /almo/chats/{language}/memory` costs no replies. Pausing stops recall and suggestions. Clearing notes leaves chat history and review progress intact. The editor must send the revision it read, so a stale tab cannot restore deleted notes. A set-aside language still allows reading, pausing and removal.
+Almo memory is available on every signed-in plan. Personal notes are shared across the account. Language notes stay in their target language. New notes default to personal, and Almo suggests the language scope for specific learning goals. Learners can change the scope before saving. A reply may suggest a quote from the latest learner message. Only a learner's explicit save writes notes. Managing them at `GET` and `PUT /almo/chats/{language}/memory` costs no replies. Pausing a chat stops recall of both kinds of notes and suggestions in that chat. Clearing notes leaves chat history and review progress intact. The editor must send both revisions it read, so a stale tab cannot restore deleted notes. A set-aside language still allows reading, pausing and removal.
 
 Limits that do not depend on the plan:
 
 | Limit | Value | Where |
 |---|---|---|
-| Almo memory | 8 notes per learner language, up to 140 characters each | `AlmoMemory` |
+| Almo memory | 8 personal notes plus 8 per learner language, up to 140 characters each | `AlmoMemory` |
 | Fluency trainer | 10 requests per rolling minute per signed-in account, shared across both operations and languages, per server instance | `FluencyService` |
 | Live books | 5 per reader per day | `app.books.live.daily-limit` |
 | Rights reports from signed-out visitors | 5 per email address per hour | `learning.rights` |

@@ -17,14 +17,22 @@ public class AlmoMemoryStore {
     private final ObjectMapper json;
 
     public AlmoMemory read(UUID learner) {
-        return jdbc.sql("select revision, enabled, notes from almo_memory where learner_id = ?")
+        return jdbc.sql("""
+                select coalesce(m.revision, 0), coalesce(m.enabled, true), coalesce(m.notes, '[]'),
+                       coalesce(p.revision, 0), coalesce(p.notes, '[]')
+                from learner l
+                left join almo_memory m on m.learner_id = l.id
+                left join almo_personal_memory p on p.user_id = l.user_id
+                where l.id = ?
+                """)
                 .param(learner)
                 .query((rs, row) -> new AlmoMemory(
-                        rs.getLong("revision"),
-                        rs.getBoolean("enabled"),
-                        List.of(json.readValue(rs.getString("notes"), String[].class))))
-                .optional()
-                .orElse(AlmoMemory.EMPTY);
+                        rs.getLong(1),
+                        rs.getBoolean(2),
+                        List.of(json.readValue(rs.getString(3), String[].class)),
+                        rs.getLong(4),
+                        List.of(json.readValue(rs.getString(5), String[].class))))
+                .single();
     }
 
     /** Keep the revision even when the last note is removed. */
@@ -43,5 +51,19 @@ public class AlmoMemoryStore {
                         .params(memory.enabled(), notes, learner, memory.revision())
                         .update()
                 == 1;
+    }
+
+    public boolean replacePersonal(UUID user, long revision, List<String> notes) {
+        String data = json.writeValueAsString(notes);
+        if (revision == 0) {
+            return jdbc.sql("""
+                    insert into almo_personal_memory (user_id, revision, notes)
+                    values (?, 1, cast(? as jsonb)) on conflict (user_id) do nothing
+                    """).params(user, data).update() == 1;
+        }
+        return jdbc.sql("""
+                update almo_personal_memory set revision = revision + 1, notes = cast(? as jsonb)
+                where user_id = ? and revision = ?
+                """).params(data, user, revision).update() == 1;
     }
 }

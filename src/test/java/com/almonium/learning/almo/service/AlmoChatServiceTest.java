@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.lenient;
@@ -442,15 +443,17 @@ class AlmoChatServiceTest {
         String note = "Ich lerne für meine Reise.";
         String hobby = "Ich mag Tennis.";
         openThread(message(USER_MESSAGE, user.getId().toString(), hobby));
-        when(memories.read(learner.getId())).thenReturn(new AlmoMemory(1L, enabled, List.of(note)));
+        when(memories.read(learner.getId()))
+                .thenReturn(new AlmoMemory(1L, enabled, List.of(note), 2L, List.of("I play the cello.")));
         when(model.complete(any(), any(), anyString(), anyList()))
                 .thenReturn(new InferenceClient.Completion("""
-            {"intent":"conversation","reply":"Wie oft spielst du?","memory_suggestion":"Ich mag Tennis."}
+            {"intent":"conversation","reply":"Wie oft spielst du?","memory_suggestion":"Ich mag Tennis.","memory_scope":"personal"}
             """, "test", 35, 9));
         when(stream.sendReply(anyString(), eq(USER_MESSAGE), eq("Wie oft spielst du?"), eq(Map.of())))
                 .thenReturn("reply");
         var result = service.reply(user, Language.DE, USER_MESSAGE);
         assertThat(result.memorySuggestion()).isEqualTo(enabled ? hobby : null);
+        assertThat(result.memoryScope()).isEqualTo(enabled ? "personal" : null);
         ArgumentCaptor<List<InferenceClient.Turn>> turns = ArgumentCaptor.forClass(List.class);
         var system = ArgumentCaptor.forClass(String.class);
         verify(model).complete(any(), any(), system.capture(), turns.capture());
@@ -460,12 +463,15 @@ class AlmoChatServiceTest {
                 turns.getValue().stream().filter(t -> t.role().equals("memory")).toList();
         if (enabled) {
             assertThat(context).hasSize(1);
-            assertThat(context.getFirst().content()).contains(note);
+            var data = new ObjectMapper().readTree(context.getFirst().content());
+            assertThat(data.at("/personal/0").asString()).isEqualTo("I play the cello.");
+            assertThat(data.at("/language/0").asString()).isEqualTo(note);
         } else {
             assertThat(context).isEmpty();
             assertThat(turns.getValue().toString()).doesNotContain(note);
         }
         verify(memories, never()).replace(any(), any());
+        verify(memories, never()).replacePersonal(any(), anyLong(), any());
         verify(reviewService, never()).recordProduction(any());
     }
 

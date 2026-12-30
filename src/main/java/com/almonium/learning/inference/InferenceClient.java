@@ -83,6 +83,8 @@ public class InferenceClient {
                         string(),
                         "memory_suggestion",
                         nullable(string()),
+                        "memory_scope",
+                        nullable(Map.of("type", "string", "enum", List.of("personal", "language"))),
                         "reply_words",
                         words(),
                         "learner_words",

@@ -32,6 +32,8 @@ class AlmoPromptBuilderTest {
                 .contains(
                         "learning German at CEFR level B2",
                         "Write only in German",
+                        "Set memory_scope to personal by default",
+                        "Use language only for a goal",
                         "conversation",
                         "practice",
                         "redirect")

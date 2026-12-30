@@ -105,6 +105,8 @@ class InferenceClientTest {
                 .andExpect(jsonPath("$.instructions").value(LearnerGuardrails.BOUNDARY + "Practise"))
                 .andExpect(jsonPath("$.schema.properties.memory_suggestion.anyOf[0].type")
                         .value("string"))
+                .andExpect(jsonPath("$.schema.properties.memory_scope.anyOf[0].enum[1]")
+                        .value("language"))
                 .andExpect(jsonPath("$.schema.properties.intent.enum[2]").value("redirect"))
                 .andExpect(jsonPath("$.schema.properties.confusion.anyOf[0].properties.surface.type")
                         .value("string"))

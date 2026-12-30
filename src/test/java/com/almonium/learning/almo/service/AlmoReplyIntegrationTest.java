@@ -103,20 +103,43 @@ class AlmoReplyIntegrationTest {
                 "insert into learner(id,user_id,language,self_reported_level,active,created_at) values(gen_random_uuid(),?,'DE','A2',true,now())",
                 user.getId());
         assertThat(memory.read(user, EN)).isEqualTo(AlmoMemory.EMPTY);
-        var saved = memory.save(user, EN, new AlmoMemory(0L, true, List.of("  I play chess.  ")));
-        assertThat(saved.notes()).containsExactly("I play chess.");
+        var saved = memory.save(
+                user, EN, new AlmoMemory(0L, true, List.of("My English exam."), 0L, List.of("  I play the cello.  ")));
+        assertThat(saved.personalNotes()).containsExactly("I play the cello.");
         assertThat(memory.read(user, EN)).isEqualTo(saved);
-        assertThat(memory.read(user, Language.DE)).isEqualTo(AlmoMemory.EMPTY);
+        var german = memory.read(user, Language.DE);
+        assertThat(german).isEqualTo(new AlmoMemory(0L, true, List.of(), 1L, saved.personalNotes()));
         assertThatThrownBy(
                         () -> memory.save(User.builder().id(UUID.randomUUID()).build(), EN, saved))
                 .isInstanceOf(jakarta.persistence.EntityNotFoundException.class);
         assertThatThrownBy(() -> memory.save(user, EN, AlmoMemory.EMPTY)).isInstanceOf(ResourceConflictException.class);
-        var paused = memory.save(user, EN, new AlmoMemory(saved.revision(), false, List.of("I play tennis.")));
-        assertThat(memory.read(user, EN)).isEqualTo(paused);
-        var cleared = memory.save(user, EN, new AlmoMemory(paused.revision(), true, List.of()));
+        var paused = memory.save(
+                user, Language.DE, new AlmoMemory(0L, false, List.of("German B2"), 1L, german.personalNotes()));
+        assertThat(memory.read(user, Language.DE)).isEqualTo(paused);
+        assertThat(memory.read(user, EN)).isEqualTo(saved);
+
+        // Move the hobby to German only, then try restoring it from an old English tab.
+        var moved = memory.save(
+                user,
+                Language.DE,
+                new AlmoMemory(paused.revision(), true, saved.personalNotes(), paused.personalRevision(), List.of()));
+        assertThat(memory.read(user, EN)).isEqualTo(new AlmoMemory(1L, true, saved.notes(), 2L, List.of()));
         assertThatThrownBy(() -> memory.save(user, EN, saved)).isInstanceOf(ResourceConflictException.class);
-        assertThat(memory.read(user, EN)).isEqualTo(cleared);
-        assertThat(cleared.notes()).isEmpty();
+        assertThat(memory.read(user, Language.DE)).isEqualTo(moved);
+        assertThat(memory.read(user, EN).personalNotes()).isEmpty();
+
+        var shared = memory.save(
+                user,
+                Language.DE,
+                new AlmoMemory(moved.revision(), true, List.of(), moved.personalRevision(), moved.notes()));
+        assertThat(memory.read(user, EN).personalNotes()).isEqualTo(shared.personalNotes());
+        assertThat(memory.read(user, EN).notes()).isEqualTo(saved.notes());
+        var cleared = memory.save(
+                user,
+                Language.DE,
+                new AlmoMemory(shared.revision(), true, List.of(), shared.personalRevision(), List.of()));
+        assertThat(memory.read(user, EN).personalNotes()).isEmpty();
+        assertThat(memory.read(user, Language.DE)).isEqualTo(cleared);
         assertThat(turns.recent(user.getId())).isEmpty();
         verifyNoInteractions(model, stream, reviews);
     }

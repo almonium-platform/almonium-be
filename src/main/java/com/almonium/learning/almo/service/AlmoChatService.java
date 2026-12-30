@@ -179,9 +179,12 @@ public class AlmoChatService {
                 completion = new InferenceClient.Completion("", "local-redirect", 0, 0);
             } else {
                 AlmoMemory memory = memories.read(learner.getId());
-                if (memory.enabled() && !memory.notes().isEmpty()) {
-                    history.addFirst(
-                            new InferenceClient.Turn("memory", objectMapper.writeValueAsString(memory.notes())));
+                if (memory.enabled()
+                        && (!memory.personalNotes().isEmpty() || !memory.notes().isEmpty())) {
+                    history.addFirst(new InferenceClient.Turn(
+                            "memory",
+                            objectMapper.writeValueAsString(
+                                    Map.of("personal", memory.personalNotes(), "language", memory.notes()))));
                 }
                 history.addFirst(prompts.vocabulary(queue, confusions));
                 var system = prompts.system(
@@ -227,7 +230,8 @@ public class AlmoChatService {
             stream.annotateMessage(userMessageId, user.getId(), Map.of(WORDS_FIELD, learnerSurfaces));
         }
 
-        return new AlmoReplyDto(replyId, false, allowances.current(user), suggestion);
+        return new AlmoReplyDto(
+                replyId, false, allowances.current(user), suggestion, suggestion == null ? null : draft.memoryScope());
     }
 
     /** The thread up to and including the message being answered; anything the learner typed after it waits its turn. */
