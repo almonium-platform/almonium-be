@@ -25,6 +25,11 @@ public class PassageTranslationService {
 
     /** A public lookup has no requester and can only read the cache. */
     public Translation translate(Language source, Language target, List<String> sentences, UUID requester) {
+        return translate(source, target, sentences, requester, "discover");
+    }
+
+    public Translation translate(
+            Language source, Language target, List<String> sentences, UUID requester, String product) {
         if (source == target || sentences.isEmpty() || sentences.size() > 2000) throw invalid();
         int length = sentences.size() - 1;
         for (String sentence : sentences) {
@@ -38,6 +43,13 @@ public class PassageTranslationService {
         if (cached.isPresent()) return json.readValue(cached.get(), Translation.class);
         if (requester == null) return new Translation(List.of());
 
+        // Reader imports and browser selections can be private. They may reuse an existing public
+        // answer, but a new one is only addressable by the same account, across both apps.
+        String purchaseKey = "discover".equals(product) ? key : requester + "/" + key;
+        if (!purchaseKey.equals(key)) {
+            var saved = store.answer(purchaseKey);
+            if (saved.isPresent()) return json.readValue(saved.get(), Translation.class);
+        }
         UUID request = UUID.randomUUID();
         int characters = input.stream()
                 .mapToInt(line -> line.codePointCount(0, line.length()))
@@ -45,13 +57,16 @@ public class PassageTranslationService {
         // Commit the reservation before calling Google. Quota failures roll it back.
         boolean reserved = Boolean.TRUE.equals(transaction.execute(tx -> {
             store.lockMember(requester);
-            if (!store.reserve(key, request, requester, characters)) return false;
+            if (!store.reserve(purchaseKey, request, requester, characters, product)) return false;
             if (store.charactersToday(requester) > DAILY_CHARACTERS)
                 throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, "Daily translation limit reached");
+            if (store.requestsLastMinute(requester) > 20)
+                throw new ResponseStatusException(
+                        HttpStatus.TOO_MANY_REQUESTS, "Too many translations. Try again in a minute.");
             return true;
         }));
         if (!reserved) {
-            return store.answer(key)
+            return store.answer(purchaseKey)
                     .map(answer -> json.readValue(answer, Translation.class))
                     .orElseThrow(() -> new ResponseStatusException(HttpStatus.CONFLICT, "Translation in progress"));
         }

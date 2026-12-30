@@ -9,6 +9,8 @@ import com.almonium.infra.spend.client.OpenAiCostsClient;
 import com.almonium.infra.spend.dto.SpendReport;
 import com.almonium.infra.spend.dto.SpendReport.ActualLine;
 import com.almonium.infra.spend.dto.SpendReport.EstimatedLine;
+import com.almonium.infra.spend.dto.SpendReport.GoogleTranslations;
+import com.almonium.infra.spend.dto.SpendReport.TranslationLine;
 import com.almonium.learning.almo.repository.AlmoTurnRepository;
 import com.almonium.learning.book.service.StudioClient;
 import com.almonium.learning.lexicon.repository.SenseComparisonStore;
@@ -99,7 +101,38 @@ public class SpendReportService {
                 actualLines,
                 actualUsd,
                 actual == null ? null : actual.fetchedAt(),
-                warnings);
+                warnings,
+                googleTranslations(since, until));
+    }
+
+    // Standard USD list prices before credits or volume discounts. Google's bill is separate
+    // from OpenAI's. https://cloud.google.com/products/translate/pricing
+    private GoogleTranslations googleTranslations(Instant since, Instant until) {
+        var lines = translations.googleUsageBetween(since, until).stream()
+                .map(usage -> {
+                    long units =
+                            switch (usage.model()) {
+                                case "translation-llm" -> 10 * (usage.inputCharacters() + usage.outputCharacters());
+                                case "nmt" -> 20 * usage.inputCharacters();
+                                default ->
+                                    throw new IllegalArgumentException(
+                                            "Unknown Google translation model " + usage.model());
+                            };
+                    return new TranslationLine(
+                            usage.product(),
+                            usage.model(),
+                            usage.requests(),
+                            usage.inputCharacters(),
+                            usage.outputCharacters(),
+                            BigDecimal.valueOf(units, 6));
+                })
+                .toList();
+        return new GoogleTranslations(
+                lines.stream().mapToLong(TranslationLine::requests).sum(),
+                lines.stream().mapToLong(TranslationLine::inputCharacters).sum(),
+                lines.stream().mapToLong(TranslationLine::outputCharacters).sum(),
+                lines.stream().map(TranslationLine::listUsd).reduce(BigDecimal.ZERO, BigDecimal::add),
+                lines);
     }
 
     private List<EstimatedLine> almoLines(Instant since, Instant until, List<String> warnings) {

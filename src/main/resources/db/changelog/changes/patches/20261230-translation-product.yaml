@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261230-translation-product
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              alter table passage_translation add column product text not null default 'discover'
+                  check (product in ('discover', 'reader', 'extension'));

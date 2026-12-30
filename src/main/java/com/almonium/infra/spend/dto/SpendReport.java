@@ -18,7 +18,23 @@ public record SpendReport(
         List<ActualLine> actual,
         BigDecimal actualUsd,
         Instant actualFetchedAt,
-        List<String> warnings) {
+        List<String> warnings,
+        GoogleTranslations googleTranslations) {
+
+    public record GoogleTranslations(
+            long requests,
+            long inputCharacters,
+            long outputCharacters,
+            BigDecimal listUsd,
+            List<TranslationLine> lines) {}
+
+    public record TranslationLine(
+            String product,
+            String model,
+            long requests,
+            long inputCharacters,
+            long outputCharacters,
+            BigDecimal listUsd) {}
 
     /** {@code estimatedUsd} is null when the model has no price in the table; the tokens are still shown. */
     public record EstimatedLine(

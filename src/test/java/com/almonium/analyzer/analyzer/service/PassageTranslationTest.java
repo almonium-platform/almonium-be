@@ -41,6 +41,7 @@ import org.springframework.test.context.jdbc.Sql;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.transaction.support.TransactionTemplate;
+import org.springframework.web.server.ResponseStatusException;
 import tools.jackson.databind.ObjectMapper;
 
 @DataJpaTest
@@ -116,6 +117,57 @@ class PassageTranslationTest {
     }
 
     @Test
+    void readerAndExtensionRequireSignInAndShareOnlyTheMembersOwnSelections() throws Exception {
+        String reader = "/reader/translate/EN/UK";
+        String extension = "/extension/translate/EN/UK";
+        for (String path : List.of(reader, extension)) {
+            mvc.perform(post(path).contentType(MediaType.APPLICATION_JSON).content(INPUT))
+                    .andExpect(status().isUnauthorized());
+        }
+        var user = mock(User.class);
+        when(member.find()).thenReturn(Optional.of(user));
+        when(user.getId()).thenReturn(MEMBER);
+        when(model.translateText(any(TranslateTextRequest.class))).thenReturn(RESPONSE);
+        for (String path : List.of(reader, extension)) {
+            mvc.perform(post(path).contentType(MediaType.APPLICATION_JSON).content(INPUT))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.lines[1]").value("Банк був зачинений."));
+        }
+        verify(model).translateText(any(TranslateTextRequest.class));
+        mvc.perform(post("/public" + PATH)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(INPUT))
+                .andExpect(jsonPath("$.lines").isEmpty());
+        when(user.getId()).thenReturn(UUID.fromString("01956cde-a541-7ac1-8b32-2896d096ecdf"));
+        mvc.perform(post(extension).contentType(MediaType.APPLICATION_JSON).content(INPUT))
+                .andExpect(status().isOk());
+        var usage = store.googleUsageBetween(Instant.EPOCH, Instant.now().plusSeconds(1));
+        assertThat(usage)
+                .extracting(PassageTranslationRepository.GoogleUsage::product)
+                .containsExactly("extension", "reader");
+        assertThat(usage).allSatisfy(row -> {
+            assertThat(row.requests()).isOne();
+            assertThat(row.inputCharacters()).isEqualTo("I sat on the river bank.The bank was closed.".length());
+            assertThat(row.outputCharacters()).isEqualTo("Я сидів на березі річки.Банк був зачинений.".length());
+        });
+    }
+
+    @Test
+    void twentyFreshRequestsPerMinuteAcrossProductsButCachedLinesAreFree() {
+        when(model.translateText(any(TranslateTextRequest.class))).thenReturn(RESPONSE);
+        for (int i = 0; i < 20; i++) {
+            service.translate(Language.EN, Language.UK, List.of("A", "B" + i), MEMBER, "reader");
+        }
+        assertThat(service.translate(Language.EN, Language.UK, List.of("A", "B0"), MEMBER, "extension")
+                        .lines())
+                .hasSize(2);
+        assertThatThrownBy(() -> service.translate(Language.EN, Language.UK, List.of("A", "new"), MEMBER))
+                .isInstanceOfSatisfying(
+                        ResponseStatusException.class,
+                        error -> assertThat(error.getStatusCode().value()).isEqualTo(429));
+    }
+
+    @Test
     void onlyFallsBackToStandardTranslationForUnsupportedPairs() {
         when(model.translateText(any(TranslateTextRequest.class)))
                 .thenThrow(mock(InvalidArgumentException.class))
@@ -139,7 +191,12 @@ class PassageTranslationTest {
     void cachedAnswersStillWorkAtTheDailyLimit() {
         when(model.translateText(any(TranslateTextRequest.class))).thenReturn(RESPONSE);
         var lines = List.of("A", "🙂");
-        assertThat(store.reserve("previous", UUID.randomUUID(), MEMBER, PassageTranslationService.DAILY_CHARACTERS - 2))
+        assertThat(store.reserve(
+                        "previous",
+                        UUID.randomUUID(),
+                        MEMBER,
+                        PassageTranslationService.DAILY_CHARACTERS - 2,
+                        "discover"))
                 .isTrue();
         var answer = service.translate(Language.EN, Language.UK, lines, MEMBER);
         assertThat(service.translate(Language.EN, Language.UK, lines, MEMBER)).isEqualTo(answer);
@@ -167,10 +224,12 @@ class PassageTranslationTest {
     @Test
     void reservationExcludesDuplicateBuyers() {
         UUID owner = UUID.randomUUID();
-        assertThat(store.reserve("same", owner, MEMBER, 4)).isTrue();
-        assertThat(store.reserve("same", UUID.randomUUID(), MEMBER, 4)).isFalse();
+        assertThat(store.reserve("same", owner, MEMBER, 4, "discover")).isTrue();
+        assertThat(store.reserve("same", UUID.randomUUID(), MEMBER, 4, "discover"))
+                .isFalse();
         store.release(owner);
-        assertThat(store.reserve("same", UUID.randomUUID(), MEMBER, 4)).isTrue();
+        assertThat(store.reserve("same", UUID.randomUUID(), MEMBER, 4, "discover"))
+                .isTrue();
     }
 
     @Test

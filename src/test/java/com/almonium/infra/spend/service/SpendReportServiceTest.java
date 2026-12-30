@@ -62,6 +62,24 @@ class SpendReportServiceTest {
     }
 
     @Test
+    void googleIsPricedByProductAndModelSeparatelyFromOpenAi() {
+        when(translations.googleUsageBetween(any(), any()))
+                .thenReturn(List.of(
+                        new PassageTranslationRepository.GoogleUsage("reader", "translation-llm", 3, 1000, 1200),
+                        new PassageTranslationRepository.GoogleUsage("extension", "nmt", 1, 200, 90)));
+        var report = service.report(7);
+        assertThat(report.estimatedUsd()).isZero();
+        var meter = report.googleTranslations();
+        assertThat(meter.requests()).isEqualTo(4);
+        assertThat(meter.inputCharacters()).isEqualTo(1200);
+        assertThat(meter.outputCharacters()).isEqualTo(1290);
+        assertThat(meter.listUsd()).isEqualByComparingTo("0.026");
+        assertThat(meter.lines())
+                .extracting(SpendReport.TranslationLine::product)
+                .containsExactly("reader", "extension");
+    }
+
+    @Test
     void includesDiscoverTranslations() {
         when(translations.spendBetween(any(), any()))
                 .thenReturn(List.of(new PassageTranslationRepository.Spend("gpt-4.1-mini", 2, 1000, 500)));

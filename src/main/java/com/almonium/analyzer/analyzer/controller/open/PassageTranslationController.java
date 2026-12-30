@@ -25,10 +25,13 @@ public class PassageTranslationController {
         return translations.translate(source, target, sentences, null);
     }
 
-    @PostMapping("/discover/translate/{source}/{target}")
+    @PostMapping("/{product:discover|reader|extension}/translate/{source}/{target}")
     public Translation translate(
-            @PathVariable Language source, @PathVariable Language target, @RequestBody List<String> sentences) {
+            @PathVariable String product,
+            @PathVariable Language source,
+            @PathVariable Language target,
+            @RequestBody List<String> sentences) {
         var user = member.find().orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
-        return translations.translate(source, target, sentences, user.getId());
+        return translations.translate(source, target, sentences, user.getId(), product);
     }
 }

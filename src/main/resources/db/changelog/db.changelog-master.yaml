@@ -271,3 +271,5 @@ databaseChangeLog:
       file: db/changelog/changes/patches/20261230-passage-translation.yaml
   - include:
       file: db/changelog/changes/patches/20261230-google-translation.yaml
+  - include:
+      file: db/changelog/changes/patches/20261230-translation-product.yaml
