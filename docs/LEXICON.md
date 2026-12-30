@@ -559,8 +559,8 @@ before calculating frequency, numbering senses or comparing pronunciations. The 
 at the top level and `additionalEntries` holds each further sheet in search order. Each sheet keeps
 the original query in `entry`. Web and mobile render separate cards under the phrase.
 Saving keeps the parent sense. This creates no new headword or translation.
-Slots are literal (*marry into sth*), with no inference about fillers
-or inflected variants. Standalone entry publication and requests still check the entry itself.
+Slots are literal (*marry into sth*), with no inference about fillers.
+Standalone entry publication and requests still check the entry itself.
 
 When both the entry and the usage miss, the dictionary can retry without one standalone
 infinitive marker (English *to*, German *zu*, Dutch *te*, Swedish *att*, Danish *at*,
@@ -569,6 +569,12 @@ starting with a known base verb, even when the usage belongs to a noun. For exam
 *to marry into the royal family* opens *royal family*. Each sheet includes the shorter
 `matchedText` for highlighting. Autocomplete retains the marker and recognition uses the same
 retry before passage resolution. An exact match like *to boot* still wins.
+
+For an inflected opening verb, the dictionary tries the verb's listed forms and the spelling
+index, even when the typed word has its own entry. For example, *married* alone can be an
+adjective, while *married into money* matches *marry into money* on both parent cards.
+Everything after the verb must still match an indexed usage. Autocomplete keeps the inflection,
+and each card uses the base phrase in `matchedText` for highlighting.
 
 The public suggestions endpoint accepts two- and three-letter language codes, including languages
 without a writing list. The dictionary combines published headwords, aliases and forms with the
