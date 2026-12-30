@@ -162,6 +162,16 @@ class RemoteDictionaryTest {
                         d -> d.suggest("de", "Hau", null, 8),
                         Arrays.asList("de", "Hau", null, 8),
                         List.of(new LexiconSuggestion("Haus", "NOUN", "Neut", null, 5.5))));
+        var rules = Map.of("topic", List.of("housing"));
+        cases.put(
+                "deck",
+                new Case(
+                        d -> d.deck("en", "uk", rules, 0, 20),
+                        List.of("en", "uk", rules, 0, 20),
+                        new Dictionary.DeckPage(
+                                1,
+                                List.of(new Dictionary.DeckSense(
+                                        KEY, "house", "NOUN", "A1", "a building", null, "будинок")))));
         cases.put(
                 "sample",
                 new Case(

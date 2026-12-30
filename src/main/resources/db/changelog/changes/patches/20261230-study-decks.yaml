@@ -1,0 +1,15 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261230-study-decks
+      author: almonium
+      changes:
+        - sql:
+            sql: |
+              create table study_deck (
+                id uuid primary key,
+                learner_id uuid not null references learner(id) on delete cascade,
+                title varchar(80) not null,
+                rules jsonb not null,
+                updated_at timestamptz not null default now()
+              );
+              create index study_decks_by_learner on study_deck (learner_id, updated_at desc);

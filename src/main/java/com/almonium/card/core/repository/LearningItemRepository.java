@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 
 public interface LearningItemRepository extends JpaRepository<LearningItem, UUID> {
     List<LearningItem> findAllByOwner(Learner owner);
@@ -16,6 +17,9 @@ public interface LearningItemRepository extends JpaRepository<LearningItem, UUID
     long countByOwner(Learner owner);
 
     long countBySenseKey(UUID senseKey);
+
+    @Query("select distinct i.senseKey from LearningItem i where i.owner = :owner and i.senseKey in :keys")
+    List<UUID> keptSenses(Learner owner, Collection<UUID> keys);
 
     long countByOwnerAndSourceBookId(Learner owner, UUID sourceBookId);
 

@@ -807,3 +807,18 @@ sheet. Indexes start at zero. A leading `!` forbids a snippet and `>` separates 
 Titles match exactly. Optional `Web` and `Mobile` checks supplement shared expectations.
 The runner fails on missing or reordered cases and mismatches. After a successful run copy
 `target/lexicon-tour/coverage.md` to `docs/LEXICON_TOUR_COVERAGE.md` if it changed.
+
+## Study decks
+
+`/study-decks/{language}` stores private, named filters per learner. A deck is
+evaluated on opening it and as the learner pages through it, with alternatives
+inside a filter and all selected filters required on one meaning. The catalogue
+in `study-decks.json` follows Studio's schema 4 labels, topics v2 and functions
+v1. The dictionary's `deck` question reads current published meanings, joined
+to Studio's signed sense classifications only for topic or function filters.
+New meanings appear under ordinary filters at publication and under those two
+filters after classification. See Studio's `docs/LEXICON_TOPICS.md`.
+
+Practice shows an example, definition and available translation. Keeping a
+meaning creates a regular card with its sense key. Editing or deleting a filter
+never changes those cards. Shared word lists at `/decks` stay independent.
