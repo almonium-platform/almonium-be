@@ -87,3 +87,21 @@ word-by-word feedback and let the learner reveal a word when stuck.
 Track passage rehearsal separately from word review. A reveal or a passage
 completion alone cannot establish unaided recall. Future comprehension
 and production exercises should record the specific evidence they test.
+
+## Words from your books
+
+Review groups the signed-in learner’s saves by catalogue edition. A save adds
+the existing learning item to the list immediately. Removing the card removes
+it from the list. Looking up or seeing a word in another book leaves its saved
+source unchanged. Private uploads have no stored catalogue edition ID.
+
+- `GET /review/books/{language}` lists each edition with saved and due counts.
+- `GET /review/books/{language}/{bookId}` returns that learner’s words, meanings
+  and sentences. Group by printed chapter. Keep the original sequence (including
+  zero) for opening a passage and practising the saves from that reader section.
+  Saves without a printed chapter stay available under Other saves.
+- `POST /review/books/{language}/{bookId}/sessions` starts a normal session
+  with up to ten due items from that edition, earliest due first. The backlog
+  is local to the book. The session uses the same cards and grading as Review.
+- Practising at chapter end or revealing a meaning while browsing a collection
+  happens on the device. Neither records a grade nor changes the schedule.

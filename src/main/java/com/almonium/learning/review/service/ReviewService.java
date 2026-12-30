@@ -7,10 +7,12 @@ import com.almonium.card.core.model.entity.Translation;
 import com.almonium.card.core.model.enums.LearningIntent;
 import com.almonium.card.core.repository.LearningItemRepository;
 import com.almonium.card.core.service.LearnerFinder;
+import com.almonium.learning.review.dto.BookWord;
 import com.almonium.learning.review.dto.ConfusedItemResponse;
 import com.almonium.learning.review.dto.LeechItemResponse;
 import com.almonium.learning.review.dto.ReviewAnswerRequest;
 import com.almonium.learning.review.dto.ReviewAnswerResponse;
+import com.almonium.learning.review.dto.ReviewBook;
 import com.almonium.learning.review.dto.ReviewHintResponse;
 import com.almonium.learning.review.dto.ReviewItemResponse;
 import com.almonium.learning.review.dto.ReviewSessionResponse;
@@ -47,6 +49,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -65,6 +68,37 @@ public class ReviewService {
     private final ReviewSessionRepository sessionRepository;
     private final ReviewSessionItemRepository sessionItemRepository;
     private final Scheduler scheduler = Scheduler.builder().enableFuzzing(false).build();
+
+    public List<ReviewBook> books(User user, Language language) {
+        return learningItemRepository.reviewBooks(learnerFinder.findLearner(user, language), Instant.now());
+    }
+
+    public List<BookWord> bookWords(User user, Language language, UUID bookId) {
+        return learningItemRepository.bookWords(learnerFinder.findLearner(user, language), bookId).stream()
+                .map(item -> new BookWord(
+                        item.getId(),
+                        item.getEntry(),
+                        item.getTranslations().isEmpty()
+                                ? item.getSelectedSense()
+                                : item.getTranslations().stream()
+                                        .map(Translation::getTranslation)
+                                        .distinct()
+                                        .collect(java.util.stream.Collectors.joining(", ")),
+                        item.getSourceContext(),
+                        item.getSourcePlace() == null
+                                ? null
+                                : item.getSourcePlace().chapter(),
+                        item.getSourceChapter()))
+                .toList();
+    }
+
+    @Transactional
+    public ReviewSessionResponse startBookSession(User user, Language language, UUID bookId) {
+        Learner learner = learnerFinder.findLearner(user, language);
+        Instant now = Instant.now();
+        var due = learningItemRepository.dueFromBook(learner, bookId, now, PageRequest.of(0, SESSION_SIZE));
+        return openSession(user, language, due.getContent(), now, Math.toIntExact(due.getTotalElements()));
+    }
 
     public ReviewSummaryResponse getSummary(User user, Language language) {
         Learner learner = learnerFinder.findLearner(user, language);

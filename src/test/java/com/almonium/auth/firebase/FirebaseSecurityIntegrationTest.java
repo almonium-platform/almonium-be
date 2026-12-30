@@ -42,7 +42,9 @@ import com.almonium.learning.encounter.service.EncounterService;
 import com.almonium.learning.fluency.FluencyController;
 import com.almonium.learning.fluency.FluencyService;
 import com.almonium.learning.review.controller.OperationsReviewController;
+import com.almonium.learning.review.controller.ReviewController;
 import com.almonium.learning.review.service.EnglishReviewSeedService;
+import com.almonium.learning.review.service.ReviewService;
 import com.almonium.user.core.factory.UserRegistrationService;
 import com.almonium.user.core.model.entity.Profile;
 import com.almonium.user.core.model.entity.User;
@@ -77,6 +79,7 @@ import org.springframework.test.web.servlet.MvcResult;
             DailyReadController.class,
             AlmoChatController.class,
             FluencyController.class,
+            ReviewController.class,
             OperationsReviewController.class
         })
 @Import({
@@ -122,6 +125,30 @@ class FirebaseSecurityIntegrationTest {
 
     @MockitoBean
     EncounterService encounters;
+
+    @MockitoBean
+    ReviewService reviews;
+
+    @Test
+    void bookReviewUsesTheSignedInLearnerAndRequiresCsrfOnBrowserWrites() throws Exception {
+        var book = UUID.randomUUID();
+        var url = "/review/books/EN/" + book;
+        var cookie = new Cookie(COOKIE_NAME, SESSION_COOKIE);
+        mockMvc.perform(get(url)).andExpect(status().isUnauthorized());
+        stubSuccessfulBearerAuthentication(Instant.now());
+        when(firebaseAuthGateway.verifySessionCookie(SESSION_COOKIE, false)).thenReturn(identity(Instant.now()));
+        when(userRepository.findById(user.getId())).thenReturn(Optional.of(user));
+        mockMvc.perform(get("/review/books/EN").cookie(cookie)).andExpect(status().isOk());
+        verify(reviews).books(eq(user), any());
+        mockMvc.perform(get(url).header(HttpHeaders.AUTHORIZATION, "Bearer " + ID_TOKEN))
+                .andExpect(status().isOk());
+        verify(reviews).bookWords(eq(user), any(), eq(book));
+        mockMvc.perform(post(url + "/sessions").cookie(cookie)).andExpect(status().isForbidden());
+        mockMvc.perform(post(url + "/sessions").cookie(cookie).with(csrf())).andExpect(status().isOk());
+        mockMvc.perform(post(url + "/sessions").header(HttpHeaders.AUTHORIZATION, "Bearer " + ID_TOKEN))
+                .andExpect(status().isOk());
+        verify(reviews, org.mockito.Mockito.times(2)).startBookSession(eq(user), any(), eq(book));
+    }
 
     @MockitoBean
     DailyReadService dailyReads;

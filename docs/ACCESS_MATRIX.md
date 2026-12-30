@@ -86,7 +86,7 @@ Staging reads production's library (`ALMONIUM_BOOKS_READ_ONLY`, `docs/CI_CD_OVER
 | Create a [Daily Read](WORD_HISTORY.md#daily-read) | ❌ | 🔢 | 🔢 | One private story per active language per local day on every plan. Up to three attempts. Provider outages without a metered answer do not use an attempt. Reopening history and managing bookmarks are free. |
 | Record and read personal [word history](WORD_HISTORY.md) | ❌ | ✅ | ✅ | `POST /encounters` and `GET /encounters/{language}` use the signed-in account only. Guests can still use public lookup. |
 | Save words and cards | ❌ | ✅ | ✅ | **Gap:** Free's limit of 100 saved words is decided and shown on the membership page, but the backend does not enforce it (it has no limit key for it; see `almonium-fe/src/app/models/plan-offer.ts`). |
-| Review sessions, learning stats | ❌ | ✅ | ✅ | |
+| Review sessions, learning stats | ❌ | ✅ | ✅ | Includes [Words from your books](WORD_HISTORY.md#words-from-your-books) and practice from saved sentences. |
 | Target languages on the account | ❌ | 🔢 | 🔢 | How many may exist at all, the same on every plan |
 | Target languages active at once | ❌ | 🔢 | 🔢 | When a member downgrades, extra languages are switched off, never deleted |
 | Fluent (bridge) languages | ❌ | 🔢 | ✅ | |
