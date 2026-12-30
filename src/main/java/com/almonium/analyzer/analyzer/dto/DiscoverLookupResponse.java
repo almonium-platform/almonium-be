@@ -16,7 +16,8 @@ import java.util.List;
  * is as far as can be told: one not written yet, a name, a misspelling with the entries spelled nearly like it.
  * {@code wanted} is set beside a miss of a word not written
  * yet: the dictionary was asked to write its entry, and this is how that stands. A client that sees it waiting looks
- * the word up again until the entry is there. {@code pronunciationGuide} is what tells a learner how a word of
+ * the word up again until the entry is there. When an infinitive marker was set aside, {@code matchedText}
+ * is the spelling to highlight and {@code entry} remains what the reader typed. {@code pronunciationGuide} is what tells a learner how a word of
  * {@code language} is said, as the dictionary names it: {@code transcription}, {@code stress} (the word with its
  * stress marked is enough), {@code spelling} or {@code reading} (kana, pinyin). A client leads with what it names
  * and keeps the transcription one tap away; null when no lexicon entry stands behind the sheet.
@@ -38,6 +39,7 @@ public record DiscoverLookupResponse(
         LexiconMiss miss,
         Wanted wanted,
         String pronunciationGuide,
+        @JsonInclude(JsonInclude.Include.NON_NULL) String matchedText,
         @JsonInclude(JsonInclude.Include.NON_EMPTY) List<DiscoverLookupResponse> additionalEntries) {
 
     public DiscoverLookupResponse(
@@ -72,6 +74,7 @@ public record DiscoverLookupResponse(
                 scriptMismatch,
                 miss,
                 wanted,
+                null,
                 null,
                 List.of());
     }
@@ -127,6 +130,7 @@ public record DiscoverLookupResponse(
                 miss,
                 wanted,
                 pronunciationGuide,
+                matchedText,
                 additionalEntries);
     }
 

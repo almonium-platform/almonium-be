@@ -557,10 +557,18 @@ comes first, then frequency. For *marry into money*, Discover opens *marry into*
 The dictionary marks this fallback with `usageMatch`. Discover groups those results by headword
 before calculating frequency, numbering senses or comparing pronunciations. The first sheet stays
 at the top level and `additionalEntries` holds each further sheet in search order. Each sheet keeps
-the original query in `entry` for highlighting. Web and mobile render separate cards under the phrase.
-Saving keeps the parent sense. This creates no new
-headword or translation. Slots are literal (*marry into sth*), with no inference about fillers
+the original query in `entry`. Web and mobile render separate cards under the phrase.
+Saving keeps the parent sense. This creates no new headword or translation.
+Slots are literal (*marry into sth*), with no inference about fillers
 or inflected variants. Standalone entry publication and requests still check the entry itself.
+
+When both the entry and the usage miss, the dictionary can retry without one standalone
+infinitive marker (English *to*, German *zu*, Dutch *te*, Swedish *att*, Danish *at*,
+Norwegian *å*, Icelandic *að* or Romanian *a*). It accepts a verb headword or an exact usage
+starting with a known base verb, even when the usage belongs to a noun. For example,
+*to marry into the royal family* opens *royal family*. Each sheet includes the shorter
+`matchedText` for highlighting. Autocomplete retains the marker and recognition uses the same
+retry before passage resolution. An exact match like *to boot* still wins.
 
 The public suggestions endpoint accepts two- and three-letter language codes, including languages
 without a writing list. The dictionary combines published headwords, aliases and forms with the

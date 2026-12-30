@@ -80,11 +80,13 @@ class DiscoverLookupServiceTest {
                 3.2,
                 List.of(pronunciation(null, "en-US", 1, "/æɹ/", List.of())),
                 List.of(sense(1, "a social class", null, Map.of(), List.of())));
-        when(dictionary.lookup("en", phrase))
+        String typed = "to " + phrase;
+        when(dictionary.lookup("en", typed))
                 .thenReturn(Optional.of(
                         new LexiconEntryResponse("en", phrase, List.of(marry, aristocracy), "transcription", true)));
-        var sheet = service.lookup(phrase, null, Language.EN, Language.UK);
-        assertThat(sheet.entry()).isEqualTo(phrase);
+        var sheet = service.lookup(typed, null, Language.EN, Language.UK);
+        assertThat(sheet.entry()).isEqualTo(typed);
+        assertThat(sheet.matchedText()).isEqualTo(phrase);
         assertThat(sheet.frequency()).isNull();
         assertThat(sheet.senses())
                 .singleElement()
@@ -93,7 +95,8 @@ class DiscoverLookupServiceTest {
                 .singleElement()
                 .satisfies(sound -> assertThat(sound.ipa()).isEqualTo("/mæɹi/"));
         assertThat(sheet.additionalEntries()).singleElement().satisfies(other -> {
-            assertThat(other.entry()).isEqualTo(phrase);
+            assertThat(other.entry()).isEqualTo(typed);
+            assertThat(other.matchedText()).isEqualTo(phrase);
             assertThat(other.frequency().score()).isEqualTo(30);
             assertThat(other.additionalEntries()).isEmpty();
             assertThat(other.senses()).singleElement().satisfies(sense -> {

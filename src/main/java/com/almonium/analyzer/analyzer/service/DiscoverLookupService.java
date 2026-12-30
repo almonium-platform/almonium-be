@@ -324,6 +324,7 @@ public class DiscoverLookupService {
                 null,
                 null,
                 found.pronunciationGuide(),
+                entry.equals(found.text()) ? null : found.text(),
                 additional);
         UUID preferred = senseId != null ? senseId : match.sense();
         return preferred == null ? sheet : sheet.preferSense(preferred);
@@ -333,8 +334,8 @@ public class DiscoverLookupService {
         var parents = usage.lexemes().stream()
                 .collect(Collectors.groupingBy(LexemeView::headword, LinkedHashMap::new, Collectors.toList()));
         return parents.values().stream()
-                .map(words -> new LexiconEntryResponse(
-                        usage.language(), words.getFirst().headword(), words, usage.pronunciationGuide()))
+                .map(words ->
+                        new LexiconEntryResponse(usage.language(), usage.text(), words, usage.pronunciationGuide()))
                 .toList();
     }
 
