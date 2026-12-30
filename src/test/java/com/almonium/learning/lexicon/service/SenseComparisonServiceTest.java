@@ -12,7 +12,7 @@ import static org.mockito.Mockito.when;
 import com.almonium.analyzer.client.exception.ApiIntegrationException;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.config.properties.SenseComparisonProperties;
-import com.almonium.learning.almo.client.OpenAiChatClient;
+import com.almonium.learning.inference.InferenceClient;
 import com.almonium.learning.lexicon.door.Dictionary;
 import com.almonium.learning.lexicon.dto.request.SenseComparisonRequest;
 import com.almonium.learning.lexicon.dto.response.SenseComparisonResponse;
@@ -49,7 +49,7 @@ class SenseComparisonServiceTest {
     private Dictionary dictionary;
 
     @Mock
-    private OpenAiChatClient model;
+    private InferenceClient model;
 
     private final User user = User.builder().id(UUID.randomUUID()).build();
     private SenseComparisonService service;
@@ -69,16 +69,16 @@ class SenseComparisonServiceTest {
     void buysAnExplanationFromTheLexiconsFactsAndRecordsWhatItCost() {
         known();
         when(store.summary(anyString())).thenReturn(Optional.empty());
-        when(model.complete(anyString(), any()))
-                .thenReturn(new OpenAiChatClient.Completion(
+        when(model.complete(any(), any(), anyString(), any()))
+                .thenReturn(new InferenceClient.Completion(
                         "{\"summary\": \" Big is the everyday word. \"}", "gpt-4.1-mini", 310, 40));
 
         SenseComparisonResponse response = service.compare(user, request(BIG, LARGE, true));
 
         assertThat(response).isEqualTo(new SenseComparisonResponse("Big is the everyday word.", false));
         ArgumentCaptor<String> system = ArgumentCaptor.forClass(String.class);
-        ArgumentCaptor<List<OpenAiChatClient.Turn>> turns = ArgumentCaptor.captor();
-        verify(model).complete(system.capture(), turns.capture());
+        ArgumentCaptor<List<InferenceClient.Turn>> turns = ArgumentCaptor.captor();
+        verify(model).complete(any(), any(), system.capture(), turns.capture());
         assertThat(system.getValue()).contains("Write in Ukrainian").contains("Use only the facts given");
         assertThat(turns.getValue())
                 .singleElement()
@@ -114,7 +114,7 @@ class SenseComparisonServiceTest {
 
         assertThat(hashes.getAllValues()).hasSize(2);
         assertThat(hashes.getAllValues().get(0)).isEqualTo(hashes.getAllValues().get(1));
-        verify(model, never()).complete(anyString(), any());
+        verify(model, never()).complete(any(), any(), anyString(), any());
         verify(store, never()).insert(any(), any());
     }
 
@@ -140,7 +140,7 @@ class SenseComparisonServiceTest {
         assertThat(service.compare(user, request(BIG, LARGE, false)))
                 .isEqualTo(new SenseComparisonResponse(null, false));
 
-        verify(model, never()).complete(anyString(), any());
+        verify(model, never()).complete(any(), any(), anyString(), any());
     }
 
     @Test
@@ -151,7 +151,7 @@ class SenseComparisonServiceTest {
 
         assertThat(service.compare(user, request(BIG, LARGE, true))).isEqualTo(new SenseComparisonResponse(null, true));
 
-        verify(model, never()).complete(anyString(), any());
+        verify(model, never()).complete(any(), any(), anyString(), any());
         verify(store, never()).insert(any(), any());
     }
 
@@ -159,8 +159,8 @@ class SenseComparisonServiceTest {
     void recordsNothingWhenTheModelAnswersWithoutAnExplanation() {
         known();
         when(store.summary(anyString())).thenReturn(Optional.empty());
-        when(model.complete(anyString(), any()))
-                .thenReturn(new OpenAiChatClient.Completion("{\"summary\": \"  \"}", "gpt-4.1-mini", 300, 2));
+        when(model.complete(any(), any(), anyString(), any()))
+                .thenReturn(new InferenceClient.Completion("{\"summary\": \"  \"}", "gpt-4.1-mini", 300, 2));
 
         assertThatThrownBy(() -> service.compare(user, request(BIG, LARGE, true)))
                 .isInstanceOf(ApiIntegrationException.class);
@@ -176,7 +176,7 @@ class SenseComparisonServiceTest {
                 .isInstanceOf(EntityNotFoundException.class);
         assertThatThrownBy(() -> service.compare(user, request(BIG, BIG, true)))
                 .isInstanceOf(BadUserRequestActionException.class);
-        verify(model, never()).complete(anyString(), any());
+        verify(model, never()).complete(any(), any(), anyString(), any());
     }
 
     private void known() {

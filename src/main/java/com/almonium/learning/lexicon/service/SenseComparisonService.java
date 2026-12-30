@@ -3,7 +3,7 @@ package com.almonium.learning.lexicon.service;
 import com.almonium.analyzer.client.exception.ApiIntegrationException;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.config.properties.SenseComparisonProperties;
-import com.almonium.learning.almo.client.OpenAiChatClient;
+import com.almonium.learning.inference.InferenceClient;
 import com.almonium.learning.lexicon.door.Dictionary;
 import com.almonium.learning.lexicon.dto.request.SenseComparisonRequest;
 import com.almonium.learning.lexicon.dto.response.SenseComparisonResponse;
@@ -50,7 +50,7 @@ public class SenseComparisonService {
 
     private final SenseComparisonStore store;
     private final Dictionary dictionary;
-    private final OpenAiChatClient model;
+    private final InferenceClient model;
     private final SenseComparisonProperties properties;
     private final ObjectMapper objectMapper;
     private final Clock clock;
@@ -81,8 +81,8 @@ public class SenseComparisonService {
             return new SenseComparisonResponse(null, true);
         }
 
-        OpenAiChatClient.Completion completion =
-                model.complete(system, List.of(new OpenAiChatClient.Turn("user", facts)));
+        InferenceClient.Completion completion = model.complete(
+                InferenceClient.Job.SENSE_COMPARISON, hash, system, List.of(new InferenceClient.Turn("user", facts)));
         String summary = parse(completion.content());
         store.insert(
                 new SenseComparisonStore.NewComparison(

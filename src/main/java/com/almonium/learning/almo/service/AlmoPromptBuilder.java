@@ -30,6 +30,9 @@ public class AlmoPromptBuilder {
                 .append(" at CEFR level ")
                 .append(Optional.ofNullable(level).orElse(DEFAULT_LEVEL))
                 .append(". You are not a tutor and you do not run lessons.\n\n");
+        prompt.append(
+                "The input lists chat turns in order. You are assistant. Answer the last user turn. "
+                        + "Credit learner_words only for exact forms in that turn. Return empty word lists if the queue is empty.\n");
         prompt.append("Rules:\n");
         prompt.append("- Write only in ")
                 .append(languageName)

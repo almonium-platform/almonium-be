@@ -12,13 +12,8 @@ import com.almonium.analyzer.client.exception.ApiIntegrationException;
 import com.almonium.config.properties.OpenAiProperties;
 import com.almonium.infra.spend.client.OpenAiCostsClient;
 import com.almonium.infra.spend.dto.SpendReport;
-import com.almonium.learning.almo.dto.AlmoSpendLine;
-import com.almonium.learning.almo.repository.AlmoTurnRepository;
 import com.almonium.learning.book.dto.response.BooksSpendLine;
 import com.almonium.learning.book.service.StudioClient;
-import com.almonium.learning.daily.repository.DailyReadStore;
-import com.almonium.learning.lexicon.dto.SenseComparisonSpendLine;
-import com.almonium.learning.lexicon.repository.SenseComparisonStore;
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.Instant;
@@ -32,15 +27,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 @ExtendWith(MockitoExtension.class)
 class SpendReportServiceTest {
-    @Mock
-    private AlmoTurnRepository turnRepository;
-
-    @Mock
-    private SenseComparisonStore comparisonStore;
-
-    @Mock
-    private DailyReadStore dailyReads;
-
     @Mock
     private PassageTranslationRepository translations;
 
@@ -61,14 +47,14 @@ class SpendReportServiceTest {
         mini.setCachedInput(new BigDecimal("0.10"));
         mini.setOutput(new BigDecimal("1.60"));
         properties.getPricing().put("gpt-4.1-mini", mini);
-        service = new SpendReportService(
-                turnRepository, comparisonStore, dailyReads, translations, bookProcessor, costsClient, properties);
+        service = new SpendReportService(translations, bookProcessor, costsClient, properties);
     }
 
     @Test
-    void includesDailyReads() {
-        when(dailyReads.spendBetween(any(), any()))
-                .thenReturn(List.of(new com.almonium.learning.daily.dto.DailyRead.Usage("gpt-4.1-mini", 1, 1000, 500)));
+    void includesDailyReadsAtStudiosActualPlanPrice() {
+        when(bookProcessor.aiSpend(any(), any()))
+                .thenReturn(List.of(new BooksSpendLine(
+                        "daily_read", "plan-model", 1, 1000, 200, 500, 0, new BigDecimal("0.0012"))));
         var report = service.report(7);
         assertThat(report.estimatedUsd()).isEqualByComparingTo("0.0012");
         assertThat(report.estimated().getFirst().feature()).isEqualTo("daily-read");
@@ -104,14 +90,15 @@ class SpendReportServiceTest {
     }
 
     @Test
-    void pricesAlmoFromTheTableAndTakesBookDollarsAsGiven() {
-        when(turnRepository.spendBetween(any(), any()))
-                .thenReturn(List.of(new AlmoSpendLine("gpt-4.1-mini", 3, 1_000_000, 250_000)));
-        when(comparisonStore.spendBetween(any(), any()))
-                .thenReturn(List.of(new SenseComparisonSpendLine("gpt-4.1-mini", 4, 2_000, 500)));
+    void countsEachStudioCallOnceUnderItsProduct() {
         when(bookProcessor.aiSpend(any(), any()))
-                .thenReturn(List.of(new BooksSpendLine(
-                        "translation", "gpt-5.6-terra", 2, 500, 100, 200, 0, new BigDecimal("0.550000"))));
+                .thenReturn(List.of(
+                        new BooksSpendLine(
+                                "almo_chat", "gpt-4.1-mini", 3, 1_000_000, 0, 250_000, 0, new BigDecimal("0.800000")),
+                        new BooksSpendLine(
+                                "sense_comparison", "gpt-4.1-mini", 4, 2_000, 0, 500, 0, new BigDecimal("0.001600")),
+                        new BooksSpendLine(
+                                "translation", "gpt-5.6-terra", 2, 500, 100, 200, 0, new BigDecimal("0.550000"))));
         when(costsClient.dailyCosts(any(), anyInt()))
                 .thenReturn(List.of(
                         new OpenAiCostsClient.DailyCost(
@@ -144,8 +131,9 @@ class SpendReportServiceTest {
         base.setCachedInput(new BigDecimal("0.50"));
         base.setOutput(new BigDecimal("8.00"));
         properties.getPricing().put("gpt-4.1", base);
-        when(turnRepository.spendBetween(any(), any()))
-                .thenReturn(List.of(new AlmoSpendLine("gpt-4.1-mini-2025-04-14", 1, 1_000_000, 0)));
+        when(translations.spendBetween(any(), any()))
+                .thenReturn(
+                        List.of(new PassageTranslationRepository.Spend("gpt-4.1-mini-2025-04-14", 1, 1_000_000, 0)));
         when(bookProcessor.aiSpend(any(), any())).thenReturn(List.of());
         when(costsClient.dailyCosts(any(), anyInt())).thenReturn(List.of());
 
@@ -160,7 +148,8 @@ class SpendReportServiceTest {
 
     @Test
     void anUnpricedModelKeepsItsTokensAndSaysSo() {
-        when(turnRepository.spendBetween(any(), any())).thenReturn(List.of(new AlmoSpendLine("gpt-6", 4, 10, 5)));
+        when(translations.spendBetween(any(), any()))
+                .thenReturn(List.of(new PassageTranslationRepository.Spend("gpt-6", 4, 10, 5)));
         when(bookProcessor.aiSpend(any(), any())).thenReturn(List.of());
         when(costsClient.dailyCosts(any(), anyInt())).thenReturn(List.of());
 
@@ -175,13 +164,13 @@ class SpendReportServiceTest {
                 .singleElement()
                 .asString()
                 .contains("gpt-6")
-                .contains("4 Almo turns");
+                .contains("passage translations");
     }
 
     @Test
     void meteredButUnchargedLineItemsAreCalledADiscount() {
-        when(turnRepository.spendBetween(any(), any()))
-                .thenReturn(List.of(new AlmoSpendLine("gpt-4.1-mini", 1, 1_000_000, 0)));
+        when(translations.spendBetween(any(), any()))
+                .thenReturn(List.of(new PassageTranslationRepository.Spend("gpt-4.1-mini", 1, 1_000_000, 0)));
         when(bookProcessor.aiSpend(any(), any())).thenReturn(List.of());
         when(costsClient.dailyCosts(any(), anyInt()))
                 .thenReturn(List.of(
@@ -202,7 +191,6 @@ class SpendReportServiceTest {
 
     @Test
     void unreachableUpstreamsLeaveTheirSideEmptyWithAWarning() {
-        when(turnRepository.spendBetween(any(), any())).thenReturn(List.of());
         when(bookProcessor.aiSpend(any(), any())).thenThrow(new ApiIntegrationException("down"));
         when(costsClient.dailyCosts(any(), anyInt())).thenThrow(new ApiIntegrationException("down"));
 
@@ -216,7 +204,6 @@ class SpendReportServiceTest {
 
     @Test
     void theBillIsFetchedOncePerWindowWhileTheCacheHolds() {
-        when(turnRepository.spendBetween(any(), any())).thenReturn(List.of());
         when(bookProcessor.aiSpend(any(), any())).thenReturn(List.of());
         when(costsClient.dailyCosts(any(), anyInt())).thenReturn(List.of());
 

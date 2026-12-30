@@ -125,10 +125,6 @@ rabbitmq:
       routing-key: user.deleted.v1
       dlq-name: q.user.deleted.book-imports.dlq
 
-almo:
-  open-ai:
-    api-key: openai_key_dummy
-
 openai:
   admin-key: openai_admin_key_dummy
 

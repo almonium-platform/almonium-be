@@ -8,12 +8,12 @@ import com.almonium.card.core.model.entity.LearningItem;
 import com.almonium.card.core.repository.LearningItemRepository;
 import com.almonium.card.core.service.LearnerFinder;
 import com.almonium.config.properties.AlmoProperties;
-import com.almonium.learning.almo.client.OpenAiChatClient;
 import com.almonium.learning.almo.dto.AlmoChatDto;
 import com.almonium.learning.almo.dto.AlmoReplyDto;
 import com.almonium.learning.almo.model.AlmoTurn;
 import com.almonium.learning.almo.repository.AlmoQueueRepository;
 import com.almonium.learning.almo.repository.AlmoTurnRepository;
+import com.almonium.learning.inference.InferenceClient;
 import com.almonium.learning.review.model.ConfusionEdge;
 import com.almonium.learning.review.repository.ConfusionEdgeRepository;
 import com.almonium.learning.review.service.ReviewService;
@@ -67,7 +67,7 @@ public class AlmoChatService {
     ConfusionEdgeRepository confusionEdgeRepository;
     AlmoTurnRepository turnRepository;
     AlmoStreamGateway stream;
-    OpenAiChatClient model;
+    InferenceClient model;
     AlmoPromptBuilder prompts;
     AlmoLanguageCopy copy;
     ReviewService reviewService;
@@ -123,7 +123,7 @@ public class AlmoChatService {
 
         Learner learner = learnerFinder.findLearner(user, language);
         String channelId = stream.channelId(user.getId(), language);
-        List<OpenAiChatClient.Turn> history =
+        List<InferenceClient.Turn> history =
                 history(stream.recentMessages(channelId, properties.getHistorySize()), userMessageId);
 
         List<LearningItem> queue = queue(learner);
@@ -131,11 +131,15 @@ public class AlmoChatService {
         String system = prompts.system(language, learner.getSelfReportedLevel(), queue, confusions);
 
         stream.typing(channelId, true);
-        OpenAiChatClient.Completion completion;
+        InferenceClient.Completion completion;
         AlmoDraft draft;
         try {
-            completion = model.complete(system, history);
-            draft = parse(completion.content());
+            completion = model.complete(InferenceClient.Job.ALMO_CHAT, userMessageId, system, history);
+            String learnerText =
+                    !history.isEmpty() && LEARNER.equals(history.getLast().role())
+                            ? history.getLast().content()
+                            : "";
+            draft = parse(completion.content(), learnerText);
         } catch (RuntimeException e) {
             stream.typing(channelId, false);
             throw e;
@@ -195,18 +199,20 @@ public class AlmoChatService {
     }
 
     /** The thread up to and including the message being answered; anything the learner typed after it waits its turn. */
-    private List<OpenAiChatClient.Turn> history(List<Message> messages, String userMessageId) {
-        List<OpenAiChatClient.Turn> turns = new ArrayList<>();
+    private List<InferenceClient.Turn> history(List<Message> messages, String userMessageId) {
+        List<InferenceClient.Turn> turns = new ArrayList<>();
         boolean found = false;
         for (Message message : messages) {
             String text = message.getText();
             if (text != null && !text.isBlank()) {
                 var author = message.getUser();
                 boolean fromAlmo = author != null && stream.almoUserId().equals(author.getId());
-                turns.add(new OpenAiChatClient.Turn(fromAlmo ? ASSISTANT : LEARNER, text.trim()));
+                turns.add(new InferenceClient.Turn(fromAlmo ? ASSISTANT : LEARNER, text.trim()));
             }
             if (userMessageId.equals(message.getId())) {
-                found = true;
+                found = text != null
+                        && !text.isBlank()
+                        && LEARNER.equals(turns.getLast().role());
                 break;
             }
         }
@@ -216,9 +222,9 @@ public class AlmoChatService {
         return turns;
     }
 
-    private AlmoDraft parse(String content) {
+    private AlmoDraft parse(String content, String learnerText) {
         try {
-            return objectMapper.readValue(content, AlmoDraft.class).normalized();
+            return objectMapper.readValue(content, AlmoDraft.class).normalized(learnerText);
         } catch (JacksonException e) {
             throw new ApiIntegrationException("The model answered with something other than a turn", e);
         }

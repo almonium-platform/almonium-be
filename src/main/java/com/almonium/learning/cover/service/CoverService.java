@@ -7,7 +7,6 @@ import com.almonium.learning.catalog.model.entity.CatalogWork;
 import com.almonium.learning.catalog.repository.CatalogWorkRepository;
 import com.almonium.learning.cover.client.CommonsClient;
 import com.almonium.learning.cover.client.CommonsClient.CommonsFile;
-import com.almonium.learning.cover.client.CoverJudge;
 import com.almonium.learning.cover.client.WikimediaBusyException;
 import com.almonium.learning.cover.dto.CoverArt;
 import com.almonium.learning.cover.dto.CoverCandidate;
@@ -38,7 +37,7 @@ import org.springframework.stereotype.Service;
  * narrowed by the licence rule, shown to a judge, and the one it picks kept as our own copy beside the record of
  * where it came from. A work with no good candidate gets a row saying so and keeps its typographic cover. The judge
  * is a vision model on the owner's plan, asked by the studio ({@code extras/covers.py}) through the internal
- * endpoints, or the API's model asked from here when {@code covers.api-judge} is on.
+ * endpoints.
  *
  * <p>No class-level transaction: a work holds HTTP calls for seconds, and each row is saved on its own.
  */
@@ -51,8 +50,6 @@ public class CoverService {
     private static final int MIN_WIDTH = 320;
     /** Fewer cleared files than this and Commons' search is asked as well. */
     private static final int FEW = 24;
-    /** How many candidates the API's model is sent, each as its own image. */
-    private static final int API_SHOWN = 12;
 
     private static final int MAX_QUERIES = 6;
 
@@ -62,7 +59,6 @@ public class CoverService {
     private final BookRepository bookRepository;
     private final CatalogWorkRepository catalogWorkRepository;
     private final CommonsClient commons;
-    private final CoverJudge judge;
     private final CoverProperties properties;
     private final Clock clock;
     private final CoverStore store;
@@ -100,24 +96,6 @@ public class CoverService {
                 .filter(workSlug -> !seen.contains(workSlug))
                 .sorted()
                 .toList();
-    }
-
-    /** Every pending work, judged from here. Returns how many were; nothing when the plan script is the judge. */
-    public int prepareMissing() {
-        if (!properties.judgesHere()) {
-            return 0;
-        }
-        int prepared = 0;
-        for (String workSlug : pending()) {
-            try {
-                prepare(workSlug);
-                prepared++;
-            } catch (RuntimeException e) {
-                // One work's failure (a timeout, a malformed answer) must not stop the rest; it is tried again later.
-                log.warn("Cover for {} could not be prepared: {}", workSlug, e.getMessage());
-            }
-        }
-        return prepared;
     }
 
     /**
@@ -314,41 +292,6 @@ public class CoverService {
         store.save(cover);
         log.info("Cover for {} taken from {}", decision.workSlug(), chosen.pageUrl());
         return CoverStatus.APPROVED;
-    }
-
-    /** Looks for one work's cover from here, with the API's vision model, replacing whatever was decided before. */
-    public CoverStatus prepare(String workSlug) {
-        if (!properties.judgesHere()) {
-            throw new IllegalStateException("Covers are chosen on the plan, not from here");
-        }
-        CoverCandidates offered = candidates(workSlug);
-        if (offered.retryAfterSeconds() > 0) {
-            throw new WikimediaBusyException(offered.note(), Duration.ofSeconds(offered.retryAfterSeconds()));
-        }
-        if (offered.candidates().isEmpty()) {
-            return decide(new CoverDecision(workSlug, null, CENTRE, CENTRE, offered.note(), null));
-        }
-        List<CoverJudge.Shown> shown = new ArrayList<>();
-        List<CoverCandidate> shownCandidates = new ArrayList<>();
-        for (CoverCandidate candidate :
-                offered.candidates().stream().limit(API_SHOWN).toList()) {
-            byte[] bytes = commons.download(candidate.imageUrl());
-            if (bytes != null && bytes.length > 0 && bytes.length <= MAX_BYTES) {
-                shown.add(new CoverJudge.Shown(candidate.title(), candidate.mime(), bytes));
-                shownCandidates.add(candidate);
-            }
-        }
-        if (shown.isEmpty()) {
-            throw new IllegalStateException("No candidate could be downloaded.");
-        }
-        CoverJudge.Verdict verdict = judge.choose(offered.title(), offered.author(), shown);
-        return decide(new CoverDecision(
-                workSlug,
-                verdict.pick() < 0 ? null : shownCandidates.get(verdict.pick()),
-                verdict.focusX(),
-                verdict.focusY(),
-                verdict.reason(),
-                verdict.model()));
     }
 
     /** Puts a work back among those never looked at, so the next run of the judge takes it again. */

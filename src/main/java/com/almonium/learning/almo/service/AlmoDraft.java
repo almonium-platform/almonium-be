@@ -1,5 +1,6 @@
 package com.almonium.learning.almo.service;
 
+import com.almonium.learning.inference.WordMatch;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.util.List;
 import java.util.Optional;
@@ -34,23 +35,25 @@ public record AlmoDraft(
     public record Confusion(String misused, String intended) {}
 
     /** The model is allowed to leave a list out; nobody downstream should have to ask twice. */
-    public AlmoDraft normalized() {
+    public AlmoDraft normalized(String learnerText) {
         return new AlmoDraft(
                 Optional.ofNullable(reply).map(String::trim).orElse(""),
                 Optional.ofNullable(translation).map(String::trim).orElse(""),
-                clean(replyWords),
-                clean(learnerWords),
+                clean(replyWords, reply == null ? "" : reply),
+                clean(learnerWords, learnerText),
                 contrast == null || contrast.size() != 2 ? List.of() : contrast,
                 confusion != null && confusion.misused() != null && confusion.intended() != null ? confusion : null);
     }
 
-    private static List<WordUse> clean(List<WordUse> uses) {
+    private static List<WordUse> clean(List<WordUse> uses, String text) {
         if (uses == null) {
             return List.of();
         }
         return uses.stream()
-                .filter(use ->
-                        use != null && use.surface() != null && !use.surface().isBlank())
+                .filter(use -> use != null
+                        && use.surface() != null
+                        && !use.surface().isBlank()
+                        && WordMatch.contains(text, use.surface()))
                 .toList();
     }
 }

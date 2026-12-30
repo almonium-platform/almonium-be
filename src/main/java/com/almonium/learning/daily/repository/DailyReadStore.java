@@ -2,8 +2,8 @@ package com.almonium.learning.daily.repository;
 
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.config.aspect.SkipLogging;
-import com.almonium.learning.almo.client.OpenAiChatClient.Completion;
 import com.almonium.learning.daily.dto.DailyRead.*;
+import com.almonium.learning.inference.InferenceClient.Completion;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.*;

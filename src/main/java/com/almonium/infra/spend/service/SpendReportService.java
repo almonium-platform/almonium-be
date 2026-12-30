@@ -11,10 +11,7 @@ import com.almonium.infra.spend.dto.SpendReport.ActualLine;
 import com.almonium.infra.spend.dto.SpendReport.EstimatedLine;
 import com.almonium.infra.spend.dto.SpendReport.GoogleTranslations;
 import com.almonium.infra.spend.dto.SpendReport.TranslationLine;
-import com.almonium.learning.almo.repository.AlmoTurnRepository;
 import com.almonium.learning.book.service.StudioClient;
-import com.almonium.learning.daily.repository.DailyReadStore;
-import com.almonium.learning.lexicon.repository.SenseComparisonStore;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.Instant;
@@ -31,8 +28,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 /**
- * Puts the two sides of the model bill on one page: our ledgers priced by our table, feature by feature, and what
- * OpenAI charged. An upstream that cannot be reached leaves its side empty with a warning rather than failing the page.
+ * Combines Studio estimates by feature with the organisation bill and separate translation usage.
+ * An unreachable upstream leaves its side empty with a warning.
  */
 @Slf4j
 @Service
@@ -45,9 +42,6 @@ public class SpendReportService {
     static final BigDecimal TOKENS_PER_PRICE_UNIT = BigDecimal.valueOf(1_000_000);
     static final int USD_SCALE = 6;
 
-    AlmoTurnRepository turnRepository;
-    SenseComparisonStore comparisonStore;
-    DailyReadStore dailyReads;
     PassageTranslationRepository translations;
     StudioClient bookProcessor;
     OpenAiCostsClient costsClient;
@@ -63,21 +57,9 @@ public class SpendReportService {
         Instant since = firstDay.atStartOfDay(ZoneOffset.UTC).toInstant();
         List<String> warnings = new ArrayList<>();
 
-        List<EstimatedLine> estimated = new ArrayList<>(almoLines(since, until, warnings));
-        estimated.addAll(comparisonLines(since, until, warnings));
-        for (var line : dailyReads.spendBetween(since, until)) {
-            var price = properties.priceFor(line.model()).orElse(null);
-            if (price == null) warnings.add("No price is configured for Daily Read with " + line.model());
-            estimated.add(new EstimatedLine(
-                    ALMO,
-                    "daily-read",
-                    line.model(),
-                    line.requests(),
-                    line.input(),
-                    0,
-                    line.output(),
-                    price == null ? null : priced(price, line.input(), line.output())));
-        }
+        // Studio prices every model attempt, including failures. Local usage rows enforce
+        // product limits and would count the same call twice here.
+        List<EstimatedLine> estimated = new ArrayList<>();
         for (var line : translations.spendBetween(since, until)) {
             var price = properties.priceFor(line.model()).orElse(null);
             if (price == null) warnings.add("No price is configured for passage translations with " + line.model());
@@ -91,7 +73,7 @@ public class SpendReportService {
                     line.output(),
                     price == null ? null : priced(price, line.input(), line.output())));
         }
-        estimated.addAll(booksLines(since, until, warnings));
+        estimated.addAll(studioLines(since, until, warnings));
         BigDecimal estimatedUsd = estimated.stream()
                 .map(EstimatedLine::estimatedUsd)
                 .filter(Objects::nonNull)
@@ -150,56 +132,21 @@ public class SpendReportService {
                 lines);
     }
 
-    private List<EstimatedLine> almoLines(Instant since, Instant until, List<String> warnings) {
-        return turnRepository.spendBetween(since, until).stream()
-                .map(line -> {
-                    OpenAiProperties.ModelPrice price =
-                            properties.priceFor(line.model()).orElse(null);
-                    if (price == null) {
-                        warnings.add("No price is configured for %s, so %d Almo turns are shown without dollars"
-                                .formatted(line.model(), line.turns()));
-                    }
-                    return new EstimatedLine(
-                            ALMO,
-                            "chat",
-                            line.model(),
-                            line.turns(),
-                            line.promptTokens(),
-                            0,
-                            line.completionTokens(),
-                            price == null ? null : priced(price, line.promptTokens(), line.completionTokens()));
-                })
-                .toList();
-    }
-
-    private List<EstimatedLine> comparisonLines(Instant since, Instant until, List<String> warnings) {
-        return comparisonStore.spendBetween(since, until).stream()
-                .map(line -> {
-                    OpenAiProperties.ModelPrice price =
-                            properties.priceFor(line.model()).orElse(null);
-                    if (price == null) {
-                        warnings.add("No price is configured for %s, so %d word comparisons are shown without dollars"
-                                .formatted(line.model(), line.comparisons()));
-                    }
-                    return new EstimatedLine(
-                            DISCOVER,
-                            "comparison",
-                            line.model(),
-                            line.comparisons(),
-                            line.promptTokens(),
-                            0,
-                            line.completionTokens(),
-                            price == null ? null : priced(price, line.promptTokens(), line.completionTokens()));
-                })
-                .toList();
-    }
-
-    private List<EstimatedLine> booksLines(Instant since, Instant until, List<String> warnings) {
+    private List<EstimatedLine> studioLines(Instant since, Instant until, List<String> warnings) {
         try {
             return bookProcessor.aiSpend(since, until).stream()
                     .map(line -> new EstimatedLine(
-                            BOOKS,
-                            line.purpose(),
+                            switch (line.purpose()) {
+                                case "almo_chat", "daily_read" -> ALMO;
+                                case "sense_comparison" -> DISCOVER;
+                                default -> BOOKS;
+                            },
+                            switch (line.purpose()) {
+                                case "almo_chat" -> "chat";
+                                case "daily_read" -> "daily-read";
+                                case "sense_comparison" -> "comparison";
+                                default -> line.purpose();
+                            },
                             line.model(),
                             line.runs(),
                             line.inputTokens(),
@@ -209,7 +156,7 @@ public class SpendReportService {
                     .toList();
         } catch (ApiIntegrationException e) {
             log.warn("The studio's spend could not be read", e);
-            warnings.add("The studio could not be reached, so book spend is missing");
+            warnings.add("The studio could not be reached, so model spend is missing");
             return List.of();
         }
     }

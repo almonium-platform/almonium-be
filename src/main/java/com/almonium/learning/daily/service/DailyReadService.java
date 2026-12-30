@@ -62,7 +62,8 @@ public class DailyReadService {
         if (shelf.today() != null) return shelf.today();
         UUID owner = user.getId();
         UUID id = UUID.randomUUID();
-        if (store.claim(id, owner, language, shelf.day()).isEmpty()) {
+        var attempt = store.claim(id, owner, language, shelf.day());
+        if (attempt.isEmpty()) {
             var ready = store.find(owner, language, shelf.day(), null);
             if (ready.isPresent()) return ready.get();
             if (store.exhausted(owner, language, shelf.day())) {
@@ -76,6 +77,7 @@ public class DailyReadService {
                     .toList();
             var passage = writer.write(
                     id,
+                    owner + "/" + shelf.day() + "/" + attempt.get(),
                     language,
                     shelf.level(),
                     shelf.interests(),

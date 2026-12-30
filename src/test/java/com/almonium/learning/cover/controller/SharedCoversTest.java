@@ -8,7 +8,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import com.almonium.learning.cover.controller.internal.CoverChoiceController;
 import com.almonium.learning.cover.controller.open.CoverOpenController;
 import com.almonium.learning.cover.controller.open.SharedCoverController;
-import com.almonium.learning.cover.cron.CoverTask;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
@@ -24,13 +23,11 @@ class SharedCoversTest {
                     SharedCoverController.class,
                     CoverOpenController.class,
                     OperationsCoverController.class,
-                    CoverChoiceController.class,
-                    CoverTask.class);
+                    CoverChoiceController.class);
             context.refresh();
             assertThat(context.getBeansOfType(OperationsCoverController.class)).isEmpty();
             assertThat(context.getBeansOfType(CoverChoiceController.class)).isEmpty();
             assertThat(context.getBeansOfType(CoverOpenController.class)).isEmpty();
-            assertThat(context.getBeansOfType(CoverTask.class)).isEmpty();
             var mvc = MockMvcBuilders.standaloneSetup(context.getBean(SharedCoverController.class))
                     .build();
             String index = "https://api.almonium.com/v1/public/covers";

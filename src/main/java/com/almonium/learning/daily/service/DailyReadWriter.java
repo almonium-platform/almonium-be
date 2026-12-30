@@ -3,11 +3,11 @@ package com.almonium.learning.daily.service;
 import com.almonium.analyzer.analyzer.model.enums.CEFR;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.config.aspect.SkipLogging;
-import com.almonium.learning.almo.client.OpenAiChatClient;
 import com.almonium.learning.daily.dto.DailyRead.*;
 import com.almonium.learning.daily.repository.DailyReadStore;
+import com.almonium.learning.inference.InferenceClient;
+import com.almonium.learning.inference.WordMatch;
 import java.util.*;
-import java.util.regex.Pattern;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
@@ -19,7 +19,7 @@ import tools.jackson.databind.ObjectMapper;
 @RequiredArgsConstructor
 @SkipLogging
 public class DailyReadWriter {
-    private final OpenAiChatClient model;
+    private final InferenceClient model;
     private final DailyReadStore store;
     private final ObjectMapper json;
 
@@ -27,6 +27,7 @@ public class DailyReadWriter {
 
     Passage write(
             UUID id,
+            String salt,
             Language language,
             CEFR level,
             List<String> interests,
@@ -59,7 +60,8 @@ public class DailyReadWriter {
             """;
         String input =
                 json.writeValueAsString(Map.of("interests", interests, "candidates", words, "recentTitles", previous));
-        var answer = model.complete(prompt, List.of(new OpenAiChatClient.Turn("user", input)));
+        var answer = model.complete(
+                InferenceClient.Job.DAILY_READ, salt, prompt, List.of(new InferenceClient.Turn("user", input)));
         store.meter(id, answer);
         try {
             Draft draft = json.readValue(answer.content(), Draft.class);
@@ -76,7 +78,7 @@ public class DailyReadWriter {
             if (text.length() < 40 || text.length() > 2000) throw invalid();
             var used = words.stream()
                     .map(Candidate::entry)
-                    .filter(word -> contains(text, word))
+                    .filter(word -> WordMatch.contains(text, word))
                     .distinct()
                     .toList();
             return new Passage(
@@ -98,16 +100,6 @@ public class DailyReadWriter {
                 && !text.contains("<")
                 && !text.contains("://")
                 && text.chars().noneMatch(Character::isISOControl);
-    }
-
-    // A word inside another word is not evidence. Scripts normally written without spaces allow adjacent characters.
-    private boolean contains(String text, String word) {
-        String letter = "[[\\p{L}\\p{M}\\p{N}]&&[^\\p{IsHan}\\p{IsHiragana}\\p{IsKatakana}\\p{IsThai}]]";
-        return Pattern.compile(
-                        "(?<!" + letter + ")" + Pattern.quote(word) + "(?!" + letter + ")",
-                        Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE)
-                .matcher(text)
-                .find();
     }
 
     private ResponseStatusException invalid() {

@@ -5,7 +5,6 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.tuple;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyList;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -18,7 +17,6 @@ import com.almonium.learning.catalog.model.entity.CatalogWork;
 import com.almonium.learning.catalog.repository.CatalogWorkRepository;
 import com.almonium.learning.cover.client.CommonsClient;
 import com.almonium.learning.cover.client.CommonsClient.CommonsFile;
-import com.almonium.learning.cover.client.CoverJudge;
 import com.almonium.learning.cover.client.WikimediaBusyException;
 import com.almonium.learning.cover.dto.CoverCandidate;
 import com.almonium.learning.cover.dto.CoverCandidates;
@@ -43,15 +41,12 @@ class CoverServiceTest {
     BookRepository books = mock(BookRepository.class);
     CatalogWorkRepository works = mock(CatalogWorkRepository.class);
     CommonsClient commons = mock(CommonsClient.class);
-    CoverJudge judge = mock(CoverJudge.class);
     CoverProperties properties = new CoverProperties();
     CoverService service = new CoverService(
-            covers, books, works, commons, judge, properties, CLOCK, new CoverStore(covers), new CoverPrints());
+            covers, books, works, commons, properties, CLOCK, new CoverStore(covers), new CoverPrints());
 
     @BeforeEach
     void aBookLinkedToTheCatalogue() {
-        properties.setApiKey("key");
-        properties.setApiJudge(true);
         Book book = new Book();
         book.setTitle("Frankenstein");
         book.setAuthor("Mary Shelley");
@@ -93,17 +88,14 @@ class CoverServiceTest {
                         file("File:Title page.jpg", "image/jpeg", false, "PD-old-100-expired"),
                         file("File:Frontispiece 1831.jpg", "image/jpeg", false, "PD-Art (PD-old-100)")));
         when(commons.download(any())).thenReturn(new byte[] {1, 2, 3});
-        when(judge.choose(eq("Frankenstein"), eq("Mary Shelley"), anyList()))
-                .thenReturn(new CoverJudge.Verdict(0, 50, 20, "The creature and its maker.", "sonnet"));
-
-        assertThat(service.prepare("frankenstein")).isEqualTo(CoverStatus.APPROVED);
-
-        ArgumentCaptor<List<CoverJudge.Shown>> shown = ArgumentCaptor.captor();
-        verify(judge).choose(any(), any(), shown.capture());
-        assertThat(shown.getValue())
-                .extracting(CoverJudge.Shown::title)
+        var candidates = service.candidates("frankenstein").candidates();
+        assertThat(candidates)
+                .extracting(CoverCandidate::title)
                 // the frontispiece leads: its name promises a picture, a title page's does not
                 .containsExactly("File:Frontispiece 1831.jpg", "File:Title page.jpg");
+        assertThat(service.decide(new CoverDecision(
+                        "frankenstein", candidates.getFirst(), 50, 20, "The creature and its maker.", "sonnet")))
+                .isEqualTo(CoverStatus.APPROVED);
         WorkCover cover = saved();
         assertThat(cover.getStatus()).isEqualTo(CoverStatus.APPROVED);
         assertThat(cover.getImage()).containsExactly(1, 2, 3);
@@ -142,43 +134,30 @@ class CoverServiceTest {
         when(commons.filesFor("Q150827"))
                 .thenReturn(List.of(file("File:Poster 1931.jpg", "image/jpeg", true, "PD US")));
 
-        assertThat(service.prepare("frankenstein")).isEqualTo(CoverStatus.NONE);
-
-        verify(judge, never()).choose(any(), any(), anyList());
-        assertThat(saved().getImage()).isNull();
+        assertThat(service.candidates("frankenstein").candidates()).isEmpty();
     }
 
     @Test
     void theModelMayChooseNothingAndTheBookKeepsItsTypographicCover() {
-        when(commons.filesFor("Q150827"))
-                .thenReturn(List.of(file("File:Title page.jpg", "image/jpeg", false, "PD-old-100-expired")));
-        when(commons.download(any())).thenReturn(new byte[] {1});
-        when(judge.choose(any(), any(), anyList()))
-                .thenReturn(new CoverJudge.Verdict(-1, 50, 50, "Only a title page.", "sonnet"));
-
-        assertThat(service.prepare("frankenstein")).isEqualTo(CoverStatus.NONE);
-
+        assertThat(service.decide(new CoverDecision("frankenstein", null, 50, 50, "Only a title page.", "sonnet")))
+                .isEqualTo(CoverStatus.NONE);
         WorkCover cover = saved();
         assertThat(cover.getImage()).isNull();
         assertThat(cover.getReason()).isEqualTo("Only a title page.");
     }
 
     @Test
-    void unlessToldToJudgeFromHereNothingIsBoughtAndThePlanScriptChooses() {
-        properties.setApiJudge(false);
+    void pendingListsWorkForStudioWithoutBuyingAnything() {
         when(covers.workSlugs()).thenReturn(List.of());
         when(books.findWorkSlugs()).thenReturn(List.of("frankenstein"));
 
-        assertThat(service.prepareMissing()).isZero();
         assertThat(service.pending()).containsExactly("frankenstein");
 
         verify(commons, never()).filesFor(any());
-        verify(judge, never()).choose(any(), any(), anyList());
     }
 
     @Test
     void anOutsideJudgeIsOfferedOnlyWhatPassesTheLicenceRule() {
-        properties.setApiJudge(false);
         when(commons.filesFor("Q150827"))
                 .thenReturn(List.of(
                         file("File:Poster 1931.jpg", "image/jpeg", true, "PD US"),
@@ -194,7 +173,6 @@ class CoverServiceTest {
 
     @Test
     void aFileFreeOnlyInTheUnitedStatesPassesWhenItsArtistDiedLongEnoughAgoAndNotOnTheAuthorsName() {
-        properties.setApiJudge(false);
         CommonsFile byBull = new CommonsFile(
                 "File:Plate 3.jpg",
                 "p",
@@ -243,7 +221,6 @@ class CoverServiceTest {
 
     @Test
     void aWorkTheCatalogueHasNoWikidataItemForIsLookedUpByTitleAndAuthor() {
-        properties.setApiJudge(false);
         when(works.findByWorkSlug("frankenstein")).thenReturn(List.of());
         when(commons.findWork("Frankenstein", "Mary Shelley")).thenReturn(Optional.of("Q150827"));
         when(commons.filesFor("Q150827"))
@@ -289,7 +266,6 @@ class CoverServiceTest {
         CoverCandidates offer = service.candidates("frankenstein");
         assertThat(offer.candidates()).hasSize(1);
         assertThat(offer.retryAfterSeconds()).isEqualTo(80);
-        assertThatThrownBy(() -> service.prepare("frankenstein")).isInstanceOf(WikimediaBusyException.class);
         verify(covers, never()).save(any());
     }
 

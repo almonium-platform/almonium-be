@@ -196,15 +196,6 @@ almo:
   prompt-words: 40
   history-size: 20
   daily-message-ceiling: 60
-  open-ai:
-    api-key: ${OPENAI_API_KEY}
-    # Chat and sense comparisons ask OpenAI's API themselves: somebody is
-    # waiting at a screen, and a plan's CLI takes seconds to start. Everything else that asks a model is the
-    # Studio's, on its plans. The model is the cheap line's current one (gpt-4.1-mini until 27 December 2026); a
-    # model named here needs its price in the list below.
-    model: ${ALMO_MODEL:gpt-6-luna}
-    reasoning-effort: ${ALMO_REASONING_EFFORT:low}
-
 # 12: the organisation side of OpenAI. The admin key reads the bill for the ops spend page; the price list turns our
 # own token ledger into dollars, since OpenAI publishes no pricing endpoint. Dollars per million tokens, keyed by the
 # alias we request; the dated snapshot OpenAI reports back (gpt-4.1-mini-2025-04-14) is priced under that alias. A
@@ -241,11 +232,3 @@ external.api:
     urban: ${RAPID_API_KEY}
     words: ${RAPID_API_KEY}
     wordnik: ${WORDNIK_KEY}
-
-# Cover art: period illustrations from Wikimedia Commons, filtered by a licence rule here and picked by a vision
-# model. The pick is made on the owner's plan by the studio (./plan-manage choose_covers) through /internal/covers. Setting
-# COVER_API_JUDGE=true makes this service ask OpenRouter itself each night instead, paid by the call.
-covers:
-  api-judge: ${COVER_API_JUDGE:false}
-  api-key: ${OPENROUTER_API_KEY:}
-  model: ${COVER_MODEL:anthropic/claude-sonnet-5.6}

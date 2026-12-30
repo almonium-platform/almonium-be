@@ -19,13 +19,13 @@ import com.almonium.card.core.model.entity.LearningItem;
 import com.almonium.card.core.repository.LearningItemRepository;
 import com.almonium.card.core.service.LearnerFinder;
 import com.almonium.config.properties.AlmoProperties;
-import com.almonium.learning.almo.client.OpenAiChatClient;
 import com.almonium.learning.almo.dto.AlmoChatDto;
 import com.almonium.learning.almo.dto.AlmoOpenerDto;
 import com.almonium.learning.almo.dto.AlmoReplyDto;
 import com.almonium.learning.almo.model.AlmoTurn;
 import com.almonium.learning.almo.repository.AlmoQueueRepository;
 import com.almonium.learning.almo.repository.AlmoTurnRepository;
+import com.almonium.learning.inference.InferenceClient;
 import com.almonium.learning.review.repository.ConfusionEdgeRepository;
 import com.almonium.learning.review.service.ReviewService;
 import com.almonium.subscription.service.EffectiveAccessService;
@@ -77,7 +77,7 @@ class AlmoChatServiceTest {
     AlmoStreamGateway stream;
 
     @Mock
-    OpenAiChatClient model;
+    InferenceClient model;
 
     @Mock
     ReviewService reviewService;
@@ -170,7 +170,7 @@ class AlmoChatServiceTest {
         AlmoReplyDto reply = service.reply(user, Language.DE, USER_MESSAGE);
 
         assertThat(reply).isEqualTo(new AlmoReplyDto("reply-1", false));
-        verify(model, never()).complete(any(), any());
+        verify(model, never()).complete(any(), any(), any(), any());
     }
 
     @Test
@@ -184,7 +184,7 @@ class AlmoChatServiceTest {
 
         assertThat(reply.ceilingReached()).isTrue();
         assertThat(reply.replyMessageId()).isNull();
-        verify(model, never()).complete(any(), any());
+        verify(model, never()).complete(any(), any(), any(), any());
         verify(stream, never()).typing(any(), eq(true));
     }
 
@@ -196,8 +196,8 @@ class AlmoChatServiceTest {
                         USER_MESSAGE,
                         user.getId().toString(),
                         "Ja, ich habe es geschafft. Michael besitzt die Sprache jetzt."));
-        when(model.complete(anyString(), anyList()))
-                .thenReturn(new OpenAiChatClient.Completion("""
+        when(model.complete(any(), any(), anyString(), anyList()))
+                .thenReturn(new InferenceClient.Completion("""
                         {"reply": "Fast. Besitzen ist für Dinge. Eine Sprache beherrscht man. Was hat dabei geholfen?",
                          "translation": "Almost. Owning is for things. A language is mastered. What helped?",
                          "reply_words": [{"entry": "dabei", "surface": "dabei"}],
@@ -212,9 +212,9 @@ class AlmoChatServiceTest {
 
         assertThat(reply).isEqualTo(new AlmoReplyDto("reply-9", false));
 
-        ArgumentCaptor<List<OpenAiChatClient.Turn>> history = ArgumentCaptor.forClass(List.class);
-        verify(model).complete(anyString(), history.capture());
-        assertThat(history.getValue()).extracting(OpenAiChatClient.Turn::role).containsExactly("assistant", "user");
+        ArgumentCaptor<List<InferenceClient.Turn>> history = ArgumentCaptor.forClass(List.class);
+        verify(model).complete(any(), any(), anyString(), history.capture());
+        assertThat(history.getValue()).extracting(InferenceClient.Turn::role).containsExactly("assistant", "user");
 
         ArgumentCaptor<Map<String, Object>> fields = ArgumentCaptor.forClass(Map.class);
         verify(stream).sendReply(anyString(), anyString(), fields.capture());
@@ -243,9 +243,27 @@ class AlmoChatServiceTest {
     }
 
     @Test
+    void neverCreditsTheLearnerForWordsThatOnlyAppearInTheReplyOrAnEarlierTurn() {
+        openThread(
+                message("m0", user.getId().toString(), "Das möchte ich mir vornehmen."),
+                message(USER_MESSAGE, user.getId().toString(), "Hallo"));
+        when(model.complete(any(), any(), anyString(), anyList()))
+                .thenReturn(new InferenceClient.Completion("""
+            {"reply":"Was willst du dir vornehmen?",
+             "learner_words":[{"entry":"sich vornehmen","surface":"vornehmen"}],
+             "reply_words":[{"entry":"besitzen","surface":"besitzen"}]}
+            """, "fallback", 30, 15));
+        when(stream.sendReply(anyString(), anyString(), any())).thenReturn("reply-10");
+        service.reply(user, Language.DE, USER_MESSAGE);
+        verify(stream, never()).annotateMessage(any(), any(), any());
+        verify(stream).sendReply(anyString(), anyString(), eq(Map.of()));
+        verify(reviewService, never()).recordProduction(any());
+    }
+
+    @Test
     void aModelThatCannotBeReachedStopsTheTypingIndicatorAndBuysNothing() {
         openThread(message(USER_MESSAGE, user.getId().toString(), "Hallo"));
-        when(model.complete(anyString(), anyList())).thenThrow(new ApiIntegrationException("down"));
+        when(model.complete(any(), any(), anyString(), anyList())).thenThrow(new ApiIntegrationException("down"));
 
         assertThatThrownBy(() -> service.reply(user, Language.DE, USER_MESSAGE))
                 .isInstanceOf(ApiIntegrationException.class);
@@ -262,7 +280,7 @@ class AlmoChatServiceTest {
         assertThatThrownBy(() -> service.reply(user, Language.DE, USER_MESSAGE))
                 .isInstanceOf(jakarta.persistence.EntityNotFoundException.class);
 
-        verify(model, never()).complete(any(), any());
+        verify(model, never()).complete(any(), any(), any(), any());
     }
 
     private void openThread(Message... messages) {

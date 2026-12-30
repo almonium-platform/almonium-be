@@ -7,9 +7,9 @@ import static org.mockito.Mockito.*;
 import com.almonium.analyzer.client.exception.ApiIntegrationException;
 import com.almonium.card.core.service.LearnerFinder;
 import com.almonium.config.PostgresContainer;
-import com.almonium.learning.almo.client.OpenAiChatClient;
 import com.almonium.learning.daily.repository.DailyReadStore;
 import com.almonium.learning.daily.service.*;
+import com.almonium.learning.inference.InferenceClient;
 import com.almonium.user.core.model.entity.User;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityNotFoundException;
@@ -58,10 +58,10 @@ class DailyReadTest {
     DailyReadStore store;
 
     @MockitoBean
-    OpenAiChatClient model;
+    InferenceClient model;
 
-    private OpenAiChatClient.Completion story() {
-        return new OpenAiChatClient.Completion("""
+    private InferenceClient.Completion story() {
+        return new InferenceClient.Completion("""
             {"title":"Last stop","interest":"Travel","paragraphs":["Scarce rain kept the bus moving.","We watched the train pass."]}
             """, "sample", 30, 45);
     }
@@ -77,13 +77,15 @@ class DailyReadTest {
            """).setParameter("john", JOHN).executeUpdate();
         assertThat(reads.shelf(john, EN, 0).today()).isNull();
         verifyNoInteractions(model);
-        when(model.complete(any(), any())).thenReturn(story());
+        when(model.complete(any(), any(), any(), any())).thenReturn(story());
         var issue = reads.create(john, EN, 0, true);
         assertThat(issue.passage().words()).containsExactlyInAnyOrder("scarce", "rain", "bus");
         assertThat(issue.passage().interest()).isEqualTo("Travel");
         assertThat(reads.create(john, EN, 0, false)).isEqualTo(issue);
         verify(model)
                 .complete(
+                        any(),
+                        any(),
                         contains("B1"),
                         argThat(input -> input.getFirst().content().contains("scarce")));
         assertThat(reads.history(john, EN, true, null).items()).isEmpty();
@@ -101,7 +103,8 @@ class DailyReadTest {
     @Test
     void malformedAnswerIsMeteredAndRetryUsesOnlyInterests() {
         var john = em.find(User.class, JOHN);
-        when(model.complete(any(), any())).thenReturn(new OpenAiChatClient.Completion("{}", "sample", 10, 2), story());
+        when(model.complete(any(), any(), any(), any()))
+                .thenReturn(new InferenceClient.Completion("{}", "sample", 10, 2), story());
         assertThatThrownBy(() -> reads.create(john, EN, 0, false)).isInstanceOf(ResponseStatusException.class);
         assertThat(reads.history(john, EN, false, null).items()).isEmpty();
         var result = reads.create(john, EN, 0, false);
@@ -119,7 +122,7 @@ class DailyReadTest {
                 .setParameter("john", JOHN)
                 .executeUpdate();
         var john = em.find(User.class, JOHN);
-        when(model.complete(any(), any())).thenReturn(story());
+        when(model.complete(any(), any(), any(), any())).thenReturn(story());
         var result = reads.create(john, EN, 0, true).passage();
         assertThat(result.interest()).isNull();
         assertThat(result.queueRequested()).isTrue();
@@ -131,8 +134,8 @@ class DailyReadTest {
     void providerOutageDoesNotSpendTheLastAttemptOrCreateAStory() {
         var john = em.find(User.class, JOHN);
         var rejected = new ApiIntegrationException("429 credit_balance_exhausted");
-        var invalid = new OpenAiChatClient.Completion("{}", "sample", 10, 2);
-        when(model.complete(any(), any()))
+        var invalid = new InferenceClient.Completion("{}", "sample", 10, 2);
+        when(model.complete(any(), any(), any(), any()))
                 .thenReturn(invalid, invalid)
                 .thenThrow(rejected, rejected)
                 .thenReturn(story());
