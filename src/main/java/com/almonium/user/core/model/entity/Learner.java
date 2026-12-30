@@ -122,10 +122,10 @@ public class Learner {
     }
 
     public Learner(User user, Language language, CEFR selfReportedLevel) {
+        this();
         this.user = user;
         this.language = language;
         this.selfReportedLevel = selfReportedLevel;
-        this.active = true;
     }
 
     /** The chosen variety, or the language's default when none was ever chosen; present for every supported language. */
