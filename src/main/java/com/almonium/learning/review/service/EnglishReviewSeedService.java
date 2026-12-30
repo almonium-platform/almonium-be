@@ -113,7 +113,12 @@ public class EnglishReviewSeedService {
                 events += group.size();
             }
         }
-        log.info("Operator {} seeded {} English items and {} reviews for {}", operatorId, added, events, userId);
+        log.info(
+                "Operator {} seeded {} English items and {} reviews for {}",
+                operatorId,
+                added,
+                events,
+                learner.getUser().getId());
         return new Result(added, words.size() - added, events);
     }
 
