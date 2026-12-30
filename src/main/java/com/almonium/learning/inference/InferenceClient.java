@@ -54,7 +54,7 @@ public class InferenceClient {
                 "low",
                 object(Map.of("exercises", array(object(Map.of("source", string(), "example", string())))))),
         FLUENCY_FEEDBACK(
-                "fast",
+                "balanced",
                 "low",
                 object(Map.of(
                         "natural",

@@ -103,12 +103,18 @@ public class FluencyService {
                 If example is given, coach imitation of its idiom and rhythm. Accept equivalent natural answers.
                 Give a brief specific note about what worked or what meaning was missed. Preserve intent and voice
                 in natural, the closest idiomatic version. Leave good writing unchanged, with empty fixes.
-                Mark up to six important errors or unnatural choices (article, collocation, word order, etc.).
+                Compare text to natural word by word. Cover every changed phrase (up to six) except punctuation.
+                Check articles, word choice, collocations and word order separately.
                 For each give a short kind, exact contiguous before copied from text, replacement after from natural
                 (empty for deletion), and one concrete reason why. Use non-overlapping spans in reading order.
                 Check each edit against natural. Never flag unchanged words. Explain changes in the target wording,
                 quoting the actual target phrases, even when explaining in another language.
                 For insertions include an adjacent word. Give casual and formal rewrites with why each sounds different.
+                Use distinct wording in each tone while keeping meaning. Include a specific phrase in each reason.
+                Check for regional prepositions, vocabulary and spelling in the original, including in correct phrases.
+                Preserve valid regional usage in natural. Never mark a dialect difference as an error or change it
+                to match the preferred target variety. Discuss such differences only in variety.
+                For example, English "at the weekend" suggests Britain, "on the weekend" suggests North America.
                 Only if text itself contains a distinctive regional clue, quote that exact clue in variety and explain
                 what it suggests and a regional alternative. Otherwise set variety null. Never assume the learner's
                 preference is evidence. Write note, kind and all why fields in the bridge language, concisely.

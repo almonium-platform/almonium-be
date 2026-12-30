@@ -68,6 +68,28 @@ class InferenceClientTest {
     }
 
     @Test
+    void requestsBalancedFeedbackWithRegionalEvidenceAndQuotedEdits() {
+        server.expect(requestTo(URL))
+                .andExpect(jsonPath("$.purpose").value("fluency_feedback"))
+                .andExpect(jsonPath("$.tier").value("balanced"))
+                .andExpect(jsonPath("$.schema.properties.variety.anyOf[0].properties.clue.type")
+                        .value("string"))
+                .andExpect(jsonPath("$.schema.properties.fixes.items.properties.before.type")
+                        .value("string"))
+                .andRespond(withSuccess("{\"id\":\"" + ID + "\"}", MediaType.APPLICATION_JSON));
+        server.expect(requestTo(URL + ID + "/")).andRespond(withSuccess("""
+                        {"status":"completed","model":"coach","text":"{}"}
+                        """, MediaType.APPLICATION_JSON));
+        var reply = client.complete(
+                InferenceClient.Job.FLUENCY_FEEDBACK,
+                "learner",
+                "Coach",
+                List.of(new InferenceClient.Turn("user", "At the weekend")));
+        assertThat(reply.model()).isEqualTo("coach");
+        server.verify();
+    }
+
+    @Test
     void rejectsTransportFailures() {
         server.expect(requestTo(URL)).andRespond(withServerError());
         assertThatThrownBy(this::ask).isInstanceOf(ApiIntegrationException.class);
