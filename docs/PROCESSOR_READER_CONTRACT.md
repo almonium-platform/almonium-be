@@ -465,3 +465,19 @@ Shelf rows (`BookDto`) carry `subjects`, the work's codes in the order sent,
 and an empty list for a work nobody has described and for a reader's own
 upload. The names a client shows for a group of codes are its own shelf names;
 the list's own headings stay EDItEUR's, and are not copied into the clients.
+
+## Switching reading levels
+
+The web and mobile readers use the aligned, same-language editions in the
+current source family. The original or translation is the base of its own
+adaptations. Changing level opens the selected edition as the primary text,
+so saves and progress belong to that edition. A translation companion remains
+a separate choice.
+
+For ordinary paragraphs and block quotes, both single and parallel HTML carry
+Studio’s shared alignment UUID in `data-group` when available. This identifies
+the passage across rewrites even if the sentences change. The switch keeps
+the chapter sequence and looks for that group. Without a match the reader
+uses the relative position in the same chapter. Paragraph counts and sentence
+indexes are not correspondence keys. A partial edition may lack the current
+chapter, in which case the reader stays in the current edition.

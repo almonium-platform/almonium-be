@@ -35,7 +35,7 @@ import tools.jackson.databind.JsonNode;
 @Service
 @RequiredArgsConstructor
 public class PublishedBookContentService {
-    private static final Pattern SENSE_ID =
+    private static final Pattern UUID_PATTERN =
             Pattern.compile("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}");
 
     private final RestTemplate restTemplate;
@@ -232,13 +232,7 @@ public class PublishedBookContentService {
             if ("heading".equals(blockType)) sceneBreak.forget();
             if (!("heading".equals(blockType) && blockText.equals(chapterTitle))) {
                 appendBlock(
-                        html,
-                        sceneBreak,
-                        "separator".equals(blockType) ? markOf(block) : blockType,
-                        blockText,
-                        block.path("notes"),
-                        block.path("sense_spans"),
-                        block.path("character_mentions"));
+                        html, sceneBreak, "separator".equals(blockType) ? markOf(block) : blockType, blockText, block);
             }
         }
         if (chapter >= 0) html.append("</section>");
@@ -344,21 +338,41 @@ public class PublishedBookContentService {
                 .append("</h2>");
     }
 
-    private void appendBlock(
-            StringBuilder html,
-            SceneBreak sceneBreak,
-            String type,
-            String text,
-            JsonNode notes,
-            JsonNode spans,
-            JsonNode characters) {
-        String rendered = textWithNotes(text, notes, spans, characters, 0, text.codePointCount(0, text.length()));
+    /** Studio carries this identifier across rewrites, including when sentence boundaries change. */
+    private static String groupAttribute(JsonNode block) {
+        String group = block.path("align_group").asString("");
+        return UUID_PATTERN.matcher(group).matches() ? " data-group=\"" + group + "\"" : "";
+    }
+
+    private void appendBlock(StringBuilder html, SceneBreak sceneBreak, String type, String text, JsonNode block) {
+        String rendered = textWithNotes(
+                text,
+                block.path("notes"),
+                block.path("sense_spans"),
+                block.path("character_mentions"),
+                0,
+                text.codePointCount(0, text.length()));
         if ("heading".equals(type)) html.append("<h3>").append(rendered).append("</h3>");
-        else if (SceneBreak.is(type)) sceneBreak.seen(type);
-        else if ("blockquote".equals(type))
-            sceneBreak.before(html).append("<blockquote>").append(rendered).append("</blockquote>");
-        else if (!"image".equals(type))
-            sceneBreak.before(html).append("<p>").append(rendered).append("</p>");
+        else appendBody(html, sceneBreak, type, rendered, block);
+    }
+
+    private void appendBody(StringBuilder html, SceneBreak sceneBreak, String type, String rendered, JsonNode block) {
+        if (SceneBreak.is(type)) {
+            sceneBreak.seen(type);
+            return;
+        }
+        if ("image".equals(type)) return;
+        String tag = "blockquote".equals(type) ? "blockquote" : "p";
+        sceneBreak
+                .before(html)
+                .append("<")
+                .append(tag)
+                .append(groupAttribute(block))
+                .append(">")
+                .append(rendered)
+                .append("</")
+                .append(tag)
+                .append(">");
     }
 
     /** Studio's two marks: a scene break, and the dotted line an author sets for a silence ({@code mark: "dots"}). */
@@ -429,11 +443,7 @@ public class PublishedBookContentService {
             if (!primaryText.equals(chapterTitle)) {
                 html.append("<h3>").append(segments).append("</h3>");
             }
-        } else if (SceneBreak.is(type)) sceneBreak.seen(type);
-        else if ("blockquote".equals(type))
-            sceneBreak.before(html).append("<blockquote>").append(segments).append("</blockquote>");
-        else if (!"image".equals(type))
-            sceneBreak.before(html).append("<p>").append(segments).append("</p>");
+        } else appendBody(html, sceneBreak, type, segments, block);
     }
 
     private String sentenceText(JsonNode block, String side, String text, JsonNode notes) {
@@ -491,7 +501,7 @@ public class PublishedBookContentService {
             if (from < cursor
                     || to <= from
                     || to > end
-                    || !SENSE_ID.matcher(key).matches()) continue;
+                    || !UUID_PATTERN.matcher(key).matches()) continue;
             // The pieces of one expression that other words come between share a number within the paragraph.
             int unit = span.path("unit").asInt(0);
             html.append(escapedText(codePointSlice(text, cursor, from)))

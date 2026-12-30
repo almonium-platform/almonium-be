@@ -254,6 +254,30 @@ class PublishedBookContentServiceTest {
     }
 
     @Test
+    void keepsOnlyValidParagraphGroupsInBothPresentations() {
+        String group = "01989f47-4c2a-7a10-9e5b-751983624a25";
+        JsonNode block = objectMapper.readTree("""
+                {"chapter":1,"chapter_title":"I","block_type":"paragraph","align_group":"%s",
+                 "text":"Hello","primary_text":"Hello","secondary_text":"Salut"}
+                """.formatted(group));
+        JsonNode invalid = objectMapper.readTree("""
+                {"chapter":1,"block_type":"blockquote","align_group":"bad' onclick='attack","text":"End"}
+                """);
+        when(restTemplate.getForObject(anyString(), eq(JsonNode[].class), any(Object[].class)))
+                .thenReturn(new JsonNode[] {block, invalid});
+        when(restTemplate.getForObject(anyString(), eq(JsonNode.class), any(Object[].class)))
+                .thenReturn(objectMapper.readTree("""
+                {"primary_language":"en","secondary_language":"fr","blocks":[%s]}
+                """.formatted(block)));
+        String tag = "<p data-group=\"" + group + "\">";
+        assertThat(new String(service.textFor("book-en"), StandardCharsets.UTF_8))
+                .contains(tag + "Hello</p><blockquote>End</blockquote>")
+                .doesNotContain("onclick");
+        assertThat(new String(service.parallelTextFor("book-en", "book-fr"), StandardCharsets.UTF_8))
+                .contains(tag + "<span");
+    }
+
+    @Test
     void drawsASceneBreakOnlyBetweenTwoPassagesOfText() throws Exception {
         JsonNode[] blocks = objectMapper.readValue("""
                 [{"chapter":1,"chapter_title":"I","block_type":"separator","text":""},
