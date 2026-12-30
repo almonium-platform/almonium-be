@@ -832,6 +832,11 @@ to Studio's signed sense classifications only for topic or function filters.
 New meanings appear under ordinary filters at publication and under those two
 filters after classification. See Studio's `docs/LEXICON_TOPICS.md`.
 
+The filter sheet sends the current rules to `POST /study-decks/{language}/count`.
+The dictionary's `deckCount` uses the same filter conditions as `deck` and
+returns distinct headwords as `words` and matching senses as `meanings`
+across the full result. A multiword expression counts as one headword.
+
 Practice shows an example, definition and available translation. Keeping a
 meaning creates a regular card with its sense key. Editing or deleting a filter
 never changes those cards. Shared word lists at `/decks` stay independent.

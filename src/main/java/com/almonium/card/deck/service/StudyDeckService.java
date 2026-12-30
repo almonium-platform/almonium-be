@@ -50,6 +50,12 @@ public class StudyDeckService {
         return new Library(catalogue, decks.list(learner.getId()), learner.isActive());
     }
 
+    public Dictionary.DeckCount count(User user, Language language, Filters filters) {
+        validate(filters.rules());
+        learners.findLearner(user, language);
+        return dictionary.deckCount(language.name().toLowerCase(Locale.ROOT), filters.rules());
+    }
+
     public Page search(User user, Language language, Search search) {
         validate(search.rules());
         var learner = learners.findLearner(user, language);

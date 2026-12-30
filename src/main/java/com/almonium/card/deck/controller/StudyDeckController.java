@@ -4,6 +4,7 @@ import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.auth.common.annotation.Auth;
 import com.almonium.card.deck.dto.StudyDecks.*;
 import com.almonium.card.deck.service.StudyDeckService;
+import com.almonium.learning.lexicon.door.Dictionary.DeckCount;
 import com.almonium.user.core.model.entity.User;
 import jakarta.validation.Valid;
 import java.util.UUID;
@@ -20,6 +21,11 @@ public class StudyDeckController {
     @GetMapping
     public Library list(@PathVariable Language language, @Auth User user) {
         return service.library(user, language);
+    }
+
+    @PostMapping("/count")
+    public DeckCount count(@PathVariable Language language, @Valid @RequestBody Filters filters, @Auth User user) {
+        return service.count(user, language, filters);
     }
 
     @PostMapping("/search")

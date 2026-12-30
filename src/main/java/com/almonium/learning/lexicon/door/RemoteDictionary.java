@@ -115,6 +115,11 @@ public class RemoteDictionary implements Dictionary {
     }
 
     @Override
+    public DeckCount deckCount(String language, Map<String, List<String>> rules) {
+        return ask("deckCount", language, rules);
+    }
+
+    @Override
     public DeckPage deck(String language, String fluent, Map<String, List<String>> rules, int offset, int limit) {
         return ask("deck", language, fluent, rules, offset, limit);
     }

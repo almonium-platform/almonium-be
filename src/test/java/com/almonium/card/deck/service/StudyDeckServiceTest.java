@@ -82,6 +82,20 @@ class StudyDeckServiceTest {
     }
 
     @Test
+    void countsOnlyValidFiltersForTheLearnersOwnLanguages() {
+        var filters = new Filters(food.rules());
+        assertThatThrownBy(() -> service.count(john, EN, new Filters(Map.of("level", List.of("A9")))))
+                .isInstanceOf(BadUserRequestActionException.class);
+        assertThatThrownBy(() -> service.count(john, DE, filters)).isInstanceOf(EntityNotFoundException.class);
+        verifyNoInteractions(dictionary);
+        var size = new Dictionary.DeckCount(7, 9);
+        when(dictionary.deckCount("fr", food.rules())).thenReturn(size);
+        assertThat(service.count(john, FR, filters)).isEqualTo(size);
+        verify(dictionary).deckCount("fr", food.rules());
+        verifyNoMoreInteractions(dictionary);
+    }
+
+    @Test
     void searchesOnlyKnownValuesAndReevaluatesOnOpen() {
         assertThatThrownBy(() -> service.create(john, EN, new Draft("Invalid", Map.of("topic", List.of("unknown")))))
                 .isInstanceOf(BadUserRequestActionException.class);

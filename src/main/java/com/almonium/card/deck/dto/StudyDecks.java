@@ -26,6 +26,8 @@ public final class StudyDecks {
             @NotBlank @Size(max = 80) String title,
             @NotEmpty Map<String, List<String>> rules) {}
 
+    public record Filters(@NotEmpty Map<String, List<String>> rules) {}
+
     public record Search(
             @NotEmpty Map<String, List<String>> rules,
             @NotNull Language fluent,
