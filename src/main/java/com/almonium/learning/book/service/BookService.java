@@ -9,6 +9,7 @@ import com.almonium.learning.book.dto.response.BookDetails;
 import com.almonium.learning.book.dto.response.BookDto;
 import com.almonium.learning.book.dto.response.BookLanguageVariant;
 import com.almonium.learning.book.dto.response.BookMiniDetails;
+import com.almonium.learning.book.dto.response.BookPassage;
 import com.almonium.learning.book.dto.response.BookText;
 import com.almonium.learning.book.dto.response.BookshelfViewDto;
 import com.almonium.learning.book.dto.response.ChapterVocabulary;
@@ -201,6 +202,15 @@ public class BookService {
 
     public BookText getPublicText(String editionSlug) {
         return bookTextCopies.textFor(getBookBySlug(editionSlug).getEditionSlug());
+    }
+
+    public BookPassage getPublicPassage(String editionSlug, int sequence, String text) {
+        if (sequence < 0 || text.isBlank() || text.codePointCount(0, text.length()) > 300) {
+            throw new BadUserRequestActionException("Choose a passage of at most 300 characters");
+        }
+        BookDetails book = getPublicBook(editionSlug);
+        String chapter = PassageSearch.chapterTitle(bookTextCopies.textFor(book.getEditionSlug()), sequence, text);
+        return new BookPassage(book, chapter, text);
     }
 
     public List<BookChapter> getPublicChapters(String editionSlug) {

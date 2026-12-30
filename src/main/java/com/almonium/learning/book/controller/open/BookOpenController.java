@@ -5,6 +5,7 @@ import com.almonium.learning.book.controller.BookTextResponse;
 import com.almonium.learning.book.controller.ShelfResponse;
 import com.almonium.learning.book.dto.response.BookChapter;
 import com.almonium.learning.book.dto.response.BookDetails;
+import com.almonium.learning.book.dto.response.BookPassage;
 import com.almonium.learning.book.dto.response.ChapterVocabulary;
 import com.almonium.learning.book.service.BookService;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -18,6 +19,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import tools.jackson.databind.ObjectMapper;
 
@@ -33,6 +35,12 @@ public class BookOpenController {
     @GetMapping("/{editionSlug}/chapters")
     public ResponseEntity<List<BookChapter>> getChapters(@PathVariable String editionSlug) {
         return ResponseEntity.ok(bookService.getPublicChapters(editionSlug));
+    }
+
+    @GetMapping("/{editionSlug}/chapters/{sequence}/passage")
+    public BookPassage getPassage(
+            @PathVariable String editionSlug, @PathVariable int sequence, @RequestParam String text) {
+        return bookService.getPublicPassage(editionSlug, sequence, text);
     }
 
     @GetMapping("/{editionSlug}/chapters/{sequence}/vocabulary")
