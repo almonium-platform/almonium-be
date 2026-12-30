@@ -3,15 +3,21 @@ package com.almonium.learning.book.service;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.anyCollection;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
+import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.learning.book.model.entity.Book;
+import com.almonium.learning.book.repository.BookRepository;
 import com.almonium.learning.catalog.dto.response.RankedWork;
 import com.almonium.learning.catalog.model.CatalogAuthor;
 import com.almonium.learning.catalog.model.entity.CatalogWork;
 import com.almonium.learning.catalog.repository.CatalogStore;
 import com.almonium.learning.catalog.repository.CatalogWorkRepository;
 import com.almonium.learning.rights.model.RightsStatus;
+import com.almonium.learning.rights.service.ReaderLocation;
+import com.almonium.learning.rights.service.ReadingRights;
+import com.almonium.learning.rights.service.WorkRightsService;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
@@ -25,6 +31,37 @@ class LibraryDirectoryTest {
     private final CatalogWorkRepository catalog = mock(CatalogWorkRepository.class);
     private final CatalogStore store = mock(CatalogStore.class);
     private final LibraryDirectory directory = new LibraryDirectory(null, null, catalog, store);
+
+    @Test
+    void authorShelfUsesOnlyVisibleTitlesAndSkipsSeriesLookups() {
+        var books = mock(BookRepository.class);
+        var rights = mock(WorkRightsService.class);
+        var location = mock(ReaderLocation.class);
+        when(location.country()).thenReturn("DE");
+        when(rights.readable("one", "DE")).thenReturn(true);
+        var original = book("one");
+        original.setTitle("The Story");
+        original.setLanguage(Language.EN);
+        original.setEditionType("original");
+        original.setAuthor("John");
+        var translated = book("one");
+        translated.setTitle("Le récit");
+        translated.setLanguage(Language.FR);
+        translated.setEditionType("human_translation");
+        translated.setAuthor("Jean");
+        var hidden = book("two");
+        hidden.setAuthor("Hidden");
+        when(books.findAll()).thenReturn(List.of(original, translated, translated, hidden));
+
+        var shelf = new LibraryDirectory(books, new ReadingRights(rights, location), catalog, store).visibleAuthors();
+
+        assertThat(shelf.authors()).extracting(LibraryDirectory.Author::name).containsExactly("John");
+        assertThat(shelf.titles())
+                .containsExactly(
+                        new LibraryDirectory.Title("one", "The Story", Language.EN, "original"),
+                        new LibraryDirectory.Title("one", "Le récit", Language.FR, "human_translation"));
+        verifyNoInteractions(store);
+    }
 
     @Test
     void profilesHaveUniqueAddressesAndLocalPortraits() throws java.io.IOException {

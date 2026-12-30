@@ -1,5 +1,6 @@
 package com.almonium.learning.book.controller.open;
 
+import com.almonium.learning.book.controller.ShelfResponse;
 import com.almonium.learning.book.service.AuthorProfiles;
 import com.almonium.learning.book.service.LibraryDirectory;
 import java.time.Duration;
@@ -14,12 +15,19 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import tools.jackson.databind.ObjectMapper;
 
 @RestController
 @RequestMapping("/public/library")
 @RequiredArgsConstructor
 public class LibraryOpenController {
     private final AuthorProfiles directory;
+    private final ObjectMapper mapper;
+
+    @GetMapping("/authors")
+    public ResponseEntity<byte[]> authors() {
+        return ShelfResponse.of(directory.authors(), mapper);
+    }
 
     @GetMapping
     public ResponseEntity<LibraryDirectory.Directory> index() {

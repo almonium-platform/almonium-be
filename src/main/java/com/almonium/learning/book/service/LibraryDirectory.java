@@ -1,5 +1,6 @@
 package com.almonium.learning.book.service;
 
+import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.learning.book.model.entity.Book;
 import com.almonium.learning.book.repository.BookRepository;
 import com.almonium.learning.catalog.model.CatalogAuthor;
@@ -58,6 +59,10 @@ public class LibraryDirectory {
     private record Sequence(String slug, String name, String order, List<Entry> entries) {}
 
     public record Directory(List<Author> authors, List<Series> series) {}
+
+    public record Title(String workSlug, String title, Language language, String editionType) {}
+
+    public record AuthorShelf(List<Author> authors, List<Title> titles) {}
 
     private final BookRepository books;
     private final ReadingRights rights;
@@ -128,11 +133,31 @@ public class LibraryDirectory {
         return build(rights.readable(books.findAll(), Book::getWorkSlug));
     }
 
+    /** The author filters need titles and languages, without loading the full public shelf or resolving series. */
+    @Transactional(readOnly = true)
+    public AuthorShelf visibleAuthors() {
+        var editions = rights.readable(books.findAll(), Book::getWorkSlug);
+        var works = byWork(editions);
+        if (works.isEmpty()) return new AuthorShelf(List.of(), List.of());
+        var titles = editions.stream()
+                .map(b -> new Title(b.getWorkSlug(), b.getTitle(), b.getLanguage(), b.getEditionType()))
+                .distinct()
+                .toList();
+        return new AuthorShelf(authors(works, catalog.findByWorkSlugIn(works.keySet())), titles);
+    }
+
+    private static Map<String, List<Book>> byWork(List<Book> editions) {
+        return editions.stream().collect(Collectors.groupingBy(Book::getWorkSlug, TreeMap::new, Collectors.toList()));
+    }
+
     Directory build(List<Book> editions) {
-        Map<String, List<Book>> works =
-                editions.stream().collect(Collectors.groupingBy(Book::getWorkSlug, TreeMap::new, Collectors.toList()));
+        var works = byWork(editions);
         if (works.isEmpty()) return new Directory(List.of(), List.of());
         List<CatalogWork> linked = catalog.findByWorkSlugIn(works.keySet());
+        return new Directory(authors(works, linked), series(works.keySet(), linked));
+    }
+
+    private List<Author> authors(Map<String, List<Book>> works, List<CatalogWork> linked) {
         Map<String, List<Author>> byWork = writers(works.keySet(), linked);
         Map<Author, List<String>> bibliography = new HashMap<>();
         works.forEach((slug, variants) -> {
@@ -173,7 +198,7 @@ public class LibraryDirectory {
                     titles));
         });
         authors.sort(Comparator.comparing(Author::slug));
-        return new Directory(authors, series(works.keySet(), linked));
+        return authors;
     }
 
     Map<String, List<Author>> writers(Set<String> slugs) {

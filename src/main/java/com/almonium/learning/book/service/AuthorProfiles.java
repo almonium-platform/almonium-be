@@ -5,6 +5,7 @@ import com.almonium.learning.book.repository.AuthorStore;
 import com.almonium.learning.book.repository.AuthorStore.Profile;
 import com.almonium.learning.book.repository.BookRepository;
 import com.almonium.learning.book.service.LibraryDirectory.Author;
+import com.almonium.learning.book.service.LibraryDirectory.AuthorShelf;
 import com.almonium.learning.book.service.LibraryDirectory.Directory;
 import com.almonium.learning.rights.model.entity.WorkRightsBlock;
 import com.almonium.learning.rights.service.WorkRightsService;
@@ -26,13 +27,20 @@ public class AuthorProfiles {
 
     public Directory visible() {
         Directory visible = directory.visible();
+        return new Directory(enrich(visible.authors()), visible.series());
+    }
+
+    public AuthorShelf authors() {
+        AuthorShelf shelf = directory.visibleAuthors();
+        return new AuthorShelf(enrich(shelf.authors()), shelf.titles());
+    }
+
+    private List<Author> enrich(List<Author> authors) {
         Map<String, Profile> profiles =
                 store.profiles().stream().collect(Collectors.toMap(Profile::person, Function.identity()));
-        return new Directory(
-                visible.authors().stream()
-                        .map(a -> enrich(a, profiles.get(a.wikidataId())))
-                        .toList(),
-                visible.series());
+        return authors.stream()
+                .map(a -> enrich(a, profiles.get(a.wikidataId())))
+                .toList();
     }
 
     static Author enrich(Author author, Profile profile) {

@@ -696,6 +696,10 @@ publication rule, and it needs a legal check before launch.
 
 GET `/public/library` lists authors and series with work slugs in the reader's
 country. Join them to `/public/books` by workSlug, keeping the local byline.
+The Authors page uses `GET /public/library/authors` for the same profiles and
+a compact list of distinct titles with work slug, language and edition type.
+Both lists come from one country-filtered set of editions. It skips series
+and lets the page search and filter without downloading the whole shelf.
 The books sitemap uses the same grouping with its usual worldwide exclusions
 and lists `/authors` and `/series` (the shelves of all authors and all series),
 `/works/authors/{slug}` and `/works/series/{slug}` once each.
