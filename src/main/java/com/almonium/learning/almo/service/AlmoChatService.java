@@ -9,6 +9,7 @@ import com.almonium.card.core.service.LearnerFinder;
 import com.almonium.config.properties.AlmoProperties;
 import com.almonium.learning.almo.dto.AlmoChatDto;
 import com.almonium.learning.almo.dto.AlmoReplyDto;
+import com.almonium.learning.almo.model.AlmoPreferences;
 import com.almonium.learning.almo.model.AlmoTurn;
 import com.almonium.learning.almo.repository.AlmoQueueRepository;
 import com.almonium.learning.almo.repository.AlmoTurnRepository;
@@ -34,6 +35,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 
@@ -68,6 +70,17 @@ public class AlmoChatService {
     ReviewService reviewService;
     AlmoProperties properties;
     ObjectMapper objectMapper;
+
+    public AlmoPreferences preferences(User user, Language language) {
+        return learnerFinder.findActiveLearner(user, language).getAlmoPreferences();
+    }
+
+    @Transactional
+    public AlmoPreferences savePreferences(User user, Language language, AlmoPreferences preferences) {
+        var learner = learnerFinder.findActiveLearner(user, language);
+        learner.setAlmoPreferences(preferences);
+        return preferences;
+    }
 
     /**
      * One channel per active target language, created on demand and idempotent, so a client asks on every load and a
@@ -152,7 +165,7 @@ public class AlmoChatService {
                 completion = model.complete(
                         InferenceClient.Job.ALMO_CHAT,
                         userMessageId,
-                        prompts.system(language, learner.getSelfReportedLevel()),
+                        prompts.system(language, learner.getSelfReportedLevel(), learner.getAlmoPreferences()),
                         history);
                 draft = parse(completion.content(), learnerText, queue, confusions, fallback);
             }

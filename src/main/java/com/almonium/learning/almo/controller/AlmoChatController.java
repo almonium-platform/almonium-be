@@ -8,6 +8,7 @@ import com.almonium.learning.almo.dto.AlmoAllowanceDto;
 import com.almonium.learning.almo.dto.AlmoChatDto;
 import com.almonium.learning.almo.dto.AlmoReplyDto;
 import com.almonium.learning.almo.dto.AlmoReplyRequest;
+import com.almonium.learning.almo.model.AlmoPreferences;
 import com.almonium.learning.almo.service.AlmoAllowanceService;
 import com.almonium.learning.almo.service.AlmoChatService;
 import com.almonium.user.core.model.entity.User;
@@ -20,6 +21,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -40,6 +42,17 @@ public class AlmoChatController {
     @GetMapping("/allowance")
     public AlmoAllowanceDto allowance(@Auth User user) {
         return allowances.current(user);
+    }
+
+    @GetMapping("/{language}/preferences")
+    public AlmoPreferences preferences(@Auth User user, @PathVariable Language language) {
+        return almoChatService.preferences(user, language);
+    }
+
+    @PutMapping("/{language}/preferences")
+    public AlmoPreferences savePreferences(
+            @Auth User user, @PathVariable Language language, @Valid @RequestBody AlmoPreferences preferences) {
+        return almoChatService.savePreferences(user, language, preferences);
     }
 
     /** One channel per active target language for any signed-in learner. Safe to call on every load. */

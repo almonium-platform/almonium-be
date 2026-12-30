@@ -5,9 +5,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.*;
 
+import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.card.core.service.LearnerFinder;
 import com.almonium.config.PostgresContainer;
 import com.almonium.config.properties.AlmoProperties;
+import com.almonium.learning.almo.model.AlmoPreferences;
 import com.almonium.learning.almo.repository.AlmoTurnRepository;
 import com.almonium.learning.inference.InferenceClient;
 import com.almonium.learning.review.service.ReviewService;
@@ -86,6 +88,32 @@ class AlmoReplyIntegrationTest {
     AlmoAllowanceService allowances;
 
     @Test
+    void settingsBelongToOneActiveLearnerAndSpendNoReplies() {
+        var user = User.builder()
+                .id(UUID.fromString("01956ce2-34fa-71f2-97b1-dacd41dbaf90"))
+                .build();
+        jdbc.update(
+                "insert into learner(id,user_id,language,self_reported_level,active,created_at) values(gen_random_uuid(),?,'DE','A2',true,now())",
+                user.getId());
+        var preferences = new AlmoPreferences(
+                AlmoPreferences.Personality.PLAYFUL,
+                AlmoPreferences.Corrections.OFTEN,
+                AlmoPreferences.ReplyLength.BRIEF);
+        assertThat(chats.preferences(user, EN)).isEqualTo(AlmoPreferences.DEFAULT);
+        chats.savePreferences(user, EN, preferences);
+        assertThat(chats.preferences(user, EN)).isEqualTo(preferences);
+        assertThat(chats.preferences(user, Language.DE)).isEqualTo(AlmoPreferences.DEFAULT);
+        assertThatThrownBy(() -> chats.savePreferences(
+                        User.builder().id(UUID.randomUUID()).build(), EN, preferences))
+                .isInstanceOf(jakarta.persistence.EntityNotFoundException.class);
+        jdbc.update("update learner set active=false where user_id=? and language='DE'", user.getId());
+        assertThatThrownBy(() -> chats.savePreferences(user, Language.DE, preferences))
+                .isInstanceOf(com.almonium.user.core.exception.BadUserRequestActionException.class);
+        assertThat(turns.recent(user.getId())).isEmpty();
+        verifyNoInteractions(model, stream);
+    }
+
+    @Test
     void freeAccountSharesTenRepliesAcrossLanguagesAndRecoversOneAtATime() {
         UUID owner = UUID.fromString("01956ce2-34fa-71f2-97b1-dacd41dbaf90");
         var user = User.builder().id(owner).build();
@@ -140,6 +168,13 @@ class AlmoReplyIntegrationTest {
         var user = User.builder()
                 .id(UUID.fromString("01956ce2-34fa-71f2-97b1-dacd41dbaf90"))
                 .build();
+        chats.savePreferences(
+                user,
+                EN,
+                new AlmoPreferences(
+                        AlmoPreferences.Personality.PLAYFUL,
+                        AlmoPreferences.Corrections.OFTEN,
+                        AlmoPreferences.ReplyLength.BRIEF));
         seedReplies(user.getId(), 9);
         when(stream.channelId(user.getId(), EN)).thenReturn("conversation");
         when(stream.almoUserId()).thenReturn("almo");
@@ -156,7 +191,9 @@ class AlmoReplyIntegrationTest {
                 .thenAnswer(call -> {
                     assertThat(TransactionSynchronizationManager.isActualTransactionActive())
                             .isFalse();
-                    assertThat(call.<String>getArgument(2)).doesNotContain("scarce", "locomotive");
+                    assertThat(call.<String>getArgument(2))
+                            .contains("gentle humour", "one useful correction", "one short sentence")
+                            .doesNotContain("scarce", "locomotive");
                     var vocabulary =
                             call.<List<InferenceClient.Turn>>getArgument(3).getFirst();
                     assertThat(vocabulary.role()).isEqualTo("vocabulary");

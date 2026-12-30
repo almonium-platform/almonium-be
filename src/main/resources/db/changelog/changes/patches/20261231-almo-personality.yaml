@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261231-almo-personality
+      author: almonium
+      changes:
+        - sql:
+            sql: |
+              alter table learner
+                add column almo_personality varchar(16) not null default 'FRIENDLY',
+                add column almo_corrections varchar(16) not null default 'AS_NEEDED',
+                add column almo_length varchar(16) not null default 'REGULAR';
