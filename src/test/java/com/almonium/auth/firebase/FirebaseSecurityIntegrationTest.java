@@ -35,6 +35,8 @@ import com.almonium.learning.daily.service.DailyReadService;
 import com.almonium.learning.encounter.controller.EncounterController;
 import com.almonium.learning.encounter.dto.Encounter;
 import com.almonium.learning.encounter.service.EncounterService;
+import com.almonium.learning.fluency.FluencyController;
+import com.almonium.learning.fluency.FluencyService;
 import com.almonium.learning.review.controller.OperationsReviewController;
 import com.almonium.learning.review.service.EnglishReviewSeedService;
 import com.almonium.user.core.factory.UserRegistrationService;
@@ -69,6 +71,7 @@ import org.springframework.test.web.servlet.MvcResult;
             BookController.class,
             EncounterController.class,
             DailyReadController.class,
+            FluencyController.class,
             OperationsReviewController.class
         })
 @Import({
@@ -117,6 +120,32 @@ class FirebaseSecurityIntegrationTest {
 
     @MockitoBean
     DailyReadService dailyReads;
+
+    @MockitoBean
+    FluencyService trainer;
+
+    @Test
+    void fluencyRequiresMemberAuthenticationAndBoundsLearnerText() throws Exception {
+        var url = "/fluency/EN/prompts?bridge=UK";
+        var cookie = new Cookie(COOKIE_NAME, SESSION_COOKIE);
+        mockMvc.perform(post(url).with(csrf())).andExpect(status().isUnauthorized());
+        stubSuccessfulBearerAuthentication(Instant.now());
+        when(firebaseAuthGateway.verifySessionCookie(SESSION_COOKIE, false)).thenReturn(identity(Instant.now()));
+        when(userRepository.findById(user.getId())).thenReturn(Optional.of(user));
+        mockMvc.perform(post(url).cookie(cookie)).andExpect(status().isForbidden());
+        mockMvc.perform(post(url).cookie(cookie).with(csrf())).andExpect(status().isOk());
+        verify(trainer).prompts(eq(user), any(), any());
+        for (var text : List.of(" ", "x".repeat(401), "Hello")) {
+            mockMvc.perform(post("/fluency/EN/feedback")
+                            .header(HttpHeaders.AUTHORIZATION, "Bearer " + ID_TOKEN)
+                            .contentType("application/json")
+                            .content("""
+                    {"bridge":"UK","text":"%s"}
+                    """.formatted(text)))
+                    .andExpect(text.equals("Hello") ? status().isOk() : status().isBadRequest());
+        }
+        verify(trainer).feedback(eq(user), any(), any());
+    }
 
     @Test
     void dailyReadNeedsACookieAndCsrfOrANativeToken() throws Exception {

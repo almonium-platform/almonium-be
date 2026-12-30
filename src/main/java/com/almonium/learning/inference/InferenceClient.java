@@ -49,6 +49,26 @@ public class InferenceClient {
                 "fast",
                 "low",
                 object(Map.of("title", string(), "interest", nullable(string()), "paragraphs", array(string())))),
+        FLUENCY_PROMPTS(
+                "fast",
+                "low",
+                object(Map.of("exercises", array(object(Map.of("source", string(), "example", string())))))),
+        FLUENCY_FEEDBACK(
+                "fast",
+                "low",
+                object(Map.of(
+                        "natural",
+                        string(),
+                        "note",
+                        string(),
+                        "fixes",
+                        array(object(Map.of("kind", string(), "before", string(), "after", string(), "why", string()))),
+                        "casual",
+                        tone(),
+                        "formal",
+                        tone(),
+                        "variety",
+                        nullable(object(Map.of("clue", string(), "why", string())))))),
         SENSE_COMPARISON("balanced", "low", object(Map.of("summary", string()))),
         ALMO_CHAT(
                 "fast",
@@ -95,6 +115,10 @@ public class InferenceClient {
 
         private static Map<String, Object> array(Map<String, Object> item) {
             return Map.of("type", "array", "items", item);
+        }
+
+        private static Map<String, Object> tone() {
+            return object(Map.of("text", string(), "why", string()));
         }
 
         private static Map<String, Object> words() {
