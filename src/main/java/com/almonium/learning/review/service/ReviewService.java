@@ -126,6 +126,11 @@ public class ReviewService {
         Instant now = Instant.now();
         List<LearningItem> due =
                 learningItemRepository.findTop10ByOwnerAndLeechFalseAndDueAtLessThanEqualOrderByDueAtAsc(learner, now);
+        long backlog = learningItemRepository.countByOwnerAndLeechFalseAndDueAtLessThanEqual(learner, now);
+        return openSession(user, language, due, now, Math.toIntExact(backlog));
+    }
+
+    ReviewSessionResponse openSession(User user, Language language, List<LearningItem> due, Instant now, int backlog) {
         ReviewSession session = sessionRepository.save(ReviewSession.builder()
                 .owner(user)
                 .language(language)
@@ -141,12 +146,16 @@ public class ReviewService {
                     .build());
             responses.add(toReviewItem(item));
         }
-        long backlog = learningItemRepository.countByOwnerAndLeechFalseAndDueAtLessThanEqual(learner, now);
-        return new ReviewSessionResponse(session.getId(), Math.toIntExact(backlog), responses);
+        return new ReviewSessionResponse(session.getId(), backlog, responses);
     }
 
     @Transactional
     public ReviewAnswerResponse answer(User user, UUID sessionId, UUID itemId, ReviewAnswerRequest request) {
+        return answerAt(user, sessionId, itemId, request, Instant.now());
+    }
+
+    ReviewAnswerResponse answerAt(
+            User user, UUID sessionId, UUID itemId, ReviewAnswerRequest request, Instant reviewedAt) {
         ReviewSession session = ownedSession(user, sessionId);
         ReviewSessionItem sessionItem = sessionItemRepository
                 .findBySessionIdAndLearningItemId(sessionId, itemId)
@@ -176,7 +185,6 @@ public class ReviewService {
                     case INCORRECT, CONFUSED, TYPO_CORRECTION -> Rating.AGAIN;
                 };
 
-        Instant reviewedAt = Instant.now();
         Card before = fsrsCard(item);
         String beforeJson = before.toJson();
         Instant dueBefore = item.getDueAt();
