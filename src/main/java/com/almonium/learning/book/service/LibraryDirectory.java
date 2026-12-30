@@ -130,13 +130,13 @@ public class LibraryDirectory {
 
     @Transactional(readOnly = true)
     public Directory visible() {
-        return build(rights.readable(books.findAll(), Book::getWorkSlug));
+        return build(rights.readable(books.findShelfBy(), Book::getWorkSlug));
     }
 
     /** The author filters need titles and languages, without loading the full public shelf or resolving series. */
     @Transactional(readOnly = true)
     public AuthorShelf visibleAuthors() {
-        var editions = rights.readable(books.findAll(), Book::getWorkSlug);
+        var editions = rights.readable(books.findShelfBy(), Book::getWorkSlug);
         var works = byWork(editions);
         if (works.isEmpty()) return new AuthorShelf(List.of(), List.of());
         var titles = editions.stream()

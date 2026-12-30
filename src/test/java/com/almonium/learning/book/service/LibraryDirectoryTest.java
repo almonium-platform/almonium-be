@@ -51,7 +51,7 @@ class LibraryDirectoryTest {
         translated.setAuthor("Jean");
         var hidden = book("two");
         hidden.setAuthor("Hidden");
-        when(books.findAll()).thenReturn(List.of(original, translated, translated, hidden));
+        when(books.findShelfBy()).thenReturn(List.of(original, translated, translated, hidden));
 
         var shelf = new LibraryDirectory(books, new ReadingRights(rights, location), catalog, store).visibleAuthors();
 

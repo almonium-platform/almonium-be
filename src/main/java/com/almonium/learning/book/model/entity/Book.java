@@ -13,6 +13,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.NamedEntityGraph;
 import java.time.Instant;
 import java.util.UUID;
 import lombok.AllArgsConstructor;
@@ -28,6 +29,8 @@ import org.hibernate.dialect.type.PostgreSQLEnumJdbcType;
 import org.hibernate.type.SqlTypes;
 
 @Entity
+// Shelves use the edition's own fields. A fetch graph with no associations skips the eager originalBook lookup.
+@NamedEntityGraph(name = "Book.shelf")
 // A withdrawn book is invisible to every catalogue and reader query, including
 // the language-variant subselects, but its row stays: learner progress,
 // favourites and translation orders reference it and must survive a takedown.

@@ -67,7 +67,7 @@ public class BookService {
     BookSubjectsService subjects;
 
     public List<BookDto> getBooks() {
-        return publicShelf(bookRepository.findAll());
+        return publicShelf(bookRepository.findShelfBy());
     }
 
     public List<BookDto> getBooksInLanguage(Language language) {

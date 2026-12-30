@@ -41,6 +41,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Stream;
+import org.hibernate.SessionFactory;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
@@ -67,6 +68,37 @@ class BookEditionRepositoryTest {
 
     @Autowired
     EntityManager entityManager;
+
+    @Test
+    void eachShelfReadsItsEditionsInOneQueryEvenWhenTheirSourcesAreElsewhere() {
+        Book original = edition("original", Language.EN, CEFR.C1, null);
+        Book translated = edition("translated", Language.FR, CEFR.C1, original);
+        edition("adapted", Language.FR, CEFR.B1, translated);
+        var stats = entityManager
+                .getEntityManagerFactory()
+                .unwrap(SessionFactory.class)
+                .getStatistics();
+        boolean enabled = stats.isStatisticsEnabled();
+        stats.setStatisticsEnabled(true);
+        try {
+            entityManager.clear();
+            long before = stats.getPrepareStatementCount();
+            assertThat(books.findByLanguage(Language.FR)).hasSize(2);
+            assertThat(stats.getPrepareStatementCount() - before).isOne();
+
+            entityManager.clear();
+            before = stats.getPrepareStatementCount();
+            assertThat(books.findByEditionSlugIn(List.of("adapted"))).hasSize(1);
+            assertThat(stats.getPrepareStatementCount() - before).isOne();
+
+            entityManager.clear();
+            before = stats.getPrepareStatementCount();
+            assertThat(books.findShelfBy()).hasSize(3);
+            assertThat(stats.getPrepareStatementCount() - before).isOne();
+        } finally {
+            stats.setStatisticsEnabled(enabled);
+        }
+    }
 
     @Test
     void sameAuthorRecommendationsStillFindTheOriginalByItsCatalogueName() {

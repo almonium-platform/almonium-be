@@ -9,6 +9,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -17,6 +18,10 @@ import org.springframework.transaction.annotation.Transactional;
 public interface BookRepository extends JpaRepository<Book, UUID> {
     Optional<Book> findByEditionSlug(String editionSlug);
 
+    @EntityGraph("Book.shelf")
+    List<Book> findShelfBy();
+
+    @EntityGraph("Book.shelf")
     List<Book> findByEditionSlugIn(List<String> editionSlugs);
 
     boolean existsByEditionSlug(String editionSlug);
@@ -26,6 +31,7 @@ public interface BookRepository extends JpaRepository<Book, UUID> {
     @Query(value = "select * from book where edition_slug = :editionSlug", nativeQuery = true)
     Optional<Book> findAnyByEditionSlug(String editionSlug);
 
+    @EntityGraph("Book.shelf")
     List<Book> findByLanguage(Language language);
 
     record Byline(UUID id, String workSlug, Language language, Language originalLanguage, String author) {}
