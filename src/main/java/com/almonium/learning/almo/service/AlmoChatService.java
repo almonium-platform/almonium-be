@@ -194,16 +194,16 @@ public class AlmoChatService {
         boolean found = false;
         for (Message message : messages) {
             String text = message.getText();
+            var author = message.getUser();
             if (text != null && !text.isBlank()) {
-                var author = message.getUser();
                 boolean fromAlmo = author != null && stream.almoUserId().equals(author.getId());
                 turns.add(new InferenceClient.Turn(fromAlmo ? ASSISTANT : LEARNER, text.trim()));
             }
             if (userMessageId.equals(message.getId())) {
                 found = text != null
                         && !text.isBlank()
-                        && message.getUser() != null
-                        && sender.toString().equals(message.getUser().getId());
+                        && author != null
+                        && sender.toString().equals(author.getId());
                 break;
             }
         }
