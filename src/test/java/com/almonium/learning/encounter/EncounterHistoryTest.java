@@ -67,6 +67,21 @@ class EncounterHistoryTest {
     }
 
     @Test
+    void almoLookupsRememberTheSentenceWithoutCreatingABookVisit() {
+        encounters.record(
+                JOHN,
+                new Observation(EN, ALMO, INSPECTED, List.of("journey"), "How was the journey?", null, null, null));
+        var event = encounters.history(JOHN, EN, "journey", 0).events().getFirst();
+        assertThat(event.source()).isEqualTo("ALMO");
+        assertThat(event.context()).isEqualTo("How was the journey?");
+        assertThat(event.bookTitle()).isNull();
+        assertThatThrownBy(() -> encounters.record(
+                        JOHN,
+                        new Observation(EN, ALMO, DISPLAYED, List.of("journey"), null, null, null, UUID.randomUUID())))
+                .isInstanceOf(BadUserRequestActionException.class);
+    }
+
+    @Test
     void joinsReviewEvidenceWithoutGradingExposuresOrRecordingUnownedWords() {
         seed.seed(JOHN, JANE);
         em.flush();

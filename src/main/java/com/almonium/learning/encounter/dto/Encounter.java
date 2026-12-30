@@ -11,7 +11,8 @@ public final class Encounter {
 
     public enum Source {
         DISCOVER,
-        READER
+        READER,
+        ALMO
     }
 
     public enum Kind {
