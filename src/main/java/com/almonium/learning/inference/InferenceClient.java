@@ -55,7 +55,7 @@ public class InferenceClient {
                 "low",
                 object(Map.of("exercises", array(object(Map.of("source", string(), "example", string())))))),
         FLUENCY_FEEDBACK(
-                "balanced",
+                "fast",
                 "low",
                 object(Map.of(
                         "natural",
@@ -165,7 +165,11 @@ public class InferenceClient {
             if (queued == null) throw unavailable();
             UUID id = UUID.fromString(queued.path("id").asString(""));
             while (System.nanoTime() - start < WAIT.toNanos()) {
-                Thread.sleep(350);
+                // Catch the first correction promptly without polling faster for an entire slow turn.
+                boolean firstCorrection = job == Job.FLUENCY_FEEDBACK
+                        && lastDraft == null
+                        && System.nanoTime() - start < Duration.ofSeconds(3).toNanos();
+                Thread.sleep(firstCorrection ? 120 : 350);
                 var answer = http.exchange(
                                 endpoint + id + "/", HttpMethod.GET, new HttpEntity<>(headers), JsonNode.class)
                         .getBody();

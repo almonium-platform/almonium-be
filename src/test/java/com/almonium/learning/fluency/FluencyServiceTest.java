@@ -100,6 +100,24 @@ class FluencyServiceTest {
     }
 
     @Test
+    void namesTheExplanationLanguageAndDropsOnlyTheMalformedEdit() {
+        answer("""
+            {"natural":"I took a photo.","note":"Добре","fixes":[
+            {"kind":"Артикль","before":"","after":"a","why":"Артикль"},
+            {"kind":"Дієслово","before":"made","after":"took","why":"Сполучення слів"}],
+            "casual":{"text":"I got a shot.","why":"Коротше"},"formal":{"text":"I took a photograph.","why":"Повне слово"}}
+            """);
+        var result = trainer.feedback(user, Language.EN, attempt);
+        assertThat(result.fixes()).extracting(FluencyService.Fix::before).containsExactly("made");
+        verify(model)
+                .complete(
+                        eq(InferenceClient.Job.FLUENCY_FEEDBACK),
+                        any(),
+                        argThat(prompt -> prompt.contains("Ukrainian (UK)")),
+                        any());
+    }
+
+    @Test
     void checksQuotedSpansAndRequiredFields() {
         String reply = """
             {"natural":"I took a photo.","note":"One change","fixes":[{"kind":"Verb","before":"made","after":"took","why":"Collocation"}],

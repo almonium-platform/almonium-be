@@ -25,6 +25,7 @@ import java.time.Instant;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.UUID;
 import java.util.function.Consumer;
@@ -80,7 +81,7 @@ public class FluencyService {
     public record Feedback(
             @NotBlank String natural,
             @NotBlank(groups = Complete.class) String note,
-            @NotNull @Size(max = 6) List<@Valid @NotNull Fix> fixes,
+            @NotNull @Size(max = 6) List<@NotNull Fix> fixes,
             @Valid @NotNull(groups = Complete.class) Tone casual,
             @Valid @NotNull(groups = Complete.class) Tone formal,
             @Valid Variety variety) {}
@@ -135,8 +136,10 @@ public class FluencyService {
                 For example, English "at the weekend" suggests Britain, "on the weekend" suggests North America.
                 Only if text itself contains a distinctive regional clue, quote that exact clue in variety and explain
                 what it suggests and a regional alternative. Otherwise set variety null. Never assume the learner's
-                preference is evidence. Write note, kind and all why fields in the bridge language, concisely.
-                """;
+                preference is evidence. Return compact JSON. Never leave before empty, even for insertions.
+                """ + "Write note, kind and every why ONLY in "
+                + Locale.forLanguageTag(attempt.bridge().name()).getDisplayLanguage(Locale.ENGLISH)
+                + " (" + attempt.bridge() + "), concisely. Keep quoted target phrases intact.";
         var history = List.of(new Turn("user", json.writeValueAsString(attempt)));
         var salt = user.getId().toString();
         var answer = preview == null
@@ -156,11 +159,12 @@ public class FluencyService {
         if (validator.validate(draft).isEmpty()) preview.accept(checked(attempt, draft));
     }
 
-    private static Feedback checked(Attempt attempt, Feedback result) {
+    private Feedback checked(Attempt attempt, Feedback result) {
         // Keep the useful answer even if a model invents a quote or offers an unchanged phrase as a fix.
         int cursor = 0;
         List<Fix> fixes = new ArrayList<>();
         for (Fix fix : result.fixes()) {
+            if (!validator.validate(fix).isEmpty()) continue;
             int start = attempt.text().indexOf(fix.before(), cursor);
             if (start < 0
                     || fix.before().strip().equals(fix.after().strip())

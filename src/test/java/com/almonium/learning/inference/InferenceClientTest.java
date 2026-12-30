@@ -69,10 +69,10 @@ class InferenceClientTest {
     }
 
     @Test
-    void requestsBalancedFeedbackWithRegionalEvidenceAndQuotedEdits() {
+    void requestsFastFeedbackWithRegionalEvidenceAndQuotedEdits() {
         server.expect(requestTo(URL))
                 .andExpect(jsonPath("$.purpose").value("fluency_feedback"))
-                .andExpect(jsonPath("$.tier").value("balanced"))
+                .andExpect(jsonPath("$.tier").value("fast"))
                 .andExpect(jsonPath("$.schema.properties.variety.anyOf[0].properties.clue.type")
                         .value("string"))
                 .andExpect(jsonPath("$.schema.properties.fixes.items.properties.before.type")
