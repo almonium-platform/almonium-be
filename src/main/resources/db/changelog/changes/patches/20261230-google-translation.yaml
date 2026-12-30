@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261230-google-translation
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              alter table passage_translation
+                add column requested_by uuid references user_core(id) on delete set null,
+                add column character_count integer;
+              create index passage_translation_member on passage_translation(requested_by, started_at);

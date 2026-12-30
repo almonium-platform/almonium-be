@@ -209,6 +209,13 @@ docker build -t almonium-be:local .
 | Library | `LIBRARY_READER_SECRET`, `ALMONIUM_STUDIO_URL`, `ALMONIUM_STUDIO_PUBLISHER_SECRET` | Read the production library and keep private imports on the local Studio. See “The library”. |
 | Dictionary | `LEXICON_URL`, `LEXICON_SECRET`, `LEXICON_PUBLIC_URL` | The dictionary service's API base, what signs the questions to it (the publisher secret when unset), and the base as a browser reaches it when that differs; see "The dictionary". |
 
+Discover translates passages via Cloud Translation v3 in the service account’s own
+project (`almonium-dev` or `almonium`). Both have `translate.googleapis.com` enabled.
+The project role `discoverTranslation` grants the Firebase service account only
+`cloudtranslate.generalModels.predict` for this feature. We use the global Translation
+LLM and fall back to Google NMT if Google rejects the language pair. Public cache
+lookups never call Google. The OpenAI spend report excludes these character-based calls.
+
 Google/Firebase clients are initialized eagerly, so
 `GOOGLE_SERVICE_ACCOUNT_KEY_BASE64` must contain a valid Base64-encoded service
 account JSON even when the current change does not exercise those integrations.
