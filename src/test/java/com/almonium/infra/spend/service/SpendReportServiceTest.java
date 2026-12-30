@@ -7,6 +7,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.almonium.analyzer.analyzer.repository.PassageTranslationRepository;
 import com.almonium.analyzer.client.exception.ApiIntegrationException;
 import com.almonium.config.properties.OpenAiProperties;
 import com.almonium.infra.spend.client.OpenAiCostsClient;
@@ -37,6 +38,9 @@ class SpendReportServiceTest {
     private SenseComparisonStore comparisonStore;
 
     @Mock
+    private PassageTranslationRepository translations;
+
+    @Mock
     private StudioClient bookProcessor;
 
     @Mock
@@ -53,7 +57,19 @@ class SpendReportServiceTest {
         mini.setCachedInput(new BigDecimal("0.10"));
         mini.setOutput(new BigDecimal("1.60"));
         properties.getPricing().put("gpt-4.1-mini", mini);
-        service = new SpendReportService(turnRepository, comparisonStore, bookProcessor, costsClient, properties);
+        service = new SpendReportService(
+                turnRepository, comparisonStore, translations, bookProcessor, costsClient, properties);
+    }
+
+    @Test
+    void includesDiscoverTranslations() {
+        when(translations.spendBetween(any(), any()))
+                .thenReturn(List.of(new PassageTranslationRepository.Spend("gpt-4.1-mini", 2, 1000, 500)));
+        var report = service.report(7);
+        assertThat(report.estimated()).singleElement().satisfies(line -> {
+            assertThat(line.feature()).isEqualTo("translation");
+            assertThat(line.estimatedUsd()).isEqualByComparingTo("0.0012");
+        });
     }
 
     @Test

@@ -2,6 +2,7 @@ package com.almonium.infra.spend.service;
 
 import static lombok.AccessLevel.PRIVATE;
 
+import com.almonium.analyzer.analyzer.repository.PassageTranslationRepository;
 import com.almonium.analyzer.client.exception.ApiIntegrationException;
 import com.almonium.config.properties.OpenAiProperties;
 import com.almonium.infra.spend.client.OpenAiCostsClient;
@@ -43,6 +44,7 @@ public class SpendReportService {
 
     AlmoTurnRepository turnRepository;
     SenseComparisonStore comparisonStore;
+    PassageTranslationRepository translations;
     StudioClient bookProcessor;
     OpenAiCostsClient costsClient;
     OpenAiProperties properties;
@@ -59,6 +61,19 @@ public class SpendReportService {
 
         List<EstimatedLine> estimated = new ArrayList<>(almoLines(since, until, warnings));
         estimated.addAll(comparisonLines(since, until, warnings));
+        for (var line : translations.spendBetween(since, until)) {
+            var price = properties.priceFor(line.model()).orElse(null);
+            if (price == null) warnings.add("No price is configured for passage translations with " + line.model());
+            estimated.add(new EstimatedLine(
+                    DISCOVER,
+                    "translation",
+                    line.model(),
+                    line.requests(),
+                    line.input(),
+                    0,
+                    line.output(),
+                    price == null ? null : priced(price, line.input(), line.output())));
+        }
         estimated.addAll(booksLines(since, until, warnings));
         BigDecimal estimatedUsd = estimated.stream()
                 .map(EstimatedLine::estimatedUsd)

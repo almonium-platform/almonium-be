@@ -36,6 +36,10 @@ public class OpenAiChatClient {
     public record Completion(String content, String model, int promptTokens, int completionTokens) {}
 
     public Completion complete(String systemPrompt, List<Turn> history) {
+        return complete(systemPrompt, history, properties.getOpenAi().getMaxOutputTokens());
+    }
+
+    public Completion complete(String systemPrompt, List<Turn> history, int maxOutputTokens) {
         List<Map<String, String>> messages = new ArrayList<>();
         messages.add(Map.of("role", "system", "content", systemPrompt));
         history.forEach(turn -> messages.add(Map.of("role", turn.role(), "content", turn.content())));
@@ -43,7 +47,7 @@ public class OpenAiChatClient {
         AlmoProperties.OpenAi openAi = properties.getOpenAi();
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("model", openAi.getModel());
-        body.put("max_completion_tokens", openAi.getMaxOutputTokens());
+        body.put("max_completion_tokens", maxOutputTokens);
         body.put("response_format", Map.of("type", "json_object"));
         if (!openAi.getReasoningEffort().isBlank()) {
             body.put("reasoning_effort", openAi.getReasoningEffort());

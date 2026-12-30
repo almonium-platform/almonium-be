@@ -198,7 +198,7 @@ almo:
   daily-message-ceiling: 60
   open-ai:
     api-key: ${OPENAI_API_KEY}
-    # The two live features (this chat and the comparison of two senses) ask OpenAI's API themselves: somebody is
+    # Chat, sense comparisons and Discover passage translations ask OpenAI's API themselves: somebody is
     # waiting at a screen, and a plan's CLI takes seconds to start. Everything else that asks a model is the
     # Studio's, on its plans. The model is the cheap line's current one (gpt-4.1-mini until 27 December 2026); a
     # model named here needs its price in the list below.

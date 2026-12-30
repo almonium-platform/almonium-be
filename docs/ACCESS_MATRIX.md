@@ -65,6 +65,8 @@ Staging reads production's library (`ALMONIUM_BOOKS_READ_ONLY`, `docs/CI_CD_OVER
 |---|---|---|---|---|
 | Read saved contextual senses in Books and Discover | ✅ | ✅ | ✅ | Public lookups and POST `/public/discover/resolve/{lang}` read completed results only. |
 | Find a word’s meaning in context | ❌ | 🔢 | ✅ | POST `/discover/resolve/{lang}` with a nonblank `entry` resolves a word in up to 2,000 characters. Free accounts have three attempts in total across languages and devices. GET `/discover/context-allowance` returns `premium` and `remaining` (only meaningful for Free). |
+| Read a saved passage translation | ✅ | ✅ | ✅ | POST `/public/discover/translate/{source}/{target}` reads the sequence of sentences for the language pair. A miss returns an empty list and never calls a model. |
+| Translate a passage | ❌ | ❌ | ✅ | POST `/discover/translate/{source}/{target}` on explicit request. Up to 2,000 characters, one call for all sentences on a cache miss. |
 | Resolve a whole passage | ❌ | ❌ | ✅ | POST `/discover/resolve/{lang}` without an entry. Studio shares results and queues gaps for enrichment. |
 | Look up a word, word frequency | ✅ | ✅ | ✅ | `/public/discover`. A signed-in member's active and fluent languages steer the result when the language asked for is missing. A miss falls through to an external provider for everyone, with no limit. Only an exact approved unwritten headword queues automatically on lookup, for everyone; there is no limit per reader or per day (the service's 300 a day was removed on 5 December 2026). |
 | Browse prefixes and suffixes | ✅ | ✅ | ✅ | GET `/public/lexicon/{language}/affixes`. No account data or generation. |
@@ -72,7 +74,7 @@ Staging reads production's library (`ALMONIUM_BOOKS_READ_ONLY`, `docs/CI_CD_OVER
 | Explicitly generate an eligible indexed entry | ❌ | ❌ | ✅ | Authenticated POST `/lexicon/{language}/requests`. Effective Premium includes Unlimited. The dictionary checks eligibility and deduplicates by canonical headword. |
 | Browse the public dictionary and read headword pages | ✅ | ✅ | ✅ | `/public/dictionary` and its language and entry pages. Exact published entries only. A miss initiates no work. Each meaning may show up to three passages from published books available worldwide. |
 | Dictionary entries, suggestions, pronunciation clips, entry counts per language | ✅ | ✅ | ✅ | `/public/lexicon`. On web and mobile, dictionary and reader speakers use device speech when a clip is missing or fails. This includes alternate readings and requires no Premium plan. |
-| Translate, word audio (`/lang/...`) | ❌ | ✅ | ✅ | No plan check. **Gap:** the pricing page sells "audio in every variety" as Premium. |
+| Word audio (`/lang/...`) | ❌ | ✅ | ✅ | No plan check. **Gap:** the pricing page sells "audio in every variety" as Premium. |
 | Report a dictionary entry, compare entries | ❌ | ✅ | ✅ | |
 
 ### Learning

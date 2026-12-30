@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261230-passage-translation
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              create table passage_translation (
+                digest bytea primary key,
+                request_id uuid not null unique,
+                started_at timestamptz not null default now(),
+                answer text,
+                model text,
+                prompt_tokens integer,
+                completion_tokens integer
+              );
+              create index passage_translation_started on passage_translation(started_at);
