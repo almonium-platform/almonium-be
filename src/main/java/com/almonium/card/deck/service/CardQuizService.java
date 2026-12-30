@@ -67,12 +67,17 @@ public class CardQuizService {
         String fluent = languages.size() == 1 && translation.isPresent() ? languages.getFirst() : null;
         var rules = filters(lexemes, word, meaning);
         String target = fluent == null ? language : fluent;
-        var pool = dictionary.deck(language, target, rules, 0, 50).items();
-        if (pool.size() < 8 && rules.remove("level") != null) {
-            pool = dictionary.deck(language, target, rules, 0, 50).items();
+        var page = dictionary.deck(language, target, Map.copyOf(rules), 0, 50);
+        if (page.items().size() < 8 && rules.remove("level") != null) {
+            page = dictionary.deck(language, target, rules, 0, 50);
         }
         var random = new Random(round ^ publicId.getMostSignificantBits() ^ publicId.getLeastSignificantBits());
-        var candidates = new ArrayList<>(pool);
+        // Each level starts with the most frequent headwords, even for rare senses of common words.
+        if (page.total() > 100) {
+            int offset = random.nextInt(50, Math.toIntExact(page.total()) - 49);
+            page = dictionary.deck(language, target, rules, offset, 50);
+        }
+        var candidates = new ArrayList<>(page.items());
         Collections.shuffle(candidates, random);
         if (fluent != null && meaning.length() <= 80) {
             var options = choices(word, senses, candidates, meaning, false, random);
@@ -98,6 +103,7 @@ public class CardQuizService {
                                 .flatMap(List::stream)
                                 .anyMatch(gloss -> key(gloss.text()).equals(key(meaning)))) {
                     if (lexeme.pos() != null) rules.put("pos", List.of(lexeme.pos()));
+                    if ("word".equals(lexeme.kind())) rules.put("kind", List.of("word"));
                     if (sense.cefr() != null) rules.put("level", List.of(sense.cefr()));
                     return rules;
                 }

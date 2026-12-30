@@ -77,6 +77,23 @@ class CardQuizServiceTest {
     }
 
     @Test
+    void samplesBeyondTheMostCommonWordsWithinTheMatchedLevel() {
+        var pool = List.of(option("sable", null), option("plage", null), option("vague", null));
+        card(List.of(), pool);
+        var lexeme = dictionary.lookup("fr", "mer").orElseThrow().lexemes().getFirst();
+        when(lexeme.kind()).thenReturn("word");
+        when(lexeme.senses().getFirst().cefr()).thenReturn("B1");
+        var rules = Map.of("pos", List.of("NOUN"), "level", List.of("B1"), "kind", List.of("word"));
+        when(dictionary.deck("fr", "fr", rules, 0, 50))
+                .thenReturn(new Dictionary.DeckPage(500, java.util.Collections.nCopies(50, option("jour", null))));
+        when(dictionary.deck(eq("fr"), eq("fr"), eq(rules), intThat(i -> i >= 50 && i <= 450), eq(50)))
+                .thenReturn(new Dictionary.DeckPage(500, pool));
+
+        assertThat(quizzes.question(publicId, 12).orElseThrow().choices())
+                .containsExactlyInAnyOrder("mer", "vague", "sable", "plage");
+    }
+
+    @Test
     void tooFewDistinctWordsDoesNotInventAnAnswer() {
         card(List.of("sea"), List.of(option("mer", "sea"), option("plage", "beach")));
         assertThat(quizzes.question(publicId, 1)).isEmpty();
