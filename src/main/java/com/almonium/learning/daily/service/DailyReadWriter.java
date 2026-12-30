@@ -6,6 +6,7 @@ import com.almonium.config.aspect.SkipLogging;
 import com.almonium.learning.daily.dto.DailyRead.*;
 import com.almonium.learning.daily.repository.DailyReadStore;
 import com.almonium.learning.inference.InferenceClient;
+import com.almonium.learning.inference.LearnerGuardrails;
 import com.almonium.learning.inference.WordMatch;
 import java.util.*;
 import lombok.RequiredArgsConstructor;
@@ -94,12 +95,7 @@ public class DailyReadWriter {
     }
 
     private boolean plain(String text, int limit) {
-        return text != null
-                && !text.isBlank()
-                && text.length() <= limit
-                && !text.contains("<")
-                && !text.contains("://")
-                && text.chars().noneMatch(Character::isISOControl);
+        return LearnerGuardrails.prose(text, limit) && !text.contains("<") && !text.contains("://");
     }
 
     private ResponseStatusException invalid() {

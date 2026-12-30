@@ -156,10 +156,15 @@ class AlmoReplyIntegrationTest {
                 .thenAnswer(call -> {
                     assertThat(TransactionSynchronizationManager.isActualTransactionActive())
                             .isFalse();
-                    assertThat(call.<String>getArgument(2)).containsSubsequence("scarce - rare", "train - locomotive");
+                    assertThat(call.<String>getArgument(2)).doesNotContain("scarce", "locomotive");
+                    var vocabulary =
+                            call.<List<InferenceClient.Turn>>getArgument(3).getFirst();
+                    assertThat(vocabulary.role()).isEqualTo("vocabulary");
+                    assertThat(vocabulary.content()).containsSubsequence("scarce", "rare", "train", "locomotive");
                     writing.countDown();
                     assertThat(finish.await(10, TimeUnit.SECONDS)).isTrue();
-                    return new InferenceClient.Completion("{\"reply\":\"Where are you going?\"}", "test", 20, 5);
+                    return new InferenceClient.Completion(
+                            "{\"intent\":\"conversation\",\"reply\":\"Where are you going?\"}", "test", 20, 5);
                 });
         when(stream.sendReply(eq("conversation"), eq("sent"), eq("Where are you going?"), any()))
                 .thenReturn("reply");

@@ -13,6 +13,7 @@ import com.almonium.learning.almo.model.AlmoTurn;
 import com.almonium.learning.almo.repository.AlmoQueueRepository;
 import com.almonium.learning.almo.repository.AlmoTurnRepository;
 import com.almonium.learning.inference.InferenceClient;
+import com.almonium.learning.inference.LearnerGuardrails;
 import com.almonium.learning.review.model.ConfusionEdge;
 import com.almonium.learning.review.repository.ConfusionEdgeRepository;
 import com.almonium.learning.review.service.ReviewService;
@@ -120,9 +121,19 @@ public class AlmoChatService {
         List<InferenceClient.Turn> history =
                 history(stream.recentMessages(channelId, properties.getHistorySize()), userMessageId, user.getId());
 
-        List<LearningItem> queue = queueRepository.words(learner, now, properties.getPromptWords());
-        List<ConfusionEdge> confusions = confusionEdgeRepository.findAllByOwnerAndSourceItemLanguage(user, language);
-        String system = prompts.system(language, learner.getSelfReportedLevel(), queue, confusions);
+        String learnerText = history.getLast().content();
+        boolean redirect = AlmoScope.redirect(learnerText);
+        List<LearningItem> queue = redirect
+                ? List.of()
+                : queueRepository.words(learner, now, properties.getPromptWords()).stream()
+                        .filter(item -> LearnerGuardrails.prose(item.getEntry(), 80))
+                        .toList();
+        List<ConfusionEdge> confusions = queue.isEmpty()
+                ? List.of()
+                : confusionEdgeRepository.findAllByOwnerAndSourceItemLanguage(user, language).stream()
+                        .filter(pair -> queue.contains(pair.getSourceItem()) && queue.contains(pair.getTargetItem()))
+                        .limit(12)
+                        .toList();
 
         UUID claim = UUID.randomUUID();
         var existing = allowances.reserve(claim, user.getId(), language, userMessageId, allowance.dailyLimit());
@@ -131,14 +142,19 @@ public class AlmoChatService {
         String replyId;
         try {
             stream.typing(channelId, true);
-            var completion = model.complete(InferenceClient.Job.ALMO_CHAT, userMessageId, system, history);
-            String learnerText =
-                    !history.isEmpty() && LEARNER.equals(history.getLast().role())
-                            ? history.getLast().content()
-                            : "";
-            draft = parse(completion.content(), learnerText);
-            if (draft.reply().isBlank()) {
-                throw new ApiIntegrationException("The model answered with an empty reply");
+            String fallback = copy.redirect(language);
+            InferenceClient.Completion completion;
+            if (redirect) {
+                draft = AlmoDraft.redirect(fallback);
+                completion = new InferenceClient.Completion("", "local-redirect", 0, 0);
+            } else {
+                history.addFirst(prompts.vocabulary(queue, confusions));
+                completion = model.complete(
+                        InferenceClient.Job.ALMO_CHAT,
+                        userMessageId,
+                        prompts.system(language, learner.getSelfReportedLevel()),
+                        history);
+                draft = parse(completion.content(), learnerText, queue, confusions, fallback);
             }
             replyId = stream.sendReply(channelId, userMessageId, draft.reply(), replyFields(draft));
             if (turnRepository.finish(
@@ -157,6 +173,10 @@ public class AlmoChatService {
             stream.typing(channelId, false);
         }
 
+        if (!"redirect".equals(draft.intent())) {
+            recordEvidence(user, queue, draft);
+        }
+
         List<String> learnerSurfaces = draft.learnerWords().stream()
                 .map(AlmoDraft.WordUse::surface)
                 .distinct()
@@ -164,8 +184,6 @@ public class AlmoChatService {
         if (!learnerSurfaces.isEmpty()) {
             stream.annotateMessage(userMessageId, user.getId(), Map.of(WORDS_FIELD, learnerSurfaces));
         }
-
-        recordEvidence(user, queue, draft);
 
         return new AlmoReplyDto(replyId, false, allowances.current(user));
     }
@@ -177,30 +195,42 @@ public class AlmoChatService {
         for (Message message : messages) {
             String text = message.getText();
             var author = message.getUser();
-            if (text != null && !text.isBlank()) {
-                boolean fromAlmo = author != null && stream.almoUserId().equals(author.getId());
-                turns.add(new InferenceClient.Turn(fromAlmo ? ASSISTANT : LEARNER, text.trim()));
-            }
-            if (userMessageId.equals(message.getId())) {
-                found = text != null
-                        && !text.isBlank()
-                        && author != null
-                        && sender.toString().equals(author.getId());
+            boolean current = userMessageId.equals(message.getId());
+            boolean fromLearner = author != null && sender.toString().equals(author.getId());
+            if (current) {
+                found = fromLearner && text != null && !text.isBlank();
+                if (found) turns.add(new InferenceClient.Turn(LEARNER, text.strip()));
                 break;
+            }
+            if (text == null || text.isBlank() || author == null || AlmoScope.redirect(text)) continue;
+            if (fromLearner || stream.almoUserId().equals(author.getId())) {
+                turns.add(new InferenceClient.Turn(fromLearner ? LEARNER : ASSISTANT, text.strip()));
             }
         }
         if (!found) {
             throw new EntityNotFoundException("That message is not in this chat");
         }
+        int remaining = 8000;
+        for (int i = turns.size() - 1; i >= 0; i--) {
+            remaining -= turns.get(i).content().length();
+            if (remaining < 0 && i < turns.size() - 1) {
+                turns.subList(0, i + 1).clear();
+                break;
+            }
+        }
         return turns;
     }
 
-    private AlmoDraft parse(String content, String learnerText) {
+    private AlmoDraft parse(
+            String content, String learnerText, List<LearningItem> queue, List<ConfusionEdge> pairs, String fallback) {
+        if (content == null || content.length() > 12000) return AlmoDraft.redirect(fallback);
         try {
-            return objectMapper.readValue(content, AlmoDraft.class).normalized(learnerText);
-        } catch (JacksonException e) {
-            throw new ApiIntegrationException("The model answered with something other than a turn", e);
+            AlmoDraft draft = objectMapper.readValue(content, AlmoDraft.class);
+            if (draft != null) return draft.checked(learnerText, queue, pairs, fallback);
+        } catch (JacksonException ignored) {
+            // Do not log learner text or echo an invalid provider payload into the conversation.
         }
+        return AlmoDraft.redirect(fallback);
     }
 
     private Map<String, Object> replyFields(AlmoDraft draft) {
@@ -241,7 +271,8 @@ public class AlmoChatService {
         LearningItem misused = confusion == null ? null : byEntry.get(key(confusion.misused()));
         if (intended != null && misused != null && !intended.getId().equals(misused.getId())) {
             produced = produced.stream()
-                    .filter(item -> !item.getId().equals(intended.getId()))
+                    .filter(item -> !item.getId().equals(intended.getId())
+                            && !item.getId().equals(misused.getId()))
                     .toList();
         }
 

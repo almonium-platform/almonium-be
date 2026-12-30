@@ -74,6 +74,8 @@ public class InferenceClient {
                 "fast",
                 "low",
                 object(Map.of(
+                        "intent",
+                        Map.of("type", "string", "enum", List.of("conversation", "practice", "redirect")),
                         "reply",
                         string(),
                         "translation",
@@ -85,7 +87,7 @@ public class InferenceClient {
                         "contrast",
                         nullable(array(string())),
                         "confusion",
-                        nullable(object(Map.of("misused", string(), "intended", string()))))));
+                        nullable(object(Map.of("misused", string(), "intended", string(), "surface", string()))))));
 
         final String tier;
         final String effort;
@@ -144,7 +146,7 @@ public class InferenceClient {
                 "salt",
                 UUID.nameUUIDFromBytes(salt.getBytes(StandardCharsets.UTF_8)).toString(),
                 "instructions",
-                system,
+                LearnerGuardrails.BOUNDARY + system,
                 "input",
                 json.writeValueAsString(history),
                 "schema",

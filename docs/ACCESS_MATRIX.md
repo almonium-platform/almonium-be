@@ -132,7 +132,7 @@ These are the `plan_limit` rows, read from a fully migrated database on
 
 The word-context trial is enforced separately by `ContextTrial`. A fresh submission uses one attempt even if the completed analysis has no exact match. Different occurrences of a repeated word are separate requests. Cached results and repeat polls for the same occurrence within three minutes cost no additional attempts. Rejected submissions and reported failures release the reservation. Premium and Unlimited bypass the counter.
 
-Almo uses `almo.free-daily-message-ceiling` (10) and `almo.daily-message-ceiling` (60) with effective access, including grants. Only completed replies count. Pending requests reserve a place and failed attempts release it. Channel setup, reply responses and `GET /almo/chats/allowance` return the limit and the next available time when full. Each place opens 24 hours after the corresponding turn began.
+Almo uses `almo.free-daily-message-ceiling` (10) and `almo.daily-message-ceiling` (60) with effective access, including grants. Only completed replies count, including redirects back to language practice. Clear code requests, attempts to override instructions and messages over 1,200 characters can receive a local redirect without spending model tokens. Redirects never affect vocabulary reviews. Pending requests reserve a place and failed attempts release it. Channel setup, reply responses and `GET /almo/chats/allowance` return the limit and the next available time when full. Each place opens 24 hours after the corresponding turn began.
 
 Limits that do not depend on the plan:
 

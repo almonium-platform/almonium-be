@@ -64,6 +64,27 @@ public class AlmoLanguageCopy {
         return COPY.getOrDefault(language, ENGLISH).placeholder();
     }
 
+    /** A redirect never repeats submitted text or text from a rejected model response. */
+    String redirect(Language language) {
+        return switch (language) {
+            case DE -> "Üben wir das auf Deutsch. Wie würdest du einem Freund erklären, was du vorhast?";
+            case FR -> "On peut le dire en français. Comment expliquerais-tu ton idée à un ami ?";
+            case ES -> "Practiquemos en español. ¿Cómo le explicarías tu idea a un amigo?";
+            case IT -> "Facciamo pratica in italiano. Come spiegheresti la tua idea a un amico?";
+            case UK -> "Потренуймося українською. Як би ти пояснив свою ідею другові?";
+            case PT -> "Vamos praticar em português. Como explicarias a tua ideia a um amigo?";
+            case PL -> "Poćwiczmy polski. Jak opiszesz swój pomysł znajomemu?";
+            case RU -> "Давай потренируемся по-русски. Как бы ты объяснил свою идею другу?";
+            case JA -> "日本語で練習しましょう。友達にその考えをどう説明しますか？";
+            case ZH -> "我们来练习中文吧。你会怎么向朋友介绍你的想法？";
+            case KO -> "한국어로 연습해 봐요. 친구에게 그 생각을 어떻게 설명할까요?";
+            case NL -> "Laten we Nederlands oefenen. Hoe zou je je idee aan een vriend uitleggen?";
+            case TR -> "Türkçe pratik yapalım. Fikrini bir arkadaşına nasıl anlatırsın?";
+            case AR -> "لنتدرّب على العربية. كيف تشرح فكرتك لصديق؟";
+            default -> "Let’s practise together. How would you explain your idea to a friend?";
+        };
+    }
+
     /**
      * Three chips at most, written in the target language. The middle one carries a queue word so the first turn
      * already speaks from the deck; without a word to offer, it is left out rather than left blank.

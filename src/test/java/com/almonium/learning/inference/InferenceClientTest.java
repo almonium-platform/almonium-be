@@ -36,6 +36,7 @@ class InferenceClientTest {
                 .andExpect(header("X-Almonium-Studio-Secret", "internal"))
                 .andExpect(headerDoesNotExist("Authorization"))
                 .andExpect(jsonPath("$.purpose").value("daily_read"))
+                .andExpect(jsonPath("$.instructions").value(LearnerGuardrails.BOUNDARY + "Write a story"))
                 .andExpect(jsonPath("$.tier").value("fast"))
                 .andExpect(jsonPath("$.effort").value("low"))
                 .andExpect(jsonPath("$.seat").doesNotExist())
@@ -86,6 +87,25 @@ class InferenceClientTest {
                 "Coach",
                 List.of(new InferenceClient.Turn("user", "At the weekend")));
         assertThat(reply.model()).isEqualTo("coach");
+        server.verify();
+    }
+
+    @Test
+    void allAlmoProvidersSeeTheSameScopeAndEvidenceRequirements() {
+        server.expect(requestTo(URL))
+                .andExpect(jsonPath("$.purpose").value("almo_chat"))
+                .andExpect(jsonPath("$.instructions").value(LearnerGuardrails.BOUNDARY + "Practise"))
+                .andExpect(jsonPath("$.schema.properties.intent.enum[2]").value("redirect"))
+                .andExpect(jsonPath("$.schema.properties.confusion.anyOf[0].properties.surface.type")
+                        .value("string"))
+                .andExpect(jsonPath("$.tools").doesNotExist())
+                .andRespond(withServerError());
+        assertThatThrownBy(() -> client.complete(
+                        InferenceClient.Job.ALMO_CHAT,
+                        "turn",
+                        "Practise",
+                        List.of(new InferenceClient.Turn("user", "Python"))))
+                .isInstanceOf(ApiIntegrationException.class);
         server.verify();
     }
 
