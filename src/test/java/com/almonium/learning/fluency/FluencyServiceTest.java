@@ -60,7 +60,7 @@ class FluencyServiceTest {
         for (int i = 0; i < 10; i++)
             assertThat(trainer.prompts(user, Language.EN, Language.UK).exercises())
                     .hasSize(3);
-        verify(model, times(10))
+        verify(model, timeout(3000).times(10))
                 .complete(
                         eq(InferenceClient.Job.FLUENCY_PROMPTS),
                         any(),
