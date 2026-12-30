@@ -10,6 +10,7 @@ import com.almonium.config.aspect.SkipLogging;
 import com.almonium.config.properties.AlmoProperties;
 import com.almonium.learning.almo.dto.AlmoChatDto;
 import com.almonium.learning.almo.dto.AlmoMemory;
+import com.almonium.learning.almo.dto.AlmoPreferencesDto;
 import com.almonium.learning.almo.dto.AlmoReplyDto;
 import com.almonium.learning.almo.model.AlmoPreferences;
 import com.almonium.learning.almo.model.AlmoTurn;
@@ -21,6 +22,7 @@ import com.almonium.learning.inference.LearnerGuardrails;
 import com.almonium.learning.review.model.ConfusionEdge;
 import com.almonium.learning.review.repository.ConfusionEdgeRepository;
 import com.almonium.learning.review.service.ReviewService;
+import com.almonium.user.core.exception.ResourceConflictException;
 import com.almonium.user.core.model.entity.Learner;
 import com.almonium.user.core.model.entity.User;
 import com.almonium.user.core.repository.LearnerRepository;
@@ -78,15 +80,24 @@ public class AlmoChatService {
     AlmoProperties properties;
     ObjectMapper objectMapper;
 
-    public AlmoPreferences preferences(User user, Language language) {
-        return learnerFinder.findActiveLearner(user, language).getAlmoPreferences();
+    public AlmoPreferencesDto preferences(User user, Language language) {
+        return AlmoPreferencesDto.from(learnerFinder.findActiveLearner(user, language));
     }
 
     @Transactional
-    public AlmoPreferences savePreferences(User user, Language language, AlmoPreferences preferences) {
+    public AlmoPreferencesDto savePreferences(User user, Language language, AlmoPreferencesDto preferences) {
         var learner = learnerFinder.findActiveLearner(user, language);
-        learner.setAlmoPreferences(preferences);
-        return preferences;
+        var account = learner.getUser();
+        if (preferences.useSharedPersonality()) {
+            if (account.getAlmoPersonality() != preferences.sharedPersonality()) {
+                throw new ResourceConflictException("Almo’s shared personality changed. Reload before saving.");
+            }
+            account.setAlmoPersonality(preferences.personality());
+        }
+        learner.setAlmoPersonalityOverride(!preferences.useSharedPersonality());
+        learner.setAlmoPreferences(
+                new AlmoPreferences(preferences.personality(), preferences.corrections(), preferences.replyLength()));
+        return AlmoPreferencesDto.from(learner);
     }
 
     /**
@@ -188,7 +199,10 @@ public class AlmoChatService {
                 }
                 history.addFirst(prompts.vocabulary(queue, confusions));
                 var system = prompts.system(
-                        language, learner.getSelfReportedLevel(), learner.getAlmoPreferences(), memory.canSuggest());
+                        language,
+                        learner.getSelfReportedLevel(),
+                        learner.effectiveAlmoPreferences(),
+                        memory.canSuggest());
                 completion = preview == null
                         ? model.complete(InferenceClient.Job.ALMO_CHAT, userMessageId, system, history)
                         : model.complete(

@@ -7,9 +7,9 @@ import com.almonium.auth.common.annotation.Auth;
 import com.almonium.config.aspect.SkipLogging;
 import com.almonium.learning.almo.dto.AlmoAllowanceDto;
 import com.almonium.learning.almo.dto.AlmoChatDto;
+import com.almonium.learning.almo.dto.AlmoPreferencesDto;
 import com.almonium.learning.almo.dto.AlmoReplyDto;
 import com.almonium.learning.almo.dto.AlmoReplyRequest;
-import com.almonium.learning.almo.model.AlmoPreferences;
 import com.almonium.learning.almo.service.AlmoAllowanceService;
 import com.almonium.learning.almo.service.AlmoChatService;
 import com.almonium.user.core.model.entity.User;
@@ -51,13 +51,13 @@ public class AlmoChatController {
     }
 
     @GetMapping("/{language}/preferences")
-    public AlmoPreferences preferences(@Auth User user, @PathVariable Language language) {
+    public AlmoPreferencesDto preferences(@Auth User user, @PathVariable Language language) {
         return almoChatService.preferences(user, language);
     }
 
     @PutMapping("/{language}/preferences")
-    public AlmoPreferences savePreferences(
-            @Auth User user, @PathVariable Language language, @Valid @RequestBody AlmoPreferences preferences) {
+    public AlmoPreferencesDto savePreferences(
+            @Auth User user, @PathVariable Language language, @Valid @RequestBody AlmoPreferencesDto preferences) {
         return almoChatService.savePreferences(user, language, preferences);
     }
 

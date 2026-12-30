@@ -10,7 +10,10 @@ import com.almonium.card.core.service.LearnerFinder;
 import com.almonium.config.PostgresContainer;
 import com.almonium.config.properties.AlmoProperties;
 import com.almonium.learning.almo.dto.AlmoMemory;
-import com.almonium.learning.almo.model.AlmoPreferences;
+import com.almonium.learning.almo.dto.AlmoPreferencesDto;
+import com.almonium.learning.almo.model.AlmoPreferences.Corrections;
+import com.almonium.learning.almo.model.AlmoPreferences.Personality;
+import com.almonium.learning.almo.model.AlmoPreferences.ReplyLength;
 import com.almonium.learning.almo.repository.AlmoMemoryStore;
 import com.almonium.learning.almo.repository.AlmoTurnRepository;
 import com.almonium.learning.inference.InferenceClient;
@@ -145,21 +148,48 @@ class AlmoReplyIntegrationTest {
     }
 
     @Test
-    void settingsBelongToOneActiveLearnerAndSpendNoReplies() {
+    void sharingFollowsTheAccountUntilOverriddenWithoutSharingCorrectionsOrSpendingReplies() {
         var user = User.builder()
                 .id(UUID.fromString("01956ce2-34fa-71f2-97b1-dacd41dbaf90"))
                 .build();
         jdbc.update(
                 "insert into learner(id,user_id,language,self_reported_level,active,created_at) values(gen_random_uuid(),?,'DE','A2',true,now())",
                 user.getId());
-        var preferences = new AlmoPreferences(
-                AlmoPreferences.Personality.PLAYFUL,
-                AlmoPreferences.Corrections.OFTEN,
-                AlmoPreferences.ReplyLength.BRIEF);
-        assertThat(chats.preferences(user, EN)).isEqualTo(AlmoPreferences.DEFAULT);
-        chats.savePreferences(user, EN, preferences);
-        assertThat(chats.preferences(user, EN)).isEqualTo(preferences);
-        assertThat(chats.preferences(user, Language.DE)).isEqualTo(AlmoPreferences.DEFAULT);
+        var initial = new AlmoPreferencesDto(
+                Personality.FRIENDLY, Personality.FRIENDLY, true, Corrections.AS_NEEDED, ReplyLength.REGULAR);
+        assertThat(chats.preferences(user, EN)).isEqualTo(initial);
+        var preferences = new AlmoPreferencesDto(
+                Personality.PLAYFUL, Personality.FRIENDLY, true, Corrections.OFTEN, ReplyLength.BRIEF);
+        var saved = chats.savePreferences(user, EN, preferences);
+        assertThat(chats.preferences(user, EN)).isEqualTo(saved);
+        assertThat(chats.preferences(user, Language.DE))
+                .isEqualTo(new AlmoPreferencesDto(
+                        Personality.PLAYFUL, Personality.PLAYFUL, true, Corrections.AS_NEEDED, ReplyLength.REGULAR));
+        assertThatThrownBy(() -> chats.savePreferences(user, Language.DE, initial))
+                .isInstanceOf(ResourceConflictException.class);
+
+        var local = new AlmoPreferencesDto(
+                Personality.DIRECT, Personality.PLAYFUL, false, Corrections.ON_REQUEST, ReplyLength.REGULAR);
+        assertThat(chats.savePreferences(user, Language.DE, local)).isEqualTo(local);
+        assertThat(chats.preferences(user, EN)).isEqualTo(saved);
+        chats.savePreferences(
+                user,
+                EN,
+                new AlmoPreferencesDto(
+                        Personality.CURIOUS, Personality.PLAYFUL, true, Corrections.OFTEN, ReplyLength.BRIEF));
+        assertThat(chats.preferences(user, Language.DE))
+                .isEqualTo(new AlmoPreferencesDto(
+                        Personality.DIRECT, Personality.CURIOUS, false, Corrections.ON_REQUEST, ReplyLength.REGULAR));
+        var rejoined = new AlmoPreferencesDto(
+                Personality.CURIOUS, Personality.CURIOUS, true, Corrections.ON_REQUEST, ReplyLength.REGULAR);
+        chats.savePreferences(user, Language.DE, rejoined);
+        assertThat(chats.preferences(user, Language.DE)).isEqualTo(rejoined);
+        assertThat(chats.preferences(user, EN).personality()).isEqualTo(Personality.CURIOUS);
+
+        jdbc.update(
+                "insert into learner(id,user_id,language,self_reported_level,active,created_at) values(gen_random_uuid(),?,'FR','A2',true,now())",
+                user.getId());
+        assertThat(chats.preferences(user, Language.FR).personality()).isEqualTo(Personality.CURIOUS);
         assertThatThrownBy(() -> chats.savePreferences(
                         User.builder().id(UUID.randomUUID()).build(), EN, preferences))
                 .isInstanceOf(jakarta.persistence.EntityNotFoundException.class);
@@ -228,10 +258,8 @@ class AlmoReplyIntegrationTest {
         chats.savePreferences(
                 user,
                 EN,
-                new AlmoPreferences(
-                        AlmoPreferences.Personality.PLAYFUL,
-                        AlmoPreferences.Corrections.OFTEN,
-                        AlmoPreferences.ReplyLength.BRIEF));
+                new AlmoPreferencesDto(
+                        Personality.PLAYFUL, Personality.FRIENDLY, true, Corrections.OFTEN, ReplyLength.BRIEF));
         seedReplies(user.getId(), 9);
         when(stream.channelId(user.getId(), EN)).thenReturn("conversation");
         when(stream.almoUserId()).thenReturn("almo");

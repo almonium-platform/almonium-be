@@ -3,6 +3,7 @@ package com.almonium.user.core.model.entity;
 import static lombok.AccessLevel.PRIVATE;
 
 import com.almonium.analyzer.translator.model.enums.Language;
+import com.almonium.learning.almo.model.AlmoPreferences;
 import com.almonium.subscription.model.entity.PlanSubscription;
 import com.almonium.user.core.model.enums.SetupStep;
 import com.almonium.user.relationship.model.entity.Relationship;
@@ -77,6 +78,10 @@ public class User {
     String paddleCustomerId;
 
     String streamChatToken;
+
+    @Builder.Default
+    @Enumerated(EnumType.STRING)
+    AlmoPreferences.Personality almoPersonality = AlmoPreferences.DEFAULT.personality();
 
     @Enumerated(EnumType.STRING)
     SetupStep setupStep;

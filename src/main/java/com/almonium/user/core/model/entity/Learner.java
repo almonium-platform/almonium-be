@@ -107,6 +107,14 @@ public class Learner {
     @Builder.Default
     AlmoPreferences almoPreferences = AlmoPreferences.DEFAULT;
 
+    boolean almoPersonalityOverride;
+
+    public AlmoPreferences effectiveAlmoPreferences() {
+        if (almoPersonalityOverride) return almoPreferences;
+        return new AlmoPreferences(
+                user.getAlmoPersonality(), almoPreferences.corrections(), almoPreferences.replyLength());
+    }
+
     /** Who set it aside, so a re-upgrade returns what the downgrade took and nothing the user chose to put down. */
     @Enumerated(EnumType.STRING)
     SetAsideBy setAsideBy;

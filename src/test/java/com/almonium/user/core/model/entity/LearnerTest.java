@@ -13,6 +13,8 @@ class LearnerTest {
         Learner learner = new Learner(new User(), Language.FR, CEFR.B1);
 
         assertThat(learner.getAlmoPreferences()).isEqualTo(AlmoPreferences.DEFAULT);
+        assertThat(learner.isAlmoPersonalityOverride()).isFalse();
+        assertThat(learner.effectiveAlmoPreferences()).isEqualTo(AlmoPreferences.DEFAULT);
         assertThat(learner.isActive()).isTrue();
         assertThat(learner.getBookProgresses()).isEmpty();
     }

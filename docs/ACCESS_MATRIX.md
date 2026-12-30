@@ -136,6 +136,8 @@ Almo uses `almo.free-daily-message-ceiling` (10) and `almo.daily-message-ceiling
 
 On `POST /almo/chats/{language}/replies?stream=true`, the requesting tab can see a checked reply preview before the final reply receipt. Only the final message is stored in Stream. Previews have no separate allowance, memory or review effects.
 
+Every signed-in plan can customize Almo at `GET` and `PUT /almo/chats/{language}/preferences` for an active language without spending a reply. Languages use the account personality (initially Friendly) unless the learner chooses an override. A change to the shared personality affects only languages following it. Corrections and reply length always belong to the current language.
+
 Almo memory is available on every signed-in plan. Personal notes are shared across the account. Language notes stay in their target language. New notes default to personal, and Almo suggests the language scope for specific learning goals. Learners can change the scope before saving. A reply may suggest a quote from the latest learner message. Only a learner's explicit save writes notes. Managing them at `GET` and `PUT /almo/chats/{language}/memory` costs no replies. Pausing a chat stops recall of both kinds of notes and suggestions in that chat. Clearing notes leaves chat history and review progress intact. The editor must send both revisions it read, so a stale tab cannot restore deleted notes. A set-aside language still allows reading, pausing and removal.
 
 Limits that do not depend on the plan:
