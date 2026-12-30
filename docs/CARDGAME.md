@@ -48,7 +48,10 @@ All routes need a signed-in user. Paths are under the API context path (`/v1`).
 
 A seat with `"bot": true` and a `userId` is a member's seat that a bot is playing for now: the
 member still sees their hand and may take the seat back. `status` is `LOBBY`, `ACTIVE` or `FINISHED`. `seats` is 3 to 6. `youSeat` is null for a signed-in
-user who has not joined. `result` is `{"winners": [2], "reason": "clock"}` once finished. Errors
+user who has not joined. `result` is `{"winners": [2], "reason": "clock", "levels": [4, 6, 8, 3]}` once finished.
+The room lists final levels in seat order for the shared results. Only `winners` decides the win,
+including ties and duels. A rematch starts a new room with the same capacity through the ordinary
+create call. Everyone else chooses whether to join. Errors
 follow the API's usual shape: 404 for an unknown room, 403 for a host-only call, 409 for a full
 room or a room in the wrong status.
 

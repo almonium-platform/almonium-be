@@ -335,6 +335,8 @@ internal class CardgameServiceTest {
         val row = store.find(id)!!
         assertThat(row.status).isEqualTo(RoomStatus.FINISHED)
         assertThat(codec.map(row.result!!)["reason"]).isIn("level_10", "clock", "shared", "duel", "gold")
+        val result = service.room(id, members[0]).result!!
+        assertThat(result["levels"]).isEqualTo(state(id).players.map { it.level })
         assertThat(store.actions(id)).hasSize(row.seq)
         val decision = state(id).pending
         assertThat(decision).isNull()

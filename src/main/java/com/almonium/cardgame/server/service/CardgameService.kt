@@ -354,7 +354,10 @@ class CardgameService(
         val seq = current.seq + 1
         store.appendAction(row.id, seq, seat, codec.write(action))
         store.saveSnapshot(row.id, seq, codec.write(applied.state))
-        applied.state.result?.let { store.finish(row.id, codec.write(mapOf("winners" to it.winners, "reason" to it.reason))) }
+        applied.state.result?.let {
+            val levels = applied.state.players.map { player -> player.level }
+            store.finish(row.id, codec.write(mapOf("winners" to it.winners, "reason" to it.reason, "levels" to levels)))
+        }
         live[row.id] = Live(seq, applied.state, if (decisionId == null) current.answered else current.answered + (seat to decisionId))
         return Change(found(store.find(row.id)), seats, seq, applied.state, applied.events)
     }
