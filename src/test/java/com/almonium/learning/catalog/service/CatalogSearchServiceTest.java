@@ -275,6 +275,63 @@ class CatalogSearchServiceTest {
     }
 
     @Test
+    void publicDomainDayBoostsOriginalsBeforeTakingTheLimitAndAllowsRepeatedAuthors() {
+        RankedWork courage = dayWork("Mother Courage", "Bertolt Brecht", "de", 80);
+        RankedWork galileo = dayWork("Life of Galileo", "Bertolt Brecht", "de", 75);
+        RankedWork pooh = dayWork("Winnie-the-Pooh", "A. A. Milne", "en", 60);
+        RankedWork corner = dayWork("The House at Pooh Corner", "A. A. Milne", "en", 20);
+        RankedWork other = dayWork("Another work", "Another author", null, 40);
+        List<RankedWork> candidates = List.of(courage, galileo, pooh, other, corner);
+        when(store.freeFromCandidates(2027, CountryTerms.candidateWindow("DE", 2027), 200))
+                .thenReturn(candidates);
+        List<CatalogWork> records = candidates.stream()
+                .map(candidate -> {
+                    CatalogWork work = mock(CatalogWork.class);
+                    when(work.getId()).thenReturn(candidate.id());
+                    when(work.rightsFacts())
+                            .thenReturn(new RightsFacts(
+                                    1926, List.of(AuthorFacts.of(candidate.authorDisplay(), null, 1956))));
+                    return work;
+                })
+                .toList();
+        when(works.findAllById(candidates.stream().map(RankedWork::id).toList()))
+                .thenReturn(records);
+
+        assertThat(service.freeFrom(2027, 2, Language.EN))
+                .extracting(CatalogHit::title)
+                .containsExactly("Winnie-the-Pooh", "Mother Courage");
+        assertThat(service.freeFrom(2027, 2, Language.DE))
+                .extracting(CatalogHit::title)
+                .containsExactly("Mother Courage", "Life of Galileo");
+        assertThat(service.freeFrom(2027, 5, Language.EN))
+                .extracting(CatalogHit::title)
+                .containsExactly(
+                        "Winnie-the-Pooh",
+                        "Mother Courage",
+                        "Life of Galileo",
+                        "Another work",
+                        "The House at Pooh Corner");
+        assertThat(service.freeFrom(2027, 3, null))
+                .extracting(CatalogHit::title)
+                .containsExactly("Mother Courage", "Life of Galileo", "Winnie-the-Pooh");
+    }
+
+    private static RankedWork dayWork(String title, String author, String language, int popularity) {
+        return new RankedWork(
+                UUID.randomUUID(),
+                title,
+                null,
+                language,
+                1926,
+                author,
+                popularity,
+                null,
+                RightsStatus.PROTECTED,
+                2027,
+                0.0);
+    }
+
+    @Test
     void publicDomainDayIsComputedDynamicallyForEachReadersCountry() {
         when(readerLocation.country()).thenReturn("US");
         when(readerLocation.detectedCountry()).thenReturn(Optional.of("US"));

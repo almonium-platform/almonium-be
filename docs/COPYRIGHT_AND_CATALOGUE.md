@@ -423,8 +423,12 @@ its monthly allowance) are unchanged.
 make books only when the facts pin it to one year (Christie's Styles: 2047),
 never a lower bound (Rowling: 2068 at the earliest), so a client may count
 down to 1 January of that year. `GET /public/catalog/coming-free[?year=]`
-lists the best-known literary works that become free on 1 January of a year,
-next year by default: for 2027, Brecht and A. A. Milne's Pooh books.
+lists literary works that become free on 1 January, next year by default.
+After checking the reader's country, the API ranks the candidates by
+Wikidata sitelinks, counting them twice for works originally written in
+the requested language. Without a language the raw count applies. Ties
+go by title, then work ID. The result limit applies after ranking.
+This does not change the reader-voted queue.
 
 ## Free texts and preparing a wanted work
 

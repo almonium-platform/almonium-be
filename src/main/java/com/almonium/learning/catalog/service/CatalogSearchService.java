@@ -23,6 +23,7 @@ import jakarta.persistence.EntityNotFoundException;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -149,7 +150,7 @@ public class CatalogSearchService {
     }
 
     /**
-     * Public Domain Day: the best-known works that become free to read in the reader's country on 1 January of
+     * Public Domain Day: a selection of works that become free to read in the reader's country on 1 January of
      * {@code year} (free both where we make books and in the reader's country, computed dynamically by the copyright
      * engine). Not logged: nobody searched.
      */
@@ -169,9 +170,21 @@ public class CatalogSearchService {
                     RightsFacts facts = factsById.get(hit.id());
                     return facts != null && Objects.equals(unlockDates.readerFreeFrom(facts, effectiveCountry), year);
                 })
+                .sorted(publicDomainDayOrder(language))
                 .limit(limit)
                 .toList();
         return decorate(matched, language, currentMember.id(), factsById);
+    }
+
+    /** An original in the learning language counts twice, so a much better-known work can still outrank it. */
+    private static Comparator<RankedWork> publicDomainDayOrder(Language language) {
+        return Comparator.comparingLong((RankedWork work) ->
+                        language != null && language.name().equalsIgnoreCase(work.originalLanguage())
+                                ? 2L * work.popularity()
+                                : work.popularity())
+                .reversed()
+                .thenComparing(RankedWork::title, String.CASE_INSENSITIVE_ORDER)
+                .thenComparing(RankedWork::id);
     }
 
     /**
