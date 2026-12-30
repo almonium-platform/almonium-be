@@ -15,8 +15,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
-import java.util.Random;
 import java.util.Set;
+import java.util.SplittableRandom;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -71,7 +71,8 @@ public class CardQuizService {
         if (page.items().size() < 8 && rules.remove("level") != null) {
             page = dictionary.deck(language, target, rules, 0, 50);
         }
-        var random = new Random(round ^ publicId.getMostSignificantBits() ^ publicId.getLeastSignificantBits());
+        var random =
+                new SplittableRandom(round ^ publicId.getMostSignificantBits() ^ publicId.getLeastSignificantBits());
         // Each level starts with the most frequent headwords, even for rare senses of common words.
         if (page.total() > 100) {
             int offset = random.nextInt(50, Math.toIntExact(page.total()) - 49);
@@ -118,7 +119,7 @@ public class CardQuizService {
             List<Dictionary.DeckSense> pool,
             String answer,
             boolean reverse,
-            Random random) {
+            SplittableRandom random) {
         Set<String> excluded = new HashSet<>();
         excluded.add(key(word.entry()));
         word.translations().forEach(text -> excluded.add(key(text)));
