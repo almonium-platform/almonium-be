@@ -5,6 +5,7 @@ import com.almonium.learning.lexicon.dto.response.AffixEntry;
 import com.almonium.learning.lexicon.dto.response.EntryCount;
 import com.almonium.learning.lexicon.dto.response.LexiconEntryResponse;
 import com.almonium.learning.lexicon.dto.response.LexiconSuggestion;
+import com.almonium.learning.lexicon.dto.response.WordFormation;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -41,6 +42,15 @@ public class LexiconOpenController {
         return ResponseEntity.ok()
                 .cacheControl(CacheControl.maxAge(FRESH_FOR).cachePublic())
                 .body(dictionary.entryCounts());
+    }
+
+    @GetMapping("/{language}/formations")
+    public ResponseEntity<List<WordFormation>> formations(
+            @PathVariable @Pattern(regexp = "^[a-z]{2,3}$") String language,
+            @RequestParam @NotBlank @Size(max = 200) String word) {
+        return ResponseEntity.ok()
+                .cacheControl(CacheControl.maxAge(FRESH_FOR).cachePublic())
+                .body(dictionary.formations(language, word));
     }
 
     @GetMapping("/{language}/affixes")

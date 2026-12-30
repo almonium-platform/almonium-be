@@ -8,10 +8,21 @@ import com.almonium.learning.lexicon.controller.open.LexiconOpenController;
 import com.almonium.learning.lexicon.door.Dictionary;
 import com.almonium.learning.lexicon.dto.response.AffixEntry;
 import com.almonium.learning.lexicon.dto.response.EntryCount;
+import com.almonium.learning.lexicon.dto.response.WordFormation;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class LexiconCoverageTest {
+    @Test
+    void formationsKeepTheExactHeadwordAndLinkToTheGuide() {
+        Dictionary dictionary = mock(Dictionary.class);
+        var parts = List.of(new WordFormation("un-", "prefix", "kind", true));
+        when(dictionary.formations("en", "unkind")).thenReturn(parts);
+        var answer = new LexiconOpenController(dictionary).formations("en", "unkind");
+        assertThat(answer.getBody()).isEqualTo(parts);
+        assertThat(answer.getHeaders().getCacheControl()).isEqualTo("max-age=3600, public");
+    }
+
     @Test
     void theAffixCatalogueIsSeparateFromWordLookupsAndCacheable() {
         Dictionary dictionary = mock(Dictionary.class);

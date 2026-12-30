@@ -28,6 +28,7 @@ import com.almonium.learning.lexicon.dto.response.LexiconMiss;
 import com.almonium.learning.lexicon.dto.response.LexiconSuggestion;
 import com.almonium.learning.lexicon.dto.response.SenseHistoryResponse.SenseVersion;
 import com.almonium.learning.lexicon.dto.response.Wanted;
+import com.almonium.learning.lexicon.dto.response.WordFormation;
 import com.almonium.learning.lexicon.model.enums.LexiconMissKind;
 import com.almonium.learning.lexicon.model.enums.WantedState;
 import com.almonium.learning.lexicon.repository.EntryReportStore.Target;
@@ -85,6 +86,12 @@ class RemoteDictionaryTest {
     @Test
     void everyQuestionTravelsWithItsArgumentsAndComesBackWithItsAnswer() {
         Map<String, Case> cases = new LinkedHashMap<>();
+        cases.put(
+                "formations",
+                new Case(
+                        d -> d.formations("en", "unkind"),
+                        List.of("en", "unkind"),
+                        List.of(new WordFormation("un-", "prefix", "kind", true))));
         cases.put(
                 "affixes",
                 new Case(

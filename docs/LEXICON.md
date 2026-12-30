@@ -19,6 +19,12 @@ Only those destinations get links. Only an explicit result can show word formati
 Affix entries are independent of word senses, word generation and frequency.
 The studio owns the shape and the dictionary service packages the checked export.
 
+`GET /public/lexicon/{language}/formations?word=…` asks `Dictionary.formations`
+for the exact headword. The service combines guide examples with independently
+reviewed word–base pairs. Each result names a marked guide form, kind and base.
+Open the entire guide without selecting a meaning. Link the base only when
+`baseAvailable` is true. An unknown word returns an empty list.
+
 ## Public dictionary pages and sitemaps
 
 Spring renders `/public/dictionary`, `/public/dictionary/{language}` and

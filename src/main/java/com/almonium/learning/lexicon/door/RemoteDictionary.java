@@ -10,6 +10,7 @@ import com.almonium.learning.lexicon.dto.response.LexiconMiss;
 import com.almonium.learning.lexicon.dto.response.LexiconSuggestion;
 import com.almonium.learning.lexicon.dto.response.SenseHistoryResponse.SenseVersion;
 import com.almonium.learning.lexicon.dto.response.Wanted;
+import com.almonium.learning.lexicon.dto.response.WordFormation;
 import com.almonium.learning.lexicon.repository.EntryReportStore.Target;
 import com.almonium.learning.lexicon.repository.SenseComparisonStore.SenseFacts;
 import com.almonium.learning.play.dto.response.HigherLowerWord;
@@ -56,6 +57,11 @@ public class RemoteDictionary implements Dictionary {
         this.wire = wire;
         this.clock = clock;
         this.remoteUrl = remoteUrl.replaceAll("/+$", "");
+    }
+
+    @Override
+    public List<WordFormation> formations(String language, String word) {
+        return ask("formations", language, word);
     }
 
     @Override
