@@ -4,7 +4,7 @@
 It carries the vision, the decisions already made, and the open questions, so
 you never have to re-explain the project or re-upload the whole history.
 
-**Last updated:** 2026-07-28
+**Last updated:** 2026-07-28 (competition updated 2026-12-31)
 **Companion docs:** `PRODUCT_VISION.md` (full detail), `BACKLOG.md`,
 `COMPETITIVE_EDGE.md`, `LANDING_PAGE.md`, `EBOOK_PIPELINE.md`, `FREEMIUM.md`
 
@@ -75,8 +75,9 @@ Ranked by defensibility, with honesty about what is not novel.
    a first-class state with its own exercises. The split itself is not unique
    (Anki schedules reversed cards separately, Qrim stores a card per
    direction); claim what Almonium does with it.
-3. **Level-adapted real books.** The same novel at B1, B2, C1. Beelinguapp
-   grades short original content; nobody adapts real literature.
+3. **Free choice of published levels.** Lexo also adapts real novels and
+   charges for another level. Almonium lets even guests open available
+   levels where local rights permit.
 4. **Multi-fluent-language triangulation.** Meaning shown across all languages
    the learner speaks, because Ukrainian sometimes catches what English
    flattens. Novel, narrow audience, near-zero cost.
@@ -101,6 +102,8 @@ Toucan), diglot-weave word blending (Prismatext).
 | Migaku | mine | Netflix/YouTube sentence mining, frequency lists, AI explanations. |
 | Clozemaster | drill | $8/mo, cloze in context, frequency-ordered. |
 | Prismatext | blend | Diglot weave: real novels with foreign words woven in progressively. |
+| [Iterum](ALMONIUM_COMPETITIVE_EDGE.md#iterum) | collect | Ukrainian app for saving words by source and practising recognition and production. |
+| [Lexo](ALMONIUM_COMPETITIVE_EDGE.md#lexo) | read | Classic novels at A2–C2. Compare the same scene across levels before choosing. |
 | Almonium | *(unclaimed)* | Currently positioned as a "multitool", which is the worst available position. |
 
 ## 7. Decisions already made — do not relitigate

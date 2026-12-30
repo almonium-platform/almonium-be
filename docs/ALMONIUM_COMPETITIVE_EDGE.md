@@ -1,9 +1,9 @@
 # Almonium: competitive edge, feature by feature
 
 **Date:** 2026-09-05 (revised; first written 2026-07-28; receptive/productive
-claim corrected 2026-12-22)
+claim corrected 2026-12-22, Iterum and Lexo reviewed 2026-12-31)
 **Competitor set:** Readlang, LingQ, **Langua**, Beelinguapp, Migaku,
-Clozemaster, Language Reactor, Anki, Lute, Doppeltext / farkastranslations
+Clozemaster, Language Reactor, Anki, Lute, Doppeltext / farkastranslations, Iterum, Lexo
 **Scoring:** Uniqueness and Value are 1–5. Cost is marginal cost to serve, not
 build cost.
 
@@ -15,23 +15,23 @@ build cost.
 |---|---|---|---|---|---|
 | **Confusion-aware wrong answer** ("that means B") | Nobody I could find | 5 | 4 | ~0 | Highest edge per hour of work in the whole product |
 | **Multi-fluent-language meaning triangulation** | Nobody | 5 | 3 general / 5 polyglot | ~0, cached | Real novelty, narrow audience, cheap to keep |
-| **AI level-adapted editions** (read *Frankenstein* at B1, step up to B2) | Beelinguapp grades original short content; nobody adapts real books | 4 | 5 | $1–5 per book per level | Possibly your single strongest content play |
-| **Receptive vs productive learning intents** | Anki schedules reversed cards separately; **Qrim** (open source, pre-release) stores separate receptive and productive cards. No released app in the set makes it a learning intent | 3 | 5 | ~0 | Deepest idea you have, hardest to put on a landing page |
+| **AI level-adapted editions** (read *Frankenstein* at B1, step up to B2) | Lexo offers novels from A2 to C2 | 2 | 5 | $1–5 per book per level | Show how easily a reader can try another level |
+| **Receptive vs productive learning intents** | Iterum measures recognition and production. Anki schedules reversed cards separately; **Qrim** (open source, pre-release) stores separate receptive and productive cards. Compare what happens when recall fails | 3 | 5 | ~0 | Deepest idea you have, hardest to put on a landing page |
 | **Paraphrase rotation** (anti shape-memorisation) | Nobody | 4 | 4 | ~0, precomputed | Cheap, demoable, fixes a pain every SRS user feels |
 | **Phrase-level coloured alignment** | Nobody at scale | 4 | 3 | moderate, per pair, one-time | Your best screenshot |
 | **Word encounter history** ("first seen in ch. 3, confused with X") | Nobody | 4 | 3 | ~0 | Emotional differentiator, nearly free |
 | **Progressive graded hints** | Some SRS apps have a hint field; none grade the assistance | 3 | 3 | 0 | Minor but distinctive |
 | **High-density generated rehearsal texts** | Some AI lesson generators; density targeting is rare | 3 | 4 | cents | Needs validation before you invest |
-| **Frequency as learning priority (0–100)** | Migaku ships frequency lists, LingQ counts known words, Clozemaster orders by frequency | 2 | 3 | ~0 with `wordfreq` | Presentation edge only. Do not claim invention |
+| **Frequency as learning priority (0–100)** | Iterum shows frequency at lookup, Migaku ships frequency lists, LingQ counts known words, Clozemaster orders by frequency | 2 | 3 | ~0 with `wordfreq` | Presentation edge only. Do not claim invention |
 | **Paragraph-aligned parallel reading** | **Beelinguapp**, LingQ dual text, Doppeltext, farkastranslations, Lute | 2 | 4 | one-time, cheap | Demo asset, not a moat. See below |
 | **Dessert story from the words you just failed** | **Langua** generates stories featuring your saved words, and drills the words you struggled with after a chat | 2 | 4 | fractions of a cent | Ship it, your trigger is better. But it is no longer a claim |
 | **Sharing cards and packs with friends** | Anki shared decks, Quizlet, Memrise community | 2 | 4 | ~0 | Valuable as an acquisition loop, weak as a novelty claim |
-| **Custom EPUB / text import** | Readlang, LingQ, Migaku | 2 | 5 | $1–5 per book | Table stakes. Credit-gate it |
-| **Native mobile apps** | LingQ, Beelinguapp, Clozemaster have them. **Readlang does not** | 2 | 5 | dev time | Genuine gap against Readlang specifically |
-| **Click-to-translate in reader** | Readlang, LingQ, Migaku, Language Reactor | 1 | 5 | ~0 cached | Table stakes. Must be excellent, cannot be a selling point |
+| **Custom EPUB / text import** | Readlang, LingQ, Migaku, Iterum | 2 | 5 | $1–5 per book | Table stakes. Credit-gate it |
+| **Native mobile apps** | LingQ, Beelinguapp, Clozemaster, Iterum and Lexo have them. **Readlang does not** | 2 | 5 | dev time | Genuine gap against Readlang specifically |
+| **Click-to-translate in reader** | Readlang, LingQ, Migaku, Language Reactor, Iterum | 1 | 5 | ~0 cached | Table stakes. Must be excellent, cannot be a selling point |
 | **Due-queue-seeded conversation** | **Langua** vocab chats weave your saved words into the dialogue on purpose | 1 | 4 | cents | Shipped elsewhere. Build it because the loop needs it, not to lead with it |
-| **Save a word from context, with a context-aware gloss** | Readlang, LingQ, Migaku, **Langua** | 1 | 5 | ~0 | Table stakes across reading *and* speaking apps now |
-| **Browser extension** | Readlang, Language Reactor, Migaku, Toucan | 1 | 4 | ~0 | Table stakes for this niche |
+| **Save a word from context, with a context-aware gloss** | Readlang, LingQ, Migaku, **Langua**, Iterum | 1 | 5 | ~0 | Table stakes across reading *and* speaking apps now |
+| **Browser extension** | Readlang, Language Reactor, Migaku, Toucan, Iterum | 1 | 4 | ~0 | Table stakes for this niche |
 | **Games / PvP** | Quizlet Live, Clozemaster, Duolingo | 1 | 2 | dev time | Park it |
 | **Chat** | WhatsApp, Telegram, Discord | 0 | 1 | hosting | Keep, never market |
 | **Conversation practice with an AI partner** | Langua, Talkpal, Praktika, and a dozen more funded by people who are not you | 0 | 4 | per-minute voice | Not your fight. Do not enter it |
@@ -125,31 +125,85 @@ Lingtuitive's five-app comparison of AI speaking apps.)*
 
 ---
 
+## Iterum and Lexo
+
+Reviewed 31 December 2026 using public pages and store listings. The product
+descriptions below are vendor claims. The suggested tests are proposals.
+
+### Lexo
+
+[Lexo](https://trylexo.co/) sells AI adaptations of classic novels. Readers
+can try chapter one without an account, then buy a particular language and
+level. Lexo says it prepares many editions on first request, delivers chapter
+one while the rest is being made and marks that reader’s copy as a first
+edition. Its advertised 80+ languages include some without narration.
+
+**Try first — let readers choose by reading.** [Lexo’s level guide](https://trylexo.co/levels)
+shows how the same story changes across A2–C2. On one Almonium book page,
+show the same opening scene in two or three published levels in the reader’s
+target language. Keep the scene fixed as they switch. Let them continue
+directly in the version they picked. Compare the share who finish chapter
+one with and without the preview. Watch for readers immediately
+switching back, a sign the sample may misrepresent the rest of the book.
+
+[Almonium already opens published levels to guests](ACCESS_MATRIX.md)
+where rights permit. Keep that advantage over Lexo’s extra charge per level.
+For partial editions, label the available chapters and offer the existing
+request for the rest. Our queue gives no delivery date.
+
+**How the covers work.** The [web catalogue](https://trylexo.co/books) uses
+four HTML/CSS layouts. A tiled cloth texture takes the book’s colour. One
+foil gradient runs across the live EB Garamond lettering, rules and a masked
+SVG emblem. That shared highlight makes the whole face look stamped in one
+pass. The [Pride and Prejudice](https://trylexo.co/emblems/pride-and-prejudice.svg),
+[The Jungle Book](https://trylexo.co/emblems/the-jungle-book.svg) and
+[Treasure Island](https://trylexo.co/emblems/treasure-island.svg) files contain
+paths without credits. The artist and production method are unverified.
+
+For Almonium, try one original emblem per work with our own typography and
+palette. Reuse it across translations so readers can recognise the story
+even when the title changes. Check a long translated title at shelf size.
+
+### Iterum
+
+[Iterum](https://iterum.space/?lang=en) is a Ukrainian vocabulary app.
+Its [mobile listing](https://play.google.com/store/apps/details?id=com.iterum.android&hl=en)
+describes practice from articles, YouTube and books. Smart Review takes
+account of direction, accuracy and response time. A learner can recognise
+a word, fill a gap and write a sentence with it. Measuring recognition and
+production is already part of a competitor’s pitch.
+
+**Borrow the option to organise later.** In the [browser extension](https://addons.mozilla.org/en-US/firefox/addon/iterum/),
+save straight to an inbox. Creating a deck for that page later brings earlier
+saves along. A saved subtitle can take the learner back to the moment it was
+spoken. The useful detail is how little planning the first save requires.
+
+Start with books. [Word history](WORD_HISTORY.md) already records the book,
+chapter and sentence when available. At chapter end, offer “Review the 5 words
+you saved here” with a way back to each passage. Use the existing items and
+their review history. Measure the share of readers who complete a
+first review within a day of saving. Keep the Chrome extension’s promise to omit page URLs and
+titles. Automatic grouping by web page would need a separate privacy design.
+
+---
+
 ## Where the real gaps are
 
-Three claims survive contact with the competitor set:
+Two distinctions worth testing in the product:
 
-1. **Nothing tells you which word you actually confused it with.** Every app in
-   this set marks you wrong and moves on. You can ship the fix in a week.
-2. **Nothing lets you read a real book at your level and step up.** Beelinguapp
-   grades short original content. LingQ and Readlang give you whatever the text
-   already is. Adapting a public-domain novel to B1, B2, and C1, then offering
-   the ladder, costs a few dollars per book and nobody has bothered.
-3. **No released product in this set makes "I understand it but cannot say it"
-   a state of the word.** The split itself is not unique: Anki schedules
+1. **Name the word behind a wrong answer.** Show the learner which other word
+   their answer fits and contrast the two meanings.
+2. **Let the learner act on “I understand it but cannot say it.”** Iterum
+   measures both directions. Anki schedules
    reversed cards separately, and Qrim (github.com/levkz/qrim, open source, no
    study screens as of 2026-12-22) stores separate receptive and productive
    cards for each word. Claim what Almonium does with the split, such as
    bringing a word that keeps failing back in the other direction. Do not
    claim the split.
 
-Claims 1 and 3 are your intelligence layer. Claim 2 is your content layer, and
-it is the one an ordinary learner will understand in one sentence.
-
-A fourth claim used to sit here — *nothing turns the words you just failed into
-a story* — and Langua has taken it. Ship the dessert story anyway; it closes the
-session and it is nearly free. Just do not put it on the landing page as the
-thing nobody else has.
+Show both in the context of a book. A reader who mixes up two words can
+revisit the sentence that prompted the save and practise using the right
+word. A claim about graded novels alone now describes Lexo too.
 
 ---
 
@@ -163,14 +217,15 @@ thing nobody else has.
 | Clozemaster | Mass exposure to useful vocabulary in context | **drill** |
 | Migaku | Learn from real content: Netflix, YouTube, articles | **mine** |
 | Langua | The world's most advanced AI language coach | **speak** |
+| Iterum | Collect vocabulary from personal sources and practise it in context | **collect** |
+| Lexo | Choose a familiar novel at a comfortable level | **read** |
 | Almonium (today) | "Your language learning multitool" | none |
 
 "Multitool" is the worst available position. It asks the visitor to do the
 work of figuring out what you are for.
 
-The verb nobody has claimed is what happens to a word **after** you meet it.
-Not reading, not immersion, not drilling. The journey of one word from first
-sight to first use.
+Iterum also follows words from first sight to first use. Show that journey
+through a book the learner wants to finish.
 
 Candidate lines:
 
@@ -214,11 +269,13 @@ the lesson before you promise unlimited audio.
 
 ## What the category charges
 
-Verified September 2026. Monthly figures are the month-to-month price; annual
-figures are what a year actually costs.
+September 2026 baseline. Iterum and Lexo prices below come from their
+public sites on 31 December 2026.
 
 | Product | Monthly | Annual | Notes |
 |---|---|---|---|
+| [Iterum Advanced](https://iterum.space/?lang=en) | $5.99 | $39.99 | Free includes three sources per month. Advanced includes unlimited sources and Smart Review |
+| [Lexo Plus](https://trylexo.co/) | $9.99 | $59.99 | Two book credits per month. US launch prices for individual purchases are $6.99 a book and $2.99 for another level |
 | Anki | free | free | One-time purchase on iOS only. The floor everything here is priced against |
 | Readlang | $6, or $15 premium | $48, or $120 premium | The headline difference between tiers is which model answers your questions |
 | Beelinguapp | ~$8 | ~$49 | Plus perpetual "lifetime" deals through discount marketplaces |
@@ -301,14 +358,12 @@ paid acquisition and thin margins.
 
 Ranked by how defensible each one is:
 
-1. **You model the word, not the card.** Senses, chunks, intents, confusions,
-   provenance. Everyone else has a row with a next-review date — Langua
-   included. Its cards come out of your conversations, which is genuinely good,
-   but a card is still a card.
-2. **You are building for multilingual learners.** Every competitor assumes one
-   bridge language. You assume four.
-3. **Your content can be levelled.** Nobody else can hand a learner the same
-   novel at three difficulties.
+1. **You model the word.** Show how senses, intents and confusions affect
+   the next exercise. Iterum already links words to sources and measures recall.
+2. **You are building for multilingual learners.** Show how a second fluent
+   language can clarify an ambiguous translation.
+3. **Readers can try another published level freely.** Lexo sells each
+   additional level separately.
 4. **Native apps with push.** The single strongest retention lever, and
    Readlang cannot pull it.
 5. **Design.** Your product looks like a book. Readlang looks like 2014, LingQ
