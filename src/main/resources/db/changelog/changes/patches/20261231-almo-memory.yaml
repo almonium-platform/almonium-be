@@ -1,0 +1,13 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261231-almo-memory
+      author: almonium
+      changes:
+        - sql:
+            sql: |
+              create table almo_memory (
+                learner_id uuid primary key references learner(id) on delete cascade,
+                revision bigint not null check (revision > 0),
+                enabled boolean not null,
+                notes jsonb not null check (jsonb_typeof(notes) = 'array' and jsonb_array_length(notes) <= 8)
+              );

@@ -81,6 +81,8 @@ public class InferenceClient {
                         string(),
                         "translation",
                         string(),
+                        "memory_suggestion",
+                        nullable(string()),
                         "reply_words",
                         words(),
                         "learner_words",

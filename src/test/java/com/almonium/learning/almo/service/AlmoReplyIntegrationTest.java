@@ -9,7 +9,9 @@ import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.card.core.service.LearnerFinder;
 import com.almonium.config.PostgresContainer;
 import com.almonium.config.properties.AlmoProperties;
+import com.almonium.learning.almo.dto.AlmoMemory;
 import com.almonium.learning.almo.model.AlmoPreferences;
+import com.almonium.learning.almo.repository.AlmoMemoryStore;
 import com.almonium.learning.almo.repository.AlmoTurnRepository;
 import com.almonium.learning.inference.InferenceClient;
 import com.almonium.learning.review.service.ReviewService;
@@ -38,6 +40,8 @@ import tools.jackson.databind.ObjectMapper;
 @Import({
     AlmoChatService.class,
     AlmoAllowanceService.class,
+    AlmoMemoryService.class,
+    AlmoMemoryStore.class,
     AlmoLanguageCopy.class,
     AlmoPromptBuilder.class,
     LearnerFinder.class,
@@ -66,6 +70,9 @@ class AlmoReplyIntegrationTest {
     @Autowired
     AlmoChatService chats;
 
+    @Autowired
+    AlmoMemoryService memory;
+
     @MockitoBean
     EffectiveAccessService access;
 
@@ -86,6 +93,33 @@ class AlmoReplyIntegrationTest {
 
     @Autowired
     AlmoAllowanceService allowances;
+
+    @Test
+    void savedNotesSurviveRequestsAndCannotBeRestoredByAStaleDevice() {
+        var user = User.builder()
+                .id(UUID.fromString("01956ce2-34fa-71f2-97b1-dacd41dbaf90"))
+                .build();
+        jdbc.update(
+                "insert into learner(id,user_id,language,self_reported_level,active,created_at) values(gen_random_uuid(),?,'DE','A2',true,now())",
+                user.getId());
+        assertThat(memory.read(user, EN)).isEqualTo(AlmoMemory.EMPTY);
+        var saved = memory.save(user, EN, new AlmoMemory(0L, true, List.of("  I play chess.  ")));
+        assertThat(saved.notes()).containsExactly("I play chess.");
+        assertThat(memory.read(user, EN)).isEqualTo(saved);
+        assertThat(memory.read(user, Language.DE)).isEqualTo(AlmoMemory.EMPTY);
+        assertThatThrownBy(
+                        () -> memory.save(User.builder().id(UUID.randomUUID()).build(), EN, saved))
+                .isInstanceOf(jakarta.persistence.EntityNotFoundException.class);
+        assertThatThrownBy(() -> memory.save(user, EN, AlmoMemory.EMPTY)).isInstanceOf(ResourceConflictException.class);
+        var paused = memory.save(user, EN, new AlmoMemory(saved.revision(), false, List.of("I play tennis.")));
+        assertThat(memory.read(user, EN)).isEqualTo(paused);
+        var cleared = memory.save(user, EN, new AlmoMemory(paused.revision(), true, List.of()));
+        assertThatThrownBy(() -> memory.save(user, EN, saved)).isInstanceOf(ResourceConflictException.class);
+        assertThat(memory.read(user, EN)).isEqualTo(cleared);
+        assertThat(cleared.notes()).isEmpty();
+        assertThat(turns.recent(user.getId())).isEmpty();
+        verifyNoInteractions(model, stream, reviews);
+    }
 
     @Test
     void settingsBelongToOneActiveLearnerAndSpendNoReplies() {

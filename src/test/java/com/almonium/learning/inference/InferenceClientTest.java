@@ -103,6 +103,8 @@ class InferenceClientTest {
         server.expect(requestTo(URL))
                 .andExpect(jsonPath("$.purpose").value("almo_chat"))
                 .andExpect(jsonPath("$.instructions").value(LearnerGuardrails.BOUNDARY + "Practise"))
+                .andExpect(jsonPath("$.schema.properties.memory_suggestion.anyOf[0].type")
+                        .value("string"))
                 .andExpect(jsonPath("$.schema.properties.intent.enum[2]").value("redirect"))
                 .andExpect(jsonPath("$.schema.properties.confusion.anyOf[0].properties.surface.type")
                         .value("string"))

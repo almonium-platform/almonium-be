@@ -281,3 +281,5 @@ databaseChangeLog:
       file: db/changelog/changes/patches/20261230-daily-read.yaml
   - include:
       file: db/changelog/changes/patches/20261231-almo-personality.yaml
+  - include:
+      file: db/changelog/changes/patches/20261231-almo-memory.yaml

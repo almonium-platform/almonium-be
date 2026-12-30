@@ -4,6 +4,7 @@ import static lombok.AccessLevel.PRIVATE;
 
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.auth.common.annotation.Auth;
+import com.almonium.config.aspect.SkipLogging;
 import com.almonium.learning.almo.dto.AlmoAllowanceDto;
 import com.almonium.learning.almo.dto.AlmoChatDto;
 import com.almonium.learning.almo.dto.AlmoReplyDto;
@@ -62,6 +63,7 @@ public class AlmoChatController {
     }
 
     /** Asks Almo to answer a message the learner just sent in that language's channel. */
+    @SkipLogging
     @PostMapping("/{language}/replies")
     public ResponseEntity<AlmoReplyDto> reply(
             @PathVariable Language language, @Valid @RequestBody AlmoReplyRequest request, @Auth User user) {

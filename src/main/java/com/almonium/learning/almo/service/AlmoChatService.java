@@ -6,11 +6,14 @@ import com.almonium.analyzer.client.exception.ApiIntegrationException;
 import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.card.core.model.entity.LearningItem;
 import com.almonium.card.core.service.LearnerFinder;
+import com.almonium.config.aspect.SkipLogging;
 import com.almonium.config.properties.AlmoProperties;
 import com.almonium.learning.almo.dto.AlmoChatDto;
+import com.almonium.learning.almo.dto.AlmoMemory;
 import com.almonium.learning.almo.dto.AlmoReplyDto;
 import com.almonium.learning.almo.model.AlmoPreferences;
 import com.almonium.learning.almo.model.AlmoTurn;
+import com.almonium.learning.almo.repository.AlmoMemoryStore;
 import com.almonium.learning.almo.repository.AlmoQueueRepository;
 import com.almonium.learning.almo.repository.AlmoTurnRepository;
 import com.almonium.learning.inference.InferenceClient;
@@ -63,6 +66,7 @@ public class AlmoChatService {
     AlmoQueueRepository queueRepository;
     ConfusionEdgeRepository confusionEdgeRepository;
     AlmoTurnRepository turnRepository;
+    AlmoMemoryStore memories;
     AlmoStreamGateway stream;
     InferenceClient model;
     AlmoPromptBuilder prompts;
@@ -112,6 +116,7 @@ public class AlmoChatService {
     /**
      * Answers the learner's message. Keyed by that message, so two clients asking for the same reply buy one.
      */
+    @SkipLogging
     public AlmoReplyDto reply(User user, Language language, String userMessageId) {
         Optional<AlmoTurn> answered = turnRepository.findByUserMessageId(userMessageId);
         if (answered.isPresent()
@@ -151,6 +156,7 @@ public class AlmoChatService {
         UUID claim = UUID.randomUUID();
         var existing = allowances.reserve(claim, user.getId(), language, userMessageId, allowance.dailyLimit());
         if (existing.isPresent()) return existing.get();
+        String suggestion = null;
         AlmoDraft draft;
         String replyId;
         try {
@@ -161,13 +167,23 @@ public class AlmoChatService {
                 draft = AlmoDraft.redirect(fallback);
                 completion = new InferenceClient.Completion("", "local-redirect", 0, 0);
             } else {
+                AlmoMemory memory = memories.read(learner.getId());
+                if (memory.enabled() && !memory.notes().isEmpty()) {
+                    history.addFirst(
+                            new InferenceClient.Turn("memory", objectMapper.writeValueAsString(memory.notes())));
+                }
                 history.addFirst(prompts.vocabulary(queue, confusions));
                 completion = model.complete(
                         InferenceClient.Job.ALMO_CHAT,
                         userMessageId,
-                        prompts.system(language, learner.getSelfReportedLevel(), learner.getAlmoPreferences()),
+                        prompts.system(
+                                language,
+                                learner.getSelfReportedLevel(),
+                                learner.getAlmoPreferences(),
+                                memory.canSuggest()),
                         history);
                 draft = parse(completion.content(), learnerText, queue, confusions, fallback);
+                suggestion = AlmoMemoryService.suggestion(memory, draft, learnerText);
             }
             replyId = stream.sendReply(channelId, userMessageId, draft.reply(), replyFields(draft));
             if (turnRepository.finish(
@@ -198,7 +214,7 @@ public class AlmoChatService {
             stream.annotateMessage(userMessageId, user.getId(), Map.of(WORDS_FIELD, learnerSurfaces));
         }
 
-        return new AlmoReplyDto(replyId, false, allowances.current(user));
+        return new AlmoReplyDto(replyId, false, allowances.current(user), suggestion);
     }
 
     /** The thread up to and including the message being answered; anything the learner typed after it waits its turn. */

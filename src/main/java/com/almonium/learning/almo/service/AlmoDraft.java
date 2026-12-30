@@ -19,14 +19,15 @@ public record AlmoDraft(
         List<WordUse> replyWords,
         List<WordUse> learnerWords,
         List<String> contrast,
-        Confusion confusion) {
+        Confusion confusion,
+        String memorySuggestion) {
 
     public record WordUse(String entry, String surface) {}
 
     public record Confusion(String misused, String intended, String surface) {}
 
     static AlmoDraft redirect(String question) {
-        return new AlmoDraft("redirect", question, "", List.of(), List.of(), List.of(), null);
+        return new AlmoDraft("redirect", question, "", List.of(), List.of(), List.of(), null, null);
     }
 
     AlmoDraft checked(String learnerText, List<LearningItem> queue, List<ConfusionEdge> pairs, String fallback) {
@@ -56,7 +57,8 @@ public record AlmoDraft(
                 clean(replyWords, reply, entries),
                 used,
                 marked ? contrast : List.of(),
-                validPair ? confusion : null);
+                validPair ? confusion : null,
+                memorySuggestion);
     }
 
     private static List<WordUse> clean(List<WordUse> uses, String text, Set<String> entries) {

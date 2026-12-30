@@ -20,9 +20,11 @@ import com.almonium.card.core.service.LearnerFinder;
 import com.almonium.config.properties.AlmoProperties;
 import com.almonium.learning.almo.dto.AlmoAllowanceDto;
 import com.almonium.learning.almo.dto.AlmoChatDto;
+import com.almonium.learning.almo.dto.AlmoMemory;
 import com.almonium.learning.almo.dto.AlmoOpenerDto;
 import com.almonium.learning.almo.dto.AlmoReplyDto;
 import com.almonium.learning.almo.model.AlmoTurn;
+import com.almonium.learning.almo.repository.AlmoMemoryStore;
 import com.almonium.learning.almo.repository.AlmoQueueRepository;
 import com.almonium.learning.almo.repository.AlmoTurnRepository;
 import com.almonium.learning.inference.InferenceClient;
@@ -76,6 +78,9 @@ class AlmoChatServiceTest {
     AlmoTurnRepository turnRepository;
 
     @Mock
+    AlmoMemoryStore memories;
+
+    @Mock
     AlmoStreamGateway stream;
 
     @Mock
@@ -103,6 +108,7 @@ class AlmoChatServiceTest {
                 queueRepository,
                 confusionEdgeRepository,
                 turnRepository,
+                memories,
                 stream,
                 model,
                 new AlmoPromptBuilder(copy, new ObjectMapper()),
@@ -116,6 +122,7 @@ class AlmoChatServiceTest {
                 .user(user)
                 .language(Language.DE)
                 .build();
+        lenient().when(memories.read(learner.getId())).thenReturn(AlmoMemory.EMPTY);
         vornehmen = item("sich vornehmen");
         besitzen = item("besitzen");
         beherrschen = item("beherrschen");
@@ -386,6 +393,39 @@ class AlmoChatServiceTest {
         assertThat(turns.getValue().getLast().content()).isEqualTo(practice);
         verify(stream, never()).annotateMessage(any(), any(), any());
         verify(reviewService, never()).recordMisuse(any(), any(), any());
+        verify(reviewService, never()).recordProduction(any());
+    }
+
+    @ParameterizedTest
+    @ValueSource(booleans = {true, false})
+    void onlyActiveMemoryReachesStudioAndOnlyTheLearnerCanSaveASuggestion(boolean enabled) {
+        String note = "Ich lerne für meine Reise.";
+        String hobby = "Ich mag Tennis.";
+        openThread(message(USER_MESSAGE, user.getId().toString(), hobby));
+        when(memories.read(learner.getId())).thenReturn(new AlmoMemory(1L, enabled, List.of(note)));
+        when(model.complete(any(), any(), anyString(), anyList()))
+                .thenReturn(new InferenceClient.Completion("""
+            {"intent":"conversation","reply":"Wie oft spielst du?","memory_suggestion":"Ich mag Tennis."}
+            """, "test", 35, 9));
+        when(stream.sendReply(anyString(), eq(USER_MESSAGE), eq("Wie oft spielst du?"), eq(Map.of())))
+                .thenReturn("reply");
+        var result = service.reply(user, Language.DE, USER_MESSAGE);
+        assertThat(result.memorySuggestion()).isEqualTo(enabled ? hobby : null);
+        ArgumentCaptor<List<InferenceClient.Turn>> turns = ArgumentCaptor.forClass(List.class);
+        var system = ArgumentCaptor.forClass(String.class);
+        verify(model).complete(any(), any(), system.capture(), turns.capture());
+        assertThat(system.getValue()).doesNotContain(note, hobby);
+        assertThat(turns.getValue().getLast().content()).isEqualTo(hobby);
+        var context =
+                turns.getValue().stream().filter(t -> t.role().equals("memory")).toList();
+        if (enabled) {
+            assertThat(context).hasSize(1);
+            assertThat(context.getFirst().content()).contains(note);
+        } else {
+            assertThat(context).isEmpty();
+            assertThat(turns.getValue().toString()).doesNotContain(note);
+        }
+        verify(memories, never()).replace(any(), any());
         verify(reviewService, never()).recordProduction(any());
     }
 
