@@ -644,8 +644,16 @@ sentence. In Reader and Discover, an ambiguous word opened in context has no sel
 until the reader chooses one or a confirmed match is available. An explicit unmatched result
 also stays unselected.
 
-Opening a word checks Studio's cache with 600 ms connect and read timeouts. If that check
-times out, the ordinary entry opens. Trial checks and explicit analysis use their normal
+A saved unit can include a grammar label, an explanation and a verb form. A word lookup
+exposes these as `contextGrammar`. When opening a unit from a full analysis the clients
+already have the note and pass its `verbForm` alongside the resolved sense. For English
+verbs whose past and lemma have the same spelling, the sheet uses the dictionary's
+matching past form recording and IPA for the verb senses. Other senses keep their own
+readings. Without an occurrence the same sense can appear twice with different forms,
+so no form is inferred.
+
+Opening a word checks Studio's cache with 900 ms connect and read timeouts and retries
+one connection or read failure. If both fail, the ordinary entry opens. Trial checks and explicit analysis use their normal
 timeouts. The frequency badge is the Zipf stored on the entry, so it costs no request. A phrase, or a
 word without a measure, has no badge.
 

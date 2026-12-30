@@ -258,7 +258,7 @@ class DiscoverControllerTest {
                             .param("wordStart", Integer.toString(position + 2)))
                     .andExpect(status().isOk());
             org.mockito.Mockito.verify(lookupService)
-                    .lookup("bank", context, Language.EN, Language.UK, false, position == 6 ? first : second);
+                    .lookup("bank", context, Language.EN, Language.UK, false, position == 6 ? first : second, null);
         }
     }
 
@@ -286,12 +286,12 @@ class DiscoverControllerTest {
         var id = java.util.UUID.randomUUID();
         var body = new tools.jackson.databind.ObjectMapper().readTree("""
                 {"status":"completed","sentences":[{"text":"They turned it down.","units":[
-                {"headword":"turn down","parts":[[5,11],[15,19]],"senseId":"%s"}]}]}
+                {"headword":"turn down","parts":[[5,11],[15,19]],"senseId":"%s","grammar":{"verbForm":"past","label":"Past simple","explanation":"Turned is a past form."}}]}]}
                 """.formatted(id));
         when(studio.peekWord(Language.EN, "They turned it down.", "down", null))
                 .thenReturn(org.springframework.http.ResponseEntity.ok(body));
         var sense = new DiscoverSenseResponse(1, id, "turn down", "VERB", null, List.of(), "refuse", null, List.of());
-        when(lookupService.lookup("down", "They turned it down.", Language.EN, Language.UK, false, id))
+        when(lookupService.lookup("down", "They turned it down.", Language.EN, Language.UK, false, id, "past"))
                 .thenReturn(new DiscoverLookupResponse(
                         "turn down",
                         "They turned it down.",
@@ -307,6 +307,7 @@ class DiscoverControllerTest {
                         .param("context", "They turned it down."))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.resolutionStatus").value("matched"))
+                .andExpect(jsonPath("$.contextGrammar.label").value("Past simple"))
                 .andExpect(jsonPath("$.contextParts[0][0]").value(5))
                 .andExpect(jsonPath("$.contextParts[1][1]").value(19));
     }

@@ -610,6 +610,75 @@ class DiscoverLookupServiceTest {
     }
 
     @Test
+    void distinguishesRepeatedVerbFormsByGrammarEvenWhenTheSenseAndSpellingAreIdentical() {
+        var reading = sense(1, "understand writing", "A1", Map.of(), List.of());
+        var formId = UUID.randomUUID();
+        var verb = org.mockito.Mockito.spy(lexeme(
+                "read",
+                "VERB",
+                List.of(
+                        pronunciation(null, "en-US", 1, "/ɹiːd/", List.of()),
+                        pronunciation(formId, "en-US", 1, "/ɹɛd/", List.of())),
+                List.of(reading)));
+        org.mockito.Mockito.doReturn(List.of(new FormView(
+                        formId,
+                        "read",
+                        Map.of("Tense", "Past", "VerbForm", "Fin,Part"),
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null)))
+                .when(verb)
+                .forms();
+        var entry = new LexiconEntryResponse("en", "read", List.of(verb));
+        var mapper = new DiscoverLexiconMapper();
+        for (var form : List.of("past", "participle")) {
+            var sound = mapper.matchForm(entry, "read", reading.key(), form)
+                    .readings()
+                    .getFirst();
+            assertThat(sound.ipa()).isEqualTo("/ɹɛd/");
+            assertThat(sound.matchesContext()).isTrue();
+        }
+        assertThat(mapper.matchForm(entry, "read", reading.key(), "present").readings())
+                .isEmpty();
+        assertThat(mapper.matchForm(entry, "read", null, "past").readings()).isEmpty();
+
+        var noun = lexeme(
+                "read",
+                "NOUN",
+                List.of(pronunciation(null, "en-US", 1, "/ɹiːd/", List.of())),
+                List.of(sense(2, "something to read", "A2", Map.of(), List.of())));
+        var verbId = verb.id();
+        when(dictionary.senseTarget("en", reading.key()))
+                .thenReturn(Optional.of(
+                        new com.almonium.learning.lexicon.repository.EntryReportStore.Target(verbId, "read", 1)));
+        when(dictionary.lookup("en", "read"))
+                .thenReturn(Optional.of(new LexiconEntryResponse("en", "read", List.of(verb, noun))));
+        var sounds = service.lookup(
+                        "read",
+                        "I read yesterday what I usually read.",
+                        Language.EN,
+                        Language.UK,
+                        false,
+                        reading.key(),
+                        "past")
+                .pronunciations();
+        assertThat(sounds)
+                .filteredOn(r -> r.senses().contains(1))
+                .singleElement()
+                .satisfies(r -> {
+                    assertThat(r.ipa()).isEqualTo("/ɹɛd/");
+                    assertThat(r.matchesContext()).isTrue();
+                });
+        assertThat(sounds)
+                .filteredOn(r -> r.senses().contains(2))
+                .singleElement()
+                .satisfies(r -> assertThat(r.ipa()).isEqualTo("/ɹiːd/"));
+    }
+
+    @Test
     void givesTheFormOfAnotherWordItsSoundWithoutSayingThePassageHoldsIt() {
         var convent = sense(1, "convent", "B1", Map.of(), List.of());
         var brood = sense(2, "brood", "B2", Map.of(), List.of());

@@ -7,7 +7,7 @@ import java.util.UUID;
 import tools.jackson.databind.JsonNode;
 
 /** A tap may identify the headword, the whole expression, or one of its separated parts. */
-public record ContextualUnit(String headword, UUID senseId, List<List<Integer>> parts) {
+public record ContextualUnit(String headword, UUID senseId, List<List<Integer>> parts, JsonNode grammar) {
     private record Meaning(String headword, UUID senseId) {}
 
     public static ContextualUnit find(
@@ -46,11 +46,17 @@ public record ContextualUnit(String headword, UUID senseId, List<List<Integer>> 
                     var meaning = new Meaning(
                             headword.isBlank() ? entry : headword,
                             id.isString() ? UUID.fromString(id.asString()) : null);
-                    hits.putIfAbsent(meaning, new ContextualUnit(meaning.headword(), meaning.senseId(), parts));
+                    var note = unit.get("grammar");
+                    if (hits.containsKey(meaning)) {
+                        // A sense alone cannot distinguish two occurrences with different forms.
+                        hits.put(meaning, new ContextualUnit(meaning.headword(), meaning.senseId(), List.of(), null));
+                    } else {
+                        hits.put(meaning, new ContextualUnit(meaning.headword(), meaning.senseId(), parts, note));
+                    }
                 }
             }
         }
         // When the same surface has different meanings, a text-only tap cannot distinguish them.
-        return hits.size() == 1 ? hits.values().iterator().next() : new ContextualUnit(entry, null, List.of());
+        return hits.size() == 1 ? hits.values().iterator().next() : new ContextualUnit(entry, null, List.of(), null);
     }
 }

@@ -77,7 +77,7 @@ public class StudioClient {
         this.restTemplate = restTemplate;
         var converters = restTemplate.getMessageConverters();
         this.hurried = withTimeout(EXAMPLES_TIMEOUT, converters);
-        this.wordCache = withTimeout(Duration.ofMillis(600), converters);
+        this.wordCache = withTimeout(Duration.ofMillis(900), converters);
     }
 
     private static RestTemplate withTimeout(
@@ -168,7 +168,14 @@ public class StudioClient {
 
     /** Opening a word can fall back to its ordinary sheet. Trial checks and paid work keep their usual timeout. */
     public ResponseEntity<JsonNode> peekWord(Language language, String text, String entry, Integer wordStart) {
-        return passage(wordCache, language, text, entry, wordStart, "/internal/resolve/cached/");
+        try {
+            return passage(wordCache, language, text, entry, wordStart, "/internal/resolve/cached/");
+        } catch (ApiIntegrationException unavailable) {
+            // Retry only a transient cache read. Never resubmit a paid request here.
+            if (!(unavailable.getCause() instanceof org.springframework.web.client.ResourceAccessException))
+                throw unavailable;
+            return passage(wordCache, language, text, entry, wordStart, "/internal/resolve/cached/");
+        }
     }
 
     private ResponseEntity<JsonNode> passage(

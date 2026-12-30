@@ -214,6 +214,10 @@ public class DiscoverLexiconMapper {
      * Once the passage has said the sense ({@code confirmed}), only that sense's lexeme is read.
      */
     public FormMatch matchForm(LexiconEntryResponse entry, String surface, UUID confirmed) {
+        return matchForm(entry, surface, confirmed, null);
+    }
+
+    public FormMatch matchForm(LexiconEntryResponse entry, String surface, UUID confirmed, String verbForm) {
         var possible = new TreeSet<UUID>();
         var said = new LinkedHashMap<String, List<DiscoverPronunciationResponse>>();
         boolean named = false;
@@ -222,7 +226,12 @@ public class DiscoverLexiconMapper {
             Map<UUID, Integer> numbers = new LinkedHashMap<>();
             for (var sense : word.senses()) numbers.put(sense.key(), ++offset);
             if (confirmed != null && !numbers.containsKey(confirmed)) continue;
-            if (names(word, surface)) {
+            boolean sameSpelling = names(word, surface);
+            boolean past = confirmed != null
+                    && "en".equals(entry.language())
+                    && "VERB".equals(word.pos())
+                    && ("past".equals(verbForm) || "participle".equals(verbForm));
+            if (sameSpelling && !past) {
                 named = true;
                 continue;
             }
@@ -230,6 +239,14 @@ public class DiscoverLexiconMapper {
             var ambiguous = new TreeSet<String>();
             for (var form : word.forms()) {
                 if (!form.form().equalsIgnoreCase(surface)) continue;
+                if (sameSpelling) {
+                    if (form.features() == null
+                            || !"Past".equals(form.features().get("Tense"))) continue;
+                    var shape = form.features().get("VerbForm");
+                    if (shape instanceof String shapes
+                            && !List.of(shapes.split(",")).contains("participle".equals(verbForm) ? "Part" : "Fin"))
+                        continue;
+                }
                 var keys = orEmpty(form.senseKeys());
                 if (confirmed != null && !keys.isEmpty() && !keys.contains(confirmed)) continue;
                 var applicable = numbers.keySet().stream()

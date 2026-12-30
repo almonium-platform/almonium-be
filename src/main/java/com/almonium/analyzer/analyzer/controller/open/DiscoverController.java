@@ -88,7 +88,10 @@ public class DiscoverController {
     }
 
     public record ContextSheet(
-            @JsonUnwrapped DiscoverLookupResponse sheet, String resolutionStatus, List<List<Integer>> contextParts) {}
+            @JsonUnwrapped DiscoverLookupResponse sheet,
+            String resolutionStatus,
+            List<List<Integer>> contextParts,
+            JsonNode contextGrammar) {}
 
     @PostMapping("/public/discover/translations/{lang}/{fluent}")
     public Map<UUID, List<String>> translations(
@@ -136,6 +139,7 @@ public class DiscoverController {
             @RequestParam(defaultValue = "true") boolean requestEntry,
             @RequestParam(required = false) java.util.UUID senseId,
             @RequestParam(defaultValue = "false") boolean contextResolved,
+            @RequestParam(required = false) String verbForm,
             @RequestParam(required = false) Integer wordStart) {
         if (senseId == null
                 && !contextResolved
@@ -159,19 +163,28 @@ public class DiscoverController {
                 var sheet = unit.senseId() == null
                         ? discoverLookupService.lookupSurface(
                                 unit.headword(), entry, context, lang, translationLang, false)
-                        : discoverLookupService.lookup(entry, context, lang, translationLang, false, unit.senseId());
+                        : discoverLookupService.lookup(
+                                entry,
+                                context,
+                                lang,
+                                translationLang,
+                                false,
+                                unit.senseId(),
+                                unit.grammar() == null
+                                        ? null
+                                        : unit.grammar().path("verbForm").asString(""));
                 boolean matched = unit.senseId() != null
                         && sheet != null
                         && !sheet.senses().isEmpty()
                         && unit.senseId().equals(sheet.senses().getFirst().key());
-                return ResponseEntity.ok(
-                        new ContextSheet(sheet, matched ? "matched" : "unmatched", matched ? unit.parts() : List.of()));
+                return ResponseEntity.ok(new ContextSheet(
+                        sheet, matched ? "matched" : "unmatched", matched ? unit.parts() : List.of(), unit.grammar()));
             }
             return ResponseEntity.ok(discoverLookupService.lookup(entry, context, lang, translationLang, false));
         }
         if (senseId != null) {
-            return ResponseEntity.ok(
-                    discoverLookupService.lookup(entry, context, lang, translationLang, requestEntry, senseId));
+            return ResponseEntity.ok(discoverLookupService.lookup(
+                    entry, context, lang, translationLang, requestEntry, senseId, contextResolved ? verbForm : null));
         }
         if (!requestEntry || contextResolved) {
             return ResponseEntity.ok(discoverLookupService.lookup(entry, context, lang, translationLang, false));

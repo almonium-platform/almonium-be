@@ -107,7 +107,8 @@ public class DiscoverLookupService {
                         redirectedFrom,
                         otherLanguages,
                         null,
-                        surface);
+                        surface,
+                        null);
             }
 
             miss = explainMiss(entry, language);
@@ -153,6 +154,17 @@ public class DiscoverLookupService {
             Language translationLanguage,
             boolean requestEntry,
             UUID senseId) {
+        return lookup(rawEntry, rawContext, language, translationLanguage, requestEntry, senseId, null);
+    }
+
+    public DiscoverLookupResponse lookup(
+            String rawEntry,
+            String rawContext,
+            Language language,
+            Language translationLanguage,
+            boolean requestEntry,
+            UUID senseId,
+            String verbForm) {
         String surface = normalizeRequired(rawEntry);
         var target = dictionary.senseTarget(code(language), senseId);
         if (target.isPresent()) {
@@ -172,7 +184,8 @@ public class DiscoverLookupService {
                         null,
                         List.of(),
                         senseId,
-                        surface);
+                        surface,
+                        verbForm);
             }
         }
         return lookup(surface, rawContext, language, translationLanguage, requestEntry);
@@ -277,7 +290,8 @@ public class DiscoverLookupService {
             Language requestedLanguage,
             List<Language> availableLanguages,
             UUID senseId,
-            String surface) {
+            String surface,
+            String verbForm) {
         // Split usage parents before numbering senses or comparing sounds. An ordinary lookup
         // may also have several headwords (forms and aliases), which stay together as before.
         List<DiscoverLookupResponse> additional = List.of();
@@ -287,13 +301,35 @@ public class DiscoverLookupService {
             additional = parents.stream()
                     .skip(1)
                     .map(parent -> lexiconResponse(
-                            entry, context, language, translationLanguage, parent, null, List.of(), null, surface))
+                            entry,
+                            context,
+                            language,
+                            translationLanguage,
+                            parent,
+                            null,
+                            List.of(),
+                            null,
+                            surface,
+                            null))
                     .toList();
         }
         var senses = lexiconMapper.toSenses(found, code(translationLanguage));
-        var match = lexiconMapper.matchForm(found, surface, senseId);
+        var match = lexiconMapper.matchForm(found, surface, senseId, verbForm);
         var readings = new ArrayList<>(lexiconMapper.toPronunciations(
                 found, ReadingInPassage.said(dictionary, found, surface, context, senseId), surface));
+        // When the past is spelled like the lemma, use its recorded form in each available variety.
+        if (("past".equals(verbForm) || "participle".equals(verbForm)) && "en".equals(found.language())) {
+            // One headword reading can be shared with a noun. Keep it for the unaffected senses.
+            for (var form : match.readings()) {
+                if (!form.matchesContext() || !surface.equalsIgnoreCase(form.form())) continue;
+                readings.replaceAll(own -> Objects.equals(form.variety(), own.variety())
+                        ? own.withSenses(own.senses().stream()
+                                .filter(i -> !form.senses().contains(i))
+                                .toList())
+                        : own);
+            }
+            readings.removeIf(own -> own.senses().isEmpty());
+        }
         for (var reading : match.readings()) {
             // an unmarked form of another word said as the reader's word itself is (them under they) adds nothing
             boolean told = !reading.matchesContext()
