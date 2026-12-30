@@ -191,6 +191,7 @@
     .links a,.text-link{text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:.22em}
 
     .extension{font-size:14px;color:var(--soft)}
+    @media(scripting:enabled){.extension:not(.offer){display:none}}
     @media(pointer:coarse){.extension{display:none}} /* Chrome on a phone runs no extensions */
     footer{background:#2c2530;color:#a99aa8;font-size:13.5px}
     .foot{max-width:1120px;margin:auto;padding:40px 32px 28px}
@@ -380,6 +381,30 @@
     </div>
   </div>
 </footer>
+<script th:unless="${#strings.isEmpty(extension)}">
+  // As in Discover, check the public icon before offering installation and on return from the store.
+  const extension = document.querySelector('.extension');
+  if (extension && !matchMedia('(pointer: coarse)').matches) {
+    const ids = new URL(extension.querySelector('a').href).pathname.split('/').filter(Boolean).slice(-1);
+    if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+      ids.unshift('hoanofjidbjejbbfgdhebgknklmddjod'); // Local dist/almonium-chrome build.
+    }
+    async function checkExtension() {
+      for (const id of ids) {
+        try {
+          const icon = await fetch('chrome-extension://' + id + '/icons/icon48.png', {cache: 'no-store'});
+          if (icon.ok) {
+            extension.classList.remove('offer');
+            return;
+          }
+        } catch { /* Absent or disabled. */ }
+      }
+      extension.classList.add('offer');
+    }
+    checkExtension();
+    window.addEventListener('focus', checkExtension);
+  }
+</script>
 <script>
   // A link to one meaning opens at it. The first ones are already in view, under the word.
   var shared = document.querySelector('.senses>li.shared');

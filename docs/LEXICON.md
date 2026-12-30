@@ -71,10 +71,13 @@ no analytics library and stores no visitor id: it uses the client's when the
 browser already has one. `app.analytics-key` is set for staging and production
 only.
 
-A dictionary page offers the browser extension once `app.chrome-store-url` holds
-its address in the Chrome Web Store; the client shows its own mentions once
-`chromeStoreUrl` in its `environment.prod.ts` holds the same. Both are empty until
-the store has published it, and local development has a stand-in in both.
+Dictionary entries offer the browser extension when `app.chrome-store-url`
+points to its Chrome Web Store listing. On desktop the page checks for the
+extension's public icon on load and when the window regains focus, as Discover
+does. It reads the extension ID from the listing URL. On loopback hosts it
+also checks the unpacked build from the local `dist/almonium-chrome` folder.
+Chrome assigns that ID by folder path. With JavaScript disabled the link
+remains visible on desktop.
 
 For a published headword, `BookExampleService.examplesForDictionary` reads
 Studio's saved passages once. Studio checks the sentence still occurs in

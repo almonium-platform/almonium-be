@@ -202,11 +202,16 @@ class DictionaryPagesTest {
              "pronunciations":[],"senses":[{"position":1,"definition":"money"}],"relations":[],"homophones":[]}]}
             """, LexiconEntryResponse.class);
         when(dictionary.publishedEntry("en", "bank")).thenReturn(Optional.of(entry));
-        assertThat(pages.entry("en", "bank", null, null).getBody()).doesNotContain("to Chrome");
+        assertThat(pages.entry("en", "bank", null, null).getBody()).doesNotContain("to Chrome", "chrome-extension://");
         app.setChromeStoreUrl("https://chromewebstore.google.com/detail/almonium/abc");
         setup();
         assertThat(pages.entry("en", "bank", null, null).getBody())
-                .contains("href=\"https://chromewebstore.google.com/detail/almonium/abc\"", "add Almonium to Chrome");
+                .contains(
+                        "href=\"https://chromewebstore.google.com/detail/almonium/abc\"",
+                        "add Almonium to Chrome",
+                        "chrome-extension://",
+                        "/icons/icon48.png",
+                        "window.addEventListener('focus', checkExtension)");
     }
 
     @Test
