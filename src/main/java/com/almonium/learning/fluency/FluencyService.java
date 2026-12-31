@@ -10,6 +10,7 @@ import com.almonium.learning.fluency.FluencyExercises.Profile;
 import com.almonium.learning.inference.InferenceClient;
 import com.almonium.learning.inference.InferenceClient.Job;
 import com.almonium.learning.inference.InferenceClient.Turn;
+import com.almonium.learning.inference.LearnerGuardrails;
 import com.almonium.user.core.model.entity.User;
 import com.almonium.user.core.repository.UserRepository;
 import com.google.common.cache.Cache;
@@ -57,7 +58,8 @@ public class FluencyService {
             @NotNull Language bridge,
             @NotBlank @Size(max = 400) String text,
             @Size(max = 400) String source,
-            @Size(max = 400) String example) {}
+            @Size(max = 400) String example,
+            @Size(max = 800) String focus) {}
 
     public record Exercise(
             @NotBlank @Size(max = 400) String source,
@@ -69,7 +71,8 @@ public class FluencyService {
             @NotBlank String kind,
             @NotBlank String before,
             @NotNull String after,
-            @NotBlank String why) {}
+            @NotBlank String why,
+            String practice) {}
 
     public record Tone(@NotBlank String text, @NotBlank String why) {}
 
@@ -120,12 +123,19 @@ public class FluencyService {
                 Coach text as writing in the target language. If source is given, also check its meaning is preserved.
                 If source describes a situation or a communicative goal, check whether text fulfils it.
                 If example is given, coach imitation of its idiom and rhythm. Accept equivalent natural answers.
+                If focus is given, it describes a previous correction. In note, say specifically whether the
+                learner applied that pattern here. Accept a valid alternative even if it avoids the pattern.
                 Give a brief specific note about what worked or what meaning was missed. Preserve intent and voice
                 in natural, the closest idiomatic version. Leave good writing unchanged, with empty fixes.
                 Compare text to natural word by word. Cover every changed phrase (up to six) except punctuation.
                 Check articles, word choice, collocations and word order separately.
                 For each give a short kind, exact contiguous before copied from text, replacement after from natural
                 (empty for deletion), and one concrete reason why. Use non-overlapping spans in reading order.
+                For each fix, write practice in the BRIDGE language: one short new sentence to translate
+                that naturally elicits this exact pattern or collocation in a different everyday situation.
+                If languages match, describe a concrete goal instead. Never give the answer, copy the original,
+                reuse private details or repeat the source. Stay at the learner's level. Use null for mere
+                style preferences or when there is no useful new exercise at this level.
                 Check each edit against natural. Never flag unchanged words. Explain changes in the target wording,
                 quoting the actual target phrases, even when explaining in another language.
                 For insertions include an adjacent word. Give casual and formal rewrites with why each sounds different.
@@ -137,7 +147,7 @@ public class FluencyService {
                 Only if text itself contains a distinctive regional clue, quote that exact clue in variety and explain
                 what it suggests and a regional alternative. Otherwise set variety null. Never assume the learner's
                 preference is evidence. Return compact JSON. Never leave before empty, even for insertions.
-                """ + "Write note, kind and every why ONLY in "
+                """ + "Write practice, note, kind and every why ONLY in "
                 + Locale.forLanguageTag(attempt.bridge().name()).getDisplayLanguage(Locale.ENGLISH)
                 + " (" + attempt.bridge() + "), concisely. Keep quoted target phrases intact.";
         var history = List.of(new Turn("user", json.writeValueAsString(attempt)));
@@ -170,7 +180,16 @@ public class FluencyService {
                     || fix.before().strip().equals(fix.after().strip())
                     || !result.natural().contains(fix.after())
                     || result.natural().equals(attempt.text())) continue;
-            fixes.add(fix);
+            String practice = fix.practice();
+            if (!LearnerGuardrails.prose(practice, 400)
+                    || practice.strip().equalsIgnoreCase(attempt.text().strip())
+                    || practice.strip().equalsIgnoreCase(result.natural().strip())
+                    || practice.strip().equalsIgnoreCase(attempt.source())
+                    || practice.strip().equalsIgnoreCase(attempt.example())) {
+                practice = null;
+            }
+            fixes.add(new Fix(
+                    fix.kind(), fix.before(), fix.after(), fix.why(), practice == null ? null : practice.strip()));
             cursor = start + fix.before().length();
         }
         var variety = result.variety();

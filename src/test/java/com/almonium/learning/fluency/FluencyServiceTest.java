@@ -33,7 +33,7 @@ class FluencyServiceTest {
             JsonMapper.builder().build(),
             Validation.buildDefaultValidatorFactory().getValidator());
     private final FluencyService.Attempt attempt =
-            new FluencyService.Attempt(Language.UK, "I made a photo.", null, null);
+            new FluencyService.Attempt(Language.UK, "I made a photo.", null, null, null);
 
     FluencyServiceTest() {
         when(user.getId()).thenReturn(UUID.randomUUID());
@@ -115,6 +115,64 @@ class FluencyServiceTest {
                         any(),
                         argThat(prompt -> prompt.contains("Ukrainian (UK)")),
                         any());
+    }
+
+    @Test
+    void offersLevelAppropriatePracticeWithTheCorrectionAndChecksTheFollowUpInContext() {
+        answer("""
+            {"natural":"I took a photo.","note":"One change","fixes":[
+            {"kind":"Verb","before":"made","after":"took","why":"Use take with photo.","practice":"Я зробив фото заходу сонця."}],
+            "casual":{"text":"I got a shot.","why":"Informal"},"formal":{"text":"I took a photograph.","why":"Full noun"}}
+            """);
+        var fix = trainer.feedback(user, Language.EN, attempt).fixes().getFirst();
+        assertThat(fix.practice()).isEqualTo("Я зробив фото заходу сонця.");
+        verify(model)
+                .complete(
+                        eq(InferenceClient.Job.FLUENCY_FEEDBACK),
+                        any(),
+                        argThat(prompt -> prompt.contains("A2")
+                                && prompt.contains("this exact pattern")
+                                && prompt.contains("BRIDGE language")),
+                        any());
+        answer("""
+            {"natural":"I took a photo of the sunset.","note":"Correct collocation.","fixes":[],
+            "casual":{"text":"I got a shot.","why":"Informal"},"formal":{"text":"I took a photograph.","why":"Full noun"}}
+            """);
+        var next = new FluencyService.Attempt(
+                Language.UK, "I took a photo of the sunset.", fix.practice(), null, fix.why());
+        assertThat(trainer.feedback(user, Language.EN, next).fixes()).isEmpty();
+        verify(model)
+                .complete(
+                        eq(InferenceClient.Job.FLUENCY_FEEDBACK),
+                        any(),
+                        argThat(prompt ->
+                                prompt.contains("applied that pattern") && prompt.contains("valid alternative")),
+                        argThat(turns -> turns.getFirst().content().contains(fix.practice())
+                                && turns.getFirst().content().contains(fix.why())));
+    }
+
+    @Test
+    void unusablePracticeNeverCostsTheLearnerTheCorrection() {
+        var original =
+                new FluencyService.Attempt(Language.UK, "I made a photo.", "Я зробив фото.", "I took a picture.", null);
+        for (String prompt : new String[] {
+            "",
+            "I made a photo.",
+            " I took a photo. ",
+            "Я зробив фото.",
+            "I took a picture.",
+            "https://example.com",
+            "x".repeat(401)
+        }) {
+            answer("""
+                {"natural":"I took a photo.","note":"One change","fixes":[
+                {"kind":"Verb","before":"made","after":"took","why":"Collocation","practice":"%s"}],
+                "casual":{"text":"I got a shot.","why":"Informal"},"formal":{"text":"I took a photograph.","why":"Full noun"}}
+                """.formatted(prompt));
+            assertThat(trainer.feedback(user, Language.EN, original).fixes())
+                    .singleElement()
+                    .satisfies(fix -> assertThat(fix.practice()).isNull());
+        }
     }
 
     @Test

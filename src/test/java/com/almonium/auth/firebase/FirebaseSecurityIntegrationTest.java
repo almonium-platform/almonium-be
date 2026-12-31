@@ -176,6 +176,13 @@ class FirebaseSecurityIntegrationTest {
                     """.formatted(text)))
                     .andExpect(text.equals("Hello") ? status().isOk() : status().isBadRequest());
         }
+        mockMvc.perform(post("/fluency/EN/feedback")
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + ID_TOKEN)
+                        .contentType("application/json")
+                        .content("""
+                        {"bridge":"UK","text":"Hello","focus":"%s"}
+                        """.formatted("x".repeat(801))))
+                .andExpect(status().isBadRequest());
         verify(trainer).feedback(eq(user), any(), any());
     }
 
@@ -229,24 +236,27 @@ class FirebaseSecurityIntegrationTest {
             java.util.function.Consumer<FluencyService.Feedback> preview = call.getArgument(3);
             preview.accept(new FluencyService.Feedback("Hello", null, List.of(), null, null, null));
             var tone = new FluencyService.Tone("Hi", "Short");
-            return new FluencyService.Feedback("Hello", "Good", List.of(), tone, tone, null);
+            FluencyService.Attempt attempt = call.getArgument(2);
+            assertThat(attempt.focus()).isEqualTo("Greetings");
+            var fix = new FluencyService.Fix("Greeting", "Hallo", "Hello", "Spelling", "Привіт, мамо!");
+            return new FluencyService.Feedback("Hello", "Good", List.of(fix), tone, tone, null);
         });
         var lines = mockMvc.perform(post(url)
                         .cookie(cookie)
                         .with(csrf())
                         .contentType("application/json")
                         .content("""
-                {"bridge":"UK","text":"Hello"}
+                {"bridge":"UK","text":"Hallo","source":"Привіт","focus":"Greetings"}
                 """))
                 .andExpect(status().isOk())
                 .andReturn()
                 .getResponse()
-                .getContentAsString()
+                .getContentAsString(java.nio.charset.StandardCharsets.UTF_8)
                 .lines()
                 .toList();
         assertThat(lines).hasSize(2);
         assertThat(lines.getFirst()).contains("draft", "Hello");
-        assertThat(lines.getLast()).contains("feedback", "Good");
+        assertThat(lines.getLast()).contains("feedback", "Good", "practice", "Привіт, мамо!");
     }
 
     @Test
