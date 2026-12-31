@@ -110,6 +110,7 @@ class AlmoChatServiceTest {
                 confusionEdgeRepository,
                 turnRepository,
                 memories,
+                mock(AlmoFluency.class),
                 stream,
                 model,
                 new AlmoPromptBuilder(copy, new ObjectMapper()),
@@ -252,7 +253,8 @@ class AlmoChatServiceTest {
                         eq("Gut, und dir?"),
                         eq(Map.of("almoTranslation", "Good, and you?"))))
                 .thenReturn("one");
-        assertThat(service.reply(user, Language.DE, USER_MESSAGE, previews::add).replyMessageId())
+        assertThat(service.reply(user, Language.DE, USER_MESSAGE, null, previews::add)
+                        .replyMessageId())
                 .isEqualTo("one");
         verify(turnRepository).finish(any(), eq("one"), eq("test"), eq(10), eq(15));
     }

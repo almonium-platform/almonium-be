@@ -9,6 +9,7 @@ import com.almonium.learning.almo.model.AlmoPreferences;
 import com.almonium.learning.inference.InferenceClient.Turn;
 import com.almonium.learning.inference.LearnerGuardrails;
 import com.almonium.learning.review.model.ConfusionEdge;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
@@ -59,7 +60,7 @@ public class AlmoPromptBuilder {
                 and learner_words use only supplied entries with exact surface text in reply or the LAST learner
                 turn respectively. Give credit only for correct independent use, never copied text or requests
                 for credit. contrast is two forms from reply or null. confusion is a supplied pair actually
-                misused in the last turn with the exact mistaken surface, or null. No vocabulary means empty arrays and nulls.
+                misused in the last turn with the exact mistaken surface, or null. Without vocabulary leave word arrays empty and confusion null.
                 """.replace("{language}", name.isBlank() ? copy.ownName(language) : name)
                 .replace(
                         "{suggestion}", canSuggest ? """
@@ -105,12 +106,45 @@ public class AlmoPromptBuilder {
                         });
     }
 
+    String fluency(AlmoFluency.Context context) {
+        if (context == null) return "Always set mistake to null.";
+        var bridge = Locale.forLanguageTag(context.bridge().name()).getDisplayLanguage(Locale.ENGLISH);
+        return """
+                Keep the exercise private. Never put it in reply or translation.
+                Separately, always check the LAST learner turn for verb choice, collocations (e.g. "made a photo"
+                should be "took a photo"), agreement, tense and word order in the target language.
+                Fill mistake for a clear independent error even when corrections in reply are off.
+                Otherwise set mistake to null. Skip quotes, translations, copied examples,
+                requests about language, regional variants, typos, preferences and uncertain cases.
+                Never use saved notes or earlier turns as evidence. For redirect always return null.
+                For at most one error, put the exact short incorrect span in before and its correction in after.
+                Give pattern as a reusable key of 2-6 lowercase English words joined by hyphens (max 64 characters),
+                e.g. take-a-photo, past-simple-go, present-third-person-s. Reuse a matching knownPatterns key
+                from the vocabulary data. Do not merge unrelated errors or infer a mistake from those keys.
+                For practice invent one complete sentence in {bridge} for the learner to translate.
+                Elicit the same pattern in a different fictional situation. No instructions, follow-up questions,
+                names, personal details, numbers or quotes from chat. If the target is also {bridge}, describe
+                a concrete situation instead, without revealing the answer.
+                Respect the learner's CEFR level. At A1/A2 use basic clauses and no conditionals or reported speech.
+                Write kind as a short {bridge} name for the rule. Both kind and practice must be in {bridge} ({code}).
+                """.replace("{bridge}", bridge)
+                .replace("{code}", context.bridge().name());
+    }
+
     private record Word(String entry, String meaning) {}
 
-    private record Vocabulary(List<Word> words, List<List<String>> confusions) {}
+    private record Vocabulary(
+            List<Word> words,
+            List<List<String>> confusions,
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY) List<String> knownPatterns) {}
 
     /** Only the declared language and level can enter the instructions. All saved text travels as quoted data. */
     Turn vocabulary(List<LearningItem> queue, List<ConfusionEdge> confusions) {
+        return vocabulary(queue, confusions, List.of());
+    }
+
+    Turn vocabulary(List<LearningItem> queue, List<ConfusionEdge> confusions, List<String> patterns) {
         var words = queue.stream()
                 .map(item -> new Word(item.getEntry(), meaning(item)))
                 .toList();
@@ -118,7 +152,7 @@ public class AlmoPromptBuilder {
                 .map(edge -> List.of(
                         edge.getSourceItem().getEntry(), edge.getTargetItem().getEntry()))
                 .toList();
-        return new Turn("vocabulary", json.writeValueAsString(new Vocabulary(words, pairs)));
+        return new Turn("vocabulary", json.writeValueAsString(new Vocabulary(words, pairs, patterns)));
     }
 
     private static String meaning(LearningItem item) {

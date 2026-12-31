@@ -21,14 +21,17 @@ public record AlmoDraft(
         List<String> contrast,
         Confusion confusion,
         String memorySuggestion,
-        String memoryScope) {
+        String memoryScope,
+        Mistake mistake) {
+
+    public record Mistake(String before, String after, String pattern, String kind, String practice) {}
 
     public record WordUse(String entry, String surface) {}
 
     public record Confusion(String misused, String intended, String surface) {}
 
     static AlmoDraft redirect(String question) {
-        return new AlmoDraft("redirect", question, "", List.of(), List.of(), List.of(), null, null, null);
+        return new AlmoDraft("redirect", question, "", List.of(), List.of(), List.of(), null, null, null, null);
     }
 
     static boolean canShow(String intent, String reply) {
@@ -63,7 +66,8 @@ public record AlmoDraft(
                 marked ? contrast : List.of(),
                 validPair ? confusion : null,
                 memorySuggestion,
-                memoryScope);
+                memoryScope,
+                mistake);
     }
 
     private static List<WordUse> clean(List<WordUse> uses, String text, Set<String> entries) {

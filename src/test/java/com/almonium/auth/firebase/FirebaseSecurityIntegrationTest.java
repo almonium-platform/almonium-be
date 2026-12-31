@@ -202,17 +202,23 @@ class FirebaseSecurityIntegrationTest {
         when(userRepository.findById(user.getId())).thenReturn(Optional.of(user));
         mockMvc.perform(post(url).with(csrf())).andExpect(status().isUnauthorized());
         mockMvc.perform(post(url).cookie(cookie)).andExpect(status().isForbidden());
-        when(almo.reply(eq(user), any(), eq("sent"), any())).thenAnswer(call -> {
-            java.util.function.Consumer<String> show = call.getArgument(3);
-            show.accept("How are you?");
-            return new AlmoReplyDto("final", false, null);
-        });
+        when(almo.reply(
+                        eq(user),
+                        any(),
+                        eq("sent"),
+                        eq(com.almonium.analyzer.translator.model.enums.Language.UK),
+                        any()))
+                .thenAnswer(call -> {
+                    java.util.function.Consumer<String> show = call.getArgument(4);
+                    show.accept("How are you?");
+                    return new AlmoReplyDto("final", false, null);
+                });
         var response = mockMvc.perform(post(url)
                         .cookie(cookie)
                         .with(csrf())
                         .contentType("application/json")
                         .content("""
-              {"userMessageId":"sent"}
+              {"userMessageId":"sent","bridge":"UK"}
               """))
                 .andExpect(status().isOk())
                 .andReturn()

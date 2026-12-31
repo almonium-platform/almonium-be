@@ -70,16 +70,18 @@ class AlmoMemoryServiceTest {
     void offersGoalsOnlyInTheLanguageScopeEvenWhenPersonalNotesAreFull() {
         String goal = "I want to pass my English exam.";
         var memory = new AlmoMemory(0L, true, List.of(), 1L, Collections.nCopies(8, "x"));
-        var draft = new AlmoDraft("conversation", "Hello?", null, List.of(), List.of(), null, null, goal, "language");
+        var draft =
+                new AlmoDraft("conversation", "Hello?", null, List.of(), List.of(), null, null, goal, "language", null);
         assertThat(AlmoMemoryService.suggestion(memory, draft, goal)).isEqualTo(goal);
         assertThat(AlmoMemoryService.suggestion(new AlmoMemory(0L, true, List.of(), 1L, List.of(goal)), draft, goal))
                 .isNull();
-        var invalid = new AlmoDraft("conversation", "Hello?", null, List.of(), List.of(), null, null, goal, "other");
+        var invalid =
+                new AlmoDraft("conversation", "Hello?", null, List.of(), List.of(), null, null, goal, "other", null);
         assertThat(AlmoMemoryService.suggestion(AlmoMemory.EMPTY, invalid, goal))
                 .isNull();
     }
 
     private AlmoDraft draft(String intent, String note) {
-        return new AlmoDraft(intent, "Hello?", null, List.of(), List.of(), null, null, note, "personal");
+        return new AlmoDraft(intent, "Hello?", null, List.of(), List.of(), null, null, note, "personal", null);
     }
 }

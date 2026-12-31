@@ -1,8 +1,10 @@
 package com.almonium.learning.fluency;
 
+import com.almonium.analyzer.analyzer.model.enums.CEFR;
+import com.almonium.analyzer.translator.model.enums.Language;
 import com.almonium.config.aspect.SkipLogging;
 import com.almonium.learning.fluency.FluencyExercises.Profile;
-import com.almonium.learning.fluency.FluencyService.Fix;
+import com.almonium.learning.fluency.FluencyReviewService.Exercise;
 import java.util.List;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
@@ -12,7 +14,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 @RequiredArgsConstructor
 @SkipLogging
-class FluencyReviewRepository {
+public class FluencyReviewRepository {
     private final JdbcClient jdbc;
 
     public List<String> patterns(UUID learner) {
@@ -35,7 +37,7 @@ class FluencyReviewRepository {
     }
 
     // The conflict check runs under the row lock. Retries and two tabs cannot promote a single example.
-    public void observe(UUID learner, Profile profile, Fix fix, UUID attempt) {
+    void observe(UUID learner, Language bridge, CEFR level, Exercise exercise, UUID attempt) {
         jdbc.sql("""
                 insert into fluency_review as r (learner_id, pattern, bridge, level, kind, practice, attempts)
                 values (?, ?, ?, ?, ?, ?, array[cast(? as uuid)])
@@ -47,11 +49,11 @@ class FluencyReviewRepository {
                 """)
                 .params(
                         learner,
-                        fix.pattern(),
-                        profile.bridge().name(),
-                        profile.level().name(),
-                        fix.kind(),
-                        fix.practice(),
+                        exercise.pattern(),
+                        bridge.name(),
+                        level.name(),
+                        exercise.kind(),
+                        exercise.practice(),
                         attempt)
                 .update();
     }

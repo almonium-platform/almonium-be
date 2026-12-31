@@ -72,6 +72,7 @@ public class AlmoChatService {
     ConfusionEdgeRepository confusionEdgeRepository;
     AlmoTurnRepository turnRepository;
     AlmoMemoryStore memories;
+    AlmoFluency fluency;
     AlmoStreamGateway stream;
     InferenceClient model;
     AlmoPromptBuilder prompts;
@@ -132,11 +133,12 @@ public class AlmoChatService {
      */
     @SkipLogging
     public AlmoReplyDto reply(User user, Language language, String userMessageId) {
-        return reply(user, language, userMessageId, null);
+        return reply(user, language, userMessageId, null, null);
     }
 
     @SkipLogging
-    public AlmoReplyDto reply(User user, Language language, String userMessageId, Consumer<String> preview) {
+    public AlmoReplyDto reply(
+            User user, Language language, String userMessageId, Language bridge, Consumer<String> preview) {
         Optional<AlmoTurn> answered = turnRepository.findByUserMessageId(userMessageId);
         if (answered.isPresent()
                 && (!user.getId().equals(answered.get().getUserId())
@@ -177,6 +179,7 @@ public class AlmoChatService {
         if (existing.isPresent()) return existing.get();
         String suggestion = null;
         AlmoDraft draft;
+        AlmoFluency.Context practice = null;
         String replyId;
         CompletableFuture<Void> typing = CompletableFuture.completedFuture(null);
         try {
@@ -197,12 +200,17 @@ public class AlmoChatService {
                             objectMapper.writeValueAsString(
                                     Map.of("personal", memory.personalNotes(), "language", memory.notes()))));
                 }
-                history.addFirst(prompts.vocabulary(queue, confusions));
+                if (memory.enabled() && learner.isActive()) {
+                    practice = fluency.prepare(user.getId(), learner, bridge);
+                }
+                history.addFirst(
+                        prompts.vocabulary(queue, confusions, practice == null ? List.of() : practice.patterns()));
                 var system = prompts.system(
-                        language,
-                        learner.getSelfReportedLevel(),
-                        learner.effectiveAlmoPreferences(),
-                        memory.canSuggest());
+                                language,
+                                learner.getSelfReportedLevel(),
+                                learner.effectiveAlmoPreferences(),
+                                memory.canSuggest())
+                        + prompts.fluency(practice);
                 completion = preview == null
                         ? model.complete(InferenceClient.Job.ALMO_CHAT, userMessageId, system, history)
                         : model.complete(
@@ -234,6 +242,9 @@ public class AlmoChatService {
 
         if (!"redirect".equals(draft.intent())) {
             recordEvidence(user, queue, draft);
+            if (practice != null && draft.mistake() != null) {
+                fluency.record(practice, learnerText, history, draft.mistake());
+            }
         }
 
         List<String> learnerSurfaces = draft.learnerWords().stream()

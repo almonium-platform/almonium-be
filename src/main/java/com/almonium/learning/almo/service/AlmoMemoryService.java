@@ -93,7 +93,11 @@ public class AlmoMemoryService {
     }
 
     private static boolean allowed(String note) {
-        return LearnerGuardrails.prose(note, AlmoMemory.MAX_LENGTH)
+        return safeText(note, AlmoMemory.MAX_LENGTH);
+    }
+
+    static boolean safeText(String note, int limit) {
+        return LearnerGuardrails.prose(note, limit)
                 && !AlmoScope.redirect(note)
                 && note.codePoints().filter(Character::isDigit).count() < 7
                 && !CONTACT.matcher(LearnerGuardrails.normalized(note)).find();

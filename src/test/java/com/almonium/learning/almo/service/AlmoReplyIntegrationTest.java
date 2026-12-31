@@ -16,6 +16,9 @@ import com.almonium.learning.almo.model.AlmoPreferences.Personality;
 import com.almonium.learning.almo.model.AlmoPreferences.ReplyLength;
 import com.almonium.learning.almo.repository.AlmoMemoryStore;
 import com.almonium.learning.almo.repository.AlmoTurnRepository;
+import com.almonium.learning.fluency.FluencyReviewRepository;
+import com.almonium.learning.fluency.FluencyReviewService;
+import com.almonium.learning.fluency.FluencyService;
 import com.almonium.learning.inference.InferenceClient;
 import com.almonium.learning.review.service.ReviewService;
 import com.almonium.subscription.service.EffectiveAccessService;
@@ -42,6 +45,11 @@ import tools.jackson.databind.ObjectMapper;
 @ImportTestcontainers(PostgresContainer.class)
 @Import({
     AlmoChatService.class,
+    AlmoFluency.class,
+    FluencyReviewService.class,
+    FluencyReviewRepository.class,
+    FluencyService.class,
+    org.springframework.validation.beanvalidation.LocalValidatorFactoryBean.class,
     AlmoAllowanceService.class,
     AlmoMemoryService.class,
     AlmoMemoryStore.class,
@@ -310,5 +318,88 @@ class AlmoReplyIntegrationTest {
         assertThat(chats.reply(user, EN, "sent").replyMessageId()).isEqualTo("reply");
         verify(stream).sendReply(anyString(), eq("sent"), anyString(), any());
         verify(model).complete(any(), any(), any(), any());
+    }
+
+    @Autowired
+    FluencyService trainer;
+
+    @Test
+    void completedChatTurnsAndTrainerChecksShareOneRuleAndNeverExposeItOnStream() {
+        var user = User.builder()
+                .id(UUID.fromString("01956ce2-34fa-71f2-97b1-dacd41dbaf90"))
+                .build();
+        jdbc.update(
+                "insert into user_fluent_lang(user_id,language) values (?, 'UK'), (?, 'DE')",
+                user.getId(),
+                user.getId());
+        when(stream.channelId(user.getId(), EN)).thenReturn("chat");
+        var author = mock(io.getstream.chat.java.models.User.class);
+        when(author.getId()).thenReturn(user.getId().toString());
+        Message message = mock(Message.class);
+        when(message.getUser()).thenReturn(author);
+        when(stream.recentMessages(eq("chat"), anyInt())).thenReturn(List.of(message));
+        when(stream.sendReply(eq("chat"), anyString(), eq("Where was it?"), eq(java.util.Map.of())))
+                .thenReturn("reply1", "reply2", "reply3", "reply4");
+        when(model.complete(eq(InferenceClient.Job.ALMO_CHAT), anyString(), anyString(), anyList()))
+                .thenReturn(new InferenceClient.Completion("""
+                    {"intent":"conversation","reply":"Where was it?","mistake":{"before":"made a photo","after":"took a photo",
+                    "kind":"Дієслово","pattern":"take-a-photo","practice":"Вона сфотографувала кота."}}
+                    """, "test", 20, 5));
+        when(message.getId()).thenReturn("first");
+        when(message.getText()).thenReturn("I made a photo.");
+        chats.reply(user, EN, "first", Language.UK, null);
+        assertThat(trainer.suggestions(user, EN, Language.UK)).isEmpty();
+        assertThat(jdbc.queryForObject(
+                        "select cardinality(attempts) from fluency_review where learner_id in (select id from learner where user_id=?)",
+                        Integer.class,
+                        user.getId()))
+                .isOne();
+        chats.reply(user, EN, "first", Language.UK, null);
+        verify(model).complete(eq(InferenceClient.Job.ALMO_CHAT), eq("first"), contains("Ukrainian"), anyList());
+
+        when(model.complete(eq(InferenceClient.Job.FLUENCY_FEEDBACK), anyString(), anyString(), anyList()))
+                .thenAnswer(call -> {
+                    assertThat(call.<List<InferenceClient.Turn>>getArgument(3)
+                                    .getFirst()
+                                    .content())
+                            .contains("take-a-photo");
+                    return new InferenceClient.Completion("""
+                    {"natural":"We took a photo.","note":"Verb","fixes":[{"kind":"Verb","before":"made","after":"took","why":"Collocation",
+                    "pattern":"take-a-photo","practice":"Зроби фото в музеї."}],"casual":{"text":"A","why":"B"},"formal":{"text":"C","why":"D"}}
+                    """, "test", 10, 5);
+                });
+        trainer.feedback(user, EN, new FluencyService.Attempt(Language.UK, "We made a photo.", null, null, null, null));
+        assertThat(trainer.suggestions(user, EN, Language.UK))
+                .singleElement()
+                .satisfies(review -> assertThat(review.source()).isEqualTo("Зроби фото в музеї."));
+        assertThat(trainer.suggestions(user, EN, Language.DE)).isEmpty();
+        var previous = trainer.suggestions(user, EN, Language.UK).getFirst();
+        trainer.forget(user, EN, previous.id());
+
+        memory.save(user, EN, new AlmoMemory(0L, false, List.of(), 0L, List.of()));
+        when(message.getId()).thenReturn("paused");
+        when(message.getText()).thenReturn("We made a photo at school.");
+        chats.reply(user, EN, "paused", Language.UK, null);
+        verify(model)
+                .complete(
+                        eq(InferenceClient.Job.ALMO_CHAT),
+                        eq("paused"),
+                        contains("Always set mistake to null"),
+                        anyList());
+        assertThat(jdbc.queryForObject(
+                        "select count(*) from fluency_review where learner_id in (select id from learner where user_id=?)",
+                        Integer.class,
+                        user.getId()))
+                .isZero();
+        memory.save(user, EN, new AlmoMemory(1L, true, List.of(), 0L, List.of()));
+        for (String place : List.of("park", "school")) {
+            when(message.getId()).thenReturn(place);
+            when(message.getText()).thenReturn("I made a photo at the " + place + ".");
+            chats.reply(user, EN, place, Language.UK, null);
+        }
+        assertThat(trainer.suggestions(user, EN, Language.UK))
+                .singleElement()
+                .satisfies(review -> assertThat(review.source()).isEqualTo("Вона сфотографувала кота."));
+        verify(stream, times(4)).sendReply(eq("chat"), anyString(), eq("Where was it?"), eq(java.util.Map.of()));
     }
 }

@@ -72,7 +72,8 @@ public class AlmoChatController {
     @PostMapping("/{language}/replies")
     public ResponseEntity<AlmoReplyDto> reply(
             @PathVariable Language language, @Valid @RequestBody AlmoReplyRequest request, @Auth User user) {
-        return ResponseEntity.ok(almoChatService.reply(user, language, request.userMessageId()));
+        return ResponseEntity.ok(
+                almoChatService.reply(user, language, request.userMessageId(), request.bridge(), null));
     }
 
     /** Only the requesting tab sees the preview. Stream owns the one durable chat message. */
@@ -87,7 +88,11 @@ public class AlmoChatController {
         response.setHeader("X-Accel-Buffering", "no");
         try {
             var result = almoChatService.reply(
-                    user, language, request.userMessageId(), text -> emit(response, Map.of("preview", text)));
+                    user,
+                    language,
+                    request.userMessageId(),
+                    request.bridge(),
+                    text -> emit(response, Map.of("preview", text)));
             emit(response, result);
         } catch (RuntimeException failure) {
             if (!response.isCommitted()) throw failure;
