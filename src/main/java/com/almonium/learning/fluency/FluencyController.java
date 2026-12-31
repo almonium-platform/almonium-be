@@ -9,7 +9,9 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tools.jackson.databind.ObjectMapper;
@@ -21,6 +23,18 @@ import tools.jackson.databind.ObjectMapper;
 public class FluencyController {
     private final FluencyService trainer;
     private final ObjectMapper json;
+
+    @GetMapping("/reviews")
+    public List<FluencyService.Review> reviews(
+            @Auth User user, @PathVariable Language language, @RequestParam Language bridge) {
+        return trainer.suggestions(user, language, bridge);
+    }
+
+    @DeleteMapping("/reviews/{id}")
+    @ResponseStatus(org.springframework.http.HttpStatus.NO_CONTENT)
+    public void forget(@Auth User user, @PathVariable Language language, @PathVariable UUID id) {
+        trainer.forget(user, language, id);
+    }
 
     @PostMapping("/prompts")
     public FluencyService.Prompts prompts(

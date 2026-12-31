@@ -26,14 +26,16 @@ class FluencyServiceTest {
     private final LearnerFinder learners = mock();
     private final UserRepository users = mock();
     private final User user = mock();
+    private final FluencyReviewService reviews = mock();
     private final FluencyService trainer = new FluencyService(
             model,
             learners,
             users,
             JsonMapper.builder().build(),
-            Validation.buildDefaultValidatorFactory().getValidator());
+            Validation.buildDefaultValidatorFactory().getValidator(),
+            reviews);
     private final FluencyService.Attempt attempt =
-            new FluencyService.Attempt(Language.UK, "I made a photo.", null, null, null);
+            new FluencyService.Attempt(Language.UK, "I made a photo.", null, null, null, null);
 
     FluencyServiceTest() {
         when(user.getId()).thenReturn(UUID.randomUUID());
@@ -93,6 +95,7 @@ class FluencyServiceTest {
         var drafts = new java.util.ArrayList<FluencyService.Feedback>();
         assertThatThrownBy(() -> trainer.feedback(user, Language.EN, attempt, drafts::add))
                 .isInstanceOf(ApiIntegrationException.class);
+        verify(reviews, never()).record(any(), any(), any(), any());
         assertThat(drafts).singleElement().satisfies(value -> {
             assertThat(value.natural()).isEqualTo("I took a photo.");
             assertThat(value.fixes()).isEmpty();
@@ -139,7 +142,7 @@ class FluencyServiceTest {
             "casual":{"text":"I got a shot.","why":"Informal"},"formal":{"text":"I took a photograph.","why":"Full noun"}}
             """);
         var next = new FluencyService.Attempt(
-                Language.UK, "I took a photo of the sunset.", fix.practice(), null, fix.why());
+                Language.UK, "I took a photo of the sunset.", fix.practice(), null, fix.why(), null);
         assertThat(trainer.feedback(user, Language.EN, next).fixes()).isEmpty();
         verify(model)
                 .complete(
@@ -153,8 +156,8 @@ class FluencyServiceTest {
 
     @Test
     void unusablePracticeNeverCostsTheLearnerTheCorrection() {
-        var original =
-                new FluencyService.Attempt(Language.UK, "I made a photo.", "Я зробив фото.", "I took a picture.", null);
+        var original = new FluencyService.Attempt(
+                Language.UK, "I made a photo.", "Я зробив фото.", "I took a picture.", null, null);
         for (String prompt : new String[] {
             "",
             "I made a photo.",

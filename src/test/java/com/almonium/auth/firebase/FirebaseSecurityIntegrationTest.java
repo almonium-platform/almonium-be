@@ -8,6 +8,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.cookie;
@@ -224,6 +225,25 @@ class FirebaseSecurityIntegrationTest {
     }
 
     @Test
+    void fluencyReviewsBelongToTheSignedInLearnerAndForgettingRequiresCsrf() throws Exception {
+        var url = "/fluency/EN/reviews";
+        var id = UUID.randomUUID();
+        var cookie = new Cookie(COOKIE_NAME, SESSION_COOKIE);
+        mockMvc.perform(get(url).param("bridge", "UK")).andExpect(status().isUnauthorized());
+        stubSuccessfulBearerAuthentication(Instant.now());
+        when(firebaseAuthGateway.verifySessionCookie(SESSION_COOKIE, false)).thenReturn(identity(Instant.now()));
+        when(userRepository.findById(user.getId())).thenReturn(Optional.of(user));
+        when(trainer.suggestions(eq(user), any(), any()))
+                .thenReturn(List.of(new FluencyService.Review(id, "Verb", "Take another picture.", "take-a-photo")));
+        mockMvc.perform(get(url).param("bridge", "UK").cookie(cookie))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].id").value(id.toString()));
+        mockMvc.perform(delete(url + "/" + id).cookie(cookie)).andExpect(status().isForbidden());
+        mockMvc.perform(delete(url + "/" + id).cookie(cookie).with(csrf())).andExpect(status().isNoContent());
+        verify(trainer).forget(eq(user), any(), eq(id));
+    }
+
+    @Test
     void streamsMemberFeedbackBehindCsrf() throws Exception {
         var url = "/fluency/EN/feedback/stream";
         stubSuccessfulBearerAuthentication(Instant.now());
@@ -234,12 +254,13 @@ class FirebaseSecurityIntegrationTest {
         mockMvc.perform(post(url).cookie(cookie)).andExpect(status().isForbidden());
         when(trainer.feedback(eq(user), any(), any(), any())).thenAnswer(call -> {
             java.util.function.Consumer<FluencyService.Feedback> preview = call.getArgument(3);
-            preview.accept(new FluencyService.Feedback("Hello", null, List.of(), null, null, null));
+            preview.accept(new FluencyService.Feedback("Hello", null, List.of(), null, null, null, null));
             var tone = new FluencyService.Tone("Hi", "Short");
             FluencyService.Attempt attempt = call.getArgument(2);
             assertThat(attempt.focus()).isEqualTo("Greetings");
-            var fix = new FluencyService.Fix("Greeting", "Hallo", "Hello", "Spelling", "Привіт, мамо!");
-            return new FluencyService.Feedback("Hello", "Good", List.of(fix), tone, tone, null);
+            var fix =
+                    new FluencyService.Fix("Greeting", "Hallo", "Hello", "Spelling", "Привіт, мамо!", "greeting-hello");
+            return new FluencyService.Feedback("Hello", "Good", List.of(fix), tone, tone, null, false);
         });
         var lines = mockMvc.perform(post(url)
                         .cookie(cookie)

@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261231-fluency-review
+      author: almonium
+      changes:
+        - sql:
+            sql: |
+              create table fluency_review (
+                id uuid primary key default gen_random_uuid(),
+                learner_id uuid not null references learner(id) on delete cascade,
+                pattern varchar(64) not null,
+                bridge varchar(12) not null,
+                level varchar(2) not null,
+                kind varchar(80) not null,
+                practice varchar(400) not null,
+                attempts uuid[] not null,
+                last_seen timestamptz not null default now(),
+                unique (learner_id, pattern)
+              );

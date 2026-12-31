@@ -287,3 +287,5 @@ databaseChangeLog:
       file: db/changelog/changes/patches/20261231-almo-personal-memory.yaml
   - include:
       file: db/changelog/changes/patches/20261231-almo-shared-personality.yaml
+  - include:
+      file: db/changelog/changes/patches/20261231-fluency-review.yaml
